@@ -12,6 +12,10 @@ Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 - `SECURITY.md` said that the Linux memory limit was not tested, while the README records it as measured
   (`RLIMIT_AS`, 1,073,741,824 bytes for `memory_mb = 1024`). Now both say measured; the process groups that
   stop Lean on Linux stay not tested. New `tests/test_security_doc.py` (2 tests).
+- The README says that any AI with MCP access can use the server, local or in the cloud (Claude Code,
+  Claude Desktop, OpenAI Codex, Gemini CLI). The README and `llms-install.md` give the Codex entry
+  (`~/.codex/config.toml`) and the Gemini CLI file (`~/.gemini/settings.json`); the project has not tested
+  these two clients. 3 more tests in `tests/test_model_neutral_docs.py`.
 
 ## 0.4.0 - 2026-11-27
 

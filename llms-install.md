@@ -100,6 +100,18 @@ Claude Desktop reads `%APPDATA%\Claude\claude_desktop_config.json` on Windows an
 `~/Library/Application Support/Claude/claude_desktop_config.json` on macOS. Tell the user to restart the
 client.
 
+OpenAI Codex reads `~/.codex/config.toml` (`%USERPROFILE%\.codex\config.toml` on Windows):
+
+```toml
+[mcp_servers.oce-math]
+command = "uv"
+args = ["run", "--directory", "<REPO>", "oce-math-mcp"]
+```
+
+Gemini CLI reads the same `mcpServers` entry as above from `~/.gemini/settings.json`
+(`%USERPROFILE%\.gemini\settings.json` on Windows). The Codex and Gemini CLI entries follow the
+documentation of those clients; the project has not tested them.
+
 If the client cannot start the server while step 4 passes, the client does not see `uv` on its `PATH`:
 put the full path of `uv` in `command` (`where.exe uv` on Windows, `which uv` on macOS and Linux).
 

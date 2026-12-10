@@ -49,3 +49,19 @@ def test_readme_opening_is_for_any_model() -> None:
     opening = readme.split("## Why", 1)[0]
     assert "any language model" in opening
     assert "qwen" not in opening.lower()
+
+
+def test_readme_says_cloud_assistants_can_use_it() -> None:
+    # Not only local models: any AI with MCP access, cloud assistants included.
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    opening = readme.split("## Why", 1)[0]
+    assert "any AI with MCP access" in opening
+    for client in ("Claude Code", "Codex", "Gemini CLI"):
+        assert client in opening, client
+
+
+@pytest.mark.parametrize("name", ["README.md", "llms-install.md"])
+def test_install_docs_cover_codex_and_gemini(name: str) -> None:
+    text = (ROOT / name).read_text(encoding="utf-8")
+    assert "[mcp_servers.oce-math]" in text  # Codex: ~/.codex/config.toml
+    assert "~/.gemini/settings.json" in text  # Gemini CLI: mcpServers file

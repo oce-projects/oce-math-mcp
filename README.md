@@ -16,6 +16,10 @@ head: exact arithmetic, symbolic algebra, calculus, number theory, numerical met
 the Italian calendar, 3D geometry for CAD/CNC, formal proofs in Lean 4 and 89 engineering, physics and
 chemistry operations.
 
+Any AI with MCP access can use it, local or in the cloud: assistants such as Claude Code, Claude Desktop,
+OpenAI Codex and Gemini CLI, and local models run through an MCP client. A model without an MCP client
+can use the same tools as function definitions (step 4).
+
 **Status: version 0.4.1 (in progress).** All 10 tools answer.
 The contract defines 208 operations and all 208 are implemented (for `eng_calc` a test compares
 the contract with the code).
@@ -188,6 +192,18 @@ is `%APPDATA%\Claude\claude_desktop_config.json` on Windows and
 
 On Windows write the path with forward slashes, as above, or write every backslash twice: JSON reads
 a single backslash as an escape. Restart the client after the change.
+
+OpenAI Codex reads `~/.codex/config.toml` (`%USERPROFILE%\.codex\config.toml` on Windows):
+
+```toml
+[mcp_servers.oce-math]
+command = "uv"
+args = ["run", "--directory", "C:/path/to/oce-math-mcp", "oce-math-mcp"]
+```
+
+Gemini CLI reads the same `mcpServers` entry as above from `~/.gemini/settings.json`
+(`%USERPROFILE%\.gemini\settings.json` on Windows). The Codex and Gemini CLI entries follow the
+documentation of those clients; the project has not tested them.
 
 A local model without an MCP client (for example through an OpenAI-compatible API) can use the
 same tools as function definitions:
