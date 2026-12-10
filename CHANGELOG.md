@@ -9,6 +9,9 @@ Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
   that can call tools, local or hosted, through any MCP client; Qwen3.6 stays only as an example and as
   the model of the measured starting benchmark. New `tests/test_model_neutral_docs.py` (6 tests) keeps
   it so.
+- `SECURITY.md` said that the Linux memory limit was not tested, while the README records it as measured
+  (`RLIMIT_AS`, 1,073,741,824 bytes for `memory_mb = 1024`). Now both say measured; the process groups that
+  stop Lean on Linux stay not tested. New `tests/test_security_doc.py` (2 tests).
 
 ## 0.4.0 - 2026-11-27
 

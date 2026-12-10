@@ -40,6 +40,8 @@ that depends on a non-standard axiom.
 - The streamable HTTP transport has no authentication by design. It listens on `127.0.0.1` by default;
   exposing it with `--host 0.0.0.0` is the operator's choice.
 - `--no-pool` disables the computing processes and with them the timeout. It exists for tests only.
-- The Linux memory limit and process groups are not tested (the server is tested on Windows).
+- On Linux the memory limit of the computing process (`RLIMIT_AS`) was measured on Ubuntu 22.04: a worker
+  shows 1,073,741,824 bytes for `memory_mb = 1024` and a 12.8 GB array is refused (README, Platform).
+  The process groups that stop Lean on Linux are not tested, because Lean on Linux is not tested.
 - A wrong mathematical result is a bug, not a vulnerability: report it with the "Bug or wrong result"
   issue form.
