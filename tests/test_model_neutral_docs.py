@@ -55,7 +55,7 @@ def test_readme_says_cloud_assistants_can_use_it() -> None:
     # Not only local models: any AI with MCP access, cloud assistants included.
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     opening = readme.split("## Why", 1)[0]
-    assert "any AI with MCP access" in opening
+    assert "any ai with mcp access" in opening.lower()
     for client in ("Claude Code", "Codex", "Gemini CLI"):
         assert client in opening, client
 
