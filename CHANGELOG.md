@@ -16,6 +16,10 @@ Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
   Claude Desktop, OpenAI Codex, Gemini CLI). The README and `llms-install.md` give the Codex entry
   (`~/.codex/config.toml`) and the Gemini CLI file (`~/.gemini/settings.json`); the project has not tested
   these two clients. 3 more tests in `tests/test_model_neutral_docs.py`.
+- Spec 4.35.2: 13 input keys that the code accepts were missing from the spec rows of 3 `eng_calc`
+  operations: `nu` and `rho` of `convection_correlation`, `mixed` of `heat_exchanger_ntu` (with the 5
+  `flow` values) and `altitude` and the suffixed state keys of `psychrometrics`. New
+  `tests/test_spec_keys.py` checks every key of the 89 operations against the spec.
 
 ## 0.4.0 - 2026-11-27
 
