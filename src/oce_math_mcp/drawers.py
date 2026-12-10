@@ -1,0 +1,699 @@
+"""Drawers (D122): the tools that a model sees, at most 12 operations each.
+
+The 10 computation tools of the contract (`tools.json`) stay as they are. The 4 largest ones
+(`eng_calc` 89 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 24) are split into
+drawers by subject: a drawer holds some operations of its parent tool and only the fields that
+these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 28 tools
+instead of 10, but no tool has more than 12 operations: the rule comes from an earlier assistant
+of the maintainer, where 167 flat tools made the local model invent tool names and 14 drawers took
+the right choice from 52% to 100%.
+
+`OCE_MATH_TOOLSET` chooses what tools/list shows: `drawers` (default) or `classic` (the 10 tools).
+Every name of both sets can always be called. An operation asked of the wrong drawer gets the name
+of the drawer that has it.
+
+The schemas of the drawers are generated (`build_all`) and saved by `--sync-spec` in
+`drawers.json` (package) and `docs/spec/oce_math_mcp_drawers.json`, byte for byte.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+from dataclasses import dataclass
+from functools import cache
+from importlib import resources
+from typing import Any
+
+from . import schemas
+from .errors import ToolError
+
+ENV = "OCE_MATH_TOOLSET"
+TOOLSETS = ("drawers", "classic")
+MAX_OPS = 12
+
+
+@dataclass(frozen=True)
+class Drawer:
+    """A tool that a model sees. Empty `ops`: the whole parent tool, schema unchanged."""
+
+    name: str
+    parent: str
+    description: str = ""
+    ops: tuple[str, ...] = ()
+    fields: tuple[str, ...] = ()
+
+
+_ENG_INPUTS = (
+    " Put the inputs in params: a number is in the SI unit of the quantity; otherwise "
+    '[value, "unit"]. Results are in SI units, with the formula used.'
+)
+
+DRAWERS: tuple[Drawer, ...] = (
+    Drawer("math_eval", "math_eval"),
+    Drawer(
+        "math_algebra",
+        "math_solve",
+        "Symbolic algebra with SymPy: equations, systems of equations, inequalities, simplify, "
+        "factor, expand, partial fractions, polynomials, complex numbers, linear algebra with "
+        "matrices. Results are self-verified.",
+        (
+            "solve",
+            "solve_system",
+            "inequality",
+            "simplify",
+            "factor",
+            "expand",
+            "partial_fractions",
+            "polynomial",
+            "complex_ops",
+            "matrix",
+        ),
+        fields=("expr", "variables", "matrix_a", "matrix_b", "matrix_op", "poly_op", "domain"),
+    ),
+    Drawer(
+        "math_calculus",
+        "math_solve",
+        "Symbolic calculus with SymPy: derivatives and partial derivatives, integrals (single "
+        "and multiple), limits, series, sums, function study. Results are self-verified.",
+        (
+            "diff",
+            "partial_diff",
+            "integrate",
+            "multi_integrate",
+            "limit",
+            "series",
+            "summation",
+            "function_study",
+        ),
+        fields=("expr", "variables", "order", "bounds", "coords"),
+    ),
+    Drawer(
+        "math_vector",
+        "math_solve",
+        "Vector calculus and optimization with SymPy: gradient, divergence, curl, Laplacian, "
+        "Jacobian, Hessian, line and surface integrals, Lagrange multipliers (inequalities with "
+        "KKT), numerical optimization. Results are self-verified.",
+        (
+            "gradient",
+            "divergence",
+            "curl",
+            "laplacian",
+            "jacobian",
+            "hessian",
+            "line_integral",
+            "surface_integral",
+            "lagrange_optimize",
+            "optimize_num",
+        ),
+        fields=("expr", "vector_field", "constraints", "variables", "bounds", "numeric_samples"),
+    ),
+    Drawer(
+        "math_ode_transforms",
+        "math_solve",
+        "Differential equations and transforms with SymPy and SciPy: ODE, Laplace and inverse "
+        "Laplace transforms, Fourier and FFT, Riccati LQR, recurrences. Results are "
+        "self-verified.",
+        ("ode", "laplace", "inv_laplace", "fourier_fft", "riccati_lqr", "recurrence"),
+        fields=(
+            "expr",
+            "variables",
+            "order",
+            "bounds",
+            "ics",
+            "matrix_a",
+            "matrix_b",
+            "matrix_q",
+            "matrix_r",
+            "time",
+            "numeric_samples",
+        ),
+    ),
+    Drawer(
+        "math_physics",
+        "math_solve",
+        "Symbolic physics with SymPy: thermodynamic potentials and Maxwell relations from U, H, "
+        "A, G, S, Omega or an equation of state, with the Joule-Thomson coefficient and, with N, "
+        "the chemical potential; quantum wavefunctions (probability density and current, "
+        "probability of a region, momentum space, Schroedinger check); Lagrangian mechanics "
+        "(Euler-Lagrange equations, generalized momenta, Hamiltonian and Hamilton's equations, "
+        "action along a path); central-force orbits with the Binet equation (force law from an "
+        "orbit, orbit from a force law); the first Born approximation of scattering by a central "
+        "potential V(r) (amplitude and cross section in q or theta, a Coulomb tail regularized; "
+        "numbers for any V(r), Woods-Saxon too, with at). Results are self-verified.",
+        ("thermo_relations", "wavefunction", "lagrangian", "central_force", "born_scattering"),
+        fields=(
+            "expr",
+            "variables",
+            "bounds",
+            "ics",
+            "potential",
+            "potential_energy",
+            "momentum_space",
+            "masses",
+            "kinetic_energy",
+            "path",
+            "orbit",
+            "force",
+            "at",
+            "domain",
+        ),
+    ),
+    Drawer("math_numeric", "math_numeric"),
+    Drawer("math_verify", "math_verify"),
+    Drawer(
+        "number_primes",
+        "number_theory",
+        "Primes and factorization with exact big integers: primality, factorization, divisors, "
+        "Euler totient, Mobius function, next, previous and n-th prime, prime counting pi(n), "
+        "primes in a range.",
+        (
+            "is_prime",
+            "factorint",
+            "divisors",
+            "totient",
+            "mobius",
+            "next_prime",
+            "prev_prime",
+            "nth_prime",
+            "prime_pi",
+            "primerange",
+        ),
+        fields=("n", "m", "limit"),
+    ),
+    Drawer(
+        "number_modular",
+        "number_theory",
+        "Modular arithmetic with exact big integers: modular power, inverse, square root and "
+        "discrete logarithm, primitive roots, multiplicative order, Legendre and Jacobi symbols, "
+        "Chinese remainder theorem (CRT).",
+        (
+            "mod_pow",
+            "mod_inv",
+            "sqrt_mod",
+            "discrete_log",
+            "primitive_root",
+            "multiplicative_order",
+            "legendre",
+            "jacobi",
+            "crt",
+        ),
+        fields=("n", "m", "k", "values", "moduli"),
+    ),
+    Drawer(
+        "number_integers",
+        "number_theory",
+        "Integer arithmetic with exact big integers: gcd, lcm, extended gcd (Bezout "
+        "coefficients), Diophantine equations, continued fractions, integer partitions, digits.",
+        ("gcd", "lcm", "gcd_ext", "diophantine", "continued_fraction", "partitions", "digits"),
+        fields=("n", "m", "k", "values", "expr", "variables", "limit"),
+    ),
+    Drawer("python_sandbox", "python_sandbox"),
+    Drawer("lean_check", "lean_check"),
+    Drawer("date_calc", "date_calc"),
+    Drawer(
+        "geom3d_transforms",
+        "geom3d_calc",
+        "3D vectors and transforms for CAD, CNC and robotics: vector operations, angle between "
+        "vectors, rotations (Euler, axis-angle), 4x4 homogeneous transforms, quaternions, "
+        "Denavit-Hartenberg forward kinematics, cylindrical and spherical coordinates.",
+        (
+            "vec_ops",
+            "angle_between",
+            "rotate_point",
+            "transform_4x4",
+            "quat_euler",
+            "dh_kinematics",
+            "coord_convert",
+        ),
+        fields=(
+            "v1",
+            "v2",
+            "angles_deg",
+            "axis",
+            "translation",
+            "quat",
+            "dh_table",
+            "coord_from",
+            "coord_to",
+        ),
+    ),
+    Drawer(
+        "geom3d_measure",
+        "geom3d_calc",
+        "3D measurement for CAD and CNC: distances point-plane and point-line, line-plane "
+        "intersection, intersections of lines, planes, spheres and cylinders, solid and "
+        "cross-section properties, point clouds (bounding box, centroid, convex hull), mesh and "
+        "composite part checks (volume, centroid, bounding box).",
+        (
+            "point_plane_distance",
+            "line_plane_intersect",
+            "point_line_distance",
+            "intersect",
+            "solid_properties",
+            "section_properties",
+            "mesh_properties",
+            "composite_properties",
+            "point_cloud",
+        ),
+        fields=("v1", "v2", "plane_point", "plane_normal", "params"),
+    ),
+    Drawer(
+        "geom3d_sketch",
+        "geom3d_calc",
+        "Geometry for 3D drawing: bolt holes on a pitch circle, 2D sketch profiles, circles "
+        "through 3 points, fillets, triangle solving, curves as point lists (helix, involute, "
+        "spline, parametric), CAD pick points on faces and edges, patterns.",
+        (
+            "pcd_holes",
+            "polygon_2d",
+            "circle_3pts",
+            "arc_fillet",
+            "triangle_solve",
+            "curve_points",
+            "feature_points",
+            "pattern",
+        ),
+        fields=("axis", "params"),
+    ),
+    Drawer(
+        "eng_structures",
+        "eng_calc",
+        "Structures: Hooke's law, beams, continuous beams (three moments), thin circular and "
+        "rectangular plates, pin-jointed 2D and 3D trusses with the direct stiffness method "
+        "(member forces and stresses, reactions, nodal displacements, strain energy, degree of "
+        "static indeterminacy), catenary cables (from span and length with level or unequal "
+        "supports, from sag, from horizontal tension), Euler buckling, torsion of non-circular "
+        "sections (circle, annulus, ellipse, equilateral triangle, rectangle, thin-walled open "
+        "and closed sections by Bredt), thin and thick pressure vessels.",
+        (
+            "hooke_elastic",
+            "beam_calc",
+            "continuous_beam",
+            "plate_bending",
+            "truss",
+            "cable_catenary",
+            "euler_buckling",
+            "torsion_section",
+            "pressure_vessel",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "eng_stress",
+        "eng_calc",
+        "Stress, strain and materials: Von Mises and Tresca criteria, strain transformation and "
+        "strain-gauge rosettes, stress concentration at holes (Kirsch, Inglis), thermal "
+        "stresses, fatigue, Hertz contact, interference (press and shrink) fits, properties of "
+        "common materials (steels, aluminium, titanium, copper, concrete, wood, PLA, ABS).",
+        (
+            "stress_criterion",
+            "strain_analysis",
+            "stress_concentration",
+            "thermal_stress",
+            "fatigue_life",
+            "contact_hertz",
+            "interference_fit",
+            "material_lookup",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "eng_machine_design",
+        "eng_calc",
+        "Machine elements: shafts in torsion and bending, bolted joints, fillet welds, helical "
+        "compression springs, spur gears, planetary gear trains (Willis relation, planet speed, "
+        "differential), rolling bearings (L10 life), journal bearings (Sommerfeld number, "
+        "Petroff friction torque and power loss), belt drives, CNC cutting.",
+        (
+            "shaft_torsion_bending",
+            "bolt_joint",
+            "weld_fillet",
+            "spring_helical",
+            "gear_spur",
+            "planetary_gear",
+            "bearing_life",
+            "journal_bearing",
+            "belt_drive",
+            "cnc_machining",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "eng_dynamics",
+        "eng_calc",
+        "Dynamics, mechanisms and control: kinematics and dynamics (projectile, uniform "
+        "acceleration, energy, rotation, Steiner), 1-DOF vibrations, control systems "
+        "(second-order systems, gain and phase margins, PID tuning), rolling without slipping, "
+        "friction in simple machines (inclined plane, leadscrew, rolling resistance), linkages "
+        "(Grashof condition and the eight-case classification of four-bar linkages, four-bar "
+        "position and velocity, slider-crank piston motion, quick-return time ratio), rotor "
+        "balancing (one and two planes, ISO grades), reference frames (Galilean frames, rotating "
+        "frames with Coriolis, centrifugal and Euler accelerations, Euler's equations of a rigid "
+        "body), Newtonian gravitation (two bodies, spheres, shells and rings, effective gravity, "
+        "Gauss's law, gravitomagnetism and Lense-Thirring precession, gravitational waves of a "
+        "circular binary).",
+        (
+            "kinematics_dynamics",
+            "vibration_1dof",
+            "control_system",
+            "rolling",
+            "friction",
+            "linkage",
+            "rotor_balance",
+            "reference_frames",
+            "gravitation",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "eng_fluids",
+        "eng_calc",
+        "Fluids: pipe flow (Reynolds number, friction factor, pressure drop), local losses at "
+        "sudden changes of section (Borda-Carnot), drag and lift, hydrostatics, pumps and "
+        "hydraulic cylinders, open channels (Manning), flow meters and weirs, compressible flow "
+        "(isentropic with the Mach angle, normal shock, choked).",
+        (
+            "fluid_pipe",
+            "local_loss",
+            "aero_hydro_force",
+            "hydrostatics",
+            "pump_system",
+            "open_channel",
+            "flow_meter",
+            "compressible_flow",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "eng_thermo",
+        "eng_calc",
+        "Thermodynamics: ideal gas states and processes, thermodynamic cycles (Carnot, Otto, "
+        "Diesel, Brayton), calorimetry, water and steam with IAPWS-IF97 (state from (p,T), "
+        "(p,x), (T,x), (p,h), (p,s), (p,v), (T,v); saturation tables; Rankine cycle with pump "
+        "and turbine efficiencies and reheat), psychrometrics of moist air (state, mixing of two "
+        "streams, heating and cooling coils with condensate, evaporative cooling), kinetic "
+        "theory of gases (molecular speeds, Maxwell-Boltzmann distribution, mean free path, "
+        "effusion, Graham's law, equipartition, Fick's first law), statistical mechanics (Gibbs "
+        "and Boltzmann entropy, partition functions, Fermi energy, Fermi-Dirac, Bose-Einstein "
+        "and Maxwell-Boltzmann occupation, Maxwell-Juttner gas).",
+        (
+            "ideal_gas",
+            "thermo_cycle",
+            "calorimetry",
+            "water_steam",
+            "psychrometrics",
+            "kinetic_theory",
+            "statistical_mechanics",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "eng_heat",
+        "eng_calc",
+        "Heat transfer: conduction through walls and cylinders, convection, radiation and LMTD, "
+        "heatsinks, convection coefficients from Nusselt correlations (flat plate, cylinder, "
+        "sphere, pipe flow with Gnielinski, Dittus-Boelter, Sieder-Tate; natural convection), "
+        "heat exchangers with the effectiveness-NTU method (parallel, counter, crossflow, phase "
+        "change; rating and sizing), straight fins (four tip conditions, fin and array "
+        "efficiency), lumped-capacitance transient with the Biot number check, radiation "
+        "exchange between gray diffuse surfaces (view factors, enclosures, radiation shields, "
+        "radiosity method).",
+        (
+            "heat_transfer",
+            "heatsink_thermal",
+            "convection_correlation",
+            "heat_exchanger_ntu",
+            "fin_heat_transfer",
+            "lumped_transient",
+            "radiation_exchange",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "eng_electrical",
+        "eng_calc",
+        "Electrical engineering and electromagnetism: AC/DC circuits (Ohm, resistors and "
+        "conductances, coupled inductors), RLC filters, practical electronics (LED resistor, "
+        "op-amp circuits, Wheatstone bridge, 555 timer, thermistors), electric machines "
+        "(transformer, DC, induction and synchronous motors), Clarke/Park transforms, "
+        "electrostatics (Coulomb's law, fields and potentials of charges, capacitance of plates, "
+        "cylinders, wires and spheres, capacitor combinations, electric dipole), magnetism "
+        "(fields of wires, loops, solenoids and toroids, forces on wires, Lorentz force and "
+        "cyclotron motion), inductance (solenoids, toroids, coaxial cables, wires, loops, "
+        "Wheeler coils), electromagnetic induction (Faraday flux change, rotating coil, moving "
+        "rod), magnetic dipoles (field, vector potential, moment of a loop, torque, energy, "
+        "Larmor precession), magnetic circuits (magnetomotive force, reluctance, Hopkinson's "
+        "law).",
+        (
+            "circuit_ac_dc",
+            "rlc_filter",
+            "electronics",
+            "electric_machine",
+            "foc_clarke_park",
+            "electrostatics",
+            "magnetism",
+            "inductance",
+            "electromagnetic_induction",
+            "magnetic_dipole",
+            "magnetic_circuit",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "eng_optics_waves",
+        "eng_calc",
+        "Optics, acoustics and waves: Snell's law, thin lens, decibels and sound levels, inverse "
+        "square law; geometric optics (thick lenses, mirrors, refracting surfaces, lens pairs); "
+        "wave optics (Malus, Brewster, Fresnel, slits, gratings, thin films, Rayleigh); waves "
+        "(AM, FM and PM modulation, damped waves, superposition, standing waves, beats, phase "
+        "and group velocity, KdV soliton); electromagnetic radiation (Poynting vector, plane-wave "
+        "fields, intensity, radiation pressure); astronomical photometry (luminosity distance, "
+        "magnitudes, distance modulus, colour indices, bolometric correction).",
+        (
+            "optics_acoustics",
+            "geometric_optics",
+            "wave_optics",
+            "waves",
+            "em_radiation",
+            "photometry",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "eng_modern_physics",
+        "eng_calc",
+        "CODATA physical constants, modern and nuclear physics: photon, photoelectric effect, "
+        "Compton, relativistic de Broglie wavelength, hydrogen-like atoms, blackbody, "
+        "uncertainty principle, Cherenkov radiation; special relativity (gamma, energy and "
+        "momentum, time dilation, length contraction, velocity addition, Doppler, Lorentz "
+        "transformation, mass-energy); nuclide data AME2020/NUBASE2020 (masses, binding energy, "
+        "half-lives, decay modes, nuclear radius, semi-empirical mass formula); radioactive "
+        "decay law, activity, parent-daughter chains; reaction and decay Q-values with "
+        "thresholds; nuclear scattering (Breit-Wigner, Rutherford, Mott).",
+        (
+            "physical_constant",
+            "modern_physics",
+            "special_relativity",
+            "nuclide_data",
+            "radioactive_decay",
+            "nuclear_reaction",
+            "nuclear_scattering",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "eng_chemistry",
+        "eng_calc",
+        "Chemistry: molar mass from a formula, balancing and stoichiometry, pH of strong and "
+        "weak acids and bases and buffers, dilution and molarity, ionic strength, Arrhenius and "
+        "integrated rate laws, Nernst equation, Faraday electrolysis, Gibbs energy and K, "
+        "electronegativity (Pauling and Mulliken).",
+        (
+            "molar_mass",
+            "reaction_stoich",
+            "acid_base",
+            "solution_prep",
+            "reaction_kinetics",
+            "electrochemistry",
+            "electronegativity",
+        ),
+        fields=("params",),
+    ),
+)
+
+_BY_NAME = {d.name: d for d in DRAWERS}
+
+
+def toolset() -> str:
+    """The set of tools that tools/list shows, from OCE_MATH_TOOLSET (default `drawers`)."""
+    value = os.environ.get(ENV, "").strip() or "drawers"
+    if value not in TOOLSETS:
+        raise ValueError(f"{ENV}={value!r}: use one of {', '.join(TOOLSETS)}")
+    return value
+
+
+def _eng_keys(ops: tuple[str, ...]) -> str:
+    from .tools import eng_calc  # noqa: F401  (fills OPS)
+    from .tools.eng_base import OPS
+
+    parts = [f"{op}: {', '.join(sorted(OPS[op][1]))}" for op in ops]
+    return " Keys of params by operation: " + "; ".join(parts) + "."
+
+
+def build(d: Drawer) -> dict[str, Any]:
+    """Schema of a drawer, from the schema of its parent tool."""
+    parent = schemas.get_tool(d.parent)
+    if not d.ops:
+        return json.loads(json.dumps(parent))
+    props: dict[str, Any] = parent["parameters"]["properties"]
+    keep = ["operation", *d.fields]
+    if "show_steps" in props:
+        keep.append("show_steps")
+    out_props: dict[str, Any] = {}
+    for key in props:
+        if key not in keep:
+            continue
+        spec = json.loads(json.dumps(props[key]))
+        if key == "operation":
+            spec["enum"] = list(d.ops)
+        out_props[key] = spec
+    description = d.description
+    if d.parent == "eng_calc":
+        out_props["params"]["description"] = (
+            'Inputs of the operation: a number in the SI unit, or [value, "unit"]. The keys of '
+            "every operation are in the tool description."
+        )
+        description += _ENG_INPUTS + _eng_keys(d.ops)
+    required = [r for r in parent["parameters"].get("required", []) if r in out_props]
+    params: dict[str, Any] = {"type": "object", "properties": out_props}
+    if required:
+        params["required"] = required
+    return {"name": d.name, "description": description, "parameters": params}
+
+
+def build_all() -> list[dict[str, Any]]:
+    return [build(d) for d in DRAWERS]
+
+
+def dumps(tools: list[dict[str, Any]]) -> str:
+    """Text of drawers.json: the same bytes every time for the same tools."""
+    return json.dumps(tools, ensure_ascii=False, indent=2) + "\n"
+
+
+@cache
+def _drawer_tools() -> tuple[dict[str, Any], ...]:
+    text = resources.files("oce_math_mcp").joinpath("drawers.json").read_text(encoding="utf-8")
+    return tuple(json.loads(text))
+
+
+def drawer_schema(name: str) -> dict[str, Any] | None:
+    for t in _drawer_tools():
+        if t["name"] == name:
+            return t
+    return None
+
+
+def listed_tools(which: str | None = None) -> list[dict[str, Any]]:
+    """The tools of tools/list: the drawers, or the 10 classic tools."""
+    which = which or toolset()
+    if which == "classic":
+        return schemas.load_tools()
+    return [json.loads(json.dumps(t)) for t in _drawer_tools()]
+
+
+def listed_names(which: str | None = None) -> list[str]:
+    return [t["name"] for t in listed_tools(which)]
+
+
+def dump(fmt: str = "mcp", which: str | None = None) -> str:
+    """Schemas of the listed tools for --dump-schemas: MCP or OpenAI function format."""
+    tools = listed_tools(which)
+    if fmt == "openai":
+        tools = [{"type": "function", "function": t} for t in tools]
+    elif fmt != "mcp":
+        raise ValueError("unknown format: use 'mcp' or 'openai'")
+    return json.dumps(tools, ensure_ascii=False, indent=2)
+
+
+def markdown_table() -> str:
+    """Table of the drawers for the spec (between the DRAWERS-START/END markers)."""
+    tools = build_all()
+    rows = [
+        "<!-- DRAWERS-START -->",
+        "| Tool | Computed by | Operations | Characters of the schema |",
+        "|---|---|---|---|",
+    ]
+    for d, t in zip(DRAWERS, tools, strict=True):
+        ops = ", ".join(f"`{op}`" for op in d.ops) if d.ops else "all"
+        size = len(json.dumps(t, ensure_ascii=False))
+        rows.append(f"| `{d.name}` | `{d.parent}` | {ops} | {size} |")
+    total = len(json.dumps(tools, ensure_ascii=False))
+    rows.append(f"| **{len(tools)} tools** | | | **{total}** |")
+    return "\n".join(rows) + "\n"
+
+
+def parent_of(name: str) -> str:
+    """Computation tool of a name: a drawer or one of the 10 tools. Unknown name: ToolError."""
+    d = _BY_NAME.get(name)
+    if d is not None:
+        return d.parent
+    if name in schemas.tool_names():
+        return name
+    raise ToolError(
+        "INVALID_ARGUMENT",
+        f"Unknown tool '{name}'. Available tools: {', '.join(listed_names())}.",
+        schemas.EXAMPLES["math_eval"],
+    )
+
+
+def homes(operation: str) -> list[str]:
+    """The drawers (or whole tools) that have an operation, in the order of DRAWERS."""
+    out: list[str] = []
+    for d in DRAWERS:
+        ops = d.ops or tuple(
+            schemas.get_tool(d.parent)["parameters"]["properties"]
+            .get("operation", {})
+            .get("enum", ())
+        )
+        if operation in ops:
+            out.append(d.name)
+    return out
+
+
+def example(name: str) -> str:
+    """A call of the drawer: the example of the parent when its operation is in the drawer."""
+    d = _BY_NAME.get(name)
+    base = schemas.EXAMPLES.get(name if d is None else d.parent, schemas.EXAMPLES["math_eval"])
+    if d is None or not d.ops or json.loads(base).get("operation") in d.ops:
+        return base
+    call: dict[str, Any] = {"operation": d.ops[0]}
+    if d.parent == "eng_calc":
+        call["params"] = {}
+    return json.dumps(call)
+
+
+def check(name: str, args: Any) -> None:
+    """Checks a call of a split drawer against its own schema (operation, fields, types).
+
+    An operation of another drawer gets the name of that drawer: the model learns where to go,
+    instead of a bare refusal (the closure messages of the earlier assistant's drawers).
+    """
+    d = _BY_NAME.get(name)
+    if d is None or not d.ops:
+        return
+    schema = drawer_schema(name) or build(d)
+    ex = example(name)
+    if isinstance(args, dict):
+        op = args.get("operation")
+        if isinstance(op, str) and op not in d.ops:
+            where = [h for h in homes(op) if h != name]
+            if where:
+                tools = " or ".join(f"'{w}'" for w in where)
+                raise ToolError(
+                    "INVALID_ARGUMENT",
+                    f"Operation '{op}' is not in tool '{name}': call tool {tools} with "
+                    f"operation '{op}'. Operations of '{name}': {', '.join(d.ops)}.",
+                    ex,
+                )
+    schemas.validate_schema(schema, args, ex)

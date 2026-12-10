@@ -93,8 +93,11 @@ def _coerce(value: Any, expected: str | list[str]) -> Any:
 
 def validate(name: str, args: Any) -> dict[str, Any]:
     """Checks the arguments against the schema and applies the default values."""
-    tool = get_tool(name)
-    example = EXAMPLES.get(name)
+    return validate_schema(get_tool(name), args, EXAMPLES.get(name))
+
+
+def validate_schema(tool: dict[str, Any], args: Any, example: str | None) -> dict[str, Any]:
+    """Checks the arguments against a tool schema (also a drawer, D122) and applies the defaults."""
     if args is None:
         args = {}
     if not isinstance(args, dict):

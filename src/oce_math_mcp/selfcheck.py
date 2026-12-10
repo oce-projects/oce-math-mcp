@@ -1,8 +1,9 @@
 """`--self-check`: proves that an installation works, as an MCP client sees it (D85).
 
 The server is started as a child process over stdio with the same Python, then the check runs initialize,
-tools/list and two tools/call with known answers (exact arithmetic, and an `eng_calc` operation that goes
-through the computing processes). The report is JSON; `ok` is true only if every check passes.
+tools/list and two tools/call with known answers (exact arithmetic, and an engineering operation that goes
+through the computing processes: drawer `eng_optics_waves`, or `eng_calc` with OCE_MATH_TOOLSET=classic,
+D122). The report is JSON; `ok` is true only if every check passes.
 """
 
 from __future__ import annotations
@@ -16,9 +17,9 @@ import time
 from typing import Any
 
 from . import __version__
-from .schemas import tool_names
+from .drawers import homes, listed_names
 
-EXPECTED_TOOLS: tuple[str, ...] = tuple(tool_names())
+EXPECTED_TOOLS: tuple[str, ...] = tuple(listed_names())
 TIMEOUT_S = 120.0
 _EXACT = "3802951800684688204490109616129/3"  # 2**100 + 1/3
 
@@ -91,13 +92,12 @@ async def _checks() -> tuple[str | None, int, list[dict[str, Any]]]:
             "operation": "geometric_optics",
             "params": {"mode": "mirror", "f": 0.1, "d_o": 0.3},
         }
-        body = _body(await session.call_tool("eng_calc", mirror))
+        eng = next(n for n in [*homes("geometric_optics"), "eng_calc"] if n in EXPECTED_TOOLS)
+        body = _body(await session.call_tool(eng, mirror))
         d_i = (body.get("result") or {}).get("d_i")
         good = body.get("ok") is True and isinstance(d_i, float) and abs(d_i - 0.15) <= 1e-12
         checks.append(
-            _check(
-                "eng_calc", good, f"mirror f = 0.1 m, d_o = 0.3 m: d_i = {d_i} m (0.15 expected)"
-            )
+            _check(eng, good, f"mirror f = 0.1 m, d_o = 0.3 m: d_i = {d_i} m (0.15 expected)")
         )
     return version, len(listed), checks
 

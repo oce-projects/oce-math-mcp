@@ -5,7 +5,7 @@
 
 ## Badges
 
-![Version](https://img.shields.io/badge/version-0.4.1-blue)
+![Version](https://img.shields.io/badge/version-0.5.0-blue)
 ![Python](https://img.shields.io/badge/python-3.12%2B-blue)
 ![Platform](https://img.shields.io/badge/platform-windows%20%7C%20linux-lightgrey)
 ![License](https://img.shields.io/badge/license-Apache--2.0-green)
@@ -20,9 +20,9 @@ Any AI with MCP access can use it, local or in the cloud: assistants such as Cla
 OpenAI Codex and Gemini CLI, and local models run through an MCP client. A model without an MCP client
 can use the same tools as function definitions (step 4).
 
-**Status: version 0.4.1 (in progress).** All 10 tools answer.
-The contract defines 208 operations and all 208 are implemented (for `eng_calc` a test compares
-the contract with the code).
+**Status: version 0.5.0 (in progress).** All 28 tools answer: the 10 computation tools, the 4
+largest split into drawers of at most 12 operations (decision D122). The contract defines 208
+operations and all 208 are implemented (for `eng_calc` a test compares the contract with the code).
 
 ## Why
 
@@ -33,42 +33,52 @@ training dataset that teaches a model to use the tools.
 
 ## Tools
 
+The server lists **28 tools**: the 10 computation tools, with the 4 largest split into drawers by
+subject (decision D122). No tool has more than 12 operations, and a drawer shows only the fields
+that its operations use, so a model reads a short menu and does not invent names. An operation
+asked of the wrong drawer gets the name of the right one. `OCE_MATH_TOOLSET=classic` lists the 10
+computation tools instead; every name of both sets can always be called.
+
 | Tool | What it does | Operations |
 |---|---|---|
 | `math_eval` | exact arithmetic (decimal, fraction, float), functions, statistics, Italian VAT and withholding tax, units, physical constants | expression |
-| `math_solve` | symbolic algebra and calculus with SymPy, with a check of the solutions | 39 |
-| `number_theory` | primes, factorisation, modular arithmetic, Diophantine equations | 26 |
+| `math_algebra` | equations, systems, inequalities, simplify, factor, partial fractions, polynomials, complex numbers, matrices | 10 |
+| `math_calculus` | derivatives, single and multiple integrals, limits, series, sums, function study | 8 |
+| `math_vector` | gradient, divergence, curl, Laplacian, Jacobian, Hessian, line and surface integrals, Lagrange multipliers, optimisation | 10 |
+| `math_ode_transforms` | ODEs, Laplace and inverse Laplace, Fourier and FFT, Riccati LQR, recurrences | 6 |
+| `math_physics` | thermodynamic relations, wavefunctions, Lagrangian mechanics, central forces, Born scattering | 5 |
 | `math_numeric` | arbitrary precision, numerical sums and integrals, optimisation, ODEs with events, function plots (SVG) | 11 |
 | `math_verify` | checks an answer: equivalence, substitution, derivatives, inequalities, units | 7 |
+| `number_primes` | primality, factorisation, divisors, totient, Mobius, primes | 10 |
+| `number_modular` | modular power, inverse, square root and logarithm, primitive roots, Legendre and Jacobi, CRT | 9 |
+| `number_integers` | gcd, lcm, Bezout, Diophantine equations, continued fractions, partitions, digits | 7 |
 | `python_sandbox` | short Python programs in a restricted interpreter (counting, brute force, sequences) | program |
 | `lean_check` | checks a proof in Lean 4 with Mathlib (60 s limit) | proof |
 | `date_calc` | Italian calendar `Europe/Rome`: age, holidays, working days, time zones | 12 |
-| `geom3d_calc` | vectors, rotations, quaternions, solids, CNC, 3D drawing calculations | 24 |
-| `eng_calc` | engineering formulas with SI units and the formula used | 89 |
+| `geom3d_transforms` | vectors, rotations, 4x4 transforms, quaternions, Denavit-Hartenberg, coordinates | 7 |
+| `geom3d_measure` | distances, intersections, solid, section, mesh and point-cloud properties | 9 |
+| `geom3d_sketch` | bolt circles, 2D profiles, fillets, triangles, curves, CAD pick points, patterns | 8 |
+| `eng_structures` | Hooke's law, beams, continuous beams, plates, trusses, cables, buckling, torsion, pressure vessels | 9 |
+| `eng_stress` | failure criteria, strain rosettes, stress concentration, thermal stress, fatigue, Hertz contact, fits, a material database with cited sources | 8 |
+| `eng_machine_design` | shafts, bolts, welds, springs, spur and planetary gears, bearings, belts, CNC cutting | 10 |
+| `eng_dynamics` | kinematics, vibrations, control, rolling, friction, linkages, rotor balancing, reference frames, gravitation | 9 |
+| `eng_fluids` | pipes, local losses, drag and lift, hydrostatics, pumps, open channels, flow meters, compressible flow | 8 |
+| `eng_thermo` | ideal gases, cycles, calorimetry, water and steam (IAPWS-IF97), psychrometrics, kinetic theory, statistical mechanics | 7 |
+| `eng_heat` | conduction, heatsinks, Nusselt correlations, e-NTU heat exchangers, fins, transients, radiation between surfaces | 7 |
+| `eng_electrical` | circuits, RLC filters, electronics, electric machines, Clarke/Park, electrostatics, magnetism, inductance, induction | 11 |
+| `eng_optics_waves` | optics and acoustics, geometric and wave optics, waves and modulation, electromagnetic radiation, photometry | 6 |
+| `eng_modern_physics` | CODATA 2022 constants, modern physics, special relativity, nuclide data (AME2020, NUBASE2020), decay, nuclear reactions and scattering | 7 |
+| `eng_chemistry` | molar mass, stoichiometry, pH, solutions, kinetics, electrochemistry, electronegativity | 7 |
 
-`eng_calc` covers: strength of materials, machine elements, fluids and heat transfer, circuits,
-control, optics and acoustics, hydrostatics, pumps, open channels, flow meters, compressible flow,
-ideal gases and cycles, calorimetry, fatigue, bolts, welds, a material database with cited
-sources, thermal stresses, Hertz contact, springs, interference fits, strain rosettes, CODATA 2022
-physical constants, chemistry (molar mass, stoichiometry, pH, solutions, kinetics,
-electrochemistry), nuclear physics (AME2020 and NUBASE2020 data), modern physics and special
-relativity, water and steam (IAPWS-IF97), psychrometrics, Nusselt correlations, e-NTU heat
-exchangers, fins, lumped transients, radiation between surfaces, electrostatics, magnetism and
-induction, linkages and epicyclic gear trains, catenaries, plain bearings, 2D and 3D trusses,
-torsion of non-circular sections, geometric optics (thick lenses, mirrors, refracting surfaces,
-lens pairs), wave optics (Malus, Brewster, Fresnel, slits, gratings, thin films, Rayleigh) and practical
-electronics (LED resistor, op-amp circuits, Wheatstone bridge, 555 timer, thermistors), friction in simple
-machines (inclined plane, leadscrew, rolling resistance) and electric machines (transformer, DC, induction
-and synchronous motors), thin plates (circular and rectangular) and continuous beams (theorem of three
-moments, with settlements and fixed ends) local losses at sudden changes of section (Borda-Carnot) and stress concentration at holes (Kirsch,
-Inglis) rotor balancing (one and two planes, ISO balance grades), rolling without slipping and the kinetic theory
-of gases (molecular speeds, Maxwell-Boltzmann distribution, mean free path, effusion, equipartition) and
-Newtonian gravitation (point masses, spheres and shells, rings, rotating bodies, Gauss's law) and the
-gravitomagnetism of a rotating body (Lense-Thirring precession) and the gravitational waves of a circular
-binary (power, orbital decay, time to coalescence, chirp mass).
+The 11 `eng_*` drawers are computed by `eng_calc`: inputs in SI units (or `[value, "unit"]`),
+results with units and the formula used. The description of each `eng_*` drawer lists the
+`params` keys of each of its operations. The drawers of `math_solve` (`math_algebra` to
+`math_physics`), `number_theory` (`number_*`) and `geom3d_calc` (`geom3d_*`) give the same results
+as their parent tool.
 
 The full contract (names, JSON schemas, examples) is in `docs/spec/SPEC_OCE_MATH_MCP_V3.md` and in
-`docs/spec/oce_math_mcp_tools.json`. Every response has 9 fixed fields: `ok`, `tool`,
+`docs/spec/oce_math_mcp_tools.json` (the 10 tools); the drawers are in
+`docs/spec/oce_math_mcp_drawers.json`. Every response has 9 fixed fields: `ok`, `tool`,
 `operation`, `result`, `units`, `formula_used`, `formatted`, `warnings`, `error`.
 
 ## Installation
@@ -133,19 +143,19 @@ calls with known answers. It prints a JSON report and exits with code 0 only if 
 ```json
 {
   "ok": true,
-  "server_version": "0.4.0",
+  "server_version": "0.5.0",
   "python": "3.13.13",
-  "tools": 10,
+  "tools": 28,
   "checks": [
     {
       "name": "initialize",
       "ok": true,
-      "detail": "oce-math-mcp 0.4.0"
+      "detail": "oce-math-mcp 0.5.0"
     },
     {
       "name": "tools/list",
       "ok": true,
-      "detail": "10 tools"
+      "detail": "28 tools"
     },
     {
       "name": "math_eval",
@@ -153,17 +163,17 @@ calls with known answers. It prints a JSON report and exits with code 0 only if 
       "detail": "2**100 + 1/3 = 3802951800684688204490109616129/3"
     },
     {
-      "name": "eng_calc",
+      "name": "eng_optics_waves",
       "ok": true,
       "detail": "mirror f = 0.1 m, d_o = 0.3 m: d_i = 0.15 m (0.15 expected)"
     }
   ],
-  "lean": "not installed (optional: --install-lean)",
-  "seconds": 4.41
+  "lean": "installed",
+  "seconds": 9.78
 }
 ```
 
-`lean` is information only: without Lean the other 9 tools work and the check still passes.
+`lean` is information only: without Lean the other tools work and the check still passes.
 
 ### 4. Register the server in your MCP client
 
@@ -261,7 +271,7 @@ The HTTP transport has no authentication. Keep the default host `127.0.0.1`; do 
 | `--pool-size N` | computing processes (default: `OCE_MATH_POOL_SIZE`, otherwise CPU-1, at most 4) |
 | `--no-pool` | compute in the server process, for tests only: the timeout cannot stop the computation |
 | `--self-check` | start the server over stdio, run 4 checks and print a JSON report (exit code 0 only if all pass) |
-| `--dump-schemas --format mcp\|openai` | print the schemas of the 10 tools and exit |
+| `--dump-schemas --format mcp\|openai` | print the schemas of the listed tools (the drawers, or the 10 tools with `OCE_MATH_TOOLSET=classic`) and exit |
 | `--benchmark` | measure start, latency and restart of the computing processes (JSON result) |
 | `--benchmark-md FILE` | with `--benchmark`: also write the Markdown table (for example `docs/BENCHMARK.md`) |
 | `--tir-replay FILE...` | run the code of TIR files (`.jsonl` or `.parquet`) in `python_sandbox` and compare it with the recorded outputs (decision D13). Formats: tool calls, NuminaMath-TIR, OpenMathReasoning. Uses the process pool (real timeout) unless `--no-pool`; `.parquet` needs `uv run --with pyarrow` |
@@ -273,6 +283,7 @@ The HTTP transport has no authentication. Keep the default host `127.0.0.1`; do 
 | Environment variable | Effect |
 |---|---|
 | `OCE_MATH_POOL_SIZE` | number of computing processes |
+| `OCE_MATH_TOOLSET` | `drawers` (default): list the 28 drawers; `classic`: list the 10 computation tools (decision D122) |
 | `OCE_MATH_ELAN_HOME` | elan folder (default `.lean-tools/elan` in the repo) |
 | `OCE_MATH_LEAN_PROJECT` | Lean project with Mathlib (default `lean/` in the repo) |
 | `OCE_MATH_LEAN_REPL` | `0`: no Lean REPL, every check runs `lake env lean`; `warm`: load Mathlib into the REPL when the server starts; unset: at the first check (decision D103) |
@@ -365,7 +376,7 @@ one scans the repo for personal data before publication.
 
 ## Documents
 
-- `docs/spec/SPEC_OCE_MATH_MCP_V3.md`: contract of the 10 tools
+- `docs/spec/SPEC_OCE_MATH_MCP_V3.md`: contract of the 10 tools and table of the 28 drawers
 - `docs/DECISIONS.md`: decision log (the D numbers quoted in the code)
 - `docs/BENCHMARK.md`: measured times
 - `CHANGELOG.md`: version history

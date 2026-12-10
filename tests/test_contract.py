@@ -67,7 +67,8 @@ def test_dump_schemas_openai_format() -> None:
     assert out[0]["function"]["parameters"] == schemas.load_tools()[0]["parameters"]
 
 
-def test_server_lists_exact_schemas() -> None:
+def test_server_lists_exact_schemas(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("OCE_MATH_TOOLSET", "classic")  # the drawers: tests/test_drawers_d122.py
     server = build_server(pool=None)
     tools = anyio.run(server.list_tools)
     assert [t.name for t in tools] == NAMES

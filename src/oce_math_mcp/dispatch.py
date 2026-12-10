@@ -6,7 +6,7 @@ import logging
 from collections.abc import Callable
 from typing import Any
 
-from . import schemas
+from . import drawers, schemas
 from .envelope import Ctx, build_error, build_ok
 from .errors import ToolError
 
@@ -76,14 +76,21 @@ def _generic_steps(
 
 
 def run_tool(name: str, args: dict[str, Any] | None) -> dict[str, Any]:
-    """Runs the tool and always returns the 9-field response (never exceptions)."""
+    """Runs the tool and always returns the 9-field response (never exceptions).
+
+    `name` is a drawer or one of the 10 tools (D122): a drawer checks the call against its own
+    schema, then its parent tool computes; the response carries the name that was called.
+    """
     operation = args.get("operation") if isinstance(args, dict) else None
     op_str = operation if isinstance(operation, str) else None
     ctx = Ctx()
     try:
-        clean = schemas.validate(name, args)
+        parent = drawers.parent_of(name)
+        if parent != name:
+            drawers.check(name, args)
+        clean = schemas.validate(parent, args)
         ctx.show_steps = bool(clean.get("show_steps", False))
-        result = handlers()[name](clean, ctx)
+        result = handlers()[parent](clean, ctx)
         if ctx.show_steps and not ctx.steps:
             _generic_steps(ctx, op_str, clean, result)
         return build_ok(name, op_str, result, ctx)

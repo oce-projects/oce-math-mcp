@@ -1,0 +1,1556 @@
+[
+  {
+    "name": "math_eval",
+    "description": "Exact arithmetic and scalar functions: Decimal/Fraction/float modes, logs, roots, trig in rad and deg, hyperbolic, combinatorics, statistics and distributions, Italian finance (VAT, withholding, loans, NPV, IRR, DCF), unit conversion, CODATA physical constants via const(\"h\").",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "expr": {
+          "type": "string"
+        },
+        "variables": {
+          "type": "object"
+        },
+        "exact_mode": {
+          "type": "string",
+          "enum": [
+            "float",
+            "decimal",
+            "fraction"
+          ],
+          "default": "decimal"
+        },
+        "precision": {
+          "type": "integer",
+          "default": 6,
+          "minimum": 0,
+          "maximum": 30
+        },
+        "show_steps": {
+          "type": "boolean",
+          "default": false,
+          "description": "Add numbered steps to result.steps."
+        }
+      },
+      "required": [
+        "expr"
+      ]
+    }
+  },
+  {
+    "name": "math_algebra",
+    "description": "Symbolic algebra with SymPy: equations, systems of equations, inequalities, simplify, factor, expand, partial fractions, polynomials, complex numbers, linear algebra with matrices. Results are self-verified.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "solve",
+            "solve_system",
+            "inequality",
+            "simplify",
+            "factor",
+            "expand",
+            "partial_fractions",
+            "polynomial",
+            "complex_ops",
+            "matrix"
+          ]
+        },
+        "expr": {
+          "type": "string",
+          "description": "Scalar expression, equation with '=', or ';'-separated equations/vector components."
+        },
+        "variables": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Variables of expr; for lagrangian the generalized coordinates, functions of t, with x' for dx/dt in expr (e.g. [\"x\", \"theta\"])."
+        },
+        "matrix_a": {
+          "type": "array"
+        },
+        "matrix_b": {
+          "type": "array"
+        },
+        "matrix_op": {
+          "type": "string",
+          "enum": [
+            "det",
+            "inv",
+            "pinv",
+            "cofactor",
+            "projection",
+            "norm_p",
+            "transpose",
+            "rank",
+            "rref",
+            "lu",
+            "qr",
+            "svd",
+            "cholesky",
+            "eigenvals",
+            "eigenvects",
+            "solve",
+            "multiply"
+          ]
+        },
+        "poly_op": {
+          "type": "string",
+          "enum": [
+            "roots",
+            "nroots",
+            "factor_list",
+            "discriminant",
+            "resultant",
+            "gcd",
+            "vieta",
+            "coeffs",
+            "degree"
+          ],
+          "default": "roots",
+          "description": "Sub-operation for polynomial."
+        },
+        "domain": {
+          "type": "string",
+          "enum": [
+            "real",
+            "complex",
+            "positive",
+            "integer"
+          ],
+          "default": "real",
+          "description": "Domain of the unknowns for solve; for lagrangian the constants are real (default) or positive (masses, lengths, c: simpler square roots)."
+        },
+        "show_steps": {
+          "type": "boolean",
+          "default": false,
+          "description": "Add numbered steps to result.steps."
+        }
+      },
+      "required": [
+        "operation"
+      ]
+    }
+  },
+  {
+    "name": "math_calculus",
+    "description": "Symbolic calculus with SymPy: derivatives and partial derivatives, integrals (single and multiple), limits, series, sums, function study. Results are self-verified.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "diff",
+            "partial_diff",
+            "integrate",
+            "multi_integrate",
+            "limit",
+            "series",
+            "summation",
+            "function_study"
+          ]
+        },
+        "expr": {
+          "type": "string",
+          "description": "Scalar expression, equation with '=', or ';'-separated equations/vector components."
+        },
+        "variables": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Variables of expr; for lagrangian the generalized coordinates, functions of t, with x' for dx/dt in expr (e.g. [\"x\", \"theta\"])."
+        },
+        "order": {
+          "type": "integer",
+          "default": 1
+        },
+        "bounds": {
+          "type": "array",
+          "description": "[a, b] for integrate/summation, [point, dir] for limit, [x0] for series, [[x,a,b],[y,c,d],...] for multi_integrate/surface_integral, [t0, t1] for numeric ode, [t1, t2] for the action of lagrangian."
+        },
+        "coords": {
+          "type": "string",
+          "enum": [
+            "cartesian",
+            "polar",
+            "cylindrical",
+            "spherical"
+          ],
+          "default": "cartesian",
+          "description": "Coordinate system for multi_integrate (Jacobian added automatically)."
+        },
+        "show_steps": {
+          "type": "boolean",
+          "default": false,
+          "description": "Add numbered steps to result.steps."
+        }
+      },
+      "required": [
+        "operation"
+      ]
+    }
+  },
+  {
+    "name": "math_vector",
+    "description": "Vector calculus and optimization with SymPy: gradient, divergence, curl, Laplacian, Jacobian, Hessian, line and surface integrals, Lagrange multipliers (inequalities with KKT), numerical optimization. Results are self-verified.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "gradient",
+            "divergence",
+            "curl",
+            "laplacian",
+            "jacobian",
+            "hessian",
+            "line_integral",
+            "surface_integral",
+            "lagrange_optimize",
+            "optimize_num"
+          ]
+        },
+        "expr": {
+          "type": "string",
+          "description": "Scalar expression, equation with '=', or ';'-separated equations/vector components."
+        },
+        "vector_field": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "3D/nD vector field [Fx, Fy, Fz] for divergence/curl/jacobian/line_integral/surface_integral."
+        },
+        "constraints": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Equality/inequality constraints for lagrange_optimize / optimize_num."
+        },
+        "variables": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Variables of expr; for lagrangian the generalized coordinates, functions of t, with x' for dx/dt in expr (e.g. [\"x\", \"theta\"])."
+        },
+        "bounds": {
+          "type": "array",
+          "description": "[a, b] for integrate/summation, [point, dir] for limit, [x0] for series, [[x,a,b],[y,c,d],...] for multi_integrate/surface_integral, [t0, t1] for numeric ode, [t1, t2] for the action of lagrangian."
+        },
+        "numeric_samples": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "description": "Signal array for fourier_fft, initial guess for optimize_num."
+        },
+        "show_steps": {
+          "type": "boolean",
+          "default": false,
+          "description": "Add numbered steps to result.steps."
+        }
+      },
+      "required": [
+        "operation"
+      ]
+    }
+  },
+  {
+    "name": "math_ode_transforms",
+    "description": "Differential equations and transforms with SymPy and SciPy: ODE, Laplace and inverse Laplace transforms, Fourier and FFT, Riccati LQR, recurrences. Results are self-verified.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "ode",
+            "laplace",
+            "inv_laplace",
+            "fourier_fft",
+            "riccati_lqr",
+            "recurrence"
+          ]
+        },
+        "expr": {
+          "type": "string",
+          "description": "Scalar expression, equation with '=', or ';'-separated equations/vector components."
+        },
+        "variables": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Variables of expr; for lagrangian the generalized coordinates, functions of t, with x' for dx/dt in expr (e.g. [\"x\", \"theta\"])."
+        },
+        "order": {
+          "type": "integer",
+          "default": 1
+        },
+        "bounds": {
+          "type": "array",
+          "description": "[a, b] for integrate/summation, [point, dir] for limit, [x0] for series, [[x,a,b],[y,c,d],...] for multi_integrate/surface_integral, [t0, t1] for numeric ode, [t1, t2] for the action of lagrangian."
+        },
+        "ics": {
+          "type": "object",
+          "description": "Initial conditions for ODE e.g. {'y(0)': 1, \"y'(0)\": 0} or recurrence e.g. {'a(0)': 0, 'a(1)': 1}, or u = 1/r for central_force e.g. {'u(0)': 0.5, \"u'(0)\": 0}."
+        },
+        "matrix_a": {
+          "type": "array"
+        },
+        "matrix_b": {
+          "type": "array"
+        },
+        "matrix_q": {
+          "type": "array",
+          "description": "State weight Q for riccati_lqr."
+        },
+        "matrix_r": {
+          "type": "array",
+          "description": "Control weight R for riccati_lqr."
+        },
+        "time": {
+          "type": "string",
+          "enum": [
+            "continuous",
+            "discrete"
+          ],
+          "default": "continuous",
+          "description": "CARE or DARE for riccati_lqr."
+        },
+        "numeric_samples": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "description": "Signal array for fourier_fft, initial guess for optimize_num."
+        },
+        "show_steps": {
+          "type": "boolean",
+          "default": false,
+          "description": "Add numbered steps to result.steps."
+        }
+      },
+      "required": [
+        "operation"
+      ]
+    }
+  },
+  {
+    "name": "math_physics",
+    "description": "Symbolic physics with SymPy: thermodynamic potentials and Maxwell relations from U, H, A, G, S, Omega or an equation of state, with the Joule-Thomson coefficient and, with N, the chemical potential; quantum wavefunctions (probability density and current, probability of a region, momentum space, Schroedinger check); Lagrangian mechanics (Euler-Lagrange equations, generalized momenta, Hamiltonian and Hamilton's equations, action along a path); central-force orbits with the Binet equation (force law from an orbit, orbit from a force law); the first Born approximation of scattering by a central potential V(r) (amplitude and cross section in q or theta, a Coulomb tail regularized; numbers for any V(r), Woods-Saxon too, with at). Results are self-verified.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "thermo_relations",
+            "wavefunction",
+            "lagrangian",
+            "central_force",
+            "born_scattering"
+          ]
+        },
+        "expr": {
+          "type": "string",
+          "description": "Scalar expression, equation with '=', or ';'-separated equations/vector components."
+        },
+        "variables": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Variables of expr; for lagrangian the generalized coordinates, functions of t, with x' for dx/dt in expr (e.g. [\"x\", \"theta\"])."
+        },
+        "bounds": {
+          "type": "array",
+          "description": "[a, b] for integrate/summation, [point, dir] for limit, [x0] for series, [[x,a,b],[y,c,d],...] for multi_integrate/surface_integral, [t0, t1] for numeric ode, [t1, t2] for the action of lagrangian."
+        },
+        "ics": {
+          "type": "object",
+          "description": "Initial conditions for ODE e.g. {'y(0)': 1, \"y'(0)\": 0} or recurrence e.g. {'a(0)': 0, 'a(1)': 1}, or u = 1/r for central_force e.g. {'u(0)': 0.5, \"u'(0)\": 0}."
+        },
+        "potential": {
+          "type": "string",
+          "enum": [
+            "U",
+            "H",
+            "A",
+            "G",
+            "S",
+            "Omega",
+            "eos"
+          ],
+          "description": "For thermo_relations: what expr is. U(S, V), H(S, p), A(T, V), G(T, p), S(U, V, N), the grand potential Omega(T, V, mu), or eos = an equation of state p(V, T). N (amount) is optional in U, H, A, G and gives mu. Other names in expr are constants."
+        },
+        "potential_energy": {
+          "type": "string",
+          "description": "For born_scattering: the central potential V(r), r the distance, every other name a positive constant (q, k, theta, mu, hbar are names of the result), e.g. \"-V0*exp(-r/a)/r\"; a Coulomb tail L/r is regularized with exp(-epsilon*r). For lagrangian: V(q, q', t), with kinetic_energy (L = T - V). For wavefunction: V of the space variables (and t); gives result.schrodinger (energy of an eigenstate, or the residual of the time-dependent equation when expr has t)."
+        },
+        "momentum_space": {
+          "type": "boolean",
+          "default": false,
+          "description": "For wavefunction: add the momentum-space wavefunction Phi(p_x, ...)."
+        },
+        "masses": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "For wavefunction: one mass for each space variable, expressions of positive constants (e.g. [\"m1\", \"m1\", \"m1\", \"m2\", \"m2\", \"m2\"] for two particles in 3D); without it every variable has the mass m."
+        },
+        "kinetic_energy": {
+          "type": "string",
+          "description": "For lagrangian, instead of expr: the kinetic energy T(q, q', t), e.g. \"m*(r'**2 + r**2*phi'**2)/2\"; L = T - potential_energy."
+        },
+        "path": {
+          "type": "object",
+          "description": "For lagrangian: a path {coordinate: expression of t}, e.g. {\"x\": \"A*cos(w*t)\"}, with bounds [t1, t2]: gives result.action (S = integral of L dt and whether the path is stationary)."
+        },
+        "orbit": {
+          "type": "string",
+          "description": "For central_force: the orbit r(theta), e.g. \"p/(1 + e*cos(theta))\"; gives the force law F(r). mu is the (reduced) mass, l the angular momentum, other names positive constants."
+        },
+        "force": {
+          "type": "string",
+          "description": "For central_force: the force F(r), negative = attractive, e.g. \"-k/r**2\"; gives the orbit r(theta) from the Binet equation u'' + u = -mu F/(l^2 u^2), u = 1/r, when it is linear in u."
+        },
+        "at": {
+          "type": "object",
+          "description": "For thermo_relations: numbers for the symbols, e.g. {\"T\": 300, \"V\": 0.0224, \"n\": 1, \"R\": 8.314462618}; adds result.values. For born_scattering: numbers > 0 for every constant of V, mu, hbar and q (or k and theta in radians), e.g. {\"V0\": 50, \"a\": 1.2, \"mu\": 1, \"hbar\": 1, \"q\": 0.8}: gives result.values (q, f, dsigma_dOmega) from the numerical integral, without the closed form."
+        },
+        "domain": {
+          "type": "string",
+          "enum": [
+            "real",
+            "complex",
+            "positive",
+            "integer"
+          ],
+          "default": "real",
+          "description": "Domain of the unknowns for solve; for lagrangian the constants are real (default) or positive (masses, lengths, c: simpler square roots)."
+        },
+        "show_steps": {
+          "type": "boolean",
+          "default": false,
+          "description": "Add numbered steps to result.steps."
+        }
+      },
+      "required": [
+        "operation"
+      ]
+    }
+  },
+  {
+    "name": "math_numeric",
+    "description": "Numerical math with mpmath, SciPy and NumPy: arbitrary precision evaluation (up to 1000 digits), infinite sums, numerical integrals, roots, constrained and global optimization, linear and integer programming, ODE initial value problems with events (stop when an expression reaches zero), polynomial roots, closed-form identification of constants, curve fitting, function plots as SVG with a table of points and the breaks found (jumps, asymptotes, holes, domain edges).",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "evalf",
+            "nsum",
+            "quad",
+            "root",
+            "minimize",
+            "linprog",
+            "ode_ivp",
+            "polyroots",
+            "identify",
+            "curve_fit",
+            "plot"
+          ]
+        },
+        "expr": {
+          "type": "string",
+          "description": "Expression, equation with '=', ';'-separated equations, ';'-separated ODE right-hand sides, or for plot up to 5 ';'-separated functions of one variable ('y = ...' allowed)."
+        },
+        "variables": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "bounds": {
+          "type": "array",
+          "description": "[a, b] or [[x,a,b],...] for quad/nsum, [lo, hi] bracket for root, [[lo, hi], ...] per variable for minimize/linprog, [t0, t1] for ode_ivp, finite [a, b] x range for plot."
+        },
+        "y_bounds": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "plot: [low, high] of the y window; chosen from the values when missing."
+        },
+        "x0": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "description": "Initial guess, or initial state for ode_ivp."
+        },
+        "constraints": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Constraints like 'x + y <= 4' or 'x*y = 1'."
+        },
+        "digits": {
+          "type": "integer",
+          "default": 15,
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "method": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "SLSQP",
+            "trust-constr",
+            "Nelder-Mead",
+            "Powell",
+            "BFGS",
+            "L-BFGS-B",
+            "differential_evolution",
+            "brentq",
+            "hybr",
+            "RK45",
+            "DOP853",
+            "Radau",
+            "BDF",
+            "LSODA"
+          ],
+          "default": "auto"
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "minimize",
+            "maximize"
+          ],
+          "default": "minimize"
+        },
+        "integer": {
+          "type": "boolean",
+          "default": false,
+          "description": "linprog: all variables integer (MILP)."
+        },
+        "data_x": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "data_y": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "samples": {
+          "type": "integer",
+          "default": 11,
+          "minimum": 2,
+          "maximum": 1001,
+          "description": "Output points for ode_ivp; rows of the table for plot."
+        },
+        "events": {
+          "type": "array",
+          "maxItems": 10,
+          "items": {
+            "type": "object",
+            "properties": {
+              "expr": {
+                "type": "string"
+              },
+              "direction": {
+                "type": "string",
+                "enum": [
+                  "both",
+                  "rising",
+                  "falling"
+                ],
+                "default": "both"
+              },
+              "terminal": {
+                "type": "boolean",
+                "default": true
+              }
+            },
+            "required": [
+              "expr"
+            ]
+          },
+          "description": "ode_ivp only: zero crossings of expressions in the variables. A terminal event stops the integration; a zero exactly at t0 does not count. Example: [{\"expr\": \"y\", \"direction\": \"falling\"}] stops when y comes down to 0."
+        }
+      },
+      "required": [
+        "operation"
+      ]
+    }
+  },
+  {
+    "name": "math_verify",
+    "description": "Check an answer before giving it: symbolic and random-point equivalence of two expressions, substitution of a solution into equations, derivative and antiderivative checks, numeric comparison with tolerance, counterexample search for inequalities, dimensional check of a formula with units (check_units).",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "equivalent",
+            "check_solution",
+            "check_derivative",
+            "check_antiderivative",
+            "check_numeric",
+            "check_inequality",
+            "check_units"
+          ]
+        },
+        "expr": {
+          "type": "string",
+          "description": "Expression, ';'-separated equations, or inequality to check."
+        },
+        "expected": {
+          "type": "string",
+          "description": "Claimed result to compare with; for check_units the expected unit of the expression, e.g. \"N\"."
+        },
+        "variables": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "solution": {
+          "type": "object",
+          "description": "Claimed solution: values e.g. {'x': '2', 'y': '-1/3'}, or functions for a differential equation written with diff(), e.g. {'y': 'exp(x)'} for diff(y, x) - y = 0."
+        },
+        "tolerance": {
+          "type": "number",
+          "default": 1e-09
+        },
+        "samples": {
+          "type": "integer",
+          "default": 64,
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "domain": {
+          "type": "string",
+          "enum": [
+            "real",
+            "complex",
+            "positive",
+            "integer"
+          ],
+          "default": "real"
+        },
+        "units": {
+          "type": "object",
+          "description": "check_units: unit of each variable, e.g. {\"F\": \"N\", \"rho\": \"kg/m^3\", \"v\": \"m/s\", \"Cd\": \"1\"}; SI prefixes allowed (kN, MPa, mA); degC for Celsius, \"C\" is the coulomb."
+        }
+      },
+      "required": [
+        "operation",
+        "expr"
+      ]
+    }
+  },
+  {
+    "name": "number_primes",
+    "description": "Primes and factorization with exact big integers: primality, factorization, divisors, Euler totient, Mobius function, next, previous and n-th prime, prime counting pi(n), primes in a range.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "is_prime",
+            "factorint",
+            "divisors",
+            "totient",
+            "mobius",
+            "next_prime",
+            "prev_prime",
+            "nth_prime",
+            "prime_pi",
+            "primerange"
+          ]
+        },
+        "n": {
+          "type": [
+            "integer",
+            "string"
+          ],
+          "description": "Main integer (decimal string allowed for big numbers)."
+        },
+        "m": {
+          "type": [
+            "integer",
+            "string"
+          ],
+          "description": "Second integer or modulus."
+        },
+        "limit": {
+          "type": "integer",
+          "default": 1000,
+          "minimum": 1,
+          "maximum": 10000,
+          "description": "Max listed items."
+        },
+        "show_steps": {
+          "type": "boolean",
+          "default": false,
+          "description": "Add numbered steps to result.steps."
+        }
+      },
+      "required": [
+        "operation"
+      ]
+    }
+  },
+  {
+    "name": "number_modular",
+    "description": "Modular arithmetic with exact big integers: modular power, inverse, square root and discrete logarithm, primitive roots, multiplicative order, Legendre and Jacobi symbols, Chinese remainder theorem (CRT).",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "mod_pow",
+            "mod_inv",
+            "sqrt_mod",
+            "discrete_log",
+            "primitive_root",
+            "multiplicative_order",
+            "legendre",
+            "jacobi",
+            "crt"
+          ]
+        },
+        "n": {
+          "type": [
+            "integer",
+            "string"
+          ],
+          "description": "Main integer (decimal string allowed for big numbers)."
+        },
+        "m": {
+          "type": [
+            "integer",
+            "string"
+          ],
+          "description": "Second integer or modulus."
+        },
+        "k": {
+          "type": [
+            "integer",
+            "string"
+          ],
+          "description": "Exponent, index or base."
+        },
+        "values": {
+          "type": "array",
+          "items": {
+            "type": [
+              "integer",
+              "string"
+            ]
+          },
+          "description": "Integers for gcd/lcm, residues for crt."
+        },
+        "moduli": {
+          "type": "array",
+          "items": {
+            "type": [
+              "integer",
+              "string"
+            ]
+          },
+          "description": "Moduli for crt."
+        },
+        "show_steps": {
+          "type": "boolean",
+          "default": false,
+          "description": "Add numbered steps to result.steps."
+        }
+      },
+      "required": [
+        "operation"
+      ]
+    }
+  },
+  {
+    "name": "number_integers",
+    "description": "Integer arithmetic with exact big integers: gcd, lcm, extended gcd (Bezout coefficients), Diophantine equations, continued fractions, integer partitions, digits.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "gcd",
+            "lcm",
+            "gcd_ext",
+            "diophantine",
+            "continued_fraction",
+            "partitions",
+            "digits"
+          ]
+        },
+        "n": {
+          "type": [
+            "integer",
+            "string"
+          ],
+          "description": "Main integer (decimal string allowed for big numbers)."
+        },
+        "m": {
+          "type": [
+            "integer",
+            "string"
+          ],
+          "description": "Second integer or modulus."
+        },
+        "k": {
+          "type": [
+            "integer",
+            "string"
+          ],
+          "description": "Exponent, index or base."
+        },
+        "values": {
+          "type": "array",
+          "items": {
+            "type": [
+              "integer",
+              "string"
+            ]
+          },
+          "description": "Integers for gcd/lcm, residues for crt."
+        },
+        "expr": {
+          "type": "string",
+          "description": "Equation for diophantine; number for continued_fraction (e.g. 'sqrt(7)', '415/93')."
+        },
+        "variables": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "limit": {
+          "type": "integer",
+          "default": 1000,
+          "minimum": 1,
+          "maximum": 10000,
+          "description": "Max listed items."
+        },
+        "show_steps": {
+          "type": "boolean",
+          "default": false,
+          "description": "Add numbered steps to result.steps."
+        }
+      },
+      "required": [
+        "operation"
+      ]
+    }
+  },
+  {
+    "name": "python_sandbox",
+    "description": "Run a short Python program in a restricted interpreter for problems no other tool covers (counting, brute force, sequences, multi-step computations). Allowed imports: math, cmath, fractions, decimal, itertools, functools, collections, statistics, random, heapq, bisect, sympy, numpy, scipy, mpmath. No files, no network, 5 s limit. Returns printed output and the value of the last expression.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "Python source, max 8000 characters. Use print() or end with an expression."
+        }
+      },
+      "required": [
+        "code"
+      ]
+    }
+  },
+  {
+    "name": "lean_check",
+    "description": "Check a formal proof in Lean 4 with Mathlib. Returns whether it compiles without errors, without sorry and with only the standard axioms, with Lean messages. Code that runs programs (#eval, run_cmd, elab, macro), new axioms and native_decide are rejected. 60 s limit.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "Lean 4 source, max 20000 characters. 'import Mathlib' is added if no import is present."
+        },
+        "allow_sorry": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "required": [
+        "code"
+      ]
+    }
+  },
+  {
+    "name": "date_calc",
+    "description": "Dates and times in the Italian calendar (Europe/Rome): exact age (also in months and weeks), weekday, differences (days, business days, real elapsed hours across DST) and additions, relative dates, events with DST offsets and reminders, recurring events, time zone conversion, invoice due dates (DFFM), month calendar, Italian national holidays including Easter and Easter Monday.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "now",
+            "age",
+            "weekday",
+            "diff",
+            "add",
+            "resolve_relative",
+            "event_schedule",
+            "invoice_due",
+            "month_calendar",
+            "holidays",
+            "recurring",
+            "convert_tz"
+          ]
+        },
+        "date": {
+          "type": "string"
+        },
+        "birth_date": {
+          "type": "string"
+        },
+        "ref_date": {
+          "type": "string"
+        },
+        "end_date": {
+          "type": "string"
+        },
+        "years": {
+          "type": "integer",
+          "default": 0
+        },
+        "months": {
+          "type": "integer",
+          "default": 0
+        },
+        "weeks": {
+          "type": "integer",
+          "default": 0
+        },
+        "days": {
+          "type": "integer",
+          "default": 0
+        },
+        "hours": {
+          "type": "integer",
+          "default": 0
+        },
+        "minutes": {
+          "type": "integer",
+          "default": 0
+        },
+        "business_days": {
+          "type": "boolean",
+          "default": false
+        },
+        "target_weekday": {
+          "type": "string",
+          "enum": [
+            "monday",
+            "tuesday",
+            "wednesday",
+            "thursday",
+            "friday",
+            "saturday",
+            "sunday"
+          ]
+        },
+        "which": {
+          "type": "string",
+          "enum": [
+            "next",
+            "previous",
+            "this_week",
+            "next_week",
+            "nth_next"
+          ],
+          "default": "next"
+        },
+        "nth": {
+          "type": "integer",
+          "default": 1
+        },
+        "duration_minutes": {
+          "type": "integer",
+          "default": 60
+        },
+        "reminders_before": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "dffm_days": {
+          "type": "integer"
+        },
+        "timezone": {
+          "type": "string",
+          "default": "Europe/Rome"
+        },
+        "to_timezone": {
+          "type": "string",
+          "description": "Target IANA zone for convert_tz, e.g. 'America/New_York'."
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000,
+          "description": "Number of occurrences for recurring."
+        },
+        "month_week": {
+          "type": "integer",
+          "enum": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            -1
+          ],
+          "description": "recurring monthly by weekday: 1 = first, -1 = last target_weekday of the month."
+        }
+      },
+      "required": [
+        "operation"
+      ]
+    }
+  },
+  {
+    "name": "geom3d_transforms",
+    "description": "3D vectors and transforms for CAD, CNC and robotics: vector operations, angle between vectors, rotations (Euler, axis-angle), 4x4 homogeneous transforms, quaternions, Denavit-Hartenberg forward kinematics, cylindrical and spherical coordinates.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "vec_ops",
+            "angle_between",
+            "rotate_point",
+            "transform_4x4",
+            "quat_euler",
+            "dh_kinematics",
+            "coord_convert"
+          ]
+        },
+        "v1": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "v2": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "angles_deg": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "axis": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "translation": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "quat": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "dh_table": {
+          "type": "array",
+          "description": "List of [a, alpha_deg, d, theta_deg] rows for dh_kinematics."
+        },
+        "coord_from": {
+          "type": "string",
+          "enum": [
+            "cartesian",
+            "cylindrical",
+            "spherical"
+          ]
+        },
+        "coord_to": {
+          "type": "string",
+          "enum": [
+            "cartesian",
+            "cylindrical",
+            "spherical"
+          ]
+        },
+        "show_steps": {
+          "type": "boolean",
+          "default": false,
+          "description": "Add numbered steps to result.steps."
+        }
+      },
+      "required": [
+        "operation"
+      ]
+    }
+  },
+  {
+    "name": "geom3d_measure",
+    "description": "3D measurement for CAD and CNC: distances point-plane and point-line, line-plane intersection, intersections of lines, planes, spheres and cylinders, solid and cross-section properties, point clouds (bounding box, centroid, convex hull), mesh and composite part checks (volume, centroid, bounding box).",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "point_plane_distance",
+            "line_plane_intersect",
+            "point_line_distance",
+            "intersect",
+            "solid_properties",
+            "section_properties",
+            "mesh_properties",
+            "composite_properties",
+            "point_cloud"
+          ]
+        },
+        "v1": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "v2": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "plane_point": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "plane_normal": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "params": {
+          "type": "object"
+        },
+        "show_steps": {
+          "type": "boolean",
+          "default": false,
+          "description": "Add numbered steps to result.steps."
+        }
+      },
+      "required": [
+        "operation"
+      ]
+    }
+  },
+  {
+    "name": "geom3d_sketch",
+    "description": "Geometry for 3D drawing: bolt holes on a pitch circle, 2D sketch profiles, circles through 3 points, fillets, triangle solving, curves as point lists (helix, involute, spline, parametric), CAD pick points on faces and edges, patterns.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "pcd_holes",
+            "polygon_2d",
+            "circle_3pts",
+            "arc_fillet",
+            "triangle_solve",
+            "curve_points",
+            "feature_points",
+            "pattern"
+          ]
+        },
+        "axis": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "params": {
+          "type": "object"
+        },
+        "show_steps": {
+          "type": "boolean",
+          "default": false,
+          "description": "Add numbered steps to result.steps."
+        }
+      },
+      "required": [
+        "operation"
+      ]
+    }
+  },
+  {
+    "name": "eng_structures",
+    "description": "Structures: Hooke's law, beams, continuous beams (three moments), thin circular and rectangular plates, pin-jointed 2D and 3D trusses with the direct stiffness method (member forces and stresses, reactions, nodal displacements, strain energy, degree of static indeterminacy), catenary cables (from span and length with level or unequal supports, from sag, from horizontal tension), Euler buckling, torsion of non-circular sections (circle, annulus, ellipse, equilateral triangle, rectangle, thin-walled open and closed sections by Bredt), thin and thick pressure vessels. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Results are in SI units, with the formula used. Keys of params by operation: hooke_elastic: A, E, F, G, L, epsilon, gamma, nu, sigma, tau; beam_calc: E, F, I, L, W, a, c, load, q, support; continuous_beam: EI, left, right, settlements, spans; plate_bending: E, a, b, h, nu, q, shape, support; truss: A, E, loads, members, nodes, supports; cable_catenary: H, L, T0, mode, sag, v, w; euler_buckling: A, E, F, I, K, L, Sy, end; torsion_section: A_m, D, D_e, D_i, G, L, R, R_e, R_i, T, a, b, p, q, shape, t, walls; pressure_vessel: Sy, d_i, d_o, ends, p, p_o, r_i, r_o, shape, t.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "hooke_elastic",
+            "beam_calc",
+            "continuous_beam",
+            "plate_bending",
+            "truss",
+            "cable_catenary",
+            "euler_buckling",
+            "torsion_section",
+            "pressure_vessel"
+          ]
+        },
+        "params": {
+          "type": "object",
+          "description": "Inputs of the operation: a number in the SI unit, or [value, \"unit\"]. The keys of every operation are in the tool description."
+        }
+      },
+      "required": [
+        "operation",
+        "params"
+      ]
+    }
+  },
+  {
+    "name": "eng_stress",
+    "description": "Stress, strain and materials: Von Mises and Tresca criteria, strain transformation and strain-gauge rosettes, stress concentration at holes (Kirsch, Inglis), thermal stresses, fatigue, Hertz contact, interference (press and shrink) fits, properties of common materials (steels, aluminium, titanium, copper, concrete, wood, PLA, ABS). Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Results are in SI units, with the formula used. Keys of params by operation: stress_criterion: Sy, sx, sy, sz, txy, tyz, tzx; strain_analysis: E, angles_deg, ea, eb, ec, ex, ey, gxy, mode, nu, rosette, theta_deg; stress_concentration: a, b, mode, r, rho, sigma, sigma_x, sigma_y, theta_deg; thermal_stress: A, E, L, T1, T2, alpha, dT, gap, mode, nu; fatigue_life: Se, Se_prime, Sut, Sy, blocks, d, delta_sigma, delta_sigma_C, delta_tau, delta_tau_C, f, gamma_Ff, gamma_Mf, kb, kd, kf, load, mode, reliability, sigma_a, sigma_m, surface; contact_hertz: E1, E2, F, L, R1, R2, geometry, nu1, nu2; interference_fit: D_o, E_hub, E_shaft, L, alpha_hub, clearance, d, d_i, delta, mu, nu_hub, nu_shaft; material_lookup: material, t.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "stress_criterion",
+            "strain_analysis",
+            "stress_concentration",
+            "thermal_stress",
+            "fatigue_life",
+            "contact_hertz",
+            "interference_fit",
+            "material_lookup"
+          ]
+        },
+        "params": {
+          "type": "object",
+          "description": "Inputs of the operation: a number in the SI unit, or [value, \"unit\"]. The keys of every operation are in the tool description."
+        }
+      },
+      "required": [
+        "operation",
+        "params"
+      ]
+    }
+  },
+  {
+    "name": "eng_machine_design",
+    "description": "Machine elements: shafts in torsion and bending, bolted joints, fillet welds, helical compression springs, spur gears, planetary gear trains (Willis relation, planet speed, differential), rolling bearings (L10 life), journal bearings (Sommerfeld number, Petroff friction torque and power loss), belt drives, CNC cutting. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Results are in SI units, with the formula used. Keys of params by operation: shaft_torsion_bending: G, L, M, P, T, criterion, d, d_i, n, sigma_allow; bolt_joint: D_km, Ft, Fv, K, P, countersunk, d, gamma_M2, gamma_M3, grade, ks, mu_head, mu_slip, mu_thread, shear_planes, size, threads_in_shear; weld_fillet: F, L, a, beta_w, fu, gamma_M2, sigma_perp, steel, t, tau_par, tau_perp, z; spring_helical: D, D_o, F, G, L0, Na, d, deflection, ends, rho; gear_spur: P, T1, Y, alpha_deg, b, beta_deg, m, n1, z1, z2; planetary_gear: N_r, N_s, mode, omega_L, omega_R, omega_c, omega_r, omega_s; bearing_life: C, Fa, Fr, L10h_req, P, X, Y, a1, n, p, type; journal_bearing: D, N, P, W, c, l, mu, r, rpm; belt_drive: C, D, P, d, groove_deg, m_l, mu, n; cnc_machining: D, Vc, ae, ap, eta, f, fz, kc, mode, n, z.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "shaft_torsion_bending",
+            "bolt_joint",
+            "weld_fillet",
+            "spring_helical",
+            "gear_spur",
+            "planetary_gear",
+            "bearing_life",
+            "journal_bearing",
+            "belt_drive",
+            "cnc_machining"
+          ]
+        },
+        "params": {
+          "type": "object",
+          "description": "Inputs of the operation: a number in the SI unit, or [value, \"unit\"]. The keys of every operation are in the tool description."
+        }
+      },
+      "required": [
+        "operation",
+        "params"
+      ]
+    }
+  },
+  {
+    "name": "eng_dynamics",
+    "description": "Dynamics, mechanisms and control: kinematics and dynamics (projectile, uniform acceleration, energy, rotation, Steiner), 1-DOF vibrations, control systems (second-order systems, gain and phase margins, PID tuning), rolling without slipping, friction in simple machines (inclined plane, leadscrew, rolling resistance), linkages (Grashof condition and the eight-case classification of four-bar linkages, four-bar position and velocity, slider-crank piston motion, quick-return time ratio), rotor balancing (one and two planes, ISO grades), reference frames (Galilean frames, rotating frames with Coriolis, centrifugal and Euler accelerations, Euler's equations of a rigid body), Newtonian gravitation (two bodies, spheres, shells and rings, effective gravity, Gauss's law, gravitomagnetism and Lense-Thirring precession, gravitational waves of a circular binary). Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Results are in SI units, with the formula used. Keys of params by operation: kinematics_dynamics: Cs, I_m, M, Omega_p, P, R, T, a, angle_deg, d, dE, e, g, h, h0, k, m, m1, m2, mode, mu, omega, omega_max, omega_mean, omega_min, r, r_a, r_p, r_target, s, shape, t, v, v0, v1, v2, x; vibration_1dof: F0, c, f, k, m, omega, zeta; control_system: K, Ku, L, T, Tu, controller, den, method, mode, num, wn, zeta; rolling: F, I, g, m, mode, mu_s, r, r_g, theta_deg, v; friction: C_rr, F, F_w, N, alpha_deg, b, d_c, d_m, l, mode, mu, mu_c, push, r, theta_deg; linkage: Q, a, angle_deg, assembly, b, beta_deg, g, h, l, mode, omega, omega2, r, rpm, theta2_deg; rotor_balance: G, M, masses, mode, n_rpm, omega, planes, r_correction; reference_frames: A, I, Lambda, Omega, Omega_dot, T, V, a, alpha, dT_dt, m, mode, omega, r, t, theta, torque, v; gravitation: A, L, M, Phi_G, R, T_rot, center, latitude_deg, m, m1, m2, m_test, masses, mode, mu, normal, omega, point, r, r1, r2, rho, shell, v, z.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "kinematics_dynamics",
+            "vibration_1dof",
+            "control_system",
+            "rolling",
+            "friction",
+            "linkage",
+            "rotor_balance",
+            "reference_frames",
+            "gravitation"
+          ]
+        },
+        "params": {
+          "type": "object",
+          "description": "Inputs of the operation: a number in the SI unit, or [value, \"unit\"]. The keys of every operation are in the tool description."
+        }
+      },
+      "required": [
+        "operation",
+        "params"
+      ]
+    }
+  },
+  {
+    "name": "eng_fluids",
+    "description": "Fluids: pipe flow (Reynolds number, friction factor, pressure drop), local losses at sudden changes of section (Borda-Carnot), drag and lift, hydrostatics, pumps and hydraulic cylinders, open channels (Manning), flow meters and weirs, compressible flow (isentropic with the Mach angle, normal shock, choked). Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Results are in SI units, with the formula used. Keys of params by operation: fluid_pipe: D, K, L, Q, dz, eps, mu, nu, p1, rho, v; local_loss: A1, A2, D1, D2, Q, g, mode, mu, rho, v1, v2, xi; aero_hydro_force: A, Cd, Cl, T, c, m, rho, v; hydrostatics: D, L, V, b, g, h, m, mode, p0, rho, shape, theta_deg, y_top; pump_system: D, D1, D2, H, H1, NPSH_r, P1, Q, Q1, d, dp, eta, g, h_loss, mode, n, n1, n2, p, p_s, p_v, rho, rho1, rho2, z_s; open_channel: D, Q, S, b, g, n, shape, y, z; flow_meter: Cd, D, Q, b, d, dp, eps, g, h, rho, theta_deg, type; compressible_flow: A, A_ratio, M, M1, R, T0, branch, gamma, mode, p0.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "fluid_pipe",
+            "local_loss",
+            "aero_hydro_force",
+            "hydrostatics",
+            "pump_system",
+            "open_channel",
+            "flow_meter",
+            "compressible_flow"
+          ]
+        },
+        "params": {
+          "type": "object",
+          "description": "Inputs of the operation: a number in the SI unit, or [value, \"unit\"]. The keys of every operation are in the tool description."
+        }
+      },
+      "required": [
+        "operation",
+        "params"
+      ]
+    }
+  },
+  {
+    "name": "eng_thermo",
+    "description": "Thermodynamics: ideal gas states and processes, thermodynamic cycles (Carnot, Otto, Diesel, Brayton), calorimetry, water and steam with IAPWS-IF97 (state from (p,T), (p,x), (T,x), (p,h), (p,s), (p,v), (T,v); saturation tables; Rankine cycle with pump and turbine efficiencies and reheat), psychrometrics of moist air (state, mixing of two streams, heating and cooling coils with condensate, evaporative cooling), kinetic theory of gases (molecular speeds, Maxwell-Boltzmann distribution, mean free path, effusion, Graham's law, equipartition, Fick's first law), statistical mechanics (Gibbs and Boltzmann entropy, partition functions, Fermi energy, Fermi-Dirac, Bose-Einstein and Maxwell-Boltzmann occupation, Maxwell-Juttner gas). Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Results are in SI units, with the formula used. Keys of params by operation: ideal_gas: M_molar, R, T, T1, T2, V, V1, V2, gamma, m, mode, n_mol, n_poly, p, p1, p2, process; thermo_cycle: R, T1, T3, T_cold, T_hot, cycle, eta_c, eta_t, gamma, p1, q_in, r, rc, rp; calorimetry: L, T1, T2, bodies, c, dT, m, mode; water_steam: P_net, T, T_high, T_reheat, eta_pump, eta_turbine, h, m_dot, mode, p, p_high, p_low, p_reheat, rho, s, v, x; psychrometrics: RH, RH1, RH2, T, T1, T2, T_dp, T_dp1, T_dp2, T_wb, T_wb1, T_wb2, V1, V2, W, W1, W2, altitude, eta, h, h1, h2, m, m1, m2, mode, p; kinetic_theory: A, D, L, M1, M2, M_molar, T, d, dn_dx, dof, gas, m, mode, mu, n_mol, p, rate_ratio, rho, sigma, v, v1, v2, v_rms; statistical_mechanics: C, E, I, M_molar, N, Q, T, T1, T2, T_reservoir, V, g, g_s, gamma, ln_omega, m, mode, mu, n, n_mol, nu, omega, p, particle, probabilities, sigma, statistics.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "ideal_gas",
+            "thermo_cycle",
+            "calorimetry",
+            "water_steam",
+            "psychrometrics",
+            "kinetic_theory",
+            "statistical_mechanics"
+          ]
+        },
+        "params": {
+          "type": "object",
+          "description": "Inputs of the operation: a number in the SI unit, or [value, \"unit\"]. The keys of every operation are in the tool description."
+        }
+      },
+      "required": [
+        "operation",
+        "params"
+      ]
+    }
+  },
+  {
+    "name": "eng_heat",
+    "description": "Heat transfer: conduction through walls and cylinders, convection, radiation and LMTD, heatsinks, convection coefficients from Nusselt correlations (flat plate, cylinder, sphere, pipe flow with Gnielinski, Dittus-Boelter, Sieder-Tate; natural convection), heat exchangers with the effectiveness-NTU method (parallel, counter, crossflow, phase change; rating and sizing), straight fins (four tip conditions, fin and array efficiency), lumped-capacitance transient with the Biot number check, radiation exchange between gray diffuse surfaces (view factors, enclosures, radiation shields, radiosity method). Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Results are in SI units, with the formula used. Keys of params by operation: heat_transfer: A, L, Q, T1, T2, Tc_in, Tc_out, Th_in, Th_out, U, emissivity, flow, h, h_in, h_out, k, layers, mode, r1, r2; heatsink_thermal: P, R_cs, R_jc, R_sa, T_a, T_j_max; convection_correlation: A, D, L, P, Pr, Ra, Re, T_inf, T_s, bc, beta, correlation, dT, facing, g, geometry, heating, k, mu, mu_w, nu, rho, v; heat_exchanger_ntu: A, C_c, C_h, Cr, NTU, Q, Tc_in, Tc_out, Th_in, Th_out, U, UA, cp_c, cp_h, epsilon, flow, m_c, m_h, mixed, mode, phase_change; fin_heat_transfer: A_base, A_c, D, L, P, T_L, T_b, T_inf, h, k, n_fins, shape, t, tip, w, x; lumped_transient: A, D, T, T_0, T_inf, V, cp, h, k, rho, shape, t; radiation_exchange: A, A1, A2, F, F12, L, Q, T, T1, T2, alpha_deg, config, eps, eps1, eps2, eps_shield, geometry, mode, n_shields, w, w_i, w_j, w_k.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "heat_transfer",
+            "heatsink_thermal",
+            "convection_correlation",
+            "heat_exchanger_ntu",
+            "fin_heat_transfer",
+            "lumped_transient",
+            "radiation_exchange"
+          ]
+        },
+        "params": {
+          "type": "object",
+          "description": "Inputs of the operation: a number in the SI unit, or [value, \"unit\"]. The keys of every operation are in the tool description."
+        }
+      },
+      "required": [
+        "operation",
+        "params"
+      ]
+    }
+  },
+  {
+    "name": "eng_electrical",
+    "description": "Electrical engineering and electromagnetism: AC/DC circuits (Ohm, resistors and conductances, coupled inductors), RLC filters, practical electronics (LED resistor, op-amp circuits, Wheatstone bridge, 555 timer, thermistors), electric machines (transformer, DC, induction and synchronous motors), Clarke/Park transforms, electrostatics (Coulomb's law, fields and potentials of charges, capacitance of plates, cylinders, wires and spheres, capacitor combinations, electric dipole), magnetism (fields of wires, loops, solenoids and toroids, forces on wires, Lorentz force and cyclotron motion), inductance (solenoids, toroids, coaxial cables, wires, loops, Wheeler coils), electromagnetic induction (Faraday flux change, rotating coil, moving rod), magnetic dipoles (field, vector potential, moment of a loop, torque, energy, Larmor precession), magnetic circuits (magnetomotive force, reluctance, Hopkinson's law). Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Results are in SI units, with the formula used. Keys of params by operation: circuit_ac_dc: A_section, C, I, L, M, P, R, R1, R2, V, Vin, circuit, conductances, connection, cos_phi, elements, f, kind, material, mode, phases, phi_deg, rho, t, values; rlc_filter: C, L, R, f, type; electronics: A, B, C, GBW, I, R, R0, R1, R2, R_1, R_2, R_3, R_G, R_f, R_g, R_in, R_x, T, T0, V_1, V_2, V_G, V_f, V_in, V_s, V_switch, a, b, c, circuit, config, f, inputs, mode, model, n, points; electric_machine: A, B_peak, E, E_rms, I_p, N, N_p, N_s, R_m, R_r, R_s, T_load, V, V_m, V_p, X_m, X_r, X_s, Z_s, calc, delta_deg, f, k, mode, n_rpm, poles, s; foc_clarke_park: d, ia, ib, ic, mode, q, scaling, theta_deg, zero; electrostatics: A, E, L, Q, R, R_inner, R_outer, V, a, center, charges, connection, d, eps_r, geometry, mode, p, point, q, q1, q2, r, values; magnetism: B, E, I, I1, I2, L, N, R, R_wire, angle_deg, d, m, mode, mu_r, q, r, v, x, z; inductance: A, D, I, L, N, Y, a, b, geometry, h, hf, l1, l2, mu_r, r, r_inner, r_outer, s; electromagnetic_induction: A, B, B1, B2, L, N, dPhi, dt, mode, omega, rpm, v; magnetic_dipole: A, B, I, N, gamma, m, mode, normal, particle, vertices, x, x0; magnetic_circuit: F, I, N, Phi, R, segments.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "circuit_ac_dc",
+            "rlc_filter",
+            "electronics",
+            "electric_machine",
+            "foc_clarke_park",
+            "electrostatics",
+            "magnetism",
+            "inductance",
+            "electromagnetic_induction",
+            "magnetic_dipole",
+            "magnetic_circuit"
+          ]
+        },
+        "params": {
+          "type": "object",
+          "description": "Inputs of the operation: a number in the SI unit, or [value, \"unit\"]. The keys of every operation are in the tool description."
+        }
+      },
+      "required": [
+        "operation",
+        "params"
+      ]
+    }
+  },
+  {
+    "name": "eng_optics_waves",
+    "description": "Optics, acoustics and waves: Snell's law, thin lens, decibels and sound levels, inverse square law; geometric optics (thick lenses, mirrors, refracting surfaces, lens pairs); wave optics (Malus, Brewster, Fresnel, slits, gratings, thin films, Rayleigh); waves (AM, FM and PM modulation, damped waves, superposition, standing waves, beats, phase and group velocity, KdV soliton); electromagnetic radiation (Poynting vector, plane-wave fields, intensity, radiation pressure); astronomical photometry (luminosity distance, magnitudes, distance modulus, colour indices, bolometric correction). Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Results are in SI units, with the formula used. Keys of params by operation: optics_acoustics: L, L1, Q_dir, SPL_dB, T, W, c, dB, d_i, d_o, ends, f, kind, levels, mode, mu, n, n1, n2, p, r, r1, r2, ratio, rho, theta1_deg, v, v_observer, v_source; geometric_optics: C1, C2, R, R1, R2, d, d_i, d_o, f, f1, f2, mode, n, n1, n2, n_medium; wave_optics: D, I0, L, N, a, d, incident, lines_per_mm, m, mode, n1, n2, n_film, theta_deg, theta_i_deg, wavelength; waves: A, A0, A_carrier, A_mod, L, alpha, b, delta_f, delta_phi, f, f_m, k, k1, k2, kind, mode, omega, omega1, omega2, phi, point, t, v, wavelength, waves, x; em_radiation: A, B, B0, E, E0, E_rms, H, I, P, R, U, mode, normal, t, theta_deg; photometry: B, BC, D_L, F, F0, L, M, U, V, m, m_bol, mode.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "optics_acoustics",
+            "geometric_optics",
+            "wave_optics",
+            "waves",
+            "em_radiation",
+            "photometry"
+          ]
+        },
+        "params": {
+          "type": "object",
+          "description": "Inputs of the operation: a number in the SI unit, or [value, \"unit\"]. The keys of every operation are in the tool description."
+        }
+      },
+      "required": [
+        "operation",
+        "params"
+      ]
+    }
+  },
+  {
+    "name": "eng_modern_physics",
+    "description": "CODATA physical constants, modern and nuclear physics: photon, photoelectric effect, Compton, relativistic de Broglie wavelength, hydrogen-like atoms, blackbody, uncertainty principle, Cherenkov radiation; special relativity (gamma, energy and momentum, time dilation, length contraction, velocity addition, Doppler, Lorentz transformation, mass-energy); nuclide data AME2020/NUBASE2020 (masses, binding energy, half-lives, decay modes, nuclear radius, semi-empirical mass formula); radioactive decay law, activity, parent-daughter chains; reaction and decay Q-values with thresholds; nuclear scattering (Breit-Wigner, Rutherford, Mott). Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Results are in SI units, with the formula used. Keys of params by operation: physical_constant: name, search; modern_physics: B, T, Z, angle_deg, area, beta, charge, dE, dp, dt, dx, emissivity, energy, frequency, j, kinetic_energy, l, m, mode, n, n1, n2, nuclide, p, particle, photon_energy, s, stopping_voltage, v, voltage, wavelength, wavelength1, wavelength2, work_function; special_relativity: angle_deg, angle_frame, beta, energy, f, f_observed, gamma, kinetic_energy, m, mode, p, particle, proper_length, proper_time, t, total_energy, u, u_beta, v, v_beta, wavelength, wavelength_observed, x, z; nuclide_data: N, Z, nuclide, r0, semf; radioactive_decay: A, A0, A1_0, M, N, N0, N1_0, N2_0, T_half, T_half1, T_half2, branching, daughter, fraction, lambda, m, m0, mode, nuclide, parent, t, tau; nuclear_reaction: projectile, reaction; nuclear_scattering: E, E0, Gamma_ab, Gamma_c, J, Z, Z1, Z2, alpha, fluence, k, m, mode, mu, s, s_a, s_b, theta_deg, v.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "physical_constant",
+            "modern_physics",
+            "special_relativity",
+            "nuclide_data",
+            "radioactive_decay",
+            "nuclear_reaction",
+            "nuclear_scattering"
+          ]
+        },
+        "params": {
+          "type": "object",
+          "description": "Inputs of the operation: a number in the SI unit, or [value, \"unit\"]. The keys of every operation are in the tool description."
+        }
+      },
+      "required": [
+        "operation",
+        "params"
+      ]
+    }
+  },
+  {
+    "name": "eng_chemistry",
+    "description": "Chemistry: molar mass from a formula, balancing and stoichiometry, pH of strong and weak acids and bases and buffers, dilution and molarity, ionic strength, Arrhenius and integrated rate laws, Nernst equation, Faraday electrolysis, Gibbs energy and K, electronegativity (Pauling and Mulliken). Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Results are in SI units, with the formula used. Keys of params by operation: molar_mass: formula, m, n; reaction_stoich: amounts, reaction; acid_base: Ka, Kb, Kw, c, c_acid, c_base, kind, mode, pKa, pKb; solution_prep: M, V, V1, V2, c, c1, c2, formula, m, mode, n; reaction_kinetics: A, Ea, T, T1, T2, c, c0, k, k1, k2, mode, order, t; electrochemistry: E, E0, I, K, M, Q, T, charge, dG, formula, ions, mode, n, t; electronegativity: E_AA, E_AB, E_BB, E_EA, E_I, chi_A, chi_B, delta_chi, mean, mode.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "molar_mass",
+            "reaction_stoich",
+            "acid_base",
+            "solution_prep",
+            "reaction_kinetics",
+            "electrochemistry",
+            "electronegativity"
+          ]
+        },
+        "params": {
+          "type": "object",
+          "description": "Inputs of the operation: a number in the SI unit, or [value, \"unit\"]. The keys of every operation are in the tool description."
+        }
+      },
+      "required": [
+        "operation",
+        "params"
+      ]
+    }
+  }
+]

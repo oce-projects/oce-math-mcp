@@ -33,7 +33,7 @@ PATTERNS = {
     "UNC path": re.compile(r"\\\\(?!server\\)[\w.-]+\\"),
     "personal name": re.compile(r"oscar|contato|rasco94", re.IGNORECASE),
     "home network names": re.compile(
-        r"openclaw|diana-rag|KB_TECNICA|_DATASET_ADDESTRAMENTO|KB_SANITA|KB_STUDI", re.IGNORECASE
+        r"openclaw|diana|KB_TECNICA|_DATASET_ADDESTRAMENTO|KB_SANITA|KB_STUDI", re.IGNORECASE
     ),
 }
 

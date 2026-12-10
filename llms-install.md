@@ -63,7 +63,8 @@ folder first (README, step 2).
 uv run --directory <REPO> oce-math-mcp --self-check
 ```
 
-Check: the exit code is 0 and the JSON report has `"ok": true` and `"tools": 10`. The command starts the
+Check: the exit code is 0 and the JSON report has `"ok": true` and `"tools": 28` (the drawers; 10 with
+`OCE_MATH_TOOLSET=classic`). The command starts the
 server over stdio exactly as an MCP client does, so a pass here means the server works.
 
 If `"ok"` is false, read `checks[].detail` and `error` in the report, and do not register the server.

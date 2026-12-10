@@ -2,8 +2,25 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
-## 0.4.1 - 2026-12-10 (in progress)
+## 0.5.0 - 2026-12-10 (in progress)
 
+Version 0.4.1 was never released: its changes below are part of 0.5.0.
+
+- Drawers (D122, spec 5.0.0): tools/list shows **28 tools** instead of 10, none with more than 12
+  operations. `eng_calc` (89 operations) is split by subject into 11 drawers (`eng_structures`,
+  `eng_stress`, `eng_machine_design`, `eng_dynamics`, `eng_fluids`, `eng_thermo`, `eng_heat`,
+  `eng_electrical`, `eng_optics_waves`, `eng_modern_physics`, `eng_chemistry`), `math_solve` (39) into 5
+  (`math_algebra`, `math_calculus`, `math_vector`, `math_ode_transforms`, `math_physics`),
+  `number_theory` (26) into 3 (`number_primes`, `number_modular`, `number_integers`) and `geom3d_calc`
+  (24) into 3 (`geom3d_transforms`, `geom3d_measure`, `geom3d_sketch`); the other 6 tools are listed as
+  they are. A drawer has only the fields that its operations use and its parent tool computes, so the
+  results are the same. The description of an `eng_*` drawer lists the `params` keys of each operation.
+  An operation asked of the wrong drawer is refused with the name of the drawer that has it.
+  `OCE_MATH_TOOLSET=classic` lists the 10 tools as before; every name of both sets can always be called.
+  New `drawers.py`, generated `drawers.json` and `docs/spec/oce_math_mcp_drawers.json` (written by
+  `--sync-spec`, also in the dataset folder), the drawer table in the spec, `--dump-schemas` and
+  `--self-check` on the listed tools. Size of the schemas as OpenAI functions in compact JSON: 48,658
+  characters for the 28 drawers, 29,229 for the 10 tools. New `tests/test_drawers_d122.py`.
 - Documentation for any language model (D120, spec 4.35.1): the README, `CLAUDE.md`, the spec and the
   package description and docstring no longer name a target model. The server works with any model
   that can call tools, local or hosted, through any MCP client; Qwen3.6 stays only as an example and as

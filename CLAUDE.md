@@ -18,6 +18,9 @@ datasets (for example `mix_v4`).
 - **Schema contract**: tool names and JSON schemas are shared with the training pipeline. A change
   goes into `docs/spec/oce_math_mcp_tools.json` and the spec, then `oce-math-mcp --sync-spec`
   copies it to the package and to the optional mirrors (`OCE_MATH_DATASET_DIR`, `OCE_MATH_RAG_DOC`).
+- **Drawers** (D122): a model sees 28 drawers of at most 12 operations, defined in
+  `src/oce_math_mcp/drawers.py`; `--sync-spec` generates their schemas. A new operation goes into the
+  drawer of its subject.
 - **Security**: never `eval`, `exec`, `compile`, `sympify`, `parse_expr`, `__import__` on input
   text. Allow-list AST parser. Timeout in a separate process (a thread cannot be stopped).
 - **TDD**: first the failing test, then the code. Every bug found becomes a test.

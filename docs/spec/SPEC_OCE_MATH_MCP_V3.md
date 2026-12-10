@@ -1,6 +1,6 @@
 # `oce-math-mcp` V3 specification: final tool catalogue
 
-Spec version: **4.36.0** of 2026-12-10 (3.1.0: 3D drawing operations in `geom3d_calc` and the
+Spec version: **5.0.0** of 2026-12-10 (3.1.0: 3D drawing operations in `geom3d_calc` and the
 `show_steps` field, decisions D22 and D23; 3.2.0: `date_calc` with recurring events, time zones, real
 hours between two instants, age in months and weeks, decision D24; 3.3.0: tool status in server
 0.1.0, `lean_check` with code filter and axiom check, decision D36; 3.4.0:
@@ -33,20 +33,24 @@ decision D47;
 4.0.0: everything in English, decision D61 (breaking: `formatted_it` -> `formatted`, step `text_it` -> `text`, English separators and ISO dates in texts, `vat`/`vat_add`/`vat_remove`/`withholding` in `math_eval`, no `weekday_it` in `date_calc`, English text values in `eng_calc`, no Italian particle aliases); 4.1.0: geometric and wave optics, decision D64; 4.2.0: practical electronics, decision D65; 4.3.0: friction in simple machines, decision D66; 4.4.0: electric machines, decision D67; 4.5.0: thin plates, decision D68; 4.6.0: continuous beams, decision D69; 4.7.0: local losses, decision D70; 4.8.0: stress concentration at holes, decision D71; 4.9.0: rotor balancing, decision D72; 4.10.0: rolling without slipping, decision D73; 4.10.1: finite results in eng_calc, decision D74; 4.11.0: kinetic theory of gases, decision D87; 4.12.0: Newtonian gravitation, decision D88; 4.12.1: `gravitation.rotating_body` towards the equator in both hemispheres, decision D89; 4.13.0: corrections of the audit of the repository, decisions D90-D97; 4.14.0: statistical mechanics and thermodynamic relations, decision D98; 4.15.0: quantum angular momentum and wavefunctions, decision D99; 4.16.0: general wave functions and modulation, decision D100; 4.17.0: `check_solution` puts the solution in before the derivatives, decision D101; 4.18.0: Lagrangian mechanics, central forces and reference frames, decision D102; 4.19.0: `lean_check` through a persistent Lean REPL with Mathlib loaded once, decision D103; 4.20.0: `sech`, `csch`, `acoth`, `asech`, `acsch`, `asec`, `acsc`, `legendre`, `hermite`, `laguerre` and exact sums in the numerical evaluation, decision D104; 4.21.0: nuclear scattering (Breit-Wigner, Rutherford, Mott) and the first Born approximation, decision D105; 4.22.0: Poynting vector, plane waves, radiation pressure and astronomical photometry, decision D106; 4.23.0: magnetic dipoles and magnetic circuits, decision D107; 4.24.0: `c_0` as a name of the speed of light and the postulates of special relativity checked on the existing operations, decision D108; 4.25.0: gravitomagnetism of a rotating body, decision D109; 4.26.0: Pauling and Mulliken electronegativity, decision D110; 4.27.0: function plots as SVG, `math_numeric.plot`, decision D111; 4.28.0: density of states, Fermi energy and Fermi-Dirac, Bose-Einstein and Maxwell-Boltzmann occupation, decision D112; 4.29.0: gravitational waves of a circular binary, `gravitation` mode `gw_inspiral`, decision D113; 4.30.0: Larmor precession, electric dipole, inductors and conductances in series and parallel, decision D114; 4.31.0: nuclear radius and semi-empirical mass formula in `nuclide_data`, decision D115; 4.32.0: Joule-Thomson coefficient, Mach angle, Cherenkov radiation, Fick's first law and ionic strength, decision D116; 4.33.0: `thermo_relations` with N (Maxwell relations with N, quantities and relations with a division by zero), decision D117; 4.34.0: `wavefunction` with one mass per space variable (`masses`), decision D118; 4.35.0: relativistic Doppler effect at an angle (`angle_deg`, `angle_frame`), decision D119
 4.35.1: wording for any language model that calls the tools, no target model, decision D120
 4.35.2: all input keys of `convection_correlation`, `heat_exchanger_ntu` and `psychrometrics` written in the spec, checked by `tests/test_spec_keys.py`
-4.36.0: `quad` with 3 or more variables and at most 15 digits integrates with scipy nquad, decision D121). Server: `oce-math-mcp` (package `oce_math_mcp`).
+4.36.0: `quad` with 3 or more variables and at most 15 digits integrates with scipy nquad, decision D121
+5.0.0: drawers, decision D122: tools/list shows 28 tools of at most 12 operations each; `eng_calc`, `math_solve`, `number_theory` and `geom3d_calc` are split by subject, the 10 tools stay callable and `OCE_MATH_TOOLSET=classic` lists them as before). Server: `oce-math-mcp` (package `oce_math_mcp`).
 
 **This spec replaces V2** (`SPEC_OCE_MATH_MCP_E_PIANO_V2.md`) for the tool catalogue and for the
 JSON schemas. The decisions behind it are D13-D21 in `docs/DECISIONS.md`.
 
 Identical copies, to be updated at the same time:
 
-- repo: `docs/spec/SPEC_OCE_MATH_MCP_V3.md` and `docs/spec/oce_math_mcp_tools.json`
-- dataset: `SPEC_OCE_MATH_MCP_V3.md` and `oce_math_mcp_tools.json` in the dataset folder (`OCE_MATH_DATASET_DIR`)
+- repo: `docs/spec/SPEC_OCE_MATH_MCP_V3.md`, `docs/spec/oce_math_mcp_tools.json` and `docs/spec/oce_math_mcp_drawers.json`
+- dataset: `SPEC_OCE_MATH_MCP_V3.md`, `oce_math_mcp_tools.json` and `oce_math_mcp_drawers.json` in the dataset folder (`OCE_MATH_DATASET_DIR`)
 - knowledge base: the spec document of the project knowledge base (`OCE_MATH_RAG_DOC`)
 
-The file `oce_math_mcp_tools.json` is the **machine contract**. The command
-`oce-math-mcp --dump-schemas` prints the same content. A test checks that the file in the repo,
-the JSON block at the end of this spec and the schemas exposed by the server are equal.
+The file `oce_math_mcp_tools.json` is the **machine contract** of the 10 computation tools. The
+file `oce_math_mcp_drawers.json` holds the schemas of the drawers (section 1.1): `--sync-spec`
+generates it from the contract and the drawer table of `drawers.py`. The command
+`oce-math-mcp --dump-schemas` prints the tools that the server lists. Tests check that the files in
+the repo, the JSON block at the end of this spec, the drawer table and the schemas exposed by the
+server are equal.
 
 ---
 
@@ -71,6 +75,58 @@ come from the real server).
 
 Rule for the model: **the dedicated tool first; `python_sandbox` only if no tool has the requested
 operation; `math_verify` before giving an important final answer.**
+
+### 1.1 Drawers (D122)
+
+A model sees **drawers**, not the 10 tools. The 4 largest tools are split by subject: `eng_calc`
+(89 operations) into 11 drawers, `math_solve` (39) into 5, `number_theory` (26) and `geom3d_calc`
+(24) into 3 each. The other 6 tools are listed as they are. A drawer has some operations of its
+parent tool and only the fields that these operations use; its parent computes, so the results
+are the same. The rule comes from an earlier assistant of the maintainer: 167 flat tools made the
+local model invent tool names, 14 drawers took the right choice from 52% to 100%. No tool has more
+than 12 operations; the split tools give drawers of 5 to 11.
+
+- `OCE_MATH_TOOLSET=drawers` (default) lists the 28 drawers; `classic` lists the 10 tools.
+- Every name of both sets can always be called; the response carries the name that was called.
+- An operation asked of the wrong drawer is refused with the name of the drawer that has it:
+  `Operation 'beam_calc' is not in tool 'eng_fluids': call tool 'eng_structures' with operation
+  'beam_calc'.`
+- A field of the parent that the drawer has not is an unknown field.
+- The description of an `eng_*` drawer lists the `params` keys of each of its operations.
+
+<!-- DRAWERS-START -->
+| Tool | Computed by | Operations | Characters of the schema |
+|---|---|---|---|
+| `math_eval` | `math_eval` | all | 733 |
+| `math_algebra` | `math_solve` | `solve`, `solve_system`, `inequality`, `simplify`, `factor`, `expand`, `partial_fractions`, `polynomial`, `complex_ops`, `matrix` | 1685 |
+| `math_calculus` | `math_solve` | `diff`, `partial_diff`, `integrate`, `multi_integrate`, `limit`, `series`, `summation`, `function_study` | 1373 |
+| `math_vector` | `math_solve` | `gradient`, `divergence`, `curl`, `laplacian`, `jacobian`, `hessian`, `line_integral`, `surface_integral`, `lagrange_optimize`, `optimize_num` | 1699 |
+| `math_ode_transforms` | `math_solve` | `ode`, `laplace`, `inv_laplace`, `fourier_fft`, `riccati_lqr`, `recurrence` | 1877 |
+| `math_physics` | `math_solve` | `thermo_relations`, `wavefunction`, `lagrangian`, `central_force`, `born_scattering` | 4778 |
+| `math_numeric` | `math_numeric` | all | 2926 |
+| `math_verify` | `math_verify` | all | 1590 |
+| `number_primes` | `number_theory` | `is_prime`, `factorint`, `divisors`, `totient`, `mobius`, `next_prime`, `prev_prime`, `nth_prime`, `prime_pi`, `primerange` | 894 |
+| `number_modular` | `number_theory` | `mod_pow`, `mod_inv`, `sqrt_mod`, `discrete_log`, `primitive_root`, `multiplicative_order`, `legendre`, `jacobi`, `crt` | 1106 |
+| `number_integers` | `number_theory` | `gcd`, `lcm`, `gcd_ext`, `diophantine`, `continued_fraction`, `partitions`, `digits` | 1230 |
+| `python_sandbox` | `python_sandbox` | all | 630 |
+| `lean_check` | `lean_check` | all | 568 |
+| `date_calc` | `date_calc` | all | 2027 |
+| `geom3d_transforms` | `geom3d_calc` | `vec_ops`, `angle_between`, `rotate_point`, `transform_4x4`, `quat_euler`, `dh_kinematics`, `coord_convert` | 1251 |
+| `geom3d_measure` | `geom3d_calc` | `point_plane_distance`, `line_plane_intersect`, `point_line_distance`, `intersect`, `solid_properties`, `section_properties`, `mesh_properties`, `composite_properties`, `point_cloud` | 1023 |
+| `geom3d_sketch` | `geom3d_calc` | `pcd_holes`, `polygon_2d`, `circle_3pts`, `arc_fillet`, `triangle_solve`, `curve_points`, `feature_points`, `pattern` | 710 |
+| `eng_structures` | `eng_calc` | `hooke_elastic`, `beam_calc`, `continuous_beam`, `plate_bending`, `truss`, `cable_catenary`, `euler_buckling`, `torsion_section`, `pressure_vessel` | 1747 |
+| `eng_stress` | `eng_calc` | `stress_criterion`, `strain_analysis`, `stress_concentration`, `thermal_stress`, `fatigue_life`, `contact_hertz`, `interference_fit`, `material_lookup` | 1658 |
+| `eng_machine_design` | `eng_calc` | `shaft_torsion_bending`, `bolt_joint`, `weld_fillet`, `spring_helical`, `gear_spur`, `planetary_gear`, `bearing_life`, `journal_bearing`, `belt_drive`, `cnc_machining` | 1742 |
+| `eng_dynamics` | `eng_calc` | `kinematics_dynamics`, `vibration_1dof`, `control_system`, `rolling`, `friction`, `linkage`, `rotor_balance`, `reference_frames`, `gravitation` | 2437 |
+| `eng_fluids` | `eng_calc` | `fluid_pipe`, `local_loss`, `aero_hydro_force`, `hydrostatics`, `pump_system`, `open_channel`, `flow_meter`, `compressible_flow` | 1502 |
+| `eng_thermo` | `eng_calc` | `ideal_gas`, `thermo_cycle`, `calorimetry`, `water_steam`, `psychrometrics`, `kinetic_theory`, `statistical_mechanics` | 2186 |
+| `eng_heat` | `eng_calc` | `heat_transfer`, `heatsink_thermal`, `convection_correlation`, `heat_exchanger_ntu`, `fin_heat_transfer`, `lumped_transient`, `radiation_exchange` | 2048 |
+| `eng_electrical` | `eng_calc` | `circuit_ac_dc`, `rlc_filter`, `electronics`, `electric_machine`, `foc_clarke_park`, `electrostatics`, `magnetism`, `inductance`, `electromagnetic_induction`, `magnetic_dipole`, `magnetic_circuit` | 2786 |
+| `eng_optics_waves` | `eng_calc` | `optics_acoustics`, `geometric_optics`, `wave_optics`, `waves`, `em_radiation`, `photometry` | 1887 |
+| `eng_modern_physics` | `eng_calc` | `physical_constant`, `modern_physics`, `special_relativity`, `nuclide_data`, `radioactive_decay`, `nuclear_reaction`, `nuclear_scattering` | 2189 |
+| `eng_chemistry` | `eng_calc` | `molar_mass`, `reaction_stoich`, `acid_base`, `solution_prep`, `reaction_kinetics`, `electrochemistry`, `electronegativity` | 1368 |
+| **28 tools** | | | **47706** |
+<!-- DRAWERS-END -->
 
 ---
 

@@ -1,4 +1,4 @@
-"""MCP server (mcp 2.x, MCPServer, decision D25): lists the 10 tools with the contract schemas."""
+"""MCP server (mcp 2.x, MCPServer, decision D25): lists the drawers (D122) or the 10 tools."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ from mcp.server.mcpserver import MCPServer
 from mcp_types import CallToolResult, TextContent
 from mcp_types import Tool as MCPTool
 
-from . import __version__, schemas
+from . import __version__, drawers, schemas
 from .dispatch import run_tool
 from .pool import ComputePool
 
@@ -31,10 +31,13 @@ class OceMathServer(MCPServer):
     async def list_tools(self) -> list[MCPTool]:  # type: ignore[override]
         return [
             MCPTool(name=t["name"], description=t["description"], input_schema=t["parameters"])
-            for t in schemas.load_tools()
+            for t in drawers.listed_tools()
         ]
 
     def _tool_input_schema(self, name: str) -> dict[str, Any] | None:
+        found = drawers.drawer_schema(name)
+        if found is not None:
+            return found["parameters"]
         try:
             return schemas.get_tool(name)["parameters"]
         except Exception:

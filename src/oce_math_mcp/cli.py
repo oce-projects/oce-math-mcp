@@ -32,7 +32,9 @@ def main(argv: list[str] | None = None) -> int:
         help="Compute in the server process (tests only: no killing timeout).",
     )
     ap.add_argument(
-        "--dump-schemas", action="store_true", help="Print the schemas of the 10 tools and exit."
+        "--dump-schemas",
+        action="store_true",
+        help="Print the schemas of the listed tools (OCE_MATH_TOOLSET: drawers or classic) and exit.",
     )
     ap.add_argument("--format", choices=["mcp", "openai"], default="mcp")
     ap.add_argument(
@@ -101,7 +103,7 @@ def main(argv: list[str] | None = None) -> int:
         sys.stdout.write(json.dumps(rep, ensure_ascii=False, indent=2) + "\n")
         return 0 if rep["ok"] else 1
     if args.dump_schemas:
-        from .schemas import dump
+        from .drawers import dump
 
         sys.stdout.write(dump(args.format) + "\n")
         return 0

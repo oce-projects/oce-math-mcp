@@ -1,10 +1,13 @@
 """Synchronises the JSON-Schema contract everywhere it must be identical.
 
-Source: docs/spec/oce_math_mcp_tools.json. Targets:
+Source: docs/spec/oce_math_mcp_tools.json and the drawer table of drawers.py (D122). Targets:
 1. src/oce_math_mcp/tools.json (same bytes);
-2. the ```json``` block of docs/spec/SPEC_OCE_MATH_MCP_V3.md, between the SCHEMAS-START/END markers;
-3. optional dataset folder (OCE_MATH_DATASET_DIR): .json and .md files (same bytes as the repo);
-4. optional spec document (OCE_MATH_RAG_DOC): its frontmatter is kept, then the changelog, the
+2. the ```json``` block of docs/spec/SPEC_OCE_MATH_MCP_V3.md, between the SCHEMAS-START/END markers,
+   and the drawer table, between the DRAWERS-START/END markers;
+3. the drawer schemas, generated: src/oce_math_mcp/drawers.json and
+   docs/spec/oce_math_mcp_drawers.json (same bytes);
+4. optional dataset folder (OCE_MATH_DATASET_DIR): the three files (same bytes as the repo);
+5. optional spec document (OCE_MATH_RAG_DOC): its frontmatter is kept, then the changelog, the
    full spec and the kept appendix.
 
 Writes go through a .tmp file, then os.replace, then a byte check (safe on network drives).
@@ -25,7 +28,10 @@ ROOT = Path(__file__).resolve().parents[2]
 SPEC_JSON = ROOT / "docs" / "spec" / "oce_math_mcp_tools.json"
 SPEC_MD = ROOT / "docs" / "spec" / "SPEC_OCE_MATH_MCP_V3.md"
 PKG_JSON = Path(__file__).resolve().parent / "tools.json"
+DRAWERS_JSON = ROOT / "docs" / "spec" / "oce_math_mcp_drawers.json"
+PKG_DRAWERS = Path(__file__).resolve().parent / "drawers.json"
 _START, _END = "<!-- SCHEMAS-START -->", "<!-- SCHEMAS-END -->"
+_D_START, _D_END = "<!-- DRAWERS-START -->", "<!-- DRAWERS-END -->"
 _APPENDIX = "\n\n---\n\n# Appendix"
 _VERSION_RE = re.compile(r"Spec version: \*\*(\d+\.\d+\.\d+)\*\*")
 
@@ -58,6 +64,12 @@ def spec_version(md: str) -> str:
 def embed_json(md: str, json_text: str) -> str:
     i, j = md.index(_START), md.index(_END)
     return md[: i + len(_START)] + "\n```json\n" + json_text + "```\n" + md[j:]
+
+
+def embed_table(md: str, table: str) -> str:
+    """Puts the drawer table (it starts with the START marker) before the END marker."""
+    i, j = md.index(_D_START), md.index(_D_END)
+    return md[:i] + table + md[j:]
 
 
 def rag_doc(old: str | None, md: str, version: str, note: str | None) -> str:
@@ -96,7 +108,17 @@ def sync(note: str | None = None) -> dict[str, Any]:
         raise ValueError("the contract must have 10 tools and end with a newline")
     report: dict[str, Any] = {"ok": True, "written": [], "skipped": []}
     report["written"].append(_write(PKG_JSON, raw))
+    from . import drawers, schemas
+
+    schemas.schemas_text.cache_clear()
+    schemas._tools.cache_clear()  # pyright: ignore[reportPrivateUsage]
+    d_bytes = drawers.dumps(drawers.build_all()).encode("utf-8")
+    for target in (DRAWERS_JSON, PKG_DRAWERS):
+        if not target.is_file() or target.read_bytes() != d_bytes:
+            report["written"].append(_write(target, d_bytes))
+    drawers._drawer_tools.cache_clear()  # pyright: ignore[reportPrivateUsage]
     md = embed_json(SPEC_MD.read_text(encoding="utf-8"), text)
+    md = embed_table(md, drawers.markdown_table())
     md_bytes = md.encode("utf-8")
     if SPEC_MD.read_bytes() != md_bytes:
         report["written"].append(_write(SPEC_MD, md_bytes))
@@ -107,6 +129,7 @@ def sync(note: str | None = None) -> dict[str, Any]:
         report["skipped"].append("OCE_MATH_DATASET_DIR not set")
     elif dataset_dir.is_dir():
         report["written"].append(_write(dataset_dir / SPEC_JSON.name, raw))
+        report["written"].append(_write(dataset_dir / DRAWERS_JSON.name, d_bytes))
         report["written"].append(_write(dataset_dir / SPEC_MD.name, md_bytes))
     else:
         report["skipped"].append(f"{dataset_dir} not reachable")
