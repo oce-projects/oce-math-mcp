@@ -2,9 +2,10 @@
 
 ## What it is
 
-A mathematics MCP server for Qwen3.6 and Claude. Goal: an extreme level of Qwen in mathematics,
-with deterministic and verifiable tools. The server also produces the true answers of the
-training dataset `mix_v4`.
+A mathematics MCP server for any language model that can call tools (local models such as Qwen,
+hosted models such as Claude). Goal: an extreme level in mathematics for the model that uses it,
+with deterministic and verifiable tools. The server also produces the true answers of training
+datasets (for example `mix_v4`).
 
 ## Read before working
 

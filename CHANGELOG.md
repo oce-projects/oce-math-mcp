@@ -2,6 +2,14 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.4.1 - 2026-12-10 (in progress)
+
+- Documentation for any language model (D120, spec 4.35.1): the README, `CLAUDE.md`, the spec and the
+  package description and docstring no longer name a target model. The server works with any model
+  that can call tools, local or hosted, through any MCP client; Qwen3.6 stays only as an example and as
+  the model of the measured starting benchmark. New `tests/test_model_neutral_docs.py` (6 tests) keeps
+  it so.
+
 ## 0.4.0 - 2026-11-27
 
 New formulas from the coverage measured on 2026-11-25 (233 formulas missing out of 903 in 11 Wikipedia

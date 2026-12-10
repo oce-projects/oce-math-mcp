@@ -1,7 +1,7 @@
 [project]
 name = "oce-math-mcp"
 dynamic = ["version"]
-description = "Mathematics MCP server for Qwen3.6: exact, symbolic and numerical calculations, number theory, answer checking, Italian calendar, 3D geometry and engineering formulas."
+description = "Mathematics MCP server for any language model that can call tools: exact, symbolic and numerical calculations, number theory, answer checking, Italian calendar, 3D geometry and engineering formulas."
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.12"

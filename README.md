@@ -5,27 +5,27 @@
 
 ## Badges
 
-![Version](https://img.shields.io/badge/version-0.4.0-blue)
+![Version](https://img.shields.io/badge/version-0.4.1-blue)
 ![Python](https://img.shields.io/badge/python-3.12%2B-blue)
 ![Platform](https://img.shields.io/badge/platform-windows%20%7C%20linux-lightgrey)
 ![License](https://img.shields.io/badge/license-Apache--2.0-green)
 
-A mathematics MCP (Model Context Protocol) server for local language models. It is built to train
-**Qwen3.6** and to let it work on calculations that a model cannot do in its head: exact
-arithmetic, symbolic algebra, calculus, number theory, numerical methods, answer checking, the
-Italian calendar, 3D geometry for CAD/CNC, formal proofs in Lean 4 and 89 engineering, physics
-and chemistry operations.
+A mathematics MCP (Model Context Protocol) server for any language model that can call tools, local
+or hosted, through any MCP client. It lets the model work on calculations that it cannot do in its
+head: exact arithmetic, symbolic algebra, calculus, number theory, numerical methods, answer checking,
+the Italian calendar, 3D geometry for CAD/CNC, formal proofs in Lean 4 and 89 engineering, physics and
+chemistry operations.
 
-**Status: version 0.4.0.** All 10 tools answer.
+**Status: version 0.4.1 (in progress).** All 10 tools answer.
 The contract defines 208 operations and all 208 are implemented (for `eng_calc` a test compares
 the contract with the code).
 
 ## Why
 
-The base model gets almost every complex calculation wrong: in the starting benchmark
-Qwen3.6-35B-A3B gave the exact result in 1 problem out of 12. A model should not compute in its
-head: it should call a deterministic, verifiable tool. The same server also produces the true
-answers of the training dataset.
+Language models get many complex calculations wrong. In the starting benchmark, Qwen3.6-35B-A3B (a
+local model) gave the exact result in 1 problem out of 12. A model should not compute in its head: it
+should call a deterministic, verifiable tool. The same server can also produce the true answers of a
+training dataset that teaches a model to use the tools.
 
 ## Tools
 

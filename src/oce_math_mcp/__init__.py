@@ -1,4 +1,4 @@
-"""oce-math-mcp: mathematics MCP server for Qwen3.6 and Claude."""
+"""oce-math-mcp: mathematics MCP server for any language model that can call tools."""
 
 from __future__ import annotations
 
