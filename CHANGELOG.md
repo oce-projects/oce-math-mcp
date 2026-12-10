@@ -20,6 +20,11 @@ Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
   operations: `nu` and `rho` of `convection_correlation`, `mixed` of `heat_exchanger_ntu` (with the 5
   `flow` values) and `altitude` and the suffixed state keys of `psychrometrics`. New
   `tests/test_spec_keys.py` checks every key of the 89 operations against the spec.
+- `math_numeric.quad` with 3 or more variables (D121, spec 4.36.0): with at most 15 digits it integrates with
+  scipy `nquad` (nested QUADPACK) in double precision. The field of a charged sphere as a triple integral in
+  spherical coordinates went over the 5 s limit and now takes 0.45 s (relative error under 1e-10). A QUADPACK
+  warning or a non-finite value is a `MATH_ERROR`. 1 and 2 variables and more digits keep mpmath. 8 tests in
+  `tests/test_quad_3d_d121.py`; mutation check: 7 caught out of 7.
 
 ## 0.4.0 - 2026-11-27
 

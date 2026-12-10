@@ -107,6 +107,63 @@ def _nsum(args: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     return {"value": mpmath.nstr(val, d)}
 
 
+NQUAD_MIN_VARS = 3  # D121: from 3 variables nested mpmath.quad is too slow for the 5 s limit
+NQUAD_MAX_DIGITS = 15  # double precision
+
+
+def _quad_nquad(f: Any, lims: list[tuple[Any, Any, Any]], d: int, ctx: Ctx) -> dict[str, Any]:
+    """3 or more variables in double precision: nested QUADPACK (scipy nquad), D121.
+
+    The first bound is the innermost integral, as in the mpmath path; a bound may use only the
+    variables of the outer integrals (checked by check_bound_order).
+    """
+    import warnings
+
+    from scipy.integrate import IntegrationWarning, nquad
+
+    syms = [v for v, _, _ in lims]
+    fn = compile_expr(f, syms)
+
+    def bound(e: Any, outer: list[Any]) -> Callable[..., float]:
+        if e.free_symbols:
+            g = compile_expr(e, outer)
+            return lambda *xs: float(g(*xs[: len(outer)]))
+        c = float(sp.N(e))
+        return lambda *xs: c
+
+    ranges: list[Callable[..., list[float]]] = []
+    for k, (_, a, b) in enumerate(lims):
+        outer = syms[k + 1 :]
+        lo, hi = bound(a, outer), bound(b, outer)
+        ranges.append(lambda *xs, lo=lo, hi=hi: [lo(*xs), hi(*xs)])
+
+    def integrand(*xs: float) -> float:
+        return float(fn(*xs))
+
+    # The first QUADPACK warning stops the whole nested integral: with "always" a divergent inner
+    # integral was retried at every outer point and went on for minutes.
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", IntegrationWarning)
+        try:
+            res = nquad(integrand, ranges, opts={"limit": 100})
+            val, err = float(res[0]), float(res[1])
+        except IntegrationWarning as w:
+            raise ToolError(
+                "MATH_ERROR", f"The integral does not converge: QUADPACK reports {w}"
+            ) from None
+        except (ZeroDivisionError, OverflowError, ValueError) as e:
+            raise ToolError("MATH_ERROR", f"The integral cannot be computed: {e}.") from None
+    if not (math.isfinite(val) and math.isfinite(err)):
+        raise ToolError("MATH_ERROR", "The integral does not converge (non-finite value).")
+    ctx.warn(
+        f"{len(lims)} variables: integrated with scipy nquad (nested QUADPACK) in double precision, "
+        "about 15 significant digits (D121)."
+    )
+    shown = min(d, NQUAD_MAX_DIGITS)
+    ctx.formatted = f"∫ ≈ {mpmath.nstr(mpmath.mpf(val), shown)}"
+    return {"value": mpmath.nstr(mpmath.mpf(val), shown), "error_estimate": float(err)}
+
+
 @op("quad")
 def _quad(args: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     d = _digits(args)
@@ -132,6 +189,8 @@ def _quad(args: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
             '[["x", 0, 1], ["y", 0, "x"]]',
         )
     check_bound_order(lims)  # D91
+    if len(lims) >= NQUAD_MIN_VARS and d <= NQUAD_MAX_DIGITS:
+        return _quad_nquad(f, lims, d, ctx)
     fn = compile_mp(f, syms, dps)
     bound_fns = [
         (
