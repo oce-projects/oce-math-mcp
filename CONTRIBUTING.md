@@ -63,7 +63,8 @@ An `eng_calc` operation (or another tool operation) is complete when it has:
 - a validity range: a warning when the inputs leave it, an error when the formula has no meaning;
 - the source of the formula (book, standard or paper) in the code;
 - tests against an independent reference (rule 3), including at least one limit or extreme case;
-- an entry in the contract (rule 6).
+- an entry in the contract (rule 6), with every input key written in the spec rows of the operation
+  (`tests/test_spec_keys.py` checks it).
 
 ## Checks before a pull request
 
