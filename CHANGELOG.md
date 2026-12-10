@@ -2,7 +2,7 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
-## 0.5.0 - 2026-12-10 (in progress)
+## 0.5.0 - 2026-12-10
 
 Version 0.4.1 was never released: its changes below are part of 0.5.0.
 

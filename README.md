@@ -20,7 +20,7 @@ Any AI with MCP access can use it, local or in the cloud: assistants such as Cla
 OpenAI Codex and Gemini CLI, and local models run through an MCP client. A model without an MCP client
 can use the same tools as function definitions (step 4).
 
-**Status: version 0.5.0 (in progress).** All 28 tools answer: the 10 computation tools, the 4
+**Status: version 0.5.0.** All 28 tools answer: the 10 computation tools, the 4
 largest split into drawers of at most 12 operations (decision D122). The contract defines 208
 operations and all 208 are implemented (for `eng_calc` a test compares the contract with the code).
 
