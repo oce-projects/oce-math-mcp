@@ -1,6 +1,6 @@
 # `oce-math-mcp` V3 specification: final tool catalogue
 
-Spec version: **5.2.0** of 2026-12-21 (3.1.0: 3D drawing operations in `geom3d_calc` and the
+Spec version: **5.3.0** of 2026-12-21 (3.1.0: 3D drawing operations in `geom3d_calc` and the
 `show_steps` field, decisions D22 and D23; 3.2.0: `date_calc` with recurring events, time zones, real
 hours between two instants, age in months and weeks, decision D24; 3.3.0: tool status in server
 0.1.0, `lean_check` with code filter and axiom check, decision D36; 3.4.0:
@@ -36,7 +36,8 @@ decision D47;
 4.36.0: `quad` with 3 or more variables and at most 15 digits integrates with scipy nquad, decision D121
 5.0.0: drawers, decision D122: tools/list shows 28 tools of at most 12 operations each; `eng_calc`, `math_solve`, `number_theory` and `geom3d_calc` are split by subject, the 10 tools stay callable and `OCE_MATH_TOOLSET=classic` lists them as before
 5.1.0: levels, decision D123: `OCE_MATH_LEVELS` lists only the drawers of the chosen numbered levels (`1,9`, `1-7`, `1,3-5,9`; `0` or unset lists all); a drawer outside them can still be called
-5.2.0: robotics, decision D124: 6 operations of `geom3d_calc` in the drawer `robotics`, level 16). Server: `oce-math-mcp` (package `oce_math_mcp`).
+5.2.0: robotics, decision D124: 6 operations of `geom3d_calc` in the drawer `robotics`, level 16;
+5.3.0: CNC, decision D125: 6 operations of `geom3d_calc` in the drawer `cnc`, level 17). Server: `oce-math-mcp` (package `oce_math_mcp`).
 
 **This spec replaces V2** (`SPEC_OCE_MATH_MCP_E_PIANO_V2.md`) for the tool catalogue and for the
 JSON schemas. The decisions behind it are D13-D21 in `docs/DECISIONS.md`.
@@ -88,7 +89,7 @@ are the same. The rule comes from an earlier assistant of the maintainer: 167 fl
 local model invent tool names, 14 drawers took the right choice from 52% to 100%. No tool has more
 than 12 operations; the split tools give drawers of 5 to 11.
 
-- `OCE_MATH_TOOLSET=drawers` (default) lists the 29 drawers (28 in D122, `robotics` added in D124);
+- `OCE_MATH_TOOLSET=drawers` (default) lists the 30 drawers (28 in D122, `robotics` added in D124, `cnc` in D125);
   `classic` lists the 10 tools.
 - Every name of both sets can always be called; the response carries the name that was called.
 - An operation asked of the wrong drawer is refused with the name of the drawer that has it:
@@ -118,6 +119,7 @@ than 12 operations; the split tools give drawers of 5 to 11.
 | `geom3d_measure` | `geom3d_calc` | `point_plane_distance`, `line_plane_intersect`, `point_line_distance`, `intersect`, `solid_properties`, `section_properties`, `mesh_properties`, `composite_properties`, `point_cloud` | 1023 |
 | `geom3d_sketch` | `geom3d_calc` | `pcd_holes`, `polygon_2d`, `circle_3pts`, `arc_fillet`, `triangle_solve`, `curve_points`, `feature_points`, `pattern` | 710 |
 | `robotics` | `geom3d_calc` | `robot_fk`, `robot_jacobian`, `robot_ik`, `robot_dynamics`, `trajectory`, `mobile_robot` | 1208 |
+| `cnc` | `geom3d_calc` | `tool_life`, `surface_finish`, `gcode_arc`, `toolpath_offset`, `thread_geometry`, `five_axis` | 1143 |
 | `eng_structures` | `eng_calc` | `hooke_elastic`, `beam_calc`, `continuous_beam`, `plate_bending`, `truss`, `cable_catenary`, `euler_buckling`, `torsion_section`, `pressure_vessel` | 1747 |
 | `eng_stress` | `eng_calc` | `stress_criterion`, `strain_analysis`, `stress_concentration`, `thermal_stress`, `fatigue_life`, `contact_hertz`, `interference_fit`, `material_lookup` | 1658 |
 | `eng_machine_design` | `eng_calc` | `shaft_torsion_bending`, `bolt_joint`, `weld_fillet`, `spring_helical`, `gear_spur`, `planetary_gear`, `bearing_life`, `journal_bearing`, `belt_drive`, `cnc_machining` | 1742 |
@@ -129,13 +131,13 @@ than 12 operations; the split tools give drawers of 5 to 11.
 | `eng_optics_waves` | `eng_calc` | `optics_acoustics`, `geometric_optics`, `wave_optics`, `waves`, `em_radiation`, `photometry` | 1887 |
 | `eng_modern_physics` | `eng_calc` | `physical_constant`, `modern_physics`, `special_relativity`, `nuclide_data`, `radioactive_decay`, `nuclear_reaction`, `nuclear_scattering` | 2189 |
 | `eng_chemistry` | `eng_calc` | `molar_mass`, `reaction_stoich`, `acid_base`, `solution_prep`, `reaction_kinetics`, `electrochemistry`, `electronegativity` | 1368 |
-| **29 tools** | | | **48916** |
+| **30 tools** | | | **50061** |
 <!-- DRAWERS-END -->
 
 ### Levels (decision D123)
 
 The drawers are grouped into numbered **levels** by subject, so that an agent lists only what its
-work needs: an agent that writes web pages needs level 1 (2 tools), not the 29 drawers.
+work needs: an agent that writes web pages needs level 1 (2 tools), not the 30 drawers.
 
 - `OCE_MATH_LEVELS` chooses the listed levels: a list (`1,9`), a range with both ends included
   (`1-7`) or both (`1,3-5,9`). Spaces are ignored and a level written twice counts once.
@@ -154,7 +156,7 @@ The characters are those of each drawer schema in the table above, summed (MCP f
 <!-- LEVELS-START -->
 | Level | Subject | Tools | Characters of the schemas |
 |---|---|---|---|
-| 0 | every level | all 29 | 48858 |
+| 0 | every level | all 30 | 50001 |
 | 1 | basic arithmetic and checking | `math_eval`, `math_verify` | 2323 |
 | 2 | dates and deadlines | `date_calc` | 2027 |
 | 3 | algebra: equations, systems, matrices, polynomials | `math_algebra` | 1685 |
@@ -171,6 +173,7 @@ The characters are those of each drawer schema in the table above, summed (MCP f
 | 14 | theoretical physics | `math_physics` | 4778 |
 | 15 | code execution: Python and Lean | `python_sandbox`, `lean_check` | 1198 |
 | 16 | robotics: robot arms and wheeled robots | `robotics` | 1208 |
+| 17 | CNC: tool life, finish, arcs, offsets, threads, 5 axes | `cnc` | 1143 |
 <!-- LEVELS-END -->
 
 ---
@@ -783,6 +786,26 @@ et al., Robotics: Modelling, Planning and Control (trajectories, damped least sq
 Manipulability of Robotic Mechanisms (1985); R. Siegwart, I. Nourbakhsh, D. Scaramuzza, Introduction to
 Autonomous Mobile Robots (differential drive). Out of scope: robot description files (URDF),
 simulation, collisions, ROS.
+
+### CNC operations (decision D125, drawer `cnc`, level 17)
+
+Geometry and tooling of CNC machining. Every input is in `params`. Lengths are in the unit of the
+program (mm for CNC; the result keeps the same unit), angles in degrees. Cutting data (speed, feed,
+material removal, power) stay in `eng_calc.cnc_machining`. Results are rounded to 12 decimals.
+
+| Operation | Fields | Keys of `result` and rules |
+|---|---|---|
+| `tool_life` | `params.mode`: `life` (`C`, `n`, `Vc` m/min), `speed` (`C`, `n`, `T` min), `economic` (`C`, `n`, `tool_change_time` min, `tool_cost`, `machine_rate` per min) | Taylor Vc T^n = C, 0 < n < 1. life: `T`; speed: `Vc`; economic: `T_min_cost` = (1/n - 1)(t_change + tool_cost / machine_rate), `Vc_min_cost`, `T_max_production` = (1/n - 1) t_change, `Vc_max_production` |
+| `surface_finish` | `params.mode`: `turning` (`f` feed per rev, `r_nose`), `scallop` (`R` ball radius, `stepover` or `h`), `chip_thinning` (`D`, `ae`, `fz` or `h_target`) | turning: `Rt` = r - sqrt(r² - f²/4), `Rt_approx` = f²/(8 r), `Ra` of the circular profile (closed form), `Ra_approx` = f²/(32 r) (textbook value; the exact small-feed limit is f²/(18 sqrt(3) r), about 2.6% higher); scallop: `h`, `stepover`; chip_thinning: `engagement_deg` (cos phi = 1 - 2 ae / D), `h_max` = fz sin(phi) for ae < D/2 (fz otherwise), `fz_adjusted` = h_target / sin(phi) |
+| `gcode_arc` | `params.start`, `params.end` (`[x, y]`), `params.direction` (`G2` clockwise, `G3` counterclockwise), `params.ij` (centre relative to the start) or `params.R` (negative for the arc over 180 deg), `params.tolerance` (0.01) | `center`, `radius`, `start_angle_deg`, `end_angle_deg`, `sweep_deg` (positive counterclockwise; same start and end with I J = full circle), `length`, `radius_error` (start and end radius), `radius_ok`; a warning above the tolerance. R shorter than half the chord: MATH_ERROR |
+| `toolpath_offset` | `params.points` (closed polygon, 3 to 10,000 `[x, y]`), `params.offset` (tool radius), `params.side` (`outside`, `inside`) | `points` (each edge moved along its normal, sharp corners at the crossing of the moved edges), `area`, `perimeter`, `corner` = `sharp`. An offset that removes or reverses an edge: MATH_ERROR. Convex and simple concave profiles; no self-intersection repair |
+| `thread_geometry` | `params.size` (`M1` to `M64`, ISO 262 coarse pitch) or `params.d`, `params.P`; optional `params.tool_diameter`, `params.kind` (`internal`, `external`), `params.feed_edge` | ISO 68-1: `H` = sqrt(3)/2 P, `d2` = d - 3H/4, `D1` = d - 5H/4, `d3` = d - 17H/12, `h3` = 17H/24, `tap_drill` = d - P; thread milling: `path_radius` = (d - tool)/2 inside or (d + tool)/2 outside, `lead_per_turn` = P, `feed_center` = feed_edge path_radius / (d/2). A cutter wider than D1 inside: MATH_ERROR |
+| `five_axis` | `params.vector` (tool axis in the part frame), `params.kinematics` (`AC`: tilt about X; `BC`: tilt about Y), `params.previous` (`[tilt, C]`, default `[0, 0]`) | `solutions` (both `[tilt, C]` with Rz(C) R(tilt) z = vector), `angles` (closest to `previous`), `singular` (tool along Z: C free, the previous C is kept, warning). Check the sign conventions of the machine |
+
+Sources: F. W. Taylor, On the Art of Cutting Metals (1907); M. P. Groover, Fundamentals of Modern
+Manufacturing (economic tool life, surface roughness); ISO 68-1 and ISO 262 (metric threads);
+RS-274 / ISO 6983 (G2, G3, I J, R). Out of scope: reading or simulating whole G-code programs, CAM
+tool paths, collision checks.
 
 ---
 
@@ -1748,7 +1771,7 @@ the interpreter runs without errors.
   },
   {
     "name": "geom3d_calc",
-    "description": "3D geometry for CAD, CNC and robotics: vector operations, angles, rotations (Euler, axis-angle), 4x4 homogeneous transforms, quaternions, Denavit-Hartenberg forward kinematics, distances and intersections, cylindrical and spherical coordinates, bolt holes, solid and cross-section properties. For 3D drawing: 2D sketch profiles, circles through 3 points, fillets, triangle solving, curves as point lists (helix, involute, spline, parametric), CAD pick points on faces and edges, patterns, point clouds, mesh and composite part checks (volume, centroid, bounding box). Robotics (D124): forward and inverse kinematics with classic or modified DH, Jacobian and singularities, Newton-Euler dynamics, joint and Cartesian trajectories, differential-drive wheeled robots.",
+    "description": "3D geometry for CAD, CNC and robotics: vector operations, angles, rotations (Euler, axis-angle), 4x4 homogeneous transforms, quaternions, Denavit-Hartenberg forward kinematics, distances and intersections, cylindrical and spherical coordinates, bolt holes, solid and cross-section properties. For 3D drawing: 2D sketch profiles, circles through 3 points, fillets, triangle solving, curves as point lists (helix, involute, spline, parametric), CAD pick points on faces and edges, patterns, point clouds, mesh and composite part checks (volume, centroid, bounding box). Robotics (D124): forward and inverse kinematics with classic or modified DH, Jacobian and singularities, Newton-Euler dynamics, joint and Cartesian trajectories, differential-drive wheeled robots. CNC (D125): Taylor tool life, theoretical surface finish, G2/G3 arcs, tool radius offset, ISO metric threads and thread milling, 5-axis rotary angles.",
     "parameters": {
       "type": "object",
       "properties": {
@@ -1762,7 +1785,8 @@ the interpreter runs without errors.
             "polygon_2d", "circle_3pts", "arc_fillet", "triangle_solve", "curve_points",
             "intersect", "feature_points", "pattern", "point_cloud", "mesh_properties",
             "composite_properties", "robot_fk", "robot_jacobian", "robot_ik", "robot_dynamics",
-            "trajectory", "mobile_robot"
+            "trajectory", "mobile_robot", "tool_life", "surface_finish", "gcode_arc",
+            "toolpath_offset", "thread_geometry", "five_axis"
           ]
         },
         "v1": {"type": "array", "items": {"type": "number"}},

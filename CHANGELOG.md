@@ -2,6 +2,20 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.8.0 - in progress
+
+- CNC (D125, spec 5.3.0, level 17): drawer `cnc` with 6 new operations of `geom3d_calc`, all inputs in
+  `params`. `tool_life` (Taylor life and speed, minimum-cost and maximum-production tool life);
+  `surface_finish` (theoretical Rt and Ra of turning, closed-form Ra of the circular profile, scallop
+  height of a ball end mill, radial chip thinning); `gcode_arc` (G2/G3 arc from I J or R: centre,
+  sweep, length, start and end radius check); `toolpath_offset` (tool radius offset of a closed polygon,
+  sharp corners, refusal when an edge would vanish); `thread_geometry` (ISO 68-1 diameters from the ISO
+  262 coarse pitches, tap drill, thread milling path and feed); `five_axis` (both tilt and rotary angle
+  pairs of AC and BC tables for a tool axis, the one closest to the previous pose, singularity on Z).
+  New module `tools/geom3d_cnc.py` and `tests/test_cnc_d125.py`: expected values from the inverse law,
+  a grid search of the cost, geometric constructions, adaptive quadrature and scipy rotations. Counts
+  updated on purpose: 30 drawers, 220 operations, levels 1-17.
+
 ## 0.7.0 - 2026-12-21
 
 - Robotics (D124, spec 5.2.0, level 16): drawer `robotics` with 6 new operations of `geom3d_calc`, all

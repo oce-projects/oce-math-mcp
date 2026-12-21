@@ -1456,4 +1456,5 @@ def _composite(args: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     return out
 
 
-from . import geom3d_robot  # noqa: E402, F401  (robotics operations, D124)
+# Operations in other modules register themselves with @op: robotics (D124) and CNC (D125).
+from . import geom3d_cnc, geom3d_robot  # noqa: E402, F401

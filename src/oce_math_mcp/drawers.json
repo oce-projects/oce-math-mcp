@@ -1254,6 +1254,37 @@
     }
   },
   {
+    "name": "cnc",
+    "description": "CNC machining geometry and tooling (D125). Put the inputs in params; lengths in the unit of the program (mm), angles in degrees. tool_life: mode (life: C, n, Vc; speed: C, n, T; economic: C, n, tool_change_time, tool_cost, machine_rate). surface_finish: mode (turning: f, r_nose; scallop: R and stepover or h; chip_thinning: D, ae, fz or h_target). gcode_arc: start, end, direction G2 or G3, ij or R (negative over 180 deg), tolerance. toolpath_offset: points (closed polygon), offset, side outside or inside. thread_geometry: size (M1 to M64) or d and P; tool_diameter, kind internal or external, feed_edge. five_axis: vector (tool axis), kinematics AC or BC, previous [tilt, C]. Cutting data (speeds, feeds, power) are in eng_machine_design.cnc_machining.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "tool_life",
+            "surface_finish",
+            "gcode_arc",
+            "toolpath_offset",
+            "thread_geometry",
+            "five_axis"
+          ]
+        },
+        "params": {
+          "type": "object"
+        },
+        "show_steps": {
+          "type": "boolean",
+          "default": false,
+          "description": "Add numbered steps to result.steps."
+        }
+      },
+      "required": [
+        "operation"
+      ]
+    }
+  },
+  {
     "name": "eng_structures",
     "description": "Structures: Hooke's law, beams, continuous beams (three moments), thin circular and rectangular plates, pin-jointed 2D and 3D trusses with the direct stiffness method (member forces and stresses, reactions, nodal displacements, strain energy, degree of static indeterminacy), catenary cables (from span and length with level or unequal supports, from sag, from horizontal tension), Euler buckling, torsion of non-circular sections (circle, annulus, ellipse, equilateral triangle, rectangle, thin-walled open and closed sections by Bredt), thin and thick pressure vessels. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Results are in SI units, with the formula used. Keys of params by operation: hooke_elastic: A, E, F, G, L, epsilon, gamma, nu, sigma, tau; beam_calc: E, F, I, L, W, a, c, load, q, support; continuous_beam: EI, left, right, settlements, spans; plate_bending: E, a, b, h, nu, q, shape, support; truss: A, E, loads, members, nodes, supports; cable_catenary: H, L, T0, mode, sag, v, w; euler_buckling: A, E, F, I, K, L, Sy, end; torsion_section: A_m, D, D_e, D_i, G, L, R, R_e, R_i, T, a, b, p, q, shape, t, walls; pressure_vessel: Sy, d_i, d_o, ends, p, p_o, r_i, r_o, shape, t.",
     "parameters": {

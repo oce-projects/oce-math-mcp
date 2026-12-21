@@ -3,8 +3,8 @@
 The 10 computation tools of the contract (`tools.json`) stay as they are. The 4 largest ones
 (`eng_calc` 89 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 24) are split into
 drawers by subject: a drawer holds some operations of its parent tool and only the fields that
-these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 29 tools
-(28 in D122, plus `robotics` in D124) instead of 10, but no tool has more than 12 operations: the
+these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 30 tools
+(28 in D122, plus `robotics` in D124 and `cnc` in D125) instead of 10, but no tool has more than 12 operations: the
 rule comes from an earlier assistant of the maintainer, where 167 flat tools made the local model
 invent tool names and 14 drawers took the right choice from 52% to 100%.
 
@@ -296,6 +296,28 @@ DRAWERS: tuple[Drawer, ...] = (
             "robot_dynamics",
             "trajectory",
             "mobile_robot",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "cnc",
+        "geom3d_calc",
+        "CNC machining geometry and tooling (D125). Put the inputs in params; lengths in the unit "
+        "of the program (mm), angles in degrees. tool_life: mode (life: C, n, Vc; speed: C, n, T; "
+        "economic: C, n, tool_change_time, tool_cost, machine_rate). surface_finish: mode (turning: "
+        "f, r_nose; scallop: R and stepover or h; chip_thinning: D, ae, fz or h_target). gcode_arc: "
+        "start, end, direction G2 or G3, ij or R (negative over 180 deg), tolerance. "
+        "toolpath_offset: points (closed polygon), offset, side outside or inside. "
+        "thread_geometry: size (M1 to M64) or d and P; tool_diameter, kind internal or external, "
+        "feed_edge. five_axis: vector (tool axis), kinematics AC or BC, previous [tilt, C]. Cutting "
+        "data (speeds, feeds, power) are in eng_machine_design.cnc_machining.",
+        (
+            "tool_life",
+            "surface_finish",
+            "gcode_arc",
+            "toolpath_offset",
+            "thread_geometry",
+            "five_axis",
         ),
         fields=("params",),
     ),

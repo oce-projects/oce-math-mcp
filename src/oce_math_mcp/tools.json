@@ -214,7 +214,7 @@
   },
   {
     "name": "geom3d_calc",
-    "description": "3D geometry for CAD, CNC and robotics: vector operations, angles, rotations (Euler, axis-angle), 4x4 homogeneous transforms, quaternions, Denavit-Hartenberg forward kinematics, distances and intersections, cylindrical and spherical coordinates, bolt holes, solid and cross-section properties. For 3D drawing: 2D sketch profiles, circles through 3 points, fillets, triangle solving, curves as point lists (helix, involute, spline, parametric), CAD pick points on faces and edges, patterns, point clouds, mesh and composite part checks (volume, centroid, bounding box). Robotics (D124): forward and inverse kinematics with classic or modified DH, Jacobian and singularities, Newton-Euler dynamics, joint and Cartesian trajectories, differential-drive wheeled robots.",
+    "description": "3D geometry for CAD, CNC and robotics: vector operations, angles, rotations (Euler, axis-angle), 4x4 homogeneous transforms, quaternions, Denavit-Hartenberg forward kinematics, distances and intersections, cylindrical and spherical coordinates, bolt holes, solid and cross-section properties. For 3D drawing: 2D sketch profiles, circles through 3 points, fillets, triangle solving, curves as point lists (helix, involute, spline, parametric), CAD pick points on faces and edges, patterns, point clouds, mesh and composite part checks (volume, centroid, bounding box). Robotics (D124): forward and inverse kinematics with classic or modified DH, Jacobian and singularities, Newton-Euler dynamics, joint and Cartesian trajectories, differential-drive wheeled robots. CNC (D125): Taylor tool life, theoretical surface finish, G2/G3 arcs, tool radius offset, ISO metric threads and thread milling, 5-axis rotary angles.",
     "parameters": {
       "type": "object",
       "properties": {
@@ -228,7 +228,8 @@
             "polygon_2d", "circle_3pts", "arc_fillet", "triangle_solve", "curve_points",
             "intersect", "feature_points", "pattern", "point_cloud", "mesh_properties",
             "composite_properties", "robot_fk", "robot_jacobian", "robot_ik", "robot_dynamics",
-            "trajectory", "mobile_robot"
+            "trajectory", "mobile_robot", "tool_life", "surface_finish", "gcode_arc",
+            "toolpath_offset", "thread_geometry", "five_axis"
           ]
         },
         "v1": {"type": "array", "items": {"type": "number"}},
