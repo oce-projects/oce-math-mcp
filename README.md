@@ -5,7 +5,7 @@
 
 ## Badges
 
-![Version](https://img.shields.io/badge/version-0.6.0-blue)
+![Version](https://img.shields.io/badge/version-0.7.0-blue)
 ![Python](https://img.shields.io/badge/python-3.12%2B-blue)
 ![Platform](https://img.shields.io/badge/platform-windows%20%7C%20linux-lightgrey)
 ![License](https://img.shields.io/badge/license-Apache--2.0-green)
@@ -20,10 +20,10 @@ Any AI with MCP access can use it, local or in the cloud: assistants such as Cla
 OpenAI Codex and Gemini CLI, and local models run through an MCP client. A model without an MCP client
 can use the same tools as function definitions (step 4).
 
-**Status: version 0.6.0.** All 28 tools answer: the 10 computation tools, the 4
-largest split into drawers of at most 12 operations (decision D122), grouped into 15 numbered levels
-that a client can list one by one (decision D123). The contract defines 208
-operations and all 208 are implemented (for `eng_calc` a test compares the contract with the code).
+**Status: version 0.7.0.** All 29 tools answer: the 10 computation tools, the 4
+largest split into drawers of at most 12 operations (decision D122), grouped into 16 numbered levels
+that a client can list one by one (decision D123); level 16 is robotics (decision D124). The contract
+defines 214 operations and all 214 are implemented (for `eng_calc` a test compares the contract with the code).
 
 ## Why
 
@@ -34,7 +34,7 @@ training dataset that teaches a model to use the tools.
 
 ## Tools
 
-The server lists **28 tools**: the 10 computation tools, with the 4 largest split into drawers by
+The server lists **29 tools**: the 10 computation tools, with the 4 largest split into drawers by
 subject (decision D122). No tool has more than 12 operations, and a drawer shows only the fields
 that its operations use, so a model reads a short menu and does not invent names. An operation
 asked of the wrong drawer gets the name of the right one. `OCE_MATH_TOOLSET=classic` lists the 10
@@ -59,6 +59,7 @@ computation tools instead; every name of both sets can always be called.
 | `geom3d_transforms` | vectors, rotations, 4x4 transforms, quaternions, Denavit-Hartenberg, coordinates | 7 |
 | `geom3d_measure` | distances, intersections, solid, section, mesh and point-cloud properties | 9 |
 | `geom3d_sketch` | bolt circles, 2D profiles, fillets, triangles, curves, CAD pick points, patterns | 8 |
+| `robotics` | robot arms (forward and inverse kinematics, Jacobian, Newton-Euler dynamics), trajectories, differential-drive wheeled robots | 6 |
 | `eng_structures` | Hooke's law, beams, continuous beams, plates, trusses, cables, buckling, torsion, pressure vessels | 9 |
 | `eng_stress` | failure criteria, strain rosettes, stress concentration, thermal stress, fatigue, Hertz contact, fits, a material database with cited sources | 8 |
 | `eng_machine_design` | shafts, bolts, welds, springs, spur and planetary gears, bearings, belts, CNC cutting | 10 |
@@ -90,7 +91,7 @@ and `OCE_MATH_LEVELS` lists only the chosen ones:
 
 | Level | Subject | Tools |
 |---|---|---|
-| 0 | every level (also when the variable is not set) | all 28 |
+| 0 | every level (also when the variable is not set) | all 29 |
 | 1 | basic arithmetic and checking | `math_eval`, `math_verify` |
 | 2 | dates and deadlines | `date_calc` |
 | 3 | algebra: equations, systems, matrices, polynomials | `math_algebra` |
@@ -106,13 +107,14 @@ and `OCE_MATH_LEVELS` lists only the chosen ones:
 | 13 | modern physics and chemistry | `eng_modern_physics`, `eng_chemistry` |
 | 14 | theoretical physics | `math_physics` |
 | 15 | code execution: Python and Lean | `python_sandbox`, `lean_check` |
+| 16 | robotics: robot arms and wheeled robots | `robotics` |
 
 - A list: `OCE_MATH_LEVELS=1,9`. A range, both ends included: `1-7`. Both: `1,3-5,9`.
 - A drawer outside the chosen levels is not listed, but it can still be called.
 - A wrong value stops the server at start with a message that gives the valid levels.
 - The numbers never change once released: new levels are added at the end.
 
-Level 1 lists 2 tools in 2,323 characters of schema; all 28 drawers take 47,650. The size of every
+Level 1 lists 2 tools in 2,323 characters of schema; all 29 drawers take 48,858. The size of every
 level is in the spec (`docs/spec/SPEC_OCE_MATH_MCP_V3.md`, section "Levels").
 
 ## Installation
@@ -177,19 +179,19 @@ calls with known answers. It prints a JSON report and exits with code 0 only if 
 ```json
 {
   "ok": true,
-  "server_version": "0.5.0",
-  "python": "3.13.13",
-  "tools": 28,
+  "server_version": "0.7.0",
+  "python": "3.12.13",
+  "tools": 29,
   "checks": [
     {
       "name": "initialize",
       "ok": true,
-      "detail": "oce-math-mcp 0.5.0"
+      "detail": "oce-math-mcp 0.7.0"
     },
     {
       "name": "tools/list",
       "ok": true,
-      "detail": "28 tools"
+      "detail": "29 tools"
     },
     {
       "name": "math_eval",
@@ -202,8 +204,8 @@ calls with known answers. It prints a JSON report and exits with code 0 only if 
       "detail": "mirror f = 0.1 m, d_o = 0.3 m: d_i = 0.15 m (0.15 expected)"
     }
   ],
-  "lean": "installed",
-  "seconds": 9.78
+  "lean": "not installed (optional: --install-lean)",
+  "seconds": 2.49
 }
 ```
 
@@ -278,8 +280,8 @@ Only `lean_check` needs it. See [Lean 4 and Mathlib](#lean-4-and-mathlib).
 ### Platform
 
 Tested on Windows 10 with Python 3.12.13 and 3.13.13, and on Ubuntu 22.04 (x86_64) with Python
-3.12.13 (version 0.6.0, 2026-12-21): `--self-check` passes and the test suite gives 1,780
-passed and 8 skipped (Lean and `pyarrow` not installed). On Linux the memory
+3.12.13 (version 0.7.0, 2026-12-21): `--self-check` passes and the test suite gives 1,838
+passed and 9 skipped (Lean, `pyarrow` and the dataset mirror not installed). On Linux the memory
 limit of the computing process is `RLIMIT_AS`: `/proc/<pid>/limits` of a worker shows 1,073,741,824
 bytes for `memory_mb = 1024`, and a 12.8 GB array is refused. Not tested: Lean on Linux, and macOS.
 
@@ -332,7 +334,7 @@ The HTTP transport has no authentication. Keep the default host `127.0.0.1`; do 
 | Environment variable | Effect |
 |---|---|
 | `OCE_MATH_POOL_SIZE` | number of computing processes |
-| `OCE_MATH_TOOLSET` | `drawers` (default): list the 28 drawers; `classic`: list the 10 computation tools (decision D122) |
+| `OCE_MATH_TOOLSET` | `drawers` (default): list the 29 drawers; `classic`: list the 10 computation tools (decision D122) |
 | `OCE_MATH_LEVELS` | levels of drawers to list: `1,9`, `1-7` or `1,3-5,9`; `0` or unset: every level (decision D123) |
 | `OCE_MATH_ELAN_HOME` | elan folder (default `.lean-tools/elan` in the repo) |
 | `OCE_MATH_LEAN_PROJECT` | Lean project with Mathlib (default `lean/` in the repo) |
@@ -426,7 +428,7 @@ one scans the repo for personal data before publication.
 
 ## Documents
 
-- `docs/spec/SPEC_OCE_MATH_MCP_V3.md`: contract of the 10 tools and table of the 28 drawers
+- `docs/spec/SPEC_OCE_MATH_MCP_V3.md`: contract of the 10 tools and table of the 29 drawers
 - `docs/DECISIONS.md`: decision log (the D numbers quoted in the code)
 - `docs/BENCHMARK.md`: measured times
 - `CHANGELOG.md`: version history

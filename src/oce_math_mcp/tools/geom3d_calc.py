@@ -1454,3 +1454,6 @@ def _composite(args: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         out["mass"] = rho * vol * f**3
     ctx.formatted = f"Volume {vol:.6g}"
     return out
+
+
+from . import geom3d_robot  # noqa: E402, F401  (robotics operations, D124)

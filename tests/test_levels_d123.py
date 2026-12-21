@@ -40,6 +40,7 @@ FROZEN = {
     13: ("eng_modern_physics", "eng_chemistry"),
     14: ("math_physics",),
     15: ("python_sandbox", "lean_check"),
+    16: ("robotics",),
 }
 
 
@@ -91,7 +92,7 @@ def test_zero_or_empty_means_every_level(spec: str) -> None:
 @pytest.mark.parametrize(
     ("spec", "message"),
     [
-        ("16", "unknown level 16"),
+        ("17", "unknown level 17"),
         ("1,99", "unknown level 99"),
         ("5-3", "range 5-3"),
         ("1,,3", "empty"),
@@ -106,7 +107,7 @@ def test_wrong_levels_are_refused_with_the_valid_ones(spec: str, message: str) -
     with pytest.raises(ValueError, match="OCE_MATH_LEVELS") as err:
         levels.parse(spec)
     assert message in str(err.value)
-    assert "1-15" in str(err.value)
+    assert "1-16" in str(err.value)
 
 
 def test_listed_drawers_keep_the_order_of_the_drawers() -> None:

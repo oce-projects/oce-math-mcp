@@ -2,6 +2,21 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.7.0 - 2026-12-21
+
+- Robotics (D124, spec 5.2.0, level 16): drawer `robotics` with 6 new operations of `geom3d_calc`, all
+  inputs in `params`. `robot_fk` (classic or modified Denavit-Hartenberg, revolute and prismatic joints,
+  tool frame, pose as matrix, quaternion and ZYX angles, every link frame); `robot_jacobian` (geometric
+  Jacobian, twist, joint torques from a wrench, singular values, manipulability, singularity of the whole
+  Jacobian and of its linear rows); `robot_ik` (closed form for planar 2R and 3R arms, damped least
+  squares with joint limits otherwise); `robot_dynamics` (recursive Newton-Euler: torques, mass matrix,
+  gravity and Coriolis terms); `trajectory` (cubic, quintic, trapezoid with given time or minimum time,
+  Cartesian straight line with SLERP); `mobile_robot` (differential drive: forward, inverse, odometry
+  with exact arcs). New module `tools/geom3d_robot.py` and `tests/test_robotics_d124.py`: every expected
+  value comes from an independent method (closed forms, finite differences of the forward kinematics,
+  the Lagrange equations of the two-link arm, energies from the link frames, linear systems solved in
+  the test). Counts updated on purpose: 29 drawers, 214 operations, levels 1-16.
+
 ## 0.6.0 - 2026-12-21
 
 - Levels (D123, spec 5.1.0): the 28 drawers are grouped into **15 numbered levels** by subject, and

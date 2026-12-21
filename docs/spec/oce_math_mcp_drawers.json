@@ -1223,6 +1223,37 @@
     }
   },
   {
+    "name": "robotics",
+    "description": "Robot arms and wheeled robots (D124). Put the inputs in params. Arms: robot = {convention: classic (default) or modified DH, links: [{a, alpha_deg, d, theta_deg, joint: revolute or prismatic, limits, mass, com, inertia}], tool: [x, y, z], gravity}; joint values q, qd, qdd in degrees (revolute) or metres (prismatic). robot_fk: robot, q. robot_jacobian: robot, q, qd, wrench. robot_ik: robot, target ([x, y, z] or 4x4), q0, method (auto, closed_form, numeric), lambda, max_iter. robot_dynamics: robot with mass, com, inertia; q, qd, qdd. trajectory: profile (cubic, quintic, trapezoid, cartesian_line), q0, q1, t_f, v0, v1, a0, a1, v_max, a_max, T0, T1, n_points. mobile_robot: model differential, wheel_radius, track, mode (forward: omega_left, omega_right; inverse: v, omega; odometry: pose, steps). Results in SI units.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "robot_fk",
+            "robot_jacobian",
+            "robot_ik",
+            "robot_dynamics",
+            "trajectory",
+            "mobile_robot"
+          ]
+        },
+        "params": {
+          "type": "object"
+        },
+        "show_steps": {
+          "type": "boolean",
+          "default": false,
+          "description": "Add numbered steps to result.steps."
+        }
+      },
+      "required": [
+        "operation"
+      ]
+    }
+  },
+  {
     "name": "eng_structures",
     "description": "Structures: Hooke's law, beams, continuous beams (three moments), thin circular and rectangular plates, pin-jointed 2D and 3D trusses with the direct stiffness method (member forces and stresses, reactions, nodal displacements, strain energy, degree of static indeterminacy), catenary cables (from span and length with level or unequal supports, from sag, from horizontal tension), Euler buckling, torsion of non-circular sections (circle, annulus, ellipse, equilateral triangle, rectangle, thin-walled open and closed sections by Bredt), thin and thick pressure vessels. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Results are in SI units, with the formula used. Keys of params by operation: hooke_elastic: A, E, F, G, L, epsilon, gamma, nu, sigma, tau; beam_calc: E, F, I, L, W, a, c, load, q, support; continuous_beam: EI, left, right, settlements, spans; plate_bending: E, a, b, h, nu, q, shape, support; truss: A, E, loads, members, nodes, supports; cable_catenary: H, L, T0, mode, sag, v, w; euler_buckling: A, E, F, I, K, L, Sy, end; torsion_section: A_m, D, D_e, D_i, G, L, R, R_e, R_i, T, a, b, p, q, shape, t, walls; pressure_vessel: Sy, d_i, d_o, ends, p, p_o, r_i, r_o, shape, t.",
     "parameters": {

@@ -3,10 +3,10 @@
 The 10 computation tools of the contract (`tools.json`) stay as they are. The 4 largest ones
 (`eng_calc` 89 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 24) are split into
 drawers by subject: a drawer holds some operations of its parent tool and only the fields that
-these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 28 tools
-instead of 10, but no tool has more than 12 operations: the rule comes from an earlier assistant
-of the maintainer, where 167 flat tools made the local model invent tool names and 14 drawers took
-the right choice from 52% to 100%.
+these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 29 tools
+(28 in D122, plus `robotics` in D124) instead of 10, but no tool has more than 12 operations: the
+rule comes from an earlier assistant of the maintainer, where 167 flat tools made the local model
+invent tool names and 14 drawers took the right choice from 52% to 100%.
 
 `OCE_MATH_TOOLSET` chooses what tools/list shows: `drawers` (default) or `classic` (the 10 tools).
 Every name of both sets can always be called. An operation asked of the wrong drawer gets the name
@@ -275,6 +275,29 @@ DRAWERS: tuple[Drawer, ...] = (
             "pattern",
         ),
         fields=("axis", "params"),
+    ),
+    Drawer(
+        "robotics",
+        "geom3d_calc",
+        "Robot arms and wheeled robots (D124). Put the inputs in params. Arms: robot = {convention: "
+        "classic (default) or modified DH, links: [{a, alpha_deg, d, theta_deg, joint: revolute or "
+        "prismatic, limits, mass, com, inertia}], tool: [x, y, z], gravity}; joint values q, qd, qdd "
+        "in degrees (revolute) or metres (prismatic). robot_fk: robot, q. robot_jacobian: robot, q, "
+        "qd, wrench. robot_ik: robot, target ([x, y, z] or 4x4), q0, method (auto, closed_form, "
+        "numeric), lambda, max_iter. robot_dynamics: robot with mass, com, inertia; q, qd, qdd. "
+        "trajectory: profile (cubic, quintic, trapezoid, cartesian_line), q0, q1, t_f, v0, v1, a0, "
+        "a1, v_max, a_max, T0, T1, n_points. mobile_robot: model differential, wheel_radius, track, "
+        "mode (forward: omega_left, omega_right; inverse: v, omega; odometry: pose, steps). Results "
+        "in SI units.",
+        (
+            "robot_fk",
+            "robot_jacobian",
+            "robot_ik",
+            "robot_dynamics",
+            "trajectory",
+            "mobile_robot",
+        ),
+        fields=("params",),
     ),
     Drawer(
         "eng_structures",

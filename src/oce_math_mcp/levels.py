@@ -1,7 +1,7 @@
 """Levels (decision D123): numbered groups of drawers, chosen with OCE_MATH_LEVELS.
 
 An agent that writes web pages needs arithmetic, not beam deflection; every listed schema makes its
-prompt longer, and local models with a small context feel it most. The 28 drawers are grouped into
+prompt longer, and local models with a small context feel it most. The drawers (29 since D124) are grouped into
 numbered levels by subject. `OCE_MATH_LEVELS` takes a list (`1,9`), a range (`1-7`) or both
 (`1,3-5,9`); `0`, an empty value or no variable lists every drawer. A drawer outside the chosen
 levels is not listed but can still be called. The numbers never change once released: new levels
@@ -45,6 +45,7 @@ LEVELS: tuple[Level, ...] = (
     Level(13, "modern physics and chemistry", ("eng_modern_physics", "eng_chemistry")),
     Level(14, "theoretical physics", ("math_physics",)),
     Level(15, "code execution: Python and Lean", ("python_sandbox", "lean_check")),
+    Level(16, "robotics: robot arms and wheeled robots", ("robotics",)),
 )
 
 _BY_NUMBER = {lv.number: lv for lv in LEVELS}

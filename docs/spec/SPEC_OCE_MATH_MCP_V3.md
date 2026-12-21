@@ -1,6 +1,6 @@
 # `oce-math-mcp` V3 specification: final tool catalogue
 
-Spec version: **5.1.0** of 2026-12-21 (3.1.0: 3D drawing operations in `geom3d_calc` and the
+Spec version: **5.2.0** of 2026-12-21 (3.1.0: 3D drawing operations in `geom3d_calc` and the
 `show_steps` field, decisions D22 and D23; 3.2.0: `date_calc` with recurring events, time zones, real
 hours between two instants, age in months and weeks, decision D24; 3.3.0: tool status in server
 0.1.0, `lean_check` with code filter and axiom check, decision D36; 3.4.0:
@@ -35,7 +35,8 @@ decision D47;
 4.35.2: all input keys of `convection_correlation`, `heat_exchanger_ntu` and `psychrometrics` written in the spec, checked by `tests/test_spec_keys.py`
 4.36.0: `quad` with 3 or more variables and at most 15 digits integrates with scipy nquad, decision D121
 5.0.0: drawers, decision D122: tools/list shows 28 tools of at most 12 operations each; `eng_calc`, `math_solve`, `number_theory` and `geom3d_calc` are split by subject, the 10 tools stay callable and `OCE_MATH_TOOLSET=classic` lists them as before
-5.1.0: levels, decision D123: `OCE_MATH_LEVELS` lists only the drawers of the chosen numbered levels (`1,9`, `1-7`, `1,3-5,9`; `0` or unset lists all); a drawer outside them can still be called). Server: `oce-math-mcp` (package `oce_math_mcp`).
+5.1.0: levels, decision D123: `OCE_MATH_LEVELS` lists only the drawers of the chosen numbered levels (`1,9`, `1-7`, `1,3-5,9`; `0` or unset lists all); a drawer outside them can still be called
+5.2.0: robotics, decision D124: 6 operations of `geom3d_calc` in the drawer `robotics`, level 16). Server: `oce-math-mcp` (package `oce_math_mcp`).
 
 **This spec replaces V2** (`SPEC_OCE_MATH_MCP_E_PIANO_V2.md`) for the tool catalogue and for the
 JSON schemas. The decisions behind it are D13-D21 in `docs/DECISIONS.md`.
@@ -87,7 +88,8 @@ are the same. The rule comes from an earlier assistant of the maintainer: 167 fl
 local model invent tool names, 14 drawers took the right choice from 52% to 100%. No tool has more
 than 12 operations; the split tools give drawers of 5 to 11.
 
-- `OCE_MATH_TOOLSET=drawers` (default) lists the 28 drawers; `classic` lists the 10 tools.
+- `OCE_MATH_TOOLSET=drawers` (default) lists the 29 drawers (28 in D122, `robotics` added in D124);
+  `classic` lists the 10 tools.
 - Every name of both sets can always be called; the response carries the name that was called.
 - An operation asked of the wrong drawer is refused with the name of the drawer that has it:
   `Operation 'beam_calc' is not in tool 'eng_fluids': call tool 'eng_structures' with operation
@@ -115,6 +117,7 @@ than 12 operations; the split tools give drawers of 5 to 11.
 | `geom3d_transforms` | `geom3d_calc` | `vec_ops`, `angle_between`, `rotate_point`, `transform_4x4`, `quat_euler`, `dh_kinematics`, `coord_convert` | 1251 |
 | `geom3d_measure` | `geom3d_calc` | `point_plane_distance`, `line_plane_intersect`, `point_line_distance`, `intersect`, `solid_properties`, `section_properties`, `mesh_properties`, `composite_properties`, `point_cloud` | 1023 |
 | `geom3d_sketch` | `geom3d_calc` | `pcd_holes`, `polygon_2d`, `circle_3pts`, `arc_fillet`, `triangle_solve`, `curve_points`, `feature_points`, `pattern` | 710 |
+| `robotics` | `geom3d_calc` | `robot_fk`, `robot_jacobian`, `robot_ik`, `robot_dynamics`, `trajectory`, `mobile_robot` | 1208 |
 | `eng_structures` | `eng_calc` | `hooke_elastic`, `beam_calc`, `continuous_beam`, `plate_bending`, `truss`, `cable_catenary`, `euler_buckling`, `torsion_section`, `pressure_vessel` | 1747 |
 | `eng_stress` | `eng_calc` | `stress_criterion`, `strain_analysis`, `stress_concentration`, `thermal_stress`, `fatigue_life`, `contact_hertz`, `interference_fit`, `material_lookup` | 1658 |
 | `eng_machine_design` | `eng_calc` | `shaft_torsion_bending`, `bolt_joint`, `weld_fillet`, `spring_helical`, `gear_spur`, `planetary_gear`, `bearing_life`, `journal_bearing`, `belt_drive`, `cnc_machining` | 1742 |
@@ -126,13 +129,13 @@ than 12 operations; the split tools give drawers of 5 to 11.
 | `eng_optics_waves` | `eng_calc` | `optics_acoustics`, `geometric_optics`, `wave_optics`, `waves`, `em_radiation`, `photometry` | 1887 |
 | `eng_modern_physics` | `eng_calc` | `physical_constant`, `modern_physics`, `special_relativity`, `nuclide_data`, `radioactive_decay`, `nuclear_reaction`, `nuclear_scattering` | 2189 |
 | `eng_chemistry` | `eng_calc` | `molar_mass`, `reaction_stoich`, `acid_base`, `solution_prep`, `reaction_kinetics`, `electrochemistry`, `electronegativity` | 1368 |
-| **28 tools** | | | **47706** |
+| **29 tools** | | | **48916** |
 <!-- DRAWERS-END -->
 
 ### Levels (decision D123)
 
 The drawers are grouped into numbered **levels** by subject, so that an agent lists only what its
-work needs: an agent that writes web pages needs level 1 (2 tools), not the 28 drawers.
+work needs: an agent that writes web pages needs level 1 (2 tools), not the 29 drawers.
 
 - `OCE_MATH_LEVELS` chooses the listed levels: a list (`1,9`), a range with both ends included
   (`1-7`) or both (`1,3-5,9`). Spaces are ignored and a level written twice counts once.
@@ -151,7 +154,7 @@ The characters are those of each drawer schema in the table above, summed (MCP f
 <!-- LEVELS-START -->
 | Level | Subject | Tools | Characters of the schemas |
 |---|---|---|---|
-| 0 | every level | all 28 | 47650 |
+| 0 | every level | all 29 | 48858 |
 | 1 | basic arithmetic and checking | `math_eval`, `math_verify` | 2323 |
 | 2 | dates and deadlines | `date_calc` | 2027 |
 | 3 | algebra: equations, systems, matrices, polynomials | `math_algebra` | 1685 |
@@ -167,6 +170,7 @@ The characters are those of each drawer schema in the table above, summed (MCP f
 | 13 | modern physics and chemistry | `eng_modern_physics`, `eng_chemistry` | 3557 |
 | 14 | theoretical physics | `math_physics` | 4778 |
 | 15 | code execution: Python and Lean | `python_sandbox`, `lean_check` | 1198 |
+| 16 | robotics: robot arms and wheeled robots | `robotics` | 1208 |
 <!-- LEVELS-END -->
 
 ---
@@ -749,6 +753,36 @@ version 1.0.0 they will also be in this spec.
 
 `solid_properties` has no materials database: the density is passed by hand. The database
 arrives with `eng_calc.material_lookup` in phase 2, with values taken from sources in the project knowledge base.
+
+### Robotics operations (decision D124, drawer `robotics`, level 16)
+
+Robot arms are described by Denavit-Hartenberg rows. Every input is in `params`.
+
+- `robot`: `convention` (`classic`, default: Rz(theta) Tz(d) Tx(a) Rx(alpha), as `dh_kinematics`; or
+  `modified`, Craig: Rx(alpha) Tx(a) Rz(theta) Tz(d)), `links` (1 to 32 objects), `tool` (`[x, y, z]`
+  in the last frame), `gravity` (default `[0, 0, -9.80665]` m/s² in the base frame).
+- A link: `a`, `alpha_deg`, `d`, `theta_deg` (offsets, default 0), `joint` (`revolute`, default, or
+  `prismatic`), `limits` (`[min, max]`), and for `robot_dynamics` `mass` (kg), `com` (m, link frame) and
+  `inertia` (3x3 kg m² about the centre of mass, link frame, symmetric).
+- Joint values `q`, `qd`, `qdd`: degrees, deg/s, deg/s² for revolute joints, metres for prismatic ones.
+  Results are in SI with radians: Jacobian columns per rad, torques in N m (forces in N).
+- Results are rounded to 12 decimals, as every `geom3d_calc` result.
+
+| Operation | Fields | Keys of `result` and rules |
+|---|---|---|
+| `robot_fk` | `params.robot`, `params.q` | `matrix`, `position`, `rotation_matrix`, `quat` `[w, x, y, z]`, `euler_zyx_deg` (intrinsic yaw, pitch, roll), `frames`, `frame_matrices`. A joint outside its limits gives a warning |
+| `robot_jacobian` | `params.robot`, `params.q`, `params.qd`, `params.wrench` `[Fx, Fy, Fz, Mx, My, Mz]` | `jacobian` (6 x n geometric, base frame, linear rows first: revolute `[z x (p - o); z]`, prismatic `[z; 0]`), `singular_values`, `manipulability` (product of the singular values: sqrt(det(J Jᵀ)) when J can have full row rank, Yoshikawa), `manipulability_position` (the same on the 3 linear rows), `condition_number`, `singular` and `singular_position` (smallest singular value below 1e-9 times the largest), `twist` = J qd, `joint_torques` = Jᵀ wrench |
+| `robot_ik` | `params.robot`, `params.target` (`[x, y, z]` or 4x4), `params.q0` (default zeros), `params.method` (`auto`, `closed_form`, `numeric`), `params.lambda` (0.01), `params.max_iter` (500) | `method`, `solutions`, `q` (closest to `q0`), `residual` (`position`, `orientation_rad`), `iterations`, `converged`. Closed form: planar 2R arm (elbow up and down) and planar 3R arm with a 4x4 target (classic DH, alpha = d = theta = 0, no tool). Numeric: damped least squares with lambda falling with the error, joint limits respected, 5 fixed starts from `q0`; position and orientation error below 1e-10 or MATH_ERROR. A target out of reach is a MATH_ERROR with the reach |
+| `robot_dynamics` | `params.robot` with `mass`, `com`, `inertia`; `params.q`, `params.qd`, `params.qdd` | `torques` (recursive Newton-Euler, base frame), `mass_matrix` M(q) (unit accelerations, no speed, no gravity), `gravity_torques` g(q), `coriolis_torques` c(q, qd); tau = M qdd + c + g |
+| `trajectory` | `params.profile` (`cubic`, `quintic`, `trapezoid`, `cartesian_line`), `params.q0`, `params.q1` (numbers or lists), `params.t_f` (s), `params.v0`, `params.v1`, `params.a0`, `params.a1`, `params.v_max`, `params.a_max`, `params.T0`, `params.T1` (4x4), `params.n_points` (11, at most 1000) | `t` and the samples `position`, `velocity`, `acceleration`; cubic and quintic: `coefficients` `[a0 ... a5]` from the boundary conditions. Trapezoid with `t_f` and `v_max`: blend time t_acc = (v t_f - D) / v, needs D / t_f < v <= 2 D / t_f (else MATH_ERROR); without `t_f` (one joint): minimum time with `v_max` and `a_max`, `triangular` when the peak speed stays below `v_max`; keys `t_f`, `t_acc`, `v_peak`, `triangular`. `cartesian_line`: straight line from T0 to T1 with quintic time scaling `s` and orientation by SLERP; keys `t`, `s`, `position`, `quat` |
+| `mobile_robot` | `params.model` (`differential`), `params.wheel_radius`, `params.track` (m), `params.mode`: `forward` (`params.omega_left`, `params.omega_right`, rad/s), `inverse` (`params.v` m/s, `params.omega` rad/s), `odometry` (`params.pose` `[x, y, theta_deg]`, `params.steps` list of `[omega_left, omega_right, dt]`, at most 10,000) | forward: `v` = r (wr + wl) / 2, `omega` = r (wr - wl) / track, `turning_radius` (null on a straight line); inverse: `omega_left`, `omega_right`; odometry: `pose`, `path`, `distance` with exact arc integration of every step |
+
+Sources: J. J. Craig, Introduction to Robotics (modified DH, Newton-Euler); M. W. Spong, S. Hutchinson,
+M. Vidyasagar, Robot Modeling and Control (classic DH, Jacobian, two-link planar dynamics); B. Siciliano
+et al., Robotics: Modelling, Planning and Control (trajectories, damped least squares); T. Yoshikawa,
+Manipulability of Robotic Mechanisms (1985); R. Siegwart, I. Nourbakhsh, D. Scaramuzza, Introduction to
+Autonomous Mobile Robots (differential drive). Out of scope: robot description files (URDF),
+simulation, collisions, ROS.
 
 ---
 
@@ -1714,7 +1748,7 @@ the interpreter runs without errors.
   },
   {
     "name": "geom3d_calc",
-    "description": "3D geometry for CAD, CNC and robotics: vector operations, angles, rotations (Euler, axis-angle), 4x4 homogeneous transforms, quaternions, Denavit-Hartenberg forward kinematics, distances and intersections, cylindrical and spherical coordinates, bolt holes, solid and cross-section properties. For 3D drawing: 2D sketch profiles, circles through 3 points, fillets, triangle solving, curves as point lists (helix, involute, spline, parametric), CAD pick points on faces and edges, patterns, point clouds, mesh and composite part checks (volume, centroid, bounding box).",
+    "description": "3D geometry for CAD, CNC and robotics: vector operations, angles, rotations (Euler, axis-angle), 4x4 homogeneous transforms, quaternions, Denavit-Hartenberg forward kinematics, distances and intersections, cylindrical and spherical coordinates, bolt holes, solid and cross-section properties. For 3D drawing: 2D sketch profiles, circles through 3 points, fillets, triangle solving, curves as point lists (helix, involute, spline, parametric), CAD pick points on faces and edges, patterns, point clouds, mesh and composite part checks (volume, centroid, bounding box). Robotics (D124): forward and inverse kinematics with classic or modified DH, Jacobian and singularities, Newton-Euler dynamics, joint and Cartesian trajectories, differential-drive wheeled robots.",
     "parameters": {
       "type": "object",
       "properties": {
@@ -1727,7 +1761,8 @@ the interpreter runs without errors.
             "solid_properties", "section_properties",
             "polygon_2d", "circle_3pts", "arc_fillet", "triangle_solve", "curve_points",
             "intersect", "feature_points", "pattern", "point_cloud", "mesh_properties",
-            "composite_properties"
+            "composite_properties", "robot_fk", "robot_jacobian", "robot_ik", "robot_dynamics",
+            "trajectory", "mobile_robot"
           ]
         },
         "v1": {"type": "array", "items": {"type": "number"}},

@@ -39,9 +39,9 @@ def test_every_operation_is_in_exactly_one_drawer() -> None:
         assert sorted(got) == sorted(enum), parent
 
 
-def test_28_tools_and_the_4_split_parents_are_not_listed() -> None:
+def test_29_tools_and_the_4_split_parents_are_not_listed() -> None:
     names = [d.name for d in DRAWERS]
-    assert len(names) == len(set(names)) == 28
+    assert len(names) == len(set(names)) == 29  # robotics: D124
     assert set(schemas.tool_names()) - set(names) == SPLIT
     assert {d.parent for d in DRAWERS if d.ops} == SPLIT
 
