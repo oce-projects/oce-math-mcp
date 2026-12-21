@@ -325,18 +325,21 @@ DRAWERS: tuple[Drawer, ...] = (
         "eng_structures",
         "eng_calc",
         "Structures: Hooke's law, beams, continuous beams (three moments), thin circular and "
-        "rectangular plates, pin-jointed 2D and 3D trusses with the direct stiffness method "
-        "(member forces and stresses, reactions, nodal displacements, strain energy, degree of "
-        "static indeterminacy), catenary cables (from span and length with level or unequal "
-        "supports, from sag, from horizontal tension), Euler buckling, torsion of non-circular "
-        "sections (circle, annulus, ellipse, equilateral triangle, rectangle, thin-walled open "
-        "and closed sections by Bredt), thin and thick pressure vessels.",
+        "rectangular plates, pin-jointed 2D and 3D trusses with the direct stiffness method (member"
+        " forces and stresses, reactions, nodal displacements, strain energy, degree of static "
+        "indeterminacy), 2D and 3D rigid-jointed frames (frame: axial force, shear, bending moment "
+        "and torsion of every member, nodal loads and uniform member loads), catenary cables (from "
+        "span and length with level or unequal supports, from sag, from horizontal tension), Euler "
+        "buckling, torsion of non-circular sections (circle, annulus, ellipse, equilateral "
+        "triangle, rectangle, thin-walled open and closed sections by Bredt), thin and thick "
+        "pressure vessels.",
         (
             "hooke_elastic",
             "beam_calc",
             "continuous_beam",
             "plate_bending",
             "truss",
+            "frame",
             "cable_catenary",
             "euler_buckling",
             "torsion_section",

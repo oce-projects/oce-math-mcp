@@ -14,6 +14,7 @@ eng_mag: magnetism, inductance and induction, D56;
 eng_linkage: mechanisms and epicyclic gear trains, D57;
 eng_cable: catenary and plain bearings, D58;
 eng_truss: trusses, D59;
+eng_frame: 2D and 3D rigid-jointed frames, D126;
 eng_torsion: torsion of non-circular sections, D60;
 eng_optics: geometric and wave optics, D64;
 eng_electronics: practical electronics, D65;
@@ -48,6 +49,7 @@ from . import (
     eng_elec,
     eng_electronics,
     eng_em,
+    eng_frame,
     eng_frames,
     eng_friction,
     eng_gas,
@@ -95,6 +97,7 @@ __all__ = [
     "eng_elec",
     "eng_electronics",
     "eng_em",
+    "eng_frame",
     "eng_frames",
     "eng_friction",
     "eng_gas",

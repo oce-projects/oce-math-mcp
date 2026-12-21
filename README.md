@@ -23,7 +23,7 @@ can use the same tools as function definitions (step 4).
 **Status: version 0.8.0 (in progress).** All 30 tools answer: the 10 computation tools, the 4
 largest split into drawers of at most 12 operations (decision D122), grouped into 17 numbered levels
 that a client can list one by one (decision D123); level 16 is robotics (decision D124), level 17 is
-CNC (decision D125). The contract defines 220 operations and all 220 are implemented (for `eng_calc` a test compares the contract with the code).
+CNC (decision D125); level 10 has 2D and 3D frames (decision D126). The contract defines 221 operations and all 221 are implemented (for `eng_calc` a test compares the contract with the code).
 
 ## Why
 
@@ -115,7 +115,7 @@ and `OCE_MATH_LEVELS` lists only the chosen ones:
 - A wrong value stops the server at start with a message that gives the valid levels.
 - The numbers never change once released: new levels are added at the end.
 
-Level 1 lists 2 tools in 2,323 characters of schema; all 30 drawers take 50,001. The size of every
+Level 1 lists 2 tools in 2,323 characters of schema; all 30 drawers take 50,246. The size of every
 level is in the spec (`docs/spec/SPEC_OCE_MATH_MCP_V3.md`, section "Levels").
 
 ## Installation

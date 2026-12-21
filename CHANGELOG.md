@@ -15,6 +15,15 @@ Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
   New module `tools/geom3d_cnc.py` and `tests/test_cnc_d125.py`: expected values from the inverse law,
   a grid search of the cost, geometric constructions, adaptive quadrature and scipy rotations. Counts
   updated on purpose: 30 drawers, 220 operations, levels 1-17.
+- Frames (D126, spec 5.4.0, level 10): new operation `eng_calc.frame` in the drawer `eng_structures`,
+  2D and 3D rigid-jointed frames with the direct stiffness method. Nodal forces and moments, uniform
+  member loads in global axes, supports per direction, section data per member, member orientation in
+  3D. Results: nodal displacements and rotations, reactions, end forces in local axes, axial force,
+  largest bending moment of every member (also inside the span), torsion, local axes, exact strain
+  energy, degree of static indeterminacy. A mechanism is refused. New module `tools/eng_frame.py` and
+  `tests/test_frame_d126.py`: expected values from SymPy `Beam`, `beam_calc`, textbook cantilever
+  formulas, global equilibrium, rigid rotations and the plane frame embedded in 3D. Mutation test: 34 of
+  34 caught. The answer of `truss` no longer says that frames are missing. 221 operations.
 
 ## 0.7.0 - 2026-12-21
 

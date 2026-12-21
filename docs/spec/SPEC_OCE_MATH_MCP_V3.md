@@ -1,6 +1,6 @@
 # `oce-math-mcp` V3 specification: final tool catalogue
 
-Spec version: **5.3.0** of 2026-12-21 (3.1.0: 3D drawing operations in `geom3d_calc` and the
+Spec version: **5.4.0** of 2026-12-21 (3.1.0: 3D drawing operations in `geom3d_calc` and the
 `show_steps` field, decisions D22 and D23; 3.2.0: `date_calc` with recurring events, time zones, real
 hours between two instants, age in months and weeks, decision D24; 3.3.0: tool status in server
 0.1.0, `lean_check` with code filter and axiom check, decision D36; 3.4.0:
@@ -37,7 +37,8 @@ decision D47;
 5.0.0: drawers, decision D122: tools/list shows 28 tools of at most 12 operations each; `eng_calc`, `math_solve`, `number_theory` and `geom3d_calc` are split by subject, the 10 tools stay callable and `OCE_MATH_TOOLSET=classic` lists them as before
 5.1.0: levels, decision D123: `OCE_MATH_LEVELS` lists only the drawers of the chosen numbered levels (`1,9`, `1-7`, `1,3-5,9`; `0` or unset lists all); a drawer outside them can still be called
 5.2.0: robotics, decision D124: 6 operations of `geom3d_calc` in the drawer `robotics`, level 16;
-5.3.0: CNC, decision D125: 6 operations of `geom3d_calc` in the drawer `cnc`, level 17). Server: `oce-math-mcp` (package `oce_math_mcp`).
+5.3.0: CNC, decision D125: 6 operations of `geom3d_calc` in the drawer `cnc`, level 17;
+5.4.0: frames, decision D126: `eng_calc.frame`, 2D and 3D rigid-jointed frames, drawer `eng_structures`). Server: `oce-math-mcp` (package `oce_math_mcp`).
 
 **This spec replaces V2** (`SPEC_OCE_MATH_MCP_E_PIANO_V2.md`) for the tool catalogue and for the
 JSON schemas. The decisions behind it are D13-D21 in `docs/DECISIONS.md`.
@@ -120,7 +121,7 @@ than 12 operations; the split tools give drawers of 5 to 11.
 | `geom3d_sketch` | `geom3d_calc` | `pcd_holes`, `polygon_2d`, `circle_3pts`, `arc_fillet`, `triangle_solve`, `curve_points`, `feature_points`, `pattern` | 710 |
 | `robotics` | `geom3d_calc` | `robot_fk`, `robot_jacobian`, `robot_ik`, `robot_dynamics`, `trajectory`, `mobile_robot` | 1208 |
 | `cnc` | `geom3d_calc` | `tool_life`, `surface_finish`, `gcode_arc`, `toolpath_offset`, `thread_geometry`, `five_axis` | 1143 |
-| `eng_structures` | `eng_calc` | `hooke_elastic`, `beam_calc`, `continuous_beam`, `plate_bending`, `truss`, `cable_catenary`, `euler_buckling`, `torsion_section`, `pressure_vessel` | 1747 |
+| `eng_structures` | `eng_calc` | `hooke_elastic`, `beam_calc`, `continuous_beam`, `plate_bending`, `truss`, `frame`, `cable_catenary`, `euler_buckling`, `torsion_section`, `pressure_vessel` | 1992 |
 | `eng_stress` | `eng_calc` | `stress_criterion`, `strain_analysis`, `stress_concentration`, `thermal_stress`, `fatigue_life`, `contact_hertz`, `interference_fit`, `material_lookup` | 1658 |
 | `eng_machine_design` | `eng_calc` | `shaft_torsion_bending`, `bolt_joint`, `weld_fillet`, `spring_helical`, `gear_spur`, `planetary_gear`, `bearing_life`, `journal_bearing`, `belt_drive`, `cnc_machining` | 1742 |
 | `eng_dynamics` | `eng_calc` | `kinematics_dynamics`, `vibration_1dof`, `control_system`, `rolling`, `friction`, `linkage`, `rotor_balance`, `reference_frames`, `gravitation` | 2437 |
@@ -131,7 +132,7 @@ than 12 operations; the split tools give drawers of 5 to 11.
 | `eng_optics_waves` | `eng_calc` | `optics_acoustics`, `geometric_optics`, `wave_optics`, `waves`, `em_radiation`, `photometry` | 1887 |
 | `eng_modern_physics` | `eng_calc` | `physical_constant`, `modern_physics`, `special_relativity`, `nuclide_data`, `radioactive_decay`, `nuclear_reaction`, `nuclear_scattering` | 2189 |
 | `eng_chemistry` | `eng_calc` | `molar_mass`, `reaction_stoich`, `acid_base`, `solution_prep`, `reaction_kinetics`, `electrochemistry`, `electronegativity` | 1368 |
-| **30 tools** | | | **50061** |
+| **30 tools** | | | **50306** |
 <!-- DRAWERS-END -->
 
 ### Levels (decision D123)
@@ -156,7 +157,7 @@ The characters are those of each drawer schema in the table above, summed (MCP f
 <!-- LEVELS-START -->
 | Level | Subject | Tools | Characters of the schemas |
 |---|---|---|---|
-| 0 | every level | all 30 | 50001 |
+| 0 | every level | all 30 | 50246 |
 | 1 | basic arithmetic and checking | `math_eval`, `math_verify` | 2323 |
 | 2 | dates and deadlines | `date_calc` | 2027 |
 | 3 | algebra: equations, systems, matrices, polynomials | `math_algebra` | 1685 |
@@ -166,7 +167,7 @@ The characters are those of each drawer schema in the table above, summed (MCP f
 | 7 | numerical methods and plots | `math_numeric` | 2926 |
 | 8 | number theory | `number_primes`, `number_modular`, `number_integers` | 3230 |
 | 9 | 3D geometry and CAD | `geom3d_transforms`, `geom3d_measure`, `geom3d_sketch` | 2984 |
-| 10 | mechanics: structures, stress, machine design, dynamics | `eng_structures`, `eng_stress`, `eng_machine_design`, `eng_dynamics` | 7584 |
+| 10 | mechanics: structures, stress, machine design, dynamics | `eng_structures`, `eng_stress`, `eng_machine_design`, `eng_dynamics` | 7829 |
 | 11 | fluids and heat | `eng_fluids`, `eng_thermo`, `eng_heat` | 5736 |
 | 12 | electrical engineering and optics | `eng_electrical`, `eng_optics_waves` | 4673 |
 | 13 | modern physics and chemistry | `eng_modern_physics`, `eng_chemistry` | 3557 |
@@ -1043,6 +1044,7 @@ D59 operations (trusses, spec 3.27.0):
 | Operation | Keys of `params` | Keys of `result` |
 |---|---|---|
 | `truss` | `nodes` ([x, y] or [x, y, z] in m), `members` ([node i, node j], nodes numbered from 1), `supports` ([node, 1 or 0 for each restrained direction]), `loads` ([node, Fx, Fy(, Fz)] in N, optional), `E`, `A` (one value for all members or a list with one value per member) | `forces` (tension positive), `stresses`, `reactions` ([node, Rx, Ry(, Rz)], zero in the free directions), `displacements` (per node), `lengths`, `strain_energy`, `degree`, `determinacy` (`determinate` or `indeterminate`) |
+| `frame` | `nodes` ([x, y] or [x, y, z] in m), `members` ([node i, node j], from 1), `supports` (2D [node, fixed_x, fixed_y, fixed_rz]; 3D [node, fixed_x, fixed_y, fixed_z, fixed_rx, fixed_ry, fixed_rz], 1 or 0), `loads` (2D [node, Fx, Fy, Mz]; 3D [node, Fx, Fy, Fz, Mx, My, Mz], N and N m), `member_loads` ([member, wx, wy(, wz)] uniform, N/m along the member, global axes), `E`, `A`; 2D `I`; 3D `Iy`, `Iz`, `J` and `G` or `nu`, `orientation` ([member, vx, vy, vz]: a vector in the local x-z plane, default global Z, global X for members along Z). E, A, I, Iy, Iz, J, G: one value or one per member | `displacements` (2D [ux, uy, rz]; 3D [ux, uy, uz, rx, ry, rz] per node, m and rad), `reactions` ([node, ...] zero in the free directions), `end_forces` (forces of the nodes on each member, local axes, i then j), `axial` ([N_i, N_j], tension positive), 2D `moment_max`; 3D `moment_max_y`, `moment_max_z`, `torsion`, `local_axes` ([x, y, z] per member); `lengths`, `strain_energy` (exact for uniform loads), `degree` (3 m + r - 3 n in 2D, 6 m + r - 6 n in 3D), `determinacy`. Rigid joints, Euler-Bernoulli members, first order; a mechanism is refused (D126) |
 
 D60 operations (torsion of non-circular sections, spec 3.28.0):
 
@@ -1831,7 +1833,7 @@ the interpreter runs without errors.
             "psychrometrics", "convection_correlation", "heat_exchanger_ntu", "fin_heat_transfer",
             "lumped_transient", "radiation_exchange", "electrostatics", "magnetism", "inductance",
             "electromagnetic_induction", "linkage", "planetary_gear", "cable_catenary", "journal_bearing",
-            "truss", "torsion_section", "geometric_optics", "wave_optics", "electronics",
+            "truss", "frame", "torsion_section", "geometric_optics", "wave_optics", "electronics",
             "friction", "electric_machine", "plate_bending", "continuous_beam", "local_loss", "stress_concentration", "rotor_balance", "rolling",
             "kinetic_theory", "gravitation", "statistical_mechanics", "waves", "reference_frames", "nuclear_scattering", "em_radiation", "photometry",
              "magnetic_dipole", "magnetic_circuit", "electronegativity"

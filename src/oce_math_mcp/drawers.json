@@ -1286,7 +1286,7 @@
   },
   {
     "name": "eng_structures",
-    "description": "Structures: Hooke's law, beams, continuous beams (three moments), thin circular and rectangular plates, pin-jointed 2D and 3D trusses with the direct stiffness method (member forces and stresses, reactions, nodal displacements, strain energy, degree of static indeterminacy), catenary cables (from span and length with level or unequal supports, from sag, from horizontal tension), Euler buckling, torsion of non-circular sections (circle, annulus, ellipse, equilateral triangle, rectangle, thin-walled open and closed sections by Bredt), thin and thick pressure vessels. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Results are in SI units, with the formula used. Keys of params by operation: hooke_elastic: A, E, F, G, L, epsilon, gamma, nu, sigma, tau; beam_calc: E, F, I, L, W, a, c, load, q, support; continuous_beam: EI, left, right, settlements, spans; plate_bending: E, a, b, h, nu, q, shape, support; truss: A, E, loads, members, nodes, supports; cable_catenary: H, L, T0, mode, sag, v, w; euler_buckling: A, E, F, I, K, L, Sy, end; torsion_section: A_m, D, D_e, D_i, G, L, R, R_e, R_i, T, a, b, p, q, shape, t, walls; pressure_vessel: Sy, d_i, d_o, ends, p, p_o, r_i, r_o, shape, t.",
+    "description": "Structures: Hooke's law, beams, continuous beams (three moments), thin circular and rectangular plates, pin-jointed 2D and 3D trusses with the direct stiffness method (member forces and stresses, reactions, nodal displacements, strain energy, degree of static indeterminacy), 2D and 3D rigid-jointed frames (frame: axial force, shear, bending moment and torsion of every member, nodal loads and uniform member loads), catenary cables (from span and length with level or unequal supports, from sag, from horizontal tension), Euler buckling, torsion of non-circular sections (circle, annulus, ellipse, equilateral triangle, rectangle, thin-walled open and closed sections by Bredt), thin and thick pressure vessels. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Results are in SI units, with the formula used. Keys of params by operation: hooke_elastic: A, E, F, G, L, epsilon, gamma, nu, sigma, tau; beam_calc: E, F, I, L, W, a, c, load, q, support; continuous_beam: EI, left, right, settlements, spans; plate_bending: E, a, b, h, nu, q, shape, support; truss: A, E, loads, members, nodes, supports; frame: A, E, G, I, Iy, Iz, J, loads, member_loads, members, nodes, nu, orientation, supports; cable_catenary: H, L, T0, mode, sag, v, w; euler_buckling: A, E, F, I, K, L, Sy, end; torsion_section: A_m, D, D_e, D_i, G, L, R, R_e, R_i, T, a, b, p, q, shape, t, walls; pressure_vessel: Sy, d_i, d_o, ends, p, p_o, r_i, r_o, shape, t.",
     "parameters": {
       "type": "object",
       "properties": {
@@ -1298,6 +1298,7 @@
             "continuous_beam",
             "plate_bending",
             "truss",
+            "frame",
             "cable_catenary",
             "euler_buckling",
             "torsion_section",

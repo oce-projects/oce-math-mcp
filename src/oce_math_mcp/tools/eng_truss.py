@@ -6,7 +6,7 @@ source says); assembly into the system matrix K; r = K^-1 R on the free degrees 
 Member force N = (E A / L) c . (u_j - u_i), positive in tension. Degree of static indeterminacy from the
 counting rule m + r - d n (d = 2 or 3; page "Truss": m >= 2j - r is necessary, not sufficient),
 confirmed by a non-singular matrix.
-Frames (members with bending) are not included: the source writes the 6 x 6 matrix only with symbols (D59).
+Frames (members with bending) are the operation `frame` (D126, module eng_frame).
 Nodes are numbered from 1, as in textbooks.
 """
 

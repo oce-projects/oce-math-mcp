@@ -274,7 +274,7 @@
             "psychrometrics", "convection_correlation", "heat_exchanger_ntu", "fin_heat_transfer",
             "lumped_transient", "radiation_exchange", "electrostatics", "magnetism", "inductance",
             "electromagnetic_induction", "linkage", "planetary_gear", "cable_catenary", "journal_bearing",
-            "truss", "torsion_section", "geometric_optics", "wave_optics", "electronics",
+            "truss", "frame", "torsion_section", "geometric_optics", "wave_optics", "electronics",
             "friction", "electric_machine", "plate_bending", "continuous_beam", "local_loss", "stress_concentration", "rotor_balance", "rolling",
             "kinetic_theory", "gravitation", "statistical_mechanics", "waves", "reference_frames", "nuclear_scattering", "em_radiation", "photometry",
              "magnetic_dipole", "magnetic_circuit", "electronegativity"
