@@ -105,7 +105,12 @@ def main(argv: list[str] | None = None) -> int:
     if args.dump_schemas:
         from .drawers import dump
 
-        sys.stdout.write(dump(args.format) + "\n")
+        try:
+            text = dump(args.format)
+        except ValueError as exc:
+            sys.stderr.write(f"oce-math-mcp: {exc}\n")
+            return 2
+        sys.stdout.write(text + "\n")
         return 0
     if args.sync_spec:
         from .sync_spec import sync
@@ -164,8 +169,15 @@ def main(argv: list[str] | None = None) -> int:
                 fh.write(to_markdown(result))
         return 0
 
+    from .drawers import listed_tools
     from .pool import ComputePool
     from .server import build_server
+
+    try:
+        listed_tools()  # OCE_MATH_TOOLSET and OCE_MATH_LEVELS checked before the server starts
+    except ValueError as exc:
+        sys.stderr.write(f"oce-math-mcp: {exc}\n")
+        return 2
     from .tools import lean_check, lean_repl
 
     pool = None if args.no_pool else ComputePool(size=args.pool_size)

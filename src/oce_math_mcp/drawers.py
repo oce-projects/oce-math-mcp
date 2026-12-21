@@ -594,12 +594,32 @@ def drawer_schema(name: str) -> dict[str, Any] | None:
     return None
 
 
-def listed_tools(which: str | None = None) -> list[dict[str, Any]]:
-    """The tools of tools/list: the drawers, or the 10 classic tools."""
+_FROM_ENV = (-1,)
+
+
+def listed_tools(
+    which: str | None = None, chosen: tuple[int, ...] | None = _FROM_ENV
+) -> list[dict[str, Any]]:
+    """The tools of tools/list: the drawers of the chosen levels (D123), or the 10 classic tools.
+
+    `chosen` is a tuple of level numbers, None for every level, or omitted to read OCE_MATH_LEVELS.
+    """
+    from . import levels
+
     which = which or toolset()
+    if chosen == _FROM_ENV:
+        chosen = levels.selected()
     if which == "classic":
+        if chosen is not None:
+            raise ValueError(
+                f"{levels.ENV} lists drawers: it does not work with {ENV}=classic "
+                f"(use {levels.ENV}=0 or unset it)"
+            )
         return schemas.load_tools()
-    return [json.loads(json.dumps(t)) for t in _drawer_tools()]
+    names = levels.tool_names(chosen)
+    return [
+        json.loads(json.dumps(t)) for t in _drawer_tools() if names is None or t["name"] in names
+    ]
 
 
 def listed_names(which: str | None = None) -> list[str]:

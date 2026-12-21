@@ -2,6 +2,22 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.6.0 - 2026-12-21
+
+- Levels (D123, spec 5.1.0): the 28 drawers are grouped into **15 numbered levels** by subject, and
+  `OCE_MATH_LEVELS` lists only the chosen ones: a list (`1,9`), a range with both ends included
+  (`1-7`) or both (`1,3-5,9`). `0`, an empty value or no variable lists every drawer, as before. An agent
+  that only needs arithmetic reads level 1: `math_eval` and `math_verify`, 2,323 characters of schema
+  instead of 47,650 for all the drawers. A drawer outside the chosen levels is not listed but can still be
+  called. A wrong value (unknown level, backward range, empty item, text) stops the server at start
+  with exit code 2 and a message that gives the valid levels; `--dump-schemas` refuses it the same way.
+  With `OCE_MATH_TOOLSET=classic` only `0` or no variable is accepted. The numbers are frozen: new
+  levels (robotics will be 16) are added at the end. New `levels.py`, the level table in the spec
+  (written by `--sync-spec` between the `LEVELS-START/END` markers), the README section "Levels" with a
+  client example, new `tests/test_levels_d123.py`. `--self-check` reads the expected tools when it runs
+  (before: at import) and calls the optics drawer even when the levels hide it; with level 1 alone it
+  stopped with an error.
+
 ## 0.5.0 - 2026-12-10
 
 Version 0.4.1 was never released: its changes below are part of 0.5.0.

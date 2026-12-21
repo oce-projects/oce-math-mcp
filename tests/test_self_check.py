@@ -12,6 +12,7 @@ import pytest
 
 from oce_math_mcp import __version__, selfcheck
 from oce_math_mcp.cli import main
+from oce_math_mcp.drawers import listed_names
 
 
 def test_self_check_passes(capsys: pytest.CaptureFixture[str]) -> None:
@@ -30,7 +31,7 @@ def test_self_check_passes(capsys: pytest.CaptureFixture[str]) -> None:
 def test_self_check_reports_a_failure(
     monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    monkeypatch.setattr(selfcheck, "EXPECTED_TOOLS", (*selfcheck.EXPECTED_TOOLS, "no_such_tool"))
+    monkeypatch.setattr(selfcheck, "EXPECTED_TOOLS", (*listed_names(), "no_such_tool"))
     code = main(["--self-check"])
     rep = json.loads(capsys.readouterr().out)
     assert code == 1 and rep["ok"] is False, rep

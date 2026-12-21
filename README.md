@@ -5,7 +5,7 @@
 
 ## Badges
 
-![Version](https://img.shields.io/badge/version-0.5.0-blue)
+![Version](https://img.shields.io/badge/version-0.6.0-blue)
 ![Python](https://img.shields.io/badge/python-3.12%2B-blue)
 ![Platform](https://img.shields.io/badge/platform-windows%20%7C%20linux-lightgrey)
 ![License](https://img.shields.io/badge/license-Apache--2.0-green)
@@ -20,8 +20,9 @@ Any AI with MCP access can use it, local or in the cloud: assistants such as Cla
 OpenAI Codex and Gemini CLI, and local models run through an MCP client. A model without an MCP client
 can use the same tools as function definitions (step 4).
 
-**Status: version 0.5.0.** All 28 tools answer: the 10 computation tools, the 4
-largest split into drawers of at most 12 operations (decision D122). The contract defines 208
+**Status: version 0.6.0.** All 28 tools answer: the 10 computation tools, the 4
+largest split into drawers of at most 12 operations (decision D122), grouped into 15 numbered levels
+that a client can list one by one (decision D123). The contract defines 208
 operations and all 208 are implemented (for `eng_calc` a test compares the contract with the code).
 
 ## Why
@@ -80,6 +81,39 @@ The full contract (names, JSON schemas, examples) is in `docs/spec/SPEC_OCE_MATH
 `docs/spec/oce_math_mcp_tools.json` (the 10 tools); the drawers are in
 `docs/spec/oce_math_mcp_drawers.json`. Every response has 9 fixed fields: `ok`, `tool`,
 `operation`, `result`, `units`, `formula_used`, `formatted`, `warnings`, `error`.
+
+### Levels: list only what an agent needs
+
+Every listed schema makes the prompt of the model longer. An agent that writes web pages needs basic
+arithmetic, not beam deflection. The drawers are grouped into numbered **levels** (decision D123),
+and `OCE_MATH_LEVELS` lists only the chosen ones:
+
+| Level | Subject | Tools |
+|---|---|---|
+| 0 | every level (also when the variable is not set) | all 28 |
+| 1 | basic arithmetic and checking | `math_eval`, `math_verify` |
+| 2 | dates and deadlines | `date_calc` |
+| 3 | algebra: equations, systems, matrices, polynomials | `math_algebra` |
+| 4 | calculus: derivatives, integrals, limits, series | `math_calculus` |
+| 5 | vector calculus and optimization | `math_vector` |
+| 6 | differential equations and transforms | `math_ode_transforms` |
+| 7 | numerical methods and plots | `math_numeric` |
+| 8 | number theory | `number_primes`, `number_modular`, `number_integers` |
+| 9 | 3D geometry and CAD | `geom3d_transforms`, `geom3d_measure`, `geom3d_sketch` |
+| 10 | mechanics: structures, stress, machine design, dynamics | `eng_structures`, `eng_stress`, `eng_machine_design`, `eng_dynamics` |
+| 11 | fluids and heat | `eng_fluids`, `eng_thermo`, `eng_heat` |
+| 12 | electrical engineering and optics | `eng_electrical`, `eng_optics_waves` |
+| 13 | modern physics and chemistry | `eng_modern_physics`, `eng_chemistry` |
+| 14 | theoretical physics | `math_physics` |
+| 15 | code execution: Python and Lean | `python_sandbox`, `lean_check` |
+
+- A list: `OCE_MATH_LEVELS=1,9`. A range, both ends included: `1-7`. Both: `1,3-5,9`.
+- A drawer outside the chosen levels is not listed, but it can still be called.
+- A wrong value stops the server at start with a message that gives the valid levels.
+- The numbers never change once released: new levels are added at the end.
+
+Level 1 lists 2 tools in 2,323 characters of schema; all 28 drawers take 47,650. The size of every
+level is in the spec (`docs/spec/SPEC_OCE_MATH_MCP_V3.md`, section "Levels").
 
 ## Installation
 
@@ -211,6 +245,21 @@ command = "uv"
 args = ["run", "--directory", "C:/path/to/oce-math-mcp", "oce-math-mcp"]
 ```
 
+To list only some levels (see "Levels" above), give the variable to the server; in an
+`mcpServers` JSON file:
+
+```json
+{
+  "mcpServers": {
+    "oce-math": {
+      "command": "uv",
+      "args": ["run", "--directory", "C:/path/to/oce-math-mcp", "oce-math-mcp"],
+      "env": {"OCE_MATH_LEVELS": "1,9-10"}
+    }
+  }
+}
+```
+
 Gemini CLI reads the same `mcpServers` entry as above from `~/.gemini/settings.json`
 (`%USERPROFILE%\.gemini\settings.json` on Windows). The Codex and Gemini CLI entries follow the
 documentation of those clients; the project has not tested them.
@@ -284,6 +333,7 @@ The HTTP transport has no authentication. Keep the default host `127.0.0.1`; do 
 |---|---|
 | `OCE_MATH_POOL_SIZE` | number of computing processes |
 | `OCE_MATH_TOOLSET` | `drawers` (default): list the 28 drawers; `classic`: list the 10 computation tools (decision D122) |
+| `OCE_MATH_LEVELS` | levels of drawers to list: `1,9`, `1-7` or `1,3-5,9`; `0` or unset: every level (decision D123) |
 | `OCE_MATH_ELAN_HOME` | elan folder (default `.lean-tools/elan` in the repo) |
 | `OCE_MATH_LEAN_PROJECT` | Lean project with Mathlib (default `lean/` in the repo) |
 | `OCE_MATH_LEAN_REPL` | `0`: no Lean REPL, every check runs `lake env lean`; `warm`: load Mathlib into the REPL when the server starts; unset: at the first check (decision D103) |

@@ -3,7 +3,7 @@
 Source: docs/spec/oce_math_mcp_tools.json and the drawer table of drawers.py (D122). Targets:
 1. src/oce_math_mcp/tools.json (same bytes);
 2. the ```json``` block of docs/spec/SPEC_OCE_MATH_MCP_V3.md, between the SCHEMAS-START/END markers,
-   and the drawer table, between the DRAWERS-START/END markers;
+   the drawer table, between the DRAWERS-START/END markers, and the level table (LEVELS-START/END);
 3. the drawer schemas, generated: src/oce_math_mcp/drawers.json and
    docs/spec/oce_math_mcp_drawers.json (same bytes);
 4. optional dataset folder (OCE_MATH_DATASET_DIR): the three files (same bytes as the repo);
@@ -32,6 +32,7 @@ DRAWERS_JSON = ROOT / "docs" / "spec" / "oce_math_mcp_drawers.json"
 PKG_DRAWERS = Path(__file__).resolve().parent / "drawers.json"
 _START, _END = "<!-- SCHEMAS-START -->", "<!-- SCHEMAS-END -->"
 _D_START, _D_END = "<!-- DRAWERS-START -->", "<!-- DRAWERS-END -->"
+_L_START, _L_END = "<!-- LEVELS-START -->", "<!-- LEVELS-END -->"
 _APPENDIX = "\n\n---\n\n# Appendix"
 _VERSION_RE = re.compile(r"Spec version: \*\*(\d+\.\d+\.\d+)\*\*")
 
@@ -66,9 +67,9 @@ def embed_json(md: str, json_text: str) -> str:
     return md[: i + len(_START)] + "\n```json\n" + json_text + "```\n" + md[j:]
 
 
-def embed_table(md: str, table: str) -> str:
-    """Puts the drawer table (it starts with the START marker) before the END marker."""
-    i, j = md.index(_D_START), md.index(_D_END)
+def embed_table(md: str, table: str, start: str = _D_START, end: str = _D_END) -> str:
+    """Puts a generated table (it starts with the START marker) before the END marker."""
+    i, j = md.index(start), md.index(end)
     return md[:i] + table + md[j:]
 
 
@@ -119,6 +120,9 @@ def sync(note: str | None = None) -> dict[str, Any]:
     drawers._drawer_tools.cache_clear()  # pyright: ignore[reportPrivateUsage]
     md = embed_json(SPEC_MD.read_text(encoding="utf-8"), text)
     md = embed_table(md, drawers.markdown_table())
+    from . import levels
+
+    md = embed_table(md, levels.markdown_table(), _L_START, _L_END)
     md_bytes = md.encode("utf-8")
     if SPEC_MD.read_bytes() != md_bytes:
         report["written"].append(_write(SPEC_MD, md_bytes))

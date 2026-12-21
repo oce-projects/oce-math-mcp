@@ -19,7 +19,8 @@ from typing import Any
 from . import __version__
 from .drawers import homes, listed_names
 
-EXPECTED_TOOLS: tuple[str, ...] = tuple(listed_names())
+# None: the tools listed under OCE_MATH_TOOLSET and OCE_MATH_LEVELS (D122, D123), read at check time.
+EXPECTED_TOOLS: tuple[str, ...] | None = None
 TIMEOUT_S = 120.0
 _EXACT = "3802951800684688204490109616129/3"  # 2**100 + 1/3
 
@@ -77,8 +78,9 @@ async def _checks() -> tuple[str | None, int, list[dict[str, Any]]]:
             _check("initialize", version == __version__, f"{init.server_info.name} {version}")
         )
         listed = [t.name for t in (await session.list_tools()).tools]
-        missing = sorted(set(EXPECTED_TOOLS) - set(listed))
-        extra = sorted(set(listed) - set(EXPECTED_TOOLS))
+        expected = EXPECTED_TOOLS if EXPECTED_TOOLS is not None else tuple(listed_names())
+        missing = sorted(set(expected) - set(listed))
+        extra = sorted(set(listed) - set(expected))
         detail = f"{len(listed)} tools"
         if missing:
             detail += f"; missing: {', '.join(missing)}"
@@ -92,7 +94,8 @@ async def _checks() -> tuple[str | None, int, list[dict[str, Any]]]:
             "operation": "geometric_optics",
             "params": {"mode": "mirror", "f": 0.1, "d_o": 0.3},
         }
-        eng = next(n for n in [*homes("geometric_optics"), "eng_calc"] if n in EXPECTED_TOOLS)
+        # The drawer, or eng_calc with OCE_MATH_TOOLSET=classic; a drawer hidden by the levels still answers.
+        eng = "eng_calc" if "eng_calc" in expected else homes("geometric_optics")[0]
         body = _body(await session.call_tool(eng, mirror))
         d_i = (body.get("result") or {}).get("d_i")
         good = body.get("ok") is True and isinstance(d_i, float) and abs(d_i - 0.15) <= 1e-12

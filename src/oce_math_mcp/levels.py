@@ -1,0 +1,123 @@
+"""Levels (decision D123): numbered groups of drawers, chosen with OCE_MATH_LEVELS.
+
+An agent that writes web pages needs arithmetic, not beam deflection; every listed schema makes its
+prompt longer, and local models with a small context feel it most. The 28 drawers are grouped into
+numbered levels by subject. `OCE_MATH_LEVELS` takes a list (`1,9`), a range (`1-7`) or both
+(`1,3-5,9`); `0`, an empty value or no variable lists every drawer. A drawer outside the chosen
+levels is not listed but can still be called. The numbers never change once released: new levels
+are added at the end.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+from dataclasses import dataclass
+
+ENV = "OCE_MATH_LEVELS"
+
+
+@dataclass(frozen=True)
+class Level:
+    number: int
+    title: str
+    tools: tuple[str, ...]
+
+
+LEVELS: tuple[Level, ...] = (
+    Level(1, "basic arithmetic and checking", ("math_eval", "math_verify")),
+    Level(2, "dates and deadlines", ("date_calc",)),
+    Level(3, "algebra: equations, systems, matrices, polynomials", ("math_algebra",)),
+    Level(4, "calculus: derivatives, integrals, limits, series", ("math_calculus",)),
+    Level(5, "vector calculus and optimization", ("math_vector",)),
+    Level(6, "differential equations and transforms", ("math_ode_transforms",)),
+    Level(7, "numerical methods and plots", ("math_numeric",)),
+    Level(8, "number theory", ("number_primes", "number_modular", "number_integers")),
+    Level(9, "3D geometry and CAD", ("geom3d_transforms", "geom3d_measure", "geom3d_sketch")),
+    Level(
+        10,
+        "mechanics: structures, stress, machine design, dynamics",
+        ("eng_structures", "eng_stress", "eng_machine_design", "eng_dynamics"),
+    ),
+    Level(11, "fluids and heat", ("eng_fluids", "eng_thermo", "eng_heat")),
+    Level(12, "electrical engineering and optics", ("eng_electrical", "eng_optics_waves")),
+    Level(13, "modern physics and chemistry", ("eng_modern_physics", "eng_chemistry")),
+    Level(14, "theoretical physics", ("math_physics",)),
+    Level(15, "code execution: Python and Lean", ("python_sandbox", "lean_check")),
+)
+
+_BY_NUMBER = {lv.number: lv for lv in LEVELS}
+_RANGE = f"1-{LEVELS[-1].number}"
+_TOKEN = re.compile(r"^(\d+)(?:-(\d+))?$")
+
+
+def _refuse(text: str, why: str) -> ValueError:
+    return ValueError(
+        f"{ENV}={text!r}: {why}. Use level numbers {_RANGE}, a list (1,9), a range (1-7) or both "
+        "(1,3-5,9); 0 lists every level."
+    )
+
+
+def parse(text: str) -> tuple[int, ...] | None:
+    """The chosen level numbers, sorted; None means every level (empty value or 0)."""
+    if not text.strip():
+        return None
+    chosen: set[int] = set()
+    for raw in text.split(","):
+        token = raw.strip()
+        if not token:
+            raise _refuse(text, "empty item between commas")
+        m = _TOKEN.match(token)
+        if m is None:
+            raise _refuse(text, f"{token!r} is not a level or a range")
+        low = int(m.group(1))
+        high = int(m.group(2)) if m.group(2) is not None else low
+        if high < low:
+            raise _refuse(text, f"range {low}-{high} goes backwards")
+        if low == 0:
+            return None
+        for n in (low, high):
+            if n not in _BY_NUMBER:
+                raise _refuse(text, f"unknown level {n}")
+        chosen.update(range(low, high + 1))
+    return tuple(sorted(chosen))
+
+
+def selected() -> tuple[int, ...] | None:
+    """Levels from OCE_MATH_LEVELS; None means every level."""
+    return parse(os.environ.get(ENV, ""))
+
+
+def tool_names(chosen: tuple[int, ...] | None) -> set[str] | None:
+    """Drawer names of the chosen levels; None means every drawer."""
+    if chosen is None:
+        return None
+    return {name for n in chosen for name in _BY_NUMBER[n].tools}
+
+
+def size(chosen: tuple[int, ...] | None) -> int:
+    """Characters of the schemas of the chosen levels, as in the spec table (MCP format)."""
+    from .drawers import drawer_schema
+
+    names = tool_names(chosen)
+    total = 0
+    for lv in LEVELS:
+        for name in lv.tools:
+            if names is None or name in names:
+                total += len(json.dumps(drawer_schema(name), ensure_ascii=False))
+    return total
+
+
+def markdown_table() -> str:
+    """Table of the levels for the spec (between the LEVELS-START/END markers)."""
+    rows = [
+        "<!-- LEVELS-START -->",
+        "| Level | Subject | Tools | Characters of the schemas |",
+        "|---|---|---|---|",
+        f"| 0 | every level | all {sum(len(lv.tools) for lv in LEVELS)} | {size(None)} |",
+    ]
+    for lv in LEVELS:
+        tools = ", ".join(f"`{t}`" for t in lv.tools)
+        rows.append(f"| {lv.number} | {lv.title} | {tools} | {size((lv.number,))} |")
+    return "\n".join(rows) + "\n"

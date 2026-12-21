@@ -1,6 +1,6 @@
 # `oce-math-mcp` V3 specification: final tool catalogue
 
-Spec version: **5.0.0** of 2026-12-10 (3.1.0: 3D drawing operations in `geom3d_calc` and the
+Spec version: **5.1.0** of 2026-12-21 (3.1.0: 3D drawing operations in `geom3d_calc` and the
 `show_steps` field, decisions D22 and D23; 3.2.0: `date_calc` with recurring events, time zones, real
 hours between two instants, age in months and weeks, decision D24; 3.3.0: tool status in server
 0.1.0, `lean_check` with code filter and axiom check, decision D36; 3.4.0:
@@ -34,7 +34,8 @@ decision D47;
 4.35.1: wording for any language model that calls the tools, no target model, decision D120
 4.35.2: all input keys of `convection_correlation`, `heat_exchanger_ntu` and `psychrometrics` written in the spec, checked by `tests/test_spec_keys.py`
 4.36.0: `quad` with 3 or more variables and at most 15 digits integrates with scipy nquad, decision D121
-5.0.0: drawers, decision D122: tools/list shows 28 tools of at most 12 operations each; `eng_calc`, `math_solve`, `number_theory` and `geom3d_calc` are split by subject, the 10 tools stay callable and `OCE_MATH_TOOLSET=classic` lists them as before). Server: `oce-math-mcp` (package `oce_math_mcp`).
+5.0.0: drawers, decision D122: tools/list shows 28 tools of at most 12 operations each; `eng_calc`, `math_solve`, `number_theory` and `geom3d_calc` are split by subject, the 10 tools stay callable and `OCE_MATH_TOOLSET=classic` lists them as before
+5.1.0: levels, decision D123: `OCE_MATH_LEVELS` lists only the drawers of the chosen numbered levels (`1,9`, `1-7`, `1,3-5,9`; `0` or unset lists all); a drawer outside them can still be called). Server: `oce-math-mcp` (package `oce_math_mcp`).
 
 **This spec replaces V2** (`SPEC_OCE_MATH_MCP_E_PIANO_V2.md`) for the tool catalogue and for the
 JSON schemas. The decisions behind it are D13-D21 in `docs/DECISIONS.md`.
@@ -127,6 +128,46 @@ than 12 operations; the split tools give drawers of 5 to 11.
 | `eng_chemistry` | `eng_calc` | `molar_mass`, `reaction_stoich`, `acid_base`, `solution_prep`, `reaction_kinetics`, `electrochemistry`, `electronegativity` | 1368 |
 | **28 tools** | | | **47706** |
 <!-- DRAWERS-END -->
+
+### Levels (decision D123)
+
+The drawers are grouped into numbered **levels** by subject, so that an agent lists only what its
+work needs: an agent that writes web pages needs level 1 (2 tools), not the 28 drawers.
+
+- `OCE_MATH_LEVELS` chooses the listed levels: a list (`1,9`), a range with both ends included
+  (`1-7`) or both (`1,3-5,9`). Spaces are ignored and a level written twice counts once.
+- `0`, an empty value or no variable lists every level, as before.
+- A drawer outside the chosen levels is not listed, but it can still be called. Some MCP clients log a
+  warning for a tool they did not see listed (the Python SDK: "not listed by server, cannot validate any
+  structured content"); the call works.
+- `--self-check` expects the tools of the chosen levels and still calls `eng_optics_waves`, listed or not.
+- A wrong value (unknown level, backward range, empty item, text) stops the server at start with a
+  message that gives the valid levels (exit code 2). `--dump-schemas` refuses it the same way.
+- The levels group drawers: with `OCE_MATH_TOOLSET=classic` only `0` or no variable is accepted.
+- The numbers never change once released: new levels are added at the end.
+
+The characters are those of each drawer schema in the table above, summed (MCP format).
+
+<!-- LEVELS-START -->
+| Level | Subject | Tools | Characters of the schemas |
+|---|---|---|---|
+| 0 | every level | all 28 | 47650 |
+| 1 | basic arithmetic and checking | `math_eval`, `math_verify` | 2323 |
+| 2 | dates and deadlines | `date_calc` | 2027 |
+| 3 | algebra: equations, systems, matrices, polynomials | `math_algebra` | 1685 |
+| 4 | calculus: derivatives, integrals, limits, series | `math_calculus` | 1373 |
+| 5 | vector calculus and optimization | `math_vector` | 1699 |
+| 6 | differential equations and transforms | `math_ode_transforms` | 1877 |
+| 7 | numerical methods and plots | `math_numeric` | 2926 |
+| 8 | number theory | `number_primes`, `number_modular`, `number_integers` | 3230 |
+| 9 | 3D geometry and CAD | `geom3d_transforms`, `geom3d_measure`, `geom3d_sketch` | 2984 |
+| 10 | mechanics: structures, stress, machine design, dynamics | `eng_structures`, `eng_stress`, `eng_machine_design`, `eng_dynamics` | 7584 |
+| 11 | fluids and heat | `eng_fluids`, `eng_thermo`, `eng_heat` | 5736 |
+| 12 | electrical engineering and optics | `eng_electrical`, `eng_optics_waves` | 4673 |
+| 13 | modern physics and chemistry | `eng_modern_physics`, `eng_chemistry` | 3557 |
+| 14 | theoretical physics | `math_physics` | 4778 |
+| 15 | code execution: Python and Lean | `python_sandbox`, `lean_check` | 1198 |
+<!-- LEVELS-END -->
 
 ---
 
@@ -1441,7 +1482,8 @@ uv run oce-math-mcp --http --host 127.0.0.1 --port 8012
 uv run oce-math-mcp --dump-schemas
 ```
 
-`--dump-schemas` prints the `name`/`description`/`parameters` list of section 14.
+`--dump-schemas` prints the schemas of the listed tools (the drawers of `OCE_MATH_LEVELS`, or the
+10 tools of section 14 with `OCE_MATH_TOOLSET=classic`).
 `--dump-schemas --format openai` prints it in the `{"type": "function", "function": {...}}` format
 used in the datasets.
 
