@@ -20,7 +20,7 @@ Any AI with MCP access can use it, local or in the cloud: assistants such as Cla
 OpenAI Codex and Gemini CLI, and local models run through an MCP client. A model without an MCP client
 can use the same tools as function definitions (step 4).
 
-**Status: version 0.8.0 (in progress).** All 30 tools answer: the 10 computation tools, the 4
+**Status: version 0.8.0.** All 30 tools answer: the 10 computation tools, the 4
 largest split into drawers of at most 12 operations (decision D122), grouped into 17 numbered levels
 that a client can list one by one (decision D123); level 16 is robotics (decision D124), level 17 is
 CNC (decision D125); level 10 has 2D and 3D frames (decision D126). The contract defines 221 operations and all 221 are implemented (for `eng_calc` a test compares the contract with the code).
@@ -180,19 +180,19 @@ calls with known answers. It prints a JSON report and exits with code 0 only if 
 ```json
 {
   "ok": true,
-  "server_version": "0.7.0",
+  "server_version": "0.8.0",
   "python": "3.12.13",
-  "tools": 29,
+  "tools": 30,
   "checks": [
     {
       "name": "initialize",
       "ok": true,
-      "detail": "oce-math-mcp 0.7.0"
+      "detail": "oce-math-mcp 0.8.0"
     },
     {
       "name": "tools/list",
       "ok": true,
-      "detail": "29 tools"
+      "detail": "30 tools"
     },
     {
       "name": "math_eval",
@@ -206,7 +206,7 @@ calls with known answers. It prints a JSON report and exits with code 0 only if 
     }
   ],
   "lean": "not installed (optional: --install-lean)",
-  "seconds": 2.49
+  "seconds": 3.4
 }
 ```
 
@@ -281,7 +281,7 @@ Only `lean_check` needs it. See [Lean 4 and Mathlib](#lean-4-and-mathlib).
 ### Platform
 
 Tested on Windows 10 with Python 3.12.13 and 3.13.13, and on Ubuntu 22.04 (x86_64) with Python
-3.12.13 (version 0.7.0, 2026-12-21): `--self-check` passes and the test suite gives 1,838
+3.12.13 (version 0.8.0, 2026-12-21): `--self-check` passes and the test suite gives 1,876
 passed and 9 skipped (Lean, `pyarrow` and the dataset mirror not installed). On Linux the memory
 limit of the computing process is `RLIMIT_AS`: `/proc/<pid>/limits` of a worker shows 1,073,741,824
 bytes for `memory_mb = 1024`, and a 12.8 GB array is refused. Not tested: Lean on Linux, and macOS.

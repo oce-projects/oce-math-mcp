@@ -2,7 +2,7 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
-## 0.8.0 - in progress
+## 0.8.0 - 2026-12-21
 
 - CNC (D125, spec 5.3.0, level 17): drawer `cnc` with 6 new operations of `geom3d_calc`, all inputs in
   `params`. `tool_life` (Taylor life and speed, minimum-cost and maximum-production tool life);

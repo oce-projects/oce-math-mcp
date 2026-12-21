@@ -5,11 +5,11 @@ title: "oce-math-mcp"
 abstract: >-
   Mathematics MCP server for any language model that can call tools: exact arithmetic, SymPy
   algebra and calculus, number theory, answer checking, Italian calendar, 3D geometry for CAD/CNC,
-  robotics (kinematics, dynamics, trajectories), Lean 4 proofs and engineering, physics and
+  robotics (kinematics, dynamics, trajectories), CNC, 2D and 3D frames, Lean 4 proofs and engineering, physics and
   chemistry operations, behind an AST sandbox.
 authors:
   - name: "oce-projects"
-version: "0.7.0"
+version: "0.8.0"
 date-released: "2026-12-21"
 license: Apache-2.0
 repository-code: "https://github.com/oce-projects/oce-math-mcp"
