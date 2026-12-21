@@ -17,6 +17,10 @@ Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
   client example, new `tests/test_levels_d123.py`. `--self-check` reads the expected tools when it runs
   (before: at import) and calls the optics drawer even when the levels hide it; with level 1 alone it
   stopped with an error.
+- Test image (`tools/test-image/`, image 1.0.0): Dockerfile on `python:3.12-slim-bookworm`, the pinned
+  requirements exported from `uv.lock` and `build.sh`, for a pipeline that runs the tests in Docker without
+  network. Measured on Ubuntu 22.04: build in 72.0 s; full suite inside the image with `--network none`
+  (`PYTHONPATH=src python -m pytest -q -p no:cacheprovider`): 1,779 passed, 9 skipped in 154.23 s.
 
 ## 0.5.0 - 2026-12-10
 
