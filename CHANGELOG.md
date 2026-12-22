@@ -2,6 +2,21 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.12.0 - 2026-12-22
+
+- Finance and valuation (D130, spec 5.8.0, level 21): drawer `finance` with 8 new operations of
+  `eng_calc`. `loan_schedule` (French, Italian and bullet schedules, effective rate, APR with fees);
+  `bond` (price from yield or yield from price, current yield, Macaulay and modified duration,
+  convexity, DV01); `cost_of_capital` (CAPM, WACC, Hamada levered and unlevered betas);
+  `black_scholes` (calls and puts with dividend yield, the five Greeks, implied volatility, parity);
+  `depreciation` (straight line, declining balance with the switch, sum of years digits);
+  `break_even` (units, revenue, target profit, margin of safety, operating leverage);
+  `investment_appraisal` (NPV, IRR, MIRR, payback, discounted payback, profitability index);
+  `rates_annuities` (nominal and effective rates, Fisher real rate, growing annuities and
+  perpetuities). New module `tools/eng_finance.py` and `tests/test_finance_d130.py`: expected values
+  from textbook figures, direct sums, finite differences, a binomial tree and `math_eval`. Mutation
+  test: 32 of 32 caught.
+
 ## 0.11.0 - 2026-12-22
 
 - Optimization and operations research (D129, spec 5.7.0, level 20): drawer `optimization` with 8 new

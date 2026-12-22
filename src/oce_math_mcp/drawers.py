@@ -1,10 +1,10 @@
 """Drawers (D122): the tools that a model sees, at most 12 operations each.
 
 The 10 computation tools of the contract (`tools.json`) stay as they are. The 4 largest ones
-(`eng_calc` 115 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
+(`eng_calc` 123 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
 drawers by subject: a drawer holds some operations of its parent tool and only the fields that
-these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 33 tools
-(28 in D122, plus `robotics` in D124, `cnc` in D125, `control_signals` in D127, `statistics` in D128 and `optimization` in D129)
+these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 34 tools
+(28 in D122, plus one drawer for each level added since D124)
 instead of 10, but no tool has more than 12 operations: the
 rule comes from an earlier assistant of the maintainer, where 167 flat tools made the local model
 invent tool names and 14 drawers took the right choice from 52% to 100%.
@@ -645,6 +645,32 @@ DRAWERS: tuple[Drawer, ...] = (
             "knapsack",
             "quadratic_program",
             "critical_path",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "finance",
+        "eng_calc",
+        "Finance and valuation (D130). Put the inputs in params; money in any currency, rates as "
+        "decimals per year (0.05 = 5 %). loan_schedule: principal, rate, years, periods_per_year "
+        "(12), method french, italian or bullet, fees (APR). bond: face, coupon_rate, years, "
+        "frequency (2), yield_rate or price (duration, convexity). cost_of_capital: rf, beta or "
+        "beta_unlevered, market_return or market_premium, equity, debt, cost_of_debt, tax_rate. "
+        "black_scholes: spot, strike, time (years), rate, dividend_yield, kind call or put, "
+        "volatility or price (implied volatility). depreciation: cost, salvage, life, method "
+        "straight_line, declining_balance (factor) or sum_of_years. break_even: fixed_costs, "
+        "price, variable_cost, target_profit, expected_units. investment_appraisal: cash_flows "
+        "from period 0, rate, reinvestment_rate. rates_annuities: mode convert, real_rate, "
+        "annuity or perpetuity. One-line pmt, npv, irr: math_eval.",
+        (
+            "loan_schedule",
+            "bond",
+            "cost_of_capital",
+            "black_scholes",
+            "depreciation",
+            "break_even",
+            "investment_appraisal",
+            "rates_annuities",
         ),
         fields=("params",),
     ),

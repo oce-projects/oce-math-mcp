@@ -1706,5 +1706,35 @@
         "params"
       ]
     }
+  },
+  {
+    "name": "finance",
+    "description": "Finance and valuation (D130). Put the inputs in params; money in any currency, rates as decimals per year (0.05 = 5 %). loan_schedule: principal, rate, years, periods_per_year (12), method french, italian or bullet, fees (APR). bond: face, coupon_rate, years, frequency (2), yield_rate or price (duration, convexity). cost_of_capital: rf, beta or beta_unlevered, market_return or market_premium, equity, debt, cost_of_debt, tax_rate. black_scholes: spot, strike, time (years), rate, dividend_yield, kind call or put, volatility or price (implied volatility). depreciation: cost, salvage, life, method straight_line, declining_balance (factor) or sum_of_years. break_even: fixed_costs, price, variable_cost, target_profit, expected_units. investment_appraisal: cash_flows from period 0, rate, reinvestment_rate. rates_annuities: mode convert, real_rate, annuity or perpetuity. One-line pmt, npv, irr: math_eval. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Results are in SI units, with the formula used. Keys of params by operation: loan_schedule: fees, method, periods_per_year, principal, rate, years; bond: coupon_rate, face, frequency, price, years, yield_rate; cost_of_capital: beta, beta_unlevered, cost_of_debt, debt, equity, market_premium, market_return, rf, tax_rate; black_scholes: dividend_yield, kind, price, rate, spot, strike, time, volatility; depreciation: cost, factor, life, method, salvage; break_even: expected_units, fixed_costs, price, target_profit, variable_cost; investment_appraisal: cash_flows, rate, reinvestment_rate; rates_annuities: due, growth, inflation, mode, payment, periods, periods_per_year, rate, to.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "loan_schedule",
+            "bond",
+            "cost_of_capital",
+            "black_scholes",
+            "depreciation",
+            "break_even",
+            "investment_appraisal",
+            "rates_annuities"
+          ]
+        },
+        "params": {
+          "type": "object",
+          "description": "Inputs of the operation: a number in the SI unit, or [value, \"unit\"]. The keys of every operation are in the tool description."
+        }
+      },
+      "required": [
+        "operation",
+        "params"
+      ]
+    }
   }
 ]

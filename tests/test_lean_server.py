@@ -97,7 +97,7 @@ def test_stdio_real_roundtrip() -> None:
     names, resp, tir = anyio.run(_stdio_roundtrip)
     # D32: with multiprocessing the first child stayed stuck and the first call arrived after 132.6 s.
     assert time.perf_counter() - t0 < 60
-    assert len(names) == 33  # the drawers, D122, D124, D125 and D127, D128, D129
+    assert len(names) == 34  # the drawers, D122, D124, D125 and D127, D128, D129, D130
     assert resp["ok"] and resp["result"]["value"] == "1/3"
     # D38 through the real transport and the computing process: star import, S, comparison, nsimplify.
     assert tir["ok"], tir
@@ -151,7 +151,7 @@ def test_http_real_roundtrip() -> None:
                     break
             time.sleep(0.2)
         names, resp = anyio.run(_http_roundtrip, f"http://127.0.0.1:{port}/mcp")
-        assert len(names) == 33  # the drawers, D122, D124, D125 and D127, D128, D129
+        assert len(names) == 34  # the drawers, D122, D124, D125 and D127, D128, D129, D130
         assert resp["ok"] and resp["result"]["is_prime"] is True
     finally:
         proc.terminate()

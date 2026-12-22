@@ -50,6 +50,7 @@ LEVELS: tuple[Level, ...] = (
     Level(18, "control systems, signals and PLC timing", ("control_signals",)),
     Level(19, "statistics: tests, intervals, regression, ANOVA, Bayes", ("statistics",)),
     Level(20, "optimization: networks, transport, knapsack, QP, CPM", ("optimization",)),
+    Level(21, "finance: loans, bonds, options, cost of capital, appraisal", ("finance",)),
 )
 
 _BY_NUMBER = {lv.number: lv for lv in LEVELS}
