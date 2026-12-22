@@ -10,6 +10,8 @@ Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
   `regression` gives `coefficient_names` and writes "intercept = ..., slope = ..."; the robot
   operations warn when `theta_deg` repeats `q` (the angles were counted twice);
   `delta_kinematics` refuses a `tower_angle_trim` above 30 degrees.
+- `max_flow` writes the minimum cut that proves its result; `tool_life` repeats that `machine_rate`
+  is per minute and gives it per hour; `section_properties` gives the unit of the inertia.
 - The drawers of `eng_calc` list the values allowed for every text input (`mode`, `shape`,
   `support`...), read from the code by the new module `options.py`; the three geometry drawers
   list their keys.
@@ -25,6 +27,10 @@ Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 - Fixed: `laplace` with swapped variables ended in an internal error, `hessian` with a line of
   critical points in a bare TypeError, `fluid_pipe` with a roughness in the wrong unit in a bare
   ValueError.
+- Small numbers: some engines cut a negative exponent in the arguments of a tool. The grammar of
+  llama.cpp (build 7a7142b) refuses a zero at the start of an exponent, so `1.8e-05` arrives as
+  `1.8e-0`, that is 1.8, with no error. The server cannot see it: the instructions and the drawers
+  ask for decimals (`0.000018`), and text (`"1.8e-05"`) is accepted.
 - New `tests/test_bench_levels_d140.py`. No operation added or removed.
 
 ## 0.21.0 - 2026-12-22

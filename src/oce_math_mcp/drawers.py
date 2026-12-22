@@ -47,7 +47,7 @@ class Drawer:
 
 _ENG_INPUTS = (
     " Put the inputs in params: a number is in the SI unit of the quantity; otherwise "
-    '[value, "unit"]. Results are in SI units, with the formula used.'
+    '[value, "unit"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used.'
 )
 
 DRAWERS: tuple[Drawer, ...] = (
@@ -354,7 +354,7 @@ DRAWERS: tuple[Drawer, ...] = (
         "geom3d_calc",
         "CNC machining geometry and tooling (D125). Put the inputs in params; lengths in the unit "
         "of the program (mm), angles in degrees. tool_life: mode (life: C, n, Vc; speed: C, n, T; "
-        "economic: C, n, tool_change_time, tool_cost, machine_rate). surface_finish: mode (turning: "
+        "economic: C, n, tool_change_time in min, tool_cost, machine_rate per minute). surface_finish: mode (turning: "
         "f, r_nose; scallop: R and stepover or h; chip_thinning: D, ae, fz or h_target). gcode_arc: "
         "start, end, direction G2 or G3, ij or R (negative over 180 deg), tolerance. "
         "toolpath_offset: points (closed polygon), offset, side outside or inside. "

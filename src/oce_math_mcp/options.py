@@ -23,6 +23,7 @@ FORMS: dict[tuple[str, str], str] = {
     ("circuit_ac_dc", "elements"): "[{type: R|L|C, value}]",
     ("heat_transfer", "layers"): "[[thickness m, W/(m K)]]",
     ("delta_kinematics", "tower_angle_trim"): "corrections added to 210, 330, 90 deg",
+    ("reaction_stoich", "amounts"): "{species: amount}",
     ("continuous_beam", "spans"): "[{L, w, P: [[force, position]], EI}]",
 }
 

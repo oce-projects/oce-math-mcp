@@ -655,7 +655,10 @@ def _section(args: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     ctx.step(f"Area A = {A:.12g}.")
     ctx.step(f"Centroid: ({xc:.12g}, {yc:.12g}) from the bottom-left corner.")
     ctx.step(f"Ix = {Ix:.12g}, Iy = {Iy:.12g} (centroidal axes, Huygens-Steiner theorem).")
-    ctx.formatted = f"A = {A:.6g}, Ix = {Ix:.6g}"
+    ctx.formatted = (
+        f"A = {A:.6g}, Ix = {Ix:.6g}, in powers of the length unit of the inputs "
+        "(m^4 for metres; 1 m^4 = 1e8 cm^4)"
+    )
     return out
 
 

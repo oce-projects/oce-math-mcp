@@ -311,7 +311,15 @@ def _max_flow(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         "Edmonds-Karp (breadth-first augmenting paths); min cut = arcs from the nodes reachable in the "
         "residual graph; max flow = cut capacity"
     )
-    ctx.formatted = f"Maximum flow {fmt_sig(total, 8)}."
+    # D140: a model did not believe a right result; the cut proves that no flow can be larger
+    arcs = " + ".join(f"{a}-{b} {fmt_sig(c, 8)}" for a, b, c in cut[:12])
+    if 0 < len(cut) <= 12:
+        ctx.formatted = (
+            f"Maximum flow {fmt_sig(total, 8)}. Proof: all the flow crosses the minimum cut {arcs} = "
+            f"{fmt_sig(sum(c for *_, c in cut), 8)}, so a larger flow is impossible."
+        )
+    else:
+        ctx.formatted = f"Maximum flow {fmt_sig(total, 8)}, equal to the capacity of min_cut."
     return out
 
 

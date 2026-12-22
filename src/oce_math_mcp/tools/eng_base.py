@@ -253,6 +253,9 @@ def handle(args: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     p = args.get("params")
     if not isinstance(p, dict):
         raise ToolError("INVALID_ARGUMENT", "'params' must be an object.", _EXAMPLE)
+    nested = "params" not in keys and isinstance(p.get("params"), dict)
+    if nested and set(p) <= {"operation", "params"} and p.get("operation", name) == name:
+        p = p["params"]  # D140: the whole call written again inside params
     if "operation" not in keys and p.get("operation") == name:  # D140: repeated inside params
         p = {k: v for k, v in p.items() if k != "operation"}
     extra = sorted(set(p) - keys)
@@ -355,9 +358,11 @@ def qty(
         raise ToolError("INVALID_ARGUMENT", f"Missing params.{key} ({unit_txt}).", _EXAMPLE)
     unit: str | None = None
     if isinstance(raw, list | tuple):
-        if kind is None:
+        if kind is None and len(raw) == 2 and raw[1] in ("", "1", "-", "dimensionless"):
+            raw = [raw[0], None]  # D140: ["1.8e-5", "dimensionless"]
+        elif kind is None:
             raise ToolError("INVALID_ARGUMENT", f"params.{key} is a pure number, without units.")
-        if len(raw) != 2 or not isinstance(raw[1], str):
+        if len(raw) != 2 or not isinstance(raw[1], str | None):
             raise ToolError(
                 "INVALID_ARGUMENT",
                 f'params.{key}: the form with units is [value, "unit"].',
@@ -489,7 +494,8 @@ def temperature(p: dict[str, Any], key: str, *, need: bool = True) -> float | No
     scale, offset = _TEMP_UNITS[unit]
     t = float(raw) * scale + offset
     if t <= 0:
-        raise ToolError("INVALID_ARGUMENT", f"params.{key}: temperature below absolute zero.")
+        hint = f' A plain number is in K: for Celsius write [{raw:g}, "C"].' if unit == "K" else ""
+        raise ToolError("INVALID_ARGUMENT", f"params.{key}: temperature below absolute zero.{hint}")
     return t
 
 

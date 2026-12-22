@@ -430,3 +430,100 @@ def test_installations_without_the_inputs_they_do_not_need() -> None:
     r = _eng("lighting_lumen", **p)
     assert r["room_index"] is None and r["luminaires"] == 24
     assert _eng("lighting_lumen", **p, mounting_height=2)["room_index"] == pytest.approx(96 / 40)
+
+
+def test_the_whole_call_written_again_inside_params() -> None:
+    inner = {"E": [210, "GPa"], "I": [142, "cm^4"], "L": 4, "end": "pinned_pinned"}
+    want = _eng("euler_buckling", **inner)
+    for params in ({"operation": "euler_buckling", "params": inner}, {"params": inner}):
+        assert ok("eng_calc", operation="euler_buckling", params=params) == want
+    other = {"operation": "beam_calc", "params": inner}
+    assert not call("eng_calc", operation="euler_buckling", params=other)["ok"]
+
+
+def test_pure_number_with_an_empty_unit() -> None:
+    p = {"kind": "acid", "mode": "weak", "c": 0.05}
+    want = _eng("acid_base", **p, Ka=1.8e-5)
+    for ka in ("1.8e-05", ["1.8e-5", "dimensionless"], [1.8e-5, ""]):
+        assert _eng("acid_base", **p, Ka=ka) == want
+    assert not call("eng_calc", operation="acid_base", params={**p, "Ka": [1.8, "mol/L"]})["ok"]
+
+
+def test_small_numbers_are_asked_as_decimals() -> None:
+    from oce_math_mcp import drawers
+    from oce_math_mcp.server import INSTRUCTIONS
+
+    assert "0.000018" in INSTRUCTIONS
+    assert all(
+        "0.000018" in t["description"]
+        for t in drawers.build_all()
+        if "Keys of params by operation" in t["description"]
+    )
+
+
+def test_celsius_given_as_a_plain_number() -> None:
+    p = {"mode": "wall", "layers": [[0.02, 0.8]], "A": 1, "T1": 18, "T2": -2}
+    err = call("eng_calc", operation="heat_transfer", params=p)["error"]
+    assert '[-2, "C"]' in err["message"]
+
+
+def test_max_flow_shows_its_proof() -> None:
+    edges = [
+        ["s", "a", 16],
+        ["s", "b", 13],
+        ["a", "c", 12],
+        ["b", "a", 4],
+        ["c", "b", 9],
+        ["b", "d", 14],
+        ["d", "c", 7],
+        ["c", "t", 20],
+        ["d", "t", 4],
+    ]
+    text = call(
+        "eng_calc", operation="max_flow", params={"edges": edges, "source": "s", "sink": "t"}
+    )["formatted"]
+    assert (
+        "a-c 12" in text
+        and "d-c 7" in text
+        and "d-t 4" in text
+        and "= 23" in text
+        and 12 + 7 + 4 == 23
+    )
+    apart = call(
+        "eng_calc",
+        operation="max_flow",
+        params={"edges": [["s", "a", 1], ["b", "t", 1]], "source": "s", "sink": "t"},
+    )
+    assert apart["result"]["max_flow"] == 0 and "impossible" not in apart["formatted"]
+
+
+def test_machine_rate_is_per_minute() -> None:
+    p = {
+        "mode": "economic",
+        "C": 320,
+        "n": 0.25,
+        "tool_change_time": 1.5,
+        "tool_cost": 8,
+        "machine_rate": 1,
+    }
+    resp = call("geom3d_calc", operation="tool_life", params=p)
+    assert resp["result"]["T_min_cost"] == pytest.approx(3 * (1.5 + 8))
+    assert "1 per minute (60 per hour)" in resp["formatted"]
+
+
+def test_section_gives_the_unit_of_the_inertia() -> None:
+    resp = call(
+        "geom3d_calc",
+        operation="section_properties",
+        params={"shape": "rectangle", "b": 0.1, "h": 0.2},
+    )
+    assert "1 m^4 = 1e8 cm^4" in resp["formatted"] and pytest.approx(1e8) == (1 / 0.01) ** 4
+
+
+def test_rsa_names_both_private_exponents() -> None:
+    text = call("eng_calc", operation="rsa_textbook", params={"p": "59", "q": "61", "e": "31"})[
+        "formatted"
+    ]
+    phi, lam = pow(31, -1, 58 * 60), pow(31, -1, math.lcm(58, 60))
+    assert f"d = {lam} modulo lcm" in text and f"{phi} modulo (p-1)(q-1)" in text
+    assert pow(pow(7, 31, 3599), phi, 3599) == pow(pow(7, 31, 3599), lam, 3599) == 7

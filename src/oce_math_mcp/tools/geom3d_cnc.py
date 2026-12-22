@@ -95,7 +95,8 @@ def _tool_life(args: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         }
         ctx.formatted = (
             f"Minimum cost: {out['Vc_min_cost']:.6g} m/min ({t_cost:.6g} min); maximum production: "
-            f"{out['Vc_max_production']:.6g} m/min"
+            f"{out['Vc_max_production']:.6g} m/min. Times in minutes, machine_rate = {c_m:g} per minute"
+            f" ({60 * c_m:g} per hour)."  # D140: a model gave the cost per hour
         )
         return out
     raise _bad("params.mode: 'life', 'speed' or 'economic'.", _EX_LIFE)

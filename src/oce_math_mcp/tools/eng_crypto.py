@@ -113,7 +113,7 @@ def _rsa(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         "n = p q, phi = (p-1)(q-1), lambda = lcm(p-1, q-1), d = e^-1 mod lambda; c = m^e mod n; "
         "m = c^d mod n with CRT (dp, dq, qinv, Garner); signature s = m^d, check s^e = m"
     )
-    ctx.formatted = f"n = {n} ({n.bit_length()} bits), d = {d}."
+    ctx.formatted = f"n = {n} ({n.bit_length()} bits), d = {d} modulo lcm(p-1, q-1), {out['d_phi']} modulo (p-1)(q-1): both work."
     return out
 
 

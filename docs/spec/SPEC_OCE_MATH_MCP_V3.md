@@ -134,31 +134,31 @@ than 12 operations; the split tools give drawers of 5 to 11.
 | `geom3d_measure` | `geom3d_calc` | `point_plane_distance`, `line_plane_intersect`, `point_line_distance`, `intersect`, `solid_properties`, `section_properties`, `mesh_properties`, `composite_properties`, `point_cloud` | 1917 |
 | `geom3d_sketch` | `geom3d_calc` | `pcd_holes`, `polygon_2d`, `circle_3pts`, `arc_fillet`, `triangle_solve`, `curve_points`, `feature_points`, `pattern` | 1342 |
 | `robotics` | `geom3d_calc` | `robot_fk`, `robot_jacobian`, `robot_ik`, `robot_dynamics`, `trajectory`, `mobile_robot` | 1295 |
-| `control_signals` | `eng_calc` | `tf_analysis`, `frequency_response`, `routh_hurwitz`, `root_locus`, `state_space`, `discretize`, `filter_design`, `sampling`, `plc_timing` | 2270 |
-| `cnc` | `geom3d_calc` | `tool_life`, `surface_finish`, `gcode_arc`, `toolpath_offset`, `thread_geometry`, `five_axis` | 1143 |
-| `eng_structures` | `eng_calc` | `hooke_elastic`, `beam_calc`, `continuous_beam`, `plate_bending`, `truss`, `frame`, `cable_catenary`, `euler_buckling`, `torsion_section`, `pressure_vessel` | 2399 |
-| `eng_stress` | `eng_calc` | `stress_criterion`, `strain_analysis`, `stress_concentration`, `thermal_stress`, `fatigue_life`, `contact_hertz`, `interference_fit`, `material_lookup` | 1906 |
-| `eng_machine_design` | `eng_calc` | `shaft_torsion_bending`, `bolt_joint`, `weld_fillet`, `spring_helical`, `gear_spur`, `planetary_gear`, `bearing_life`, `journal_bearing`, `belt_drive`, `cnc_machining` | 1934 |
-| `eng_dynamics` | `eng_calc` | `kinematics_dynamics`, `vibration_1dof`, `control_system`, `rolling`, `friction`, `linkage`, `rotor_balance`, `reference_frames`, `gravitation` | 2937 |
-| `eng_fluids` | `eng_calc` | `fluid_pipe`, `local_loss`, `aero_hydro_force`, `hydrostatics`, `pump_system`, `open_channel`, `flow_meter`, `compressible_flow` | 1812 |
-| `eng_thermo` | `eng_calc` | `ideal_gas`, `thermo_cycle`, `calorimetry`, `water_steam`, `psychrometrics`, `kinetic_theory`, `statistical_mechanics` | 2678 |
-| `eng_heat` | `eng_calc` | `heat_transfer`, `heatsink_thermal`, `convection_correlation`, `heat_exchanger_ntu`, `fin_heat_transfer`, `lumped_transient`, `radiation_exchange` | 2723 |
-| `eng_electrical` | `eng_calc` | `circuit_ac_dc`, `rlc_filter`, `electronics`, `electric_machine`, `foc_clarke_park`, `electrostatics`, `magnetism`, `inductance`, `electromagnetic_induction`, `magnetic_dipole`, `magnetic_circuit` | 3757 |
-| `eng_optics_waves` | `eng_calc` | `optics_acoustics`, `geometric_optics`, `wave_optics`, `waves`, `em_radiation`, `photometry` | 2389 |
-| `eng_modern_physics` | `eng_calc` | `physical_constant`, `modern_physics`, `special_relativity`, `nuclide_data`, `radioactive_decay`, `nuclear_reaction`, `nuclear_scattering` | 2459 |
-| `eng_chemistry` | `eng_calc` | `molar_mass`, `reaction_stoich`, `acid_base`, `solution_prep`, `reaction_kinetics`, `electrochemistry`, `electronegativity` | 1577 |
-| `statistics` | `eng_calc` | `hypothesis_test`, `confidence_interval`, `regression`, `anova`, `chi_square`, `sample_size`, `bayes_conjugate`, `correlation` | 2837 |
-| `optimization` | `eng_calc` | `transportation`, `assignment`, `shortest_path`, `max_flow`, `min_spanning_tree`, `knapsack`, `quadratic_program`, `critical_path` | 1770 |
-| `finance` | `eng_calc` | `loan_schedule`, `bond`, `cost_of_capital`, `black_scholes`, `depreciation`, `break_even`, `investment_appraisal`, `rates_annuities` | 2350 |
-| `vehicle_energy` | `eng_calc` | `road_load`, `ev_range`, `battery_pack`, `solar_pv`, `wind_turbine`, `gear_motor`, `energy_storage`, `charging` | 2705 |
-| `information_codes` | `eng_calc` | `entropy`, `huffman`, `hamming_code`, `crc`, `checksum`, `channel_capacity`, `link_budget`, `modulation_ber` | 2363 |
-| `cryptography_study` | `eng_calc` | `rsa_textbook`, `diffie_hellman`, `elgamal`, `elliptic_curve`, `classical_cipher`, `cryptanalysis`, `hash_digest`, `key_strength` | 2072 |
-| `printer_motion` | `eng_calc` | `steps_per_mm`, `trapezoid_move`, `junction_speed`, `input_shaper`, `linear_advance`, `delta_kinematics`, `corexy`, `extrusion_flow` | 2510 |
-| `electrical_installations` | `eng_calc` | `voltage_drop`, `short_circuit`, `power_factor_correction`, `overload_protection`, `earth_electrode`, `disconnection_tn`, `cable_losses`, `lighting_lumen` | 3093 |
-| `acoustics_building` | `eng_calc` | `reverberation_time`, `sound_insulation`, `noise_levels`, `room_modes`, `resonant_absorber`, `u_value`, `glaser_condensation`, `building_heat_load` | 3007 |
-| `materials` | `eng_calc` | `composite_ply`, `laminate_clt`, `fracture_mechanics`, `crack_growth`, `creep`, `strain_life`, `rainflow_count`, `solid_diffusion` | 3657 |
-| `nuclear_radiation` | `eng_calc` | `reactor_criticality`, `reactor_kinetics`, `decay_heat`, `photon_shielding`, `gamma_dose`, `dose_weighting`, `neutron_moderation`, `counting_statistics` | 2914 |
-| **42 tools** | | | **88597** |
+| `control_signals` | `eng_calc` | `tf_analysis`, `frequency_response`, `routh_hurwitz`, `root_locus`, `state_space`, `discretize`, `filter_design`, `sampling`, `plc_timing` | 2307 |
+| `cnc` | `geom3d_calc` | `tool_life`, `surface_finish`, `gcode_arc`, `toolpath_offset`, `thread_geometry`, `five_axis` | 1161 |
+| `eng_structures` | `eng_calc` | `hooke_elastic`, `beam_calc`, `continuous_beam`, `plate_bending`, `truss`, `frame`, `cable_catenary`, `euler_buckling`, `torsion_section`, `pressure_vessel` | 2436 |
+| `eng_stress` | `eng_calc` | `stress_criterion`, `strain_analysis`, `stress_concentration`, `thermal_stress`, `fatigue_life`, `contact_hertz`, `interference_fit`, `material_lookup` | 1943 |
+| `eng_machine_design` | `eng_calc` | `shaft_torsion_bending`, `bolt_joint`, `weld_fillet`, `spring_helical`, `gear_spur`, `planetary_gear`, `bearing_life`, `journal_bearing`, `belt_drive`, `cnc_machining` | 1971 |
+| `eng_dynamics` | `eng_calc` | `kinematics_dynamics`, `vibration_1dof`, `control_system`, `rolling`, `friction`, `linkage`, `rotor_balance`, `reference_frames`, `gravitation` | 2974 |
+| `eng_fluids` | `eng_calc` | `fluid_pipe`, `local_loss`, `aero_hydro_force`, `hydrostatics`, `pump_system`, `open_channel`, `flow_meter`, `compressible_flow` | 1849 |
+| `eng_thermo` | `eng_calc` | `ideal_gas`, `thermo_cycle`, `calorimetry`, `water_steam`, `psychrometrics`, `kinetic_theory`, `statistical_mechanics` | 2715 |
+| `eng_heat` | `eng_calc` | `heat_transfer`, `heatsink_thermal`, `convection_correlation`, `heat_exchanger_ntu`, `fin_heat_transfer`, `lumped_transient`, `radiation_exchange` | 2760 |
+| `eng_electrical` | `eng_calc` | `circuit_ac_dc`, `rlc_filter`, `electronics`, `electric_machine`, `foc_clarke_park`, `electrostatics`, `magnetism`, `inductance`, `electromagnetic_induction`, `magnetic_dipole`, `magnetic_circuit` | 3794 |
+| `eng_optics_waves` | `eng_calc` | `optics_acoustics`, `geometric_optics`, `wave_optics`, `waves`, `em_radiation`, `photometry` | 2426 |
+| `eng_modern_physics` | `eng_calc` | `physical_constant`, `modern_physics`, `special_relativity`, `nuclide_data`, `radioactive_decay`, `nuclear_reaction`, `nuclear_scattering` | 2496 |
+| `eng_chemistry` | `eng_calc` | `molar_mass`, `reaction_stoich`, `acid_base`, `solution_prep`, `reaction_kinetics`, `electrochemistry`, `electronegativity` | 1634 |
+| `statistics` | `eng_calc` | `hypothesis_test`, `confidence_interval`, `regression`, `anova`, `chi_square`, `sample_size`, `bayes_conjugate`, `correlation` | 2874 |
+| `optimization` | `eng_calc` | `transportation`, `assignment`, `shortest_path`, `max_flow`, `min_spanning_tree`, `knapsack`, `quadratic_program`, `critical_path` | 1807 |
+| `finance` | `eng_calc` | `loan_schedule`, `bond`, `cost_of_capital`, `black_scholes`, `depreciation`, `break_even`, `investment_appraisal`, `rates_annuities` | 2387 |
+| `vehicle_energy` | `eng_calc` | `road_load`, `ev_range`, `battery_pack`, `solar_pv`, `wind_turbine`, `gear_motor`, `energy_storage`, `charging` | 2742 |
+| `information_codes` | `eng_calc` | `entropy`, `huffman`, `hamming_code`, `crc`, `checksum`, `channel_capacity`, `link_budget`, `modulation_ber` | 2400 |
+| `cryptography_study` | `eng_calc` | `rsa_textbook`, `diffie_hellman`, `elgamal`, `elliptic_curve`, `classical_cipher`, `cryptanalysis`, `hash_digest`, `key_strength` | 2109 |
+| `printer_motion` | `eng_calc` | `steps_per_mm`, `trapezoid_move`, `junction_speed`, `input_shaper`, `linear_advance`, `delta_kinematics`, `corexy`, `extrusion_flow` | 2547 |
+| `electrical_installations` | `eng_calc` | `voltage_drop`, `short_circuit`, `power_factor_correction`, `overload_protection`, `earth_electrode`, `disconnection_tn`, `cable_losses`, `lighting_lumen` | 3130 |
+| `acoustics_building` | `eng_calc` | `reverberation_time`, `sound_insulation`, `noise_levels`, `room_modes`, `resonant_absorber`, `u_value`, `glaser_condensation`, `building_heat_load` | 3044 |
+| `materials` | `eng_calc` | `composite_ply`, `laminate_clt`, `fracture_mechanics`, `crack_growth`, `creep`, `strain_life`, `rainflow_count`, `solid_diffusion` | 3694 |
+| `nuclear_radiation` | `eng_calc` | `reactor_criticality`, `reactor_kinetics`, `decay_heat`, `photon_shielding`, `gamma_dose`, `dose_weighting`, `neutron_moderation`, `counting_statistics` | 2951 |
+| **42 tools** | | | **89486** |
 <!-- DRAWERS-END -->
 
 ### Levels (decision D123)
@@ -183,7 +183,7 @@ The characters are those of each drawer schema in the table above, summed (MCP f
 <!-- LEVELS-START -->
 | Level | Subject | Tools | Characters of the schemas |
 |---|---|---|---|
-| 0 | every level | all 42 | 88513 |
+| 0 | every level | all 42 | 89402 |
 | 1 | basic arithmetic and checking | `math_eval`, `math_verify` | 2323 |
 | 2 | dates and deadlines | `date_calc` | 2027 |
 | 3 | algebra: equations, systems, matrices, polynomials | `math_algebra` | 1685 |
@@ -193,26 +193,26 @@ The characters are those of each drawer schema in the table above, summed (MCP f
 | 7 | numerical methods and plots | `math_numeric` | 2926 |
 | 8 | number theory | `number_primes`, `number_modular`, `number_integers` | 3230 |
 | 9 | 3D geometry and CAD | `geom3d_transforms`, `geom3d_measure`, `geom3d_sketch` | 4840 |
-| 10 | mechanics: structures, stress, machine design, dynamics | `eng_structures`, `eng_stress`, `eng_machine_design`, `eng_dynamics` | 9176 |
-| 11 | fluids and heat | `eng_fluids`, `eng_thermo`, `eng_heat` | 7213 |
-| 12 | electrical engineering and optics | `eng_electrical`, `eng_optics_waves` | 6146 |
-| 13 | modern physics and chemistry | `eng_modern_physics`, `eng_chemistry` | 4036 |
+| 10 | mechanics: structures, stress, machine design, dynamics | `eng_structures`, `eng_stress`, `eng_machine_design`, `eng_dynamics` | 9324 |
+| 11 | fluids and heat | `eng_fluids`, `eng_thermo`, `eng_heat` | 7324 |
+| 12 | electrical engineering and optics | `eng_electrical`, `eng_optics_waves` | 6220 |
+| 13 | modern physics and chemistry | `eng_modern_physics`, `eng_chemistry` | 4130 |
 | 14 | theoretical physics | `math_physics` | 4778 |
 | 15 | code execution: Python and Lean | `python_sandbox`, `lean_check` | 1198 |
 | 16 | robotics: robot arms and wheeled robots | `robotics` | 1295 |
-| 17 | CNC: tool life, finish, arcs, offsets, threads, 5 axes | `cnc` | 1143 |
-| 18 | control systems, signals and PLC timing | `control_signals` | 2270 |
-| 19 | statistics: tests, intervals, regression, ANOVA, Bayes | `statistics` | 2837 |
-| 20 | optimization: networks, transport, knapsack, QP, CPM | `optimization` | 1770 |
-| 21 | finance: loans, bonds, options, cost of capital, appraisal | `finance` | 2350 |
-| 22 | vehicle and energy: road load, EV range, batteries, PV, wind, gear motors, storage | `vehicle_energy` | 2705 |
-| 23 | information and codes: entropy, Huffman, Hamming, CRC, checksums, capacity, link budget, BER | `information_codes` | 2363 |
-| 24 | cryptography for study (not for real keys): RSA, DH, ElGamal, elliptic curves, classical ciphers, hashes | `cryptography_study` | 2072 |
-| 25 | 3D-printer motion: steps/mm, trapezoids, junction deviation, input shaping, linear advance, delta, CoreXY, flow | `printer_motion` | 2510 |
-| 26 | electrical installations: voltage drop, short circuit, power-factor correction, protection, earthing, lighting | `electrical_installations` | 3093 |
-| 27 | acoustics and building physics: reverberation, sound insulation, noise, room modes, U-value, Glaser | `acoustics_building` | 3007 |
-| 28 | materials: composites, fracture mechanics, crack growth, creep, strain life, rainflow, diffusion | `materials` | 3657 |
-| 29 | reactor physics and radiation protection: criticality, kinetics, decay heat, shielding, dose, counting | `nuclear_radiation` | 2914 |
+| 17 | CNC: tool life, finish, arcs, offsets, threads, 5 axes | `cnc` | 1161 |
+| 18 | control systems, signals and PLC timing | `control_signals` | 2307 |
+| 19 | statistics: tests, intervals, regression, ANOVA, Bayes | `statistics` | 2874 |
+| 20 | optimization: networks, transport, knapsack, QP, CPM | `optimization` | 1807 |
+| 21 | finance: loans, bonds, options, cost of capital, appraisal | `finance` | 2387 |
+| 22 | vehicle and energy: road load, EV range, batteries, PV, wind, gear motors, storage | `vehicle_energy` | 2742 |
+| 23 | information and codes: entropy, Huffman, Hamming, CRC, checksums, capacity, link budget, BER | `information_codes` | 2400 |
+| 24 | cryptography for study (not for real keys): RSA, DH, ElGamal, elliptic curves, classical ciphers, hashes | `cryptography_study` | 2109 |
+| 25 | 3D-printer motion: steps/mm, trapezoids, junction deviation, input shaping, linear advance, delta, CoreXY, flow | `printer_motion` | 2547 |
+| 26 | electrical installations: voltage drop, short circuit, power-factor correction, protection, earthing, lighting | `electrical_installations` | 3130 |
+| 27 | acoustics and building physics: reverberation, sound insulation, noise, room modes, U-value, Glaser | `acoustics_building` | 3044 |
+| 28 | materials: composites, fracture mechanics, crack growth, creep, strain life, rainflow, diffusion | `materials` | 3694 |
+| 29 | reactor physics and radiation protection: criticality, kinetics, decay heat, shielding, dose, counting | `nuclear_radiation` | 2951 |
 <!-- LEVELS-END -->
 
 ---
