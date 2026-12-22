@@ -64,6 +64,12 @@ def _pipe(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     eps = qty(p, "eps", "length", positive=False, default=0.0) or 0.0
     if eps < 0:
         raise ToolError("INVALID_ARGUMENT", "params.eps (absolute roughness) must be >= 0.")
+    if eps > 0.1 * D:  # D140: 4.5 for 4.5e-5 m ended in a bare ValueError
+        raise ToolError(
+            "INVALID_ARGUMENT",
+            f"params.eps = {eps:g} m is more than a tenth of D = {D:g} m: the roughness is a length "
+            'in m or [value, "mm"], commercial steel 4.5e-5 m.',
+        )
     Re, rr = v * D / nu, eps / D
     formulas = ["Re = v D / nu"]
     if Re < 2300:

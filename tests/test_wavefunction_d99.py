@@ -124,7 +124,8 @@ def test_product_state_in_three_dimensions() -> None:
 
 def test_errors() -> None:
     with pytest.raises(ToolError):
-        math_solve.handle({"operation": "wavefunction", "expr": "exp(-x**2)"}, Ctx())
+        # without `variables` only a function of x alone is accepted (D140)
+        math_solve.handle({"operation": "wavefunction", "expr": "exp(-x**2 - y**2)"}, Ctx())
     with pytest.raises(ToolError):
         run("exp(-x**2)", ["x"], bounds=[["y", "0", "1"]])
     with pytest.raises(ToolError):

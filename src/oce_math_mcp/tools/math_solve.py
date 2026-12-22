@@ -86,6 +86,10 @@ def _domain(name: str) -> Any:
 @op("solve")
 def _solve(args: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     g = _g(args)
+    if re.search(
+        r"(?<!=)[<>]", str(args.get("expr") or "")
+    ):  # D140: solve of an inequality is inequality
+        return _inequality(args, ctx)
     f = expr_of(_need(args, "expr", "x**2 - 5*x + 6 = 0"), g)
     x = auto_vars(f, args.get("variables"))[0]
     dom_name = args.get("domain", "real")
@@ -771,7 +775,12 @@ def _laplacian(args: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
 
 def _field(args: dict[str, Any]) -> tuple[list[Any], list[Any]]:
     g = _g(args)
-    comps = [parse(c, g) for c in _need(args, "vector_field", '["x*y", "x + y"]')]
+    raw = args.get("vector_field")
+    if not raw and args.get("expr"):  # D140: components written in expr, 'x*y; x + y'
+        raw = split_list(args["expr"])
+    if not raw:
+        raw = _need(args, "vector_field", '["x*y", "x + y"]')
+    comps = [parse(c, g) for c in raw]
     xs = symbols_for(args.get("variables")) or sorted(
         set().union(*[c.free_symbols for c in comps]), key=lambda s: s.name
     )
@@ -836,7 +845,16 @@ def _hessian(args: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         try:
             eig = [complex(sp.N(e)) for e in Hc.eigenvals(multiple=True)]
         except (TypeError, ValueError, NotImplementedError):
-            eig = [complex(e) for e in np.linalg.eigvalsh(np.array(Hc.evalf(), dtype=float))]
+            try:
+                eig = [complex(e) for e in np.linalg.eigvalsh(np.array(Hc.evalf(), dtype=float))]
+            except (
+                TypeError,
+                ValueError,
+            ):  # a line of critical points: the matrix still has symbols
+                pts.append(
+                    {"point": {str(v): str(c.get(v, v)) for v in xs}, "type": "not classified"}
+                )
+                continue
         re_ = [e.real for e in eig]
         if any(abs(e) < 1e-12 for e in re_):
             kind = "degenerate"
@@ -907,8 +925,59 @@ def _lagrange(args: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
 _PRIME = re.compile(r"(?<![\w.])([A-Za-z]\w*)('+)(?=\s*\()")
 
 
+_ODE_FUNCTION = (
+    r"(?<![\w.])([A-Za-z]\w*)'",  # y'
+    r"(?<![\w.])d(?:\^?\d)?([A-Za-z]\w*)\s*/\s*d[A-Za-z]",  # dy/dt
+    r"(?<!\w)diff\(\s*([A-Za-z]\w*)",  # diff(y, t) and diff(y(t), t)
+)
+
+
+def _ode_names(args: dict[str, Any]) -> list[str]:
+    """[dependent..., independent], whatever the order they were given in (D140).
+
+    The unknown functions are the names with a derivative in the equation or an initial condition; what
+    is left of `variables` is the independent variable. Before, ["t", "y"] gave errors about y(0).
+    """
+    given = [str(n).split("(")[0].strip() for n in args.get("variables") or []]
+    text = str(args.get("expr") or "")
+    found: list[str] = []
+    for pattern in _ODE_FUNCTION:
+        found += re.findall(pattern, text)
+    for key in args.get("ics") or {}:
+        found += re.findall(r"^\s*([A-Za-z]\w*)'*\(", str(key))
+    deps = list(dict.fromkeys(found))
+    if not deps:
+        if len(given) < 2:
+            raise ToolError(
+                "INVALID_ARGUMENT", "variables = [dependent..., independent].", '["y", "x"]'
+            )
+        return given
+    if given and set(deps) <= set(given):
+        deps = [n for n in given if n in deps]  # the order of a system is the order of variables
+    rest = [n for n in given if n not in deps]
+    if not rest:
+        m = re.search(r"/\s*d([A-Za-z]\w*)|diff\([^,()]+(?:\(\w+\))?\s*,\s*([A-Za-z]\w*)", text)
+        inside = re.search(rf"(?<!\w){re.escape(deps[0])}'*\(([A-Za-z]\w*)\)", text)
+        if m:
+            rest = [m.group(1) or m.group(2)]
+        elif inside:
+            rest = [inside.group(1)]
+        else:
+            rest = ["t" if re.search(r"(?<!\w)t(?!\w)", text) else "x"]
+    return (
+        [*[n for n in given if n not in deps][:-1], *deps, rest[-1]] if given else [*deps, rest[-1]]
+    )
+
+
 def _ode_text(text: str, deps: list[str], indep: str) -> str:
     for name in deps:
+        # dy/dt and d2y/dt2 (or d^2y/dt^2) become y' and y'', y''(t) becomes y''
+        text = re.sub(
+            rf"(?<![\w.])d(?:\^?(\d))?{re.escape(name)}\s*/\s*d{re.escape(indep)}(?:\^?\d)?(?!\w)",
+            lambda m, name=name: name + "'" * int(m.group(1) or 1),
+            text,
+        )
+        text = re.sub(rf"(?<![\w.]){re.escape(name)}('*)\({re.escape(indep)}\)", rf"{name}\1", text)
         text = re.sub(
             rf"(?<![\w.]){re.escape(name)}('*)(?![\w(])",
             lambda m, name=name: (
@@ -952,21 +1021,24 @@ def _ode_system_check(eqs: list[Any], sols: list[Any]) -> bool:
 
 @op("ode")
 def _ode(args: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
-    names = list(args.get("variables") or ["y", "x"])
-    if len(names) < 2:
-        raise ToolError(
-            "INVALID_ARGUMENT", "variables = [dependent..., independent].", '["y", "x"]'
-        )
+    names = _ode_names(args)
     deps, indep = [check_identifier(n) for n in names[:-1]], check_identifier(names[-1])
     x = sp.Symbol(indep)
     funcs = {d: sp.Function(d) for d in deps}
     g = Grammar(SOLVE_FUNCS, {indep: x, **funcs})
-    text = _ode_text(_need(args, "expr", "y'' + y = 0"), deps, indep)
+    parts, given = [], dict(args.get("ics") or {})
+    for part in split_list(_need(args, "expr", "y'' + y = 0")):
+        # an initial condition written among the equations: "y' = y; y(0) = 1"
+        cond = re.fullmatch(r"([A-Za-z]\w*'*\(\s*[-+\d./pi]+\s*\))\s*=([^=]+)", part)
+        if cond:
+            given[cond.group(1)] = cond.group(2).strip()
+        else:
+            parts.append(part)
     eqs = []
-    for part in split_list(text):
-        rel = parse_relation(part, g)
+    for part in parts:
+        rel = parse_relation(_ode_text(part, deps, indep), g)
         eqs.append(rel if isinstance(rel, sp.Eq) else sp.Eq(rel, 0))
-    ics = _ics(args.get("ics"), funcs, x, g)
+    ics = _ics(given, funcs, x, g)
     targets = [funcs[d](x) for d in deps]
     try:
         sol = sp.dsolve(
@@ -987,6 +1059,7 @@ def _ode(args: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         if len(eqs) == 1
         else _ode_system_check(eqs, sols)  # D90: it was True without any check
     )
+    values = _ode_values(args, sols, x)
     text_sol = str(sols[0].rhs) if len(sols) == 1 else "; ".join(f"{s.lhs} = {s.rhs}" for s in sols)
     ctx.formatted = f"Solution: {text_sol}"
     ctx.step(f"Differential equation: {eqs}.")
@@ -995,7 +1068,23 @@ def _ode(args: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     ctx.step(
         f"Back-check: substituting the solution into the equation (checkodesol): {'zero' if verified else 'not zero'}."
     )
-    return {"solution": text_sol, "method": "symbolic", "verified": verified}
+    out: dict[str, Any] = {"solution": text_sol, "method": "symbolic", "verified": verified}
+    if values:
+        out["values"] = values
+        ctx.formatted += "; " + "; ".join(values)
+    return out
+
+
+def _ode_values(args: dict[str, Any], sols: list[Any], x: Any) -> list[str]:
+    """With `bounds`, the numbers of an explicit solution at those points (D140)."""
+    out = []
+    for b in args.get("bounds") or []:
+        at = value_of(b, grammar([]))
+        for s in sols:
+            num = _num(s.rhs.subs(x, at)) if s.rhs.free_symbols <= {x} else None
+            if num is not None:
+                out.append(f"{s.lhs.func}({at}) = {num!r}")
+    return out
 
 
 def _ode_numeric(
@@ -1058,11 +1147,18 @@ def _laplace(args: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     s = sp.Symbol(check_identifier(names[1] if len(names) > 1 else "s"))
     g = Grammar(SOLVE_FUNCS, {str(t): t, str(s): s})
     f = expr_of(_need(args, "expr", "exp(-2*t)"), g)
+    if (s in f.free_symbols and t not in f.free_symbols) or (str(t), str(s)) == ("s", "t"):
+        raise ToolError(
+            "INVALID_ARGUMENT",
+            "laplace goes from the time t to s: for a function of s use inv_laplace. "
+            "variables = [time, transform variable].",
+            '{"operation": "inv_laplace", "expr": "1/(s + 2)", "variables": ["s", "t"]}',
+        )
     F = cast(sp.Expr, sp.laplace_transform(f, t, s, noconds=True))
     try:
         back = cast(sp.Expr, sp.inverse_laplace_transform(F, s, t))
         verified = is_zero(sp.simplify(back.subs(sp.Heaviside(t), 1)) - f)
-    except (NotImplementedError, ValueError, TypeError):
+    except (NotImplementedError, ValueError, TypeError, AttributeError):
         verified = False
     ctx.formatted = f"L{{{f}}} = {F}"
     return {"transform": str(sp.simplify(F)), "verified": verified}
@@ -1099,12 +1195,17 @@ def _fourier(args: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
             mags[-1] /= 2
         freqs = np.fft.rfftfreq(n, d=1 / fs)
         k = int(np.argmax(mags[1:]) + 1) if n > 2 else 0
-        ctx.formatted = f"Dominant frequency: {freqs[k]}"
+        # D140: a model read `magnitudes` as |X[k]| of the DFT, 1.2543 instead of 5.0171
+        ctx.formatted = (
+            f"Dominant frequency: {freqs[k]}. dft_modulus is |X[k]| of the DFT sum, k = 0, 1, ...; "
+            "magnitudes are the amplitudes of the sinusoids (|X[k]| 2/N, 1/N for k = 0 and N/2)."
+        )
         if not bounds:
             ctx.warn("Without a sampling frequency the frequencies are in cycles per sample.")
         return {
             "frequencies": freqs.tolist(),
             "magnitudes": [round(float(m), 12) for m in mags],
+            "dft_modulus": [round(float(m), 12) for m in np.abs(spec)],
             "phases": [round(float(p), 12) for p in np.angle(spec)],
             "dominant_frequency": float(freqs[k]),
         }
@@ -1757,7 +1858,12 @@ def _thermo_relations(args: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         n: sp.Symbol(n, positive=True) if n in _THERMO_POSITIVE else sp.Symbol(n, real=True)
         for n in names
     }
-    f = expr_of(_need(args, "expr", "-n*R*T*(log(V/n) + 3/2*log(T))"), grammar(None, extra=sy))
+    text = str(_need(args, "expr", "-n*R*T*(log(V/n) + 3/2*log(T))"))
+    head = {"eos": "p"}.get(pot, pot)
+    text = re.sub(
+        rf"^\s*{head}\s*(?:\([^()=]*\))?\s*=(?!=)", "", text
+    )  # D140: "A = ..." is the expression of A
+    f = expr_of(text, grammar(None, extra=sy))
     if _not_finite(f):  # D117: SymPy absorbs finite terms into oo*V, the quantities had no meaning
         raise ToolError(
             "INVALID_ARGUMENT", f"The expression of {pot} must be finite: no oo, zoo or nan."
@@ -1934,6 +2040,9 @@ def _wf_probability(
     """Integral of rho over the region of `bounds`, checked with mpmath.quad."""
     import mpmath
 
+    plain = isinstance(rows, list) and not any(isinstance(r, list) for r in rows)
+    if plain and len(rows) == 2 and len(xs) == 1:
+        rows = [[xs[0].name, *rows]]  # D140: [a, b] with one variable
     if (
         not isinstance(rows, list)
         or not rows
@@ -2059,7 +2168,11 @@ def _wf_masses(raw: Any, names: list[str], g: Grammar) -> list[Any]:
 
 @op("wavefunction")
 def _wavefunction(args: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
-    names = _need(args, "variables", '["x"]')
+    # D140: without `variables`, a function of x alone has the space variable x
+    alone = re.search(r"(?<!\w)x(?!\w)", str(args.get("expr") or "")) and not re.search(
+        r"(?<!\w)[yz](?!\w)", str(args.get("expr") or "")
+    )
+    names = args.get("variables") or (["x"] if alone else _need(args, "variables", '["x"]'))
     if not isinstance(names, list) or not all(isinstance(n, str) for n in names):
         raise ToolError("INVALID_ARGUMENT", "'variables' is the list of space variables.", '["x"]')
     if len(names) > _WF_MAX_VARS:
@@ -2381,6 +2494,14 @@ def _lagrangian(args: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         args.get("kinetic_energy"),
         args.get("potential_energy"),
     )
+    if None not in (text_l, text_t, text_v):
+        # D140: L together with T and V is accepted when it is T - V
+        f0 = Grammar(
+            SOLVE_FUNCS, {"t": sp.Symbol("t", real=True), **{c: sp.Function(c) for c in coords}}
+        )
+        whole, kin, pot = (_lag_read(v, coords, f0) for v in (text_l, text_t, text_v))
+        if is_zero(sp.expand(whole - kin + pot)):
+            text_t = text_v = None
     if (text_l is None) == (text_t is None) or (text_l is not None and text_v is not None):
         raise ToolError(
             "INVALID_ARGUMENT",

@@ -9,6 +9,7 @@ INVALID_ARGUMENT.
 from __future__ import annotations
 
 import math
+import re
 from collections.abc import Callable, Iterable
 from typing import Any
 
@@ -73,6 +74,9 @@ _EXTRA: dict[str, dict[str, float]] = {
     "amount_of_substance": {"mol": 1.0, "kmol": 1e3, "mmol": 1e-3},
     "concentration": {"mol/L": 1.0, "M": 1.0, "mmol/L": 1e-3, "umol/L": 1e-6, "mol/m3": 1e-3},
     "molar_energy": {"J/mol": 1.0, "kJ/mol": 1e3, "kcal/mol": 4184.0},
+    "equivalent_dose": {"Sv": 1.0, "mSv": 1e-3, "uSv": 1e-6},
+    "absorbed_dose": {"Gy": 1.0, "mGy": 1e-3, "uGy": 1e-6},
+    "count_rate": {"1/s": 1.0, "cps": 1.0, "1/min": 1 / 60, "cpm": 1 / 60, "kcps": 1e3},
     "charge": {"C": 1.0, "Ah": 3600.0, "mAh": 3.6, "mC": 1e-3, "uC": 1e-6, "nC": 1e-9, "pC": 1e-12},
     "time": {
         "ms": 1e-3,
@@ -190,6 +194,9 @@ _KIND: dict[str, tuple[str, str, str]] = {
     "thermal_expansion": ("a thermal expansion coefficient", "1/K", "um/(m*K)"),
     "concentration": ("a molar concentration (mol/L basis, D48)", "mol/L", "mol/L"),
     "molar_energy": ("an energy per mole", "J/mol", "kJ/mol"),
+    "equivalent_dose": ("an equivalent dose", "Sv", "mSv"),
+    "absorbed_dose": ("an absorbed dose", "Gy", "mGy"),
+    "count_rate": ("a count rate", "1/s", "cpm"),
     "charge": ("an electric charge", "C", "Ah"),
     "activity": ("a radioactive activity", "Bq", "MBq"),
     "momentum": ("a momentum", "kg*m/s", "MeV/c"),
@@ -246,6 +253,8 @@ def handle(args: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     p = args.get("params")
     if not isinstance(p, dict):
         raise ToolError("INVALID_ARGUMENT", "'params' must be an object.", _EXAMPLE)
+    if "operation" not in keys and p.get("operation") == name:  # D140: repeated inside params
+        p = {k: v for k, v in p.items() if k != "operation"}
     extra = sorted(set(p) - keys)
     if extra:
         raise ToolError(
@@ -282,7 +291,31 @@ def clean(v: Any) -> Any:
 # ------------------------------------------------------------------ reading the inputs
 
 
+_SUPERSCRIPT = str.maketrans(
+    {"²": "2", "³": "3", "⁴": "4", "·": "*", "µ": "u", "μ": "u", "Ω": "ohm"}
+)
+_TEXT_QUANTITY = re.compile(r"\s*([-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?)\s*(\S.*?)?\s*")
+
+
+def _plain_unit(unit: str) -> str:
+    """D140: cm^4, cm⁴ and cm**4 are cm4; N·m is N*m; 'kN / m' is kN/m."""
+    return unit.translate(_SUPERSCRIPT).replace("**", "").replace("^", "").replace(" ", "")
+
+
+def from_text(raw: Any) -> Any:
+    """D140: "1.6 MPa" is [1.6, "MPa"] and "650" is 650; any other text stays as it is (an error later)."""
+    if isinstance(raw, str):
+        m = _TEXT_QUANTITY.fullmatch(raw)
+        if m:
+            return [float(m.group(1)), m.group(2)] if m.group(2) else float(m.group(1))
+    return raw
+
+
 def factor(unit: str, kind: str, key: str) -> float:
+    if unit not in _EXTRA.get(kind, {}) and unit_factor(unit) is None:
+        plain = _plain_unit(unit)
+        if plain in _EXTRA.get(kind, {}) or unit_factor(plain) is not None:
+            unit = plain
     if unit in _EXTRA.get(kind, {}):
         return _EXTRA[kind][unit]
     found = unit_factor(unit)
@@ -314,7 +347,7 @@ def qty(
     default: float | None = None,
 ) -> float | None:
     """Reads an SI number or a pair [value, "unit"]; kind None = pure number."""
-    raw = p.get(key)
+    raw = from_text(p.get(key))
     if raw is None:
         if default is not None or not need:
             return default
@@ -331,6 +364,7 @@ def qty(
                 f'{{"{key}": [10, "mm"]}}',
             )
         raw, unit = raw
+        raw = from_text(raw)  # ["532", "nm"]
     if isinstance(raw, bool) or not isinstance(raw, int | float):
         raise ToolError("INVALID_ARGUMENT", f"params.{key} must be a number.")
     v = float(raw)
@@ -349,10 +383,19 @@ def need(p: dict[str, Any], key: str, kind: str | None, *, positive: bool = True
     return v
 
 
+def _spelling(text: str) -> str:
+    """One form for "Simply supported", "disk" and "non-paralyzable" (D140)."""
+    plain = re.sub(r"[\s\-]+", "_", text.strip()).lower()
+    return plain.replace("disk", "disc").replace("lyz", "lys").replace("utiliz", "utilis")
+
+
 def choice(
     p: dict[str, Any], key: str, options: tuple[str, ...], default: str | None = None
 ) -> str:
     v = p.get(key, default)
+    if v not in options and isinstance(v, str):  # D140: "simply supported", "Pinned-Pinned"
+        same = [o for o in options if _spelling(o) == _spelling(v)]
+        v = same[0] if len(same) == 1 else v
     if v not in options:
         raise ToolError(
             "INVALID_ARGUMENT",
@@ -414,6 +457,9 @@ def only(p: dict[str, Any], mode: str, allowed: set[str], field: str = "mode") -
 
 _TEMP_UNITS = {
     "K": (1.0, 0.0),
+    "degC": (1.0, 273.15),
+    "celsius": (1.0, 273.15),
+    "degF": (5 / 9, 273.15 - 32 * 5 / 9),
     "C": (1.0, 273.15),
     "°C": (1.0, 273.15),
     "F": (5 / 9, 273.15 - 32 * 5 / 9),
@@ -423,7 +469,7 @@ _TEMP_UNITS = {
 
 def temperature(p: dict[str, Any], key: str, *, need: bool = True) -> float | None:
     """Absolute temperature in K: number in K or [value, "C" / "K" / "F"]."""
-    raw = p.get(key)
+    raw = from_text(p.get(key))
     if raw is None:
         if not need:
             return None

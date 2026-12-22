@@ -2,6 +2,31 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.22.0 - 2026-12-22
+
+- Inputs as models write them, results that cannot be misread (D140, spec 5.18.0), from a bench
+  of levels 3-29 with a local model (Qwen4 35B, reasoning on, 10 questions for each level).
+- Results that were misread in silence: `fourier_fft` gives `dft_modulus` next to the amplitudes;
+  `regression` gives `coefficient_names` and writes "intercept = ..., slope = ..."; the robot
+  operations warn when `theta_deg` repeats `q` (the angles were counted twice);
+  `delta_kinematics` refuses a `tower_angle_trim` above 30 degrees.
+- The drawers of `eng_calc` list the values allowed for every text input (`mode`, `shape`,
+  `support`...), read from the code by the new module `options.py`; the three geometry drawers
+  list their keys.
+- Accepted now: quantities as text (`"1.6 MPa"`), units with a power sign (`cm^4`, `m²`), `degC`,
+  text values with spaces, hyphens or American spelling, `operation` repeated inside `params`.
+- `ode`: `variables` in any order or missing, `dy/dt`, `y'(t)`, initial conditions among the
+  equations, and `values` of the solution at `bounds`. `solve` takes an inequality,
+  `solve_system` a JSON list, `jacobian` the components in `expr`, `ode_ivp` the unknowns only,
+  `wavefunction` `[a, b]` with one variable, `lagrangian` L together with T and V.
+- `circuit_ac_dc` impedance takes R, L and C by name; `disconnection_tn` gives the largest loop
+  impedance without a cable; `lighting_lumen` works without the mounting height; doses accept
+  Sv, mSv, Gy, mGy.
+- Fixed: `laplace` with swapped variables ended in an internal error, `hessian` with a line of
+  critical points in a bare TypeError, `fluid_pipe` with a roughness in the wrong unit in a bare
+  ValueError.
+- New `tests/test_bench_levels_d140.py`. No operation added or removed.
+
 ## 0.21.0 - 2026-12-22
 
 - First calls that are almost right (D139, spec 5.17.0), from a review of the repo and a bench

@@ -230,6 +230,8 @@ def _decay_heat(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     p0 = need(p, "power", "power")
     top = need(p, "operating_time", "time")
     tc = p.get("cooling_time")
+    if isinstance(tc, str) or (isinstance(tc, list) and len(tc) == 2 and isinstance(tc[1], str)):
+        tc = need(p, "cooling_time", "time")  # D140: [1, "d"]
     times = tc if isinstance(tc, list) else [tc]
     rows = []
     for t in times:
@@ -429,9 +431,10 @@ def _weighting(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
                 raise _bad(
                     f"Unknown radiation {r[0]!r}: one of {', '.join([*_W_R, 'neutron'])}.", ex
                 )
-            if not (isinstance(r[1], int | float) and r[1] >= 0):
-                raise _bad("Absorbed doses must be numbers >= 0 (Gy).", ex)
-            h += wr * float(r[1])
+            dose = need({"absorbed": r[1]}, "absorbed", "absorbed_dose", positive=False)
+            if dose < 0:
+                raise _bad("Absorbed doses must be >= 0 (Gy).", ex)
+            h += wr * dose
             wr_used.append(wr)
         out |= {"equivalent_dose": h, "w_r": wr_used}
     if p.get("organ_doses") is not None:
@@ -444,7 +447,10 @@ def _weighting(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         bad_ = [k for k in od if k not in _W_T]
         if bad_:
             raise _bad(f"Unknown tissues {bad_}: use {', '.join(_W_T)}.")
-        out["effective_dose"] = sum(_W_T[k] * float(v) for k, v in od.items())
+        doses = {k: need(od, k, "equivalent_dose", positive=False) for k in od}
+        if min(doses.values()) < 0:
+            raise _bad("Equivalent doses must be >= 0 (Sv).")
+        out["effective_dose"] = sum(_W_T[k] * v for k, v in doses.items())
         out["w_t"] = {k: _W_T[k] for k in od}
     if p.get("intake") is not None:
         out["committed_effective_dose"] = need(p, "intake", "activity") * need(
@@ -532,7 +538,7 @@ def _counting(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
             eff = need(p, "efficiency", None) * _opt(p, "yield", None, 1.0)
             out |= {"activity": net / eff, "mda": (2.71 + 4.65 * math.sqrt(bt)) / (tg * eff)}
     if p.get("measured_rate") is not None:
-        m, tau = need(p, "measured_rate", None), need(p, "dead_time", "time")
+        m, tau = need(p, "measured_rate", "count_rate"), need(p, "dead_time", "time")
         model = choice(p, "model", ("non_paralysable", "paralysable"), "non_paralysable")
         if model == "non_paralysable":
             if m * tau >= 1:

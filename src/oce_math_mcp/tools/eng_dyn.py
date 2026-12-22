@@ -340,6 +340,8 @@ def _impedance(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     f = need(p, "f", "frequency")
     conn = choice(p, "connection", ("series", "parallel"))
     elems = p.get("elements")
+    if elems is None:  # D140: one R, L and C given by name
+        elems = [{"type": k, "value": p[k]} for k in ("R", "L", "C") if p.get(k) is not None]
     if not isinstance(elems, list) or not 1 <= len(elems) <= 50:
         raise ToolError(
             "INVALID_ARGUMENT",
@@ -493,7 +495,7 @@ def _transient(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
 
 
 CIRC_MODES: dict[str, set[str]] = {
-    "impedance": {"f", "elements", "connection", "V"},
+    "impedance": {"f", "elements", "connection", "V", "R", "L", "C"},
     "transient": {"circuit", "R", "C", "L", "V", "kind", "t"},
 }
 CIRC_FUNCS: dict[str, Fn] = {"impedance": _impedance, "transient": _transient}

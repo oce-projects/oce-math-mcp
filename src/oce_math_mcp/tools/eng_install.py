@@ -21,7 +21,7 @@ from typing import Any
 
 from ..envelope import Ctx
 from ..errors import ToolError
-from .eng_base import choice, fmt_sig, integer, need, only, op, qty
+from .eng_base import choice, fmt_sig, from_text, integer, need, only, op, qty
 
 SECTIONS = (
     1.5,
@@ -71,7 +71,7 @@ def _opt(
 
 
 def _mm2(p: dict[str, Any], key: str) -> float:
-    raw = p.get(key)
+    raw = from_text(p.get(key))
     if isinstance(raw, list):
         v = need(p, key, "area")
         return v * 1e6
@@ -373,24 +373,23 @@ def _tn(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     curve = choice(p, "curve", tuple(_CURVE), "C")
     ia = _CURVE[curve] * inn
     mat = choice(p, "material", ("copper", "aluminium"), "copper")
-    sph = _mm2(p, "section")
-    spe = _mm2(p, "pe_section") if p.get("pe_section") is not None else sph
     zsrc = _opt(p, "source_impedance", "electrical_resistance", 0.0, positive=False)
     c = _opt(p, "c_factor", None, 0.95)
-    rho_hot = RHO1[mat]  # 1.25 rho20, the conductor warm at the fault
-    per_m = rho_hot * (1 / sph + 1 / spe)
     out: dict[str, Any] = {"ia": ia, "max_zs": c * u0 / ia}
-    lmax = (c * u0 / ia - zsrc) / per_m
-    out["max_length"] = lmax if lmax > 0 else 0.0
-    if p.get("length") is not None:
-        zs = zsrc + per_m * need(p, "length", "length")
-        out |= {"zs": zs, "fault_current": c * u0 / zs, "disconnects": zs * ia <= c * u0}
+    ctx.formatted = f"Max loop impedance {fmt_sig(out['max_zs'], 5)} ohm with curve {curve} {fmt_sig(inn, 4)} A."
+    if p.get("section") is not None or p.get("length") is not None:  # D140: max_zs needs no cable
+        sph = _mm2(p, "section")
+        spe = _mm2(p, "pe_section") if p.get("pe_section") is not None else sph
+        per_m = RHO1[mat] * (1 / sph + 1 / spe)  # 1.25 rho20, the conductor warm at the fault
+        lmax = (c * u0 / ia - zsrc) / per_m
+        out["max_length"] = lmax if lmax > 0 else 0.0
+        if p.get("length") is not None:
+            zs = zsrc + per_m * need(p, "length", "length")
+            out |= {"zs": zs, "fault_current": c * u0 / zs, "disconnects": zs * ia <= c * u0}
+        ctx.formatted += f" Max length {fmt_sig(out['max_length'], 5)} m."
     ctx.formula = (
         "IEC 60364-4-41 411.4.4: Z_s I_a <= c U0; I_a = 5, 10, 20 I_n for curves B, C, D (IEC 60898-1, upper limit); "
         "Z_s = Z_source + 1.25 rho20 L (1 / S_phase + 1 / S_PE); max length (c U0 / I_a - Z_source) / (1.25 rho20 (1/S + 1/S_PE))"
-    )
-    ctx.formatted = (
-        f"Max length {fmt_sig(out['max_length'], 5)} m with curve {curve} {fmt_sig(inn, 4)} A."
     )
     return out
 
@@ -432,15 +431,20 @@ def _losses(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
 def _lumen(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     e = need(p, "illuminance", None)  # lx
     lr, wr = need(p, "room_length", "length"), need(p, "room_width", "length")
-    hm = need(p, "mounting_height", "length")
+    hm = qty(p, "mounting_height", "length", need=False)  # D140: only the room index needs it
     phi = need(p, "lumens_per_luminaire", None)
     uf = _pf(p, "utilisation_factor", 0.6)
     mf = _pf(p, "maintenance_factor", 0.8)
     area = lr * wr
     n = e * area / (phi * uf * mf)
     nn = math.ceil(n - 1e-9)
-    out: dict[str, Any] = {"room_index": lr * wr / (hm * (lr + wr)), "area": area, "luminaires_exact": n, "luminaires": nn,
-                           "maintained_illuminance": nn * phi * uf * mf / area}  # fmt: skip
+    out: dict[str, Any] = {
+        "room_index": lr * wr / (hm * (lr + wr)) if hm else None,
+        "area": area,
+        "luminaires_exact": n,
+        "luminaires": nn,
+        "maintained_illuminance": nn * phi * uf * mf / area,
+    }
     if p.get("luminaire_power") is not None:
         pw = need(p, "luminaire_power", "power")
         out |= {

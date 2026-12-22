@@ -533,16 +533,20 @@ def _ode_ivp(args: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     from scipy.integrate import solve_ivp
 
     names = list(_need(args, "variables", '["t", "y1", "y2"]'))
+    texts = split_list(_need(args, "expr", "y2; -y1"))
+    if len(names) == len(texts) and "t" not in names:
+        names = ["t", *names]  # D140: only the unknowns were given, the time is t
     if len(names) < 2:
         raise ToolError("INVALID_ARGUMENT", "variables = [time, y1, y2, ...].", '["t", "y"]')
     g = grammar(names)
-    rhs = [parse(t, g) for t in split_list(_need(args, "expr", "y2; -y1"))]
+    rhs = [parse(t, g) for t in texts]
     syms = symbols_for(names)
     if len(rhs) != len(syms) - 1:
         raise ToolError(
             "INVALID_ARGUMENT",
-            f"{len(rhs)} right-hand sides for {len(syms) - 1} unknowns.",
-            '"y2; -y1"',
+            f"{len(rhs)} right-hand sides for {len(syms) - 1} unknowns: variables = [time, y1, y2, ...], "
+            "one right-hand side for each unknown, without the time.",
+            '{"expr": "y2; -y1", "variables": ["t", "y1", "y2"], "x0": [1, 0], "bounds": [0, 10]}',
         )
     fs = [compile_expr(e, syms) for e in rhs]
     y0 = [float(v) for v in _need(args, "x0", "[1, 0]")]

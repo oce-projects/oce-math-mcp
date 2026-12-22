@@ -69,7 +69,7 @@ An `eng_calc` operation (or another tool operation) is complete when it has:
   at most 12 operations per drawer, its fields in the drawer; then `oce-math-mcp --sync-spec` writes
   the drawer schemas (`tests/test_drawers_d122.py` checks it).
 - for a new subject, a new drawer and a new level at the end of `src/oce_math_mcp/levels.py`
-  (decision D123): released level numbers never change, and every level stays below 8,000
+  (decision D123): released level numbers never change, and every level stays below 9,500
   characters of schema (`tests/test_drawers_d122.py`).
 
 ## Checks before a pull request

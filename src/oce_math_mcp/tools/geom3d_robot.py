@@ -214,7 +214,21 @@ def _jacobian(rb: Robot, q_si: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     return np.array(cols).T, tip
 
 
+def _check_offsets(rb: Robot, q: np.ndarray, ctx: Ctx) -> None:
+    """D140: a model wrote the joint angles both in theta_deg and in q, and they were added in silence."""
+    pairs = [
+        (math.degrees(k.theta), v) for k, v in zip(rb.links, q, strict=True) if not k.prismatic
+    ]
+    if any(abs(v) > 1e-9 for _, v in pairs) and all(abs(o - v) < 1e-9 for o, v in pairs):
+        used = ", ".join(f"{o + v:g}" for o, v in pairs)
+        ctx.warn(
+            "theta_deg of every link is equal to q: theta_deg is a constant offset added to q, so the "
+            f"angles used are {used} degrees. If q already holds the joint angles, leave theta_deg out."
+        )
+
+
 def _check_limits(rb: Robot, q: np.ndarray, ctx: Ctx) -> None:
+    _check_offsets(rb, q, ctx)
     for i, (lk, v) in enumerate(zip(rb.links, q, strict=True)):
         if lk.limits and not lk.limits[0] - 1e-9 <= v <= lk.limits[1] + 1e-9:
             ctx.warn(f"Joint {i + 1} = {v:.6g} is outside its limits {list(lk.limits)}.")
@@ -521,6 +535,7 @@ def _dyn(args: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
             "centre of mass, link frame) on every link.",
             '{"links": [{"a": 1, "mass": 2, "com": [-0.5, 0, 0], "inertia": [[0, 0, 0], [0, 0, 0], [0, 0, 0.1]]}]}',
         )
+    _check_offsets(rb, _joints(p.get("q"), rb, "q"), ctx)
     q = _si(rb, _joints(p.get("q"), rb, "q"))
     qd = _si(rb, _joints(p.get("qd"), rb, "qd", default_zero=True))
     qdd = _si(rb, _joints(p.get("qdd"), rb, "qdd", default_zero=True))

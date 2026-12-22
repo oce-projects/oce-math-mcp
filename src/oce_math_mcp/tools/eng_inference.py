@@ -431,7 +431,13 @@ def _regression(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         "R^2 = 1 - SSE / SST; F = (SSR / q) / s^2; at x0: y +- t sqrt(s^2 x0^T (X^T X)^-1 x0) (mean), "
         "sqrt(s^2 (1 + ...)) (new value)"
     )
-    ctx.formatted = f"R^2 = {fmt_sig(r2, 6)}, {k} coefficients, {n} observations."
+    # D140: a model read the bare list as slope, intercept
+    names = (["intercept"] if icpt else []) + (
+        ["slope"] if xm.shape[1] == 1 else [f"slope of x{i + 1}" for i in range(xm.shape[1])]
+    )
+    out["coefficient_names"] = names
+    listed = ", ".join(f"{a} = {fmt_sig(float(b), 8)}" for a, b in zip(names, beta, strict=True))
+    ctx.formatted = f"{listed}; R^2 = {fmt_sig(r2, 6)}, {n} observations."
     return out
 
 

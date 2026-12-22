@@ -5,7 +5,7 @@
 
 ## Badges
 
-![Version](https://img.shields.io/badge/version-0.21.0-blue)
+![Version](https://img.shields.io/badge/version-0.22.0-blue)
 ![Python](https://img.shields.io/badge/python-3.12%2B-blue)
 ![Platform](https://img.shields.io/badge/platform-windows%20%7C%20linux-lightgrey)
 ![License](https://img.shields.io/badge/license-Apache--2.0-green)
@@ -20,7 +20,7 @@ Any AI with MCP access can use it, local or in the cloud: assistants such as Cla
 OpenAI Codex and Gemini CLI, and local models run through an MCP client. A model without an MCP client
 can use the same tools as function definitions (step 4).
 
-**Status: version 0.21.0.** All 42 tools answer: the 10 computation tools, the 4 largest split into
+**Status: version 0.22.0.** All 42 tools answer: the 10 computation tools, the 4 largest split into
 drawers of at most 12 operations (decision D122), grouped into 29 numbered levels that a client can
 list one by one (decision D123, table in "Levels" below). Levels 16-29 were added one subject at a
 time (decisions D124-D138); level 10 has 2D and 3D frames (decision D126). The contract defines 318
@@ -141,7 +141,7 @@ and `OCE_MATH_LEVELS` lists only the chosen ones:
 - A wrong value stops the server at start with a message that gives the valid levels.
 - The numbers never change once released: new levels are added at the end.
 
-Level 1 lists 2 tools in 2,323 characters of schema; all 42 drawers take 79,467. The size of every
+Level 1 lists 2 tools in 2,323 characters of schema; all 42 drawers take 88,513. The size of every
 level is in the spec (`docs/spec/SPEC_OCE_MATH_MCP_V3.md`, section "Levels").
 
 Levels 1-17 stay below 64,434 characters (OpenAI functions, compact JSON): the size of the tools of
@@ -211,14 +211,14 @@ calls with known answers. It prints a JSON report and exits with code 0 only if 
 ```json
 {
   "ok": true,
-  "server_version": "0.21.0",
+  "server_version": "0.22.0",
   "python": "3.12.13",
   "tools": 42,
   "checks": [
     {
       "name": "initialize",
       "ok": true,
-      "detail": "oce-math-mcp 0.21.0"
+      "detail": "oce-math-mcp 0.22.0"
     },
     {
       "name": "tools/list",
@@ -312,7 +312,7 @@ Only `lean_check` needs it. See [Lean 4 and Mathlib](#lean-4-and-mathlib).
 ### Platform
 
 Tested on Windows 10 with Python 3.12.13 and 3.13.13, and on Ubuntu 22.04 (x86_64) with Python
-3.12.13 (version 0.21.0, 2026-12-22): `--self-check` passes and the test suite gives 2,237
+3.12.13 (version 0.22.0, 2026-12-22): `--self-check` passes and the test suite gives 2,273
 passed and 8 skipped (Lean and `pyarrow` not installed). On Linux the memory
 limit of the computing process is `RLIMIT_AS`: `/proc/<pid>/limits` of a worker shows 1,073,741,824
 bytes for `memory_mb = 1024`, and a 12.8 GB array is refused. Not tested: Lean on Linux, and macOS.

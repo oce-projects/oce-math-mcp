@@ -16,6 +16,7 @@ import pytest
 from oce_math_mcp import drawers, schemas
 from oce_math_mcp.cli import main
 from oce_math_mcp.drawers import DRAWERS, ENV, MAX_OPS
+from oce_math_mcp.options import key_text
 from oce_math_mcp.server import build_server
 from oce_math_mcp.tools import eng_calc  # noqa: F401  (fills OPS)
 from oce_math_mcp.tools.eng_base import OPS
@@ -95,7 +96,9 @@ def test_eng_drawers_list_the_keys_of_every_operation() -> None:
     for t in drawers.build_all():
         if t["name"].startswith("eng_"):
             for op in _enum(t):
-                assert f"{op}: {', '.join(sorted(OPS[op][1]))}" in t["description"], op
+                assert f"{op}: {key_text(op, sorted(OPS[op][1]))}" in t["description"], op
+                plain = re.sub(r" \([^()]*(?:\([^()]*\)[^()]*)*\)", "", t["description"])
+                assert f"{op}: {', '.join(sorted(OPS[op][1]))}" in plain, op
             assert list(t["parameters"]["properties"]) == ["operation", "params"]
 
 
@@ -131,7 +134,7 @@ def test_levels_1_to_17_stay_below_the_reference_production_size() -> None:
     tools = [{"type": "function", "function": t} for t in drawers.build_all() if t["name"] in names]
     assert len(json.dumps(tools, ensure_ascii=False)) <= REFERENCE_CHARS
     for lv in levels.LEVELS:
-        assert levels.size((lv.number,)) <= 8_000, lv.number
+        assert levels.size((lv.number,)) <= 9_500, lv.number
 
 
 def test_toolset_from_the_environment(monkeypatch: pytest.MonkeyPatch) -> None:

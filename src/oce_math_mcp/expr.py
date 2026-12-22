@@ -8,6 +8,7 @@ tool's list, lists as arguments. Everything else is FORBIDDEN.
 from __future__ import annotations
 
 import ast
+import json
 import re
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
@@ -428,4 +429,14 @@ def split_list(text: Any) -> list[str]:
         raise ToolError("INVALID_ARGUMENT", "A string is needed.", "x + y = 3; x - y = 1")
     if len(text) > limits.EXPR_MAX_CHARS:
         raise ToolError("LIMIT_EXCEEDED", f"Text beyond {limits.EXPR_MAX_CHARS} characters.")
-    return [p.strip() for p in text.split(";") if p.strip()]
+    src = text.strip()
+    if (
+        src.startswith("[") and src.endswith("]") and '"' in src
+    ):  # D140: a JSON list inside the string
+        try:
+            items = json.loads(src)
+        except ValueError:
+            items = None
+        if isinstance(items, list) and items and all(isinstance(i, str) for i in items):
+            return [i.strip() for i in items if i.strip()]
+    return [p.strip() for p in src.split(";") if p.strip()]

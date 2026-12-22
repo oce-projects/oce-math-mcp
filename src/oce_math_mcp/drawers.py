@@ -217,7 +217,11 @@ DRAWERS: tuple[Drawer, ...] = (
         "geom3d_calc",
         "3D vectors and transforms for CAD, CNC and robotics: vector operations, angle between "
         "vectors, rotations (Euler, axis-angle), 4x4 homogeneous transforms, quaternions, "
-        "Denavit-Hartenberg forward kinematics, cylindrical and spherical coordinates.",
+        "Denavit-Hartenberg forward kinematics, cylindrical and spherical coordinates. Fields: "
+        "vec_ops and angle_between: v1, v2; rotate_point: v1 with axis and angles_deg [angle], or "
+        "angles_deg [a, b, c] and params.sequence, params.center; transform_4x4: angles_deg, "
+        "translation or params.matrices, params.invert, v1; quat_euler: quat or angles_deg; "
+        "dh_kinematics: dh_table; coord_convert: v1, coord_from, coord_to.",
         (
             "vec_ops",
             "angle_between",
@@ -245,7 +249,17 @@ DRAWERS: tuple[Drawer, ...] = (
         "3D measurement for CAD and CNC: distances point-plane and point-line, line-plane "
         "intersection, intersections of lines, planes, spheres and cylinders, solid and "
         "cross-section properties, point clouds (bounding box, centroid, convex hull), mesh and "
-        "composite part checks (volume, centroid, bounding box).",
+        "composite part checks (volume, centroid, bounding box). Fields: point_plane_distance: v1, "
+        "plane_point, plane_normal; line_plane_intersect: v1, v2 (direction), plane_point, "
+        "plane_normal; the others use params: point_line_distance: v1 and params.line_point, "
+        "line_dir; intersect: a, b as {type: line with point, dir; plane with point, normal; sphere "
+        "with center, radius; cylinder with point, axis, radius}; solid_properties: shape cylinder "
+        "or cone (radius, height), tube (D, d, height), box (size), sphere (radius), flange (D, d, "
+        "thickness, n_holes, hole_d, pcd), density, length_unit m, cm or mm; section_properties: "
+        "shape rectangle (b, h), circle (D), hollow_circle (D, d), rect_tube (b, h, t), i_beam, "
+        "t_section (flange on top) or c_section (b, h, tf, tw); any other flat outline: polygon_2d "
+        "of geom3d_sketch; mesh_properties: vertices, faces; composite_properties: parts [{shape, "
+        "sizes, position, op add or subtract}], density; point_cloud: points.",
         (
             "point_plane_distance",
             "line_plane_intersect",
@@ -264,7 +278,14 @@ DRAWERS: tuple[Drawer, ...] = (
         "geom3d_calc",
         "Geometry for 3D drawing: bolt holes on a pitch circle, 2D sketch profiles, circles "
         "through 3 points, fillets, triangle solving, curves as point lists (helix, involute, "
-        "spline, parametric), CAD pick points on faces and edges, patterns.",
+        "spline, parametric), CAD pick points on faces and edges, patterns. Keys of params: "
+        "pcd_holes: n, pcd_diameter, start_angle_deg, center, clockwise; polygon_2d (area, centroid, "
+        "Ix, Iy of any outline): points; circle_3pts: points; arc_fillet: line1, line2, radius; "
+        "triangle_solve: three of a, b, c, A, B, C (degrees); curve_points: curve helix (radius, "
+        "pitch, turns), involute (base_radius, max_angle_deg), spline (points), parametric (x, y, z, "
+        "t_range), arc (radius, start_angle_deg, end_angle_deg), circle, ellipse (a, b), n; "
+        "feature_points: shape box (size) or cylinder (radius, height), origin, rotation_deg; "
+        "pattern: kind linear, grid or circular, count, spacing, axis, radius, angle_deg, origin.",
         (
             "pcd_holes",
             "polygon_2d",
@@ -283,7 +304,8 @@ DRAWERS: tuple[Drawer, ...] = (
         "Robot arms and wheeled robots (D124). Put the inputs in params. Arms: robot = {convention: "
         "classic (default) or modified DH, links: [{a, alpha_deg, d, theta_deg, joint: revolute or "
         "prismatic, limits, mass, com, inertia}], tool: [x, y, z], gravity}; joint values q, qd, qdd "
-        "in degrees (revolute) or metres (prismatic). robot_fk: robot, q. robot_jacobian: robot, q, "
+        "in degrees (revolute) or metres (prismatic); theta_deg is a constant offset added to q, leave "
+        "it out when q holds the joint angles. robot_fk: robot, q. robot_jacobian: robot, q, "
         "qd, wrench. robot_ik: robot, target ([x, y, z] or 4x4), q0, method (auto, closed_form, "
         "numeric), lambda, max_iter. robot_dynamics: robot with mass, com, inertia; q, qd, qdd. "
         "trajectory: profile (cubic, quintic, trapezoid, cartesian_line), q0, q1, t_f, v0, v1, a0, "
@@ -914,11 +936,16 @@ def toolset() -> str:
 
 
 def _eng_keys(ops: tuple[str, ...]) -> str:
+    from .options import key_text
     from .tools import eng_calc  # noqa: F401  (fills OPS)
     from .tools.eng_base import OPS
 
-    parts = [f"{op}: {', '.join(sorted(OPS[op][1]))}" for op in ops]
-    return " Keys of params by operation: " + "; ".join(parts) + "."
+    parts = [f"{op}: {key_text(op, sorted(OPS[op][1]))}" for op in ops]
+    return (
+        " Keys of params by operation, with the values allowed for a text: "
+        + "; ".join(parts)
+        + "."
+    )
 
 
 def build(d: Drawer) -> dict[str, Any]:

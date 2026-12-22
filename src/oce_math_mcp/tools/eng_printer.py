@@ -334,6 +334,11 @@ def _delta(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         isinstance(trim, list) and len(trim) == 3 and all(isinstance(t, int | float) for t in trim)
     ):
         raise _bad("params.tower_angle_trim: three angles in degrees.")
+    if any(abs(t) > 30 for t in trim):  # D140: a model gave the whole angles, added in silence
+        raise _bad(
+            "params.tower_angle_trim: small corrections in degrees, added to the tower angles 210, 330 "
+            "and 90 (at most 30). For towers at 210, 330, 90 leave it out."
+        )
     tw = _towers(r, trim)
     out: dict[str, Any] = {"towers": [[x, y] for x, y in tw]}
     if (p.get("position") is None) == (p.get("carriages") is None):

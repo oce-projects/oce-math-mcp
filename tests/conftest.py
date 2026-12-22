@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
+import mpmath
 import pytest
 
 from oce_math_mcp.dispatch import run_tool
@@ -17,6 +19,14 @@ ROOT = Path(__file__).resolve().parents[1]
 def _harden_session() -> None:
     """The suite runs with the same protections as the computation process."""
     harden()
+
+
+@pytest.fixture(autouse=True)
+def _keep_mpmath_precision() -> Iterator[None]:
+    """math_numeric sets the global mpmath precision: one test must not change it for the next ones."""
+    before = mpmath.mp.dps
+    yield
+    mpmath.mp.dps = before
 
 
 def call(tool: str, **args: Any) -> dict[str, Any]:
