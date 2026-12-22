@@ -66,6 +66,11 @@ LEVELS: tuple[Level, ...] = (
         "cryptography for study (not for real keys): RSA, DH, ElGamal, elliptic curves, classical ciphers, hashes",
         ("cryptography_study",),
     ),
+    Level(
+        25,
+        "3D-printer motion: steps/mm, trapezoids, junction deviation, input shaping, linear advance, delta, CoreXY, flow",
+        ("printer_motion",),
+    ),
 )
 
 _BY_NUMBER = {lv.number: lv for lv in LEVELS}

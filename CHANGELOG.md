@@ -2,6 +2,21 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.16.0 - 2026-12-22
+
+- Motion of 3D printers and CNC firmware (D134, spec 5.12.0, level 25): drawer `printer_motion`
+  with 8 new operations of `eng_calc`, formulas read in Marlin 2.1. `steps_per_mm` (belt, leadscrew,
+  extruder, calibration); `trapezoid_move` (accelerate, cruise, decelerate, triangle profile, times);
+  `junction_speed` (Marlin junction deviation from an angle or two directions, jerk equivalent);
+  `input_shaper` (ZV, ZVD, MZV and EI impulses, residual vibration, the Marlin ZV fixed-point
+  factor, delay and echo slots); `linear_advance` (advance length, extra extruder step rate,
+  acceleration cap from the extruder jerk); `delta_kinematics` (carriage heights and trilateration);
+  `corexy` (head to motors and back, motor step rates); `extrusion_flow` (volumetric flow, filament
+  speed, step-rate check, speed allowed by the hotend). New module `tools/eng_printer.py` and
+  `tests/test_printer_d134.py`: the maintainer's firmware values, a position integral of the speed
+  profile, the corner geometry of the junction circle, shapers simulated with scipy.signal.lsim and
+  Klipper's shaper definitions, delta by least squares. Mutation test: 36 of 36 caught.
+
 ## 0.15.0 - 2026-12-22
 
 - Cryptography for study, not for real keys (D133, spec 5.11.0, level 24): drawer

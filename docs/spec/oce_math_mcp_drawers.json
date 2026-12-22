@@ -1826,5 +1826,35 @@
         "params"
       ]
     }
+  },
+  {
+    "name": "printer_motion",
+    "description": "Motion of 3D printers and CNC firmware, formulas of Marlin 2.1 (D134). Put the inputs in params; mm, mm/s and mm/s^2 as in the firmware. steps_per_mm: drive belt (belt_pitch, pulley_teeth), leadscrew (lead), extruder (drive_diameter, gear_ratio), calibrate (current_steps, requested, measured); motor_steps 200, microsteps 16. trapezoid_move: distance, feedrate, acceleration, v_start, v_end. junction_speed: angle_deg or direction_in and direction_out, acceleration, junction_deviation or jerk. input_shaper: shaper zv, zvd, mzv, ei; frequency (ringing), damping, test_frequency. linear_advance: k, print_speed, line_width, layer_height, filament_diameter, acceleration, e_steps_per_mm, e_jerk. delta_kinematics: radius, diagonal_rod, position or carriages. corexy: x, y or a, b; feed_x, feed_y, steps_per_mm. extrusion_flow: print_speed, line_width, layer_height, filament_diameter, max_flow, steps_per_mm, e_steps_per_mm, max_step_rate, length. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Results are in SI units, with the formula used. Keys of params by operation: steps_per_mm: belt_pitch, current_steps, drive, drive_diameter, gear_ratio, lead, measured, microsteps, motor_steps, pulley_teeth, requested; trapezoid_move: acceleration, distance, feedrate, v_end, v_start; junction_speed: acceleration, angle_deg, direction_in, direction_out, jerk, junction_deviation; input_shaper: damping, frequency, max_step_rate, min_frequency, shaper, test_frequency; linear_advance: acceleration, e_jerk, e_steps_per_mm, filament_diameter, k, layer_height, line_width, print_speed; delta_kinematics: carriages, diagonal_rod, position, radius, tower_angle_trim; corexy: a, b, feed_x, feed_y, steps_per_mm, x, y; extrusion_flow: e_steps_per_mm, filament_diameter, layer_height, length, line_width, max_flow, max_step_rate, print_speed, steps_per_mm.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "steps_per_mm",
+            "trapezoid_move",
+            "junction_speed",
+            "input_shaper",
+            "linear_advance",
+            "delta_kinematics",
+            "corexy",
+            "extrusion_flow"
+          ]
+        },
+        "params": {
+          "type": "object",
+          "description": "Inputs of the operation: a number in the SI unit, or [value, \"unit\"]. The keys of every operation are in the tool description."
+        }
+      },
+      "required": [
+        "operation",
+        "params"
+      ]
+    }
   }
 ]

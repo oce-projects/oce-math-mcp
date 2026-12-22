@@ -22,6 +22,7 @@ eng_finance: finance and valuation, D130;
 eng_energy: vehicles, batteries and renewable energy, D131;
 eng_info: information theory, codes and radio links, D132;
 eng_crypto: cryptography for study, D133;
+eng_printer: motion of 3D printers and CNC firmware, D134;
 eng_torsion: torsion of non-circular sections, D60;
 eng_optics: geometric and wave optics, D64;
 eng_electronics: practical electronics, D65;
@@ -83,6 +84,7 @@ from . import (
     eng_optim,
     eng_photonics,
     eng_plates,
+    eng_printer,
     eng_psychro,
     eng_qchem,
     eng_rad,
@@ -138,6 +140,7 @@ __all__ = [
     "eng_optim",
     "eng_photonics",
     "eng_plates",
+    "eng_printer",
     "eng_psychro",
     "eng_qchem",
     "eng_rad",

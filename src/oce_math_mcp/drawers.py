@@ -1,9 +1,9 @@
 """Drawers (D122): the tools that a model sees, at most 12 operations each.
 
 The 10 computation tools of the contract (`tools.json`) stay as they are. The 4 largest ones
-(`eng_calc` 147 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
+(`eng_calc` 155 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
 drawers by subject: a drawer holds some operations of its parent tool and only the fields that
-these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 37 tools
+these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 38 tools
 (28 in D122, plus one drawer for each level added since D124)
 instead of 10, but no tool has more than 12 operations: the
 rule comes from an earlier assistant of the maintainer, where 167 flat tools made the local model
@@ -749,6 +749,33 @@ DRAWERS: tuple[Drawer, ...] = (
             "cryptanalysis",
             "hash_digest",
             "key_strength",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "printer_motion",
+        "eng_calc",
+        "Motion of 3D printers and CNC firmware, formulas of Marlin 2.1 (D134). Put the inputs in "
+        "params; mm, mm/s and mm/s^2 as in the firmware. steps_per_mm: drive belt (belt_pitch, "
+        "pulley_teeth), leadscrew (lead), extruder (drive_diameter, gear_ratio), calibrate "
+        "(current_steps, requested, measured); motor_steps 200, microsteps 16. trapezoid_move: "
+        "distance, feedrate, acceleration, v_start, v_end. junction_speed: angle_deg or "
+        "direction_in and direction_out, acceleration, junction_deviation or jerk. input_shaper: "
+        "shaper zv, zvd, mzv, ei; frequency (ringing), damping, test_frequency. linear_advance: "
+        "k, print_speed, line_width, layer_height, filament_diameter, acceleration, "
+        "e_steps_per_mm, e_jerk. delta_kinematics: radius, diagonal_rod, position or carriages. "
+        "corexy: x, y or a, b; feed_x, feed_y, steps_per_mm. extrusion_flow: print_speed, "
+        "line_width, layer_height, filament_diameter, max_flow, steps_per_mm, e_steps_per_mm, "
+        "max_step_rate, length.",
+        (
+            "steps_per_mm",
+            "trapezoid_move",
+            "junction_speed",
+            "input_shaper",
+            "linear_advance",
+            "delta_kinematics",
+            "corexy",
+            "extrusion_flow",
         ),
         fields=("params",),
     ),
