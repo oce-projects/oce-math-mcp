@@ -21,6 +21,7 @@ eng_optim: optimization and operations research, D129;
 eng_finance: finance and valuation, D130;
 eng_energy: vehicles, batteries and renewable energy, D131;
 eng_info: information theory, codes and radio links, D132;
+eng_crypto: cryptography for study, D133;
 eng_torsion: torsion of non-circular sections, D60;
 eng_optics: geometric and wave optics, D64;
 eng_electronics: practical electronics, D65;
@@ -53,6 +54,7 @@ from . import (
     eng_chem,
     eng_control,
     eng_conv,
+    eng_crypto,
     eng_elec,
     eng_electronics,
     eng_em,
@@ -107,6 +109,7 @@ __all__ = [
     "eng_chem",
     "eng_control",
     "eng_conv",
+    "eng_crypto",
     "eng_elec",
     "eng_electronics",
     "eng_em",

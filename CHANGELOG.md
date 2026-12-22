@@ -2,6 +2,23 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.15.0 - 2026-12-22
+
+- Cryptography for study, not for real keys (D133, spec 5.11.0, level 24): drawer
+  `cryptography_study` with 8 new operations of `eng_calc`. `rsa_textbook` (key from p, q, e with
+  lambda and phi, CRT values, encryption, CRT decryption, signature and check); `diffie_hellman`
+  (public values, shared secret, safe-prime check, order of g); `elgamal` (encryption, decryption,
+  signature, verification); `elliptic_curve` (point addition, doubling, scalar multiple by
+  double-and-add, Hasse bound, point count and point order over small fields); `classical_cipher`
+  (Caesar, ROT13, Atbash, affine, Vigenere, rail fence); `cryptanalysis` (letter frequencies, index
+  of coincidence, Friedman estimate, key length, Vigenere key and Caesar shift by chi-square against
+  English); `hash_digest` (hashlib digests and HMAC); `key_strength` (password entropy, brute-force
+  time, birthday bound). Every key operation warns that it is for study, not for real keys. Big
+  integers go in and out as digit strings. New module `tools/eng_crypto.py` and
+  `tests/test_crypto_d133.py`: published worked examples (Handbook of Applied Cryptography 8.18 and
+  11.65, FIPS 180, RFC 4231, secp256k1 of SEC 2), sympy, brute-force point counts and scipy.
+  Mutation test: 33 of 33 caught.
+
 ## 0.14.0 - 2026-12-22
 
 - Information theory, codes and radio links (D132, spec 5.10.0, level 23): drawer

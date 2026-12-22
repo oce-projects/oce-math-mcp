@@ -61,6 +61,11 @@ LEVELS: tuple[Level, ...] = (
         "information and codes: entropy, Huffman, Hamming, CRC, checksums, capacity, link budget, BER",
         ("information_codes",),
     ),
+    Level(
+        24,
+        "cryptography for study (not for real keys): RSA, DH, ElGamal, elliptic curves, classical ciphers, hashes",
+        ("cryptography_study",),
+    ),
 )
 
 _BY_NUMBER = {lv.number: lv for lv in LEVELS}

@@ -1,9 +1,9 @@
 """Drawers (D122): the tools that a model sees, at most 12 operations each.
 
 The 10 computation tools of the contract (`tools.json`) stay as they are. The 4 largest ones
-(`eng_calc` 139 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
+(`eng_calc` 147 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
 drawers by subject: a drawer holds some operations of its parent tool and only the fields that
-these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 36 tools
+these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 37 tools
 (28 in D122, plus one drawer for each level added since D124)
 instead of 10, but no tool has more than 12 operations: the
 rule comes from an earlier assistant of the maintainer, where 167 flat tools made the local model
@@ -724,6 +724,31 @@ DRAWERS: tuple[Drawer, ...] = (
             "channel_capacity",
             "link_budget",
             "modulation_ber",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "cryptography_study",
+        "eng_calc",
+        "Cryptography for study, NOT for real keys (D133): textbook algorithms without padding or "
+        "secure randomness. Put the inputs in params; big integers as digit strings. "
+        "rsa_textbook: p, q (primes), e (65537), message, ciphertext or signature. "
+        "diffie_hellman: p, g, a, b. elgamal: p, g, x, then k with message (encrypt) or "
+        "hash_value (sign), c1 and c2 (decrypt), hash_value with r and s (verify). "
+        "elliptic_curve: p, a, b, point [x, y], point2, scalar, count_points (p <= 200003). "
+        "classical_cipher: cipher caesar, rot13, atbash, affine (a, b), vigenere (key), "
+        "rail_fence (rails); text, decrypt. cryptanalysis: text, key_length, max_key_length. "
+        "hash_digest: algorithm (sha256 ...), text or hex, hmac_key. key_strength: key_bits or "
+        "charset_size and length, guesses_per_second, hash_bits, messages.",
+        (
+            "rsa_textbook",
+            "diffie_hellman",
+            "elgamal",
+            "elliptic_curve",
+            "classical_cipher",
+            "cryptanalysis",
+            "hash_digest",
+            "key_strength",
         ),
         fields=("params",),
     ),

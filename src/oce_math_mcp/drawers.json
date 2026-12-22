@@ -1796,5 +1796,35 @@
         "params"
       ]
     }
+  },
+  {
+    "name": "cryptography_study",
+    "description": "Cryptography for study, NOT for real keys (D133): textbook algorithms without padding or secure randomness. Put the inputs in params; big integers as digit strings. rsa_textbook: p, q (primes), e (65537), message, ciphertext or signature. diffie_hellman: p, g, a, b. elgamal: p, g, x, then k with message (encrypt) or hash_value (sign), c1 and c2 (decrypt), hash_value with r and s (verify). elliptic_curve: p, a, b, point [x, y], point2, scalar, count_points (p <= 200003). classical_cipher: cipher caesar, rot13, atbash, affine (a, b), vigenere (key), rail_fence (rails); text, decrypt. cryptanalysis: text, key_length, max_key_length. hash_digest: algorithm (sha256 ...), text or hex, hmac_key. key_strength: key_bits or charset_size and length, guesses_per_second, hash_bits, messages. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Results are in SI units, with the formula used. Keys of params by operation: rsa_textbook: ciphertext, e, message, p, q, signature; diffie_hellman: a, b, g, p; elgamal: c1, c2, g, hash_value, k, message, p, r, s, x; elliptic_curve: a, b, count_points, p, point, point2, scalar; classical_cipher: a, b, cipher, decrypt, key, rails, shift, text; cryptanalysis: key_length, max_key_length, text; hash_digest: algorithm, hex, hmac_key, hmac_key_hex, text; key_strength: charset_size, guesses_per_second, hash_bits, key_bits, length, messages.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "rsa_textbook",
+            "diffie_hellman",
+            "elgamal",
+            "elliptic_curve",
+            "classical_cipher",
+            "cryptanalysis",
+            "hash_digest",
+            "key_strength"
+          ]
+        },
+        "params": {
+          "type": "object",
+          "description": "Inputs of the operation: a number in the SI unit, or [value, \"unit\"]. The keys of every operation are in the tool description."
+        }
+      },
+      "required": [
+        "operation",
+        "params"
+      ]
+    }
   }
 ]
