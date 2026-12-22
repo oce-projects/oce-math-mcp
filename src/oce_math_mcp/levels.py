@@ -71,6 +71,11 @@ LEVELS: tuple[Level, ...] = (
         "3D-printer motion: steps/mm, trapezoids, junction deviation, input shaping, linear advance, delta, CoreXY, flow",
         ("printer_motion",),
     ),
+    Level(
+        26,
+        "electrical installations: voltage drop, short circuit, power-factor correction, protection, earthing, lighting",
+        ("electrical_installations",),
+    ),
 )
 
 _BY_NUMBER = {lv.number: lv for lv in LEVELS}

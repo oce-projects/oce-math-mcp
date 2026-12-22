@@ -23,6 +23,7 @@ eng_energy: vehicles, batteries and renewable energy, D131;
 eng_info: information theory, codes and radio links, D132;
 eng_crypto: cryptography for study, D133;
 eng_printer: motion of 3D printers and CNC firmware, D134;
+eng_install: low-voltage electrical installations, D135;
 eng_torsion: torsion of non-circular sections, D60;
 eng_optics: geometric and wave optics, D64;
 eng_electronics: practical electronics, D65;
@@ -71,6 +72,7 @@ from . import (
     eng_hydro,
     eng_inference,
     eng_info,
+    eng_install,
     eng_kinetic,
     eng_linkage,
     eng_losses,
@@ -127,6 +129,7 @@ __all__ = [
     "eng_hydro",
     "eng_inference",
     "eng_info",
+    "eng_install",
     "eng_kinetic",
     "eng_linkage",
     "eng_losses",

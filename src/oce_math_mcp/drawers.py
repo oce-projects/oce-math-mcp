@@ -1,9 +1,9 @@
 """Drawers (D122): the tools that a model sees, at most 12 operations each.
 
 The 10 computation tools of the contract (`tools.json`) stay as they are. The 4 largest ones
-(`eng_calc` 155 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
+(`eng_calc` 163 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
 drawers by subject: a drawer holds some operations of its parent tool and only the fields that
-these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 38 tools
+these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 39 tools
 (28 in D122, plus one drawer for each level added since D124)
 instead of 10, but no tool has more than 12 operations: the
 rule comes from an earlier assistant of the maintainer, where 167 flat tools made the local model
@@ -776,6 +776,35 @@ DRAWERS: tuple[Drawer, ...] = (
             "delta_kinematics",
             "corexy",
             "extrusion_flow",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "electrical_installations",
+        "eng_calc",
+        "Low-voltage electrical installations, IEC 60364 and IEC 60909 (D135). Put the inputs in "
+        'params, SI or [value, "unit"]; sections in mm^2. voltage_drop: system three_phase or '
+        "single_phase, voltage, current, length, section, material, cos_phi, limit_percent "
+        "(smallest section). short_circuit: voltage, network_power, transformer_power, "
+        "transformer_uk (%), transformer_losses, length, section, pe_section, fault_time, "
+        "insulation. power_factor_correction: power, cos_phi, target_cos_phi, voltage, frequency, "
+        "connection delta, star or single_phase, short_circuit_power. overload_protection: "
+        "design_current, rated_current, tabulated_iz (from the ampacity table, not included), "
+        "ambient, insulation, grouping_factor. earth_electrode: electrode rod, hemisphere or "
+        "plate, resistivity (ohm m), length, diameter, count, spacing, rcd_current. "
+        "disconnection_tn: voltage, rated_current, curve B, C or D, length, section, pe_section, "
+        "source_impedance. cable_losses: current, length, section, temperature, hours, price. "
+        "lighting_lumen: illuminance, room_length, room_width, mounting_height, "
+        "lumens_per_luminaire, utilisation_factor, maintenance_factor.",
+        (
+            "voltage_drop",
+            "short_circuit",
+            "power_factor_correction",
+            "overload_protection",
+            "earth_electrode",
+            "disconnection_tn",
+            "cable_losses",
+            "lighting_lumen",
         ),
         fields=("params",),
     ),

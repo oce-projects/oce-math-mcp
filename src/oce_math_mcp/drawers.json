@@ -1856,5 +1856,35 @@
         "params"
       ]
     }
+  },
+  {
+    "name": "electrical_installations",
+    "description": "Low-voltage electrical installations, IEC 60364 and IEC 60909 (D135). Put the inputs in params, SI or [value, \"unit\"]; sections in mm^2. voltage_drop: system three_phase or single_phase, voltage, current, length, section, material, cos_phi, limit_percent (smallest section). short_circuit: voltage, network_power, transformer_power, transformer_uk (%), transformer_losses, length, section, pe_section, fault_time, insulation. power_factor_correction: power, cos_phi, target_cos_phi, voltage, frequency, connection delta, star or single_phase, short_circuit_power. overload_protection: design_current, rated_current, tabulated_iz (from the ampacity table, not included), ambient, insulation, grouping_factor. earth_electrode: electrode rod, hemisphere or plate, resistivity (ohm m), length, diameter, count, spacing, rcd_current. disconnection_tn: voltage, rated_current, curve B, C or D, length, section, pe_section, source_impedance. cable_losses: current, length, section, temperature, hours, price. lighting_lumen: illuminance, room_length, room_width, mounting_height, lumens_per_luminaire, utilisation_factor, maintenance_factor. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Results are in SI units, with the formula used. Keys of params by operation: voltage_drop: cos_phi, current, length, limit_percent, material, reactance_per_m, section, system, voltage; short_circuit: c_factor, fault_time, insulation, length, material, network_power, pe_section, reactance_per_m, section, transformer_losses, transformer_power, transformer_uk, voltage; power_factor_correction: connection, cos_phi, frequency, power, short_circuit_power, target_cos_phi, voltage; overload_protection: ambient, design_current, grouping_factor, i2_ratio, insulation, other_factor, rated_current, reference_ambient, tabulated_iz; earth_electrode: area, count, diameter, electrode, length, radius, rcd_current, resistivity, spacing, touch_limit; disconnection_tn: c_factor, curve, length, material, pe_section, rated_current, section, source_impedance, voltage; cable_losses: current, hours, length, material, price, section, system, temperature; lighting_lumen: illuminance, lumens_per_luminaire, luminaire_power, maintenance_factor, mounting_height, room_length, room_width, utilisation_factor.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "voltage_drop",
+            "short_circuit",
+            "power_factor_correction",
+            "overload_protection",
+            "earth_electrode",
+            "disconnection_tn",
+            "cable_losses",
+            "lighting_lumen"
+          ]
+        },
+        "params": {
+          "type": "object",
+          "description": "Inputs of the operation: a number in the SI unit, or [value, \"unit\"]. The keys of every operation are in the tool description."
+        }
+      },
+      "required": [
+        "operation",
+        "params"
+      ]
+    }
   }
 ]

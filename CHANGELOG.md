@@ -2,6 +2,23 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.17.0 - 2026-12-22
+
+- Low-voltage electrical installations (D135, spec 5.13.0, level 26): drawer
+  `electrical_installations` with 8 new operations of `eng_calc`. `voltage_drop` (IEC 60364-5-52
+  Annex G with reactance, the smallest standard section for a limit); `short_circuit` (IEC 60909
+  from the network, the transformer with K_T and the line, peak current, minimum phase-to-earth loop
+  current, adiabatic check with k of table 43A); `power_factor_correction` (capacitor power,
+  capacitance for delta, star or single phase, current and loss ratios, resonance harmonic);
+  `overload_protection` (IEC 60364-4-43 coordination, temperature factor, conductor temperature);
+  `earth_electrode` (rod by Dwight, rods in a line, hemisphere, plate, TT condition);
+  `disconnection_tn` (Z_s I_a <= U0 for curves B, C, D and the maximum length); `cable_losses`;
+  `lighting_lumen` (lumen method and room index). Cable ampacity tables are not included: the
+  tabulated I_z is an input. New module `tools/eng_install.py` and
+  `tests/test_installations_d135.py`: the exact phasor drop with its second-order term, the reactive
+  power of the computed capacitors, the published factors of table B.52.14, the rod by the
+  average-potential method, hand-built impedances. Mutation test: 34 of 34 caught.
+
 ## 0.16.0 - 2026-12-22
 
 - Motion of 3D printers and CNC firmware (D134, spec 5.12.0, level 25): drawer `printer_motion`
