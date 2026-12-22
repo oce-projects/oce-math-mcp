@@ -25,7 +25,7 @@ from scipy.special import erfc, erfcinv
 
 from ..envelope import Ctx
 from ..errors import ToolError
-from .eng_base import choice, fmt_sig, integer, need, only, op, qty
+from .eng_base import choice, fmt_sig, integer, need, only, op, qty, temperature
 
 C0 = 299_792_458.0  # m/s, speed of light (exact, SI 2019)
 KB = 1.380_649e-23  # J/K, Boltzmann constant (exact, SI 2019)
@@ -557,7 +557,7 @@ def _link(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     if p.get("bandwidth") is not None:
         bw = need(p, "bandwidth", "frequency")
         nf = qty(p, "noise_figure_db", None, positive=False, default=0.0) or 0.0
-        t = qty(p, "temperature", None, default=290.0) or 290.0  # K
+        t = temperature(p, "temperature", need=False) or 290.0  # K
         noise = 10 * math.log10(KB * t * bw * 1000) + nf
         out["noise_floor_dbm"] = noise
         if p.get("required_snr_db") is not None:

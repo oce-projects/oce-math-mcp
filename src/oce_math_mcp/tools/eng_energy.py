@@ -22,13 +22,13 @@ from scipy.optimize import brentq
 
 from ..envelope import Ctx
 from ..errors import ToolError
-from .eng_base import choice, fmt_sig, integer, need, only, op, qty, units_for
+from .eng_base import celsius, choice, fmt_sig, integer, need, only, op, qty, units_for
 
 G0 = 9.80665  # m/s^2, standard gravity (CGPM 1901)
 
 
-def _bad(msg: str) -> ToolError:
-    return ToolError("INVALID_ARGUMENT", msg)
+def _bad(msg: str, example: str | None = None) -> ToolError:
+    return ToolError("INVALID_ARGUMENT", msg, example)
 
 
 def _opt(
@@ -45,6 +45,16 @@ def _frac(p: dict[str, Any], key: str, default: float) -> float:
     v = _opt(p, key, None, default)
     if not 0 < v <= 1:
         raise _bad(f"params.{key} must be in (0, 1].")
+    return v
+
+
+def _grade(p: dict[str, Any]) -> float:
+    v = _opt(p, "grade", None, 0.0, positive=False)
+    if abs(v) > 1:  # D142: 6 was a slope of 600 %
+        raise _bad(
+            f'params.grade is rise over run: write {v / 100:g} or [{v:g}, "%"].',
+            f'{{"grade": [{v:g}, "%"]}}',
+        )
     return v
 
 
@@ -76,7 +86,7 @@ def _road_load(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     m = need(p, "mass", "mass")
     cd, area = need(p, "cd", None), need(p, "frontal_area", "area")
     crr = _opt(p, "crr", None, 0.01, positive=False)
-    grade = _opt(p, "grade", None, 0.0, positive=False)
+    grade = _grade(p)
     rho = _opt(p, "air_density", "density", 1.225)
     eta = _frac(p, "efficiency", 1.0)
     rot = _opt(p, "rotational_mass_factor", None, 1.0)
@@ -129,7 +139,7 @@ def _ev_range(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     else:
         m, cd, area = need(p, "mass", "mass"), need(p, "cd", None), need(p, "frontal_area", "area")
         v = need(p, "speed", "velocity")
-        r = _road(m, cd * area, _opt(p, "crr", None, 0.01, positive=False), _opt(p, "grade", None, 0.0, positive=False),
+        r = _road(m, cd * area, _opt(p, "crr", None, 0.01, positive=False), _grade(p),
                   _opt(p, "air_density", "density", 1.225), v, 0.0)  # fmt: skip
         eta = _frac(p, "drivetrain_efficiency", 0.9)
         aux = _opt(p, "auxiliary_power", "power", 0.0, positive=False)
@@ -256,9 +266,9 @@ def _solar(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     if mode == "module":
         pst = need(p, "p_stc", "power")
         gam = _opt(p, "gamma", None, -0.004, positive=False)  # 1/K
-        noct = _opt(p, "noct", None, 45.0)
+        noct = celsius(p, "noct", 45.0)
         g = need(p, "irradiance", "irradiance", positive=False)
-        ta = _opt(p, "ambient", None, 25.0, positive=False)
+        ta = celsius(p, "ambient", 25.0)
         tc = ta + (noct - 20) / 800 * g
         pw = pst * g / 1000 * (1 + gam * (tc - 25))
         out = {"cell_temperature_c": tc, "power": max(pw, 0.0)}
@@ -300,7 +310,7 @@ def _wind(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         rho = need(p, "air_density", "density")
     elif p.get("altitude") is not None:
         h = need(p, "altitude", "length", positive=False)
-        t0 = _opt(p, "temperature", None, 15.0, positive=False) + 273.15
+        t0 = celsius(p, "temperature", 15.0) + 273.15
         # ISA troposphere: lapse 0.0065 K/m from the temperature at the site level
         tsea = t0 + 0.0065 * h
         pr = 101325 * (1 - 0.0065 * h / tsea) ** 5.25588

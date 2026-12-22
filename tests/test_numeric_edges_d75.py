@@ -66,13 +66,17 @@ def test_blackbody_far_wien_tail() -> None:
         r = ok(
             "eng_calc",
             operation="modern_physics",
-            params={"mode": "blackbody", "T": t, "wavelength": lam},
+            params={"mode": "blackbody", "T": [t, "K"], "wavelength": lam},
         )
         assert math.isclose(r["spectral_radiance"], _planck(lam, t), rel_tol=1e-12), (lam, t, r)
     cold = ok(
         "eng_calc",
         operation="modern_physics",
-        params={"mode": "blackbody", "T": 0.6139646112805491, "wavelength": 4.909830056250526e-07},
+        params={
+            "mode": "blackbody",
+            "T": [0.6139646112805491, "K"],
+            "wavelength": 4.909830056250526e-07,
+        },
     )
     assert cold["spectral_radiance"] == 0.0  # e^-47730: below the smallest float
 

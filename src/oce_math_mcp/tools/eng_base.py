@@ -11,6 +11,7 @@ from __future__ import annotations
 import math
 import re
 from collections.abc import Callable, Iterable
+from contextvars import ContextVar
 from typing import Any
 
 from .. import hints
@@ -85,6 +86,15 @@ _EXTRA: dict[str, dict[str, float]] = {
         "ps": 1e-12,
         "y": _YEAR,
         "a": _YEAR,
+        "yr": _YEAR,
+        "year": _YEAR,
+        "years": _YEAR,
+        "day": 86400.0,
+        "days": 86400.0,
+        "hour": 3600.0,
+        "hours": 3600.0,
+        "minutes": 60.0,
+        "seconds": 1.0,
         "ky": 1e3 * _YEAR,
         "My": 1e6 * _YEAR,
     },
@@ -256,6 +266,8 @@ def handle(args: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     nested = "params" not in keys and isinstance(p.get("params"), dict)
     if nested and set(p) <= {"operation", "params"} and p.get("operation", name) == name:
         p = p["params"]  # D140: the whole call written again inside params
+    if set(p) == {name} and name not in keys and isinstance(p[name], dict):
+        p = p[name]  # D142: {"steps_per_mm": {...}}
     if "operation" not in keys and p.get("operation") == name:  # D140: repeated inside params
         p = {k: v for k, v in p.items() if k != "operation"}
     extra = sorted(set(p) - keys)
@@ -266,7 +278,10 @@ def handle(args: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
             f"{hints.text(hints.renames(extra, sorted(keys), p))} "
             f"Keys of eng_calc.{name}: {', '.join(sorted(keys))}.",
         )
+    _READ_AS.set([])
     result = fn(p, ctx)
+    for text in dict.fromkeys(_READ_AS.get()):
+        ctx.warn(text)
     # D74: an ok answer never carries "oo" or "nan"; an overflow of the inputs is an error
     if not _all_finite(result):
         raise ToolError("MATH_ERROR", NOT_FINITE)
@@ -293,6 +308,9 @@ def clean(v: Any) -> Any:
 
 # ------------------------------------------------------------------ reading the inputs
 
+
+# D142: how a bare number was read, for the warnings of the answer
+_READ_AS: ContextVar[list[str]] = ContextVar("read_as")
 
 _SUPERSCRIPT = str.maketrans(
     {"²": "2", "³": "3", "⁴": "4", "·": "*", "µ": "u", "μ": "u", "Ω": "ohm"}
@@ -372,6 +390,12 @@ def qty(
     if isinstance(raw, list | tuple):
         if kind is None and len(raw) == 2 and raw[1] in ("", "1", "-", "dimensionless"):
             raw = [raw[0], None]  # D140: ["1.8e-5", "dimensionless"]
+        elif kind is None and len(raw) == 2 and raw[1] == "%":  # D142: [5, "%"] is 0.05
+            value = from_text(raw[0])
+            scaled = isinstance(value, int | float) and not isinstance(value, bool)
+            raw = [value / 100 if scaled and "percent" not in key else value, None]
+        elif kind is None and len(raw) == 2 and raw[1] == "rpm" and key.endswith("rpm"):
+            raw = [raw[0], None]
         elif kind is None:
             raise ToolError("INVALID_ARGUMENT", f"params.{key} is a pure number, without units.")
         if len(raw) != 2 or not isinstance(raw[1], str | None):
@@ -399,6 +423,20 @@ def qty(
 def need(p: dict[str, Any], key: str, kind: str | None, *, positive: bool = True) -> float:
     v = qty(p, key, kind, positive=positive)
     assert v is not None
+    return v
+
+
+def within(
+    p: dict[str, Any], key: str, lo: float, hi: float, default: float | None = None
+) -> float:
+    """A pure number in (lo, hi]: 30 written for 30 % is refused, not used (D142)."""
+    if p.get(key) is None and default is not None:
+        return default
+    v = need(p, key, None, positive=False)
+    if not lo < v <= hi:
+        raise ToolError(
+            "INVALID_ARGUMENT", f"params.{key} must be above {lo:g} and at most {hi:g}, not {v:g}."
+        )
     return v
 
 
@@ -486,8 +524,46 @@ _TEMP_UNITS = {
 }
 
 
+_KELVIN_FROM = 200.0  # below, a bare temperature is as likely in Celsius (D142)
+
+
+def _bare_kelvin(key: str, value: float) -> None:
+    """D142: 25 without a unit was 25 K in silence. Below 200 the unit is needed; above, the answer says K."""
+    if 0 < value < _KELVIN_FROM:
+        raise ToolError(
+            "INVALID_ARGUMENT",
+            f'params.{key} is a temperature: write its unit, [{value:g}, "C"] or [{value:g}, "K"].',
+            f'{{"{key}": [{value:g}, "C"]}}',
+        )
+    if value > 0 and round(value % 1, 6) != 0.15:  # 293.15 is a Celsius value already converted
+        notes = _READ_AS.get(None)
+        if notes is not None:
+            notes.append(f"{key} = {value:g} read in K ({value - 273.15:.6g} C).")
+
+
+def celsius(p: dict[str, Any], key: str, default: float | None = None) -> float:
+    """A temperature in C: a number in C or [value, "C" / "K" / "F"]; default when missing (D142)."""
+    raw = from_text(p.get(key))
+    if raw is None and default is not None:
+        return default
+    if isinstance(raw, list | tuple):
+        t = temperature(p, key)
+        assert t is not None
+        return t - 273.15
+    v = need(p, key, None, positive=False)
+    if v >= _KELVIN_FROM:
+        raise ToolError(
+            "INVALID_ARGUMENT",
+            f'params.{key} is in C: {v:g} looks like kelvin. Write [{v:g}, "K"] or [{v:g}, "C"].',
+            f'{{"{key}": [{v:g}, "K"]}}',
+        )
+    if v < -273.15:
+        raise ToolError("INVALID_ARGUMENT", f"params.{key}: temperature below absolute zero.")
+    return v
+
+
 def temperature(p: dict[str, Any], key: str, *, need: bool = True) -> float | None:
-    """Absolute temperature in K: number in K or [value, "C" / "K" / "F"]."""
+    """Absolute temperature in K: number in K (from 200 up, D142) or [value, "C" / "K" / "F"]."""
     raw = from_text(p.get(key))
     if raw is None:
         if not need:
@@ -505,6 +581,8 @@ def temperature(p: dict[str, Any], key: str, *, need: bool = True) -> float | No
         raw, unit = raw
     if isinstance(raw, bool) or not isinstance(raw, int | float) or not math.isfinite(float(raw)):
         raise ToolError("INVALID_ARGUMENT", f"params.{key} must be a number.")
+    if not isinstance(from_text(p.get(key)), list | tuple):
+        _bare_kelvin(key, float(raw))
     scale, offset = _TEMP_UNITS[unit]
     t = float(raw) * scale + offset
     if t <= 0:

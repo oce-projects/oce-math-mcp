@@ -241,8 +241,8 @@ def test_field_of_the_parent_that_the_drawer_has_not_is_refused() -> None:
 
 def test_missing_operation_and_wrong_type_are_refused_by_the_drawer() -> None:
     assert "Missing required field 'operation'" in call("number_primes", n=7)["error"]["message"]
-    msg = call("number_modular", operation="crt", values="1,2", moduli=[3, 5])["error"]["message"]
-    assert "The field 'values' must be of type array, not str." in msg
+    msg = call("number_modular", operation="crt", values=12, moduli=[3, 5])["error"]["message"]
+    assert "The field 'values' must be of type array, not int." in msg
 
 
 def test_unknown_tool_lists_the_listed_tools(monkeypatch: pytest.MonkeyPatch) -> None:

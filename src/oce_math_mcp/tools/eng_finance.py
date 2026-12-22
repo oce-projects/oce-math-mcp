@@ -14,7 +14,7 @@ declining-balance and sum-of-years-digits depreciation; cost-volume-profit break
 from __future__ import annotations
 
 import math
-from typing import Any
+from typing import Any, cast
 
 import numpy as np
 from scipy.optimize import brentq
@@ -22,7 +22,7 @@ from scipy.stats import norm
 
 from ..envelope import Ctx
 from ..errors import ToolError
-from .eng_base import choice, fmt_sig, integer, only, op
+from .eng_base import choice, fmt_sig, from_text, integer, only, op
 
 
 def _bad(msg: str, example: str | None = None) -> ToolError:
@@ -33,6 +33,23 @@ def _isnum(v: Any) -> bool:
     return isinstance(v, int | float) and not isinstance(v, bool) and math.isfinite(v)
 
 
+_RATES = {
+    "rate",
+    "coupon_rate",
+    "yield_rate",
+    "tax_rate",
+    "rf",
+    "market_premium",
+    "market_return",
+    "cost_of_debt",
+    "dividend_yield",
+    "volatility",
+    "reinvestment_rate",
+    "inflation",
+    "growth",
+}
+
+
 def _f(
     p: dict[str, Any],
     key: str,
@@ -41,10 +58,17 @@ def _f(
     default: Any = None,
     strict: bool = True,
 ) -> float:
-    v = p.get(key, default)
-    if not _isnum(v):
+    raw = from_text(p.get(key, default))
+    percent = key in _RATES and isinstance(raw, list) and len(raw) == 2 and raw[1] == "%"
+    raw = cast(Any, raw[0] if percent else raw)
+    if not _isnum(raw):
         raise _bad(f"params.{key}: a number is needed.")
-    v = float(v)
+    v = float(raw) / 100 if percent else float(raw)
+    if key in _RATES and not percent and abs(v) >= 1:  # D142: 5 was 500 % in silence
+        raise _bad(
+            f'params.{key} is a fraction: {v:g} would be {100 * v:g} %. Write {v / 100:g} or [{v:g}, "%"].',
+            f'{{"{key}": [{v:g}, "%"]}}',
+        )
     if lo is not None and (v <= lo if strict else v < lo):
         raise _bad(f"params.{key} must be {'>' if strict else '>='} {lo}.")
     return v

@@ -29,7 +29,7 @@ from scipy.special import erf, erfinv
 
 from ..envelope import Ctx
 from ..errors import ToolError
-from .eng_base import choice, fmt_sig, need, only, op, qty
+from .eng_base import choice, fmt_sig, need, only, op, qty, temperature, within
 
 R_GAS = 8.314462618  # J/(mol K), CODATA 2018
 
@@ -108,12 +108,18 @@ _STRENGTH_KEYS = ("strength_xt", "strength_xc", "strength_yt", "strength_yc", "s
 # ------------------------------------------------------------------ composite_ply
 
 
+def _kelvin(p: dict[str, Any], key: str) -> float:
+    t = temperature(p, key)
+    assert t is not None
+    return t
+
+
 @op("composite_ply", ("fibre_modulus", "matrix_modulus", "fibre_poisson", "matrix_poisson", "fibre_shear",
                       "matrix_shear", "fibre_fraction", "weight_fraction", "fibre_density", "matrix_density",
                       "sigma_1", "sigma_2", "tau_12", *_STRENGTH_KEYS))  # fmt: skip
 def _ply(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     ef, em = need(p, "fibre_modulus", "pressure"), need(p, "matrix_modulus", "pressure")
-    nuf, num = _opt(p, "fibre_poisson", None, 0.2), _opt(p, "matrix_poisson", None, 0.35)
+    nuf, num = within(p, "fibre_poisson", 0, 0.5, 0.2), within(p, "matrix_poisson", 0, 0.5, 0.35)
     gf = _opt(p, "fibre_shear", "pressure", ef / (2 * (1 + nuf)))
     gm = _opt(p, "matrix_shear", "pressure", em / (2 * (1 + num)))
     rf, rm = _opt(p, "fibre_density", "density", None), _opt(p, "matrix_density", "density", None)
@@ -354,7 +360,7 @@ def _fracture(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         )
     if p.get("youngs_modulus") is not None:
         e = need(p, "youngs_modulus", "pressure")
-        nu = _opt(p, "poisson", None, 0.3)
+        nu = within(p, "poisson", 0, 0.5, 0.3)
         ep = e if cond == "plane_stress" else e / (1 - nu * nu)
         out["energy_release_rate"] = k * k / ep
     ctx.formula = (
@@ -454,23 +460,23 @@ def _creep(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         if len(given) != 2:
             raise _bad("Give two of temperature (K), rupture_time (h), lmp.")
         if "lmp" not in given:
-            t, tr = need(p, "temperature", None), need(p, "rupture_time", None)
+            t, tr = _kelvin(p, "temperature"), need(p, "rupture_time", None)
             lmp = t * (cc + math.log10(tr))
         elif "temperature" in given:
-            t, lmp = need(p, "temperature", None), need(p, "lmp", None)
+            t, lmp = _kelvin(p, "temperature"), need(p, "lmp", None)
             tr = 10 ** (lmp / t - cc)
         else:
             tr, lmp = need(p, "rupture_time", None), need(p, "lmp", None)
             t = lmp / (cc + math.log10(tr))
         out: dict[str, Any] = {"temperature": t, "rupture_time": tr, "lmp": lmp}
         if p.get("temperature_2") is not None:
-            out["rupture_time_2"] = 10 ** (lmp / need(p, "temperature_2", None) - cc)
+            out["rupture_time_2"] = 10 ** (lmp / _kelvin(p, "temperature_2") - cc)
         ctx.formula = "Larson-Miller P = T (C + log10 t_r), T in K, t_r in h, C = 20 by default; same P = same stress"
     else:
         a, n = need(p, "coefficient", None), need(p, "exponent", None)
         q = _opt(p, "activation_energy", None, 0.0, positive=False)
         s = need(p, "stress", "pressure") / 1e6
-        t = need(p, "temperature", None)
+        t = _kelvin(p, "temperature")
         rate = a * s**n * math.exp(-q / (R_GAS * t))
         out = {"strain_rate": rate}
         if p.get("monkman_grant") is not None:
@@ -633,7 +639,7 @@ def _diffusion(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         d = need(p, "diffusivity", None)
     else:
         d = need(p, "d0", None) * math.exp(
-            -need(p, "activation_energy", None) / (R_GAS * need(p, "temperature", None))
+            -need(p, "activation_energy", None) / (R_GAS * _kelvin(p, "temperature"))
         )
     out: dict[str, Any] = {"diffusivity": d}
     if p.get("surface_concentration") is None:

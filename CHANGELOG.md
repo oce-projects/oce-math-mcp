@@ -2,6 +2,21 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.24.0 - 2026-12-22
+
+- Bare numbers with two readings are refused or explained, not guessed (D142, spec 5.20.0). They come from a search in
+  the inputs of the operations, after the bearing of 0.23.0.
+- **Temperatures.** `25` without a unit was 25 K. Below 200 the unit is needed; from 200 up it is kelvin, and a warning says
+  it. Keys in C (walls, solar panels, cables) refuse a number that looks like kelvin. `creep` and `link_budget`
+  take `[600, "C"]`.
+- **Rates and percentages.** A yearly `rate` of `5` was 500 %, a road `grade` of `6` was 600 %, a slip of `4` was 400 %:
+  now refused with both ways to write them. `[5, "%"]` and `"5 %"` work for every pure number.
+- **Values that cannot exist** were computed: Poisson ratios above 0.5 in `composite_ply`, `fracture_mechanics` and
+  `sound_insulation`, efficiencies and utilisation factors above 1 in `counting_statistics` and `reactor_criticality`.
+- Arguments that some engines send as text are read: `"True"`, `"[-oo, oo]"`, `"x"` for a list, `params` as JSON text, in a list
+  of one or inside the name of the operation. Of 183 refused calls of the last two benches, 31 were `"True"`.
+- `Infinity` in the bounds of `nsum` (a bare ValueError before), `year`, `hours`, `days`, `[1440, "rpm"]` for `n_rpm`.
+
 ## 0.23.0 - 2026-12-22
 
 - Readings that were wrong in silence (D141, spec 5.19.0), from the same bench of 270 questions run again with

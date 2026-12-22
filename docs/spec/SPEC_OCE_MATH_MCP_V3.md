@@ -53,7 +53,8 @@ decision D47;
 5.16.0: reactor physics and radiation protection, decision D138: 8 operations of `eng_calc` in the drawer `nuclear_radiation`, level 29;
 5.17.0: first calls that are almost right, decision D139: products without the sign when they have one reading, hints for wrong names, kVA and MVA for apparent power, `radians` and `degrees`, `weekday_holidays_excluded` in `date_calc.diff`;
 5.18.0: inputs as models write them, decision D140: the drawers of `eng_calc` give the values allowed for a text (`mode`, `shape`...), the geometry drawers give their keys, quantities as `"1.6 MPa"` and `cm^4`, every order and notation of an ODE, `values` of an ODE at `bounds`, `dft_modulus`, `coefficient_names`;
-5.19.0: readings that were wrong in silence, decision D141: a speed called `n`, `n1` or `n2` needs its unit, `at` gives the value of a derivative at a point, a warning when `diff` leaves a variable out, `interface_names`). Server: `oce-math-mcp` (package `oce_math_mcp`).
+5.19.0: readings that were wrong in silence, decision D141: a speed called `n`, `n1` or `n2` needs its unit, `at` gives the value of a derivative at a point, a warning when `diff` leaves a variable out, `interface_names`;
+5.20.0: bare numbers with two readings, decision D142: temperatures, rates and percentages, values that cannot exist; arguments sent as text). Server: `oce-math-mcp` (package `oce_math_mcp`).
 
 **This spec replaces V2** (`SPEC_OCE_MATH_MCP_E_PIANO_V2.md`) for the tool catalogue and for the
 JSON schemas. The decisions behind it are D13-D21 in `docs/DECISIONS.md`.
@@ -1103,6 +1104,11 @@ Values in `params`:
   Example: `"E": [210, "GPa"]`, `"I": [800, "cm4"]`, `"n": [1450, "rpm"]`;
 - a speed called `n`, `n1` or `n2` has no default unit (D141): a bare number gives `INVALID_ARGUMENT` with the
   example; `omega` is in rad/s. In `pump_system` `affinity` only the ratio counts: a unit on both or on neither;
+- a bare temperature (D142): below 200 it is refused, 200 or more is kelvin and `warnings` says so (no warning for a
+  value ending in .15). Keys documented in C (`inside`, `outside`, `ambient`, `noct`, `air_temperature`) refuse a bare
+  number of 200 or more. Every temperature takes `[25, "C"]`, `"K"`, `"F"`;
+- fractions (D142): `[5, "%"]` and `"5 %"` are 0.05. The rates of `finance`, `grade` and the slip `s` refuse a bare number
+  that would be a percentage (from 1, above 1, above 2);
 - a unit of the wrong type (`"E": [210, "mm"]`), an unexpected key, a non-finite number or
   a value outside the domain give `INVALID_ARGUMENT` with the reason. Pure numbers (`nu`, `K`,
   `epsilon`) do not accept units.

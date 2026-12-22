@@ -21,7 +21,7 @@ from typing import Any
 
 from ..envelope import Ctx
 from ..errors import ToolError
-from .eng_base import choice, fmt_sig, from_text, integer, need, only, op, qty
+from .eng_base import celsius, choice, fmt_sig, from_text, integer, need, only, op, qty
 
 SECTIONS = (
     1.5,
@@ -271,7 +271,7 @@ def _overload(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     ib, inn = need(p, "design_current", "current"), need(p, "rated_current", "current")
     iz_tab = need(p, "tabulated_iz", "current")
     ins = choice(p, "insulation", ("pvc", "xlpe"), "pvc")
-    ta = _opt(p, "ambient", None, 30.0, positive=False)
+    ta = celsius(p, "ambient", 30.0)
     tref = _opt(p, "reference_ambient", None, 30.0, positive=False)
     tmax = T_MAX[ins]
     if ta >= tmax:
@@ -405,7 +405,7 @@ def _losses(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     system = choice(p, "system", ("three_phase", "single_phase", "dc"), "three_phase")
     i, ln, sec = need(p, "current", "current"), need(p, "length", "length"), _mm2(p, "section")
     mat = choice(p, "material", ("copper", "aluminium"), "copper")
-    t = _opt(p, "temperature", None, 20.0, positive=False)
+    t = celsius(p, "temperature", 20.0)
     r = RHO20[mat] * (1 + ALPHA[mat] * (t - 20)) * ln / sec
     n = 3 if system == "three_phase" else 2
     loss = n * i * i * r

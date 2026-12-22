@@ -9,7 +9,7 @@ abstract: >-
   chemistry operations, behind an AST sandbox.
 authors:
   - name: "oce-projects"
-version: "0.23.0"
+version: "0.24.0"
 date-released: "2026-12-22"
 license: Apache-2.0
 repository-code: "https://github.com/oce-projects/oce-math-mcp"

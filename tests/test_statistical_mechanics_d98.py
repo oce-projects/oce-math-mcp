@@ -112,7 +112,7 @@ def _mj_mean_gamma(theta: float) -> Any:
 
 @pytest.mark.parametrize("temp", [1e5, 1e8, 5.93e9, 1e12])
 def test_maxwell_juttner_mean_energy(temp: float) -> None:
-    out = run({"mode": "maxwell_juttner", "T": temp, "m": M_E})
+    out = run({"mode": "maxwell_juttner", "T": [temp, "K"], "m": M_E})
     theta = K * temp / (M_E * C * C)
     assert rel(out["theta"], theta) < 1e-14
     assert out["E_kin_classical"] == pytest.approx(1.5 * K * temp, rel=1e-14, abs=0)
@@ -128,23 +128,23 @@ def test_maxwell_juttner_mean_energy(temp: float) -> None:
 def test_maxwell_juttner_densities_are_normalised() -> None:
     temp, m = 3e9, M_E
     mc = m * C
-    out0 = run({"mode": "maxwell_juttner", "T": temp, "m": m})
+    out0 = run({"mode": "maxwell_juttner", "T": [temp, "K"], "m": m})
     theta = out0["theta"]
 
     def f_p(p):
-        return run({"mode": "maxwell_juttner", "T": temp, "m": m, "p": float(p) * mc})[
+        return run({"mode": "maxwell_juttner", "T": [temp, "K"], "m": m, "p": float(p) * mc})[
             "pdf_p_magnitude"
         ]
 
     # integral of the momentum-magnitude density over p (in units of m c) = 1
     total = _quad(lambda x: f_p(x) * mc, [0, theta, 10 * theta, 60 * theta])
     assert abs(total - 1) < 1e-9
-    one = run({"mode": "maxwell_juttner", "T": temp, "m": m, "p": 0.7 * mc})
+    one = run({"mode": "maxwell_juttner", "T": [temp, "K"], "m": m, "p": 0.7 * mc})
     assert one["gamma_p"] == pytest.approx(math.sqrt(1 + 0.7**2), rel=1e-14, abs=0)
     assert one["pdf_p_magnitude"] == pytest.approx(
         4 * math.pi * (0.7 * mc) ** 2 * one["pdf_p"], rel=1e-14, abs=0
     )
-    g = run({"mode": "maxwell_juttner", "T": temp, "m": m, "gamma": 1.5})["pdf_gamma"]
+    g = run({"mode": "maxwell_juttner", "T": [temp, "K"], "m": m, "gamma": 1.5})["pdf_gamma"]
     with mpmath.workdps(40):
         th = mpmath.mpf(theta)
         want = (
@@ -158,7 +158,7 @@ def test_maxwell_juttner_densities_are_normalised() -> None:
 
 def test_maxwell_juttner_cold_gas_no_overflow() -> None:
     # theta = 1.7e-8: K2(1 / theta) underflows in plain floats
-    out = run({"mode": "maxwell_juttner", "T": 1e2, "m": M_E, "p": 1e-26})
+    out = run({"mode": "maxwell_juttner", "T": [1e2, "K"], "m": M_E, "p": 1e-26})
     assert out["E_kin_mean"] == pytest.approx(1.5 * K * 1e2, rel=1e-6, abs=0)
     # <gamma> - 1 = 2.5e-8: at 80 digits the Bessel ratio keeps all the digits the code must keep
     theta = K * 1e2 / (M_E * C * C)
@@ -168,10 +168,10 @@ def test_maxwell_juttner_cold_gas_no_overflow() -> None:
         want = (g - 1) * M_E * C * C
     assert rel(out["E_kin_mean"], float(want)) < 1e-12
     with pytest.raises(ToolError):
-        run({"mode": "maxwell_juttner", "T": 1e2, "m": M_E, "p": -1e-25})
+        run({"mode": "maxwell_juttner", "T": [1e2, "K"], "m": M_E, "p": -1e-25})
     assert out["pdf_p"] > 0
     with pytest.raises(ToolError):
-        run({"mode": "maxwell_juttner", "T": 1e2, "m": M_E, "gamma": 0.9})
+        run({"mode": "maxwell_juttner", "T": [1e2, "K"], "m": M_E, "gamma": 0.9})
 
 
 def test_partition_functions_argon_sackur_tetrode_and_nist() -> None:
@@ -179,7 +179,13 @@ def test_partition_functions_argon_sackur_tetrode_and_nist() -> None:
     temp, p0 = 298.15, 1e5
     volume = N_A * K * temp / p0
     out = run(
-        {"mode": "partition_functions", "T": temp, "M_molar": 0.039948, "V": volume, "n_mol": 1}
+        {
+            "mode": "partition_functions",
+            "T": [temp, "K"],
+            "M_molar": 0.039948,
+            "V": volume,
+            "n_mol": 1,
+        }
     )
     m = 0.039948 / N_A
     lam = H / math.sqrt(2 * math.pi * m * K * temp)
@@ -199,7 +205,14 @@ def test_partition_functions_vibration_and_rotation_against_sums() -> None:
     inertia = HBAR**2 / (2 * K * 2.875)
     temp = 1000.0
     out = run(
-        {"mode": "partition_functions", "T": temp, "nu": nu, "I": inertia, "sigma": 2, "N": 1e20}
+        {
+            "mode": "partition_functions",
+            "T": [temp, "K"],
+            "nu": nu,
+            "I": inertia,
+            "sigma": 2,
+            "N": 1e20,
+        }
     )
     assert out["theta_vib"] == pytest.approx(3394, rel=3e-3, abs=0)
     assert out["theta_rot"] == pytest.approx(2.875, rel=1e-12, abs=0)
@@ -239,16 +252,18 @@ def test_partition_functions_vibration_and_rotation_against_sums() -> None:
         cv = mpmath.diff(u_tot, temp)
     assert rel(out["C_V"], float(cv)) < 1e-10
     # omega = 2 pi nu gives the same vibration
-    same = run({"mode": "partition_functions", "T": temp, "omega": 2 * math.pi * nu, "N": 1e20})
+    same = run(
+        {"mode": "partition_functions", "T": [temp, "K"], "omega": 2 * math.pi * nu, "N": 1e20}
+    )
     assert same["Z_v"] == pytest.approx(out["Z_v"], rel=1e-13, abs=0)
     assert out["Z"] == pytest.approx(out["Z_v"] * out["Z_r"], rel=1e-14, abs=0)
     # cold rotation: warning that the classical formula fails
     ctx = Ctx()
-    params = {"mode": "partition_functions", "T": 5.0, "I": inertia, "sigma": 2}
+    params = {"mode": "partition_functions", "T": [5.0, "K"], "I": inertia, "sigma": 2}
     eng_calc.handle({"operation": "statistical_mechanics", "params": params}, ctx)
     assert any("theta_rot" in w for w in ctx.warnings)
     ctx = Ctx()
-    params["T"] = 300.0
+    params["T"] = [300.0, "K"]
     eng_calc.handle({"operation": "statistical_mechanics", "params": params}, ctx)
     assert not ctx.warnings
 

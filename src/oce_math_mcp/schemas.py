@@ -89,7 +89,29 @@ def _coerce(value: Any, expected: str | list[str]) -> Any:
     kinds = expected if isinstance(expected, list) else [expected]
     if "integer" in kinds and isinstance(value, float) and value.is_integer():
         return int(value)
+    if isinstance(value, str) and "string" not in kinds:
+        return _from_words(value.strip(), kinds)
+    if "object" in kinds and isinstance(value, list) and len(value) == 1 and "array" not in kinds:
+        return value[0]  # D142: params written as [{...}]
     return value
+
+
+def _from_words(text: str, kinds: list[str]) -> Any:
+    """D142: a value that some engines send as text: "True", "30", "[1, oo]", "x", '{"a": 1}'."""
+    if "boolean" in kinds and text.lower() in ("true", "false"):
+        return text.lower() == "true"
+    if text[:1] in ("[", "{") or "integer" in kinds or "number" in kinds:
+        try:
+            found = json.loads(text, parse_constant=str)
+        except ValueError:
+            found = text
+        if _type_ok(found, kinds):
+            return found
+    if "array" in kinds and text and "{" not in text:
+        inner = text[1:-1] if text[0] == "[" and text[-1] == "]" else text
+        if not any(c in inner for c in "[]()=;"):  # one reading only: a flat list
+            return [part.strip().strip("\"'") for part in inner.split(",")]
+    return text
 
 
 def validate(name: str, args: Any) -> dict[str, Any]:

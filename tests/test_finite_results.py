@@ -14,7 +14,7 @@ from tests.conftest import call
 
 CASES = [
     ("electric_machine", {"mode": "dc_motor", "V_m": 1e300, "R_m": 2.701, "k": 2.192}),
-    ("electric_machine", {"mode": "induction_motor", "f": 1e300, "poles": 10, "s": 1e9}),
+    ("electric_machine", {"mode": "induction_motor", "f": 1e308, "poles": 2, "s": 2.0}),
     ("electric_machine", {"mode": "synchronous_machine", "V": 1e300, "E": 1e300, "X_s": 2.0}),
     ("electronics", {"mode": "led_resistor", "V_s": 2.493, "V_f": 1.385, "I": 1e300}),
     ("friction", {"mode": "leadscrew", "F": 6.298, "d_m": 1e300, "l": 1.018, "mu": 4.905}),

@@ -23,7 +23,7 @@ from typing import Any
 
 from ..envelope import Ctx
 from ..errors import ToolError
-from .eng_base import choice, fmt_sig, need, only, op, qty
+from .eng_base import celsius, choice, fmt_sig, need, only, op, qty, within
 
 DELTA0 = 2.0e-10  # kg/(m s Pa), water vapour permeability of still air (ISO 13788)
 RHO_C2_AIR = 1.204 * 343.2**2  # Pa, rho c^2 of air at 20 C
@@ -43,7 +43,7 @@ def _opt(
 def _c(p: dict[str, Any]) -> float:
     if p.get("speed_of_sound") is not None:
         return need(p, "speed_of_sound", "velocity")
-    t = _opt(p, "air_temperature", None, 20.0, positive=False)
+    t = celsius(p, "air_temperature", 20.0)
     return 331.3 * math.sqrt(1 + t / 273.15)
 
 
@@ -132,7 +132,7 @@ def _insulation(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     if p.get("thickness") is not None:
         h = need(p, "thickness", "length")
         e = need(p, "youngs_modulus", "pressure")
-        nu = _opt(p, "poisson", None, 0.2, positive=False)
+        nu = within(p, "poisson", -1, 0.5, 0.2)
         rho = need(p, "density", "density")
         b = e * h**3 / (12 * (1 - nu * nu))
         out |= {
@@ -370,7 +370,7 @@ def _u(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     u = 1 / rt
     out: dict[str, Any] = {"layer_r": rs, "r_total": rt, "u": u}
     if p.get("inside") is not None:
-        ti, te = need(p, "inside", None, positive=False), need(p, "outside", None, positive=False)
+        ti, te = celsius(p, "inside"), celsius(p, "outside")
         q = u * (ti - te)
         temps = [ti - q * rsi]
         for r in rs:
@@ -404,7 +404,7 @@ def _glaser(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     rows = _pairs(p, "layers", '{"layers": [[0.015, 0.7, 10], [0.3, 0.25, 8], [0.1, 0.035, 1]]}')
     if any(len(r) != 3 or r[0] <= 0 or r[1] <= 0 or r[2] <= 0 for r in rows):
         raise _bad("params.layers: rows [thickness m, lambda W/(m K), mu], from inside to outside.")
-    ti, te = need(p, "inside", None, positive=False), need(p, "outside", None, positive=False)
+    ti, te = celsius(p, "inside"), celsius(p, "outside")
     phi_i, phi_e = _opt(p, "inside_rh", None, 0.5), _opt(p, "outside_rh", None, 0.8)
     if not (phi_i <= 1 and phi_e <= 1):
         raise _bad("Relative humidities as fractions 0 to 1.")
@@ -494,7 +494,7 @@ def _heat_load(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     hv = 0.34 * n * v
     out: dict[str, Any] = {"h_transmission": ht, "h_ventilation": hv, "h_total": ht + hv}
     if p.get("inside") is not None:
-        dt = need(p, "inside", None, positive=False) - need(p, "outside", None, positive=False)
+        dt = celsius(p, "inside") - celsius(p, "outside")
         out["design_load"] = (ht + hv) * dt
     if p.get("degree_days") is not None:
         out["annual_energy_kwh"] = 24 * need(p, "degree_days", None) * (ht + hv) / 1000

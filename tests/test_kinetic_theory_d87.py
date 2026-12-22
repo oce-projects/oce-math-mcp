@@ -58,7 +58,7 @@ def test_speeds_are_the_moments_of_the_distribution() -> None:
         rms = mp.sqrt(mp.quad(lambda v, f=f: v**2 * f(v), [0, mp.inf]))
         mode = mp.findroot(lambda v, f=f: mp.diff(f, v), 1.1 * mp.sqrt(2 * K_B * t / m))
         rel_mean = mp.quad(lambda v, g=_speed_pdf(m / 2, t): v * g(v), [0, mp.inf])
-        res = kt(mode="speeds", T=t, M_molar=molar, dof=5)
+        res = kt(mode="speeds", T=[t, "K"], M_molar=molar, dof=5)
         assert close(res["v_mean"], mean) and close(res["v_rms"], rms)
         assert close(res["v_p"], mode, 1e-10) and close(res["v_rel"], rel_mean)
         assert close(res["m"], m) and close(res["E_k"], m * rms**2 / 2)

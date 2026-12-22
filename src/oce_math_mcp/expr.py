@@ -27,6 +27,8 @@ CONSTANTS: dict[str, Any] = {
     "I": sp.I,
     "oo": sp.oo,
     "inf": sp.oo,
+    "infinity": sp.oo,  # D142
+    "Infinity": sp.oo,
     "tau": 2 * sp.pi,
     "GoldenRatio": sp.GoldenRatio,
     "phi": sp.GoldenRatio,

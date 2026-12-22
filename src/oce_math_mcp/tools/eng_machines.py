@@ -162,6 +162,12 @@ def _induction(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     n_s, w_s, _ = _sync_speed(p)
     if one_of(p, ("s", "n_rpm"), "the operating point (slip or speed)") == "s":
         s = need(p, "s", None, positive=False)
+        if abs(s) > 2:  # D142: 4 was a slip of 400 %
+            raise ToolError(
+                "INVALID_ARGUMENT",
+                f'params.s is a fraction: write {s / 100:g} or [{s:g}, "%"].',
+                f'{{"s": [{s:g}, "%"]}}',
+            )
     else:
         s = (n_s - need(p, "n_rpm", None, positive=False)) / n_s
     if s == 0:

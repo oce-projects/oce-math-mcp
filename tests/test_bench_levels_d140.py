@@ -464,6 +464,8 @@ def test_small_numbers_are_asked_as_decimals() -> None:
 def test_celsius_given_as_a_plain_number() -> None:
     p = {"mode": "wall", "layers": [[0.02, 0.8]], "A": 1, "T1": 18, "T2": -2}
     err = call("eng_calc", operation="heat_transfer", params=p)["error"]
+    assert '[18, "C"]' in err["message"]  # D142: T1 is refused before T2
+    err = call("eng_calc", operation="heat_transfer", params=p | {"T1": [18, "C"]})["error"]
     assert '[-2, "C"]' in err["message"]
 
 

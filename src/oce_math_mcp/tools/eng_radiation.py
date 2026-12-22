@@ -29,7 +29,7 @@ from scipy.special import jn_zeros, lambertw
 
 from ..envelope import Ctx
 from ..errors import ToolError
-from .eng_base import choice, fmt_sig, need, only, op, qty
+from .eng_base import choice, fmt_sig, need, only, op, qty, within
 
 N_A = 6.02214076e23  # 1/mol
 EV = 1.602176634e-19  # J
@@ -80,8 +80,8 @@ def _crit(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     else:
         kinf = (
             need(p, "eta", None)
-            * need(p, "thermal_utilisation", None)
-            * need(p, "resonance_escape", None)
+            * within(p, "thermal_utilisation", 0, 1)
+            * within(p, "resonance_escape", 0, 1)
             * _opt(p, "fast_fission", None, 1.0)
         )
     out: dict[str, Any] = {"k_infinity": kinf}
@@ -535,7 +535,7 @@ def _counting(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         out |= {"net_rate": net, "net_rate_sd": sd, "relative_sd": sd / abs(net) if net else math.inf,
                 "critical_level": 2.33 * math.sqrt(bt), "detection_limit": 2.71 + 4.65 * math.sqrt(bt)}  # fmt: skip
         if p.get("efficiency") is not None:
-            eff = need(p, "efficiency", None) * _opt(p, "yield", None, 1.0)
+            eff = within(p, "efficiency", 0, 1) * _opt(p, "yield", None, 1.0)
             out |= {"activity": net / eff, "mda": (2.71 + 4.65 * math.sqrt(bt)) / (tg * eff)}
     if p.get("measured_rate") is not None:
         m, tau = need(p, "measured_rate", "count_rate"), need(p, "dead_time", "time")
