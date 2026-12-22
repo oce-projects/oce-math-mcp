@@ -76,6 +76,11 @@ LEVELS: tuple[Level, ...] = (
         "electrical installations: voltage drop, short circuit, power-factor correction, protection, earthing, lighting",
         ("electrical_installations",),
     ),
+    Level(
+        27,
+        "acoustics and building physics: reverberation, sound insulation, noise, room modes, U-value, Glaser",
+        ("acoustics_building",),
+    ),
 )
 
 _BY_NUMBER = {lv.number: lv for lv in LEVELS}

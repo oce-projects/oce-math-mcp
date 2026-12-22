@@ -2,6 +2,22 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.18.0 - 2026-12-22
+
+- Acoustics and building physics (D136, spec 5.14.0, level 27): drawer `acoustics_building` with
+  8 new operations of `eng_calc`. `reverberation_time` (Sabine, Eyring, air absorption, room
+  constant, critical distance, level at a distance); `sound_insulation` (mass law, double-wall
+  resonance, coincidence frequency, composite R, level difference and D_nT); `noise_levels`
+  (A-weighting of IEC 61672-1 on exact octave centres, L_eq and L_EX,8h, free field point and line
+  sources, Maekawa barrier); `room_modes` (all modes of a rectangular room with their type, the
+  Schroeder frequency); `resonant_absorber` (Helmholtz, panel, perforated); `u_value` (ISO 6946
+  with the interface temperatures); `glaser_condensation` (ISO 13788, the vapour line as a lower
+  convex hull, condensation planes and rates); `building_heat_load` (transmission, thermal bridges,
+  ventilation, degree days). New module `tools/eng_building.py` and `tests/test_building_d136.py`:
+  the normal-incidence mass law, the bending-wave speed at coincidence, the table of IEC 61672-1,
+  I = W / (4 pi r^2), a mode enumeration and Weyl's count, finite-difference conduction, the
+  saturation pressures of ISO 13788 and hand-built Glaser lines. Mutation test: 35 of 35 caught.
+
 ## 0.17.0 - 2026-12-22
 
 - Low-voltage electrical installations (D135, spec 5.13.0, level 26): drawer

@@ -1,9 +1,9 @@
 """Drawers (D122): the tools that a model sees, at most 12 operations each.
 
 The 10 computation tools of the contract (`tools.json`) stay as they are. The 4 largest ones
-(`eng_calc` 163 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
+(`eng_calc` 171 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
 drawers by subject: a drawer holds some operations of its parent tool and only the fields that
-these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 39 tools
+these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 40 tools
 (28 in D122, plus one drawer for each level added since D124)
 instead of 10, but no tool has more than 12 operations: the
 rule comes from an earlier assistant of the maintainer, where 167 flat tools made the local model
@@ -805,6 +805,35 @@ DRAWERS: tuple[Drawer, ...] = (
             "disconnection_tn",
             "cable_losses",
             "lighting_lumen",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "acoustics_building",
+        "eng_calc",
+        "Room and building acoustics and building physics (D136). Put the inputs in params, SI or "
+        '[value, "unit"]; levels in dB, temperatures in C. reverberation_time: volume, surfaces '
+        "[[area, alpha], ...], air_absorption, sound_power_level with distance and directivity. "
+        "sound_insulation: surface_mass with frequency (mass law) or mass_2 and cavity (double "
+        "wall), thickness, youngs_modulus, density (coincidence), elements [[area, R dB], ...] "
+        "with partition_area, receiving_volume, receiving_t. noise_levels: mode a_weighting "
+        "(band_levels, bands), leq (segments [[dB, hours], ...]), free_field (sound_power_level, "
+        "distance, source point, point_on_ground or line), barrier (path_difference, frequency). "
+        "room_modes: length, width, height, max_frequency, reverberation. resonant_absorber: kind "
+        "helmholtz (neck_radius, neck_length, cavity_volume), panel (panel_mass, air_gap) or "
+        "perforated. u_value: layers [[thickness m, lambda], ...], heat_flow, inside, outside, "
+        "area. glaser_condensation: layers [[thickness, lambda, mu], ...] inside to outside, "
+        "inside, outside, inside_rh, outside_rh. building_heat_load: elements [[area, U], ...], "
+        "bridges [[length, psi], ...], air_changes, volume, inside, outside, degree_days.",
+        (
+            "reverberation_time",
+            "sound_insulation",
+            "noise_levels",
+            "room_modes",
+            "resonant_absorber",
+            "u_value",
+            "glaser_condensation",
+            "building_heat_load",
         ),
         fields=("params",),
     ),

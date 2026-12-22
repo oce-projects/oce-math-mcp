@@ -5,7 +5,7 @@
 
 ## Badges
 
-![Version](https://img.shields.io/badge/version-0.17.0-blue)
+![Version](https://img.shields.io/badge/version-0.18.0-blue)
 ![Python](https://img.shields.io/badge/python-3.12%2B-blue)
 ![Platform](https://img.shields.io/badge/platform-windows%20%7C%20linux-lightgrey)
 ![License](https://img.shields.io/badge/license-Apache--2.0-green)
@@ -20,11 +20,11 @@ Any AI with MCP access can use it, local or in the cloud: assistants such as Cla
 OpenAI Codex and Gemini CLI, and local models run through an MCP client. A model without an MCP client
 can use the same tools as function definitions (step 4).
 
-**Status: version 0.17.0.** All 39 tools answer: the 10 computation tools, the 4
-largest split into drawers of at most 12 operations (decision D122), grouped into 26 numbered levels
+**Status: version 0.18.0.** All 40 tools answer: the 10 computation tools, the 4
+largest split into drawers of at most 12 operations (decision D122), grouped into 27 numbered levels
 that a client can list one by one (decision D123); level 16 is robotics (decision D124), level 17 is
-CNC (decision D125), level 18 is control systems, signals and PLC timing (decision D127), level 19 is statistics (decision D128), level 20 is optimization (decision D129), level 21 is finance (decision D130), level 22 is vehicles and energy (decision D131), level 23 is information and codes (decision D132), level 24 is cryptography for study, not for real keys (decision D133), level 25 is 3D-printer motion (decision D134), level 26 is electrical installations (decision D135); level 10 has 2D and
-3D frames (decision D126). The contract defines 294 operations and all 294 are implemented (for `eng_calc` a test compares the contract with the code).
+CNC (decision D125), level 18 is control systems, signals and PLC timing (decision D127), level 19 is statistics (decision D128), level 20 is optimization (decision D129), level 21 is finance (decision D130), level 22 is vehicles and energy (decision D131), level 23 is information and codes (decision D132), level 24 is cryptography for study, not for real keys (decision D133), level 25 is 3D-printer motion (decision D134), level 26 is electrical installations (decision D135), level 27 is acoustics and building physics (decision D136); level 10 has 2D and
+3D frames (decision D126). The contract defines 302 operations and all 302 are implemented (for `eng_calc` a test compares the contract with the code).
 
 ## Why
 
@@ -35,7 +35,7 @@ training dataset that teaches a model to use the tools.
 
 ## Tools
 
-The server lists **39 tools**: the 10 computation tools, with the 4 largest split into drawers by
+The server lists **40 tools**: the 10 computation tools, with the 4 largest split into drawers by
 subject (decision D122). No tool has more than 12 operations, and a drawer shows only the fields
 that its operations use, so a model reads a short menu and does not invent names. An operation
 asked of the wrong drawer gets the name of the right one. `OCE_MATH_TOOLSET=classic` lists the 10
@@ -119,13 +119,14 @@ and `OCE_MATH_LEVELS` lists only the chosen ones:
 | 24 | cryptography for study (not for real keys): RSA, DH, ElGamal, elliptic curves, classical ciphers, hashes | `cryptography_study` |
 | 25 | 3D-printer motion: steps/mm, trapezoids, junction deviation, input shaping, linear advance, delta, CoreXY, flow | `printer_motion` |
 | 26 | electrical installations: voltage drop, short circuit, power-factor correction, protection, earthing, lighting | `electrical_installations` |
+| 27 | acoustics and building physics: reverberation, sound insulation, noise, room modes, U-value, Glaser | `acoustics_building` |
 
 - A list: `OCE_MATH_LEVELS=1,9`. A range, both ends included: `1-7`. Both: `1,3-5,9`.
 - A drawer outside the chosen levels is not listed, but it can still be called.
 - A wrong value stops the server at start with a message that gives the valid levels.
 - The numbers never change once released: new levels are added at the end.
 
-Level 1 lists 2 tools in 2,323 characters of schema; all 39 drawers take 70,411. The size of every
+Level 1 lists 2 tools in 2,323 characters of schema; all 40 drawers take 73,258. The size of every
 level is in the spec (`docs/spec/SPEC_OCE_MATH_MCP_V3.md`, section "Levels").
 
 Levels 1-17 stay below 64,434 characters (OpenAI functions, compact JSON): the size of the tools of
@@ -195,19 +196,19 @@ calls with known answers. It prints a JSON report and exits with code 0 only if 
 ```json
 {
   "ok": true,
-  "server_version": "0.17.0",
+  "server_version": "0.18.0",
   "python": "3.12.13",
-  "tools": 39,
+  "tools": 40,
   "checks": [
     {
       "name": "initialize",
       "ok": true,
-      "detail": "oce-math-mcp 0.17.0"
+      "detail": "oce-math-mcp 0.18.0"
     },
     {
       "name": "tools/list",
       "ok": true,
-      "detail": "39 tools"
+      "detail": "40 tools"
     },
     {
       "name": "math_eval",
@@ -221,7 +222,7 @@ calls with known answers. It prints a JSON report and exits with code 0 only if 
     }
   ],
   "lean": "not installed (optional: --install-lean)",
-  "seconds": 3.0
+  "seconds": 2.99
 }
 ```
 
@@ -296,7 +297,7 @@ Only `lean_check` needs it. See [Lean 4 and Mathlib](#lean-4-and-mathlib).
 ### Platform
 
 Tested on Windows 10 with Python 3.12.13 and 3.13.13, and on Ubuntu 22.04 (x86_64) with Python
-3.12.13 (version 0.17.0, 2026-12-22): `--self-check` passes and the test suite gives 2,115
+3.12.13 (version 0.18.0, 2026-12-22): `--self-check` passes and the test suite gives 2,139
 passed and 8 skipped (Lean and `pyarrow` not installed). On Linux the memory
 limit of the computing process is `RLIMIT_AS`: `/proc/<pid>/limits` of a worker shows 1,073,741,824
 bytes for `memory_mb = 1024`, and a 12.8 GB array is refused. Not tested: Lean on Linux, and macOS.
@@ -350,7 +351,7 @@ The HTTP transport has no authentication. Keep the default host `127.0.0.1`; do 
 | Environment variable | Effect |
 |---|---|
 | `OCE_MATH_POOL_SIZE` | number of computing processes |
-| `OCE_MATH_TOOLSET` | `drawers` (default): list the 39 drawers; `classic`: list the 10 computation tools (decision D122) |
+| `OCE_MATH_TOOLSET` | `drawers` (default): list the 40 drawers; `classic`: list the 10 computation tools (decision D122) |
 | `OCE_MATH_LEVELS` | levels of drawers to list: `1,9`, `1-7` or `1,3-5,9`; `0` or unset: every level (decision D123) |
 | `OCE_MATH_ELAN_HOME` | elan folder (default `.lean-tools/elan` in the repo) |
 | `OCE_MATH_LEAN_PROJECT` | Lean project with Mathlib (default `lean/` in the repo) |
@@ -444,7 +445,7 @@ one scans the repo for personal data before publication.
 
 ## Documents
 
-- `docs/spec/SPEC_OCE_MATH_MCP_V3.md`: contract of the 10 tools and table of the 39 drawers
+- `docs/spec/SPEC_OCE_MATH_MCP_V3.md`: contract of the 10 tools and table of the 40 drawers
 - `docs/DECISIONS.md`: decision log (the D numbers quoted in the code)
 - `docs/BENCHMARK.md`: measured times
 - `CHANGELOG.md`: version history

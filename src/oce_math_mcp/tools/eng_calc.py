@@ -24,6 +24,7 @@ eng_info: information theory, codes and radio links, D132;
 eng_crypto: cryptography for study, D133;
 eng_printer: motion of 3D printers and CNC firmware, D134;
 eng_install: low-voltage electrical installations, D135;
+eng_building: room and building acoustics, building physics, D136;
 eng_torsion: torsion of non-circular sections, D60;
 eng_optics: geometric and wave optics, D64;
 eng_electronics: practical electronics, D65;
@@ -52,6 +53,7 @@ from __future__ import annotations
 from . import (
     eng_balance,
     eng_beams,
+    eng_building,
     eng_cable,
     eng_chem,
     eng_control,
@@ -109,6 +111,7 @@ __all__ = [
     "OPS",
     "eng_balance",
     "eng_beams",
+    "eng_building",
     "eng_cable",
     "eng_chem",
     "eng_control",
