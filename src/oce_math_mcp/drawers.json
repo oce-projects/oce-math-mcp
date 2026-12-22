@@ -1646,5 +1646,35 @@
         "params"
       ]
     }
+  },
+  {
+    "name": "statistics",
+    "description": "Statistical inference (D128). Put the inputs in params; data are lists of numbers. hypothesis_test: kind z_mean, t_one_sample, t_two_sample, t_paired, proportion, two_proportions, variance, two_variances, mann_whitney or wilcoxon; data x, y or summaries mean, sd, n (mean1, sd1, n1, ...); mu0, sigma, delta0, p0, sigma0, equal_var, alternative two-sided, less or greater, alpha. confidence_interval: kind mean, proportion (method wilson, wald, clopper_pearson), variance, mean_difference; confidence. regression: x (list or rows of predictors), y, x0, intercept, confidence. anova: groups, tukey, alpha. chi_square: table (independence, yates) or observed with expected or probabilities. sample_size: kind mean, proportion (margin, population), two_means (sigma, delta), two_proportions (p1, p2); power, alpha, alternative. bayes_conjugate: kind beta_binomial, normal_known_variance, gamma_poisson, diagnostic_test (sensitivity, specificity, prevalence). correlation: x, y, method pearson, spearman or kendall. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Results are in SI units, with the formula used. Keys of params by operation: hypothesis_test: alpha, alternative, delta0, equal_var, kind, mean, mean1, mean2, mu0, n, n1, n2, p0, sd, sd1, sd2, sigma, sigma0, successes, successes1, successes2, x, y; confidence_interval: confidence, equal_var, kind, mean, mean1, mean2, method, n, n1, n2, sd, sd1, sd2, sigma, successes, x, y; regression: confidence, intercept, x, x0, y; anova: alpha, groups, tukey; chi_square: alpha, expected, observed, probabilities, table, yates; sample_size: alpha, alternative, confidence, delta, kind, margin, p, p1, p2, population, power, sigma; bayes_conjugate: a, b, counts, credible, exposure, kind, mean, mu0, n, prevalence, sensitivity, sigma, specificity, successes, tau0, total, x; correlation: alternative, confidence, method, x, y.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "hypothesis_test",
+            "confidence_interval",
+            "regression",
+            "anova",
+            "chi_square",
+            "sample_size",
+            "bayes_conjugate",
+            "correlation"
+          ]
+        },
+        "params": {
+          "type": "object",
+          "description": "Inputs of the operation: a number in the SI unit, or [value, \"unit\"]. The keys of every operation are in the tool description."
+        }
+      },
+      "required": [
+        "operation",
+        "params"
+      ]
+    }
   }
 ]

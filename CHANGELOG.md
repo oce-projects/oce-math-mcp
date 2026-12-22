@@ -2,6 +2,22 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.10.0 - 2026-12-22
+
+- Statistics (D128, spec 5.6.0, level 19): drawer `statistics` with 8 new operations of `eng_calc`.
+  `hypothesis_test` (z, one-sample, two-sample pooled and Welch, paired t, one and two proportions with
+  the exact binomial p-value, variance, two variances, Mann-Whitney, Wilcoxon signed-rank; raw data or
+  summary statistics); `confidence_interval` (mean, proportion by Wilson, Wald or Clopper-Pearson,
+  variance, difference of means); `regression` (simple and multiple least squares, standard errors,
+  t and p values, R^2, F, mean and prediction intervals); `anova` (one-way with eta squared and
+  Tukey-Kramer); `chi_square` (independence with Yates and Cramer's V, goodness of fit);
+  `sample_size` (mean, proportion with finite population, two means and two proportions with power);
+  `bayes_conjugate` (beta-binomial, normal with known variance, gamma-Poisson, diagnostic tests);
+  `correlation` (Pearson with the Fisher interval, Spearman, Kendall). New module
+  `tools/eng_inference.py` and `tests/test_statistics_d128.py`: expected values from scipy.stats on
+  raw data, exact permutation distributions, Monte Carlo coverage and power, and grid integration of
+  the posteriors. Mutation test: 39 of 39 caught.
+
 ## 0.9.0 - 2026-12-22
 
 - Control systems, signals and PLC timing (D127, spec 5.5.0, level 18): drawer `control_signals` with 9

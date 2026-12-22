@@ -1,10 +1,10 @@
 """Drawers (D122): the tools that a model sees, at most 12 operations each.
 
 The 10 computation tools of the contract (`tools.json`) stay as they are. The 4 largest ones
-(`eng_calc` 89 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 24) are split into
+(`eng_calc` 107 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
 drawers by subject: a drawer holds some operations of its parent tool and only the fields that
-these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 31 tools
-(28 in D122, plus `robotics` in D124, `cnc` in D125 and `control_signals` in D127)
+these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 32 tools
+(28 in D122, plus `robotics` in D124, `cnc` in D125, `control_signals` in D127 and `statistics` in D128)
 instead of 10, but no tool has more than 12 operations: the
 rule comes from an earlier assistant of the maintainer, where 167 flat tools made the local model
 invent tool names and 14 drawers took the right choice from 52% to 100%.
@@ -593,6 +593,34 @@ DRAWERS: tuple[Drawer, ...] = (
             "reaction_kinetics",
             "electrochemistry",
             "electronegativity",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "statistics",
+        "eng_calc",
+        "Statistical inference (D128). Put the inputs in params; data are lists of numbers. "
+        "hypothesis_test: kind z_mean, t_one_sample, t_two_sample, t_paired, proportion, "
+        "two_proportions, variance, two_variances, mann_whitney or wilcoxon; data x, y or "
+        "summaries mean, sd, n (mean1, sd1, n1, ...); mu0, sigma, delta0, p0, sigma0, equal_var, "
+        "alternative two-sided, less or greater, alpha. confidence_interval: kind mean, "
+        "proportion (method wilson, wald, clopper_pearson), variance, mean_difference; "
+        "confidence. regression: x (list or rows of predictors), y, x0, intercept, confidence. "
+        "anova: groups, tukey, alpha. chi_square: table (independence, yates) or observed with "
+        "expected or probabilities. sample_size: kind mean, proportion (margin, population), "
+        "two_means (sigma, delta), two_proportions (p1, p2); power, alpha, alternative. "
+        "bayes_conjugate: kind beta_binomial, normal_known_variance, gamma_poisson, "
+        "diagnostic_test (sensitivity, specificity, prevalence). correlation: x, y, method "
+        "pearson, spearman or kendall.",
+        (
+            "hypothesis_test",
+            "confidence_interval",
+            "regression",
+            "anova",
+            "chi_square",
+            "sample_size",
+            "bayes_conjugate",
+            "correlation",
         ),
         fields=("params",),
     ),

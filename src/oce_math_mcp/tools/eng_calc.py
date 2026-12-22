@@ -16,6 +16,7 @@ eng_cable: catenary and plain bearings, D58;
 eng_truss: trusses, D59;
 eng_frame: 2D and 3D rigid-jointed frames, D126;
 eng_control: control systems, signals and PLC timing, D127;
+eng_inference: statistical inference, D128;
 eng_torsion: torsion of non-circular sections, D60;
 eng_optics: geometric and wave optics, D64;
 eng_electronics: practical electronics, D65;
@@ -59,6 +60,7 @@ from . import (
     eng_holes,
     eng_hx,
     eng_hydro,
+    eng_inference,
     eng_kinetic,
     eng_linkage,
     eng_losses,
@@ -108,6 +110,7 @@ __all__ = [
     "eng_holes",
     "eng_hx",
     "eng_hydro",
+    "eng_inference",
     "eng_kinetic",
     "eng_linkage",
     "eng_losses",

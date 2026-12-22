@@ -48,6 +48,7 @@ LEVELS: tuple[Level, ...] = (
     Level(16, "robotics: robot arms and wheeled robots", ("robotics",)),
     Level(17, "CNC: tool life, finish, arcs, offsets, threads, 5 axes", ("cnc",)),
     Level(18, "control systems, signals and PLC timing", ("control_signals",)),
+    Level(19, "statistics: tests, intervals, regression, ANOVA, Bayes", ("statistics",)),
 )
 
 _BY_NUMBER = {lv.number: lv for lv in LEVELS}
