@@ -2,6 +2,23 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.9.0 - 2026-12-22
+
+- Control systems, signals and PLC timing (D127, spec 5.5.0, level 18): drawer `control_signals` with 9
+  new operations of `eng_calc`. `tf_analysis` (poles, zeros, damping, unity feedback, step-response
+  figures, system type and error constants); `frequency_response` (magnitude, continuous phase, Nyquist
+  points, bandwidth, resonant peak); `routh_hurwitz` (exact array with the zero-first-element and
+  zero-row cases); `root_locus` (asymptotes, breakaway points, j-omega crossings, stable gain
+  intervals, closed-loop poles); `state_space` (canonical form, controllability, observability,
+  transfer function, Ackermann pole placement and observer gain); `discretize` (zero-order hold, Tustin
+  with and without prewarping, forward and backward Euler); `filter_design` (Butterworth and Chebyshev
+  type I, low and high pass, analog or digital, order from a specification); `sampling` (aliasing,
+  quantization, oversampling, anti-alias filter order); `plc_timing` (scan response times, shortest
+  pulse, analog scaling, velocity-form PID). New module `tools/eng_control.py` and
+  `tests/test_control_d127.py`: expected values from textbook closed forms, numpy roots, SymPy inverse
+  Laplace and scipy.signal. Mutation test: 40 of 40 caught. Counts updated on purpose: 31 drawers, 230
+  operations, levels 1-18.
+
 ## 0.8.0 - 2026-12-21
 
 - CNC (D125, spec 5.3.0, level 17): drawer `cnc` with 6 new operations of `geom3d_calc`, all inputs in

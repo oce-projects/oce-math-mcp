@@ -3,8 +3,9 @@
 The 10 computation tools of the contract (`tools.json`) stay as they are. The 4 largest ones
 (`eng_calc` 89 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 24) are split into
 drawers by subject: a drawer holds some operations of its parent tool and only the fields that
-these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 30 tools
-(28 in D122, plus `robotics` in D124 and `cnc` in D125) instead of 10, but no tool has more than 12 operations: the
+these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 31 tools
+(28 in D122, plus `robotics` in D124, `cnc` in D125 and `control_signals` in D127)
+instead of 10, but no tool has more than 12 operations: the
 rule comes from an earlier assistant of the maintainer, where 167 flat tools made the local model
 invent tool names and 14 drawers took the right choice from 52% to 100%.
 
@@ -296,6 +297,33 @@ DRAWERS: tuple[Drawer, ...] = (
             "robot_dynamics",
             "trajectory",
             "mobile_robot",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "control_signals",
+        "eng_calc",
+        "Control systems, signals and PLC timing (D127). Put the inputs in params; polynomials in s "
+        "are lists of coefficients from the highest power. tf_analysis: num, den, K, feedback none "
+        "or unity (poles, zeros, step figures, error constants). frequency_response: num, den, w "
+        "(rad/s) or f (Hz). routh_hurwitz: coefficients. root_locus: num, den, K (list). "
+        "state_space: num and den, or A, B, C, D; poles, observer_poles. discretize: num, den, Ts, "
+        "method zoh, tustin, tustin_prewarp (w_prewarp), forward_euler, backward_euler. "
+        "filter_design: family butterworth or chebyshev1, band lowpass or highpass, order and "
+        "f_cut, or f_pass, f_stop, rp_dB, rs_dB; fs (Hz) for a digital filter. sampling: fs, f, "
+        "bits, full_scale, bandwidth, f_pass, attenuation_dB. plc_timing: mode response "
+        "(scan_time, input_filter, output_delay), analog_scaling (raw or value, raw_min, raw_max, "
+        "eng_min, eng_max) or pid (scan_time, Kp, Ti, Td). Results in SI units.",
+        (
+            "tf_analysis",
+            "frequency_response",
+            "routh_hurwitz",
+            "root_locus",
+            "state_space",
+            "discretize",
+            "filter_design",
+            "sampling",
+            "plc_timing",
         ),
         fields=("params",),
     ),

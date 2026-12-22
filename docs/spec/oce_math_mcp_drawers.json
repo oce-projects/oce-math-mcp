@@ -1254,6 +1254,37 @@
     }
   },
   {
+    "name": "control_signals",
+    "description": "Control systems, signals and PLC timing (D127). Put the inputs in params; polynomials in s are lists of coefficients from the highest power. tf_analysis: num, den, K, feedback none or unity (poles, zeros, step figures, error constants). frequency_response: num, den, w (rad/s) or f (Hz). routh_hurwitz: coefficients. root_locus: num, den, K (list). state_space: num and den, or A, B, C, D; poles, observer_poles. discretize: num, den, Ts, method zoh, tustin, tustin_prewarp (w_prewarp), forward_euler, backward_euler. filter_design: family butterworth or chebyshev1, band lowpass or highpass, order and f_cut, or f_pass, f_stop, rp_dB, rs_dB; fs (Hz) for a digital filter. sampling: fs, f, bits, full_scale, bandwidth, f_pass, attenuation_dB. plc_timing: mode response (scan_time, input_filter, output_delay), analog_scaling (raw or value, raw_min, raw_max, eng_min, eng_max) or pid (scan_time, Kp, Ti, Td). Results in SI units. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Results are in SI units, with the formula used. Keys of params by operation: tf_analysis: K, den, feedback, num; frequency_response: den, f, num, w; routh_hurwitz: coefficients; root_locus: K, den, num; state_space: A, B, C, D, den, num, observer_poles, poles; discretize: Ts, den, method, num, w_prewarp; filter_design: band, f_cut, f_pass, f_stop, family, fs, order, rp_dB, rs_dB; sampling: attenuation_dB, bandwidth, bits, f, f_pass, fs, full_scale; plc_timing: Kp, Td, Ti, eng_max, eng_min, input_filter, mode, output_delay, raw, raw_max, raw_min, scan_time, value.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "tf_analysis",
+            "frequency_response",
+            "routh_hurwitz",
+            "root_locus",
+            "state_space",
+            "discretize",
+            "filter_design",
+            "sampling",
+            "plc_timing"
+          ]
+        },
+        "params": {
+          "type": "object",
+          "description": "Inputs of the operation: a number in the SI unit, or [value, \"unit\"]. The keys of every operation are in the tool description."
+        }
+      },
+      "required": [
+        "operation",
+        "params"
+      ]
+    }
+  },
+  {
     "name": "cnc",
     "description": "CNC machining geometry and tooling (D125). Put the inputs in params; lengths in the unit of the program (mm), angles in degrees. tool_life: mode (life: C, n, Vc; speed: C, n, T; economic: C, n, tool_change_time, tool_cost, machine_rate). surface_finish: mode (turning: f, r_nose; scallop: R and stepover or h; chip_thinning: D, ae, fz or h_target). gcode_arc: start, end, direction G2 or G3, ij or R (negative over 180 deg), tolerance. toolpath_offset: points (closed polygon), offset, side outside or inside. thread_geometry: size (M1 to M64) or d and P; tool_diameter, kind internal or external, feed_edge. five_axis: vector (tool axis), kinematics AC or BC, previous [tilt, C]. Cutting data (speeds, feeds, power) are in eng_machine_design.cnc_machining.",
     "parameters": {
