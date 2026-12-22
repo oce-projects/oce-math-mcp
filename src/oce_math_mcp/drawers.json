@@ -1946,5 +1946,35 @@
         "params"
       ]
     }
+  },
+  {
+    "name": "nuclear_radiation",
+    "description": "Reactor physics and radiation protection (D138). Put the inputs in params, SI or [value, \"unit\"] (energies [1.25, \"MeV\"], activities [1, \"GBq\"]). reactor_criticality: eta, thermal_utilisation, resonance_escape, fast_fission or k_infinity, diffusion_length, fermi_age, geometry sphere, cylinder, slab or cube, size, height, beta. reactor_kinetics: groups [[beta_i, lambda_i], ...], generation_time, reactivity or reactivity_dollars, times. decay_heat: power, operating_time, cooling_time. photon_shielding: layers [[mu 1/m, thickness m], ...], buildup none, linear or taylor with taylor [A, a1, a2], transmission (target), intensity. gamma_dose: source point, line (length, offset) or disk (radius), activity, yield, distance, energy with mu_en_rho or gamma_constant, shield_transmission, exposure_time, half_life. dose_weighting: absorbed [[radiation, Gy], [\"neutron\", Gy, MeV]], organ_doses {tissue: Sv}, intake with dose_coefficient. neutron_moderation: mass_number, initial_energy, final_energy, density, molar_mass, sigma_s, sigma_a, sigma_f (barn), flux. counting_statistics: gross_counts, gross_time, background_counts, background_time, efficiency, measured_rate, dead_time, model. Decay, activity and nuclide data stay in nuclear_physics. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Results are in SI units, with the formula used. Keys of params by operation: reactor_criticality: beta, diffusion_length, eta, fast_fission, fermi_age, geometry, height, k_infinity, resonance_escape, size, thermal_utilisation; reactor_kinetics: generation_time, groups, reactivity, reactivity_dollars, times; decay_heat: cooling_time, operating_time, power; photon_shielding: buildup, intensity, layers, taylor, transmission; gamma_dose: activity, distance, energy, exposure_time, gamma_constant, half_life, length, mu_en_rho, offset, radius, shield_transmission, source, yield; dose_weighting: absorbed, dose_coefficient, intake, organ_doses; neutron_moderation: density, final_energy, fission_energy, flux, initial_energy, mass_number, molar_mass, sigma_a, sigma_f, sigma_s, volume; counting_statistics: background_counts, background_time, dead_time, efficiency, gross_counts, gross_time, measured_rate, model, yield.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "reactor_criticality",
+            "reactor_kinetics",
+            "decay_heat",
+            "photon_shielding",
+            "gamma_dose",
+            "dose_weighting",
+            "neutron_moderation",
+            "counting_statistics"
+          ]
+        },
+        "params": {
+          "type": "object",
+          "description": "Inputs of the operation: a number in the SI unit, or [value, \"unit\"]. The keys of every operation are in the tool description."
+        }
+      },
+      "required": [
+        "operation",
+        "params"
+      ]
+    }
   }
 ]

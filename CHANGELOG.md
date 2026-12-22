@@ -2,6 +2,24 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.20.0 - 2026-12-22
+
+- Reactor physics and radiation protection (D138, spec 5.16.0, level 29): drawer
+  `nuclear_radiation` with 8 new operations of `eng_calc`. `reactor_criticality` (six-factor
+  formula, one-group and modified one-group criticality of bare spheres, slabs, cubes and
+  minimum-volume cylinders, reactivity in pcm and dollars); `reactor_kinetics` (point kinetics
+  with delayed groups, inhour roots, stable period, prompt jump); `decay_heat` (Way-Wigner);
+  `photon_shielding` (attenuation with no, linear or Taylor buildup, HVL, TVL, thickness for a
+  target); `gamma_dose` (point, line and disk sources, air kerma, gamma constant, dose with decay);
+  `dose_weighting` (ICRP 103 radiation and tissue weighting factors, committed dose);
+  `neutron_moderation` (logarithmic energy decrement, collisions, macroscopic cross sections,
+  moderating ratio, fission power); `counting_statistics` (net rate and its uncertainty, Currie's
+  limits, MDA, dead time). Attenuation coefficients, gamma constants and delayed-neutron data are
+  inputs. New module `tools/eng_radiation.py` and `tests/test_radiation_d138.py`: k_eff = 1 at
+  the critical size, a numerical minimum-volume cylinder, the matrix exponential for the
+  kinetics, integration of point sources, the decrement by integration and Lamarsh's collision
+  counts. Mutation test: 43 of 43 caught.
+
 ## 0.19.0 - 2026-12-22
 
 - Materials (D137, spec 5.15.0, level 28): drawer `materials` with 8 new operations of

@@ -1,9 +1,9 @@
 """Drawers (D122): the tools that a model sees, at most 12 operations each.
 
 The 10 computation tools of the contract (`tools.json`) stay as they are. The 4 largest ones
-(`eng_calc` 179 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
+(`eng_calc` 187 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
 drawers by subject: a drawer holds some operations of its parent tool and only the fields that
-these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 41 tools
+these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 42 tools
 (28 in D122, plus one drawer for each level added since D124)
 instead of 10, but no tool has more than 12 operations: the
 rule comes from an earlier assistant of the maintainer, where 167 flat tools made the local model
@@ -867,6 +867,36 @@ DRAWERS: tuple[Drawer, ...] = (
             "strain_life",
             "rainflow_count",
             "solid_diffusion",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "nuclear_radiation",
+        "eng_calc",
+        "Reactor physics and radiation protection (D138). Put the inputs in params, SI or [value, "
+        '"unit"] (energies [1.25, "MeV"], activities [1, "GBq"]). reactor_criticality: eta, '
+        "thermal_utilisation, resonance_escape, fast_fission or k_infinity, diffusion_length, "
+        "fermi_age, geometry sphere, cylinder, slab or cube, size, height, beta. "
+        "reactor_kinetics: groups [[beta_i, lambda_i], ...], generation_time, reactivity or "
+        "reactivity_dollars, times. decay_heat: power, operating_time, cooling_time. "
+        "photon_shielding: layers [[mu 1/m, thickness m], ...], buildup none, linear or taylor "
+        "with taylor [A, a1, a2], transmission (target), intensity. gamma_dose: source point, "
+        "line (length, offset) or disk (radius), activity, yield, distance, energy with mu_en_rho "
+        "or gamma_constant, shield_transmission, exposure_time, half_life. dose_weighting: "
+        'absorbed [[radiation, Gy], ["neutron", Gy, MeV]], organ_doses {tissue: Sv}, intake with '
+        "dose_coefficient. neutron_moderation: mass_number, initial_energy, final_energy, "
+        "density, molar_mass, sigma_s, sigma_a, sigma_f (barn), flux. counting_statistics: "
+        "gross_counts, gross_time, background_counts, background_time, efficiency, measured_rate, "
+        "dead_time, model. Decay, activity and nuclide data stay in nuclear_physics.",
+        (
+            "reactor_criticality",
+            "reactor_kinetics",
+            "decay_heat",
+            "photon_shielding",
+            "gamma_dose",
+            "dose_weighting",
+            "neutron_moderation",
+            "counting_statistics",
         ),
         fields=("params",),
     ),

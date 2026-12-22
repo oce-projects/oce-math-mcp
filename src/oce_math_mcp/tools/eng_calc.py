@@ -26,6 +26,7 @@ eng_printer: motion of 3D printers and CNC firmware, D134;
 eng_install: low-voltage electrical installations, D135;
 eng_building: room and building acoustics, building physics, D136;
 eng_materials: composites, fracture, crack growth, creep, strain life, rainflow, diffusion, D137;
+eng_radiation: reactor physics and radiation protection, D138;
 eng_torsion: torsion of non-circular sections, D60;
 eng_optics: geometric and wave optics, D64;
 eng_electronics: practical electronics, D65;
@@ -94,6 +95,7 @@ from . import (
     eng_psychro,
     eng_qchem,
     eng_rad,
+    eng_radiation,
     eng_rolling,
     eng_scatter,
     eng_sci,
@@ -153,6 +155,7 @@ __all__ = [
     "eng_psychro",
     "eng_qchem",
     "eng_rad",
+    "eng_radiation",
     "eng_rolling",
     "eng_scatter",
     "eng_sci",

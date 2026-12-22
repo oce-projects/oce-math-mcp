@@ -86,6 +86,11 @@ LEVELS: tuple[Level, ...] = (
         "materials: composites, fracture mechanics, crack growth, creep, strain life, rainflow, diffusion",
         ("materials",),
     ),
+    Level(
+        29,
+        "reactor physics and radiation protection: criticality, kinetics, decay heat, shielding, dose, counting",
+        ("nuclear_radiation",),
+    ),
 )
 
 _BY_NUMBER = {lv.number: lv for lv in LEVELS}
