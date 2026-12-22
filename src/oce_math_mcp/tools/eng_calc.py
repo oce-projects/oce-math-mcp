@@ -25,6 +25,7 @@ eng_crypto: cryptography for study, D133;
 eng_printer: motion of 3D printers and CNC firmware, D134;
 eng_install: low-voltage electrical installations, D135;
 eng_building: room and building acoustics, building physics, D136;
+eng_materials: composites, fracture, crack growth, creep, strain life, rainflow, diffusion, D137;
 eng_torsion: torsion of non-circular sections, D60;
 eng_optics: geometric and wave optics, D64;
 eng_electronics: practical electronics, D65;
@@ -81,6 +82,7 @@ from . import (
     eng_machines,
     eng_mag,
     eng_magnetics,
+    eng_materials,
     eng_mech,
     eng_modern,
     eng_nuc,
@@ -139,6 +141,7 @@ __all__ = [
     "eng_machines",
     "eng_mag",
     "eng_magnetics",
+    "eng_materials",
     "eng_mech",
     "eng_modern",
     "eng_nuc",

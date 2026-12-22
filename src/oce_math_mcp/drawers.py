@@ -1,9 +1,9 @@
 """Drawers (D122): the tools that a model sees, at most 12 operations each.
 
 The 10 computation tools of the contract (`tools.json`) stay as they are. The 4 largest ones
-(`eng_calc` 171 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
+(`eng_calc` 179 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
 drawers by subject: a drawer holds some operations of its parent tool and only the fields that
-these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 40 tools
+these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 41 tools
 (28 in D122, plus one drawer for each level added since D124)
 instead of 10, but no tool has more than 12 operations: the
 rule comes from an earlier assistant of the maintainer, where 167 flat tools made the local model
@@ -834,6 +834,39 @@ DRAWERS: tuple[Drawer, ...] = (
             "u_value",
             "glaser_condensation",
             "building_heat_load",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "materials",
+        "eng_calc",
+        'Materials (D137). Put the inputs in params, SI or [value, "unit"]; stress intensities in '
+        "Pa m^0.5 and temperatures in K as plain numbers. composite_ply: fibre_modulus, "
+        "matrix_modulus, fibre_poisson, matrix_poisson, fibre_fraction or weight_fraction with "
+        "densities; sigma_1, sigma_2, tau_12 with strength_xt, strength_xc, strength_yt, "
+        "strength_yc, strength_s for Tsai-Hill and Tsai-Wu. laminate_clt: e1, e2, g12, nu12, "
+        "plies [[angle deg, thickness m], ...] bottom to top, forces [Nx, Ny, Nxy], moments [Mx, "
+        "My, Mxy], strengths. fracture_mechanics: stress, crack_length, geometry infinite, "
+        "center_finite, edge_finite, edge_semi_infinite or penny, width, geometry_factor, "
+        "fracture_toughness, yield_strength, youngs_modulus. crack_growth: paris_c, paris_m (dK "
+        "in MPa m^0.5), stress_range, initial_crack, final_crack or fracture_toughness with "
+        "max_stress, geometry. creep: mode larson_miller (two of temperature, rupture_time in h, "
+        "lmp) or norton (coefficient, exponent, activation_energy, stress, temperature). "
+        "strain_life: youngs_modulus, fatigue_strength_coefficient and exponent, "
+        "fatigue_ductility_coefficient and exponent, strain_amplitude, mean_stress, correction "
+        "none, morrow or swt, cyclic_k, cyclic_n, stress_concentration with nominal_amplitude "
+        "(Neuber). rainflow_count: series, sn_exponent, sn_reference [S, N]. solid_diffusion: "
+        "diffusivity or d0 with activation_energy and temperature, surface_concentration, "
+        "initial_concentration, time, depth, target_concentration.",
+        (
+            "composite_ply",
+            "laminate_clt",
+            "fracture_mechanics",
+            "crack_growth",
+            "creep",
+            "strain_life",
+            "rainflow_count",
+            "solid_diffusion",
         ),
         fields=("params",),
     ),

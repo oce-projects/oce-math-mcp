@@ -2,6 +2,22 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.19.0 - 2026-12-22
+
+- Materials (D137, spec 5.15.0, level 28): drawer `materials` with 8 new operations of
+  `eng_calc`. `composite_ply` (rule of mixtures, Halpin-Tsai, fibre fraction from weight,
+  max-stress, Tsai-Hill and Tsai-Wu with load factors); `laminate_clt` (classical laminate theory:
+  ABD matrices, effective moduli, midplane strains and curvatures, ply stresses, first-ply
+  failure); `fracture_mechanics` (K with the geometry factors of Tada, critical stress and crack,
+  plastic zone, G, ASTM E399 size); `crack_growth` (Paris law to a final crack or to K_Ic);
+  `creep` (Larson-Miller, Norton with Monkman-Grant); `strain_life` (Coffin-Manson-Basquin with
+  Morrow and SWT, Neuber on the cyclic curve, transition life); `rainflow_count` (ASTM E1049 with
+  Miner damage); `solid_diffusion` (Fick's second law in a semi-infinite solid, Arrhenius). New
+  module `tools/eng_materials.py` and `tests/test_materials_d137.py`: Voigt and Reuss bounds,
+  failure surfaces reached by scaling, the off-axis modulus and the quasi-isotropic invariants,
+  Tada's accurate edge-crack formula, an ODE solver for the Paris law, the ASTM E1049 example and
+  a Crank-Nicolson solution. Mutation test: 44 of 44 caught.
+
 ## 0.18.0 - 2026-12-22
 
 - Acoustics and building physics (D136, spec 5.14.0, level 27): drawer `acoustics_building` with

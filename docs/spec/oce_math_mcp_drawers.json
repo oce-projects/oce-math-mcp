@@ -1916,5 +1916,35 @@
         "params"
       ]
     }
+  },
+  {
+    "name": "materials",
+    "description": "Materials (D137). Put the inputs in params, SI or [value, \"unit\"]; stress intensities in Pa m^0.5 and temperatures in K as plain numbers. composite_ply: fibre_modulus, matrix_modulus, fibre_poisson, matrix_poisson, fibre_fraction or weight_fraction with densities; sigma_1, sigma_2, tau_12 with strength_xt, strength_xc, strength_yt, strength_yc, strength_s for Tsai-Hill and Tsai-Wu. laminate_clt: e1, e2, g12, nu12, plies [[angle deg, thickness m], ...] bottom to top, forces [Nx, Ny, Nxy], moments [Mx, My, Mxy], strengths. fracture_mechanics: stress, crack_length, geometry infinite, center_finite, edge_finite, edge_semi_infinite or penny, width, geometry_factor, fracture_toughness, yield_strength, youngs_modulus. crack_growth: paris_c, paris_m (dK in MPa m^0.5), stress_range, initial_crack, final_crack or fracture_toughness with max_stress, geometry. creep: mode larson_miller (two of temperature, rupture_time in h, lmp) or norton (coefficient, exponent, activation_energy, stress, temperature). strain_life: youngs_modulus, fatigue_strength_coefficient and exponent, fatigue_ductility_coefficient and exponent, strain_amplitude, mean_stress, correction none, morrow or swt, cyclic_k, cyclic_n, stress_concentration with nominal_amplitude (Neuber). rainflow_count: series, sn_exponent, sn_reference [S, N]. solid_diffusion: diffusivity or d0 with activation_energy and temperature, surface_concentration, initial_concentration, time, depth, target_concentration. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Results are in SI units, with the formula used. Keys of params by operation: composite_ply: fibre_density, fibre_fraction, fibre_modulus, fibre_poisson, fibre_shear, matrix_density, matrix_modulus, matrix_poisson, matrix_shear, sigma_1, sigma_2, strength_s, strength_xc, strength_xt, strength_yc, strength_yt, tau_12, weight_fraction; laminate_clt: e1, e2, forces, g12, moments, nu12, plies, strength_s, strength_xc, strength_xt, strength_yc, strength_yt; fracture_mechanics: condition, crack_length, fracture_toughness, geometry, geometry_factor, poisson, stress, width, yield_strength, youngs_modulus; crack_growth: final_crack, fracture_toughness, geometry, geometry_factor, initial_crack, max_stress, paris_c, paris_m, stress_range, threshold, width; creep: activation_energy, coefficient, exponent, lmp, lmp_constant, mode, monkman_grant, monkman_grant_m, rupture_time, stress, temperature, temperature_2; strain_life: correction, cyclic_k, cyclic_n, fatigue_ductility_coefficient, fatigue_ductility_exponent, fatigue_strength_coefficient, fatigue_strength_exponent, mean_stress, nominal_amplitude, strain_amplitude, stress_concentration, youngs_modulus; rainflow_count: endurance_range, series, sn_exponent, sn_reference; solid_diffusion: activation_energy, d0, depth, diffusivity, initial_concentration, surface_concentration, target_concentration, temperature, time.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "composite_ply",
+            "laminate_clt",
+            "fracture_mechanics",
+            "crack_growth",
+            "creep",
+            "strain_life",
+            "rainflow_count",
+            "solid_diffusion"
+          ]
+        },
+        "params": {
+          "type": "object",
+          "description": "Inputs of the operation: a number in the SI unit, or [value, \"unit\"]. The keys of every operation are in the tool description."
+        }
+      },
+      "required": [
+        "operation",
+        "params"
+      ]
+    }
   }
 ]
