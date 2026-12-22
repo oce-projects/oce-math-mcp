@@ -15,9 +15,10 @@ from .dispatch import run_tool
 from .pool import ComputePool
 
 INSTRUCTIONS = (
-    "Deterministic and verifiable mathematics tools. Every response has 9 fixed fields: ok, tool, "
-    "operation, result, units, formula_used, formatted, warnings, error. Use show_steps for the steps "
-    "and math_verify to check an answer before giving it."
+    "Deterministic and verifiable mathematics tools. A tool returns JSON: read result, units and "
+    "warnings; when ok is false, error says how to correct the call. That JSON is for you: write the "
+    "answer to the user in plain language, never as a list of those fields. Use show_steps for the "
+    "steps and math_verify to check an answer before giving it."
 )
 
 

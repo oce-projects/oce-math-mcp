@@ -151,14 +151,14 @@ def _short(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     z = complex(0, 0)
     parts: dict[str, Any] = {}
     if p.get("network_power") is not None:
-        skq = need(p, "network_power", "power")
+        skq = need(p, "network_power", "apparent_power")
         zq = cmax * un * un / skq
         xq = 0.995 * zq
         zqc = complex(0.1 * xq, xq)
         parts["z_network"] = [zqc.real, zqc.imag]
         z += zqc
     if p.get("transformer_power") is not None:
-        sr = need(p, "transformer_power", "power")
+        sr = need(p, "transformer_power", "apparent_power")
         uk = need(p, "transformer_uk", None) / 100
         pk = _opt(p, "transformer_losses", "power", 0.0, positive=False)
         zt = uk * un * un / sr
@@ -249,7 +249,7 @@ def _pfc(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     }
     if p.get("short_circuit_power") is not None:
         out["resonance_harmonic"] = (
-            math.sqrt(need(p, "short_circuit_power", "power") / qc) if qc > 0 else None
+            math.sqrt(need(p, "short_circuit_power", "apparent_power") / qc) if qc > 0 else None
         )
     ctx.formula = (
         "Qc = P (tan phi1 - tan phi2); delta C = Qc / (3 w U^2) per capacitor, star C = Qc / (w U^2) (U line to line), "

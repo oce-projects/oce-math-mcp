@@ -2,6 +2,24 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.21.0 - 2026-12-22
+
+- First calls that are almost right (D139, spec 5.17.0), from a review of the repo and a bench
+  with a local model (Qwen4 35B, reasoning on, levels 1 and 2). `6x^2` and `2(x + 1)` are products
+  when they have one reading only (`1/2x`, `x^2y`, `2j` and `0x1F` stay errors). Wrong keys,
+  fields, operations and functions get the closest valid names (`current for I`), and an unknown
+  operation of `eng_calc` no longer lists all 187 names. `network_power`, `transformer_power` and
+  `short_circuit_power` accept VA, kVA, MVA and GVA. `math_eval` has `radians` and `degrees`; an
+  angle written `52.5 deg` or `52.5°` and an Italian number (`1.234,56`) get a precise message;
+  a sum written as in Python is sent to `binom_cdf` or `summation`: without it the model made 37
+  calls and gave no answer, with it 2 calls and the right one.
+- `date_calc.diff` says that weekends and Italian holidays are already excluded from the
+  business days and lists the holidays (`weekday_holidays_excluded`): the model subtracted them
+  again and answered 12 days instead of 15. `month_calendar` says it too.
+- The server instructions no longer describe the 9 response fields: the model copied them into
+  its answers to the user in 15 answers out of 20.
+- New module `hints.py` and `tests/test_first_call_d139.py`. No operation added or removed.
+
 ## 0.20.2 - 2026-12-22
 
 - Release process: the GitHub About box (description, homepage, topics) is now kept in

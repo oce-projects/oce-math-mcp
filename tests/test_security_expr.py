@@ -71,9 +71,9 @@ def test_exponent_at_limit_is_allowed() -> None:
 
 
 def test_implicit_multiplication_has_corrected_example() -> None:
-    resp = call("math_eval", expr="2x + 1", variables={"x": 3})
+    resp = call("math_eval", expr="1/2x + 1", variables={"x": 3})  # two readings: x/2 or 1/(2x)
     assert resp["error"]["code"] == "PARSE_ERROR"
-    assert resp["error"]["example"] == "2*x + 1"
+    assert resp["error"]["example"] == "1/2*x + 1"
 
 
 def test_italian_decimal_comma_has_corrected_example() -> None:

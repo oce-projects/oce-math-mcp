@@ -7,6 +7,7 @@ from functools import cache
 from importlib import resources
 from typing import Any
 
+from . import hints
 from .errors import ToolError
 
 EXAMPLES: dict[str, str] = {
@@ -108,7 +109,8 @@ def validate_schema(tool: dict[str, Any], args: Any, example: str | None) -> dic
     if unknown:
         raise ToolError(
             "INVALID_ARGUMENT",
-            f"Unknown field '{unknown[0]}'. Valid fields: {', '.join(props)}.",
+            f"Unknown field '{unknown[0]}'.{hints.text(hints.renames(unknown, props, args))} "
+            f"Valid fields: {', '.join(props)}.",
             example,
         )
     for req in params.get("required", []):
@@ -133,6 +135,11 @@ def validate_schema(tool: dict[str, Any], args: Any, example: str | None) -> dic
                 )
         if "enum" in spec and value not in spec["enum"]:
             allowed = ", ".join(str(v) for v in spec["enum"])
+            if len(spec["enum"]) > 20:  # D139: 187 names do not help, the closest ones do
+                close = hints.nearest(str(value), spec["enum"])
+                allowed = f"{len(spec['enum'])}, listed in the tool schema" + (
+                    f"; the closest: {', '.join(close)}" if close else ""
+                )
             raise ToolError(
                 "INVALID_ARGUMENT",
                 f"Value '{value}' not allowed for '{key}'. Allowed values: {allowed}.",

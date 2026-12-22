@@ -16,7 +16,7 @@ from typing import Any, cast
 
 import sympy as sp
 
-from . import limits
+from . import hints, limits
 from .errors import ToolError
 
 CONSTANTS: dict[str, Any] = {
@@ -32,6 +32,9 @@ CONSTANTS: dict[str, Any] = {
 }
 
 _IMPLICIT = re.compile(r"(?<![\w.])(\d+(?:\.\d+)?)(?![eE][+-]?\d)([A-Za-z_(])")
+_QUOTED = re.compile(r"('[^']*'|\"[^\"]*\")")
+_DEGREES = re.compile(r"(\d+(?:\.\d+)?)\s*(?:°|deg\b|degrees?\b)")
+_ITALIAN_NUMBER = re.compile(r"(?<![\w.,])\d{1,3}(?:\.\d{3})+,\d+(?![\w.,])")
 _COMMA_DEC = re.compile(r"(?<![\w.])(\d+),(\d+)")
 _IDENT = re.compile(r"^[^\W\d]\w*$")
 _FLOAT_EXP = re.compile(r"[eE]([+-]?\d+)")
@@ -88,14 +91,38 @@ def _prepare(text: Any) -> str:
         raise ToolError("PARSE_ERROR", "Empty expression.", "x**2 + 1")
     if "__" in src:
         raise ToolError("FORBIDDEN", "Names with a double underscore are not allowed.", "x**2 + 1")
-    m = _IMPLICIT.search(src)
+    m = _ITALIAN_NUMBER.search(src)
     if m:
+        fixed = _ITALIAN_NUMBER.sub(lambda n: n.group(0).replace(".", "").replace(",", "."), src)
         raise ToolError(
             "PARSE_ERROR",
-            f"Implicit multiplication not allowed: '{m.group(0)}'. Write the * sign.",
-            _IMPLICIT.sub(r"\1*\2", src),
+            f"'{m.group(0)}' has a thousands point and a decimal comma: write only the decimal point.",
+            fixed,
         )
-    return src.replace("^", "**")
+    return _implicit_product(src).replace("^", "**")
+
+
+def _implicit_product(src: str) -> str:
+    """D139: '6x' and '2(x + 1)' become products when they have one reading only.
+
+    After '/' or '^' the text has two readings (1/2x, x^2y), and '2j' or '0x1F' may mean a complex
+    number or a hexadecimal one: these stay errors, with the corrected text. Quoted text is not touched.
+    """
+
+    def product(m: re.Match[str]) -> str:
+        before = m.string[: m.start()].rstrip().rstrip("+-").rstrip()
+        two_readings = before.endswith(("/", "^", "**", "%"))
+        if two_readings or m.group(2) in "jJ" or (m.group(1) == "0" and m.group(2) in "xXbBoO"):
+            raise ToolError(
+                "PARSE_ERROR",
+                f"Implicit multiplication not allowed: '{m.group(0)}'. Write the * sign"
+                + (" and the parentheses." if two_readings else "."),
+                _IMPLICIT.sub(r"\1*\2", src),
+            )
+        return f"{m.group(1)}*{m.group(2)}"
+
+    parts = _QUOTED.split(src)
+    return "".join(p if i % 2 else _IMPLICIT.sub(product, p) for i, p in enumerate(parts))
 
 
 def split_equation(src: str) -> tuple[str, str] | None:
@@ -128,6 +155,14 @@ class _Builder:
         if method is not None:
             return method(node, in_call)
         label = _FORBIDDEN_NAMES.get(type(node), type(node).__name__)
+        if isinstance(node, ast.GeneratorExp | ast.ListComp):  # sum(f(k) for k in range(26, 81))
+            raise ToolError(
+                "FORBIDDEN",
+                f"Construct not allowed in expressions: {label}. For a binomial or Poisson sum use "
+                "binom_cdf(k, n, p) or poisson_cdf(k, mu), the probability of at most k; for any "
+                "other sum use operation 'summation' of math_calculus.",
+                "1 - binom_cdf(25, 80, 0.25)",
+            )
         raise ToolError(
             "FORBIDDEN", f"Construct not allowed in expressions: {label}.", "sqrt(x) + 1"
         )
@@ -196,9 +231,13 @@ class _Builder:
                 "PARSE_ERROR", f"The function '{name}' must be used with parentheses.", f"{name}(x)"
             )
         if not self.g.free_symbols:
+            over = re.search(rf",\s*{name}\s*,[^,]+,[^,]+\)", self.src)  # sum(f(k), k, 0, 25)
             raise ToolError(
                 "INVALID_ARGUMENT",
-                f"The variable '{name}' has no value: pass it in 'variables'.",
+                f"The variable '{name}' has no value: pass it in 'variables'."
+                + (
+                    f" A sum over {name} is operation 'summation' of math_calculus." if over else ""
+                ),
                 f'{{"expr": "2*{name}", "variables": {{"{name}": 3}}}}',
             )
         if name not in self.cache:
@@ -298,9 +337,11 @@ class _Builder:
         elif name in self.g.functions:
             fn = self.g.functions[name]
         else:
-            some = ", ".join(sorted(self.g.functions)[:12])
+            close = hints.nearest(name, self.g.functions)
+            some = ", ".join(close or sorted(self.g.functions)[:12])
+            label = "The closest allowed ones" if close else "Some allowed ones"
             raise ToolError(
-                "FORBIDDEN", f"Function '{name}' not allowed. Some allowed ones: {some}.", "sqrt(x)"
+                "FORBIDDEN", f"Function '{name}' not allowed. {label}: {some}.", "sqrt(x)"
             )
         args = [self.build(a, in_call=name) for a in node.args]
         try:
@@ -350,6 +391,13 @@ def parse(text: Any, grammar: Grammar) -> Any:
                 "PARSE_ERROR",
                 "The decimal comma is not allowed: use the point.",
                 _COMMA_DEC.sub(r"\1.\2", src),
+            ) from None
+        m = _DEGREES.search(src)
+        if m:
+            raise ToolError(
+                "PARSE_ERROR",
+                "Angles in degrees have no unit sign here: use sind, cosd, tand or rad(x).",
+                f"tand({m.group(1)})",
             ) from None
         col = f" (column {exc.offset})" if exc.offset else ""
         raise ToolError(

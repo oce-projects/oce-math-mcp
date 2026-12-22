@@ -12,6 +12,7 @@ import math
 from collections.abc import Callable, Iterable
 from typing import Any
 
+from .. import hints
 from ..constants import lookup
 from ..envelope import Ctx
 from ..errors import NOT_FINITE, ToolError
@@ -55,8 +56,17 @@ _EXTRA: dict[str, dict[str, float]] = {
     "resistivity": {"ohm*m": 1.0, "ohm*mm2/m": 1e-6},
     "inductance": {"H": 1.0, "mH": 1e-3, "uH": 1e-6, "nH": 1e-9},
     "capacitance": {"F": 1.0, "mF": 1e-3, "uF": 1e-6, "nF": 1e-9, "pF": 1e-12},
-    "reactive_power": {"var": 1.0, "kvar": 1e3},
-    "apparent_power": {"VA": 1.0, "kVA": 1e3},
+    "reactive_power": {"var": 1.0, "kvar": 1e3, "Mvar": 1e6},
+    # W, kW and MW stay accepted: they were the only units of these inputs before D139
+    "apparent_power": {
+        "VA": 1.0,
+        "kVA": 1e3,
+        "MVA": 1e6,
+        "GVA": 1e9,
+        "W": 1.0,
+        "kW": 1e3,
+        "MW": 1e6,
+    },
     "specific_heat": {"J/(kg*K)": 1.0, "J/kgK": 1.0, "kJ/(kg*K)": 1e3, "kJ/kgK": 1e3},
     "specific_energy": {"J/kg": 1.0, "kJ/kg": 1e3, "MJ/kg": 1e6},
     "molar_mass": {"kg/mol": 1.0, "g/mol": 1e-3},
@@ -140,6 +150,8 @@ _KIND: dict[str, tuple[str, str, str]] = {
     "pressure": ("a stress or a pressure", "Pa", "MPa"),
     "torque": ("a moment or a torque", "Nm", "Nm"),
     "power": ("a power", "W", "kW"),
+    "apparent_power": ("an apparent power", "VA", "kVA"),
+    "reactive_power": ("a reactive power", "var", "kvar"),
     "area_moment": ("a second moment of area", "m4", "cm4"),
     "line_load": ("a distributed load", "N/m", "kN/m"),
     "angular_velocity": ("an angular velocity", "rad/s", "rpm"),
@@ -238,7 +250,8 @@ def handle(args: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     if extra:
         raise ToolError(
             "INVALID_ARGUMENT",
-            f"Unexpected keys in params: {', '.join(extra)}. "
+            f"Unexpected keys in params: {', '.join(extra)}."
+            f"{hints.text(hints.renames(extra, sorted(keys), p))} "
             f"Keys of eng_calc.{name}: {', '.join(sorted(keys))}.",
         )
     result = fn(p, ctx)
@@ -393,7 +406,9 @@ def only(p: dict[str, Any], mode: str, allowed: set[str], field: str = "mode") -
     if extra:
         raise ToolError(
             "INVALID_ARGUMENT",
-            f"Keys not used by {field} '{mode}': {', '.join(extra)}. Keys of this {field}: {', '.join(sorted(allowed))}.",
+            f"Keys not used by {field} '{mode}': {', '.join(extra)}."
+            f"{hints.text(hints.renames(extra, sorted(allowed), p))} "
+            f"Keys of this {field}: {', '.join(sorted(allowed))}.",
         )
 
 

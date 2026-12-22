@@ -50,7 +50,8 @@ decision D47;
 5.13.0: electrical installations, decision D135: 8 operations of `eng_calc` in the drawer `electrical_installations`, level 26;
 5.14.0: acoustics and building physics, decision D136: 8 operations of `eng_calc` in the drawer `acoustics_building`, level 27;
 5.15.0: materials, decision D137: 8 operations of `eng_calc` in the drawer `materials`, level 28;
-5.16.0: reactor physics and radiation protection, decision D138: 8 operations of `eng_calc` in the drawer `nuclear_radiation`, level 29). Server: `oce-math-mcp` (package `oce_math_mcp`).
+5.16.0: reactor physics and radiation protection, decision D138: 8 operations of `eng_calc` in the drawer `nuclear_radiation`, level 29;
+5.17.0: first calls that are almost right, decision D139: products without the sign when they have one reading, hints for wrong names, kVA and MVA for apparent power, `radians` and `degrees`, `weekday_holidays_excluded` in `date_calc.diff`). Server: `oce-math-mcp` (package `oce_math_mcp`).
 
 **This spec replaces V2** (`SPEC_OCE_MATH_MCP_E_PIANO_V2.md`) for the tool catalogue and for the
 JSON schemas. The decisions behind it are D13-D21 in `docs/DECISIONS.md`.
@@ -256,8 +257,12 @@ the contract "to the byte"; the keys of `result` are stable from server version 
 ### 2.2 Errors
 
 ```json
-{"code": "PARSE_ERROR", "message": "Implicit multiplication not allowed: '2x'.", "example": "2*x + 1"}
+{"code": "PARSE_ERROR", "message": "Implicit multiplication not allowed: '2x'. Write the * sign and the parentheses.", "example": "1/2*x + 1"}
 ```
+
+Since D139 a number followed by a name or a parenthesis is a product (`6x^2`, `2(x + 1)`) when it has
+one reading only. After `/` or `^` it has two (`1/2x`, `x^2y`) and stays an error; so do `2j` and `0x1F`.
+Wrong keys, fields, operations and functions get the closest valid names; a hint names only what exists.
 
 | Code | When |
 |---|---|
@@ -366,7 +371,7 @@ Allowed functions:
 | Powers and roots | `sqrt`, `cbrt`, `root(x, n)`, `exp` |
 | Logarithms | `log(x)` natural, `log(x, b)` base b, `ln`, `log10`, `log2` |
 | Trigonometry (radians) | `sin`, `cos`, `tan`, `cot`, `sec`, `csc`, `asin`, `acos`, `atan` (also `arcsin`, `arccos`, `arctan`), `acot`, `asec`, `acsc`, `atan2(y, x)` |
-| Trigonometry (degrees) | `sind`, `cosd`, `tand`, `asind`, `acosd`, `atand`, `deg(x)`, `rad(x)` |
+| Trigonometry (degrees) | `sind`, `cosd`, `tand`, `asind`, `acosd`, `atand`, `deg(x)` or `degrees(x)`, `rad(x)` or `radians(x)` |
 | Hyperbolic | `sinh`, `cosh`, `tanh`, `coth`, `sech`, `csch`, `asinh`, `acosh`, `atanh`, `acoth`, `asech`, `acsch` |
 | Complex numbers | `re`, `im`, `arg`, `conjugate` |
 | Combinatorics | `factorial`, `comb(n, k)` (also `binomial`), `perm(n, k)`, `gcd`, `lcm`, `mod_inv(a, m)`, `mod(a, m)`, `fibonacci`, `harmonic` |
@@ -728,7 +733,7 @@ holiday.
 | `now` | `timezone` | `datetime`, `date`, `time`, `weekday`, `utc_offset`, `is_dst` |
 | `age` | `birth_date`, `ref_date` | `years`, `months`, `days`, `total_days`, `birthday_passed_this_year`, `next_birthday`, `days_to_next_birthday`. People born on 29 February: in non-leap years the birthday is 28 February, with a warning |
 | `weekday` | `date` | `weekday` (English day name), `iso_week`, `day_of_year`, `is_holiday`, `holiday_name`, `is_business_day` |
-| `diff` | `date`, `end_date` | `days` (`end - date`), `weeks`, `business_days` = business days `d` with `date < d <= end_date` |
+| `diff` | `date`, `end_date` | `days` (`end - date`), `weeks`, `business_days` = business days `d` with `date < d <= end_date`, weekends and Italian holidays already excluded; `weekday_holidays_excluded` = the holidays from Monday to Friday left out |
 | `add` | `date` + `years`, `months`, `weeks`, `days`, `hours`, `minutes`, `business_days` | `date`. End of month: 31 January + 1 month = 28 February (29 February in leap years). With `business_days: true` the `days` are business days |
 | `resolve_relative` | `ref_date`, `target_weekday`, `which`, `nth`; or `days` with `business_days` | `date`. `next` = first after `ref_date` (excluded); `previous` = last before; `this_week` = that day in the ISO week of `ref_date`; `next_week` = in the following ISO week; `nth_next` = the `nth` after |
 | `event_schedule` | `date` (local date and time), `duration_minutes`, `reminders_before` (`"48h"`, `"2d"`, `"3bd"`, `"30m"`), `timezone` | `start`, `end`, `reminders` in ISO with offset (`+01:00` CET, `+02:00` CEST). `h` and `m` = absolute time; `d` = same local time N days before; `bd` = N business days before. Non-existent time (March) moved forward with a warning; repeated time (October) = first occurrence with a warning |
@@ -997,7 +1002,7 @@ the standard.
 | Operation | Fields | Keys of `result` and rules |
 |---|---|---|
 | `voltage_drop` | `system` (`three_phase` default, `single_phase`), `voltage` (400 or 230 V), `current`, `length`, `section`, `material` (copper, aluminium), `cos_phi`, `reactance_per_m` (0.08 mohm/m), `limit_percent` | `u0`, `drop_v` (phase to neutral for three phase), `drop_percent`, `line_drop_v`, `min_section_exact`, `min_section` (IEC 60228 series; null if the reactance alone exceeds the limit) |
-| `short_circuit` | `voltage` (400 V), `network_power` (S"kQ), `transformer_power`, `transformer_uk` (%), `transformer_losses`, `length`, `section`, `pe_section`, `material`, `reactance_per_m`, `c_factor` (1.05), `fault_time`, `insulation` | `z_network`, `z_transformer`, `k_t`, `z_line`, `z_total` ([R, X] ohm), `ik3`, `kappa`, `ip`, `ik1_min`, `z_loop`, `k`, `min_section_adiabatic`, `withstands` |
+| `short_circuit` | `voltage` (400 V), `network_power` (S"kQ, VA or `[500, "MVA"]`), `transformer_power` (VA or `[630, "kVA"]`), `transformer_uk` (%), `transformer_losses`, `length`, `section`, `pe_section`, `material`, `reactance_per_m`, `c_factor` (1.05), `fault_time`, `insulation` | `z_network`, `z_transformer`, `k_t`, `z_line`, `z_total` ([R, X] ohm), `ik3`, `kappa`, `ip`, `ik1_min`, `z_loop`, `k`, `min_section_adiabatic`, `withstands` |
 | `power_factor_correction` | `power`, `cos_phi`, `target_cos_phi` (0.95), `voltage` (400 V), `frequency` (50 Hz), `connection` (`delta`, `star`, `single_phase`), `short_circuit_power` | `q_before`, `q_after`, `q_capacitor`, `capacitance_per_unit`, `s_before`, `s_after`, `current_ratio`, `loss_ratio`, `resonance_harmonic` |
 | `overload_protection` | `design_current`, `rated_current`, `tabulated_iz`, `ambient` (30 C), `reference_ambient` (30 C), `insulation` (pvc 70 C, xlpe 90 C), `grouping_factor`, `other_factor`, `i2_ratio` (1.45) | `k_temperature`, `iz`, `i2`, `ib_le_in`, `in_le_iz`, `i2_le_1_45_iz`, `coordinated`, `conductor_temperature_at_ib` |
 | `earth_electrode` | `electrode` (`rod` with `length`, `diameter`, `count`, `spacing`; `hemisphere` with `radius`; `plate` with `area`), `resistivity` (ohm m), `rcd_current`, `touch_limit` (50 V) | `resistance`, `touch_voltage`, `tt_ok`, `max_resistance` |

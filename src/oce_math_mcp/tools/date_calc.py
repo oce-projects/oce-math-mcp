@@ -338,12 +338,25 @@ def _diff(args: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     ctx.step(f"Calendar days: {days}.")
     ctx.step(f"Real hours (computed in UTC): {_num(hours)}.")
     ctx.step(f"Business days d with {a.date():%Y-%m-%d} < d <= {b.date():%Y-%m-%d}: {biz}.")
-    ctx.formatted = f"{days} days ({biz} business days)"
+    first, last = sorted((a.date(), b.date()))
+    skipped = [
+        d.isoformat()
+        for y in range(first.year, last.year + 1)
+        for d, _ in holidays_of(y)
+        if first < d <= last and d.weekday() < 5
+    ]
+    # D139: a model read "15 business days", then took the holidays away a second time
+    out = f": {', '.join(skipped)}" if 0 < len(skipped) <= 12 else ""
+    ctx.formatted = (
+        f"{days} days; {biz} business days after {first:%Y-%m-%d} up to {last:%Y-%m-%d} included. "
+        f"Weekends and Italian holidays are already excluded{out}."
+    )
     return {
         "days": days,
         "weeks": w if days >= 0 else -w,
         "remaining_days": r if days >= 0 else -r,
         "business_days": biz,
+        "weekday_holidays_excluded": skipped,
         "elapsed_hours": _num(hours),
         "elapsed_minutes": _num(elapsed.total_seconds() / 60),
     }
@@ -516,7 +529,7 @@ def _month_calendar(args: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     last = calendar.monthrange(y, m)[1]
     count = sum(1 for k in range(1, last + 1) if is_business(date(y, m, k)))
     _year_warning(ctx, y)
-    ctx.formatted = f"{calendar.month_name[m]} {y}: {count} business days"
+    ctx.formatted = f"{calendar.month_name[m]} {y}: {count} business days (weekends and Italian holidays already excluded)"
     return {"year": y, "month": m, "weeks": weeks, "holidays": hols, "business_days_count": count}
 
 
