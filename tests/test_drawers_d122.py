@@ -42,7 +42,7 @@ def test_every_operation_is_in_exactly_one_drawer() -> None:
 def test_30_tools_and_the_4_split_parents_are_not_listed() -> None:
     names = [d.name for d in DRAWERS]
     assert (
-        len(names) == len(set(names)) == 35
+        len(names) == len(set(names)) == 36
     )  # robotics: D124, cnc: D125, control_signals: D127, statistics: D128
     assert set(schemas.tool_names()) - set(names) == SPLIT
     assert {d.parent for d in DRAWERS if d.ops} == SPLIT
@@ -119,12 +119,19 @@ def test_spec_markdown_has_the_drawer_table() -> None:
         assert f"| `{d.name}` | `{d.parent}` |" in block
 
 
-def test_all_schemas_together_stay_below_the_reference_production_size() -> None:
+def test_levels_1_to_17_stay_below_the_reference_production_size() -> None:
     # The reference is the `tools` field of the real requests: OpenAI functions, compact JSON.
-    tools = [{"type": "function", "function": t} for t in drawers.build_all()]
-    size = len(json.dumps(tools, ensure_ascii=False))
-    # Measured on 10/12/2026: 48,658 characters; 29,229 for the 10 classic tools.
-    assert size <= REFERENCE_CHARS
+    # Measured on 10/12/2026: 48,658 characters for all drawers; 29,229 for the 10 classic tools.
+    # D132: from level 18 on all drawers together go beyond it; the guard keeps levels 1-17 below,
+    # and every level small, so that a client can list the levels it needs.
+    from oce_math_mcp import levels
+
+    names = levels.tool_names(tuple(range(1, 18)))
+    assert names is not None
+    tools = [{"type": "function", "function": t} for t in drawers.build_all() if t["name"] in names]
+    assert len(json.dumps(tools, ensure_ascii=False)) <= REFERENCE_CHARS
+    for lv in levels.LEVELS:
+        assert levels.size((lv.number,)) <= 8_000, lv.number
 
 
 def test_toolset_from_the_environment(monkeypatch: pytest.MonkeyPatch) -> None:

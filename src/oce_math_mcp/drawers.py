@@ -1,9 +1,9 @@
 """Drawers (D122): the tools that a model sees, at most 12 operations each.
 
 The 10 computation tools of the contract (`tools.json`) stay as they are. The 4 largest ones
-(`eng_calc` 131 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
+(`eng_calc` 139 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
 drawers by subject: a drawer holds some operations of its parent tool and only the fields that
-these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 35 tools
+these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 36 tools
 (28 in D122, plus one drawer for each level added since D124)
 instead of 10, but no tool has more than 12 operations: the
 rule comes from an earlier assistant of the maintainer, where 167 flat tools made the local model
@@ -698,6 +698,32 @@ DRAWERS: tuple[Drawer, ...] = (
             "gear_motor",
             "energy_storage",
             "charging",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "information_codes",
+        "eng_calc",
+        "Information theory, codes and radio links (D132). Put the inputs in params. entropy: "
+        "probabilities (or counts), q (KL divergence), joint (mutual information), or text. "
+        'huffman: probabilities with symbols, or text. hamming_code: data (bits "1011") to '
+        "encode, or received with data_bits to decode; extended for SECDED. crc: preset (crc-8, "
+        "crc-16/modbus, crc-16/ibm-3740, crc-32, crc-32c ...) or width, poly, init, refin, "
+        "refout, xorout; data as text or hex. checksum: method luhn, isbn13, isbn10 (number as a "
+        "string), internet, adler32, fletcher16, xor8, sum8 (text or hex). channel_capacity: kind "
+        "awgn (bandwidth, snr_db, bit_rate), bsc, erasure. link_budget: frequency, distance, "
+        "tx_power_dbm, gains in dBi, losses_db, bandwidth, noise_figure_db, sensitivity_dbm or "
+        "required_snr_db. modulation_ber: modulation bpsk, qpsk, psk, qam, fsk_coherent, "
+        "fsk_noncoherent, order, ebn0_db or target_ber.",
+        (
+            "entropy",
+            "huffman",
+            "hamming_code",
+            "crc",
+            "checksum",
+            "channel_capacity",
+            "link_budget",
+            "modulation_ber",
         ),
         fields=("params",),
     ),

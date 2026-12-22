@@ -56,6 +56,11 @@ LEVELS: tuple[Level, ...] = (
         "vehicle and energy: road load, EV range, batteries, PV, wind, gear motors, storage",
         ("vehicle_energy",),
     ),
+    Level(
+        23,
+        "information and codes: entropy, Huffman, Hamming, CRC, checksums, capacity, link budget, BER",
+        ("information_codes",),
+    ),
 )
 
 _BY_NUMBER = {lv.number: lv for lv in LEVELS}

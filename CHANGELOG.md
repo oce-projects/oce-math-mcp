@@ -2,6 +2,22 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.14.0 - 2026-12-22
+
+- Information theory, codes and radio links (D132, spec 5.10.0, level 23): drawer
+  `information_codes` with 8 new operations of `eng_calc`. `entropy` (Shannon entropy, efficiency,
+  KL divergence, cross entropy, mutual information and conditional entropies); `huffman` (codes,
+  average length, Kraft sum, compressed size of a text); `hamming_code` (encode and decode with the
+  syndrome, extended SECDED code that detects double errors); `crc` (Rocksoft model with 10 presets
+  of the reveng catalogue or custom parameters, check value); `checksum` (Luhn, ISBN-13, ISBN-10,
+  Internet RFC 1071, Adler-32, Fletcher-16, XOR and sum of bytes); `channel_capacity` (AWGN
+  Shannon-Hartley with Eb/N0, binary symmetric and erasure channels); `link_budget` (Friis, free
+  space path loss, noise floor, sensitivity, margin, range, Fresnel zone); `modulation_ber` (BPSK,
+  QPSK, M-PSK, square M-QAM, coherent and non-coherent FSK, and the Eb/N0 for a target BER). New
+  module `tools/eng_info.py` and `tests/test_information_d132.py`: expected values from scipy,
+  zlib, binascii, the reveng check values, enumeration of every codeword, a brute force over prefix
+  codes and a Monte Carlo of BPSK. Mutation test: 36 of 36 caught.
+
 ## 0.13.0 - 2026-12-22
 
 - Vehicles, batteries and renewable energy (D131, spec 5.9.0, level 22): drawer `vehicle_energy`

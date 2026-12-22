@@ -1766,5 +1766,35 @@
         "params"
       ]
     }
+  },
+  {
+    "name": "information_codes",
+    "description": "Information theory, codes and radio links (D132). Put the inputs in params. entropy: probabilities (or counts), q (KL divergence), joint (mutual information), or text. huffman: probabilities with symbols, or text. hamming_code: data (bits \"1011\") to encode, or received with data_bits to decode; extended for SECDED. crc: preset (crc-8, crc-16/modbus, crc-16/ibm-3740, crc-32, crc-32c ...) or width, poly, init, refin, refout, xorout; data as text or hex. checksum: method luhn, isbn13, isbn10 (number as a string), internet, adler32, fletcher16, xor8, sum8 (text or hex). channel_capacity: kind awgn (bandwidth, snr_db, bit_rate), bsc, erasure. link_budget: frequency, distance, tx_power_dbm, gains in dBi, losses_db, bandwidth, noise_figure_db, sensitivity_dbm or required_snr_db. modulation_ber: modulation bpsk, qpsk, psk, qam, fsk_coherent, fsk_noncoherent, order, ebn0_db or target_ber. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Results are in SI units, with the formula used. Keys of params by operation: entropy: joint, probabilities, q, text; huffman: probabilities, symbols, text; hamming_code: data, data_bits, extended, received; crc: hex, init, poly, preset, refin, refout, text, width, xorout; checksum: hex, method, number, text; channel_capacity: bandwidth, bit_rate, erasure_probability, error_probability, kind, snr, snr_db; link_budget: bandwidth, distance, frequency, losses_db, noise_figure_db, required_snr_db, rx_gain_dbi, sensitivity_dbm, temperature, tx_gain_dbi, tx_power_dbm; modulation_ber: ebn0_db, modulation, order, target_ber.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "entropy",
+            "huffman",
+            "hamming_code",
+            "crc",
+            "checksum",
+            "channel_capacity",
+            "link_budget",
+            "modulation_ber"
+          ]
+        },
+        "params": {
+          "type": "object",
+          "description": "Inputs of the operation: a number in the SI unit, or [value, \"unit\"]. The keys of every operation are in the tool description."
+        }
+      },
+      "required": [
+        "operation",
+        "params"
+      ]
+    }
   }
 ]
