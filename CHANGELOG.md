@@ -2,6 +2,16 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.20.1 - 2026-12-22
+
+- Documentation brought up to date with levels 16-29. README: the tool table lists the 13
+  drawers that were missing (`cnc`, `control_signals`, `statistics` to `nuclear_radiation`),
+  `eng_calc` now computes 23 drawers and 187 operations (the text still said 11 drawers and 89
+  operations), level 0 lists all 42 tools (it said 30), and the status paragraph points to the
+  levels table instead of repeating it. `CLAUDE.md` gives 42 drawers (it said 28) and the rule
+  for new levels; `CONTRIBUTING.md` adds the same rule and the 8,000-character limit per level.
+  No code change.
+
 ## 0.20.0 - 2026-12-22
 
 - Reactor physics and radiation protection (D138, spec 5.16.0, level 29): drawer

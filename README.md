@@ -5,7 +5,7 @@
 
 ## Badges
 
-![Version](https://img.shields.io/badge/version-0.20.0-blue)
+![Version](https://img.shields.io/badge/version-0.20.1-blue)
 ![Python](https://img.shields.io/badge/python-3.12%2B-blue)
 ![Platform](https://img.shields.io/badge/platform-windows%20%7C%20linux-lightgrey)
 ![License](https://img.shields.io/badge/license-Apache--2.0-green)
@@ -13,18 +13,18 @@
 A mathematics MCP (Model Context Protocol) server for any language model that can call tools, local
 or hosted, through any MCP client. It lets the model work on calculations that it cannot do in its
 head: exact arithmetic, symbolic algebra, calculus, number theory, numerical methods, answer checking,
-the Italian calendar, 3D geometry for CAD/CNC, formal proofs in Lean 4 and 89 engineering, physics and
+the Italian calendar, 3D geometry for CAD/CNC, formal proofs in Lean 4 and 187 engineering, physics and
 chemistry operations.
 
 Any AI with MCP access can use it, local or in the cloud: assistants such as Claude Code, Claude Desktop,
 OpenAI Codex and Gemini CLI, and local models run through an MCP client. A model without an MCP client
 can use the same tools as function definitions (step 4).
 
-**Status: version 0.20.0.** All 42 tools answer: the 10 computation tools, the 4
-largest split into drawers of at most 12 operations (decision D122), grouped into 29 numbered levels
-that a client can list one by one (decision D123); level 16 is robotics (decision D124), level 17 is
-CNC (decision D125), level 18 is control systems, signals and PLC timing (decision D127), level 19 is statistics (decision D128), level 20 is optimization (decision D129), level 21 is finance (decision D130), level 22 is vehicles and energy (decision D131), level 23 is information and codes (decision D132), level 24 is cryptography for study, not for real keys (decision D133), level 25 is 3D-printer motion (decision D134), level 26 is electrical installations (decision D135), level 27 is acoustics and building physics (decision D136), level 28 is materials (decision D137), level 29 is reactor physics and radiation protection (decision D138); level 10 has 2D and
-3D frames (decision D126). The contract defines 318 operations and all 318 are implemented (for `eng_calc` a test compares the contract with the code).
+**Status: version 0.20.1.** All 42 tools answer: the 10 computation tools, the 4 largest split into
+drawers of at most 12 operations (decision D122), grouped into 29 numbered levels that a client can
+list one by one (decision D123, table in "Levels" below). Levels 16-29 were added one subject at a
+time (decisions D124-D138); level 10 has 2D and 3D frames (decision D126). The contract defines 318
+operations and all 318 are implemented (for `eng_calc` a test compares the contract with the code).
 
 ## Why
 
@@ -61,6 +61,7 @@ computation tools instead; every name of both sets can always be called.
 | `geom3d_measure` | distances, intersections, solid, section, mesh and point-cloud properties | 9 |
 | `geom3d_sketch` | bolt circles, 2D profiles, fillets, triangles, curves, CAD pick points, patterns | 8 |
 | `robotics` | robot arms (forward and inverse kinematics, Jacobian, Newton-Euler dynamics), trajectories, differential-drive wheeled robots | 6 |
+| `cnc` | tool life, surface finish, arcs, tool offsets, threads, 5-axis kinematics | 6 |
 | `eng_structures` | Hooke's law, beams, continuous beams, plates, trusses, cables, buckling, torsion, pressure vessels | 9 |
 | `eng_stress` | failure criteria, strain rosettes, stress concentration, thermal stress, fatigue, Hertz contact, fits, a material database with cited sources | 8 |
 | `eng_machine_design` | shafts, bolts, welds, springs, spur and planetary gears, bearings, belts, CNC cutting | 10 |
@@ -72,11 +73,23 @@ computation tools instead; every name of both sets can always be called.
 | `eng_optics_waves` | optics and acoustics, geometric and wave optics, waves and modulation, electromagnetic radiation, photometry | 6 |
 | `eng_modern_physics` | CODATA 2022 constants, modern physics, special relativity, nuclide data (AME2020, NUBASE2020), decay, nuclear reactions and scattering | 7 |
 | `eng_chemistry` | molar mass, stoichiometry, pH, solutions, kinetics, electrochemistry, electronegativity | 7 |
+| `control_signals` | control systems, signals and PLC timing | 9 |
+| `statistics` | tests, intervals, regression, ANOVA, Bayes | 8 |
+| `optimization` | networks, transport, knapsack, quadratic programming, critical path | 8 |
+| `finance` | loans, bonds, options, cost of capital, depreciation, investment appraisal | 8 |
+| `vehicle_energy` | road load, EV range, battery packs, solar PV, wind, gear motors, storage, charging | 8 |
+| `information_codes` | entropy, Huffman, Hamming, CRC, checksums, channel capacity, link budget, BER | 8 |
+| `cryptography_study` | RSA, Diffie-Hellman, ElGamal, elliptic curves, classical ciphers, hashes (for study, not for real keys) | 8 |
+| `printer_motion` | 3D-printer motion: steps/mm, trapezoids, junction deviation, input shaping, linear advance, delta, CoreXY | 8 |
+| `electrical_installations` | voltage drop, short circuit, power-factor correction, protection, earthing, lighting | 8 |
+| `acoustics_building` | reverberation, sound insulation, noise, room modes, absorbers, U-value, Glaser, heat load | 8 |
+| `materials` | composites and laminates, fracture mechanics, crack growth, creep, strain life, rainflow, diffusion | 8 |
+| `nuclear_radiation` | reactor criticality and kinetics, decay heat, shielding, gamma dose, ICRP weighting, counting | 8 |
 
-The 11 `eng_*` drawers are computed by `eng_calc`: inputs in SI units (or `[value, "unit"]`),
-results with units and the formula used. The description of each `eng_*` drawer lists the
+The 23 drawers from `eng_structures` to `nuclear_radiation` are computed by `eng_calc`: inputs in SI units (or `[value, "unit"]`),
+results with units and the formula used. The description of each of these drawers lists the
 `params` keys of each of its operations. The drawers of `math_solve` (`math_algebra` to
-`math_physics`), `number_theory` (`number_*`) and `geom3d_calc` (`geom3d_*`) give the same results
+`math_physics`), `number_theory` (`number_*`) and `geom3d_calc` (`geom3d_*`, `robotics`, `cnc`) give the same results
 as their parent tool.
 
 The full contract (names, JSON schemas, examples) is in `docs/spec/SPEC_OCE_MATH_MCP_V3.md` and in
@@ -92,7 +105,7 @@ and `OCE_MATH_LEVELS` lists only the chosen ones:
 
 | Level | Subject | Tools |
 |---|---|---|
-| 0 | every level (also when the variable is not set) | all 30 |
+| 0 | every level (also when the variable is not set) | all 42 |
 | 1 | basic arithmetic and checking | `math_eval`, `math_verify` |
 | 2 | dates and deadlines | `date_calc` |
 | 3 | algebra: equations, systems, matrices, polynomials | `math_algebra` |
@@ -198,14 +211,14 @@ calls with known answers. It prints a JSON report and exits with code 0 only if 
 ```json
 {
   "ok": true,
-  "server_version": "0.20.0",
+  "server_version": "0.20.1",
   "python": "3.12.13",
   "tools": 42,
   "checks": [
     {
       "name": "initialize",
       "ok": true,
-      "detail": "oce-math-mcp 0.20.0"
+      "detail": "oce-math-mcp 0.20.1"
     },
     {
       "name": "tools/list",
@@ -224,7 +237,7 @@ calls with known answers. It prints a JSON report and exits with code 0 only if 
     }
   ],
   "lean": "not installed (optional: --install-lean)",
-  "seconds": 3.06
+  "seconds": 3.22
 }
 ```
 
@@ -299,7 +312,7 @@ Only `lean_check` needs it. See [Lean 4 and Mathlib](#lean-4-and-mathlib).
 ### Platform
 
 Tested on Windows 10 with Python 3.12.13 and 3.13.13, and on Ubuntu 22.04 (x86_64) with Python
-3.12.13 (version 0.20.0, 2026-12-22): `--self-check` passes and the test suite gives 2,190
+3.12.13 (version 0.20.1, 2026-12-22): `--self-check` passes and the test suite gives 2,190
 passed and 8 skipped (Lean and `pyarrow` not installed). On Linux the memory
 limit of the computing process is `RLIMIT_AS`: `/proc/<pid>/limits` of a worker shows 1,073,741,824
 bytes for `memory_mb = 1024`, and a 12.8 GB array is refused. Not tested: Lean on Linux, and macOS.
