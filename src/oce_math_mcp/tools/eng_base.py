@@ -340,6 +340,15 @@ def factor(unit: str, kind: str, key: str) -> float:
     return found[1]
 
 
+def _speed_unit(key: str, raw: float) -> ToolError:
+    """D141: n, n1 and n2 are written in rpm everywhere; a bare number was read as rad/s in silence."""
+    return ToolError(
+        "INVALID_ARGUMENT",
+        f'params.{key} is a speed: write its unit, [{raw:g}, "rpm"] or [{raw:g}, "rad/s"].',
+        f'{{"{key}": [{raw:g}, "rpm"]}}',
+    )
+
+
 def qty(
     p: dict[str, Any],
     key: str,
@@ -349,7 +358,10 @@ def qty(
     positive: bool = True,
     default: float | None = None,
 ) -> float | None:
-    """Reads an SI number or a pair [value, "unit"]; kind None = pure number."""
+    """Reads an SI number or a pair [value, "unit"]; kind None = pure number.
+
+    A speed called n, n1 or n2 has no default unit (D141); omega stays in rad/s.
+    """
     raw = from_text(p.get(key))
     if raw is None:
         if default is not None or not need:
@@ -377,6 +389,8 @@ def qty(
         raise ToolError("INVALID_ARGUMENT", f"params.{key} must be finite.")
     if unit is not None and kind is not None:
         v *= factor(unit, kind, key)
+    elif kind == "angular_velocity" and key in ("n", "n1", "n2"):
+        raise _speed_unit(key, v)
     if positive and v <= 0:
         raise ToolError("INVALID_ARGUMENT", f"params.{key} must be > 0.")
     return v

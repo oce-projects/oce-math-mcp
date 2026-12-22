@@ -173,6 +173,10 @@
           "type": "array",
           "description": "[a, b] for integrate/summation, [point, dir] for limit, [x0] for series, [[x,a,b],[y,c,d],...] for multi_integrate/surface_integral, [t0, t1] for numeric ode, [t1, t2] for the action of lagrangian."
         },
+        "at": {
+          "type": "object",
+          "description": "A point {name: number}. diff, partial_diff, gradient, divergence, curl, laplacian, jacobian, hessian: adds result.value there. For thermo_relations: numbers for the symbols, e.g. {\"T\": 300, \"V\": 0.0224, \"n\": 1, \"R\": 8.314462618}; adds result.values. For born_scattering: numbers > 0 for every constant of V, mu, hbar and q (or k and theta in radians), e.g. {\"V0\": 50, \"a\": 1.2, \"mu\": 1, \"hbar\": 1, \"q\": 0.8}: gives result.values (q, f, dsigma_dOmega) from the numerical integral, without the closed form."
+        },
         "coords": {
           "type": "string",
           "enum": [
@@ -244,6 +248,10 @@
         "bounds": {
           "type": "array",
           "description": "[a, b] for integrate/summation, [point, dir] for limit, [x0] for series, [[x,a,b],[y,c,d],...] for multi_integrate/surface_integral, [t0, t1] for numeric ode, [t1, t2] for the action of lagrangian."
+        },
+        "at": {
+          "type": "object",
+          "description": "A point {name: number}. diff, partial_diff, gradient, divergence, curl, laplacian, jacobian, hessian: adds result.value there. For thermo_relations: numbers for the symbols, e.g. {\"T\": 300, \"V\": 0.0224, \"n\": 1, \"R\": 8.314462618}; adds result.values. For born_scattering: numbers > 0 for every constant of V, mu, hbar and q (or k and theta in radians), e.g. {\"V0\": 50, \"a\": 1.2, \"mu\": 1, \"hbar\": 1, \"q\": 0.8}: gives result.values (q, f, dsigma_dOmega) from the numerical integral, without the closed form."
         },
         "numeric_samples": {
           "type": "array",
@@ -426,7 +434,7 @@
         },
         "at": {
           "type": "object",
-          "description": "For thermo_relations: numbers for the symbols, e.g. {\"T\": 300, \"V\": 0.0224, \"n\": 1, \"R\": 8.314462618}; adds result.values. For born_scattering: numbers > 0 for every constant of V, mu, hbar and q (or k and theta in radians), e.g. {\"V0\": 50, \"a\": 1.2, \"mu\": 1, \"hbar\": 1, \"q\": 0.8}: gives result.values (q, f, dsigma_dOmega) from the numerical integral, without the closed form."
+          "description": "A point {name: number}. diff, partial_diff, gradient, divergence, curl, laplacian, jacobian, hessian: adds result.value there. For thermo_relations: numbers for the symbols, e.g. {\"T\": 300, \"V\": 0.0224, \"n\": 1, \"R\": 8.314462618}; adds result.values. For born_scattering: numbers > 0 for every constant of V, mu, hbar and q (or k and theta in radians), e.g. {\"V0\": 50, \"a\": 1.2, \"mu\": 1, \"hbar\": 1, \"q\": 0.8}: gives result.values (q, f, dsigma_dOmega) from the numerical integral, without the closed form."
         },
         "domain": {
           "type": "string",

@@ -87,7 +87,7 @@ DRAWERS: tuple[Drawer, ...] = (
             "summation",
             "function_study",
         ),
-        fields=("expr", "variables", "order", "bounds", "coords"),
+        fields=("expr", "variables", "order", "bounds", "coords", "at"),
     ),
     Drawer(
         "math_vector",
@@ -107,7 +107,15 @@ DRAWERS: tuple[Drawer, ...] = (
             "lagrange_optimize",
             "optimize_num",
         ),
-        fields=("expr", "vector_field", "constraints", "variables", "bounds", "numeric_samples"),
+        fields=(
+            "expr",
+            "vector_field",
+            "constraints",
+            "variables",
+            "bounds",
+            "numeric_samples",
+            "at",
+        ),
     ),
     Drawer(
         "math_ode_transforms",

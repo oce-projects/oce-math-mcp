@@ -5,7 +5,7 @@
 
 ## Badges
 
-![Version](https://img.shields.io/badge/version-0.22.0-blue)
+![Version](https://img.shields.io/badge/version-0.23.0-blue)
 ![Python](https://img.shields.io/badge/python-3.12%2B-blue)
 ![Platform](https://img.shields.io/badge/platform-windows%20%7C%20linux-lightgrey)
 ![License](https://img.shields.io/badge/license-Apache--2.0-green)
@@ -20,7 +20,7 @@ Any AI with MCP access can use it, local or in the cloud: assistants such as Cla
 OpenAI Codex and Gemini CLI, and local models run through an MCP client. A model without an MCP client
 can use the same tools as function definitions (step 4).
 
-**Status: version 0.22.0.** All 42 tools answer: the 10 computation tools, the 4 largest split into
+**Status: version 0.23.0.** All 42 tools answer: the 10 computation tools, the 4 largest split into
 drawers of at most 12 operations (decision D122), grouped into 29 numbered levels that a client can
 list one by one (decision D123, table in "Levels" below). Levels 16-29 were added one subject at a
 time (decisions D124-D138); level 10 has 2D and 3D frames (decision D126). The contract defines 318
@@ -211,14 +211,14 @@ calls with known answers. It prints a JSON report and exits with code 0 only if 
 ```json
 {
   "ok": true,
-  "server_version": "0.22.0",
+  "server_version": "0.23.0",
   "python": "3.12.13",
   "tools": 42,
   "checks": [
     {
       "name": "initialize",
       "ok": true,
-      "detail": "oce-math-mcp 0.22.0"
+      "detail": "oce-math-mcp 0.23.0"
     },
     {
       "name": "tools/list",

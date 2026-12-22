@@ -66,6 +66,15 @@ def _lg(x: float) -> float:
 # ------------------------------------------------------------------ reverberation_time
 
 
+def _surfaces(n: int) -> list[str]:
+    """Names of the n surfaces of a wall, from the inside: their temperatures were misread (D141)."""
+    return [
+        "inner surface",
+        *(f"between layers {i} and {i + 1}" for i in range(1, n - 1)),
+        "outer surface",
+    ]
+
+
 @op("reverberation_time", ("volume", "surfaces", "air_absorption", "speed_of_sound", "air_temperature", "sound_power_level",
                            "distance", "directivity"))  # fmt: skip
 def _reverb(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
@@ -368,6 +377,7 @@ def _u(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
             temps.append(temps[-1] - q * r)
         out |= {
             "heat_flux": q,
+            "interface_names": _surfaces(len(temps)),
             "interface_temperatures": temps,
             "inner_surface_temperature": temps[0],
         }
@@ -445,6 +455,7 @@ def _glaser(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
                 pv.append(ya + (yb - ya) * (xs - xa) / (xb - xa) if xb > xa else ya)
                 break
     out: dict[str, Any] = {
+        "interface_names": _surfaces(len(temps)),
         "interface_temperatures": temps,
         "saturation_pressures": ps,
         "vapour_pressures": pv,

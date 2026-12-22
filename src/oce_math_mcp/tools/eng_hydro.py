@@ -16,7 +16,7 @@ from typing import Any, cast
 from ..envelope import Ctx
 from ..errors import ToolError
 from ..fmt import fmt_float
-from .eng_base import choice, need, one_of, only, op, qty, temperature, units_for
+from .eng_base import choice, from_text, need, one_of, only, op, qty, temperature, units_for
 from .eng_thermo import G0, GAMMA_AIR, R_AIR
 
 _EPS = 2.220446049250313e-16
@@ -233,7 +233,15 @@ def _pump(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
             ctx.formula += "; T = P_shaft / omega"
         ctx.formatted = f"Hydraulic power {fmt_float(Ph / 1e3, 4)} kW, shaft power {fmt_float(Ph / eta / 1e3, 4)} kW."
     elif mode == "affinity":
-        n1, n2 = need(p, "n1", "angular_velocity"), need(p, "n2", "angular_velocity")
+        paired = [isinstance(from_text(p.get(k)), list | tuple) for k in ("n1", "n2")]
+        if any(paired) and not all(paired):
+            raise ToolError(
+                "INVALID_ARGUMENT",
+                "affinity: write the unit on both n1 and n2, or on neither (only their ratio counts).",
+                '{"n1": [1450, "rpm"], "n2": [2900, "rpm"]}',
+            )
+        kind_n = "angular_velocity" if all(paired) else None  # D141: a ratio needs no unit
+        n1, n2 = need(p, "n1", kind_n), need(p, "n2", kind_n)
         sr, dr = n2 / n1, _pair(p, "D1", "D2", "length")
         rr = _pair(p, "rho1", "rho2", "density")
         if not any(p.get(k) is not None for k in ("Q1", "H1", "P1")):

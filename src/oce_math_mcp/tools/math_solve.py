@@ -80,6 +80,50 @@ def _domain(name: str) -> Any:
     }[name]
 
 
+def _value_at(args: dict[str, Any], names: list[Any], e: Any) -> Any:
+    """Value of e (an expression, a list or a Matrix) at the point `at`; None without `at` (D141)."""
+    at = args.get("at")
+    if at is None:
+        return None
+    example = "{" + ", ".join(f'"{v}": {i + 1}' for i, v in enumerate(names)) + "}"
+    if not isinstance(at, dict) or not at:
+        raise ToolError("INVALID_ARGUMENT", "'at' is an object {name: number}.", example)
+    free = set().union(*(x.free_symbols for x in (e if isinstance(e, list) else [e])))
+    known = {s.name: s for s in [*names, *free]}
+    subs = {}
+    for name, raw in at.items():
+        if name not in known:
+            raise ToolError("INVALID_ARGUMENT", f"at.{name} is not a symbol of the expression.")
+        v = None if isinstance(raw, bool) else expr_of(str(raw), _g(args))
+        if v is None or v.free_symbols or _num(v) is None:
+            raise ToolError("INVALID_ARGUMENT", f"at.{name} must be a finite real number.", example)
+        subs[known[name]] = v
+
+    def one(x: Any) -> float:
+        left = sorted(s.name for s in x.free_symbols - set(subs))
+        if left:
+            raise ToolError("INVALID_ARGUMENT", f"'at' needs a value for {', '.join(left)}.")
+        n = _num(x.subs(subs))
+        if n is None:
+            raise ToolError("MATH_ERROR", "No finite real value at this point.")
+        return n
+
+    if isinstance(e, sp.MatrixBase):
+        return [[one(x) for x in e.row(i)] for i in range(e.rows)]
+    return [one(x) for x in e] if isinstance(e, list) else one(e)
+
+
+def _with_value(
+    args: dict[str, Any], names: list[Any], e: Any, out: dict[str, Any], ctx: Ctx
+) -> dict[str, Any]:
+    """Adds result.value and its text when the call gives a point."""
+    v = _value_at(args, names, e)
+    if v is not None:
+        out["value"] = v
+        ctx.formatted += f"; at {args['at']}: {v}"
+    return out
+
+
 # ------------------------------------------------------------------ equations
 
 
@@ -235,7 +279,13 @@ def _rule_name(f: Any, x: Any) -> str:
 def _diff_op(args: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     g = _g(args)
     f = expr_of(_need(args, "expr", "sin(x)*x"), g)
-    x = auto_vars(f, args.get("variables"))[0]
+    names = auto_vars(f, args.get("variables"))
+    x = names[0]
+    if len(args.get("variables") or []) > 1:  # D141: the others were left out in silence
+        ctx.warn(
+            f"diff derives with respect to {x} only; for the mixed derivative use partial_diff "
+            "with one entry of variables for each derivative."
+        )
     n = int(args.get("order", 1) or 1)
     if n < 1 or n > 50:
         raise ToolError("INVALID_ARGUMENT", "order must be between 1 and 50.", "2")
@@ -257,7 +307,7 @@ def _diff_op(args: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
             f"Back-check with a numerical derivative at 3 points: {'passed' if verified else 'failed'}."
         )
     ctx.formatted = f"Derivative: {ds}"
-    return {"derivative": str(ds), "verified": verified}
+    return _with_value(args, names, ds, {"derivative": str(ds), "verified": verified}, ctx)
 
 
 def _mp_value(e: Any, at: dict[Any, Any]) -> Any:
@@ -316,7 +366,7 @@ def _partial(args: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         orders[v] = orders.get(v, 0) + 1
     verified = _check_derivative_numeric(f, d, list(orders.items()))
     ctx.formatted = f"Partial derivative: {d}"
-    return {"derivative": str(d), "verified": verified}
+    return _with_value(args, xs, d, {"derivative": str(d), "verified": verified}, ctx)
 
 
 # ------------------------------------------------------------------ integrals
@@ -760,7 +810,7 @@ def _gradient(args: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     xs = auto_vars(f, args.get("variables"))
     grad = [sp.simplify(sp.diff(f, v)) for v in xs]
     ctx.formatted = f"∇f = {grad}"
-    return {"gradient": [str(c) for c in grad]}
+    return _with_value(args, xs, grad, {"gradient": [str(c) for c in grad]}, ctx)
 
 
 @op("laplacian")
@@ -770,7 +820,7 @@ def _laplacian(args: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     xs = auto_vars(f, args.get("variables"))
     lap = sp.simplify(sp.Add(*(sp.diff(f, v, 2) for v in xs)))
     ctx.formatted = f"∇²f = {lap}"
-    return {"laplacian": str(lap)}
+    return _with_value(args, xs, lap, {"laplacian": str(lap)}, ctx)
 
 
 def _field(args: dict[str, Any]) -> tuple[list[Any], list[Any]]:
@@ -798,7 +848,7 @@ def _divergence(args: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         )
     div = sp.simplify(sp.Add(*(sp.diff(c, v) for c, v in zip(comps, xs, strict=True))))
     ctx.formatted = f"∇·F = {div}"
-    return {"divergence": str(div)}
+    return _with_value(args, xs, div, {"divergence": str(div)}, ctx)
 
 
 @op("curl")
@@ -818,16 +868,21 @@ def _curl(args: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         sp.simplify(sp.diff(Q, x) - sp.diff(P, y)),
     ]
     ctx.formatted = f"∇×F = {c}"
-    return {"curl": [str(v) for v in c]}
+    return _with_value(args, xs, c, {"curl": [str(v) for v in c]}, ctx)
 
 
 @op("jacobian")
 def _jacobian(args: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     comps, xs = _field(args)
     J = sp.Matrix(comps).jacobian(xs)
-    det = str(sp.simplify(J.det())) if J.shape[0] == J.shape[1] else None
+    det = sp.simplify(J.det()) if J.shape[0] == J.shape[1] else None
     ctx.formatted = f"J = {mat_str(J)}"
-    return {"jacobian": mat_str(J), "determinant": det}
+    out = {"jacobian": mat_str(J), "determinant": None if det is None else str(det)}
+    out = _with_value(args, xs, J, out, ctx)
+    if det is not None and "value" in out:
+        out["determinant_value"] = _value_at(args, xs, det)
+        ctx.formatted += f", determinant {out['determinant_value']}"
+    return out
 
 
 @op("hessian")
@@ -866,7 +921,7 @@ def _hessian(args: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
             kind = "saddle"
         pts.append({"point": {str(v): str(c.get(v, v)) for v in xs}, "type": kind})
     ctx.formatted = f"Hessian: {mat_str(H)}"
-    return {"hessian": mat_str(H), "critical_points": pts}
+    return _with_value(args, xs, H, {"hessian": mat_str(H), "critical_points": pts}, ctx)
 
 
 @op("lagrange_optimize")

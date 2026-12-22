@@ -2,6 +2,18 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.23.0 - 2026-12-22
+
+- Readings that were wrong in silence (D141, spec 5.19.0), from the same bench of 270 questions run again with
+  the local model in 6 and in 8 bits.
+- **A speed called `n`, `n1` or `n2` needs its unit** (`[1450, "rpm"]`): a bare number was read as rad/s, 9.5 times
+  too fast in rpm (a bearing life of 702.6 h instead of 6,708.9 h). It touches `bearing_life`, `belt_drive`,
+  `cnc_machining`, `gear_spur`, `shaft_torsion_bending` and `pump_system`. `omega` stays in rad/s.
+- `at` gives the value at a point for `diff`, `partial_diff`, `gradient`, `divergence`, `curl`, `laplacian`,
+  `jacobian` (with `determinant_value`) and `hessian`.
+- `diff` warns when more than one variable is given: it derives with respect to the first only.
+- `glaser_condensation` and `u_value` name the surfaces of their temperatures (`interface_names`).
+
 ## 0.22.0 - 2026-12-22
 
 - Inputs as models write them, results that cannot be misread (D140, spec 5.18.0), from a bench

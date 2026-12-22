@@ -52,7 +52,8 @@ decision D47;
 5.15.0: materials, decision D137: 8 operations of `eng_calc` in the drawer `materials`, level 28;
 5.16.0: reactor physics and radiation protection, decision D138: 8 operations of `eng_calc` in the drawer `nuclear_radiation`, level 29;
 5.17.0: first calls that are almost right, decision D139: products without the sign when they have one reading, hints for wrong names, kVA and MVA for apparent power, `radians` and `degrees`, `weekday_holidays_excluded` in `date_calc.diff`;
-5.18.0: inputs as models write them, decision D140: the drawers of `eng_calc` give the values allowed for a text (`mode`, `shape`...), the geometry drawers give their keys, quantities as `"1.6 MPa"` and `cm^4`, every order and notation of an ODE, `values` of an ODE at `bounds`, `dft_modulus`, `coefficient_names`). Server: `oce-math-mcp` (package `oce_math_mcp`).
+5.18.0: inputs as models write them, decision D140: the drawers of `eng_calc` give the values allowed for a text (`mode`, `shape`...), the geometry drawers give their keys, quantities as `"1.6 MPa"` and `cm^4`, every order and notation of an ODE, `values` of an ODE at `bounds`, `dft_modulus`, `coefficient_names`;
+5.19.0: readings that were wrong in silence, decision D141: a speed called `n`, `n1` or `n2` needs its unit, `at` gives the value of a derivative at a point, a warning when `diff` leaves a variable out, `interface_names`). Server: `oce-math-mcp` (package `oce_math_mcp`).
 
 **This spec replaces V2** (`SPEC_OCE_MATH_MCP_E_PIANO_V2.md`) for the tool catalogue and for the
 JSON schemas. The decisions behind it are D13-D21 in `docs/DECISIONS.md`.
@@ -118,10 +119,10 @@ than 12 operations; the split tools give drawers of 5 to 11.
 |---|---|---|---|
 | `math_eval` | `math_eval` | all | 733 |
 | `math_algebra` | `math_solve` | `solve`, `solve_system`, `inequality`, `simplify`, `factor`, `expand`, `partial_fractions`, `polynomial`, `complex_ops`, `matrix` | 1685 |
-| `math_calculus` | `math_solve` | `diff`, `partial_diff`, `integrate`, `multi_integrate`, `limit`, `series`, `summation`, `function_study` | 1373 |
-| `math_vector` | `math_solve` | `gradient`, `divergence`, `curl`, `laplacian`, `jacobian`, `hessian`, `line_integral`, `surface_integral`, `lagrange_optimize`, `optimize_num` | 1699 |
+| `math_calculus` | `math_solve` | `diff`, `partial_diff`, `integrate`, `multi_integrate`, `limit`, `series`, `summation`, `function_study` | 1940 |
+| `math_vector` | `math_solve` | `gradient`, `divergence`, `curl`, `laplacian`, `jacobian`, `hessian`, `line_integral`, `surface_integral`, `lagrange_optimize`, `optimize_num` | 2266 |
 | `math_ode_transforms` | `math_solve` | `ode`, `laplace`, `inv_laplace`, `fourier_fft`, `riccati_lqr`, `recurrence` | 1877 |
-| `math_physics` | `math_solve` | `thermo_relations`, `wavefunction`, `lagrangian`, `central_force`, `born_scattering` | 4778 |
+| `math_physics` | `math_solve` | `thermo_relations`, `wavefunction`, `lagrangian`, `central_force`, `born_scattering` | 4905 |
 | `math_numeric` | `math_numeric` | all | 2926 |
 | `math_verify` | `math_verify` | all | 1590 |
 | `number_primes` | `number_theory` | `is_prime`, `factorint`, `divisors`, `totient`, `mobius`, `next_prime`, `prev_prime`, `nth_prime`, `prime_pi`, `primerange` | 894 |
@@ -158,7 +159,7 @@ than 12 operations; the split tools give drawers of 5 to 11.
 | `acoustics_building` | `eng_calc` | `reverberation_time`, `sound_insulation`, `noise_levels`, `room_modes`, `resonant_absorber`, `u_value`, `glaser_condensation`, `building_heat_load` | 3044 |
 | `materials` | `eng_calc` | `composite_ply`, `laminate_clt`, `fracture_mechanics`, `crack_growth`, `creep`, `strain_life`, `rainflow_count`, `solid_diffusion` | 3694 |
 | `nuclear_radiation` | `eng_calc` | `reactor_criticality`, `reactor_kinetics`, `decay_heat`, `photon_shielding`, `gamma_dose`, `dose_weighting`, `neutron_moderation`, `counting_statistics` | 2951 |
-| **42 tools** | | | **89486** |
+| **42 tools** | | | **90747** |
 <!-- DRAWERS-END -->
 
 ### Levels (decision D123)
@@ -183,12 +184,12 @@ The characters are those of each drawer schema in the table above, summed (MCP f
 <!-- LEVELS-START -->
 | Level | Subject | Tools | Characters of the schemas |
 |---|---|---|---|
-| 0 | every level | all 42 | 89402 |
+| 0 | every level | all 42 | 90663 |
 | 1 | basic arithmetic and checking | `math_eval`, `math_verify` | 2323 |
 | 2 | dates and deadlines | `date_calc` | 2027 |
 | 3 | algebra: equations, systems, matrices, polynomials | `math_algebra` | 1685 |
-| 4 | calculus: derivatives, integrals, limits, series | `math_calculus` | 1373 |
-| 5 | vector calculus and optimization | `math_vector` | 1699 |
+| 4 | calculus: derivatives, integrals, limits, series | `math_calculus` | 1940 |
+| 5 | vector calculus and optimization | `math_vector` | 2266 |
 | 6 | differential equations and transforms | `math_ode_transforms` | 1877 |
 | 7 | numerical methods and plots | `math_numeric` | 2926 |
 | 8 | number theory | `number_primes`, `number_modular`, `number_integers` | 3230 |
@@ -197,7 +198,7 @@ The characters are those of each drawer schema in the table above, summed (MCP f
 | 11 | fluids and heat | `eng_fluids`, `eng_thermo`, `eng_heat` | 7324 |
 | 12 | electrical engineering and optics | `eng_electrical`, `eng_optics_waves` | 6220 |
 | 13 | modern physics and chemistry | `eng_modern_physics`, `eng_chemistry` | 4130 |
-| 14 | theoretical physics | `math_physics` | 4778 |
+| 14 | theoretical physics | `math_physics` | 4905 |
 | 15 | code execution: Python and Lean | `python_sandbox`, `lean_check` | 1198 |
 | 16 | robotics: robot arms and wheeled robots | `robotics` | 1295 |
 | 17 | CNC: tool life, finish, arcs, offsets, threads, 5 axes | `cnc` | 1161 |
@@ -405,8 +406,8 @@ Every operation that allows it returns `verified`: `true` only if the check succ
 | `solve` | `expr` (equation or expression = 0), `variables`, `domain` | `solutions`, `count`, `verified` |
 | `solve_system` | `expr` with `;`, `variables`, `domain` | `solutions` (list of variable→value objects), `verified` |
 | `inequality` | `expr`, `variables` | `solution_set`, `verified` |
-| `diff` | `expr`, `variables` (one), `order` | `derivative`, `verified` |
-| `partial_diff` | `expr`, `variables` (order of differentiation, e.g. `["x","y","x"]`) | `derivative`, `verified` |
+| `diff` | `expr`, `variables` (one), `order`, `at` (a point) | `derivative`, `verified`, with `at` `value`; a warning when more variables are given |
+| `partial_diff` | `expr`, `variables` (order of differentiation, e.g. `["x","y","x"]`), `at` | `derivative`, `verified`, with `at` `value` |
 | `integrate` | `expr`, `variables`, `bounds` `[a, b]` optional (`"-oo"`, `"oo"` allowed) | `integral`, `definite`, `numeric`, `verified` |
 | `multi_integrate` | `expr`, `bounds` `[[x,a,b],[y,c,d],...]` (the first is the innermost), `coords` | `integral`, `numeric`, `verified` |
 | `line_integral` | `expr` curve `"x=cos(t); y=sin(t); z=0"`, `variables` `["t"]`, `bounds` `[a, b]`, `vector_field` (3 components: work; 1 component: scalar field integral in ds) | `integral`, `numeric`, `verified` |
@@ -416,7 +417,7 @@ Every operation that allows it returns `verified`: `true` only if the check succ
 | `function_study` | `expr`, `variables` | `domain`, `zeros`, `y_intercept`, `derivative`, `critical_points`, `inflection_points`, `asymptotes`, `limits` |
 | `simplify`, `factor`, `expand`, `partial_fractions` | `expr`, `variables` | `expression`, `verified` |
 | `gradient`, `laplacian` | `expr`, `variables` | `gradient` / `laplacian` |
-| `divergence`, `curl`, `jacobian` | `vector_field`, `variables` | `divergence` / `curl` / `jacobian` and `determinant` |
+| `divergence`, `curl`, `jacobian` | `vector_field`, `variables`, `at` (also for `gradient`, `laplacian`, `hessian`) | `divergence` / `curl` / `jacobian` and `determinant`; with `at` `value` and, for a square `jacobian`, `determinant_value` |
 | `hessian` | `expr`, `variables` | `hessian`, `critical_points` with type `minimum`, `maximum`, `saddle`, `degenerate` |
 | `lagrange_optimize` | `expr` objective, `constraints` (equalities; inequalities with KKT, at most 4), `variables` | `candidates`, `maximum`, `minimum` |
 | `ode` | `expr` (e.g. `"y'' + y = 0"`), `variables` `["y","x"]` (dependent, then independent), `ics`, `bounds` `[x0, x1]` for the numerical case | `solution`, `method` (`symbolic` or `numeric`), `verified`; numerical: `x`, `y` |
@@ -1024,8 +1025,8 @@ are lists of plain numbers.
 | `noise_levels` | `mode`: `a_weighting` (`band_levels`, `bands`, exact octaves from 31.6 Hz by default), `leq` (`segments` [[dB, hours], ...]), `free_field` (`sound_power_level`, `distance`, `directivity_db`, `source` point, point_on_ground or line), `barrier` (`path_difference`, `frequency`, `speed_of_sound`) | `la`, `lz`, `a_corrections`; `leq`, `duration_h`, `lex_8h`; `spl`; `fresnel_number`, `attenuation` |
 | `room_modes` | `length`, `width`, `height`, `max_frequency` (200 Hz), `reverberation`, `speed_of_sound` or `air_temperature` | `modes` ([f, nx, ny, nz, axial, tangential or oblique], at most 500), `count`, `lowest`, `volume`, `schroeder_frequency` |
 | `resonant_absorber` | `kind`: `helmholtz` (`neck_radius`, `neck_area`, `neck_length`, `cavity_volume`, `flanged` true), `panel` (`panel_mass`, `air_gap`), `perforated` (`porosity`, `plate_thickness`, `hole_diameter`, `air_gap`); `speed_of_sound` | `frequency`, `effective_length`, `rule_60`, `effective_thickness` |
-| `u_value` | `layers` ([[thickness m, lambda], ...]), `heat_flow` (horizontal, upward, downward), `rsi`, `rse` (0.04), `inside`, `outside`, `area` | `layer_r`, `r_total`, `u`, `heat_flux`, `interface_temperatures`, `inner_surface_temperature`, `heat_loss` |
-| `glaser_condensation` | `layers` ([[thickness, lambda, mu], ...] from inside), `inside`, `outside`, `inside_rh` (0.5), `outside_rh` (0.8), `rsi` (0.25), `rse` (0.04) | `interface_temperatures`, `saturation_pressures`, `vapour_pressures`, `sd`, `condensation`, `planes` (interface, sd_from_inside, temperature, rate_g_m2_h), `inner_surface_rh` |
+| `u_value` | `layers` ([[thickness m, lambda], ...]), `heat_flow` (horizontal, upward, downward), `rsi`, `rse` (0.04), `inside`, `outside`, `area` | `layer_r`, `r_total`, `u`, `heat_flux`, `interface_names`, `interface_temperatures`, `inner_surface_temperature`, `heat_loss` |
+| `glaser_condensation` | `layers` ([[thickness, lambda, mu], ...] from inside), `inside`, `outside`, `inside_rh` (0.5), `outside_rh` (0.8), `rsi` (0.25), `rse` (0.04) | `interface_names`, `interface_temperatures`, `saturation_pressures`, `vapour_pressures`, `sd`, `condensation`, `planes` (interface, sd_from_inside, temperature, rate_g_m2_h), `inner_surface_rh` |
 | `building_heat_load` | `elements` ([[area, U], ...]), `bridges` ([[length, psi], ...]), `air_changes` (0.5 1/h), `volume`, `inside`, `outside`, `degree_days` | `h_transmission`, `h_ventilation`, `h_total`, `design_load`, `annual_energy_kwh` |
 
 ### Materials operations (decision D137, drawer `materials`, level 28)
@@ -1100,6 +1101,8 @@ Values in `params`:
   `kWh`), flow rates (`m3/h`, `L/s`, `L/min`) and volumes (`L`, `dm3`, `cm3`); D45: `ms`, `us` (times);
   temperatures as `[value, "C"]`, `"K"`, `"F"`.
   Example: `"E": [210, "GPa"]`, `"I": [800, "cm4"]`, `"n": [1450, "rpm"]`;
+- a speed called `n`, `n1` or `n2` has no default unit (D141): a bare number gives `INVALID_ARGUMENT` with the
+  example; `omega` is in rad/s. In `pump_system` `affinity` only the ratio counts: a unit on both or on neither;
 - a unit of the wrong type (`"E": [210, "mm"]`), an unexpected key, a non-finite number or
   a value outside the domain give `INVALID_ARGUMENT` with the reason. Pure numbers (`nu`, `K`,
   `epsilon`) do not accept units.
@@ -1874,7 +1877,7 @@ the interpreter runs without errors.
         "path": {"type": "object", "description": "For lagrangian: a path {coordinate: expression of t}, e.g. {\"x\": \"A*cos(w*t)\"}, with bounds [t1, t2]: gives result.action (S = integral of L dt and whether the path is stationary)."},
         "orbit": {"type": "string", "description": "For central_force: the orbit r(theta), e.g. \"p/(1 + e*cos(theta))\"; gives the force law F(r). mu is the (reduced) mass, l the angular momentum, other names positive constants."},
         "force": {"type": "string", "description": "For central_force: the force F(r), negative = attractive, e.g. \"-k/r**2\"; gives the orbit r(theta) from the Binet equation u'' + u = -mu F/(l^2 u^2), u = 1/r, when it is linear in u."},
-        "at": {"type": "object", "description": "For thermo_relations: numbers for the symbols, e.g. {\"T\": 300, \"V\": 0.0224, \"n\": 1, \"R\": 8.314462618}; adds result.values. For born_scattering: numbers > 0 for every constant of V, mu, hbar and q (or k and theta in radians), e.g. {\"V0\": 50, \"a\": 1.2, \"mu\": 1, \"hbar\": 1, \"q\": 0.8}: gives result.values (q, f, dsigma_dOmega) from the numerical integral, without the closed form."},
+        "at": {"type": "object", "description": "A point {name: number}. diff, partial_diff, gradient, divergence, curl, laplacian, jacobian, hessian: adds result.value there. For thermo_relations: numbers for the symbols, e.g. {\"T\": 300, \"V\": 0.0224, \"n\": 1, \"R\": 8.314462618}; adds result.values. For born_scattering: numbers > 0 for every constant of V, mu, hbar and q (or k and theta in radians), e.g. {\"V0\": 50, \"a\": 1.2, \"mu\": 1, \"hbar\": 1, \"q\": 0.8}: gives result.values (q, f, dsigma_dOmega) from the numerical integral, without the closed form."},
         "coords": {"type": "string", "enum": ["cartesian", "polar", "cylindrical", "spherical"], "default": "cartesian", "description": "Coordinate system for multi_integrate (Jacobian added automatically)."},
         "time": {"type": "string", "enum": ["continuous", "discrete"], "default": "continuous", "description": "CARE or DARE for riccati_lqr."},
         "domain": {"type": "string", "enum": ["real", "complex", "positive", "integer"], "default": "real", "description": "Domain of the unknowns for solve; for lagrangian the constants are real (default) or positive (masses, lengths, c: simpler square roots)."},
