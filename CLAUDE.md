@@ -29,6 +29,8 @@ datasets (for example `mix_v4`).
 - **Measured numbers**: times, counts and percentages come from a script or a test, never from a
   guess. What is not measured is written as "not tested, assumption".
 - **Version and changelog** updated at every change (`VERSION` and `CHANGELOG.md`).
+- **Release**: follow `docs/RELEASING.md`; the GitHub About box and topics come from
+  `docs/github_about.json` and are published with `tools/release/publish_github.py`.
 - **Quality**: `ruff check`, `ruff format --check`, `basedpyright`, `pytest` all green before
   saying "done", with the output as proof.
 - **No GitHub Actions**: tests run on a local machine.

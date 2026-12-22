@@ -1,11 +1,11 @@
 [project]
 name = "oce-math-mcp"
 dynamic = ["version"]
-description = "Mathematics MCP server for any language model that can call tools: exact, symbolic and numerical calculations, number theory, answer checking, Italian calendar, 3D geometry and engineering formulas."
+description = "Mathematics MCP server for any language model that can call tools: 318 deterministic operations in 29 levels, from exact arithmetic, algebra, calculus and number theory to statistics, 3D geometry, engineering, physics, chemistry and finance."
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.12"
-keywords = ["mcp", "mcp-server", "model-context-protocol", "mathematics", "sympy", "lean4", "engineering", "llm"]
+keywords = ["mcp", "mcp-server", "model-context-protocol", "llm", "tool-calling", "ai-agents", "mathematics", "computer-algebra", "sympy", "lean4", "number-theory", "numerical-methods", "statistics", "engineering", "physics", "chemistry", "cad", "cnc", "robotics"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Science/Research",

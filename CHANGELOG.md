@@ -2,6 +2,18 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.20.2 - 2026-12-22
+
+- Release process: the GitHub About box (description, homepage, topics) is now kept in
+  `docs/github_about.json` and published with `tools/release/publish_github.py`, which also
+  pushes `main` and the new tags and creates the GitHub Release (dry run by default). The
+  description gives 318 operations in 29 levels (the published one still said 89 engineering
+  operations); topics go from 11 to 20. `tests/test_release_publish.py` fails when the
+  description no longer matches the contract or the levels, checks the GitHub limits (350
+  characters, 20 topics) and the release notes. New `docs/RELEASING.md` and
+  `docs/releases/0.20.2.md`; the README says how to be notified of releases; the package
+  description and keywords of `pyproject.toml` match the About box.
+
 ## 0.20.1 - 2026-12-22
 
 - Documentation brought up to date with levels 16-29. README: the tool table lists the 13
