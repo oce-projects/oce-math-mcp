@@ -2,6 +2,18 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.11.0 - 2026-12-22
+
+- Optimization and operations research (D129, spec 5.7.0, level 20): drawer `optimization` with 8 new
+  operations of `eng_calc`. `transportation` (balanced or with a dummy row or column, HiGHS, dual
+  prices); `assignment` (Hungarian method, rectangular, maximize); `shortest_path` (Dijkstra, and
+  Bellman-Ford with negative weights and negative-cycle refusal); `max_flow` (Edmonds-Karp with the
+  minimum cut); `min_spanning_tree` (Kruskal, forests, maximize); `knapsack` (0-1, bounded and unbounded
+  by exact dynamic programming); `quadratic_program` (convex, KKT multipliers by enumeration of active
+  sets); `critical_path` (CPM and PERT). New module `tools/eng_optim.py` and
+  `tests/test_optimization_d129.py`: expected values from brute force, scipy.sparse.csgraph, an
+  independent LP form, cut enumeration and SLSQP. Mutation test: 25 of 25 caught.
+
 ## 0.10.0 - 2026-12-22
 
 - Statistics (D128, spec 5.6.0, level 19): drawer `statistics` with 8 new operations of `eng_calc`.

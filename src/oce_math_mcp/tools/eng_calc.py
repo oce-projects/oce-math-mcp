@@ -17,6 +17,7 @@ eng_truss: trusses, D59;
 eng_frame: 2D and 3D rigid-jointed frames, D126;
 eng_control: control systems, signals and PLC timing, D127;
 eng_inference: statistical inference, D128;
+eng_optim: optimization and operations research, D129;
 eng_torsion: torsion of non-circular sections, D60;
 eng_optics: geometric and wave optics, D64;
 eng_electronics: practical electronics, D65;
@@ -71,6 +72,7 @@ from . import (
     eng_modern,
     eng_nuc,
     eng_optics,
+    eng_optim,
     eng_photonics,
     eng_plates,
     eng_psychro,
@@ -121,6 +123,7 @@ __all__ = [
     "eng_modern",
     "eng_nuc",
     "eng_optics",
+    "eng_optim",
     "eng_photonics",
     "eng_plates",
     "eng_psychro",

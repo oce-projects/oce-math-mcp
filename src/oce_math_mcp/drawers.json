@@ -1676,5 +1676,35 @@
         "params"
       ]
     }
+  },
+  {
+    "name": "optimization",
+    "description": "Optimization and operations research (D129). Put the inputs in params. transportation: supply, demand, cost (rows x columns), maximize. assignment: cost matrix, maximize. Graphs: edges [[from, to, weight or capacity]], nodes are numbers or names. shortest_path: edges, source, target, directed (default true; negative weights by Bellman-Ford). max_flow: edges, source, sink (min cut too). min_spanning_tree: edges, maximize. knapsack: values, weights (integers), capacity, kind zero_one, bounded (counts) or unbounded. quadratic_program: Q, c, A_eq, b_eq, A_ub, b_ub (convex, KKT multipliers). critical_path: activities [{name, duration or optimistic, most_likely, pessimistic, after}]. General LP and MILP: math_numeric linprog. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Results are in SI units, with the formula used. Keys of params by operation: transportation: cost, demand, maximize, supply; assignment: cost, maximize; shortest_path: directed, edges, source, target; max_flow: edges, sink, source; min_spanning_tree: edges, maximize; knapsack: capacity, counts, kind, values, weights; quadratic_program: A_eq, A_ub, Q, b_eq, b_ub, c; critical_path: activities.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "transportation",
+            "assignment",
+            "shortest_path",
+            "max_flow",
+            "min_spanning_tree",
+            "knapsack",
+            "quadratic_program",
+            "critical_path"
+          ]
+        },
+        "params": {
+          "type": "object",
+          "description": "Inputs of the operation: a number in the SI unit, or [value, \"unit\"]. The keys of every operation are in the tool description."
+        }
+      },
+      "required": [
+        "operation",
+        "params"
+      ]
+    }
   }
 ]

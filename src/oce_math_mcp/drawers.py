@@ -1,10 +1,10 @@
 """Drawers (D122): the tools that a model sees, at most 12 operations each.
 
 The 10 computation tools of the contract (`tools.json`) stay as they are. The 4 largest ones
-(`eng_calc` 107 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
+(`eng_calc` 115 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
 drawers by subject: a drawer holds some operations of its parent tool and only the fields that
-these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 32 tools
-(28 in D122, plus `robotics` in D124, `cnc` in D125, `control_signals` in D127 and `statistics` in D128)
+these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 33 tools
+(28 in D122, plus `robotics` in D124, `cnc` in D125, `control_signals` in D127, `statistics` in D128 and `optimization` in D129)
 instead of 10, but no tool has more than 12 operations: the
 rule comes from an earlier assistant of the maintainer, where 167 flat tools made the local model
 invent tool names and 14 drawers took the right choice from 52% to 100%.
@@ -621,6 +621,30 @@ DRAWERS: tuple[Drawer, ...] = (
             "sample_size",
             "bayes_conjugate",
             "correlation",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "optimization",
+        "eng_calc",
+        "Optimization and operations research (D129). Put the inputs in params. transportation: "
+        "supply, demand, cost (rows x columns), maximize. assignment: cost matrix, maximize. "
+        "Graphs: edges [[from, to, weight or capacity]], nodes are numbers or names. "
+        "shortest_path: edges, source, target, directed (default true; negative weights by "
+        "Bellman-Ford). max_flow: edges, source, sink (min cut too). min_spanning_tree: edges, "
+        "maximize. knapsack: values, weights (integers), capacity, kind zero_one, bounded "
+        "(counts) or unbounded. quadratic_program: Q, c, A_eq, b_eq, A_ub, b_ub (convex, KKT "
+        "multipliers). critical_path: activities [{name, duration or optimistic, most_likely, "
+        "pessimistic, after}]. General LP and MILP: math_numeric linprog.",
+        (
+            "transportation",
+            "assignment",
+            "shortest_path",
+            "max_flow",
+            "min_spanning_tree",
+            "knapsack",
+            "quadratic_program",
+            "critical_path",
         ),
         fields=("params",),
     ),
