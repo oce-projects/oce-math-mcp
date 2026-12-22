@@ -2,6 +2,20 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.13.0 - 2026-12-22
+
+- Vehicles, batteries and renewable energy (D131, spec 5.9.0, level 22): drawer `vehicle_energy`
+  with 8 new operations of `eng_calc`. `road_load` (aerodynamic, rolling, grade and inertia forces,
+  wheel and source power with regeneration, top speed); `ev_range` (consumption and range from the
+  road load or a given consumption); `battery_pack` (series-parallel pack, C-rate, internal
+  resistance, Peukert); `solar_pv` (sun position, module power with the NOCT cell temperature, daily
+  yield); `wind_turbine` (power with the Betz limit, tip speed ratio, torque, Weibull mean power, ISA
+  air density); `gear_motor` (DC motor line through a gear, best ratio, inertia matching);
+  `energy_storage` (flywheel, pumped hydro, capacitor, compressed air); `charging` (stored and grid
+  energy, time, cost). New module `tools/eng_energy.py` and `tests/test_energy_d131.py`: expected
+  values from numpy.roots, a rotation of the sun vector, numerical integration and a ratio scan.
+  Mutation test: 34 of 34 caught.
+
 ## 0.12.0 - 2026-12-22
 
 - Finance and valuation (D130, spec 5.8.0, level 21): drawer `finance` with 8 new operations of

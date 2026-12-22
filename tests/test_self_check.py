@@ -21,7 +21,7 @@ def test_self_check_passes(capsys: pytest.CaptureFixture[str]) -> None:
     assert code == 0, rep
     assert rep["ok"] is True
     assert rep["server_version"] == __version__
-    assert rep["tools"] == 34  # the drawers, D122, D124, D125 and D127, D128, D129, D130
+    assert rep["tools"] == 35  # the drawers, D122, D124, D125 and D127, D128, D129, D130, D131
     names = [c["name"] for c in rep["checks"]]
     assert names == ["initialize", "tools/list", "math_eval", "eng_optics_waves"], names
     assert all(c["ok"] for c in rep["checks"]), rep["checks"]

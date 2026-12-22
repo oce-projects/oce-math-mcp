@@ -19,6 +19,7 @@ eng_control: control systems, signals and PLC timing, D127;
 eng_inference: statistical inference, D128;
 eng_optim: optimization and operations research, D129;
 eng_finance: finance and valuation, D130;
+eng_energy: vehicles, batteries and renewable energy, D131;
 eng_torsion: torsion of non-circular sections, D60;
 eng_optics: geometric and wave optics, D64;
 eng_electronics: practical electronics, D65;
@@ -54,6 +55,7 @@ from . import (
     eng_elec,
     eng_electronics,
     eng_em,
+    eng_energy,
     eng_finance,
     eng_frame,
     eng_frames,
@@ -106,6 +108,7 @@ __all__ = [
     "eng_elec",
     "eng_electronics",
     "eng_em",
+    "eng_energy",
     "eng_finance",
     "eng_frame",
     "eng_frames",

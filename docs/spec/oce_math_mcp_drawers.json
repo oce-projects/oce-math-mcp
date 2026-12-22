@@ -1736,5 +1736,35 @@
         "params"
       ]
     }
+  },
+  {
+    "name": "vehicle_energy",
+    "description": "Vehicles, batteries and renewable energy (D131). Put the inputs in params, SI or [value, \"unit\"]. road_load: mass, cd, frontal_area, crr, grade (rise/run), speed, acceleration, rotational_mass_factor, or power (top speed). ev_range: battery_energy, usable_fraction, mass, cd, frontal_area, speed, drivetrain_efficiency, auxiliary_power, or consumption (J/m). battery_pack: cell_voltage, cell_capacity (Ah), series, parallel, cell_mass, cell_resistance, c_rate or current, peukert. solar_pv: mode sun_position (latitude, day_of_year, solar_time), module (p_stc, gamma, noct, irradiance, ambient), daily_energy. wind_turbine: diameter, wind_speed, cp (<= 16/27), rpm, weibull_k and weibull_c, altitude. gear_motor: stall_torque, no_load_speed, ratio, efficiency, load_torque, or motor_inertia and load_inertia. energy_storage: kind flywheel, pumped_hydro, capacitor, compressed_air. charging: energy, power, efficiency, soc_start, soc_end, price per kWh. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Results are in SI units, with the formula used. Keys of params by operation: road_load: acceleration, air_density, cd, crr, efficiency, frontal_area, grade, mass, power, rotational_mass_factor, speed; ev_range: air_density, auxiliary_power, battery_energy, cd, consumption, crr, drivetrain_efficiency, frontal_area, grade, mass, speed, usable_fraction; battery_pack: c_rate, cell_capacity, cell_mass, cell_resistance, cell_voltage, current, parallel, peukert, rated_hours, series; solar_pv: ambient, area, day_of_year, gamma, irradiance, latitude, mode, noct, p_stc, peak_sun_hours, performance_ratio, solar_time; wind_turbine: air_density, altitude, cp, diameter, rpm, temperature, weibull_c, weibull_k, wind_speed; gear_motor: efficiency, load_inertia, load_torque, motor_inertia, no_load_speed, ratio, stall_torque; energy_storage: capacitance, density, efficiency, head, inertia, kind, mass, pressure, pressure_min, radius, shape, speed_max, speed_min, voltage_max, voltage_min, volume; charging: efficiency, energy, power, price, soc_end, soc_start.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "road_load",
+            "ev_range",
+            "battery_pack",
+            "solar_pv",
+            "wind_turbine",
+            "gear_motor",
+            "energy_storage",
+            "charging"
+          ]
+        },
+        "params": {
+          "type": "object",
+          "description": "Inputs of the operation: a number in the SI unit, or [value, \"unit\"]. The keys of every operation are in the tool description."
+        }
+      },
+      "required": [
+        "operation",
+        "params"
+      ]
+    }
   }
 ]

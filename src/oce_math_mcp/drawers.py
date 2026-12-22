@@ -1,9 +1,9 @@
 """Drawers (D122): the tools that a model sees, at most 12 operations each.
 
 The 10 computation tools of the contract (`tools.json`) stay as they are. The 4 largest ones
-(`eng_calc` 123 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
+(`eng_calc` 131 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
 drawers by subject: a drawer holds some operations of its parent tool and only the fields that
-these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 34 tools
+these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 35 tools
 (28 in D122, plus one drawer for each level added since D124)
 instead of 10, but no tool has more than 12 operations: the
 rule comes from an earlier assistant of the maintainer, where 167 flat tools made the local model
@@ -671,6 +671,33 @@ DRAWERS: tuple[Drawer, ...] = (
             "break_even",
             "investment_appraisal",
             "rates_annuities",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "vehicle_energy",
+        "eng_calc",
+        "Vehicles, batteries and renewable energy (D131). Put the inputs in params, SI or [value, "
+        '"unit"]. road_load: mass, cd, frontal_area, crr, grade (rise/run), speed, acceleration, '
+        "rotational_mass_factor, or power (top speed). ev_range: battery_energy, usable_fraction, "
+        "mass, cd, frontal_area, speed, drivetrain_efficiency, auxiliary_power, or consumption "
+        "(J/m). battery_pack: cell_voltage, cell_capacity (Ah), series, parallel, cell_mass, "
+        "cell_resistance, c_rate or current, peukert. solar_pv: mode sun_position (latitude, "
+        "day_of_year, solar_time), module (p_stc, gamma, noct, irradiance, ambient), "
+        "daily_energy. wind_turbine: diameter, wind_speed, cp (<= 16/27), rpm, weibull_k and "
+        "weibull_c, altitude. gear_motor: stall_torque, no_load_speed, ratio, efficiency, "
+        "load_torque, or motor_inertia and load_inertia. energy_storage: kind flywheel, "
+        "pumped_hydro, capacitor, compressed_air. charging: energy, power, efficiency, soc_start, "
+        "soc_end, price per kWh.",
+        (
+            "road_load",
+            "ev_range",
+            "battery_pack",
+            "solar_pv",
+            "wind_turbine",
+            "gear_motor",
+            "energy_storage",
+            "charging",
         ),
         fields=("params",),
     ),
