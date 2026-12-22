@@ -312,7 +312,7 @@ Only `lean_check` needs it. See [Lean 4 and Mathlib](#lean-4-and-mathlib).
 ### Platform
 
 Tested on Windows 10 with Python 3.12.13 and 3.13.13, and on Ubuntu 22.04 (x86_64) with Python
-3.12.13 (version 0.22.0, 2026-12-22): `--self-check` passes and the test suite gives 2,273
+3.12.13 (version 0.22.0, 2026-12-22): `--self-check` passes and the test suite gives 2,281
 passed and 8 skipped (Lean and `pyarrow` not installed). On Linux the memory
 limit of the computing process is `RLIMIT_AS`: `/proc/<pid>/limits` of a worker shows 1,073,741,824
 bytes for `memory_mb = 1024`, and a 12.8 GB array is refused. Not tested: Lean on Linux, and macOS.
