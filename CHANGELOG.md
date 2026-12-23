@@ -2,6 +2,13 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.33.0 - 2026-12-23
+
+- New subject: **embeddings and search**, level 38, drawer `retrieval`, 10 operations (D151, spec 5.29.0): cosine, dot
+  product and distance with shortened embeddings, a choice of relevant but different passages, BM25 and TF-IDF word by
+  word, rank fusion, recall, MRR, average precision and nDCG, size and cost of vector indexes, product quantization,
+  MaxSim and the contrastive loss.
+
 ## 0.32.0 - 2026-12-23
 
 - New subject: **training of neural networks**, level 37, drawer `model_training`, 12 operations (D150, spec 5.28.0):

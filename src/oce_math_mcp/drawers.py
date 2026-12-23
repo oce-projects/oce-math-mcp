@@ -1,9 +1,9 @@
 """Drawers (D122): the tools that a model sees, at most 12 operations each.
 
 The 10 computation tools of the contract (`tools.json`) stay as they are. The 4 largest ones
-(`eng_calc` 267 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
+(`eng_calc` 277 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
 drawers by subject: a drawer holds some operations of its parent tool and only the fields that
-these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 50 tools
+these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 51 tools
 (28 in D122, plus one drawer for each level added since D124)
 instead of 10, but no tool has more than 12 operations: the
 rule comes from an earlier assistant of the maintainer, where 167 flat tools made the local model
@@ -1171,6 +1171,35 @@ DRAWERS: tuple[Drawer, ...] = (
             "ppo_loss",
             "model_merge",
             "checkpoint_interval",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "retrieval",
+        "eng_calc",
+        "Embeddings and search in documents, for retrieval-augmented generation (D151). Put the inputs in params. "
+        "vector_similarity: query, vectors (rows), metric cosine, dot or euclidean, dimensions (use only the first "
+        "ones, Matryoshka), top (10), names. mmr_select (relevant but different): query, vectors, count (5), balance "
+        "(0.5), names. bm25_scores: query and documents (texts), method bm25 or tf_idf, k1 (1.2), b (0.75), names, "
+        'top. rank_fusion: rankings (lists of items, RRF) with k (60), or scores [{"item": score}, ...]; weights. '
+        'retrieval_metrics: rankings (one list, or one a query), relevant (right items, or {"item": grade}), k (10), '
+        "gain exponential or linear. index_size: vectors, dimensions, kind flat, half, int8, binary, ivf, hnsw, pq or"
+        " ivf_pq, links (32), parts, code_bits (8), lists, id_bytes, text_bytes. search_cost: vectors, dimensions, "
+        "bytes_per_value (4), bandwidth, queries, lists with probes (IVF), or links with search_width (HNSW). "
+        "product_quantization: vectors, codebooks (for each part its centres), query. maxsim_score (ColBERT): query, "
+        "document (rows, one a token), normalize yes or no. contrastive_loss (InfoNCE): queries and documents (rows),"
+        " or similarities, temperature (0.05), symmetric yes or no.",
+        (
+            "vector_similarity",
+            "mmr_select",
+            "bm25_scores",
+            "rank_fusion",
+            "retrieval_metrics",
+            "index_size",
+            "search_cost",
+            "product_quantization",
+            "maxsim_score",
+            "contrastive_loss",
         ),
         fields=("params",),
     ),

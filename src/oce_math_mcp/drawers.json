@@ -2240,5 +2240,37 @@
         "params"
       ]
     }
+  },
+  {
+    "name": "retrieval",
+    "description": "Embeddings and search in documents, for retrieval-augmented generation (D151). Put the inputs in params. vector_similarity: query, vectors (rows), metric cosine, dot or euclidean, dimensions (use only the first ones, Matryoshka), top (10), names. mmr_select (relevant but different): query, vectors, count (5), balance (0.5), names. bm25_scores: query and documents (texts), method bm25 or tf_idf, k1 (1.2), b (0.75), names, top. rank_fusion: rankings (lists of items, RRF) with k (60), or scores [{\"item\": score}, ...]; weights. retrieval_metrics: rankings (one list, or one a query), relevant (right items, or {\"item\": grade}), k (10), gain exponential or linear. index_size: vectors, dimensions, kind flat, half, int8, binary, ivf, hnsw, pq or ivf_pq, links (32), parts, code_bits (8), lists, id_bytes, text_bytes. search_cost: vectors, dimensions, bytes_per_value (4), bandwidth, queries, lists with probes (IVF), or links with search_width (HNSW). product_quantization: vectors, codebooks (for each part its centres), query. maxsim_score (ColBERT): query, document (rows, one a token), normalize yes or no. contrastive_loss (InfoNCE): queries and documents (rows), or similarities, temperature (0.05), symmetric yes or no. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: vector_similarity: dimensions, metric (cosine|dot|euclidean), names, query, top, vectors; mmr_select: balance, count, names, query, vectors; bm25_scores: b, documents, k1, method (bm25|tf_idf), names, query, top; rank_fusion: k, rankings, scores, weights; retrieval_metrics: gain (exponential|linear), k, rankings, relevant; index_size: code_bits, dimensions, id_bytes, kind (flat|half|int8|binary|ivf|hnsw|pq|ivf_pq), links, lists, parts, text_bytes, vectors; search_cost: bandwidth, bytes_per_value, dimensions, links, lists, probes, queries, search_width, vectors; product_quantization: codebooks, query, vectors; maxsim_score: document, normalize (yes|no), query; contrastive_loss: documents, queries, similarities, symmetric, temperature.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "vector_similarity",
+            "mmr_select",
+            "bm25_scores",
+            "rank_fusion",
+            "retrieval_metrics",
+            "index_size",
+            "search_cost",
+            "product_quantization",
+            "maxsim_score",
+            "contrastive_loss"
+          ]
+        },
+        "params": {
+          "type": "object",
+          "description": "Inputs of the operation: a number in the SI unit, or [value, \"unit\"]. The keys of every operation are in the tool description."
+        }
+      },
+      "required": [
+        "operation",
+        "params"
+      ]
+    }
   }
 ]

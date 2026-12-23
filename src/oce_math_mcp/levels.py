@@ -131,6 +131,11 @@ LEVELS: tuple[Level, ...] = (
         "training: optimizers, schedules, memory, time and cost, scaling laws, LoRA, distillation, DPO, PPO, GRPO, merging",
         ("model_training",),
     ),
+    Level(
+        38,
+        "embeddings and search: similarity, BM25, rank fusion, recall and nDCG, vector indexes, product quantization, MaxSim",
+        ("retrieval",),
+    ),
 )
 
 _BY_NUMBER = {lv.number: lv for lv in LEVELS}
