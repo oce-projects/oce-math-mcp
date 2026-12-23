@@ -2142,5 +2142,37 @@
         "params"
       ]
     }
+  },
+  {
+    "name": "tokenizers",
+    "description": "Tokenizers and context of language models (D148). Put the inputs in params. bpe_train: words with their counts {\"hug\": 10, \"pug\": 5}, or text; merges (how many, 10), unit character or byte, end_of_word (as </w>), min_count. bpe_encode: text, merges (list of pairs in order: [\"u g\", \"h ug\"]), unit, end_of_word. wordpiece_train: words or text, merges, prefix (##). wordpiece_encode: text, vocabulary (list), prefix, unknown ([UNK]). unigram_encode (best cut by Viterbi): text, counts {\"h\": 15, \"ug\": 20} or log_probabilities. utf8_bytes: text, or hex. token_statistics (entropy): tokens (list) or counts, characters. vocabulary_growth: Zipf with vocabulary, exponent (1), top (coverage of the first ones), rank, total; Heaps with k and beta, or sizes and different (lists) to fit them. chunk_plan: tokens, chunk, overlap, minimum (new tokens of the last chunk), bytes_per_chunk. token_budget: tokens, or characters with characters_per_token, or words with tokens_per_word; context, system, output, input_price and output_price (a million tokens), cached, cached_price, requests. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: bpe_train: end_of_word, merges, min_count, text, unit (character|byte), words; bpe_encode: end_of_word, merges, text, unit (character|byte); wordpiece_train: merges, prefix, text, words; wordpiece_encode: prefix, text, unknown, vocabulary; unigram_encode: counts, log_probabilities, text; utf8_bytes: hex, text; token_statistics: characters, counts, tokens; vocabulary_growth: beta, different, exponent, k, rank, sizes, top, total, vocabulary; chunk_plan: bytes_per_chunk, chunk, minimum, overlap, tokens; token_budget: cached, cached_price, characters, characters_per_token, context, input_price, output, output_price, requests, system, tokens, tokens_per_word, words.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "bpe_train",
+            "bpe_encode",
+            "wordpiece_train",
+            "wordpiece_encode",
+            "unigram_encode",
+            "utf8_bytes",
+            "token_statistics",
+            "vocabulary_growth",
+            "chunk_plan",
+            "token_budget"
+          ]
+        },
+        "params": {
+          "type": "object",
+          "description": "Inputs of the operation: a number in the SI unit, or [value, \"unit\"]. The keys of every operation are in the tool description."
+        }
+      },
+      "required": [
+        "operation",
+        "params"
+      ]
+    }
   }
 ]

@@ -116,6 +116,11 @@ LEVELS: tuple[Level, ...] = (
         "architecture of language models: parameters, operations, attention, RoPE, norms, experts, state spaces, images",
         ("model_architecture",),
     ),
+    Level(
+        35,
+        "tokenizers and context: BPE, WordPiece, Unigram, UTF-8, token statistics, chunks, context and price",
+        ("tokenizers",),
+    ),
 )
 
 _BY_NUMBER = {lv.number: lv for lv in LEVELS}

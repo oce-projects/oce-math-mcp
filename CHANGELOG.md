@@ -2,6 +2,12 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.30.0 - 2026-12-23
+
+- New subject: **tokenizers and context**, level 35, drawer `tokenizers`, 10 operations (D148, spec 5.26.0): byte pair
+  encoding and WordPiece, training and encoding, the best cut of a Unigram vocabulary, UTF-8 byte by byte, entropy of
+  the tokens, Zipf's and Heaps' laws, chunks with overlap, context and price of a request.
+
 ## 0.29.0 - 2026-12-23
 
 - New subject: **architecture of language models**, level 34, drawer `model_architecture`, 10 operations (D147, spec

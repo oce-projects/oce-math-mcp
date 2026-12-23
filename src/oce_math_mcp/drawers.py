@@ -1,9 +1,9 @@
 """Drawers (D122): the tools that a model sees, at most 12 operations each.
 
 The 10 computation tools of the contract (`tools.json`) stay as they are. The 4 largest ones
-(`eng_calc` 235 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
+(`eng_calc` 245 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
 drawers by subject: a drawer holds some operations of its parent tool and only the fields that
-these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 47 tools
+these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 48 tools
 (28 in D122, plus one drawer for each level added since D124)
 instead of 10, but no tool has more than 12 operations: the
 rule comes from an earlier assistant of the maintainer, where 167 flat tools made the local model
@@ -1079,6 +1079,34 @@ DRAWERS: tuple[Drawer, ...] = (
             "moe_routing",
             "ssm_scan",
             "image_patches",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "tokenizers",
+        "eng_calc",
+        "Tokenizers and context of language models (D148). Put the inputs in params. bpe_train: words with their "
+        'counts {"hug": 10, "pug": 5}, or text; merges (how many, 10), unit character or byte, end_of_word (as </w>),'
+        ' min_count. bpe_encode: text, merges (list of pairs in order: ["u g", "h ug"]), unit, end_of_word. '
+        "wordpiece_train: words or text, merges, prefix (##). wordpiece_encode: text, vocabulary (list), prefix, "
+        'unknown ([UNK]). unigram_encode (best cut by Viterbi): text, counts {"h": 15, "ug": 20} or '
+        "log_probabilities. utf8_bytes: text, or hex. token_statistics (entropy): tokens (list) or counts, "
+        "characters. vocabulary_growth: Zipf with vocabulary, exponent (1), top (coverage of the first ones), rank, "
+        "total; Heaps with k and beta, or sizes and different (lists) to fit them. chunk_plan: tokens, chunk, "
+        "overlap, minimum (new tokens of the last chunk), bytes_per_chunk. token_budget: tokens, or characters with "
+        "characters_per_token, or words with tokens_per_word; context, system, output, input_price and output_price "
+        "(a million tokens), cached, cached_price, requests.",
+        (
+            "bpe_train",
+            "bpe_encode",
+            "wordpiece_train",
+            "wordpiece_encode",
+            "unigram_encode",
+            "utf8_bytes",
+            "token_statistics",
+            "vocabulary_growth",
+            "chunk_plan",
+            "token_budget",
         ),
         fields=("params",),
     ),
