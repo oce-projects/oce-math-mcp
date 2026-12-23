@@ -348,6 +348,8 @@ def clean(v: Any) -> Any:
         return [clean(x) for x in v]
     if isinstance(v, float) and math.isfinite(v):
         r = float(f"{v:.15g}")
+        if math.isinf(r):  # D145: the largest double, rounded up, was infinity
+            return v
         return 0.0 if r == 0 else r
     return v
 

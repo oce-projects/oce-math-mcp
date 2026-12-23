@@ -2,6 +2,14 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.27.0 - 2026-12-23
+
+- New subject: **number formats and quantization**, level 32, drawer `quantization`, 10 operations (D145, spec 5.23.0): floating-point
+  formats from fp64 to fp4 with the bits of a value, integer quantization with scales and zero points (the GGUF blocks
+  Q8_0, Q4_0 and Q4_1 number by number), NF4 and ternary weights, size of a quantized model, noise and best clipping,
+  integer-only rescaling, overflow of integer kernels, a row of GPTQ, SmoothQuant scales, storage of pruned matrices.
+- Fixed: the largest double, 1.797e308, came out as infinity from every `eng_calc` operation.
+
 ## 0.26.0 - 2026-12-23
 
 - New subject: **computer hardware**, level 31, drawer `computer_hardware`, 12 operations (D144, spec 5.22.0): bandwidth and

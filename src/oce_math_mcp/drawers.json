@@ -2048,5 +2048,37 @@
         "params"
       ]
     }
+  },
+  {
+    "name": "quantization",
+    "description": "Number formats and quantization of neural networks (D145). Put the inputs in params. float_format: format fp64, fp32, fp16, bf16, fp8_e5m2, fp8_e4m3, fp6_e3m2, fp6_e2m3 or fp4_e2m1, or exponent_bits and mantissa_bits with special (ieee, one_nan, none); value: its nearest number, error and bits. quantize_values: values (list), bits, mode symmetric (GGUF Q8_0), zero_point (uint8), min_max (Q4_1) or signed_max (Q4_0), group_size, scale_format exact or fp16. codebook_quantize: values, code nf4, fp4_e2m1, ternary or levels (with levels, a list), scale, group_size. quantized_size: parameters (a number or a list), types (GGUF, as Q4_K, or a list), or bits with group_size, scale_bits, zero_bits, super_group, super_bits (double quantization); reference_bits (16), target_size. quantization_noise: bits or levels, distribution gaussian, laplace, uniform or sine, std, clip (the best one if missing). requantize_multiplier: input_scale, weight_scale, output_scale, accumulators, zero_point, low, high. dot_product_width (overflow of integer kernels): terms, bits_a, bits_b, kind_a and kind_b signed, symmetric or unsigned, accumulator_bits. gptq_row: weights, inputs (samples, a list of rows), bits, scale, damping (0.01). smoothquant_scales: activation_max, weight_max (a value a channel), alpha (0.5). sparse_storage (pruning): rows, columns, sparsity (0-1), value_bits, pointer_bits. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: float_format: exponent_bits, format (fp64|fp32|fp16|bf16|fp8_e5m2|fp8_e4m3|fp6_e3m2|fp6_e2m3|fp4_e2m1), mantissa_bits, special (ieee|one_nan|none), value; quantize_values: bits, group_size, mode (symmetric|zero_point|min_max|signed_max), scale_format (exact|fp16), values; codebook_quantize: code (nf4|fp4_e2m1|ternary|levels), group_size, levels, scale, values; quantized_size: bits, group_size, parameters, reference_bits, scale_bits, super_bits, super_group, target_size, types, zero_bits; quantization_noise: bits, clip, distribution (gaussian|laplace|uniform|sine), levels, std; requantize_multiplier: accumulators, high, input_scale, low, output_scale, weight_scale, zero_point; dot_product_width: accumulator_bits, bits_a, bits_b, kind_a, kind_b, terms; gptq_row: bits, damping, inputs, scale, weights; smoothquant_scales: activation_max, alpha, weight_max; sparse_storage: columns, pointer_bits, rows, sparsity, value_bits.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "float_format",
+            "quantize_values",
+            "codebook_quantize",
+            "quantized_size",
+            "quantization_noise",
+            "requantize_multiplier",
+            "dot_product_width",
+            "gptq_row",
+            "smoothquant_scales",
+            "sparse_storage"
+          ]
+        },
+        "params": {
+          "type": "object",
+          "description": "Inputs of the operation: a number in the SI unit, or [value, \"unit\"]. The keys of every operation are in the tool description."
+        }
+      },
+      "required": [
+        "operation",
+        "params"
+      ]
+    }
   }
 ]

@@ -101,6 +101,11 @@ LEVELS: tuple[Level, ...] = (
         "computer hardware: memory, processors, caches, PCI Express and other links, disks, power, cost",
         ("computer_hardware",),
     ),
+    Level(
+        32,
+        "number formats and quantization: fp8, bf16, scales and zero points, GGUF, NF4, noise, GPTQ, sparsity",
+        ("quantization",),
+    ),
 )
 
 _BY_NUMBER = {lv.number: lv for lv in LEVELS}

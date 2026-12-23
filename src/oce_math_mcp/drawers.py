@@ -1,9 +1,9 @@
 """Drawers (D122): the tools that a model sees, at most 12 operations each.
 
 The 10 computation tools of the contract (`tools.json`) stay as they are. The 4 largest ones
-(`eng_calc` 207 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
+(`eng_calc` 217 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
 drawers by subject: a drawer holds some operations of its parent tool and only the fields that
-these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 44 tools
+these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 45 tools
 (28 in D122, plus one drawer for each level added since D124)
 instead of 10, but no tool has more than 12 operations: the
 rule comes from an earlier assistant of the maintainer, where 167 flat tools made the local model
@@ -991,6 +991,36 @@ DRAWERS: tuple[Drawer, ...] = (
             "chip_power_scaling",
             "compute_cost",
             "power_supply_load",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "quantization",
+        "eng_calc",
+        "Number formats and quantization of neural networks (D145). Put the inputs in params. float_format: format fp64, "
+        "fp32, fp16, bf16, fp8_e5m2, fp8_e4m3, fp6_e3m2, fp6_e2m3 or fp4_e2m1, or exponent_bits and mantissa_bits with "
+        "special (ieee, one_nan, none); value: its nearest number, error and bits. quantize_values: values (list), bits, "
+        "mode symmetric (GGUF Q8_0), zero_point (uint8), min_max (Q4_1) or signed_max (Q4_0), group_size, scale_format "
+        "exact or fp16. codebook_quantize: values, code nf4, fp4_e2m1, ternary or levels (with levels, a list), scale, "
+        "group_size. quantized_size: parameters (a number or a list), types (GGUF, as Q4_K, or a list), or bits with "
+        "group_size, scale_bits, zero_bits, super_group, super_bits (double quantization); reference_bits (16), "
+        "target_size. quantization_noise: bits or levels, distribution gaussian, laplace, uniform or sine, std, clip (the "
+        "best one if missing). requantize_multiplier: input_scale, weight_scale, output_scale, accumulators, zero_point, "
+        "low, high. dot_product_width (overflow of integer kernels): terms, bits_a, bits_b, kind_a and kind_b signed, "
+        "symmetric or unsigned, accumulator_bits. gptq_row: weights, inputs (samples, a list of rows), bits, scale, "
+        "damping (0.01). smoothquant_scales: activation_max, weight_max (a value a channel), alpha (0.5). "
+        "sparse_storage (pruning): rows, columns, sparsity (0-1), value_bits, pointer_bits.",
+        (
+            "float_format",
+            "quantize_values",
+            "codebook_quantize",
+            "quantized_size",
+            "quantization_noise",
+            "requantize_multiplier",
+            "dot_product_width",
+            "gptq_row",
+            "smoothquant_scales",
+            "sparse_storage",
         ),
         fields=("params",),
     ),

@@ -1,6 +1,6 @@
 # `oce-math-mcp` V3 specification: final tool catalogue
 
-Spec version: **5.22.0** of 2026-12-23 (3.1.0: 3D drawing operations in `geom3d_calc` and the
+Spec version: **5.23.0** of 2026-12-23 (3.1.0: 3D drawing operations in `geom3d_calc` and the
 `show_steps` field, decisions D22 and D23; 3.2.0: `date_calc` with recurring events, time zones, real
 hours between two instants, age in months and weeks, decision D24; 3.3.0: tool status in server
 0.1.0, `lean_check` with code filter and axiom check, decision D36; 3.4.0:
@@ -56,7 +56,8 @@ decision D47;
 5.19.0: readings that were wrong in silence, decision D141: a speed called `n`, `n1` or `n2` needs its unit, `at` gives the value of a derivative at a point, a warning when `diff` leaves a variable out, `interface_names`;
 5.20.0: bare numbers with two readings, decision D142: temperatures, rates and percentages, values that cannot exist; arguments sent as text;
 5.21.0: memory and speed of language models at inference, decision D143: 8 operations of `eng_calc` in the drawer `llm_inference`, level 30; units of data (`GB`, `GiB`), data rate and computing speed;
-5.22.0: computer hardware, decision D144: 12 operations of `eng_calc` in the drawer `computer_hardware`, level 31; units of transfer rate). Server: `oce-math-mcp` (package `oce_math_mcp`).
+5.22.0: computer hardware, decision D144: 12 operations of `eng_calc` in the drawer `computer_hardware`, level 31; units of transfer rate;
+5.23.0: number formats and quantization, decision D145: 10 operations of `eng_calc` in the drawer `quantization`, level 32). Server: `oce-math-mcp` (package `oce_math_mcp`).
 
 **This spec replaces V2** (`SPEC_OCE_MATH_MCP_E_PIANO_V2.md`) for the tool catalogue and for the
 JSON schemas. The decisions behind it are D13-D21 in `docs/DECISIONS.md`.
@@ -164,7 +165,8 @@ than 12 operations; the split tools give drawers of 5 to 12.
 | `nuclear_radiation` | `eng_calc` | `reactor_criticality`, `reactor_kinetics`, `decay_heat`, `photon_shielding`, `gamma_dose`, `dose_weighting`, `neutron_moderation`, `counting_statistics` | 2951 |
 | `llm_inference` | `eng_calc` | `llm_memory`, `llm_decode_speed`, `llm_prefill_time`, `llm_request_time`, `llm_conversation`, `speculative_decoding`, `moe_expert_reads`, `llm_serving_queue` | 2882 |
 | `computer_hardware` | `eng_calc` | `memory_bandwidth`, `clock_multiplier`, `compute_peak`, `cache_access_time`, `io_rate`, `pcie_link`, `serial_link`, `data_path`, `mixed_memory_speed`, `chip_power_scaling`, `compute_cost`, `power_supply_load` | 3765 |
-| **44 tools** | | | **97398** |
+| `quantization` | `eng_calc` | `float_format`, `quantize_values`, `codebook_quantize`, `quantized_size`, `quantization_noise`, `requantize_multiplier`, `dot_product_width`, `gptq_row`, `smoothquant_scales`, `sparse_storage` | 3110 |
+| **45 tools** | | | **100510** |
 <!-- DRAWERS-END -->
 
 ### Levels (decision D123)
@@ -189,7 +191,7 @@ The characters are those of each drawer schema in the table above, summed (MCP f
 <!-- LEVELS-START -->
 | Level | Subject | Tools | Characters of the schemas |
 |---|---|---|---|
-| 0 | every level | all 44 | 97310 |
+| 0 | every level | all 45 | 100420 |
 | 1 | basic arithmetic and checking | `math_eval`, `math_verify` | 2323 |
 | 2 | dates and deadlines | `date_calc` | 2027 |
 | 3 | algebra: equations, systems, matrices, polynomials | `math_algebra` | 1685 |
@@ -221,6 +223,7 @@ The characters are those of each drawer schema in the table above, summed (MCP f
 | 29 | reactor physics and radiation protection: criticality, kinetics, decay heat, shielding, dose, counting | `nuclear_radiation` | 2951 |
 | 30 | language models at inference: memory, reading and writing speed, drafts, experts, conversations, queues | `llm_inference` | 2882 |
 | 31 | computer hardware: memory, processors, caches, PCI Express and other links, disks, power, cost | `computer_hardware` | 3765 |
+| 32 | number formats and quantization: fp8, bf16, scales and zero points, GGUF, NF4, noise, GPTQ, sparsity | `quantization` | 3110 |
 <!-- LEVELS-END -->
 
 ---
@@ -1109,6 +1112,24 @@ table of products: only the public rates of PCI Express 1 to 7 are in the code.
 | `chip_power_scaling` | `power`, `static_power`, `clock`, `new_clock`, `voltage`, `new_voltage`, `clock_bound` (1) | `new_power`, `dynamic_power`, `power_ratio`, `speed_ratio`, `energy_ratio` (same work), `speed_per_watt_ratio`; static power constant |
 | `compute_cost` | `power`, `idle_power`, `speed` (units/s), `utilisation`, `pue`, `energy_price` (a kWh), `hardware_price` with `life_years`, `amount` (1e6), `compare_price` (for the same amount) | `energy_per_unit`, `mean_power`, `time`, `kwh`, `energy_cost`, `hardware_cost`, `total_cost`, `cost_ratio` |
 | `power_supply_load` | `loads` (list), `rating`, `supply_efficiency`, `peak_factor`, `mains_voltage`, `power_factor`, `air_rise` (K) | `load`, `load_fraction`, `peak_load`, `fits`, `margin`, `wall_power`, `heat_from_supply`, `mains_current`, `airflow` |
+
+### Number formats and quantization (decision D145, drawer `quantization`, level 32)
+
+Operations of `eng_calc`. Lists of values hold up to 1,024 numbers. `restored` are the values read back, with `mse`, `max_error` and `sqnr_db`
+(null when there is no error). Block sizes of the GGUF types are those of gguf-py; a file type such as Q4_K_M is a mix of them and is refused.
+
+| Operation | Fields | Keys of `result` and rules |
+|---|---|---|
+| `float_format` | `format`, or `exponent_bits`, `mantissa_bits`, `special` (ieee; one_nan: no infinity, one NaN; none); `value` | `bits`, `bias`, `largest`, `smallest_normal`, `smallest_subnormal`, `epsilon`, `decimal_digits`, `finite_values`, `nearest` (ties to even; the largest when beyond), `error`, `relative_error`, `pattern`, `overflow` |
+| `quantize_values` | `values`, `bits` (8), `mode` (symmetric, zero_point, min_max, signed_max), `group_size`, `scale_format` (exact, fp16) | `integers`, `scales`, `zero_points`, `offsets`, errors |
+| `codebook_quantize` | `values`, `code` (nf4, fp4_e2m1, ternary, levels), `levels`, `scale`, `group_size` | `levels`, `indices`, `scales`, `bits_per_value`, `zero_fraction`, errors |
+| `quantized_size` | `parameters`, `types` (GGUF) or `bits` with `group_size`, `scale_bits`, `zero_bits`, `super_group`, `super_bits`; `reference_bits` (16), `target_size` | `bits_per_weight`, `total_bytes`, `total_gib`, `compression`, `bits_by_part`, `bytes_by_part`, `fits`, `bits_that_fit` |
+| `quantization_noise` | `bits` or `levels`, `distribution` (gaussian, laplace, uniform, sine), `std` (1), `clip` | `levels`, `clip`, `step`, `mse`, `rounding_mse`, `clipping_mse`, `sqnr_db`, `best_clip`, `best_sqnr_db`; exact integrals |
+| `requantize_multiplier` | `input_scale`, `weight_scale`, `output_scale`, `accumulators`, `zero_point`, `low` (-128), `high` (127) | `multiplier`, `mantissa` (int32), `shift`, `relative_error`, `outputs` (integers only, halves up), `saturated` |
+| `dot_product_width` | `terms`, `bits_a`, `bits_b` (8), `kind_a`, `kind_b` (signed, symmetric, unsigned), `accumulator_bits` | `smallest_sum`, `largest_sum`, `bits_needed`, `fits`, `terms_that_fit` |
+| `gptq_row` | `weights` (up to 64), `inputs` (samples by rows), `bits` (4), `scale`, `damping` (0.01 of the mean diagonal) | `integers`, `scale`, `restored`, `output_mse`, `plain_integers`, `plain_output_mse` |
+| `smoothquant_scales` | `activation_max`, `weight_max`, `alpha` (0.5) | `scales`, `new_activation_max`, `new_weight_max`, spreads (largest over smallest) before and after |
+| `sparse_storage` | `rows`, `columns`, `sparsity`, `value_bits` (16), `pointer_bits` (32) | `nonzeros`, `dense_bytes`, `bytes_by_format`, `best_format`, `best_compression`, `break_even_sparsity`, `operations_left` |
 
 ## 12. `eng_calc`
 
@@ -2140,7 +2161,7 @@ the interpreter runs without errors.
             "psychrometrics", "convection_correlation", "heat_exchanger_ntu", "fin_heat_transfer",
             "lumped_transient", "radiation_exchange", "electrostatics", "magnetism", "inductance",
             "electromagnetic_induction", "linkage", "planetary_gear", "cable_catenary", "journal_bearing",
-            "truss", "frame", "tf_analysis", "frequency_response", "routh_hurwitz", "root_locus", "state_space", "discretize", "filter_design", "sampling", "plc_timing", "hypothesis_test", "confidence_interval", "regression", "anova", "chi_square", "sample_size", "bayes_conjugate", "correlation", "transportation", "assignment", "shortest_path", "max_flow", "min_spanning_tree", "knapsack", "quadratic_program", "critical_path", "loan_schedule", "bond", "cost_of_capital", "black_scholes", "depreciation", "break_even", "investment_appraisal", "rates_annuities", "road_load", "ev_range", "battery_pack", "solar_pv", "wind_turbine", "gear_motor", "energy_storage", "charging", "entropy", "huffman", "hamming_code", "crc", "checksum", "channel_capacity", "link_budget", "modulation_ber", "rsa_textbook", "diffie_hellman", "elgamal", "elliptic_curve", "classical_cipher", "cryptanalysis", "hash_digest", "key_strength", "steps_per_mm", "trapezoid_move", "junction_speed", "input_shaper", "linear_advance", "delta_kinematics", "corexy", "extrusion_flow", "voltage_drop", "short_circuit", "power_factor_correction", "overload_protection", "earth_electrode", "disconnection_tn", "cable_losses", "lighting_lumen", "reverberation_time", "sound_insulation", "noise_levels", "room_modes", "resonant_absorber", "u_value", "glaser_condensation", "building_heat_load", "composite_ply", "laminate_clt", "fracture_mechanics", "crack_growth", "creep", "strain_life", "rainflow_count", "solid_diffusion", "reactor_criticality", "reactor_kinetics", "decay_heat", "photon_shielding", "gamma_dose", "dose_weighting", "neutron_moderation", "counting_statistics", "llm_memory", "llm_decode_speed", "llm_prefill_time", "llm_request_time", "llm_conversation", "speculative_decoding", "moe_expert_reads", "llm_serving_queue", "memory_bandwidth", "clock_multiplier", "compute_peak", "cache_access_time", "io_rate", "pcie_link", "serial_link", "data_path", "mixed_memory_speed", "chip_power_scaling", "compute_cost", "power_supply_load", "torsion_section", "geometric_optics", "wave_optics", "electronics",
+            "truss", "frame", "tf_analysis", "frequency_response", "routh_hurwitz", "root_locus", "state_space", "discretize", "filter_design", "sampling", "plc_timing", "hypothesis_test", "confidence_interval", "regression", "anova", "chi_square", "sample_size", "bayes_conjugate", "correlation", "transportation", "assignment", "shortest_path", "max_flow", "min_spanning_tree", "knapsack", "quadratic_program", "critical_path", "loan_schedule", "bond", "cost_of_capital", "black_scholes", "depreciation", "break_even", "investment_appraisal", "rates_annuities", "road_load", "ev_range", "battery_pack", "solar_pv", "wind_turbine", "gear_motor", "energy_storage", "charging", "entropy", "huffman", "hamming_code", "crc", "checksum", "channel_capacity", "link_budget", "modulation_ber", "rsa_textbook", "diffie_hellman", "elgamal", "elliptic_curve", "classical_cipher", "cryptanalysis", "hash_digest", "key_strength", "steps_per_mm", "trapezoid_move", "junction_speed", "input_shaper", "linear_advance", "delta_kinematics", "corexy", "extrusion_flow", "voltage_drop", "short_circuit", "power_factor_correction", "overload_protection", "earth_electrode", "disconnection_tn", "cable_losses", "lighting_lumen", "reverberation_time", "sound_insulation", "noise_levels", "room_modes", "resonant_absorber", "u_value", "glaser_condensation", "building_heat_load", "composite_ply", "laminate_clt", "fracture_mechanics", "crack_growth", "creep", "strain_life", "rainflow_count", "solid_diffusion", "reactor_criticality", "reactor_kinetics", "decay_heat", "photon_shielding", "gamma_dose", "dose_weighting", "neutron_moderation", "counting_statistics", "llm_memory", "llm_decode_speed", "llm_prefill_time", "llm_request_time", "llm_conversation", "speculative_decoding", "moe_expert_reads", "llm_serving_queue", "memory_bandwidth", "clock_multiplier", "compute_peak", "cache_access_time", "io_rate", "pcie_link", "serial_link", "data_path", "mixed_memory_speed", "chip_power_scaling", "compute_cost", "power_supply_load", "float_format", "quantize_values", "codebook_quantize", "quantized_size", "quantization_noise", "requantize_multiplier", "dot_product_width", "gptq_row", "smoothquant_scales", "sparse_storage", "torsion_section", "geometric_optics", "wave_optics", "electronics",
             "friction", "electric_machine", "plate_bending", "continuous_beam", "local_loss", "stress_concentration", "rotor_balance", "rolling",
             "kinetic_theory", "gravitation", "statistical_mechanics", "waves", "reference_frames", "nuclear_scattering", "em_radiation", "photometry",
              "magnetic_dipole", "magnetic_circuit", "electronegativity"
