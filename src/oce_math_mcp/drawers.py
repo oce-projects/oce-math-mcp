@@ -1,9 +1,9 @@
 """Drawers (D122): the tools that a model sees, at most 12 operations each.
 
 The 10 computation tools of the contract (`tools.json`) stay as they are. The 4 largest ones
-(`eng_calc` 289 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
+(`eng_calc` 299 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
 drawers by subject: a drawer holds some operations of its parent tool and only the fields that
-these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 52 tools
+these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 53 tools
 (28 in D122, plus one drawer for each level added since D124)
 instead of 10, but no tool has more than 12 operations: the
 rule comes from an earlier assistant of the maintainer, where 167 flat tools made the local model
@@ -1236,6 +1236,35 @@ DRAWERS: tuple[Drawer, ...] = (
             "diffusion_step",
             "vae_loss",
             "audio_frames",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "uncertainty_tolerances",
+        "eng_calc",
+        "Measurement uncertainty and tolerances (D153). Put the inputs in params; all the lengths of a call in the "
+        "same unit. standard_uncertainty: readings (list), half_width with distribution rectangular, triangular or "
+        "u_shaped, resolution, expanded with k (from a certificate), confidence (0.95). coverage_factor: dof with u, "
+        'or components [[u, dof], ...] (null: infinite), confidence. uncertainty_budget: expression ("V/I*cos(phi)"),'
+        ' inputs {"V": [value, u], "I": {"value": 5, "half_width": 0.1, "distribution": "rectangular", "dof": 9}}, '
+        'correlations [["V", "I", -0.36]], confidence, second_order yes or no. uncertainty_monte_carlo: the same, '
+        "with trials (20000) and seed. round_uncertainty: value, u, digits (2), rounding nearest or up. "
+        "compare_results: values, uncertainties (standard), k (2), reference, reference_uncertainty. conformity: "
+        "value, u, lower, upper, k, risk (0.05). process_capability: data, or mean and sigma; lower, upper, target. "
+        'tolerance_stack: parts [{"nominal": 50, "plus": 0.1, "minus": 0.05, "direction": 1, "count": 1}, {"nominal":'
+        ' 20, "tolerance": 0.1, "direction": -1}], lower, upper, sigma_level (3). fit_limits: nominal, hole_upper, '
+        "hole_lower, shaft_upper, shaft_lower (deviations, from the ISO 286 table), sigma_level.",
+        (
+            "standard_uncertainty",
+            "coverage_factor",
+            "uncertainty_budget",
+            "uncertainty_monte_carlo",
+            "round_uncertainty",
+            "compare_results",
+            "conformity",
+            "process_capability",
+            "tolerance_stack",
+            "fit_limits",
         ),
         fields=("params",),
     ),

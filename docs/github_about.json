@@ -1,5 +1,5 @@
 {
-  "description": "Mathematics MCP server for any LLM that can call tools: 420 deterministic operations in 39 levels. Exact arithmetic, SymPy algebra and calculus, number theory, statistics, answer checking, Lean 4 proofs, 3D geometry for CAD/CNC, engineering, physics, chemistry and finance with units, and the maths of AI models. AST sandbox, no eval.",
+  "description": "Mathematics MCP server for any LLM that can call tools: 430 deterministic operations in 40 levels. Exact arithmetic, SymPy algebra and calculus, number theory, statistics, answer checking, Lean 4 proofs, 3D geometry for CAD/CNC, engineering, physics, chemistry and finance with units, and the maths of AI models. AST sandbox, no eval.",
   "homepage": "",
   "topics": [
     "mcp",

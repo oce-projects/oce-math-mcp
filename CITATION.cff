@@ -6,10 +6,10 @@ abstract: >-
   Mathematics MCP server for any language model that can call tools: exact arithmetic, SymPy
   algebra and calculus, number theory, answer checking, Italian calendar, 3D geometry for CAD/CNC,
   robotics (kinematics, dynamics, trajectories), CNC, 2D and 3D frames, control systems and signals, reactor physics, radiation protection, materials, acoustics and building physics, electrical installations, 3D-printer motion, cryptography for study, information and codes, vehicles and energy, finance, optimization, statistical inference, Lean 4 proofs and engineering, physics and
-  chemistry operations, the mathematics of AI models (inference, hardware, quantization, architecture, tokenizers, sampling, training, retrieval, neural networks), behind an AST sandbox.
+  chemistry operations, the mathematics of AI models (inference, hardware, quantization, architecture, tokenizers, sampling, training, retrieval, neural networks), measurement uncertainty and tolerances, behind an AST sandbox.
 authors:
   - name: "oce-projects"
-version: "0.34.0"
+version: "0.35.0"
 date-released: "2026-12-23"
 license: Apache-2.0
 repository-code: "https://github.com/oce-projects/oce-math-mcp"

@@ -204,6 +204,9 @@ def test_layers_split_over_cards() -> None:
     assert one["speedup"] == 1 and one["exchange_time"] == 0
     assert "Slower" in warned("tensor_parallel", **(p | {"exchange_bytes": [100, "MB"]}))
     assert not warned("tensor_parallel", **p)
+    assert "read in s" in warned("tensor_parallel", **(p | {"step_time": 40}))
+    assert "read in s" in warned("pipeline_parallel", stage_times=[10, 20])
+    assert not warned("pipeline_parallel", stage_times=[[10, "ms"], 0.02])
     # the exchanges cannot hide behind more work than there is
     full = run("tensor_parallel", **(p | {"exchange_bytes": [100, "MB"]}), overlap=1)
     assert full["step_time"] == pytest.approx(full["exchange_time"])

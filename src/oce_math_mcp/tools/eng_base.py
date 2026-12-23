@@ -595,6 +595,17 @@ def _bare_kelvin(key: str, value: float) -> None:
             notes.append(f"{key} = {value:g} read in K ({value - 273.15:.6g} C).")
 
 
+def seconds_noted(p: dict[str, Any], key: str) -> None:
+    """D153: a bare time from 1 up, where milliseconds are as likely, is used as seconds and the answer says so."""
+    raw, notes = p.get(key), _READ_AS.get(None)
+    for v in (
+        raw if isinstance(raw, list) and not (len(raw) == 2 and isinstance(raw[1], str)) else [raw]
+    ):
+        v = from_text(v)
+        if notes is not None and isinstance(v, int | float) and not isinstance(v, bool) and v >= 1:
+            notes.append(f'{key} = {v:g} read in s; for milliseconds write [{v:g}, "ms"].')
+
+
 def celsius(p: dict[str, Any], key: str, default: float | None = None) -> float:
     """A temperature in C: a number in C or [value, "C" / "K" / "F"]; default when missing (D142)."""
     raw = from_text(p.get(key))

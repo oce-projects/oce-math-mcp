@@ -2,6 +2,16 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.35.0 - 2026-12-23
+
+- New subject: **measurement uncertainty and tolerances**, level 40, drawer `uncertainty_tolerances`, 10 operations
+  (D153, spec 5.31.0): the uncertainty of a formula by the law of propagation of the GUM, with correlations, effective
+  degrees of freedom and second order, or by Monte Carlo; standard uncertainty from readings, limits, resolution or a
+  certificate; rounding, comparison of results, conformity to limits, Cp and Cpk, tolerance chains, hole and shaft
+  fits.
+- `tensor_parallel` and `pipeline_parallel` say when a bare time from 1 up is read in seconds; `audio_frames` refuses a
+  bare window or hop below 64 samples: 25 is more likely 25 ms. Found by a probe with 9,755 calls on levels 30-39.
+
 ## 0.34.0 - 2026-12-23
 
 - New subject: **basic and generative neural networks**, level 39, drawer `neural_networks`, 12 operations (D152, spec

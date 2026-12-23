@@ -2306,5 +2306,37 @@
         "params"
       ]
     }
+  },
+  {
+    "name": "uncertainty_tolerances",
+    "description": "Measurement uncertainty and tolerances (D153). Put the inputs in params; all the lengths of a call in the same unit. standard_uncertainty: readings (list), half_width with distribution rectangular, triangular or u_shaped, resolution, expanded with k (from a certificate), confidence (0.95). coverage_factor: dof with u, or components [[u, dof], ...] (null: infinite), confidence. uncertainty_budget: expression (\"V/I*cos(phi)\"), inputs {\"V\": [value, u], \"I\": {\"value\": 5, \"half_width\": 0.1, \"distribution\": \"rectangular\", \"dof\": 9}}, correlations [[\"V\", \"I\", -0.36]], confidence, second_order yes or no. uncertainty_monte_carlo: the same, with trials (20000) and seed. round_uncertainty: value, u, digits (2), rounding nearest or up. compare_results: values, uncertainties (standard), k (2), reference, reference_uncertainty. conformity: value, u, lower, upper, k, risk (0.05). process_capability: data, or mean and sigma; lower, upper, target. tolerance_stack: parts [{\"nominal\": 50, \"plus\": 0.1, \"minus\": 0.05, \"direction\": 1, \"count\": 1}, {\"nominal\": 20, \"tolerance\": 0.1, \"direction\": -1}], lower, upper, sigma_level (3). fit_limits: nominal, hole_upper, hole_lower, shaft_upper, shaft_lower (deviations, from the ISO 286 table), sigma_level. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: standard_uncertainty: confidence, distribution (rectangular|triangular|u_shaped), expanded, half_width, k, readings, resolution; coverage_factor: components, confidence, dof, u; uncertainty_budget: confidence, correlations, expression, inputs, second_order (no|yes); uncertainty_monte_carlo: confidence, correlations, expression, inputs, seed, trials; round_uncertainty: digits, rounding (nearest|up), u, value; compare_results: k, reference, reference_uncertainty, uncertainties, values; conformity: k, lower, risk, u, upper, value; process_capability: data, lower, mean, sigma, target, upper; tolerance_stack: lower, parts, sigma_level, upper; fit_limits: hole_lower, hole_upper, nominal, shaft_lower, shaft_upper, sigma_level.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "standard_uncertainty",
+            "coverage_factor",
+            "uncertainty_budget",
+            "uncertainty_monte_carlo",
+            "round_uncertainty",
+            "compare_results",
+            "conformity",
+            "process_capability",
+            "tolerance_stack",
+            "fit_limits"
+          ]
+        },
+        "params": {
+          "type": "object",
+          "description": "Inputs of the operation: a number in the SI unit, or [value, \"unit\"]. The keys of every operation are in the tool description."
+        }
+      },
+      "required": [
+        "operation",
+        "params"
+      ]
+    }
   }
 ]

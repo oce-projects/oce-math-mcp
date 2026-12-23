@@ -16,7 +16,7 @@ import math
 from typing import Any
 
 from ..envelope import Ctx
-from .eng_base import choice, fmt_sig, need, one_of, op, qty, within
+from .eng_base import choice, fmt_sig, need, one_of, op, qty, seconds_noted, within
 from .eng_hardware import _latency, _values
 from .eng_llm import _bad, _count, _opt, _seconds
 
@@ -132,6 +132,7 @@ def _collective(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     ("step_time", "layers", "exchanges", "exchange_bytes", "cards", "bandwidth", "latency", "serial_fraction", "overlap"),
 )  # fmt: skip
 def _tensor(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
+    seconds_noted(p, "step_time")
     t1, c = need(p, "step_time", "time"), _count(p, "cards")
     moves = _count(p, "layers") * _count(p, "exchanges", 2)
     part = (c - 1) / c
@@ -172,6 +173,7 @@ def _tensor(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
 
 @op("pipeline_parallel", ("stage_times", "batches", "transfer_time"))
 def _pipeline(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
+    seconds_noted(p, "stage_times")
     stages, m = _values(p, "stage_times", "time"), _count(p, "batches", 1)
     move = _latency(p, "transfer_time")
     slow, once = max(stages), math.fsum(stages) + move * (len(stages) - 1)

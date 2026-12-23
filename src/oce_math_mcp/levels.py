@@ -141,6 +141,11 @@ LEVELS: tuple[Level, ...] = (
         "neural networks: activations, backpropagation, convolutions, LSTM, confusion and ROC, diffusion, VAE, audio",
         ("neural_networks",),
     ),
+    Level(
+        40,
+        "measurement uncertainty and tolerances: budget (GUM), Monte Carlo, conformity, Cpk, tolerance chains, fits",
+        ("uncertainty_tolerances",),
+    ),
 )
 
 _BY_NUMBER = {lv.number: lv for lv in LEVELS}

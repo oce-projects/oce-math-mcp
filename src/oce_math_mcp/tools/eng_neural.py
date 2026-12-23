@@ -770,6 +770,13 @@ def _audio(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         round(need(p, k, "time") * rate) if isinstance(p.get(k), list | str) else _count(p, k)
         for k in ("window", "hop")
     )
+    for k, size in (("window", win), ("hop", hop)):
+        if (
+            not isinstance(p.get(k), list | str) and size < 64
+        ):  # D153: 25 is more likely 25 ms than 25 samples
+            raise _bad(
+                f'params.{k} = {size}: samples are written from 64 up; for a time write [{size}, "ms"].'
+            )
     fft = _count(p, "fft_size", win)
     if min(win, hop) < 1 or fft < win:
         raise _bad(

@@ -117,6 +117,7 @@ from . import (
     eng_torsion,
     eng_training,
     eng_truss,
+    eng_uncertainty,
     eng_waves,
 )
 from .eng_base import OPS, handle
@@ -187,6 +188,7 @@ __all__ = [
     "eng_torsion",
     "eng_training",
     "eng_truss",
+    "eng_uncertainty",
     "eng_waves",
     "handle",
 ]

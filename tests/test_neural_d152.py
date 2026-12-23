@@ -671,6 +671,8 @@ def test_audio() -> None:
     h = run("audio_frames", **p, mel_bands=1)["mel_centres"][0]
     assert 2595 * math.log10(1 + h / 700) == pytest.approx(2595 * math.log10(1 + 8000 / 700) / 2)
     assert "kHz" in bad("audio_frames", duration=1, sample_rate=16, window=400, hop=160)
+    assert '[25, "ms"]' in bad("audio_frames", duration=1, sample_rate=16000, window=25, hop=160)
+    assert '[10, "ms"]' in bad("audio_frames", duration=1, sample_rate=16000, window=400, hop=10)
     assert "shorter" in bad("audio_frames", duration=0.01, sample_rate=16000, window=400, hop=160)
     assert "at least the window" in bad(
         "audio_frames", duration=1, sample_rate=16000, window=400, hop=160, fft_size=256
