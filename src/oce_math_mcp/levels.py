@@ -91,6 +91,11 @@ LEVELS: tuple[Level, ...] = (
         "reactor physics and radiation protection: criticality, kinetics, decay heat, shielding, dose, counting",
         ("nuclear_radiation",),
     ),
+    Level(
+        30,
+        "language models at inference: memory, reading and writing speed, drafts, experts, conversations, queues",
+        ("llm_inference",),
+    ),
 )
 
 _BY_NUMBER = {lv.number: lv for lv in LEVELS}

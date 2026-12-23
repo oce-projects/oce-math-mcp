@@ -142,6 +142,41 @@ _EXTRA: dict[str, dict[str, float]] = {
     "irradiance": {"W/m2": 1.0, "kW/m2": 1e3, "W/cm2": 1e4, "mW/cm2": 10.0, "W/mm2": 1e6},
     "electric_field": {"V/m": 1.0, "kV/m": 1e3, "MV/m": 1e6, "V/cm": 1e2, "V/mm": 1e3},
     "reluctance": {"1/H": 1.0, "A/Wb": 1.0, "kA/Wb": 1e3, "MA/Wb": 1e6},
+    "data": {  # D143: decimal and binary multiples of a byte
+        "B": 1.0,
+        "kB": 1e3,
+        "KB": 1e3,
+        "MB": 1e6,
+        "GB": 1e9,
+        "TB": 1e12,
+        "KiB": 2.0**10,
+        "MiB": 2.0**20,
+        "GiB": 2.0**30,
+        "TiB": 2.0**40,
+    },
+    "data_rate": {
+        "B/s": 1.0,
+        "kB/s": 1e3,
+        "MB/s": 1e6,
+        "GB/s": 1e9,
+        "TB/s": 1e12,
+        "MiB/s": 2.0**20,
+        "GiB/s": 2.0**30,
+        "TiB/s": 2.0**40,
+        "Mbit/s": 1.25e5,
+        "Gbit/s": 1.25e8,
+        "Tbit/s": 1.25e11,
+    },
+    "compute_rate": {
+        "FLOPS": 1.0,
+        "GFLOPS": 1e9,
+        "TFLOPS": 1e12,
+        "PFLOPS": 1e15,
+        "FLOP/s": 1.0,
+        "GFLOP/s": 1e9,
+        "TFLOP/s": 1e12,
+        "PFLOP/s": 1e15,
+    },
     "thermal_expansion": {
         "1/K": 1.0,
         "1/C": 1.0,
@@ -217,6 +252,9 @@ _KIND: dict[str, tuple[str, str, str]] = {
     "irradiance": ("an intensity or irradiance (power per area)", "W/m2", "kW/m2"),
     "electric_field": ("an electric field", "V/m", "kV/m"),
     "reluctance": ("a reluctance (magnetomotive force per flux)", "1/H", "MA/Wb"),
+    "data": ("an amount of data", "B", "GiB"),
+    "data_rate": ("a data rate", "B/s", "GB/s"),
+    "compute_rate": ("a computing speed", "FLOPS", "TFLOPS"),
 }
 _EXAMPLE = (
     '{"operation": "beam_calc", "params": {"support": "simply_supported", "load": "point", '
@@ -415,6 +453,12 @@ def qty(
         v *= factor(unit, kind, key)
     elif kind == "angular_velocity" and key in ("n", "n1", "n2"):
         raise _speed_unit(key, v)
+    elif kind in ("data", "data_rate", "compute_rate") and 0 < abs(v) < 1e6:
+        raise ToolError(  # D143: 24 was 24 bytes
+            "INVALID_ARGUMENT",
+            f'params.{key} is {_KIND[kind][0]}: write its unit, [{v:g}, "{_KIND[kind][2]}"].',
+            f'{{"{key}": [{v:g}, "{_KIND[kind][2]}"]}}',
+        )
     if positive and v <= 0:
         raise ToolError("INVALID_ARGUMENT", f"params.{key} must be > 0.")
     return v

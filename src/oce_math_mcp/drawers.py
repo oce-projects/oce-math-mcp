@@ -1,9 +1,9 @@
 """Drawers (D122): the tools that a model sees, at most 12 operations each.
 
 The 10 computation tools of the contract (`tools.json`) stay as they are. The 4 largest ones
-(`eng_calc` 187 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
+(`eng_calc` 195 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
 drawers by subject: a drawer holds some operations of its parent tool and only the fields that
-these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 42 tools
+these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 43 tools
 (28 in D122, plus one drawer for each level added since D124)
 instead of 10, but no tool has more than 12 operations: the
 rule comes from an earlier assistant of the maintainer, where 167 flat tools made the local model
@@ -927,6 +927,34 @@ DRAWERS: tuple[Drawer, ...] = (
             "dose_weighting",
             "neutron_moderation",
             "counting_statistics",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "llm_inference",
+        "eng_calc",
+        "Memory and speed of language models at inference (D143). Put the inputs in params; sizes, rates and "
+        'computing speeds with their unit: [24, "GiB"], [346, "GB/s"], [11.8, "TFLOPS"] (GB is 1e9 bytes, GiB is '
+        "2^30). llm_memory: weight_bytes, or parameters (35e9) with bits_per_weight; kv_layers, kv_heads "
+        "(key/value heads), head_dim, kv_bits (16), context, sequences, state_bytes (a sequence), overhead and "
+        "available (a card), cards. llm_decode_speed (upper bound): bytes_read for a step (weights used), kv_read (a "
+        "sequence), bandwidth and compute of one card, flops_per_token, sequences, cards, split tensor (cards "
+        "together) or layer (in turn), efficiency, fixed_time, measured_speed. llm_prefill_time: prompt, cached, "
+        "chunk, flops_per_token, compute, bytes_read, bandwidth, efficiency, fixed_time. llm_request_time: prompt, "
+        "cached, output, read_speed, write_speed (tokens/s), wait. llm_conversation: turns, first_prompt, added and "
+        "output a turn, read_speed, write_speed, context_limit. speculative_decoding: drafts a round, acceptance or "
+        "accepted with rounds, cost_ratio, operations_ratio, base_speed, max_drafts. moe_expert_reads: experts, used, "
+        "layers, tokens, expert_bytes, bandwidth, cards. llm_serving_queue: arrival_rate (1/s), service_time, slots, "
+        "wait_limit.",
+        (
+            "llm_memory",
+            "llm_decode_speed",
+            "llm_prefill_time",
+            "llm_request_time",
+            "llm_conversation",
+            "speculative_decoding",
+            "moe_expert_reads",
+            "llm_serving_queue",
         ),
         fields=("params",),
     ),

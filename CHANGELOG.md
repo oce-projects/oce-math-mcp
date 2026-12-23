@@ -2,6 +2,15 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.25.0 - 2026-12-23
+
+- New subject: **language models at inference**, level 30, drawer `llm_inference`, 8 operations (D143, spec 5.21.0): memory of
+  weights and key/value cache with the longest context that fits, bounds on writing and reading speed, time of a request,
+  conversations with and without a prefix cache, speculative decoding (also from the counts of a real run), distinct
+  experts read by a mixture-of-experts model, waiting times of a server.
+- Units of data (`GB` = 1e9 bytes, `GiB` = 2^30), of data rate (`GB/s`, `Gbit/s`) and of computing speed (`TFLOPS`). A bare
+  `24` for a size is refused.
+
 ## 0.24.0 - 2026-12-22
 
 - Bare numbers with two readings are refused or explained, not guessed (D142, spec 5.20.0). They come from a search in
