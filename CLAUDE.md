@@ -21,7 +21,7 @@ datasets (for example `mix_v4`).
 - **Drawers** (D122): a model sees 53 drawers of at most 12 operations, defined in
   `src/oce_math_mcp/drawers.py`; `--sync-spec` generates their schemas. A new operation goes into the
   drawer of its subject.
-- **Levels** (D123): the drawers are grouped into 29 numbered levels in `src/oce_math_mcp/levels.py`.
+- **Levels** (D123): the drawers are grouped into 40 numbered levels in `src/oce_math_mcp/levels.py`.
   A new subject gets a new drawer and a new level at the end; released numbers never change.
 - **Security**: never `eval`, `exec`, `compile`, `sympify`, `parse_expr`, `__import__` on input
   text. Allow-list AST parser. Timeout in a separate process (a thread cannot be stopped).

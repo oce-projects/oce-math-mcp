@@ -98,9 +98,10 @@ server are equal.
 | 7 | `lean_check` | formal proofs in Lean 4 + Mathlib | done in 0.1.0 |
 | 8 | `date_calc` | Italian calendar `Europe/Rome`, age, holidays, daylight saving time, deadlines | done in 0.1.0 |
 | 9 | `geom3d_calc` | 3D geometry, CAD, CNC, robotics, calculations for 3D drawing | done in 0.1.0 |
-| 10 | `eng_calc` | engineering formulas (25 operations) | **21 of 25 in 0.2.0 (areas A, B, C, D); the 4 with data tables in phase 2** |
+| 10 | `eng_calc` | engineering formulas (299 operations) | done: the first 25 in 0.2.0 and with D44, the others one subject at a time |
 
-The `eng_calc` operations not yet written answer `ok: false` with error `NOT_IMPLEMENTED`.
+Every operation of the contract is implemented. The error `NOT_IMPLEMENTED` stays reserved for an
+operation that is in the contract before its code.
 The `eng_calc` examples for `mix_v4` are generated only for the ready operations (D12: the answers
 come from the real server).
 
@@ -109,15 +110,23 @@ operation; `math_verify` before giving an important final answer.**
 
 ### 1.1 Drawers (D122)
 
-A model sees **drawers**, not the 10 tools. The 4 largest tools are split by subject: `eng_calc`
-(89 operations) into 11 drawers, `math_solve` (39) into 5, `number_theory` (26) and `geom3d_calc`
-(24) into 3 each. The other 6 tools are listed as they are. A drawer has some operations of its
+A model sees **drawers**, not the 10 tools. The 4 largest tools are split by subject:
+
+| Tool | Operations | Drawers |
+|---|---:|---:|
+| `eng_calc` | 299 | 34 |
+| `math_solve` | 39 | 5 |
+| `number_theory` | 26 | 3 |
+| `geom3d_calc` | 36 | 5 |
+
+The other 6 tools are listed as they are. A drawer has some operations of its
 parent tool and only the fields that these operations use; its parent computes, so the results
 are the same. The rule comes from an earlier assistant of the maintainer: 167 flat tools made the
 local model invent tool names, 14 drawers took the right choice from 52% to 100%. No tool has more
 than 12 operations; the split tools give drawers of 5 to 12.
 
-- `OCE_MATH_TOOLSET=drawers` (default) lists the 42 drawers (28 in D122, `robotics` added in D124, `cnc` in D125, `control_signals` in D127, `statistics` in D128, `optimization` in D129, `finance` in D130, `vehicle_energy` in D131, `information_codes` in D132, `cryptography_study` in D133, `printer_motion` in D134, `electrical_installations` in D135, `acoustics_building` in D136, `materials` in D137, `nuclear_radiation` in D138);
+- `OCE_MATH_TOOLSET=drawers` (default) lists the 53 drawers: 28 in D122, the others added one subject at a
+  time (D124, D125, D127-D138, D143-D153);
   `classic` lists the 10 tools.
 - Every name of both sets can always be called; the response carries the name that was called.
 - An operation asked of the wrong drawer is refused with the name of the drawer that has it:
@@ -188,7 +197,7 @@ than 12 operations; the split tools give drawers of 5 to 12.
 ### Levels (decision D123)
 
 The drawers are grouped into numbered **levels** by subject, so that an agent lists only what its
-work needs: an agent that writes web pages needs level 1 (2 tools), not the 42 drawers.
+work needs: an agent that writes web pages needs level 1 (2 tools), not the 53 drawers.
 
 - `OCE_MATH_LEVELS` chooses the listed levels: a list (`1,9`), a range with both ends included
   (`1-7`) or both (`1,3-5,9`). Spaces are ignored and a level written twice counts once.
@@ -308,7 +317,7 @@ Wrong keys, fields, operations and functions get the closest valid names; a hint
 | `LIMIT_EXCEEDED` | a limit of table 2.3 exceeded |
 | `TIMEOUT` | calculation over the maximum time; the calculation process is killed |
 | `MATH_ERROR` | division by zero, function domain, no convergence |
-| `NOT_IMPLEMENTED` | operation planned but not yet written (4 `eng_calc` operations) |
+| `NOT_IMPLEMENTED` | reserved: operation in the contract but not yet written (none today) |
 | `UNAVAILABLE` | external component missing (Lean not installed) |
 | `INTERNAL_ERROR` | unexpected error; the message contains no traceback or paths |
 
@@ -832,8 +841,8 @@ bounding box after each step, to compare with the CAD measurement.
 The exact parameters of every curve and shape are in the tests and in the docstring of the code; from server
 version 1.0.0 they will also be in this spec.
 
-`solid_properties` has no materials database: the density is passed by hand. The database
-arrives with `eng_calc.material_lookup` in phase 2, with values taken from sources in the project knowledge base.
+`solid_properties` has no materials database: the density is passed by hand. The densities
+of common materials, with their sources, are in `eng_calc.material_lookup` (D44).
 
 ### Robotics operations (decision D124, drawer `robotics`, level 16)
 
@@ -1295,7 +1304,7 @@ Operations of `eng_calc`. Values are pure numbers in one unit chosen by the call
 
 ## 12. `eng_calc`
 
-Schema fixed (JSON block of section 14). The 25 operations and the formulas are those of spec
+Schema fixed (JSON block of section 14). The first 25 operations and their formulas are those of spec
 V2, section 2, tool 5. D39: all are done, one area at a time; every operation documents here the
 keys of `params` before the code. **Ready since 0.2.0: the 6 operations of area A** (table
 below), the 6 of area B (mechanics, vibrations, transmissions, CNC), the 4 of area C (fluids and
@@ -2037,7 +2046,7 @@ uv run oce-math-mcp --dump-schemas
 used in the datasets.
 
 `mix_v4` dataset plan (Pillar 1): the examples use these 10 schemas; the tool answers come
-from the real server (D12). The `eng_calc` examples wait for phase 2. The TIR datasets (NuminaMath-TIR,
+from the real server (D12). The TIR datasets (NuminaMath-TIR,
 OpenMathReasoning-tir) become calls to `python_sandbox` after measuring how many examples
 the interpreter runs without errors.
 

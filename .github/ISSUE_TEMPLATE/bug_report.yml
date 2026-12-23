@@ -12,7 +12,7 @@ body:
     attributes:
       label: Version
       description: Output of `uv run oce-math-mcp --version`.
-      placeholder: oce-math-mcp 0.3.0
+      placeholder: oce-math-mcp X.Y.Z
     validations:
       required: true
   - type: input

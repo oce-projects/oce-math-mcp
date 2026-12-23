@@ -126,8 +126,8 @@ uv run --directory <REPO> oce-math-mcp --install-lean
 
 Check: step 4 again reports `"lean": "installed"`.
 
-The first `lean_check` after a restart can answer `TIMEOUT`: Lean loads Mathlib from disk the first time.
-Run the same check again; the next ones take about 20 s.
+The first `lean_check` after a start takes about 20 s, because the Lean REPL loads Mathlib once; the next
+ones take less than 0.1 s (decision D103). If the first one answers `TIMEOUT` on a slow disk, run it again.
 
 ## Do not
 

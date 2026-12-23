@@ -2,6 +2,16 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.35.2 - 2026-12-23
+
+- Documents only, no change in the calculations: a check of every published page against the code.
+- README: level 0 and the example of `--self-check` said 42 tools, now 53; `eng_structures` has 10 operations, not 9;
+  the platforms tested with this version are separate from those of earlier versions.
+- Spec: numbers of operations and drawers for each tool, and no more operations "in phase 2": all are done.
+- `SECURITY.md` gave support to 0.3.x only: it is the latest release. `llms-install.md`: times of `lean_check` with the REPL.
+- `CLAUDE.md` said 29 levels, now 40.
+- New `tests/test_doc_numbers.py`: these numbers are now compared with the code.
+
 ## 0.35.1 - 2026-12-23
 
 - `round_uncertainty` writes very large and very small results with a power of ten, `(3.00 +- 0.05)e+20`, not a row of zeros.
@@ -54,6 +64,8 @@ Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
   the tokens, Zipf's and Heaps' laws, chunks with overlap, context and price of a request.
 
 ## 0.29.0 - 2026-12-23
+
+No tag and no GitHub release of its own: published inside 0.30.0.
 
 - New subject: **architecture of language models**, level 34, drawer `model_architecture`, 10 operations (D147, spec
   5.25.0): parameters and operations of a transformer from the numbers of its config file (dense, mixture of experts,

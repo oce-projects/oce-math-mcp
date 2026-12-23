@@ -5,7 +5,7 @@
 
 ## Badges
 
-![Version](https://img.shields.io/badge/version-0.35.1-blue)
+![Version](https://img.shields.io/badge/version-0.35.2-blue)
 ![Python](https://img.shields.io/badge/python-3.12%2B-blue)
 ![Platform](https://img.shields.io/badge/platform-windows%20%7C%20linux-lightgrey)
 ![License](https://img.shields.io/badge/license-Apache--2.0-green)
@@ -20,7 +20,7 @@ Any AI with MCP access can use it, local or in the cloud: assistants such as Cla
 OpenAI Codex and Gemini CLI, and local models run through an MCP client. A model without an MCP client
 can use the same tools as function definitions (step 4).
 
-**Status: version 0.35.1.** All 53 tools answer: the 10 computation tools, the 4 largest split into
+**Status: version 0.35.2.** All 53 tools answer: the 10 computation tools, the 4 largest split into
 drawers of at most 12 operations (decision D122), grouped into 40 numbered levels that a client can
 list one by one (decision D123, table in "Levels" below). Levels 16-40 were added one subject at a
 time (decisions D124-D153); level 10 has 2D and 3D frames (decision D126). The contract defines 430
@@ -62,7 +62,7 @@ computation tools instead; every name of both sets can always be called.
 | `geom3d_sketch` | bolt circles, 2D profiles, fillets, triangles, curves, CAD pick points, patterns | 8 |
 | `robotics` | robot arms (forward and inverse kinematics, Jacobian, Newton-Euler dynamics), trajectories, differential-drive wheeled robots | 6 |
 | `cnc` | tool life, surface finish, arcs, tool offsets, threads, 5-axis kinematics | 6 |
-| `eng_structures` | Hooke's law, beams, continuous beams, plates, trusses, cables, buckling, torsion, pressure vessels | 9 |
+| `eng_structures` | Hooke's law, beams, continuous beams, plates, trusses, 2D and 3D frames, cables, buckling, torsion, pressure vessels | 10 |
 | `eng_stress` | failure criteria, strain rosettes, stress concentration, thermal stress, fatigue, Hertz contact, fits, a material database with cited sources | 8 |
 | `eng_machine_design` | shafts, bolts, welds, springs, spur and planetary gears, bearings, belts, CNC cutting | 10 |
 | `eng_dynamics` | kinematics, vibrations, control, rolling, friction, linkages, rotor balancing, reference frames, gravitation | 9 |
@@ -116,7 +116,7 @@ and `OCE_MATH_LEVELS` lists only the chosen ones:
 
 | Level | Subject | Tools |
 |---|---|---|
-| 0 | every level (also when the variable is not set) | all 42 |
+| 0 | every level (also when the variable is not set) | all 53 |
 | 1 | basic arithmetic and checking | `math_eval`, `math_verify` |
 | 2 | dates and deadlines | `date_calc` |
 | 3 | algebra: equations, systems, matrices, polynomials | `math_algebra` |
@@ -233,14 +233,14 @@ calls with known answers. It prints a JSON report and exits with code 0 only if 
 ```json
 {
   "ok": true,
-  "server_version": "0.35.1",
+  "server_version": "0.35.2",
   "python": "3.12.13",
-  "tools": 42,
+  "tools": 53,
   "checks": [
     {
       "name": "initialize",
       "ok": true,
-      "detail": "oce-math-mcp 0.35.1"
+      "detail": "oce-math-mcp 0.35.2"
     },
     {
       "name": "tools/list",
@@ -333,9 +333,9 @@ Only `lean_check` needs it. See [Lean 4 and Mathlib](#lean-4-and-mathlib).
 
 ### Platform
 
-Tested on Windows 10 with Python 3.12.13 and 3.13.13, and on Ubuntu 22.04 (x86_64) with Python
-3.12.13 (version 0.35.1, 2026-12-23): `--self-check` passes and the test suite gives 2,852
-passed and 9 skipped (Lean and `pyarrow` not installed). On Linux the memory
+Version 0.35.2 was tested on Ubuntu 22.04 (x86_64) with Python 3.12.13 (2026-12-23): `--self-check`
+passes and the test suite gives 2,861 passed and 9 skipped (Lean and `pyarrow` not installed). Earlier
+versions were also tested on Windows 10 with Python 3.12.13 and 3.13.13; this one was not. On Linux the memory
 limit of the computing process is `RLIMIT_AS`: `/proc/<pid>/limits` of a worker shows 1,073,741,824
 bytes for `memory_mb = 1024`, and a 12.8 GB array is refused. Not tested: Lean on Linux, and macOS.
 
