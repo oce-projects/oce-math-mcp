@@ -126,6 +126,11 @@ LEVELS: tuple[Level, ...] = (
         "sampling and quality: temperature, top-p, min-p, beams, perplexity, calibration, model comparison, BLEU, pass@k",
         ("sampling_quality",),
     ),
+    Level(
+        37,
+        "training: optimizers, schedules, memory, time and cost, scaling laws, LoRA, distillation, DPO, PPO, GRPO, merging",
+        ("model_training",),
+    ),
 )
 
 _BY_NUMBER = {lv.number: lv for lv in LEVELS}

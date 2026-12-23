@@ -113,6 +113,7 @@ from . import (
     eng_thermo,
     eng_tokens,
     eng_torsion,
+    eng_training,
     eng_truss,
     eng_waves,
 )
@@ -180,6 +181,7 @@ __all__ = [
     "eng_thermo",
     "eng_tokens",
     "eng_torsion",
+    "eng_training",
     "eng_truss",
     "eng_waves",
     "handle",

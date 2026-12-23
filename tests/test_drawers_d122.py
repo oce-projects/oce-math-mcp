@@ -43,7 +43,7 @@ def test_every_operation_is_in_exactly_one_drawer() -> None:
 def test_30_tools_and_the_4_split_parents_are_not_listed() -> None:
     names = [d.name for d in DRAWERS]
     assert (
-        len(names) == len(set(names)) == 49
+        len(names) == len(set(names)) == 50
     )  # robotics: D124, cnc: D125, control_signals: D127, statistics: D128
     assert set(schemas.tool_names()) - set(names) == SPLIT
     assert {d.parent for d in DRAWERS if d.ops} == SPLIT

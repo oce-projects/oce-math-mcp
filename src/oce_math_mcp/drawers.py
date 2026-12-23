@@ -1,9 +1,9 @@
 """Drawers (D122): the tools that a model sees, at most 12 operations each.
 
 The 10 computation tools of the contract (`tools.json`) stay as they are. The 4 largest ones
-(`eng_calc` 255 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
+(`eng_calc` 267 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
 drawers by subject: a drawer holds some operations of its parent tool and only the fields that
-these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 49 tools
+these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 50 tools
 (28 in D122, plus one drawer for each level added since D124)
 instead of 10, but no tool has more than 12 operations: the
 rule comes from an earlier assistant of the maintainer, where 167 flat tools made the local model
@@ -1136,6 +1136,41 @@ DRAWERS: tuple[Drawer, ...] = (
             "text_overlap",
             "pass_at_k",
             "judge_agreement",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "model_training",
+        "eng_calc",
+        "Training of neural networks (D150). Put the inputs in params. optimizer_step: parameters (list), gradients "
+        "(a list, or a list of steps), optimizer sgd, adam, adamw or lion, learning_rate, momentum, nesterov, beta1, "
+        "beta2, epsilon, weight_decay, max_norm (clipping). learning_rate_schedule: kind cosine, linear, constant, "
+        "step, exponential, inverse_sqrt or polynomial, peak, minimum, warmup, total, every, factor, power, steps "
+        "(list). training_run: examples, tokens_per_example, batch, accumulation, cards, epochs, parameters or "
+        'operations_per_token, compute ([50, "TFLOPS"]), efficiency, card_power, energy_price, card_price_per_hour, '
+        "reference_batch, reference_rate, scaling linear or sqrt. training_memory: parameters, trainable, "
+        "weight_bits, gradient_bits, master_bits, state_bits, states, layers, hidden, heads, sequence, batch, "
+        "activation_bits, checkpointing none, selective or full, cards, zero_stage (0-3), available. scaling_law "
+        "(Chinchilla): two of parameters, tokens, operations, or operations alone; e, a, b, alpha, beta. lora_size: "
+        "shapes [[inputs, outputs], ...], copies, rank, alpha, rank_scaling, parameters, bits. distillation_loss: "
+        "teacher_logits, student_logits, temperature, label, soft_weight. preference_loss (DPO): chosen, rejected, "
+        "reference_chosen, reference_rejected (log-probabilities), beta, label_smoothing. advantages: rewards, values"
+        " (GAE) or none (GRPO), gamma, lam, kind gae or group, final_value. ppo_loss: new, old, advantages, clip, "
+        "normalize. model_merge: models (rows), weights, method average, slerp (t) or task (base). "
+        "checkpoint_interval: save_time, failure_time (of a machine), machines, restart_time, interval, work_time.",
+        (
+            "optimizer_step",
+            "learning_rate_schedule",
+            "training_run",
+            "training_memory",
+            "scaling_law",
+            "lora_size",
+            "distillation_loss",
+            "preference_loss",
+            "advantages",
+            "ppo_loss",
+            "model_merge",
+            "checkpoint_interval",
         ),
         fields=("params",),
     ),

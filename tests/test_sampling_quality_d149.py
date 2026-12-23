@@ -382,6 +382,8 @@ def test_overlaps_by_hand() -> None:
         and r["brevity_penalty"] == 1
         and r["bleu"] == pytest.approx(2 / 7)
     )
+    twice = run("text_overlap", candidate="a a a a", references=["a b", "a c"], max_n=1)
+    assert twice["ngram_precisions"] == [0.25]  # the largest count in one reference, not the sum
     r = run(
         "text_overlap", candidate="the cat sat mat", references="the cat is on the mat", max_n=2
     )

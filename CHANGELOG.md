@@ -2,6 +2,13 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.32.0 - 2026-12-23
+
+- New subject: **training of neural networks**, level 37, drawer `model_training`, 12 operations (D150, spec 5.28.0):
+  SGD, Adam, AdamW and Lion step by step, learning-rate schedules, steps, time, energy and cost of a training, memory
+  with ZeRO and activation checkpointing, the Chinchilla law, LoRA sizes, losses of distillation, DPO and PPO with
+  their gradients, advantages (GAE and GRPO), merging of models, the best time between two checkpoints.
+
 ## 0.31.0 - 2026-12-23
 
 - New subject: **sampling and quality of the answers**, level 36, drawer `sampling_quality`, 10 operations (D149, spec

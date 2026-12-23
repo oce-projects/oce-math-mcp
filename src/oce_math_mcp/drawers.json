@@ -2206,5 +2206,39 @@
         "params"
       ]
     }
+  },
+  {
+    "name": "model_training",
+    "description": "Training of neural networks (D150). Put the inputs in params. optimizer_step: parameters (list), gradients (a list, or a list of steps), optimizer sgd, adam, adamw or lion, learning_rate, momentum, nesterov, beta1, beta2, epsilon, weight_decay, max_norm (clipping). learning_rate_schedule: kind cosine, linear, constant, step, exponential, inverse_sqrt or polynomial, peak, minimum, warmup, total, every, factor, power, steps (list). training_run: examples, tokens_per_example, batch, accumulation, cards, epochs, parameters or operations_per_token, compute ([50, \"TFLOPS\"]), efficiency, card_power, energy_price, card_price_per_hour, reference_batch, reference_rate, scaling linear or sqrt. training_memory: parameters, trainable, weight_bits, gradient_bits, master_bits, state_bits, states, layers, hidden, heads, sequence, batch, activation_bits, checkpointing none, selective or full, cards, zero_stage (0-3), available. scaling_law (Chinchilla): two of parameters, tokens, operations, or operations alone; e, a, b, alpha, beta. lora_size: shapes [[inputs, outputs], ...], copies, rank, alpha, rank_scaling, parameters, bits. distillation_loss: teacher_logits, student_logits, temperature, label, soft_weight. preference_loss (DPO): chosen, rejected, reference_chosen, reference_rejected (log-probabilities), beta, label_smoothing. advantages: rewards, values (GAE) or none (GRPO), gamma, lam, kind gae or group, final_value. ppo_loss: new, old, advantages, clip, normalize. model_merge: models (rows), weights, method average, slerp (t) or task (base). checkpoint_interval: save_time, failure_time (of a machine), machines, restart_time, interval, work_time. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: optimizer_step: beta1, beta2, epsilon, gradients, learning_rate, max_norm, momentum, nesterov, optimizer (sgd|adam|adamw|lion), parameters, weight_decay; learning_rate_schedule: every, factor, kind (cosine|linear|constant|step|exponential|inverse_sqrt|polynomial), minimum, peak, power, steps, total, warmup; training_run: accumulation, batch, card_power, card_price_per_hour, cards, compute, efficiency, energy_price, epochs, examples, operations_per_token, parameters, reference_batch, reference_rate, scaling (linear|sqrt), tokens_per_example; training_memory: activation_bits, available, batch, cards, checkpointing (none|selective|full), gradient_bits, heads, hidden, layers, master_bits, parameters, sequence, state_bits, states, trainable, weight_bits, zero_stage; scaling_law: a, alpha, b, beta, e, operations, parameters, tokens; lora_size: alpha, bits, copies, parameters, rank, rank_scaling (rank|sqrt_rank), shapes; distillation_loss: label, soft_weight, student_logits, teacher_logits, temperature; preference_loss: beta, chosen, label_smoothing, reference_chosen, reference_rejected, rejected; advantages: final_value, gamma, kind (gae|group), lam, rewards, values; ppo_loss: advantages, clip, new, normalize, old; model_merge: base, method (average|slerp|task), models, t, weights; checkpoint_interval: failure_time, interval, machines, restart_time, save_time, work_time.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "optimizer_step",
+            "learning_rate_schedule",
+            "training_run",
+            "training_memory",
+            "scaling_law",
+            "lora_size",
+            "distillation_loss",
+            "preference_loss",
+            "advantages",
+            "ppo_loss",
+            "model_merge",
+            "checkpoint_interval"
+          ]
+        },
+        "params": {
+          "type": "object",
+          "description": "Inputs of the operation: a number in the SI unit, or [value, \"unit\"]. The keys of every operation are in the tool description."
+        }
+      },
+      "required": [
+        "operation",
+        "params"
+      ]
+    }
   }
 ]
