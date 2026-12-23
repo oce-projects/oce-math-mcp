@@ -192,7 +192,7 @@ def _coverage(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     level = _level(p)
     k, whole = (
         _factor(level, dof),
-        _factor(level, max(1.0, math.floor(dof + 1e-9)) if math.isfinite(dof) else dof),
+        _factor(level, max(1.0, float(math.floor(dof + 1e-9))) if math.isfinite(dof) else dof),
     )
     ctx.formula = (
         "effective degrees of freedom u^4 / sum(u_i^4 / v_i); k = Student's t at (1 + confidence) / 2; the "
@@ -357,8 +357,14 @@ def _round(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         units = shorten(place)
     ru = units / 10.0**place
     rv = round(v, place)
-    after = max(place, 0)
-    text = f"{rv:.{after}f} +- {ru:.{after}f}"
+    if -6 <= place <= 12:
+        after = max(place, 0)
+        text = f"{rv:.{after}f} +- {ru:.{after}f}"
+        short = f"{rv:.{after}f}({units})" if place >= 0 else text
+    else:  # D153: too many zeros to read: (3.00 +- 0.05)e+20
+        power = math.floor(math.log10(max(abs(rv), ru)))
+        after = max(place + power, 0)
+        text = short = f"({rv / 10.0**power:.{after}f} +- {ru / 10.0**power:.{after}f})e{power:+d}"
     ctx.formula = (
         "the uncertainty keeps its first digits, the value stops at the same decimal place"
     )
@@ -367,7 +373,7 @@ def _round(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         "value": rv,
         "u": ru,
         "text": text,
-        "short": f"{rv:.{after}f}({units})" if place >= 0 else text,
+        "short": short,
         "decimals": place,
     }
 

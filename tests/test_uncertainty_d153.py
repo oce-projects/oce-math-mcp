@@ -329,6 +329,17 @@ def test_rounding(v: float, u: float, digits: int, how: str, text: str, short: s
     assert r["text"] == text and r["short"] == short
 
 
+def test_rounding_of_very_large_and_small_numbers() -> None:
+    assert (
+        run("round_uncertainty", value=2.99792458e20, u=5.4e18, digits=1)["text"]
+        == "(3.00 +- 0.05)e+20"
+    )
+    small = run("round_uncertainty", value=6.62607015e-34, u=1.23e-36)
+    assert small["text"] == small["short"] == "(6.626 +- 0.012)e-34"
+    assert run("round_uncertainty", value=0, u=1e-300)["text"] == "(0.0 +- 1.0)e-300"
+    assert run("coverage_factor", dof=1e30)["k_whole_dof"] == pytest.approx(1.96, abs=1e-3)
+
+
 def test_compare_results() -> None:
     r = run("compare_results", values=[10.1, 10.3], uncertainties=[0.05, 0.1])
     assert r["weighted_mean"] == pytest.approx((10.1 * 400 + 10.3 * 100) / 500) and r[

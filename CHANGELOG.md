@@ -2,6 +2,12 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.35.1 - 2026-12-23
+
+- `round_uncertainty` writes very large and very small results with a power of ten, `(3.00 +- 0.05)e+20`, not a row of zeros.
+- `coverage_factor` works with very large degrees of freedom: 1e30 stopped with an error.
+- Both found by a probe with 1,194 calls on level 40.
+
 ## 0.35.0 - 2026-12-23
 
 - New subject: **measurement uncertainty and tolerances**, level 40, drawer `uncertainty_tolerances`, 10 operations
