@@ -1,9 +1,9 @@
 """Drawers (D122): the tools that a model sees, at most 12 operations each.
 
 The 10 computation tools of the contract (`tools.json`) stay as they are. The 4 largest ones
-(`eng_calc` 195 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
+(`eng_calc` 207 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
 drawers by subject: a drawer holds some operations of its parent tool and only the fields that
-these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 43 tools
+these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 44 tools
 (28 in D122, plus one drawer for each level added since D124)
 instead of 10, but no tool has more than 12 operations: the
 rule comes from an earlier assistant of the maintainer, where 167 flat tools made the local model
@@ -955,6 +955,42 @@ DRAWERS: tuple[Drawer, ...] = (
             "speculative_decoding",
             "moe_expert_reads",
             "llm_serving_queue",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "computer_hardware",
+        "eng_calc",
+        "Speeds of memory, processors, links and disks, power and cost of a computer (D144). Put the inputs in params, with "
+        'units: [2400, "MT/s"], [8, "GT/s"], [100, "MHz"], [80, "ns"], [36, "GB"], [12, "GB/s"]. memory_bandwidth (DDR, '
+        "GDDR, HBM, front-side bus): transfer_rate, or clock with transfers_per_clock (2); bus_width in bits of one "
+        "channel (64), channels, efficiency, cas_latency (cycles), burst_length, size, measured. clock_multiplier: "
+        "base_clock (BCLK), multiplier or clock, offset, new_base_clock. compute_peak (CPU or GPU, roofline): cores, "
+        "sockets, clock, operations_per_cycle or vector_bits with data_bits, vector_units, operations_per_lane (2: "
+        "fused multiply-add); bandwidth, intensity (operations/B), measured. cache_access_time: hit_cycles and "
+        "miss_rates (lists, a value a level), clock, memory_latency. io_rate (disk or memory): block_size, latency, "
+        "in_flight (queue depth), bandwidth_limit, target, size. pcie_link: generation 1-7, lanes, payload_bytes "
+        "(256), overhead_bytes (24), efficiency, latency, size, measured. serial_link (NVLink, SATA, Ethernet): "
+        "lane_rate, lanes, links, line_code none, 8b/10b, 64b/66b, 128b/130b or 242b/256b, payload_bytes, "
+        "overhead_bytes, efficiency, latency, size. data_path (disk to card): size, bandwidths (list, in order), "
+        "chunk, latency. mixed_memory_speed (part on the card, part in RAM): sizes, bandwidths (lists), together no or "
+        "yes. chip_power_scaling: power, static_power, clock, new_clock, voltage, new_voltage, clock_bound (0-1). "
+        "compute_cost: power, idle_power, speed (units/s, as tokens/s), utilisation (0-1), pue, energy_price (a kWh), "
+        "hardware_price, life_years, amount (1e6), compare_price. power_supply_load: loads (list, W), rating, "
+        "supply_efficiency, peak_factor, mains_voltage, power_factor, air_rise (K).",
+        (
+            "memory_bandwidth",
+            "clock_multiplier",
+            "compute_peak",
+            "cache_access_time",
+            "io_rate",
+            "pcie_link",
+            "serial_link",
+            "data_path",
+            "mixed_memory_speed",
+            "chip_power_scaling",
+            "compute_cost",
+            "power_supply_load",
         ),
         fields=("params",),
     ),

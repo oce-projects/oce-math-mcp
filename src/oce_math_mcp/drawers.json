@@ -2014,5 +2014,39 @@
         "params"
       ]
     }
+  },
+  {
+    "name": "computer_hardware",
+    "description": "Speeds of memory, processors, links and disks, power and cost of a computer (D144). Put the inputs in params, with units: [2400, \"MT/s\"], [8, \"GT/s\"], [100, \"MHz\"], [80, \"ns\"], [36, \"GB\"], [12, \"GB/s\"]. memory_bandwidth (DDR, GDDR, HBM, front-side bus): transfer_rate, or clock with transfers_per_clock (2); bus_width in bits of one channel (64), channels, efficiency, cas_latency (cycles), burst_length, size, measured. clock_multiplier: base_clock (BCLK), multiplier or clock, offset, new_base_clock. compute_peak (CPU or GPU, roofline): cores, sockets, clock, operations_per_cycle or vector_bits with data_bits, vector_units, operations_per_lane (2: fused multiply-add); bandwidth, intensity (operations/B), measured. cache_access_time: hit_cycles and miss_rates (lists, a value a level), clock, memory_latency. io_rate (disk or memory): block_size, latency, in_flight (queue depth), bandwidth_limit, target, size. pcie_link: generation 1-7, lanes, payload_bytes (256), overhead_bytes (24), efficiency, latency, size, measured. serial_link (NVLink, SATA, Ethernet): lane_rate, lanes, links, line_code none, 8b/10b, 64b/66b, 128b/130b or 242b/256b, payload_bytes, overhead_bytes, efficiency, latency, size. data_path (disk to card): size, bandwidths (list, in order), chunk, latency. mixed_memory_speed (part on the card, part in RAM): sizes, bandwidths (lists), together no or yes. chip_power_scaling: power, static_power, clock, new_clock, voltage, new_voltage, clock_bound (0-1). compute_cost: power, idle_power, speed (units/s, as tokens/s), utilisation (0-1), pue, energy_price (a kWh), hardware_price, life_years, amount (1e6), compare_price. power_supply_load: loads (list, W), rating, supply_efficiency, peak_factor, mains_voltage, power_factor, air_rise (K). Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: memory_bandwidth: burst_length, bus_width, cas_latency, channels, clock, efficiency, measured, size, transfer_rate, transfers_per_clock; clock_multiplier: base_clock, clock, multiplier, new_base_clock, offset; compute_peak: bandwidth, clock, cores, data_bits, intensity, measured, operations_per_cycle, operations_per_lane, sockets, vector_bits, vector_units; cache_access_time: clock, hit_cycles, memory_latency, miss_rates; io_rate: bandwidth_limit, block_size, in_flight, latency, size, target; pcie_link: efficiency, generation, lanes, latency, measured, overhead_bytes, payload_bytes, size; serial_link: efficiency, lane_rate, lanes, latency, line_code (none|8b/10b|64b/66b|128b/130b|242b/256b), links, overhead_bytes, payload_bytes, size; data_path: bandwidths, chunk, latency, size; mixed_memory_speed: bandwidths, sizes, together (no|yes); chip_power_scaling: clock, clock_bound, new_clock, new_voltage, power, static_power, voltage; compute_cost: amount, compare_price, energy_price, hardware_price, idle_power, life_years, power, pue, speed, utilisation; power_supply_load: air_rise, loads, mains_voltage, peak_factor, power_factor, rating, supply_efficiency.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "memory_bandwidth",
+            "clock_multiplier",
+            "compute_peak",
+            "cache_access_time",
+            "io_rate",
+            "pcie_link",
+            "serial_link",
+            "data_path",
+            "mixed_memory_speed",
+            "chip_power_scaling",
+            "compute_cost",
+            "power_supply_load"
+          ]
+        },
+        "params": {
+          "type": "object",
+          "description": "Inputs of the operation: a number in the SI unit, or [value, \"unit\"]. The keys of every operation are in the tool description."
+        }
+      },
+      "required": [
+        "operation",
+        "params"
+      ]
+    }
   }
 ]

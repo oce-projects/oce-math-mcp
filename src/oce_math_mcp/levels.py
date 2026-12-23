@@ -96,6 +96,11 @@ LEVELS: tuple[Level, ...] = (
         "language models at inference: memory, reading and writing speed, drafts, experts, conversations, queues",
         ("llm_inference",),
     ),
+    Level(
+        31,
+        "computer hardware: memory, processors, caches, PCI Express and other links, disks, power, cost",
+        ("computer_hardware",),
+    ),
 )
 
 _BY_NUMBER = {lv.number: lv for lv in LEVELS}

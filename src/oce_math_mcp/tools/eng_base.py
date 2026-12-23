@@ -177,6 +177,13 @@ _EXTRA: dict[str, dict[str, float]] = {
         "TFLOP/s": 1e12,
         "PFLOP/s": 1e15,
     },
+    "transfer_rate": {  # D144: transfers a second on one line; a clock in MHz is another thing
+        "T/s": 1.0,
+        "MT/s": 1e6,
+        "GT/s": 1e9,
+        "Mbit/s/pin": 1e6,
+        "Gbit/s/pin": 1e9,
+    },
     "thermal_expansion": {
         "1/K": 1.0,
         "1/C": 1.0,
@@ -255,6 +262,7 @@ _KIND: dict[str, tuple[str, str, str]] = {
     "data": ("an amount of data", "B", "GiB"),
     "data_rate": ("a data rate", "B/s", "GB/s"),
     "compute_rate": ("a computing speed", "FLOPS", "TFLOPS"),
+    "transfer_rate": ("a transfer rate of one line", "T/s", "MT/s"),
 }
 _EXAMPLE = (
     '{"operation": "beam_calc", "params": {"support": "simply_supported", "load": "point", '
@@ -453,7 +461,7 @@ def qty(
         v *= factor(unit, kind, key)
     elif kind == "angular_velocity" and key in ("n", "n1", "n2"):
         raise _speed_unit(key, v)
-    elif kind in ("data", "data_rate", "compute_rate") and 0 < abs(v) < 1e6:
+    elif kind in ("data", "data_rate", "compute_rate", "transfer_rate") and 0 < abs(v) < 1e6:
         raise ToolError(  # D143: 24 was 24 bytes
             "INVALID_ARGUMENT",
             f'params.{key} is {_KIND[kind][0]}: write its unit, [{v:g}, "{_KIND[kind][2]}"].',

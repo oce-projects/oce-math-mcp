@@ -2,6 +2,15 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.26.0 - 2026-12-23
+
+- New subject: **computer hardware**, level 31, drawer `computer_hardware`, 12 operations (D144, spec 5.22.0): bandwidth and
+  latency of memories, base clock and multiplier, peak speed with the roofline, caches, disks and queue depth, PCI Express 1
+  to 7, other serial links (NVLink, SATA, Ethernet), chains of links, models split between card and RAM, chip power against
+  clock and voltage, energy and cost of computing, power supply.
+- Units of transfer rate (`MT/s`, `GT/s`, `Gbit/s/pin`), not interchangeable with a clock in `MHz`.
+- The version in the first line of the spec, still 5.4.0, is up to date.
+
 ## 0.25.0 - 2026-12-23
 
 - New subject: **language models at inference**, level 30, drawer `llm_inference`, 8 operations (D143, spec 5.21.0): memory of

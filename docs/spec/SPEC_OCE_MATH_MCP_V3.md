@@ -1,6 +1,6 @@
 # `oce-math-mcp` V3 specification: final tool catalogue
 
-Spec version: **5.4.0** of 2026-12-21 (3.1.0: 3D drawing operations in `geom3d_calc` and the
+Spec version: **5.22.0** of 2026-12-23 (3.1.0: 3D drawing operations in `geom3d_calc` and the
 `show_steps` field, decisions D22 and D23; 3.2.0: `date_calc` with recurring events, time zones, real
 hours between two instants, age in months and weeks, decision D24; 3.3.0: tool status in server
 0.1.0, `lean_check` with code filter and axiom check, decision D36; 3.4.0:
@@ -55,7 +55,8 @@ decision D47;
 5.18.0: inputs as models write them, decision D140: the drawers of `eng_calc` give the values allowed for a text (`mode`, `shape`...), the geometry drawers give their keys, quantities as `"1.6 MPa"` and `cm^4`, every order and notation of an ODE, `values` of an ODE at `bounds`, `dft_modulus`, `coefficient_names`;
 5.19.0: readings that were wrong in silence, decision D141: a speed called `n`, `n1` or `n2` needs its unit, `at` gives the value of a derivative at a point, a warning when `diff` leaves a variable out, `interface_names`;
 5.20.0: bare numbers with two readings, decision D142: temperatures, rates and percentages, values that cannot exist; arguments sent as text;
-5.21.0: memory and speed of language models at inference, decision D143: 8 operations of `eng_calc` in the drawer `llm_inference`, level 30; units of data (`GB`, `GiB`), data rate and computing speed). Server: `oce-math-mcp` (package `oce_math_mcp`).
+5.21.0: memory and speed of language models at inference, decision D143: 8 operations of `eng_calc` in the drawer `llm_inference`, level 30; units of data (`GB`, `GiB`), data rate and computing speed;
+5.22.0: computer hardware, decision D144: 12 operations of `eng_calc` in the drawer `computer_hardware`, level 31; units of transfer rate). Server: `oce-math-mcp` (package `oce_math_mcp`).
 
 **This spec replaces V2** (`SPEC_OCE_MATH_MCP_E_PIANO_V2.md`) for the tool catalogue and for the
 JSON schemas. The decisions behind it are D13-D21 in `docs/DECISIONS.md`.
@@ -105,7 +106,7 @@ A model sees **drawers**, not the 10 tools. The 4 largest tools are split by sub
 parent tool and only the fields that these operations use; its parent computes, so the results
 are the same. The rule comes from an earlier assistant of the maintainer: 167 flat tools made the
 local model invent tool names, 14 drawers took the right choice from 52% to 100%. No tool has more
-than 12 operations; the split tools give drawers of 5 to 11.
+than 12 operations; the split tools give drawers of 5 to 12.
 
 - `OCE_MATH_TOOLSET=drawers` (default) lists the 42 drawers (28 in D122, `robotics` added in D124, `cnc` in D125, `control_signals` in D127, `statistics` in D128, `optimization` in D129, `finance` in D130, `vehicle_energy` in D131, `information_codes` in D132, `cryptography_study` in D133, `printer_motion` in D134, `electrical_installations` in D135, `acoustics_building` in D136, `materials` in D137, `nuclear_radiation` in D138);
   `classic` lists the 10 tools.
@@ -162,7 +163,8 @@ than 12 operations; the split tools give drawers of 5 to 11.
 | `materials` | `eng_calc` | `composite_ply`, `laminate_clt`, `fracture_mechanics`, `crack_growth`, `creep`, `strain_life`, `rainflow_count`, `solid_diffusion` | 3694 |
 | `nuclear_radiation` | `eng_calc` | `reactor_criticality`, `reactor_kinetics`, `decay_heat`, `photon_shielding`, `gamma_dose`, `dose_weighting`, `neutron_moderation`, `counting_statistics` | 2951 |
 | `llm_inference` | `eng_calc` | `llm_memory`, `llm_decode_speed`, `llm_prefill_time`, `llm_request_time`, `llm_conversation`, `speculative_decoding`, `moe_expert_reads`, `llm_serving_queue` | 2882 |
-| **43 tools** | | | **93631** |
+| `computer_hardware` | `eng_calc` | `memory_bandwidth`, `clock_multiplier`, `compute_peak`, `cache_access_time`, `io_rate`, `pcie_link`, `serial_link`, `data_path`, `mixed_memory_speed`, `chip_power_scaling`, `compute_cost`, `power_supply_load` | 3765 |
+| **44 tools** | | | **97398** |
 <!-- DRAWERS-END -->
 
 ### Levels (decision D123)
@@ -187,7 +189,7 @@ The characters are those of each drawer schema in the table above, summed (MCP f
 <!-- LEVELS-START -->
 | Level | Subject | Tools | Characters of the schemas |
 |---|---|---|---|
-| 0 | every level | all 43 | 93545 |
+| 0 | every level | all 44 | 97310 |
 | 1 | basic arithmetic and checking | `math_eval`, `math_verify` | 2323 |
 | 2 | dates and deadlines | `date_calc` | 2027 |
 | 3 | algebra: equations, systems, matrices, polynomials | `math_algebra` | 1685 |
@@ -218,6 +220,7 @@ The characters are those of each drawer schema in the table above, summed (MCP f
 | 28 | materials: composites, fracture mechanics, crack growth, creep, strain life, rainflow, diffusion | `materials` | 3694 |
 | 29 | reactor physics and radiation protection: criticality, kinetics, decay heat, shielding, dose, counting | `nuclear_radiation` | 2951 |
 | 30 | language models at inference: memory, reading and writing speed, drafts, experts, conversations, queues | `llm_inference` | 2882 |
+| 31 | computer hardware: memory, processors, caches, PCI Express and other links, disks, power, cost | `computer_hardware` | 3765 |
 <!-- LEVELS-END -->
 
 ---
@@ -1085,6 +1088,27 @@ Operations of `eng_calc`. Sizes, data rates and computing speeds need their unit
 | `speculative_decoding` | `drafts` (a round), `acceptance` or `accepted` with `rounds`, `cost_ratio`, `operations_ratio`, `base_speed`, `max_drafts` (64) | `acceptance`, `tokens_per_round`, `accepted_per_round`, `speedup`, `best_drafts`, `best_speedup`, `operations_factor`, `tokens_per_second` |
 | `moe_expert_reads` | `experts`, `used`, `tokens`, `layers`, `expert_bytes`, `bandwidth`, `cards` | `distinct_experts`, `picks`, `share_of_experts`, `reads_per_token`, `saved_by_sharing`, `bytes_read`, `bytes_per_token`, `read_time`; uniform independent picks |
 | `llm_serving_queue` | `arrival_rate`, `service_time`, `slots`, `wait_limit` | `utilisation`, `wait_probability`, `mean_wait`, `mean_time`, `mean_waiting`, `mean_in_system`, `wait_p95`, `within_limit`; a load of 1 or more is refused |
+
+### Computer hardware (decision D144, drawer `computer_hardware`, level 31)
+
+Operations of `eng_calc`. A transfer rate (`[2400, "MT/s"]`, `[8, "GT/s"]`, `[7.2, "Gbit/s/pin"]`) is not a clock (`[1200, "MHz"]`): the
+units are not interchangeable and a bare number is refused; so is a bare latency from 0.1 up. Links are given for one direction. No
+table of products: only the public rates of PCI Express 1 to 7 are in the code.
+
+| Operation | Fields | Keys of `result` and rules |
+|---|---|---|
+| `memory_bandwidth` | `transfer_rate`, or `clock` with `transfers_per_clock` (2); `bus_width` (bits of a channel, 64), `channels`, `efficiency`, `cas_latency` (cycles, two transfers each), `burst_length` (8), `size`, `measured` | `transfer_rate`, `channel_bandwidth`, `peak_bandwidth`, `bandwidth`, `burst_bytes`, `first_word_latency`, `last_word_latency`, `read_time`, `fraction_of_peak` |
+| `clock_multiplier` | `base_clock`, `multiplier` or `clock`, `offset` (steps of the multiplier), `new_base_clock` | `multiplier`, `clock`, `cycle_time`, `new_clock`, `gain` |
+| `compute_peak` | `cores`, `sockets`, `clock`, `operations_per_cycle`, or `vector_bits` with `data_bits`, `vector_units` (1), `operations_per_lane` (2); `bandwidth`, `intensity` (operations/B), `measured` | `operations_per_cycle`, `core_peak`, `peak`, `balance` (operations/B where memory stops being the limit), `attainable`, `limited_by`, `fraction_of_limit` |
+| `cache_access_time` | `hit_cycles`, `miss_rates` (lists, of the accesses that reach each level), `clock`, `memory_latency` | `average_time`, `average_cycles`, `memory_share_of_accesses`, `time_by_level` (memory last) |
+| `io_rate` | `block_size`, `latency`, `in_flight` (1), `bandwidth_limit`, `target`, `size` | `requests_per_second`, `bandwidth`, `limited_by`, `in_flight_to_fill`, `in_flight_for_target`, `time` |
+| `pcie_link` | `generation` (1-7), `lanes` (16), `payload_bytes` (256), `overhead_bytes` (24, around each payload), `efficiency`, `latency`, `size`, `measured` | `transfer_rate`, `link_bandwidth` (after the line code), `payload_bandwidth`, `payload_share`, `half_speed_size`, `time`, `effective_bandwidth`, `fraction_of_link` |
+| `serial_link` | `lane_rate`, `lanes`, `links`, `line_code` (none, 8b/10b, 64b/66b, 128b/130b, 242b/256b), `payload_bytes` with `overhead_bytes`, `efficiency`, `latency`, `size` | `raw_bandwidth`, `link_bandwidth`, `payload_bandwidth`, `payload_share`, `half_speed_size`, `time`, `effective_bandwidth` |
+| `data_path` | `size`, `bandwidths` (list, in order), `chunk`, `latency` | `time`, `effective_bandwidth`, `slowest_link` (from 1), `shortest_time`, `time_one_after_the_other`, `chunks`; without `chunk` each link waits for the whole |
+| `mixed_memory_speed` | `sizes`, `bandwidths` (lists), `together` (no: one after the other; yes: at once) | `time`, `passes_per_second`, `effective_bandwidth`, `time_by_memory`, `share_of_data`, `share_of_best` |
+| `chip_power_scaling` | `power`, `static_power`, `clock`, `new_clock`, `voltage`, `new_voltage`, `clock_bound` (1) | `new_power`, `dynamic_power`, `power_ratio`, `speed_ratio`, `energy_ratio` (same work), `speed_per_watt_ratio`; static power constant |
+| `compute_cost` | `power`, `idle_power`, `speed` (units/s), `utilisation`, `pue`, `energy_price` (a kWh), `hardware_price` with `life_years`, `amount` (1e6), `compare_price` (for the same amount) | `energy_per_unit`, `mean_power`, `time`, `kwh`, `energy_cost`, `hardware_cost`, `total_cost`, `cost_ratio` |
+| `power_supply_load` | `loads` (list), `rating`, `supply_efficiency`, `peak_factor`, `mains_voltage`, `power_factor`, `air_rise` (K) | `load`, `load_fraction`, `peak_load`, `fits`, `margin`, `wall_power`, `heat_from_supply`, `mains_current`, `airflow` |
 
 ## 12. `eng_calc`
 
@@ -2116,7 +2140,7 @@ the interpreter runs without errors.
             "psychrometrics", "convection_correlation", "heat_exchanger_ntu", "fin_heat_transfer",
             "lumped_transient", "radiation_exchange", "electrostatics", "magnetism", "inductance",
             "electromagnetic_induction", "linkage", "planetary_gear", "cable_catenary", "journal_bearing",
-            "truss", "frame", "tf_analysis", "frequency_response", "routh_hurwitz", "root_locus", "state_space", "discretize", "filter_design", "sampling", "plc_timing", "hypothesis_test", "confidence_interval", "regression", "anova", "chi_square", "sample_size", "bayes_conjugate", "correlation", "transportation", "assignment", "shortest_path", "max_flow", "min_spanning_tree", "knapsack", "quadratic_program", "critical_path", "loan_schedule", "bond", "cost_of_capital", "black_scholes", "depreciation", "break_even", "investment_appraisal", "rates_annuities", "road_load", "ev_range", "battery_pack", "solar_pv", "wind_turbine", "gear_motor", "energy_storage", "charging", "entropy", "huffman", "hamming_code", "crc", "checksum", "channel_capacity", "link_budget", "modulation_ber", "rsa_textbook", "diffie_hellman", "elgamal", "elliptic_curve", "classical_cipher", "cryptanalysis", "hash_digest", "key_strength", "steps_per_mm", "trapezoid_move", "junction_speed", "input_shaper", "linear_advance", "delta_kinematics", "corexy", "extrusion_flow", "voltage_drop", "short_circuit", "power_factor_correction", "overload_protection", "earth_electrode", "disconnection_tn", "cable_losses", "lighting_lumen", "reverberation_time", "sound_insulation", "noise_levels", "room_modes", "resonant_absorber", "u_value", "glaser_condensation", "building_heat_load", "composite_ply", "laminate_clt", "fracture_mechanics", "crack_growth", "creep", "strain_life", "rainflow_count", "solid_diffusion", "reactor_criticality", "reactor_kinetics", "decay_heat", "photon_shielding", "gamma_dose", "dose_weighting", "neutron_moderation", "counting_statistics", "llm_memory", "llm_decode_speed", "llm_prefill_time", "llm_request_time", "llm_conversation", "speculative_decoding", "moe_expert_reads", "llm_serving_queue", "torsion_section", "geometric_optics", "wave_optics", "electronics",
+            "truss", "frame", "tf_analysis", "frequency_response", "routh_hurwitz", "root_locus", "state_space", "discretize", "filter_design", "sampling", "plc_timing", "hypothesis_test", "confidence_interval", "regression", "anova", "chi_square", "sample_size", "bayes_conjugate", "correlation", "transportation", "assignment", "shortest_path", "max_flow", "min_spanning_tree", "knapsack", "quadratic_program", "critical_path", "loan_schedule", "bond", "cost_of_capital", "black_scholes", "depreciation", "break_even", "investment_appraisal", "rates_annuities", "road_load", "ev_range", "battery_pack", "solar_pv", "wind_turbine", "gear_motor", "energy_storage", "charging", "entropy", "huffman", "hamming_code", "crc", "checksum", "channel_capacity", "link_budget", "modulation_ber", "rsa_textbook", "diffie_hellman", "elgamal", "elliptic_curve", "classical_cipher", "cryptanalysis", "hash_digest", "key_strength", "steps_per_mm", "trapezoid_move", "junction_speed", "input_shaper", "linear_advance", "delta_kinematics", "corexy", "extrusion_flow", "voltage_drop", "short_circuit", "power_factor_correction", "overload_protection", "earth_electrode", "disconnection_tn", "cable_losses", "lighting_lumen", "reverberation_time", "sound_insulation", "noise_levels", "room_modes", "resonant_absorber", "u_value", "glaser_condensation", "building_heat_load", "composite_ply", "laminate_clt", "fracture_mechanics", "crack_growth", "creep", "strain_life", "rainflow_count", "solid_diffusion", "reactor_criticality", "reactor_kinetics", "decay_heat", "photon_shielding", "gamma_dose", "dose_weighting", "neutron_moderation", "counting_statistics", "llm_memory", "llm_decode_speed", "llm_prefill_time", "llm_request_time", "llm_conversation", "speculative_decoding", "moe_expert_reads", "llm_serving_queue", "memory_bandwidth", "clock_multiplier", "compute_peak", "cache_access_time", "io_rate", "pcie_link", "serial_link", "data_path", "mixed_memory_speed", "chip_power_scaling", "compute_cost", "power_supply_load", "torsion_section", "geometric_optics", "wave_optics", "electronics",
             "friction", "electric_machine", "plate_bending", "continuous_beam", "local_loss", "stress_concentration", "rotor_balance", "rolling",
             "kinetic_theory", "gravitation", "statistical_mechanics", "waves", "reference_frames", "nuclear_scattering", "em_radiation", "photometry",
              "magnetic_dipole", "magnetic_circuit", "electronegativity"

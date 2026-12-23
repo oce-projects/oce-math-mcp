@@ -43,7 +43,7 @@ def test_every_operation_is_in_exactly_one_drawer() -> None:
 def test_30_tools_and_the_4_split_parents_are_not_listed() -> None:
     names = [d.name for d in DRAWERS]
     assert (
-        len(names) == len(set(names)) == 43
+        len(names) == len(set(names)) == 44
     )  # robotics: D124, cnc: D125, control_signals: D127, statistics: D128
     assert set(schemas.tool_names()) - set(names) == SPLIT
     assert {d.parent for d in DRAWERS if d.ops} == SPLIT
@@ -56,9 +56,9 @@ def test_no_tool_over_12_operations() -> None:
         assert len(_enum(t)) <= MAX_OPS, t["name"]
 
 
-def test_split_drawers_hold_5_to_11_operations() -> None:
+def test_split_drawers_hold_5_to_12_operations() -> None:
     sizes = sorted(len(d.ops) for d in DRAWERS if d.ops)
-    assert (sizes[0], sizes[-1]) == (5, 11)
+    assert (sizes[0], sizes[-1]) == (5, 12)
 
 
 def _spec_fields(op: str, props: set[str]) -> set[str]:
