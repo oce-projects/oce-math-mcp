@@ -2,6 +2,14 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.29.0 - 2026-12-23
+
+- New subject: **architecture of language models**, level 34, drawer `model_architecture`, 10 operations (D147, spec
+  5.25.0): parameters and operations of a transformer from the numbers of its config file (dense, mixture of experts,
+  latent attention), the key/value cache of each kind of attention, rotary embeddings with their scalings, attention
+  weights with masks and ALiBi, normalizations, routing of the experts, state space layers, tokens of an image. The
+  counts equal the published weights of seven models.
+
 ## 0.28.0 - 2026-12-23
 
 - New subject: **several cards together**, level 33, drawer `multi_gpu`, 8 operations (D146, spec 5.24.0): Amdahl,

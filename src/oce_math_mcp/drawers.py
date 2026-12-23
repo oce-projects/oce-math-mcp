@@ -1,9 +1,9 @@
 """Drawers (D122): the tools that a model sees, at most 12 operations each.
 
 The 10 computation tools of the contract (`tools.json`) stay as they are. The 4 largest ones
-(`eng_calc` 225 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
+(`eng_calc` 235 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
 drawers by subject: a drawer holds some operations of its parent tool and only the fields that
-these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 46 tools
+these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 47 tools
 (28 in D122, plus one drawer for each level added since D124)
 instead of 10, but no tool has more than 12 operations: the
 rule comes from an earlier assistant of the maintainer, where 167 flat tools made the local model
@@ -1049,6 +1049,36 @@ DRAWERS: tuple[Drawer, ...] = (
             "proportional_split",
             "expert_balance",
             "split_serving",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "model_architecture",
+        "eng_calc",
+        "Architecture of language models (D147). Put the inputs in params. transformer_parameters and "
+        "transformer_operations take the numbers of a config file: hidden, layers, heads, kv_heads, head_dim, ffn, "
+        "vocabulary, ffn_type gated (SwiGLU) or plain, norm rms or layer, bias, qk_norm and tied (yes or no), "
+        "positions (learned), experts, experts_used, expert_ffn, shared_experts, dense_layers, attention standard or "
+        "latent (with kv_rank, rope_dim, query_rank); operations also context (all the tokens) and tokens (computed "
+        "now). kv_cache_elements: layers, heads, kv_heads, head_dim, or kv_rank and rope_dim; context, window, "
+        "window_layers, bits. rope_frequencies: dim, base (10000), scaling none, linear, ntk, yarn or llama3, factor,"
+        " original_context, beta_fast, beta_slow, low_factor, high_factor, position. attention_scores: queries, keys,"
+        " values (rows), causal yes or no, window, slope, scale. alibi_slopes: heads, distance. normalize_vector: "
+        "values, kind rms, layer, group or l2, epsilon, gain, shift, groups. moe_routing: logits (a row a token), "
+        "used (2), normalize, capacity_factor. ssm_scan (Mamba, diagonal): a, b, c (lists), d, step, inputs, state, "
+        "discretization zoh or euler_b. image_patches: height, width, patch, merge, channels, hidden, frames, "
+        "frame_patch, class_tokens, max_tokens.",
+        (
+            "transformer_parameters",
+            "transformer_operations",
+            "kv_cache_elements",
+            "rope_frequencies",
+            "attention_scores",
+            "alibi_slopes",
+            "normalize_vector",
+            "moe_routing",
+            "ssm_scan",
+            "image_patches",
         ),
         fields=("params",),
     ),

@@ -111,6 +111,11 @@ LEVELS: tuple[Level, ...] = (
         "several cards together: speed-up laws, collectives, splits by tensor, layer and expert, pipelines",
         ("multi_gpu",),
     ),
+    Level(
+        34,
+        "architecture of language models: parameters, operations, attention, RoPE, norms, experts, state spaces, images",
+        ("model_architecture",),
+    ),
 )
 
 _BY_NUMBER = {lv.number: lv for lv in LEVELS}

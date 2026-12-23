@@ -53,6 +53,7 @@ exposes `handle` and `OPS`.
 from __future__ import annotations
 
 from . import (
+    eng_arch,
     eng_balance,
     eng_beams,
     eng_building,
@@ -117,6 +118,7 @@ from .eng_base import OPS, handle
 
 __all__ = [
     "OPS",
+    "eng_arch",
     "eng_balance",
     "eng_beams",
     "eng_building",

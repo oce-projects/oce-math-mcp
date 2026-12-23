@@ -2110,5 +2110,37 @@
         "params"
       ]
     }
+  },
+  {
+    "name": "model_architecture",
+    "description": "Architecture of language models (D147). Put the inputs in params. transformer_parameters and transformer_operations take the numbers of a config file: hidden, layers, heads, kv_heads, head_dim, ffn, vocabulary, ffn_type gated (SwiGLU) or plain, norm rms or layer, bias, qk_norm and tied (yes or no), positions (learned), experts, experts_used, expert_ffn, shared_experts, dense_layers, attention standard or latent (with kv_rank, rope_dim, query_rank); operations also context (all the tokens) and tokens (computed now). kv_cache_elements: layers, heads, kv_heads, head_dim, or kv_rank and rope_dim; context, window, window_layers, bits. rope_frequencies: dim, base (10000), scaling none, linear, ntk, yarn or llama3, factor, original_context, beta_fast, beta_slow, low_factor, high_factor, position. attention_scores: queries, keys, values (rows), causal yes or no, window, slope, scale. alibi_slopes: heads, distance. normalize_vector: values, kind rms, layer, group or l2, epsilon, gain, shift, groups. moe_routing: logits (a row a token), used (2), normalize, capacity_factor. ssm_scan (Mamba, diagonal): a, b, c (lists), d, step, inputs, state, discretization zoh or euler_b. image_patches: height, width, patch, merge, channels, hidden, frames, frame_patch, class_tokens, max_tokens. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: transformer_parameters: attention (standard|latent), bias, dense_layers, expert_ffn, experts, experts_used, ffn, ffn_type (gated|plain), head_dim, heads, hidden, kv_heads, kv_rank, layers, norm (rms|layer), positions, qk_norm, query_rank, rope_dim, shared_experts, tied, vocabulary; transformer_operations: attention (standard|latent), bias, context, dense_layers, expert_ffn, experts, experts_used, ffn, ffn_type (gated|plain), head_dim, heads, hidden, kv_heads, kv_rank, layers, norm (rms|layer), positions, qk_norm, query_rank, rope_dim, shared_experts, tied, tokens, vocabulary; kv_cache_elements: bits, context, head_dim, heads, kv_heads, kv_rank, layers, rope_dim, window, window_layers; rope_frequencies: base, beta_fast, beta_slow, dim, factor, high_factor, low_factor, original_context, position, scaling (none|linear|ntk|yarn|llama3); attention_scores: causal, keys, queries, scale, slope, values, window; alibi_slopes: distance, heads; normalize_vector: epsilon, gain, groups, kind (layer|rms|group|l2), shift, values; moe_routing: capacity_factor, logits, normalize (yes|no), used; ssm_scan: a, b, c, d, discretization (zoh|euler_b), inputs, state, step; image_patches: channels, class_tokens, frame_patch, frames, height, hidden, max_tokens, merge, patch, width.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "transformer_parameters",
+            "transformer_operations",
+            "kv_cache_elements",
+            "rope_frequencies",
+            "attention_scores",
+            "alibi_slopes",
+            "normalize_vector",
+            "moe_routing",
+            "ssm_scan",
+            "image_patches"
+          ]
+        },
+        "params": {
+          "type": "object",
+          "description": "Inputs of the operation: a number in the SI unit, or [value, \"unit\"]. The keys of every operation are in the tool description."
+        }
+      },
+      "required": [
+        "operation",
+        "params"
+      ]
+    }
   }
 ]
