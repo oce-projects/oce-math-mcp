@@ -106,6 +106,11 @@ LEVELS: tuple[Level, ...] = (
         "number formats and quantization: fp8, bf16, scales and zero points, GGUF, NF4, noise, GPTQ, sparsity",
         ("quantization",),
     ),
+    Level(
+        33,
+        "several cards together: speed-up laws, collectives, splits by tensor, layer and expert, pipelines",
+        ("multi_gpu",),
+    ),
 )
 
 _BY_NUMBER = {lv.number: lv for lv in LEVELS}

@@ -1,9 +1,9 @@
 """Drawers (D122): the tools that a model sees, at most 12 operations each.
 
 The 10 computation tools of the contract (`tools.json`) stay as they are. The 4 largest ones
-(`eng_calc` 217 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
+(`eng_calc` 225 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
 drawers by subject: a drawer holds some operations of its parent tool and only the fields that
-these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 45 tools
+these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 46 tools
 (28 in D122, plus one drawer for each level added since D124)
 instead of 10, but no tool has more than 12 operations: the
 rule comes from an earlier assistant of the maintainer, where 167 flat tools made the local model
@@ -1021,6 +1021,34 @@ DRAWERS: tuple[Drawer, ...] = (
             "gptq_row",
             "smoothquant_scales",
             "sparse_storage",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "multi_gpu",
+        "eng_calc",
+        'Several cards or computers working together (D146). Put the inputs in params, with units: [36, "GB"], [12, '
+        '"GB/s"], [5, "us"]; bandwidths of one direction. parallel_speedup: cards, serial_fraction (0-1) or '
+        "measured_speedup (gives the serial part), law amdahl or gustafson, overhead (part of the time of one card). "
+        "collective_time: collective all_reduce, all_gather, reduce_scatter, broadcast or all_to_all, size (the whole"
+        " result), cards, bandwidth, latency, reduce_rate, algorithm best, ring, recursive_doubling, "
+        "halving_doubling, tree, scatter_ring or pairwise. tensor_parallel: step_time on one card, layers, exchanges "
+        "a layer (2), exchange_bytes, cards, bandwidth, latency, serial_fraction, overlap (0-1). pipeline_parallel: "
+        "stage_times (list), batches, transfer_time. split_layers (best run of layers for each card): layer_sizes, "
+        "memories, speeds, layer_times (lists). proportional_split (one tensor over unequal cards): size, speeds "
+        "(list of data rates), memories. expert_balance (mixture of experts, whole experts on cards): experts, used, "
+        "cards, expert_bytes, layers, bandwidth. split_serving (cards that read, cards that write): arrival_rate "
+        "(1/s), prompt, output, read_speed and write_speed (tokens/s of a card), utilisation (0.8), "
+        "kv_bytes_per_token, bandwidth.",
+        (
+            "parallel_speedup",
+            "collective_time",
+            "tensor_parallel",
+            "pipeline_parallel",
+            "split_layers",
+            "proportional_split",
+            "expert_balance",
+            "split_serving",
         ),
         fields=("params",),
     ),

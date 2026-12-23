@@ -2,6 +2,13 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.28.0 - 2026-12-23
+
+- New subject: **several cards together**, level 33, drawer `multi_gpu`, 8 operations (D146, spec 5.24.0): Amdahl,
+  Gustafson and the serial part from a measure, time of all-reduce and the other collectives by algorithm, a model
+  split by tensor or by layer, pipelines, the best run of layers for cards with different memory and speed, one tensor
+  over unequal cards, the busiest card of a mixture of experts, separate cards to read and to write.
+
 ## 0.27.0 - 2026-12-23
 
 - New subject: **number formats and quantization**, level 32, drawer `quantization`, 10 operations (D145, spec 5.23.0): floating-point

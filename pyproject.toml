@@ -1,7 +1,7 @@
 [project]
 name = "oce-math-mcp"
 dynamic = ["version"]
-description = "Mathematics MCP server for any language model that can call tools: 348 deterministic operations in 32 levels, from exact arithmetic, algebra, calculus and number theory to statistics, 3D geometry, engineering, physics, chemistry and finance."
+description = "Mathematics MCP server for any language model that can call tools: 356 deterministic operations in 33 levels, from exact arithmetic, algebra, calculus and number theory to statistics, 3D geometry, engineering, physics, chemistry and finance."
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.12"

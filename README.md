@@ -5,7 +5,7 @@
 
 ## Badges
 
-![Version](https://img.shields.io/badge/version-0.27.0-blue)
+![Version](https://img.shields.io/badge/version-0.28.0-blue)
 ![Python](https://img.shields.io/badge/python-3.12%2B-blue)
 ![Platform](https://img.shields.io/badge/platform-windows%20%7C%20linux-lightgrey)
 ![License](https://img.shields.io/badge/license-Apache--2.0-green)
@@ -13,18 +13,18 @@
 A mathematics MCP (Model Context Protocol) server for any language model that can call tools, local
 or hosted, through any MCP client. It lets the model work on calculations that it cannot do in its
 head: exact arithmetic, symbolic algebra, calculus, number theory, numerical methods, answer checking,
-the Italian calendar, 3D geometry for CAD/CNC, formal proofs in Lean 4 and 217 engineering, physics and
+the Italian calendar, 3D geometry for CAD/CNC, formal proofs in Lean 4 and 225 engineering, physics and
 chemistry operations.
 
 Any AI with MCP access can use it, local or in the cloud: assistants such as Claude Code, Claude Desktop,
 OpenAI Codex and Gemini CLI, and local models run through an MCP client. A model without an MCP client
 can use the same tools as function definitions (step 4).
 
-**Status: version 0.27.0.** All 45 tools answer: the 10 computation tools, the 4 largest split into
-drawers of at most 12 operations (decision D122), grouped into 32 numbered levels that a client can
-list one by one (decision D123, table in "Levels" below). Levels 16-32 were added one subject at a
-time (decisions D124-D145); level 10 has 2D and 3D frames (decision D126). The contract defines 348
-operations and all 348 are implemented (for `eng_calc` a test compares the contract with the code).
+**Status: version 0.28.0.** All 46 tools answer: the 10 computation tools, the 4 largest split into
+drawers of at most 12 operations (decision D122), grouped into 33 numbered levels that a client can
+list one by one (decision D123, table in "Levels" below). Levels 16-33 were added one subject at a
+time (decisions D124-D146); level 10 has 2D and 3D frames (decision D126). The contract defines 356
+operations and all 356 are implemented (for `eng_calc` a test compares the contract with the code).
 
 ## Why
 
@@ -35,7 +35,7 @@ training dataset that teaches a model to use the tools.
 
 ## Tools
 
-The server lists **45 tools**: the 10 computation tools, with the 4 largest split into drawers by
+The server lists **46 tools**: the 10 computation tools, with the 4 largest split into drawers by
 subject (decision D122). No tool has more than 12 operations, and a drawer shows only the fields
 that its operations use, so a model reads a short menu and does not invent names. An operation
 asked of the wrong drawer gets the name of the right one. `OCE_MATH_TOOLSET=classic` lists the 10
@@ -88,8 +88,9 @@ computation tools instead; every name of both sets can always be called.
 | `llm_inference` | language models at inference: memory, KV cache, reading and writing speed, drafts, experts, conversations, queues | 8 |
 | `computer_hardware` | computer hardware: memory bandwidth, clocks, peak speed, caches, disks, PCI Express, NVLink and Ethernet, chip power, cost of computing, power supply | 12 |
 | `quantization` | number formats and quantization: fp16, bf16, fp8, scales and zero points, GGUF sizes, NF4, ternary, noise, GPTQ, SmoothQuant, integer kernels, sparsity | 10 |
+| `multi_gpu` | several cards or computers together: Amdahl and Gustafson, all-reduce and other collectives, tensor and pipeline splits, layers on unequal cards, experts, reading and writing apart | 8 |
 
-The 26 drawers from `eng_structures` to `quantization` are computed by `eng_calc`: inputs in SI units (or `[value, "unit"]`),
+The 27 drawers from `eng_structures` to `multi_gpu` are computed by `eng_calc`: inputs in SI units (or `[value, "unit"]`),
 results with units and the formula used. The description of each of these drawers lists the
 `params` keys of each of its operations. The drawers of `math_solve` (`math_algebra` to
 `math_physics`), `number_theory` (`number_*`) and `geom3d_calc` (`geom3d_*`, `robotics`, `cnc`) give the same results
@@ -141,13 +142,14 @@ and `OCE_MATH_LEVELS` lists only the chosen ones:
 | 30 | language models at inference: memory, reading and writing speed, drafts, experts, conversations, queues | `llm_inference` |
 | 31 | computer hardware: memory, processors, caches, PCI Express and other links, disks, power, cost | `computer_hardware` |
 | 32 | number formats and quantization: fp8, bf16, scales and zero points, GGUF, NF4, noise, GPTQ, sparsity | `quantization` |
+| 33 | several cards together: speed-up laws, collectives, splits by tensor, layer and expert, pipelines | `multi_gpu` |
 
 - A list: `OCE_MATH_LEVELS=1,9`. A range, both ends included: `1-7`. Both: `1,3-5,9`.
 - A drawer outside the chosen levels is not listed, but it can still be called.
 - A wrong value stops the server at start with a message that gives the valid levels.
 - The numbers never change once released: new levels are added at the end.
 
-Level 1 lists 2 tools in 2,323 characters of schema; all 45 drawers take 100,420. The size of every
+Level 1 lists 2 tools in 2,323 characters of schema; all 46 drawers take 103,145. The size of every
 level is in the spec (`docs/spec/SPEC_OCE_MATH_MCP_V3.md`, section "Levels").
 
 Levels 1-17 stay below 64,434 characters (OpenAI functions, compact JSON): the size of the tools of
@@ -217,19 +219,19 @@ calls with known answers. It prints a JSON report and exits with code 0 only if 
 ```json
 {
   "ok": true,
-  "server_version": "0.27.0",
+  "server_version": "0.28.0",
   "python": "3.12.13",
   "tools": 42,
   "checks": [
     {
       "name": "initialize",
       "ok": true,
-      "detail": "oce-math-mcp 0.27.0"
+      "detail": "oce-math-mcp 0.28.0"
     },
     {
       "name": "tools/list",
       "ok": true,
-      "detail": "45 tools"
+      "detail": "46 tools"
     },
     {
       "name": "math_eval",
@@ -318,7 +320,7 @@ Only `lean_check` needs it. See [Lean 4 and Mathlib](#lean-4-and-mathlib).
 ### Platform
 
 Tested on Windows 10 with Python 3.12.13 and 3.13.13, and on Ubuntu 22.04 (x86_64) with Python
-3.12.13 (version 0.27.0, 2026-12-23): `--self-check` passes and the test suite gives 2,533
+3.12.13 (version 0.28.0, 2026-12-23): `--self-check` passes and the test suite gives 2,618
 passed and 9 skipped (Lean and `pyarrow` not installed). On Linux the memory
 limit of the computing process is `RLIMIT_AS`: `/proc/<pid>/limits` of a worker shows 1,073,741,824
 bytes for `memory_mb = 1024`, and a 12.8 GB array is refused. Not tested: Lean on Linux, and macOS.
@@ -372,7 +374,7 @@ The HTTP transport has no authentication. Keep the default host `127.0.0.1`; do 
 | Environment variable | Effect |
 |---|---|
 | `OCE_MATH_POOL_SIZE` | number of computing processes |
-| `OCE_MATH_TOOLSET` | `drawers` (default): list the 45 drawers; `classic`: list the 10 computation tools (decision D122) |
+| `OCE_MATH_TOOLSET` | `drawers` (default): list the 46 drawers; `classic`: list the 10 computation tools (decision D122) |
 | `OCE_MATH_LEVELS` | levels of drawers to list: `1,9`, `1-7` or `1,3-5,9`; `0` or unset: every level (decision D123) |
 | `OCE_MATH_ELAN_HOME` | elan folder (default `.lean-tools/elan` in the repo) |
 | `OCE_MATH_LEAN_PROJECT` | Lean project with Mathlib (default `lean/` in the repo) |
@@ -466,7 +468,7 @@ one scans the repo for personal data before publication.
 
 ## Documents
 
-- `docs/spec/SPEC_OCE_MATH_MCP_V3.md`: contract of the 10 tools and table of the 45 drawers
+- `docs/spec/SPEC_OCE_MATH_MCP_V3.md`: contract of the 10 tools and table of the 46 drawers
 - `docs/DECISIONS.md`: decision log (the D numbers quoted in the code)
 - `docs/BENCHMARK.md`: measured times
 - `CHANGELOG.md`: version history

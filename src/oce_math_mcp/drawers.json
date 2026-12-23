@@ -2080,5 +2080,35 @@
         "params"
       ]
     }
+  },
+  {
+    "name": "multi_gpu",
+    "description": "Several cards or computers working together (D146). Put the inputs in params, with units: [36, \"GB\"], [12, \"GB/s\"], [5, \"us\"]; bandwidths of one direction. parallel_speedup: cards, serial_fraction (0-1) or measured_speedup (gives the serial part), law amdahl or gustafson, overhead (part of the time of one card). collective_time: collective all_reduce, all_gather, reduce_scatter, broadcast or all_to_all, size (the whole result), cards, bandwidth, latency, reduce_rate, algorithm best, ring, recursive_doubling, halving_doubling, tree, scatter_ring or pairwise. tensor_parallel: step_time on one card, layers, exchanges a layer (2), exchange_bytes, cards, bandwidth, latency, serial_fraction, overlap (0-1). pipeline_parallel: stage_times (list), batches, transfer_time. split_layers (best run of layers for each card): layer_sizes, memories, speeds, layer_times (lists). proportional_split (one tensor over unequal cards): size, speeds (list of data rates), memories. expert_balance (mixture of experts, whole experts on cards): experts, used, cards, expert_bytes, layers, bandwidth. split_serving (cards that read, cards that write): arrival_rate (1/s), prompt, output, read_speed and write_speed (tokens/s of a card), utilisation (0.8), kv_bytes_per_token, bandwidth. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: parallel_speedup: cards, law (amdahl|gustafson), measured_speedup, overhead, serial_fraction; collective_time: algorithm, bandwidth, cards, collective (all_reduce|all_gather|reduce_scatter|broadcast|all_to_all), latency, reduce_rate, size; tensor_parallel: bandwidth, cards, exchange_bytes, exchanges, latency, layers, overlap, serial_fraction, step_time; pipeline_parallel: batches, stage_times, transfer_time; split_layers: layer_sizes, layer_times, memories, speeds; proportional_split: memories, size, speeds; expert_balance: bandwidth, cards, expert_bytes, experts, layers, used; split_serving: arrival_rate, bandwidth, kv_bytes_per_token, output, prompt, read_speed, utilisation, write_speed.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "parallel_speedup",
+            "collective_time",
+            "tensor_parallel",
+            "pipeline_parallel",
+            "split_layers",
+            "proportional_split",
+            "expert_balance",
+            "split_serving"
+          ]
+        },
+        "params": {
+          "type": "object",
+          "description": "Inputs of the operation: a number in the SI unit, or [value, \"unit\"]. The keys of every operation are in the tool description."
+        }
+      },
+      "required": [
+        "operation",
+        "params"
+      ]
+    }
   }
 ]
