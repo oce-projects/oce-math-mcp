@@ -1,9 +1,9 @@
 """Drawers (D122): the tools that a model sees, at most 12 operations each.
 
 The 10 computation tools of the contract (`tools.json`) stay as they are. The 4 largest ones
-(`eng_calc` 277 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
+(`eng_calc` 289 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
 drawers by subject: a drawer holds some operations of its parent tool and only the fields that
-these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 51 tools
+these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 52 tools
 (28 in D122, plus one drawer for each level added since D124)
 instead of 10, but no tool has more than 12 operations: the
 rule comes from an earlier assistant of the maintainer, where 167 flat tools made the local model
@@ -1200,6 +1200,42 @@ DRAWERS: tuple[Drawer, ...] = (
             "product_quantization",
             "maxsim_score",
             "contrastive_loss",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "neural_networks",
+        "eng_calc",
+        "Basic and generative neural networks (D152). Put the inputs in params. activation_value: x (a number or a "
+        "list), function linear, relu, leaky_relu, elu, gelu, gelu_tanh, silu, sigmoid, tanh, softplus or mish, "
+        'slope. network_pass (forward and backpropagation): input, layers [{"weights": rows, "bias": list, '
+        '"activation": "relu"}, ...], target, loss squared, cross_entropy or binary (outputs are logits), '
+        "learning_rate. weight_init: inputs, outputs, kernel, groups, method he, xavier or lecun, function, slope, "
+        'layers. convolution_stack: size (1 to 3 sides), channels, layers [{"kernel": 3, "stride": 2, "padding": 1, '
+        '"dilation": 1, "groups": 1, "channels": 64, "bias": "yes", "kind": "conv"}, ...] (kind conv, pool or '
+        "transposed, with output_padding). convolve_2d: image, kernel (rows), or pool max or mean with pool_size; "
+        "stride, padding, dilation. recurrent_cell: kind lstm, gru or rnn, inputs (rows), input_weights, "
+        "hidden_weights, bias, hidden, cell; or for the parameters input_size, hidden_size, layers, both_ways. "
+        "classification_scores: table (rows true, columns predicted), or truth and predicted; beta. roc_curve: "
+        "scores, labels (1 or 0), threshold. diffusion_schedule: kind linear, scaled_linear, cosine or flow, steps, "
+        "beta_start, beta_end, at (steps), shift. diffusion_step: sample, prediction, predicts noise, clean or "
+        "velocity, alpha_bar, alpha_bar_next, eta (0 DDIM, 1 DDPM), noise, unconditional with guidance; or method "
+        "flow with sigma, sigma_next. vae_loss: mean, log_variance, input, output, reconstruction squared or binary, "
+        'beta, noise. audio_frames: duration, sample_rate ([16, "kHz"]), window and hop (samples or [25, "ms"]), '
+        "fft_size, centered, mel_bands, low, high, mel_scale htk or slaney, reduction, bits.",
+        (
+            "activation_value",
+            "network_pass",
+            "weight_init",
+            "convolution_stack",
+            "convolve_2d",
+            "recurrent_cell",
+            "classification_scores",
+            "roc_curve",
+            "diffusion_schedule",
+            "diffusion_step",
+            "vae_loss",
+            "audio_frames",
         ),
         fields=("params",),
     ),

@@ -2272,5 +2272,39 @@
         "params"
       ]
     }
+  },
+  {
+    "name": "neural_networks",
+    "description": "Basic and generative neural networks (D152). Put the inputs in params. activation_value: x (a number or a list), function linear, relu, leaky_relu, elu, gelu, gelu_tanh, silu, sigmoid, tanh, softplus or mish, slope. network_pass (forward and backpropagation): input, layers [{\"weights\": rows, \"bias\": list, \"activation\": \"relu\"}, ...], target, loss squared, cross_entropy or binary (outputs are logits), learning_rate. weight_init: inputs, outputs, kernel, groups, method he, xavier or lecun, function, slope, layers. convolution_stack: size (1 to 3 sides), channels, layers [{\"kernel\": 3, \"stride\": 2, \"padding\": 1, \"dilation\": 1, \"groups\": 1, \"channels\": 64, \"bias\": \"yes\", \"kind\": \"conv\"}, ...] (kind conv, pool or transposed, with output_padding). convolve_2d: image, kernel (rows), or pool max or mean with pool_size; stride, padding, dilation. recurrent_cell: kind lstm, gru or rnn, inputs (rows), input_weights, hidden_weights, bias, hidden, cell; or for the parameters input_size, hidden_size, layers, both_ways. classification_scores: table (rows true, columns predicted), or truth and predicted; beta. roc_curve: scores, labels (1 or 0), threshold. diffusion_schedule: kind linear, scaled_linear, cosine or flow, steps, beta_start, beta_end, at (steps), shift. diffusion_step: sample, prediction, predicts noise, clean or velocity, alpha_bar, alpha_bar_next, eta (0 DDIM, 1 DDPM), noise, unconditional with guidance; or method flow with sigma, sigma_next. vae_loss: mean, log_variance, input, output, reconstruction squared or binary, beta, noise. audio_frames: duration, sample_rate ([16, \"kHz\"]), window and hop (samples or [25, \"ms\"]), fft_size, centered, mel_bands, low, high, mel_scale htk or slaney, reduction, bits. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: activation_value: function (linear|relu|leaky_relu|elu|gelu|gelu_tanh|silu|sigmoid|tanh|softplus|mish), slope, x; network_pass: input, layers, learning_rate, loss (squared|cross_entropy|binary), target; weight_init: function (linear|relu|leaky_relu|tanh|sigmoid), groups, inputs, kernel, layers, method (he|xavier|lecun), outputs, slope; convolution_stack: channels, layers, size; convolve_2d: dilation, image, kernel, padding, pool (max|mean), pool_size, stride; recurrent_cell: bias, both_ways, cell, hidden, hidden_size, hidden_weights, input_size, input_weights, inputs, kind (lstm|gru|rnn), layers; classification_scores: beta, predicted, table, truth; roc_curve: labels, scores, threshold; diffusion_schedule: at, beta_end, beta_start, kind (linear|scaled_linear|cosine|flow), shift, steps; diffusion_step: alpha_bar, alpha_bar_next, eta, guidance, method (diffusion|flow), noise, prediction, predicts (noise|clean|velocity), sample, sigma, sigma_next, unconditional; vae_loss: beta, input, log_variance, mean, noise, output, reconstruction (squared|binary); audio_frames: bits, centered, duration, fft_size, high, hop, low, mel_bands, mel_scale (htk|slaney), reduction, sample_rate, window.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "activation_value",
+            "network_pass",
+            "weight_init",
+            "convolution_stack",
+            "convolve_2d",
+            "recurrent_cell",
+            "classification_scores",
+            "roc_curve",
+            "diffusion_schedule",
+            "diffusion_step",
+            "vae_loss",
+            "audio_frames"
+          ]
+        },
+        "params": {
+          "type": "object",
+          "description": "Inputs of the operation: a number in the SI unit, or [value, \"unit\"]. The keys of every operation are in the tool description."
+        }
+      },
+      "required": [
+        "operation",
+        "params"
+      ]
+    }
   }
 ]

@@ -2,6 +2,14 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.34.0 - 2026-12-23
+
+- New subject: **basic and generative neural networks**, level 39, drawer `neural_networks`, 12 operations (D152, spec
+  5.30.0): activations with their slope, a small network forwards and backwards, initial weights, output size,
+  receptive field and parameters of a stack of convolutions, convolution and pooling number by number, LSTM, GRU and
+  RNN, scores of a classifier, ROC curve, noise schedules, a step of DDPM, DDIM or flow matching with guidance, the
+  loss of a VAE, frames and mel bands of a sound.
+
 ## 0.33.0 - 2026-12-23
 
 - New subject: **embeddings and search**, level 38, drawer `retrieval`, 10 operations (D151, spec 5.29.0): cosine, dot

@@ -136,6 +136,11 @@ LEVELS: tuple[Level, ...] = (
         "embeddings and search: similarity, BM25, rank fusion, recall and nDCG, vector indexes, product quantization, MaxSim",
         ("retrieval",),
     ),
+    Level(
+        39,
+        "neural networks: activations, backpropagation, convolutions, LSTM, confusion and ROC, diffusion, VAE, audio",
+        ("neural_networks",),
+    ),
 )
 
 _BY_NUMBER = {lv.number: lv for lv in LEVELS}

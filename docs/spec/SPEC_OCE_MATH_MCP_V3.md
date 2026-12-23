@@ -1,6 +1,6 @@
 # `oce-math-mcp` V3 specification: final tool catalogue
 
-Spec version: **5.29.0** of 2026-12-23 (3.1.0: 3D drawing operations in `geom3d_calc` and the
+Spec version: **5.30.0** of 2026-12-23 (3.1.0: 3D drawing operations in `geom3d_calc` and the
 `show_steps` field, decisions D22 and D23; 3.2.0: `date_calc` with recurring events, time zones, real
 hours between two instants, age in months and weeks, decision D24; 3.3.0: tool status in server
 0.1.0, `lean_check` with code filter and axiom check, decision D36; 3.4.0:
@@ -63,7 +63,8 @@ decision D47;
 5.26.0: tokenizers and context, decision D148: 10 operations of `eng_calc` in the drawer `tokenizers`, level 35;
 5.27.0: sampling and quality of the answers, decision D149: 10 operations of `eng_calc` in the drawer `sampling_quality`, level 36;
 5.28.0: training of neural networks, decision D150: 12 operations of `eng_calc` in the drawer `model_training`, level 37;
-5.29.0: embeddings and search, decision D151: 10 operations of `eng_calc` in the drawer `retrieval`, level 38). Server: `oce-math-mcp` (package `oce_math_mcp`).
+5.29.0: embeddings and search, decision D151: 10 operations of `eng_calc` in the drawer `retrieval`, level 38;
+5.30.0: basic and generative neural networks, decision D152: 12 operations of `eng_calc` in the drawer `neural_networks`, level 39). Server: `oce-math-mcp` (package `oce_math_mcp`).
 
 **This spec replaces V2** (`SPEC_OCE_MATH_MCP_E_PIANO_V2.md`) for the tool catalogue and for the
 JSON schemas. The decisions behind it are D13-D21 in `docs/DECISIONS.md`.
@@ -178,7 +179,8 @@ than 12 operations; the split tools give drawers of 5 to 12.
 | `sampling_quality` | `eng_calc` | `sampling_distribution`, `perplexity`, `distribution_distance`, `beam_search`, `calibration`, `compare_models`, `arena_rating`, `text_overlap`, `pass_at_k`, `judge_agreement` | 2770 |
 | `model_training` | `eng_calc` | `optimizer_step`, `learning_rate_schedule`, `training_run`, `training_memory`, `scaling_law`, `lora_size`, `distillation_loss`, `preference_loss`, `advantages`, `ppo_loss`, `model_merge`, `checkpoint_interval` | 3865 |
 | `retrieval` | `eng_calc` | `vector_similarity`, `mmr_select`, `bm25_scores`, `rank_fusion`, `retrieval_metrics`, `index_size`, `search_cost`, `product_quantization`, `maxsim_score`, `contrastive_loss` | 2746 |
-| **51 tools** | | | **118516** |
+| `neural_networks` | `eng_calc` | `activation_value`, `network_pass`, `weight_init`, `convolution_stack`, `convolve_2d`, `recurrent_cell`, `classification_scores`, `roc_curve`, `diffusion_schedule`, `diffusion_step`, `vae_loss`, `audio_frames` | 3775 |
+| **52 tools** | | | **122293** |
 <!-- DRAWERS-END -->
 
 ### Levels (decision D123)
@@ -203,7 +205,7 @@ The characters are those of each drawer schema in the table above, summed (MCP f
 <!-- LEVELS-START -->
 | Level | Subject | Tools | Characters of the schemas |
 |---|---|---|---|
-| 0 | every level | all 51 | 118414 |
+| 0 | every level | all 52 | 122189 |
 | 1 | basic arithmetic and checking | `math_eval`, `math_verify` | 2323 |
 | 2 | dates and deadlines | `date_calc` | 2027 |
 | 3 | algebra: equations, systems, matrices, polynomials | `math_algebra` | 1685 |
@@ -242,6 +244,7 @@ The characters are those of each drawer schema in the table above, summed (MCP f
 | 36 | sampling and quality: temperature, top-p, min-p, beams, perplexity, calibration, model comparison, BLEU, pass@k | `sampling_quality` | 2770 |
 | 37 | training: optimizers, schedules, memory, time and cost, scaling laws, LoRA, distillation, DPO, PPO, GRPO, merging | `model_training` | 3865 |
 | 38 | embeddings and search: similarity, BM25, rank fusion, recall and nDCG, vector indexes, product quantization, MaxSim | `retrieval` | 2746 |
+| 39 | neural networks: activations, backpropagation, convolutions, LSTM, confusion and ROC, diffusion, VAE, audio | `neural_networks` | 3775 |
 <!-- LEVELS-END -->
 
 ---
@@ -1250,6 +1253,25 @@ Operations of `eng_calc`. Items without `names` are numbered from 1. Up to 2,000
 | `product_quantization` | `vectors`, `codebooks`, `query` | `codes` (from 1), `restored`, `mse`, `bits_per_vector`, `tables`, `estimated_distances`, `true_distances` (squared) |
 | `maxsim_score` | `query`, `document`, `normalize` (yes) | `score`, `mean`, `best_similarity`, `best_token` |
 | `contrastive_loss` | `queries` and `documents`, or `similarities`; `temperature` (0.05), `symmetric` | `loss`, `loss_by_chance`, `accuracy`, `right_probability` |
+
+### Basic and generative neural networks (decision D152, drawer `neural_networks`, level 39)
+
+Operations of `eng_calc`, for small examples with every number visible. Matrices are lists of rows, one row for each output.
+
+| Operation | Fields | Keys of `result` and rules |
+|---|---|---|
+| `activation_value` | `x`, `function`, `slope` (0.01, leaky_relu) | `values`, `derivatives` |
+| `network_pass` | `input`, `layers` (`weights`, `bias`, `activation`), `target`, `loss` (squared, cross_entropy, binary), `learning_rate` | `output`, `signals`, `loss`, `gradients`, `input_gradient`, `new_layers` |
+| `weight_init` | `inputs`, `outputs`, `kernel` (square if a number), `groups`, `method` (he, xavier, lecun), `function`, `slope`, `layers` | `fan_in`, `fan_out`, `gain`, `std`, `uniform_bound`, `signal_ratio` (mean square of a layer over the one before), `signal_after_layers` |
+| `convolution_stack` | `size`, `channels` (3), `layers` (`kernel`, `stride`, `padding`, `dilation`, `groups`, `channels`, `bias`, `kind`, `output_padding`) | `size`, `channels`, `values`, `parameters`, `multiplications`, `receptive_field` (null after a transposed layer), `by_layer` |
+| `convolve_2d` | `image`, `kernel`, or `pool` (max, mean) with `pool_size` (2); `stride`, `padding`, `dilation` | `output`, `rows`, `columns`; the kernel is not flipped |
+| `recurrent_cell` | `kind` (lstm, gru, rnn), `inputs`, `input_weights`, `hidden_weights`, `bias`, `hidden`, `cell`; or `input_size`, `hidden_size`, `layers`, `both_ways` | `outputs`, `hidden`, `cell`; `parameters`, `first_layer`, `other_layers`, `output_size`; equations and order of the gates of PyTorch |
+| `classification_scores` | `table`, or `truth` and `predicted`; `beta` (1) | `accuracy`, `balanced_accuracy`, `macro_precision`, `macro_recall`, `macro_f`, `weighted_f`, `matthews`, `by_class` |
+| `roc_curve` | `scores`, `labels`, `threshold` | `auc`, `average_precision`, `best_threshold`, `best_true_positive_rate`, `best_false_positive_rate`, `positive_share`, `points` (threshold, false and true positive rate), `at_threshold` |
+| `diffusion_schedule` | `kind` (linear, scaled_linear, cosine, flow), `steps` (1000), `beta_start` (1e-4), `beta_end` (0.02), `at`, `shift` | `at`, `signal`, `noise`, `beta`, `alpha_bar`, `snr_db`, `equal_step`, `last_signal` |
+| `diffusion_step` | `sample`, `prediction`, `unconditional`, `guidance`, `predicts` (noise, clean, velocity), `method` (diffusion, flow), `alpha_bar`, `alpha_bar_next` (1), `eta`, `noise`, `sigma`, `sigma_next` | `guided_prediction`, `clean`, `noise`, `next`, `added_noise` |
+| `vae_loss` | `mean`, `log_variance`, `input`, `output`, `reconstruction` (squared: half the sum; binary), `beta`, `noise` | `kl`, `kl_by_dimension`, `unused_dimensions`, `reconstruction`, `loss`, `sample` |
+| `audio_frames` | `duration`, `sample_rate`, `window`, `hop`, `fft_size`, `centered`, `mel_bands`, `low`, `high`, `mel_scale` (htk, slaney), `reduction`, `bits` (16) | `samples`, `window_samples`, `hop_samples`, `frames`, `frames_per_second`, `bins`, `bin_width`, `tokens`, `bytes`, `mel_centres`, `mel_values` |
 
 ## 12. `eng_calc`
 
@@ -2281,7 +2303,7 @@ the interpreter runs without errors.
             "psychrometrics", "convection_correlation", "heat_exchanger_ntu", "fin_heat_transfer",
             "lumped_transient", "radiation_exchange", "electrostatics", "magnetism", "inductance",
             "electromagnetic_induction", "linkage", "planetary_gear", "cable_catenary", "journal_bearing",
-            "truss", "frame", "tf_analysis", "frequency_response", "routh_hurwitz", "root_locus", "state_space", "discretize", "filter_design", "sampling", "plc_timing", "hypothesis_test", "confidence_interval", "regression", "anova", "chi_square", "sample_size", "bayes_conjugate", "correlation", "transportation", "assignment", "shortest_path", "max_flow", "min_spanning_tree", "knapsack", "quadratic_program", "critical_path", "loan_schedule", "bond", "cost_of_capital", "black_scholes", "depreciation", "break_even", "investment_appraisal", "rates_annuities", "road_load", "ev_range", "battery_pack", "solar_pv", "wind_turbine", "gear_motor", "energy_storage", "charging", "entropy", "huffman", "hamming_code", "crc", "checksum", "channel_capacity", "link_budget", "modulation_ber", "rsa_textbook", "diffie_hellman", "elgamal", "elliptic_curve", "classical_cipher", "cryptanalysis", "hash_digest", "key_strength", "steps_per_mm", "trapezoid_move", "junction_speed", "input_shaper", "linear_advance", "delta_kinematics", "corexy", "extrusion_flow", "voltage_drop", "short_circuit", "power_factor_correction", "overload_protection", "earth_electrode", "disconnection_tn", "cable_losses", "lighting_lumen", "reverberation_time", "sound_insulation", "noise_levels", "room_modes", "resonant_absorber", "u_value", "glaser_condensation", "building_heat_load", "composite_ply", "laminate_clt", "fracture_mechanics", "crack_growth", "creep", "strain_life", "rainflow_count", "solid_diffusion", "reactor_criticality", "reactor_kinetics", "decay_heat", "photon_shielding", "gamma_dose", "dose_weighting", "neutron_moderation", "counting_statistics", "llm_memory", "llm_decode_speed", "llm_prefill_time", "llm_request_time", "llm_conversation", "speculative_decoding", "moe_expert_reads", "llm_serving_queue", "memory_bandwidth", "clock_multiplier", "compute_peak", "cache_access_time", "io_rate", "pcie_link", "serial_link", "data_path", "mixed_memory_speed", "chip_power_scaling", "compute_cost", "power_supply_load", "float_format", "quantize_values", "codebook_quantize", "quantized_size", "quantization_noise", "requantize_multiplier", "dot_product_width", "gptq_row", "smoothquant_scales", "sparse_storage", "parallel_speedup", "collective_time", "tensor_parallel", "pipeline_parallel", "split_layers", "proportional_split", "expert_balance", "split_serving", "transformer_parameters", "transformer_operations", "kv_cache_elements", "rope_frequencies", "attention_scores", "alibi_slopes", "normalize_vector", "moe_routing", "ssm_scan", "image_patches", "bpe_train", "bpe_encode", "wordpiece_train", "wordpiece_encode", "unigram_encode", "utf8_bytes", "token_statistics", "vocabulary_growth", "chunk_plan", "token_budget", "sampling_distribution", "perplexity", "distribution_distance", "beam_search", "calibration", "compare_models", "arena_rating", "text_overlap", "pass_at_k", "judge_agreement", "optimizer_step", "learning_rate_schedule", "training_run", "training_memory", "scaling_law", "lora_size", "distillation_loss", "preference_loss", "advantages", "ppo_loss", "model_merge", "checkpoint_interval", "vector_similarity", "mmr_select", "bm25_scores", "rank_fusion", "retrieval_metrics", "index_size", "search_cost", "product_quantization", "maxsim_score", "contrastive_loss", "torsion_section", "geometric_optics", "wave_optics", "electronics",
+            "truss", "frame", "tf_analysis", "frequency_response", "routh_hurwitz", "root_locus", "state_space", "discretize", "filter_design", "sampling", "plc_timing", "hypothesis_test", "confidence_interval", "regression", "anova", "chi_square", "sample_size", "bayes_conjugate", "correlation", "transportation", "assignment", "shortest_path", "max_flow", "min_spanning_tree", "knapsack", "quadratic_program", "critical_path", "loan_schedule", "bond", "cost_of_capital", "black_scholes", "depreciation", "break_even", "investment_appraisal", "rates_annuities", "road_load", "ev_range", "battery_pack", "solar_pv", "wind_turbine", "gear_motor", "energy_storage", "charging", "entropy", "huffman", "hamming_code", "crc", "checksum", "channel_capacity", "link_budget", "modulation_ber", "rsa_textbook", "diffie_hellman", "elgamal", "elliptic_curve", "classical_cipher", "cryptanalysis", "hash_digest", "key_strength", "steps_per_mm", "trapezoid_move", "junction_speed", "input_shaper", "linear_advance", "delta_kinematics", "corexy", "extrusion_flow", "voltage_drop", "short_circuit", "power_factor_correction", "overload_protection", "earth_electrode", "disconnection_tn", "cable_losses", "lighting_lumen", "reverberation_time", "sound_insulation", "noise_levels", "room_modes", "resonant_absorber", "u_value", "glaser_condensation", "building_heat_load", "composite_ply", "laminate_clt", "fracture_mechanics", "crack_growth", "creep", "strain_life", "rainflow_count", "solid_diffusion", "reactor_criticality", "reactor_kinetics", "decay_heat", "photon_shielding", "gamma_dose", "dose_weighting", "neutron_moderation", "counting_statistics", "llm_memory", "llm_decode_speed", "llm_prefill_time", "llm_request_time", "llm_conversation", "speculative_decoding", "moe_expert_reads", "llm_serving_queue", "memory_bandwidth", "clock_multiplier", "compute_peak", "cache_access_time", "io_rate", "pcie_link", "serial_link", "data_path", "mixed_memory_speed", "chip_power_scaling", "compute_cost", "power_supply_load", "float_format", "quantize_values", "codebook_quantize", "quantized_size", "quantization_noise", "requantize_multiplier", "dot_product_width", "gptq_row", "smoothquant_scales", "sparse_storage", "parallel_speedup", "collective_time", "tensor_parallel", "pipeline_parallel", "split_layers", "proportional_split", "expert_balance", "split_serving", "transformer_parameters", "transformer_operations", "kv_cache_elements", "rope_frequencies", "attention_scores", "alibi_slopes", "normalize_vector", "moe_routing", "ssm_scan", "image_patches", "bpe_train", "bpe_encode", "wordpiece_train", "wordpiece_encode", "unigram_encode", "utf8_bytes", "token_statistics", "vocabulary_growth", "chunk_plan", "token_budget", "sampling_distribution", "perplexity", "distribution_distance", "beam_search", "calibration", "compare_models", "arena_rating", "text_overlap", "pass_at_k", "judge_agreement", "optimizer_step", "learning_rate_schedule", "training_run", "training_memory", "scaling_law", "lora_size", "distillation_loss", "preference_loss", "advantages", "ppo_loss", "model_merge", "checkpoint_interval", "vector_similarity", "mmr_select", "bm25_scores", "rank_fusion", "retrieval_metrics", "index_size", "search_cost", "product_quantization", "maxsim_score", "contrastive_loss", "activation_value", "network_pass", "weight_init", "convolution_stack", "convolve_2d", "recurrent_cell", "classification_scores", "roc_curve", "diffusion_schedule", "diffusion_step", "vae_loss", "audio_frames", "torsion_section", "geometric_optics", "wave_optics", "electronics",
             "friction", "electric_machine", "plate_bending", "continuous_beam", "local_loss", "stress_concentration", "rotor_balance", "rolling",
             "kinetic_theory", "gravitation", "statistical_mechanics", "waves", "reference_frames", "nuclear_scattering", "em_radiation", "photometry",
              "magnetic_dipole", "magnetic_circuit", "electronegativity"
