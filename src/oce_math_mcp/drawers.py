@@ -1,9 +1,9 @@
 """Drawers (D122): the tools that a model sees, at most 12 operations each.
 
 The 10 computation tools of the contract (`tools.json`) stay as they are. The 4 largest ones
-(`eng_calc` 245 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
+(`eng_calc` 255 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
 drawers by subject: a drawer holds some operations of its parent tool and only the fields that
-these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 48 tools
+these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 49 tools
 (28 in D122, plus one drawer for each level added since D124)
 instead of 10, but no tool has more than 12 operations: the
 rule comes from an earlier assistant of the maintainer, where 167 flat tools made the local model
@@ -1107,6 +1107,35 @@ DRAWERS: tuple[Drawer, ...] = (
             "vocabulary_growth",
             "chunk_plan",
             "token_budget",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "sampling_quality",
+        "eng_calc",
+        "How a language model chooses the next token, and how good the answers are (D149). Put the inputs in params. "
+        "sampling_distribution: logits or probabilities (list), tokens (names), temperature, top_k, top_p, min_p, "
+        "typical_p, order temperature_first or temperature_last (llama.cpp), previous (times each token appeared) "
+        "with repetition_penalty, presence_penalty, frequency_penalty. perplexity: log_probabilities, probabilities "
+        "or loss, base e, 2 or 10, tokens, characters. distribution_distance (KL, Jensen-Shannon): p and q, or "
+        "p_logits and q_logits. beam_search: start, transitions (a row a token), length, beams (2), length_penalty, "
+        "end. calibration: confidences, correct (1 or 0), bins (10). compare_models (are two scores really different;"
+        " McNemar): a and b (1 or 0 for the same questions), or both, only_a, only_b, neither; confidence (0.95). "
+        "arena_rating (Elo): rating_a, rating_b, score, k_factor, or wins (table), names, mean_rating. text_overlap "
+        "(BLEU, ROUGE, edit distance): candidate, references, unit word or character, case keep or ignore, max_n (4)."
+        " pass_at_k: samples, correct, k, or probability. judge_agreement (kappa): table, or a and b (labels), "
+        "weights none, linear or quadratic.",
+        (
+            "sampling_distribution",
+            "perplexity",
+            "distribution_distance",
+            "beam_search",
+            "calibration",
+            "compare_models",
+            "arena_rating",
+            "text_overlap",
+            "pass_at_k",
+            "judge_agreement",
         ),
         fields=("params",),
     ),

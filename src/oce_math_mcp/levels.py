@@ -121,6 +121,11 @@ LEVELS: tuple[Level, ...] = (
         "tokenizers and context: BPE, WordPiece, Unigram, UTF-8, token statistics, chunks, context and price",
         ("tokenizers",),
     ),
+    Level(
+        36,
+        "sampling and quality: temperature, top-p, min-p, beams, perplexity, calibration, model comparison, BLEU, pass@k",
+        ("sampling_quality",),
+    ),
 )
 
 _BY_NUMBER = {lv.number: lv for lv in LEVELS}

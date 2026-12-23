@@ -2174,5 +2174,37 @@
         "params"
       ]
     }
+  },
+  {
+    "name": "sampling_quality",
+    "description": "How a language model chooses the next token, and how good the answers are (D149). Put the inputs in params. sampling_distribution: logits or probabilities (list), tokens (names), temperature, top_k, top_p, min_p, typical_p, order temperature_first or temperature_last (llama.cpp), previous (times each token appeared) with repetition_penalty, presence_penalty, frequency_penalty. perplexity: log_probabilities, probabilities or loss, base e, 2 or 10, tokens, characters. distribution_distance (KL, Jensen-Shannon): p and q, or p_logits and q_logits. beam_search: start, transitions (a row a token), length, beams (2), length_penalty, end. calibration: confidences, correct (1 or 0), bins (10). compare_models (are two scores really different; McNemar): a and b (1 or 0 for the same questions), or both, only_a, only_b, neither; confidence (0.95). arena_rating (Elo): rating_a, rating_b, score, k_factor, or wins (table), names, mean_rating. text_overlap (BLEU, ROUGE, edit distance): candidate, references, unit word or character, case keep or ignore, max_n (4). pass_at_k: samples, correct, k, or probability. judge_agreement (kappa): table, or a and b (labels), weights none, linear or quadratic. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: sampling_distribution: frequency_penalty, logits, min_p, order (temperature_first|temperature_last), presence_penalty, previous, probabilities, repetition_penalty, temperature, tokens, top_k, top_p, typical_p; perplexity: base (e|2|10), characters, log_probabilities, loss, probabilities, tokens; distribution_distance: p, p_logits, q, q_logits; beam_search: beams, end, length, length_penalty, start, transitions; calibration: bins, confidences, correct; compare_models: a, b, both, confidence, neither, only_a, only_b; arena_rating: k_factor, mean_rating, names, rating_a, rating_b, score, wins; text_overlap: candidate, case (keep|ignore), max_n, references, unit (word|character); pass_at_k: correct, k, probability, samples; judge_agreement: a, b, table, weights (none|linear|quadratic).",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "sampling_distribution",
+            "perplexity",
+            "distribution_distance",
+            "beam_search",
+            "calibration",
+            "compare_models",
+            "arena_rating",
+            "text_overlap",
+            "pass_at_k",
+            "judge_agreement"
+          ]
+        },
+        "params": {
+          "type": "object",
+          "description": "Inputs of the operation: a number in the SI unit, or [value, \"unit\"]. The keys of every operation are in the tool description."
+        }
+      },
+      "required": [
+        "operation",
+        "params"
+      ]
+    }
   }
 ]

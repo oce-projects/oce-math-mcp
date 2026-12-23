@@ -2,6 +2,13 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.31.0 - 2026-12-23
+
+- New subject: **sampling and quality of the answers**, level 36, drawer `sampling_quality`, 10 operations (D149, spec
+  5.27.0): the probabilities after temperature, top-k, top-p, min-p, typical sampling and penalties, beam search,
+  perplexity, distances between distributions, calibration, a paired test for two models on the same questions, Elo
+  ratings, BLEU, ROUGE and edit distance, pass@k, agreement of two judges.
+
 ## 0.30.0 - 2026-12-23
 
 - New subject: **tokenizers and context**, level 35, drawer `tokenizers`, 10 operations (D148, spec 5.26.0): byte pair
