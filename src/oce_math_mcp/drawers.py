@@ -1,9 +1,9 @@
 """Drawers (D122): the tools that a model sees, at most 12 operations each.
 
 The 10 computation tools of the contract (`tools.json`) stay as they are. The 4 largest ones
-(`eng_calc` 434 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
+(`eng_calc` 444 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
 drawers by subject: a drawer holds some operations of its parent tool and only the fields that
-these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 64 tools
+these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 65 tools
 (28 in D122, plus one drawer for each level added since D124)
 instead of 10, but no tool has more than 12 operations: the
 rule comes from an earlier assistant of the maintainer, where 167 flat tools made the local model
@@ -1658,6 +1658,38 @@ DRAWERS: tuple[Drawer, ...] = (
             "rain_runoff",
             "tank_balance",
             "solar_collector",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "oil_hydraulics",
+        "eng_calc",
+        "Oil hydraulics (power units, presses, machine tools). hydraulic_cylinders: cylinders [{name, bore, "
+        "rod, rod_2, stroke, count, time_out or speed_out, time_back or speed_back, pipe_cap, pipe_rod}], p: "
+        "flows in and out, forces, oil volumes, movement of the tank level. hydraulic_cycle: movements "
+        "[{name, flow, time, start or after, delay}], cycle_time, pump_flow: mean and peak flow, volume an "
+        "accumulator must give. tube_pressure: D outer, t wall, p: pressure a steel tube can hold, static and"
+        " pulsating (DIN 2413) and ASME B31.3. tube_select: Q, v_max, p, nu, L, series metric, sch10, sch40, "
+        "sch80, sch160 or xxs, or stock [[outer mm, wall mm]]: smallest tubes for flow and pressure, with the"
+        " loss. hose_select: Q, v_max, p, types 1SN, 2SN, 4SP, 4SH, R13: smallest hose of each type, bend "
+        "radius, loss. hydraulic_pump: Q, n, p, sizes [cm3], curves {name: [[bar, L/min]]}: displacement, "
+        "pump of a catalogue, power and torque. oil_heating: volume, surface, ambient, start, end (C), "
+        "heater_power, relief_pressure, relief_flow, time wanted: time to heat the oil of a tank or power "
+        "needed. oil_tank: height, width, depth, wall, free_top, free_side, levels [[name, mm]], nominal, "
+        "swing (volume of the rods), pump_flow: volume at every level and movement of the level. pilot_flow: "
+        "volume, time, valves: pilot oil while the spools shift. terminal_strip: devices [[name, quantity, "
+        "wires, shields, earths]], pitch, spare: terminals and length of rail of the board.",
+        (
+            "hydraulic_cylinders",
+            "hydraulic_cycle",
+            "tube_pressure",
+            "tube_select",
+            "hose_select",
+            "hydraulic_pump",
+            "oil_heating",
+            "oil_tank",
+            "pilot_flow",
+            "terminal_strip",
         ),
         fields=("params",),
     ),

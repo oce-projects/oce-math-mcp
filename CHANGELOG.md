@@ -2,6 +2,17 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.37.0 - 2026-12-29
+
+- New drawer `oil_hydraulics`, level 51 (D167), 10 operations for hydraulic power units and lines, from the working method
+  of the maintainer: `hydraulic_cylinders` (flows in and out, forces, movement of the tank level), `hydraulic_cycle`
+  (flow over a cycle and volume of the accumulator), `tube_pressure` and `tube_select` (steel tubes for flow and
+  pressure), `hose_select`, `hydraulic_pump` (displacement, choice from a catalogue, curves), `oil_heating`, `oil_tank`,
+  `pilot_flow`, `terminal_strip`.
+- New table `data/hydraulic_lines.json`: 92 sizes of precision tubes, pipes of ASME B36.10M in five schedules, hoses 1SN,
+  2SN, 4SP, 4SH and R13 with working pressure and bend radius.
+- A bare pressure of 180 or a bare flow of 60 in these operations is refused with the unit to write.
+
 ## 0.36.1 - 2026-12-29
 
 The guided projects were compared with worked examples published by others, and every formula in them was read again.

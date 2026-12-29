@@ -1,0 +1,261 @@
+{
+ "hydraulic_cylinders": [
+  {
+   "cylinders": [
+    {
+     "name": "press",
+     "bore": [
+      100,
+      "mm"
+     ],
+     "rod": [
+      70,
+      "mm"
+     ],
+     "stroke": [
+      240,
+      "mm"
+     ],
+     "count": 2,
+     "time_out": 2.4,
+     "speed_back": [
+      100,
+      "mm/s"
+     ],
+     "pipe_cap": [
+      16,
+      "mm"
+     ]
+    }
+   ],
+   "p": [
+    160,
+    "bar"
+   ]
+  }
+ ],
+ "hydraulic_cycle": [
+  {
+   "cycle_time": 30,
+   "pump_flow": [
+    60,
+    "L/min"
+   ],
+   "movements": [
+    {
+     "name": "close",
+     "flow": [
+      90,
+      "L/min"
+     ],
+     "time": 5,
+     "start": 0
+    },
+    {
+     "name": "press",
+     "flow": [
+      40,
+      "L/min"
+     ],
+     "time": 10,
+     "after": "close"
+    }
+   ]
+  }
+ ],
+ "tube_pressure": [
+  {
+   "D": [
+    16,
+    "mm"
+   ],
+   "t": [
+    2,
+    "mm"
+   ],
+   "p": [
+    180,
+    "bar"
+   ]
+  }
+ ],
+ "tube_select": [
+  {
+   "Q": [
+    60,
+    "L/min"
+   ],
+   "v_max": 5,
+   "p": [
+    180,
+    "bar"
+   ],
+   "nu": [
+    46,
+    "cSt"
+   ],
+   "L": 4
+  }
+ ],
+ "hose_select": [
+  {
+   "Q": [
+    60,
+    "L/min"
+   ],
+   "v_max": 5,
+   "p": [
+    200,
+    "bar"
+   ]
+  }
+ ],
+ "hydraulic_pump": [
+  {
+   "Q": [
+    55,
+    "L/min"
+   ],
+   "n": [
+    1450,
+    "rpm"
+   ],
+   "p": [
+    180,
+    "bar"
+   ],
+   "sizes": [
+    28,
+    33.5,
+    40,
+    45
+   ],
+   "curves": {
+    "size 40": [
+     [
+      0,
+      58
+     ],
+     [
+      250,
+      53
+     ]
+    ],
+    "size 45": [
+     [
+      0,
+      65
+     ],
+     [
+      250,
+      60
+     ]
+    ]
+   }
+  }
+ ],
+ "oil_heating": [
+  {
+   "volume": [
+    500,
+    "L"
+   ],
+   "surface": 6,
+   "ambient": 10,
+   "start": 10,
+   "end": 35,
+   "heater_power": 4000,
+   "time": [
+    2,
+    "h"
+   ],
+   "elements": 4,
+   "element_diameter": [
+    52,
+    "mm"
+   ],
+   "element_length": [
+    550,
+    "mm"
+   ]
+  }
+ ],
+ "oil_tank": [
+  {
+   "height": [
+    900,
+    "mm"
+   ],
+   "width": [
+    1500,
+    "mm"
+   ],
+   "depth": [
+    1000,
+    "mm"
+   ],
+   "wall": [
+    5,
+    "mm"
+   ],
+   "free_top": [
+    100,
+    "mm"
+   ],
+   "levels": [
+    [
+     "max",
+     750
+    ],
+    [
+     "nominal",
+     700
+    ],
+    [
+     "min",
+     450
+    ]
+   ],
+   "nominal": "nominal",
+   "swing": [
+    120,
+    "L"
+   ],
+   "pump_flow": [
+    150,
+    "L/min"
+   ]
+  }
+ ],
+ "pilot_flow": [
+  {
+   "volume": [
+    5.7,
+    "cm3"
+   ],
+   "time": [
+    50,
+    "ms"
+   ],
+   "valves": 2
+  }
+ ],
+ "terminal_strip": [
+  {
+   "devices": [
+    [
+     "solenoid",
+     6,
+     2
+    ],
+    [
+     "pressure transducer",
+     2,
+     4,
+     1
+    ]
+   ],
+   "spare": 0.2
+  }
+ ]
+}

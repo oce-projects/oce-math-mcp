@@ -75,6 +75,7 @@ FROZEN = {
     48: ("forming_molding",),
     49: ("reliability_production",),
     50: ("building_services",),
+    51: ("oil_hydraulics",),
 }
 
 
@@ -126,7 +127,7 @@ def test_zero_or_empty_means_every_level(spec: str) -> None:
 @pytest.mark.parametrize(
     ("spec", "message"),
     [
-        ("51", "unknown level 51"),
+        ("52", "unknown level 52"),
         ("1,99", "unknown level 99"),
         ("5-3", "range 5-3"),
         ("1,,3", "empty"),
@@ -141,7 +142,7 @@ def test_wrong_levels_are_refused_with_the_valid_ones(spec: str, message: str) -
     with pytest.raises(ValueError, match="OCE_MATH_LEVELS") as err:
         levels.parse(spec)
     assert message in str(err.value)
-    assert "1-50" in str(err.value)
+    assert "1-51" in str(err.value)
 
 
 def test_listed_drawers_keep_the_order_of_the_drawers() -> None:
