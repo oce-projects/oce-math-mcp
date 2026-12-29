@@ -1,9 +1,9 @@
 """Drawers (D122): the tools that a model sees, at most 12 operations each.
 
 The 10 computation tools of the contract (`tools.json`) stay as they are. The 4 largest ones
-(`eng_calc` 459 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
+(`eng_calc` 483 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
 drawers by subject: a drawer holds some operations of its parent tool and only the fields that
-these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 66 tools
+these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 68 tools
 (28 in D122, plus one drawer for each level added since D124)
 instead of 10, but no tool has more than 12 operations: the
 rule comes from an earlier assistant of the maintainer, where 167 flat tools made the local model
@@ -1735,6 +1735,76 @@ DRAWERS: tuple[Drawer, ...] = (
             "power_unit",
             "hydraulic_motor",
             "hand_pump",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "seals_flanges",
+        "eng_calc",
+        "O-rings, flanges and rings of machines, from tables of the standards. oring_size: dash (AS568 "
+        "number) or d1 inner diameter with d2 section, series as568 or metric, count: size of an O-ring, or "
+        "the nearest ones. oring_select: kind piston, rod, face_internal or face_external, D (bore, rod, or "
+        "groove of a face seal), p, moving, gap or hole and shaft zones, series, d2, both_sides: O-ring, "
+        "hardness for the pressure, back-up rings and groove. oring_gap: p, gap (bore minus piston), moving, "
+        "silicone: extrusion, that is the pressure held by 70 and 90 Shore and by a back-up ring. "
+        "oring_groove: dash or d1 and d2, kind, D, depth, width, moving, swell: check of a groove already "
+        "drawn (squeeze, fill, stretch). oring_material: fluid, t_min, t_max, moving: NBR, HNBR, FKM, EPDM, "
+        "VMQ, PTFE. sae_flange: size or Q with v_max, p, series 3000 or 6000: four-bolt flange of ISO 6162, "
+        "holes, screws, O-ring, opening force. square_flange: size or Q with v_max, p: square flange of ISO "
+        "6164, 250 and 400 bar. pn_flange: DN with PN, p, or a measured D or bolt_circle: pipe flange of EN "
+        "1092-1, PN 6 to 100. flange_bolts: p, D_seal, bolt, n, class: force that opens a flange or a cover, "
+        "preload and torque. threaded_sleeve: size, class 3000 or 6000: sleeve to weld, ASME B16.11. circlip:"
+        " shaft or bore, heavy, Re, F: ring and groove of DIN 471 and 472, load of the groove. eye_bolt: "
+        "mass, n, angle_deg from the vertical: eye bolt of DIN 580.",
+        (
+            "oring_size",
+            "oring_select",
+            "oring_gap",
+            "oring_groove",
+            "oring_material",
+            "sae_flange",
+            "square_flange",
+            "pn_flange",
+            "flange_bolts",
+            "threaded_sleeve",
+            "circlip",
+            "eye_bolt",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "hydraulic_limits",
+        "eng_calc",
+        "Limit situations of hydraulic systems, with oil or water. line_shock: fluid (mineral_oil, water, "
+        "water_glycol, oil_water_emulsion, synthetic), Q or v, D, t_wall, L, p, closing_time, p_limit, air: "
+        "water hammer of oil or water, peak, closing time needed, broken column. closed_oil: V, p0 with p1 "
+        "(oil needed to press it, energy, flow in time) or dT (pressure of closed oil that is heated), air. "
+        "pump_suction: Q, D, L, nu, fittings, lift of the pump above the level, filter_dp, p_tank, altitude, "
+        "temperature, p_min absolute: cavitation of the pump, air released, bore and largest lift. "
+        "valve_cavitation: p1, p2, fluid, temperature, sigma: cavitation of a valve or hole, back-pressure or"
+        " steps needed. cylinder_limits: D, d, p, pull, v, Q, p_limit: pressure multiplied on the closed rod "
+        "side, empty space behind a load that runs away. cylinder_cushion: m, v, length, area or D and d, "
+        "p_drive, angle_deg, p_limit: braking at the end of the stroke. cylinder_load: m, angle_deg, "
+        "friction, v with time or distance, F_extra, p: force to push, lift and accelerate, bore. "
+        "regenerative_circuit: D, d, Q, p, F: rod side joined to the piston side. valve_cylinder: Q_nominal "
+        "at dp_nominal of one edge, p_supply, D, d, F, way, opening, ratio: speed with a proportional or "
+        "servo valve. cylinder_frequency: D, d, stroke, m, V_piston_side, V_rod_side, air, v: oil spring, "
+        "natural frequency, shortest ramp. oil_cleanliness: counts or code (ISO 4406), components with p, "
+        "beta: class of the oil, target, filter. filter_select: Q, place suction, return or pressure, "
+        "area_ratio, nu, dp_housing, dp_element, care, surroundings: size of a filter and loss allowed.",
+        (
+            "line_shock",
+            "closed_oil",
+            "pump_suction",
+            "valve_cavitation",
+            "cylinder_limits",
+            "cylinder_cushion",
+            "cylinder_load",
+            "regenerative_circuit",
+            "valve_cylinder",
+            "cylinder_frequency",
+            "oil_cleanliness",
+            "filter_select",
         ),
         fields=("params",),
     ),

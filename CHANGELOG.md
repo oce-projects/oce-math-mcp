@@ -2,6 +2,21 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.39.0 - 2026-12-29
+
+- New drawer `seals_flanges`, level 53 (D169), 12 operations. **`oring_select` chooses an O-ring from the diameter and the
+  pressure**: size (AS568 or metric), 70 or 90 Shore, back-up rings, groove, clearance of the fit. Then `oring_size`,
+  `oring_gap` (pressure held by a clearance), `oring_groove` (check of a groove already drawn), `oring_material`;
+  `sae_flange` (ISO 6162, 3000 and 6000 psi), `square_flange` (ISO 6164, 250 and 400 bar), `pn_flange` (EN 1092-1, PN 6 to
+  100, DN 10 to 600), `flange_bolts`, `threaded_sleeve`, `circlip` (DIN 471 and 472), `eye_bolt` (DIN 580).
+- New drawer `hydraulic_limits`, level 54 (D169), 12 operations for the situations that break a system: **`line_shock`, the
+  water hammer of oil and of water**, with free air, closing time needed and broken column; **`pump_suction`, the cavitation
+  of a pump**; `closed_oil` (oil pressed, or closed and heated), `valve_cavitation`, `cylinder_limits` (pressure multiplied on
+  the rod side, runaway load), `cylinder_cushion`, `cylinder_load`, `regenerative_circuit`, `valve_cylinder` (proportional and
+  servo valves), `cylinder_frequency` (shortest ramp), `oil_cleanliness` (ISO 4406), `filter_select`.
+- New table `data/seals_flanges.json`: 349 sizes of AS568, 1,297 metric rings, grooves, extrusion limits, flanges and rings.
+  Compared with a second public source, with the exceptions listed in NOTICE.
+
 ## 0.38.0 - 2026-12-29
 
 - New drawer `hydraulic_parts`, level 52 (D168), 12 operations. **`power_unit` sizes a whole power unit from the flow that

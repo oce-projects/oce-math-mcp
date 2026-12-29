@@ -1,0 +1,354 @@
+{
+ "oring_size": [
+  {
+   "d1": [
+    50,
+    "mm"
+   ],
+   "d2": [
+    3.53,
+    "mm"
+   ],
+   "count": 3
+  }
+ ],
+ "oring_select": [
+  {
+   "kind": "piston",
+   "D": [
+    80,
+    "mm"
+   ],
+   "p": [
+    250,
+    "bar"
+   ],
+   "moving": true
+  }
+ ],
+ "oring_gap": [
+  {
+   "p": [
+    250,
+    "bar"
+   ],
+   "gap": [
+    0.1,
+    "mm"
+   ]
+  }
+ ],
+ "oring_groove": [
+  {
+   "dash": 214,
+   "kind": "face_internal",
+   "D": [
+    31.9,
+    "mm"
+   ],
+   "depth": [
+    2.8,
+    "mm"
+   ],
+   "width": [
+    4.5,
+    "mm"
+   ]
+  }
+ ],
+ "oring_material": [
+  {
+   "fluid": "mineral_oil",
+   "t_min": -20,
+   "t_max": 90
+  }
+ ],
+ "sae_flange": [
+  {
+   "Q": [
+    200,
+    "L/min"
+   ],
+   "v_max": 5,
+   "p": [
+    210,
+    "bar"
+   ]
+  }
+ ],
+ "square_flange": [
+  {
+   "Q": [
+    500,
+    "L/min"
+   ],
+   "v_max": 5,
+   "p": [
+    300,
+    "bar"
+   ]
+  }
+ ],
+ "pn_flange": [
+  {
+   "DN": 50,
+   "p": [
+    30,
+    "bar"
+   ]
+  }
+ ],
+ "flange_bolts": [
+  {
+   "p": [
+    40,
+    "bar"
+   ],
+   "D_seal": [
+    102,
+    "mm"
+   ],
+   "bolt": "M16",
+   "n": 4
+  }
+ ],
+ "threaded_sleeve": [
+  {
+   "size": "1/2",
+   "class": 3000
+  }
+ ],
+ "circlip": [
+  {
+   "shaft": [
+    50,
+    "mm"
+   ]
+  }
+ ],
+ "eye_bolt": [
+  {
+   "mass": 1500,
+   "n": 4,
+   "angle_deg": 45
+  }
+ ],
+ "line_shock": [
+  {
+   "fluid": "mineral_oil",
+   "Q": [
+    100,
+    "L/min"
+   ],
+   "D": [
+    25,
+    "mm"
+   ],
+   "t_wall": [
+    3,
+    "mm"
+   ],
+   "L": 10,
+   "p": [
+    200,
+    "bar"
+   ],
+   "closing_time": 0.01,
+   "p_limit": [
+    215,
+    "bar"
+   ]
+  }
+ ],
+ "closed_oil": [
+  {
+   "V": [
+    10,
+    "L"
+   ],
+   "dT": 20,
+   "p_limit": [
+    200,
+    "bar"
+   ]
+  }
+ ],
+ "pump_suction": [
+  {
+   "Q": [
+    100,
+    "L/min"
+   ],
+   "D": [
+    32,
+    "mm"
+   ],
+   "L": 2,
+   "nu": [
+    500,
+    "cSt"
+   ],
+   "lift": 0.5
+  }
+ ],
+ "valve_cavitation": [
+  {
+   "p1": [
+    200,
+    "bar"
+   ],
+   "p2": [
+    5,
+    "bar"
+   ]
+  }
+ ],
+ "cylinder_limits": [
+  {
+   "D": [
+    100,
+    "mm"
+   ],
+   "d": [
+    70,
+    "mm"
+   ],
+   "p": [
+    200,
+    "bar"
+   ],
+   "pull": 50000,
+   "v": 0.2,
+   "Q": [
+    60,
+    "L/min"
+   ],
+   "p_limit": [
+    350,
+    "bar"
+   ]
+  }
+ ],
+ "cylinder_cushion": [
+  {
+   "m": 1000,
+   "v": 0.5,
+   "length": [
+    40,
+    "mm"
+   ],
+   "area": [
+    5,
+    "cm2"
+   ]
+  }
+ ],
+ "cylinder_load": [
+  {
+   "m": 2000,
+   "friction": 0.15,
+   "v": 1,
+   "distance": [
+    200,
+    "mm"
+   ],
+   "p": [
+    45,
+    "bar"
+   ]
+  }
+ ],
+ "regenerative_circuit": [
+  {
+   "D": [
+    100,
+    "mm"
+   ],
+   "d": [
+    70,
+    "mm"
+   ],
+   "Q": [
+    60,
+    "L/min"
+   ],
+   "p": [
+    150,
+    "bar"
+   ]
+  }
+ ],
+ "valve_cylinder": [
+  {
+   "Q_nominal": [
+    60,
+    "L/min"
+   ],
+   "dp_nominal": [
+    5,
+    "bar"
+   ],
+   "p_supply": [
+    160,
+    "bar"
+   ],
+   "D": [
+    80,
+    "mm"
+   ],
+   "d": [
+    56,
+    "mm"
+   ],
+   "F": 30000
+  }
+ ],
+ "cylinder_frequency": [
+  {
+   "D": [
+    80,
+    "mm"
+   ],
+   "d": [
+    56,
+    "mm"
+   ],
+   "stroke": 0.5,
+   "m": 1000,
+   "v": 0.5
+  }
+ ],
+ "oil_cleanliness": [
+  {
+   "counts": [
+    1800,
+    500,
+    60
+   ],
+   "components": [
+    "proportional_valve"
+   ],
+   "p": [
+    200,
+    "bar"
+   ]
+  }
+ ],
+ "filter_select": [
+  {
+   "Q": [
+    100,
+    "L/min"
+   ],
+   "area_ratio": 2,
+   "dp_element": [
+    0.2,
+    "bar"
+   ],
+   "dp_housing": [
+    0.1,
+    "bar"
+   ]
+  }
+ ]
+}

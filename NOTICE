@@ -23,6 +23,14 @@ hydraulic_lines.json and iso286.json contain dimensions fixed by standards: ASME
 (tolerances), and usual catalogue values of the hoses of EN 853, EN 856 and SAE 100 R13. They were compared with public tables;
 the text of the standards is not included. The standards and the catalogue of the maker rule.
 
+seals_flanges.json contains dimensions fixed by standards: AS568 and ISO 3601-1 (O-rings), ISO 6162 and ISO 6164 (flanges of
+hydraulic systems), EN 1092-1 (pipe flanges), DIN 471, DIN 472 and DIN 580 (circlips, eye bolts), ASME B16.11 (threaded
+couplings), and usual values of the grooves and of the extrusion limits of O-rings. The tables were compared with a second
+public one, except: metric O-rings, limits with a back-up ring, sleeves below 1/2 inch, SAE flanges of 4 and 5 inches.
+The table of the O-ring compounds (fluid and temperature, in eng_seals_flanges.py) is general knowledge, not taken from a
+standard: the maker of the seal must confirm the choice. The text and the drawings of the standards are not included.
+The standards and the catalogue of the maker rule.
+
 src/oce_math_mcp/tools/if97_data.py contains the coefficients of the IAPWS Industrial
 Formulation 1997 for the Thermodynamic Properties of Water and Steam (IAPWS-IF97), extracted
 from the IAPWS release R7-97(2012), "Revised Release on the IAPWS Industrial Formulation 1997

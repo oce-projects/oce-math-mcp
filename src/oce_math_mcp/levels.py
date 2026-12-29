@@ -206,6 +206,16 @@ LEVELS: tuple[Level, ...] = (
         "hydraulic parts and workshop: intensifiers, dampers, coolers, ports, blind holes, threads, lifting lugs",
         ("hydraulic_parts",),
     ),
+    Level(
+        53,
+        "seals, flanges and rings: O-rings with groove and pressure, SAE, square and PN flanges, sleeves, circlips, eye bolts",
+        ("seals_flanges",),
+    ),
+    Level(
+        54,
+        "limits of hydraulics: water and oil hammer, closed oil, pump cavitation, cushions, proportional valves, clean oil",
+        ("hydraulic_limits",),
+    ),
 )
 
 _BY_NUMBER = {lv.number: lv for lv in LEVELS}
