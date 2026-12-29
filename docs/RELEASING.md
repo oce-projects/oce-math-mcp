@@ -8,7 +8,8 @@ longer match the code.
 
 1. Update `VERSION`, `CHANGELOG.md`, `CITATION.cff` and the version badge of `README.md`.
 2. Update the documentation that the change touches: `README.md`, `docs/spec/`, `docs/DECISIONS.md`,
-   `llms-install.md`, `CLAUDE.md`, `CONTRIBUTING.md`.
+   `llms-install.md`, `CLAUDE.md`, `CONTRIBUTING.md`. If the guided projects changed, run
+   `tools/docs/projects_page.py`. Write the date and the platform of the tests in "Platform" of the README.
 3. Update `docs/github_about.json` (description at most 350 characters, at most 20 topics) and
    keep the `keywords` of `pyproject.toml` among its topics.
 4. Write `docs/releases/<version>.md`: a short summary for readers of the release page.

@@ -1263,7 +1263,7 @@
   },
   {
     "name": "control_signals",
-    "description": "Control systems, signals and PLC timing (D127). Put the inputs in params; polynomials in s are lists of coefficients from the highest power. tf_analysis: num, den, K, feedback none or unity (poles, zeros, step figures, error constants). frequency_response: num, den, w (rad/s) or f (Hz). routh_hurwitz: coefficients. root_locus: num, den, K (list). state_space: num and den, or A, B, C, D; poles, observer_poles. discretize: num, den, Ts, method zoh, tustin, tustin_prewarp (w_prewarp), forward_euler, backward_euler. filter_design: family butterworth or chebyshev1, band lowpass or highpass, order and f_cut, or f_pass, f_stop, rp_dB, rs_dB; fs (Hz) for a digital filter. sampling: fs, f, bits, full_scale, bandwidth, f_pass, attenuation_dB. plc_timing: mode response (scan_time, input_filter, output_delay), analog_scaling (raw or value, raw_min, raw_max, eng_min, eng_max) or pid (scan_time, Kp, Ti, Td). Results in SI units. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: tf_analysis: K, den, feedback (none|unity), num; frequency_response: den, f, num, w; routh_hurwitz: coefficients; root_locus: K, den, num; state_space: A, B, C, D, den, num, observer_poles, poles; discretize: Ts, den, method (zoh|tustin|tustin_prewarp|forward_euler|backward_euler), num, w_prewarp; filter_design: band (lowpass|highpass), f_cut, f_pass, f_stop, family (butterworth|chebyshev1), fs, order, rp_dB, rs_dB; sampling: attenuation_dB, bandwidth, bits, f, f_pass, fs, full_scale; plc_timing: Kp, Td, Ti, eng_max, eng_min, input_filter, mode (response|analog_scaling|pid), output_delay, raw, raw_max, raw_min, scan_time, value.",
+    "description": "Control systems, signals and PLC timing (D127). Put the inputs in params; polynomials in s are lists of coefficients from the highest power. tf_analysis: num, den, K, feedback none or unity (poles, zeros, step figures, error constants). frequency_response: num, den, w (rad/s) or f (Hz). routh_hurwitz: coefficients. root_locus: num, den, K (list). state_space: num and den, or A, B, C, D; poles, observer_poles. discretize: num, den, Ts, method zoh, tustin, tustin_prewarp (w_prewarp), forward_euler, backward_euler. filter_design: family butterworth or chebyshev1, band lowpass or highpass, order and f_cut, or f_pass, f_stop, rp_dB, rs_dB; fs (Hz) for a digital filter. sampling: fs, f, bits, full_scale, bandwidth, f_pass, attenuation_dB. plc_timing: mode response (scan_time, input_filter, output_delay), analog_scaling (raw or value, raw_min, raw_max, eng_min, eng_max) or pid (scan_time, Kp, Ti, Td). Results in SI units. kalman_filter: F, H, Q, R, x0, P0, measurements (null when missing), B, u. sensor_fusion: mode weighted (values, deviations) or complementary (rates, references, dt, tau). spectrum: samples, fs, window hann, rectangular or flattop, peaks. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: tf_analysis: K, den, feedback (none|unity), num; frequency_response: den, f, num, w; routh_hurwitz: coefficients; root_locus: K, den, num; state_space: A, B, C, D, den, num, observer_poles, poles; discretize: Ts, den, method (zoh|tustin|tustin_prewarp|forward_euler|backward_euler), num, w_prewarp; filter_design: band (lowpass|highpass), f_cut, f_pass, f_stop, family (butterworth|chebyshev1), fs, order, rp_dB, rs_dB; sampling: attenuation_dB, bandwidth, bits, f, f_pass, fs, full_scale; plc_timing: Kp, Td, Ti, eng_max, eng_min, input_filter, mode (response|analog_scaling|pid), output_delay, raw, raw_max, raw_min, scan_time, value; kalman_filter: B, F, H, P0, Q, R, measurements, u, x0; sensor_fusion: deviations, dt, mode (weighted|complementary), rates, references, start, tau, values; spectrum: fs, peaks, samples, window (hann|rectangular|flattop).",
     "parameters": {
       "type": "object",
       "properties": {
@@ -1278,7 +1278,10 @@
             "discretize",
             "filter_design",
             "sampling",
-            "plc_timing"
+            "plc_timing",
+            "kalman_filter",
+            "sensor_fusion",
+            "spectrum"
           ]
         },
         "params": {
@@ -1419,7 +1422,7 @@
   },
   {
     "name": "eng_dynamics",
-    "description": "Dynamics, mechanisms and control: kinematics and dynamics (projectile, uniform acceleration, energy, rotation, Steiner), 1-DOF vibrations, control systems (second-order systems, gain and phase margins, PID tuning), rolling without slipping, friction in simple machines (inclined plane, leadscrew, rolling resistance), linkages (Grashof condition and the eight-case classification of four-bar linkages, four-bar position and velocity, slider-crank piston motion, quick-return time ratio), rotor balancing (one and two planes, ISO grades), reference frames (Galilean frames, rotating frames with Coriolis, centrifugal and Euler accelerations, Euler's equations of a rigid body), Newtonian gravitation (two bodies, spheres, shells and rings, effective gravity, Gauss's law, gravitomagnetism and Lense-Thirring precession, gravitational waves of a circular binary). Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: kinematics_dynamics: Cs, I_m, M, Omega_p, P, R, T, a, angle_deg, d, dE, e, g, h, h0, k, m, m1, m2, mode (projectile|uniform_acceleration|energy|rotation|steiner|circular|collision|orbit|gyroscope|flywheel), mu, omega, omega_max, omega_mean, omega_min, r, r_a, r_p, r_target, s, shape, t, v, v0, v1, v2, x; vibration_1dof: F0, c, f, k, m, omega, zeta; control_system: K, Ku, L, T, Tu, controller (P|PI|PID), den, method (ultimate|step), mode (second_order|margins|pid_zn), num, wn, zeta; rolling: F, I, g, m, mode (incline|force), mu_s, r, r_g, theta_deg, v; friction: C_rr, F, F_w, N, alpha_deg, b, d_c, d_m, l, mode (inclined_plane|leadscrew|rolling_resistance), mu, mu_c, push (parallel|horizontal), r, theta_deg; linkage: Q, a, angle_deg, assembly, b, beta_deg, g, h, l, mode (grashof|four_bar|slider_crank|quick_return), omega, omega2, r, rpm, theta2_deg; rotor_balance: G, M, masses, mode (unbalance|iso_grade), n_rpm, omega, planes, r_correction; reference_frames: A, I, Lambda, Omega, Omega_dot, T, V, a, alpha, dT_dt, m, mode (galilean|rotation|rotating|euler_rigid_body), omega, r, t, theta, torque, v; gravitation: A, L, M, Phi_G, R, T_rot, center, latitude_deg, m, m1, m2, m_test, masses, mode (two_bodies|point_masses|sphere|ring|rotating_body|gauss|potential_difference|gravitomagnetism|gw_inspiral), mu, normal, omega, point, r, r1, r2, rho, shell, v, z.",
+    "description": "Dynamics, mechanisms and control: kinematics and dynamics (projectile, uniform acceleration, energy, rotation, Steiner), 1-DOF vibrations, control systems (second-order systems, gain and phase margins, PID tuning), rolling without slipping, friction in simple machines (inclined plane, leadscrew, rolling resistance), linkages (Grashof condition and the eight-case classification of four-bar linkages, four-bar position and velocity, slider-crank piston motion, quick-return time ratio), rotor balancing (one and two planes, ISO grades), reference frames (Galilean frames, rotating frames with Coriolis, centrifugal and Euler accelerations, Euler's equations of a rigid body), Newtonian gravitation (two bodies, spheres, shells and rings, effective gravity, Gauss's law, gravitomagnetism and Lense-Thirring precession, gravitational waves of a circular binary). orbit_position: a body on its orbit (Kepler). Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: kinematics_dynamics: Cs, I_m, M, Omega_p, P, R, T, a, angle_deg, d, dE, e, g, h, h0, k, m, m1, m2, mode (projectile|uniform_acceleration|energy|rotation|steiner|circular|collision|orbit|gyroscope|flywheel), mu, omega, omega_max, omega_mean, omega_min, r, r_a, r_p, r_target, s, shape, t, v, v0, v1, v2, x; vibration_1dof: F0, c, f, k, m, omega, zeta; control_system: K, Ku, L, T, Tu, controller (P|PI|PID), den, method (ultimate|step), mode (second_order|margins|pid_zn), num, wn, zeta; rolling: F, I, g, m, mode (incline|force), mu_s, r, r_g, theta_deg, v; friction: C_rr, F, F_w, N, alpha_deg, b, d_c, d_m, l, mode (inclined_plane|leadscrew|rolling_resistance), mu, mu_c, push (parallel|horizontal), r, theta_deg; linkage: Q, a, angle_deg, assembly, b, beta_deg, g, h, l, mode (grashof|four_bar|slider_crank|quick_return), omega, omega2, r, rpm, theta2_deg; rotor_balance: G, M, masses, mode (unbalance|iso_grade), n_rpm, omega, planes, r_correction; reference_frames: A, I, Lambda, Omega, Omega_dot, T, V, a, alpha, dT_dt, m, mode (galilean|rotation|rotating|euler_rigid_body), omega, r, t, theta, torque, v; gravitation: A, L, M, Phi_G, R, T_rot, center, latitude_deg, m, m1, m2, m_test, masses, mode (two_bodies|point_masses|sphere|ring|rotating_body|gauss|potential_difference|gravitomagnetism|gw_inspiral), mu, normal, omega, point, r, r1, r2, rho, shell, v, z; orbit_position: a, e, i_deg, mean_anomaly_deg, mu, node_deg, periapsis_deg, time_since_periapsis.",
     "parameters": {
       "type": "object",
       "properties": {
@@ -1434,7 +1437,8 @@
             "linkage",
             "rotor_balance",
             "reference_frames",
-            "gravitation"
+            "gravitation",
+            "orbit_position"
           ]
         },
         "params": {
@@ -1450,7 +1454,7 @@
   },
   {
     "name": "eng_fluids",
-    "description": "Fluids: pipe flow (Reynolds number, friction factor, pressure drop), local losses at sudden changes of section (Borda-Carnot), drag and lift, hydrostatics, pumps and hydraulic cylinders, open channels (Manning), flow meters and weirs, compressible flow (isentropic with the Mach angle, normal shock, choked). Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: fluid_pipe: D, K, L, Q, dz, eps, mu, nu, p1, rho, v; local_loss: A1, A2, D1, D2, Q, g, mode (sudden_expansion|sudden_contraction|borda_carnot), mu, rho, v1, v2, xi; aero_hydro_force: A, Cd, Cl, T, c, m, rho, v; hydrostatics: D, L, V, b, g, h, m, mode (pressure|buoyancy|plane_wall), p0, rho, shape (rectangle|circle), theta_deg, y_top; pump_system: D, D1, D2, H, H1, NPSH_r, P1, Q, Q1, d, dp, eta, g, h_loss, mode (power|affinity|npsh|cylinder), n, n1, n2, p, p_s, p_v, rho, rho1, rho2, z_s; open_channel: D, Q, S, b, g, n, shape (rectangular|trapezoidal|circular), y, z; flow_meter: Cd, D, Q, b, d, dp, eps, g, h, rho, theta_deg, type (orifice|nozzle|venturi|weir_rect|weir_v); compressible_flow: A, A_ratio, M, M1, R, T0, branch (subsonic|supersonic), gamma, mode (isentropic|area_mach|normal_shock|choked), p0.",
+    "description": "Fluids: pipe flow (Reynolds number, friction factor, pressure drop), local losses at sudden changes of section (Borda-Carnot), drag and lift, hydrostatics, pumps and hydraulic cylinders, open channels (Manning), flow meters and weirs, compressible flow (isentropic with the Mach angle, normal shock, choked). pneumatic_cylinder: force, air and time of a cylinder; p is a gauge pressure. valve_flow: liquid from two of Kv, Q, dp; gas from Kv or Q with p1 and p2 absolute. water_hammer: pressure wave of a closing valve. pipe_network: sources {node: head}, nodes {node: demand}, pipes [[from, to, length, diameter], ...]: heads and flows, closed loops too. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: fluid_pipe: D, K, L, Q, dz, eps, mu, nu, p1, rho, v; local_loss: A1, A2, D1, D2, Q, g, mode (sudden_expansion|sudden_contraction|borda_carnot), mu, rho, v1, v2, xi; aero_hydro_force: A, Cd, Cl, T, c, m, rho, v; hydrostatics: D, L, V, b, g, h, m, mode (pressure|buoyancy|plane_wall), p0, rho, shape (rectangle|circle), theta_deg, y_top; pump_system: D, D1, D2, H, H1, NPSH_r, P1, Q, Q1, d, dp, eta, g, h_loss, mode (power|affinity|npsh|cylinder), n, n1, n2, p, p_s, p_v, rho, rho1, rho2, z_s; open_channel: D, Q, S, b, g, n, shape (rectangular|trapezoidal|circular), y, z; flow_meter: Cd, D, Q, b, d, dp, eps, g, h, rho, theta_deg, type (orifice|nozzle|venturi|weir_rect|weir_v); compressible_flow: A, A_ratio, M, M1, R, T0, branch (subsonic|supersonic), gamma, mode (isentropic|area_mach|normal_shock|choked), p0; pneumatic_cylinder: D, F, air_price, cycles_per_minute, d, double_acting (yes|no), load_ratio, p, stroke, tube_diameter, tube_length, valve_flow; valve_flow: Cv, F_L, Kv, Q, density, dp, fluid (liquid|gas), gas_density, p1, p2, temperature, vapour_pressure; water_hammer: D, E, L, bulk_modulus, closing_time, density, pipe_limit, static_pressure, t_wall, v; pipe_network: density, nodes, pipes, roughness, sources, viscosity.",
     "parameters": {
       "type": "object",
       "properties": {
@@ -1464,7 +1468,11 @@
             "pump_system",
             "open_channel",
             "flow_meter",
-            "compressible_flow"
+            "compressible_flow",
+            "pneumatic_cylinder",
+            "valve_flow",
+            "water_hammer",
+            "pipe_network"
           ]
         },
         "params": {
@@ -1480,7 +1488,7 @@
   },
   {
     "name": "eng_thermo",
-    "description": "Thermodynamics: ideal gas states and processes, thermodynamic cycles (Carnot, Otto, Diesel, Brayton), calorimetry, water and steam with IAPWS-IF97 (state from (p,T), (p,x), (T,x), (p,h), (p,s), (p,v), (T,v); saturation tables; Rankine cycle with pump and turbine efficiencies and reheat), psychrometrics of moist air (state, mixing of two streams, heating and cooling coils with condensate, evaporative cooling), kinetic theory of gases (molecular speeds, Maxwell-Boltzmann distribution, mean free path, effusion, Graham's law, equipartition, Fick's first law), statistical mechanics (Gibbs and Boltzmann entropy, partition functions, Fermi energy, Fermi-Dirac, Bose-Einstein and Maxwell-Boltzmann occupation, Maxwell-Juttner gas). Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: ideal_gas: M_molar, R, T, T1, T2, V, V1, V2, gamma, m, mode (state|process), n_mol, n_poly, p, p1, p2, process (isothermal|isobaric|isochoric|isentropic|polytropic); thermo_cycle: R, T1, T3, T_cold, T_hot, cycle (carnot|otto|diesel|brayton), eta_c, eta_t, gamma, p1, q_in, r, rc, rp; calorimetry: L, T1, T2, bodies, c, dT, m, mode (sensible|latent|mixture); water_steam: P_net, T, T_high, T_reheat, eta_pump, eta_turbine, h, m_dot, mode (state|saturation|rankine), p, p_high, p_low, p_reheat, rho, s, v, x; psychrometrics: RH, RH1, RH2, T, T1, T2, T_dp, T_dp1, T_dp2, T_wb, T_wb1, T_wb2, V1, V2, W, W1, W2, altitude, eta, h, h1, h2, m, m1, m2, mode (state|mixing|heating_cooling|evaporative_cooling), p; kinetic_theory: A, D, L, M1, M2, M_molar, T, d, dn_dx, dof, gas (monatomic|diatomic|polyatomic), m, mode (speeds|pressure|distribution|mean_free_path|wall_flux|graham|equipartition|diffusion), mu, n_mol, p, rate_ratio, rho, sigma, v, v1, v2, v_rms; statistical_mechanics: C, E, I, M_molar, N, Q, T, T1, T2, T_reservoir, V, g, g_s, gamma, ln_omega, m, mode (entropy|entropy_heat|maxwell_juttner|partition_functions|density_of_states|occupation), mu, n, n_mol, nu, omega, p, particle, probabilities, sigma, statistics (fermi_dirac|bose_einstein|maxwell_boltzmann).",
+    "description": "Thermodynamics: ideal gas states and processes, thermodynamic cycles (Carnot, Otto, Diesel, Brayton), calorimetry, water and steam with IAPWS-IF97 (state from (p,T), (p,x), (T,x), (p,h), (p,s), (p,v), (T,v); saturation tables; Rankine cycle with pump and turbine efficiencies and reheat), psychrometrics of moist air (state, mixing of two streams, heating and cooling coils with condensate, evaporative cooling), kinetic theory of gases (molecular speeds, Maxwell-Boltzmann distribution, mean free path, effusion, Graham's law, equipartition, Fick's first law), statistical mechanics (Gibbs and Boltzmann entropy, partition functions, Fermi energy, Fermi-Dirac, Bose-Einstein and Maxwell-Boltzmann occupation, Maxwell-Juttner gas). gas_accumulator: volume between two gauge pressures p1 and p2. refrigeration_cycle: COP and compressor from the enthalpies h1, h2 or h2s, h3. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: ideal_gas: M_molar, R, T, T1, T2, V, V1, V2, gamma, m, mode (state|process), n_mol, n_poly, p, p1, p2, process (isothermal|isobaric|isochoric|isentropic|polytropic); thermo_cycle: R, T1, T3, T_cold, T_hot, cycle (carnot|otto|diesel|brayton), eta_c, eta_t, gamma, p1, q_in, r, rc, rp; calorimetry: L, T1, T2, bodies, c, dT, m, mode (sensible|latent|mixture); water_steam: P_net, T, T_high, T_reheat, eta_pump, eta_turbine, h, m_dot, mode (state|saturation|rankine), p, p_high, p_low, p_reheat, rho, s, v, x; psychrometrics: RH, RH1, RH2, T, T1, T2, T_dp, T_dp1, T_dp2, T_wb, T_wb1, T_wb2, V1, V2, W, W1, W2, altitude, eta, h, h1, h2, m, m1, m2, mode (state|mixing|heating_cooling|evaporative_cooling), p; kinetic_theory: A, D, L, M1, M2, M_molar, T, d, dn_dx, dof, gas (monatomic|diatomic|polyatomic), m, mode (speeds|pressure|distribution|mean_free_path|wall_flux|graham|equipartition|diffusion), mu, n_mol, p, rate_ratio, rho, sigma, v, v1, v2, v_rms; statistical_mechanics: C, E, I, M_molar, N, Q, T, T1, T2, T_reservoir, V, g, g_s, gamma, ln_omega, m, mode (entropy|entropy_heat|maxwell_juttner|partition_functions|density_of_states|occupation), mu, n, n_mol, nu, omega, p, particle, probabilities, sigma, statistics (fermi_dirac|bose_einstein|maxwell_boltzmann); gas_accumulator: V0, n, p0, p1, p2, process (isothermal|adiabatic), volume_needed; refrigeration_cycle: cooling_power, h1, h2, h2s, h3, heating_power, isentropic_efficiency, v1, volumetric_efficiency.",
     "parameters": {
       "type": "object",
       "properties": {
@@ -1493,7 +1501,9 @@
             "water_steam",
             "psychrometrics",
             "kinetic_theory",
-            "statistical_mechanics"
+            "statistical_mechanics",
+            "gas_accumulator",
+            "refrigeration_cycle"
           ]
         },
         "params": {
@@ -1509,7 +1519,7 @@
   },
   {
     "name": "eng_heat",
-    "description": "Heat transfer: conduction through walls and cylinders, convection, radiation and LMTD, heatsinks, convection coefficients from Nusselt correlations (flat plate, cylinder, sphere, pipe flow with Gnielinski, Dittus-Boelter, Sieder-Tate; natural convection), heat exchangers with the effectiveness-NTU method (parallel, counter, crossflow, phase change; rating and sizing), straight fins (four tip conditions, fin and array efficiency), lumped-capacitance transient with the Biot number check, radiation exchange between gray diffuse surfaces (view factors, enclosures, radiation shields, radiosity method). Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: heat_transfer: A, L, Q, T1, T2, Tc_in, Tc_out, Th_in, Th_out, U, emissivity, flow (counter|parallel), h, h_in, h_out, k, layers ([[thickness m, W/(m K)]]), mode (wall|cylinder|convection|radiation|lmtd), r1, r2; heatsink_thermal: P, R_cs, R_jc, R_sa, T_a, T_j_max; convection_correlation: A, D, L, P, Pr, Ra, Re, T_inf, T_s, bc (uniform_T|uniform_q), beta, correlation (gnielinski|dittus_boelter|sieder_tate), dT, facing (up|down), g, geometry (flat_plate|cylinder_crossflow|sphere_forced|pipe|vertical_plate|horizontal_plate|horizontal_cylinder|sphere_natural|horizontal_enclosure), heating, k, mu, mu_w, nu, rho, v; heat_exchanger_ntu: A, C_c, C_h, Cr, NTU, Q, Tc_in, Tc_out, Th_in, Th_out, U, UA, cp_c, cp_h, epsilon, flow (parallel|counter|crossflow_unmixed|crossflow_mixed|crossflow_one_mixed), m_c, m_h, mixed, mode (effectiveness|ntu|rating|sizing), phase_change (hot|cold); fin_heat_transfer: A_base, A_c, D, L, P, T_L, T_b, T_inf, h, k, n_fins, shape (pin|rectangular|custom), t, tip (convective|adiabatic|fixed_T|infinite), w, x; lumped_transient: A, D, T, T_0, T_inf, V, cp, h, k, rho, shape (sphere|custom), t; radiation_exchange: A, A1, A2, F, F12, L, Q, T, T1, T2, alpha_deg, config (general|parallel_plates|enclosed), eps, eps1, eps2, eps_shield, geometry (parallel_plates|inclined_plates|perpendicular_plates|three_sided), mode (view_factor_2d|two_surface|enclosure), n_shields, w, w_i, w_j, w_k.",
+    "description": "Heat transfer: conduction through walls and cylinders, convection, radiation and LMTD, heatsinks, convection coefficients from Nusselt correlations (flat plate, cylinder, sphere, pipe flow with Gnielinski, Dittus-Boelter, Sieder-Tate; natural convection), heat exchangers with the effectiveness-NTU method (parallel, counter, crossflow, phase change; rating and sizing), straight fins (four tip conditions, fin and array efficiency), lumped-capacitance transient with the Biot number check, radiation exchange between gray diffuse surfaces (view factors, enclosures, radiation shields, radiosity method). transient_slab: temperatures through a wall in time (C). Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: heat_transfer: A, L, Q, T1, T2, Tc_in, Tc_out, Th_in, Th_out, U, emissivity, flow (counter|parallel), h, h_in, h_out, k, layers ([[thickness m, W/(m K)]]), mode (wall|cylinder|convection|radiation|lmtd), r1, r2; heatsink_thermal: P, R_cs, R_jc, R_sa, T_a, T_j_max; convection_correlation: A, D, L, P, Pr, Ra, Re, T_inf, T_s, bc (uniform_T|uniform_q), beta, correlation (gnielinski|dittus_boelter|sieder_tate), dT, facing (up|down), g, geometry (flat_plate|cylinder_crossflow|sphere_forced|pipe|vertical_plate|horizontal_plate|horizontal_cylinder|sphere_natural|horizontal_enclosure), heating, k, mu, mu_w, nu, rho, v; heat_exchanger_ntu: A, C_c, C_h, Cr, NTU, Q, Tc_in, Tc_out, Th_in, Th_out, U, UA, cp_c, cp_h, epsilon, flow (parallel|counter|crossflow_unmixed|crossflow_mixed|crossflow_one_mixed), m_c, m_h, mixed, mode (effectiveness|ntu|rating|sizing), phase_change (hot|cold); fin_heat_transfer: A_base, A_c, D, L, P, T_L, T_b, T_inf, h, k, n_fins, shape (pin|rectangular|custom), t, tip (convective|adiabatic|fixed_T|infinite), w, x; lumped_transient: A, D, T, T_0, T_inf, V, cp, h, k, rho, shape (sphere|custom), t; radiation_exchange: A, A1, A2, F, F12, L, Q, T, T1, T2, alpha_deg, config (general|parallel_plates|enclosed), eps, eps1, eps2, eps_shield, geometry (parallel_plates|inclined_plates|perpendicular_plates|three_sided), mode (view_factor_2d|two_surface|enclosure), n_shields, w, w_i, w_j, w_k; transient_slab: T_initial, cp, k, left_h, left_temperature, nodes, rho, right_h, right_insulated (yes|no), right_temperature, source, thickness, time.",
     "parameters": {
       "type": "object",
       "properties": {
@@ -1522,7 +1532,8 @@
             "heat_exchanger_ntu",
             "fin_heat_transfer",
             "lumped_transient",
-            "radiation_exchange"
+            "radiation_exchange",
+            "transient_slab"
           ]
         },
         "params": {
@@ -1571,7 +1582,7 @@
   },
   {
     "name": "eng_optics_waves",
-    "description": "Optics, acoustics and waves: Snell's law, thin lens, decibels and sound levels, inverse square law; geometric optics (thick lenses, mirrors, refracting surfaces, lens pairs); wave optics (Malus, Brewster, Fresnel, slits, gratings, thin films, Rayleigh); waves (AM, FM and PM modulation, damped waves, superposition, standing waves, beats, phase and group velocity, KdV soliton); electromagnetic radiation (Poynting vector, plane-wave fields, intensity, radiation pressure); astronomical photometry (luminosity distance, magnitudes, distance modulus, colour indices, bolometric correction). Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: optics_acoustics: L, L1, Q_dir, SPL_dB, T, W, c, dB, d_i, d_o, ends, f, kind (power|amplitude), levels, mode (snell|thin_lens|db|spl|sum_levels|inverse_square|wave|doppler|string|pipe|intensity), mu, n, n1, n2, p, r, r1, r2, ratio, rho, theta1_deg, v, v_observer, v_source; geometric_optics: C1, C2, R, R1, R2, d, d_i, d_o, f, f1, f2, mode (lensmaker|mirror|refracting_surface|two_lenses), n, n1, n2, n_medium; wave_optics: D, I0, L, N, a, d, incident (polarized|unpolarized), lines_per_mm, m, mode (malus|brewster|fresnel|double_slit|single_slit|grating|thin_film|rayleigh), n1, n2, n_film, theta_deg, theta_i_deg, wavelength; waves: A, A0, A_carrier, A_mod, L, alpha, b, delta_f, delta_phi, f, f_m, k, k1, k2, kind (AM|FM|PM), mode (modulation|damped|superposition|standing|beats|phase_shift|soliton), omega, omega1, omega2, phi, point, t, v, wavelength, waves, x; em_radiation: A, B, B0, E, E0, E_rms, H, I, P, R, U, mode (poynting|plane_wave|radiation_pressure), normal, t, theta_deg; photometry: B, BC, D_L, F, F0, L, M, U, V, m, m_bol, mode (luminosity_distance|apparent_magnitude|distance_modulus|color_index|bolometric_correction).",
+    "description": "Optics, acoustics and waves: Snell's law, thin lens, decibels and sound levels, inverse square law; geometric optics (thick lenses, mirrors, refracting surfaces, lens pairs); wave optics (Malus, Brewster, Fresnel, slits, gratings, thin films, Rayleigh); waves (AM, FM and PM modulation, damped waves, superposition, standing waves, beats, phase and group velocity, KdV soliton); electromagnetic radiation (Poynting vector, plane-wave fields, intensity, radiation pressure); astronomical photometry (luminosity distance, magnitudes, distance modulus, colour indices, bolometric correction). camera_view: field, lens, pixel on the object, depth of field, exposure. camera_project: points [[X, Y, Z], ...] to pixels and back, with distortion. stereo_depth: distance from two cameras. color_convert: from hex, rgb, lab or xyz to the others; compare: another colour, CIEDE2000 and contrast. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: optics_acoustics: L, L1, Q_dir, SPL_dB, T, W, c, dB, d_i, d_o, ends, f, kind (power|amplitude), levels, mode (snell|thin_lens|db|spl|sum_levels|inverse_square|wave|doppler|string|pipe|intensity), mu, n, n1, n2, p, r, r1, r2, ratio, rho, theta1_deg, v, v_observer, v_source; geometric_optics: C1, C2, R, R1, R2, d, d_i, d_o, f, f1, f2, mode (lensmaker|mirror|refracting_surface|two_lenses), n, n1, n2, n_medium; wave_optics: D, I0, L, N, a, d, incident (polarized|unpolarized), lines_per_mm, m, mode (malus|brewster|fresnel|double_slit|single_slit|grating|thin_film|rayleigh), n1, n2, n_film, theta_deg, theta_i_deg, wavelength; waves: A, A0, A_carrier, A_mod, L, alpha, b, delta_f, delta_phi, f, f_m, k, k1, k2, kind (AM|FM|PM), mode (modulation|damped|superposition|standing|beats|phase_shift|soliton), omega, omega1, omega2, phi, point, t, v, wavelength, waves, x; em_radiation: A, B, B0, E, E0, E_rms, H, I, P, R, U, mode (poynting|plane_wave|radiation_pressure), normal, t, theta_deg; photometry: B, BC, D_L, F, F0, L, M, U, V, m, m_bol, mode (luminosity_distance|apparent_magnitude|distance_modulus|color_index|bolometric_correction); camera_view: blur_pixels, distance, f_number, field_width, focal_length, pixel_size, pixels, pixels_per_detail, sensor_width, smallest_detail, speed; camera_project: cx, cy, depth, fx, fy, k1, k2, pixels, points, rotation, translation; stereo_depth: baseline, depth, disparity, disparity_error, focal_pixels; color_convert: compare, hex, lab, rgb, xyz.",
     "parameters": {
       "type": "object",
       "properties": {
@@ -1583,7 +1594,11 @@
             "wave_optics",
             "waves",
             "em_radiation",
-            "photometry"
+            "photometry",
+            "camera_view",
+            "camera_project",
+            "stereo_depth",
+            "color_convert"
           ]
         },
         "params": {
@@ -1628,7 +1643,7 @@
   },
   {
     "name": "eng_chemistry",
-    "description": "Chemistry: molar mass from a formula, balancing and stoichiometry, pH of strong and weak acids and bases and buffers, dilution and molarity, ionic strength, Arrhenius and integrated rate laws, Nernst equation, Faraday electrolysis, Gibbs energy and K, electronegativity (Pauling and Mulliken). Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: molar_mass: formula, m, n; reaction_stoich: amounts ({species: amount}), reaction; acid_base: Ka, Kb, Kw, c, c_acid, c_base, kind (acid|base), mode (strong|weak|buffer), pKa, pKb; solution_prep: M, V, V1, V2, c, c1, c2, formula, m, mode (dilution|molarity), n; reaction_kinetics: A, Ea, T, T1, T2, c, c0, k, k1, k2, mode (arrhenius|integrated), order, t; electrochemistry: E, E0, I, K, M, Q, T, charge, dG, formula, ions, mode (nernst|electrolysis|gibbs|ionic_strength), n, t; electronegativity: E_AA, E_AB, E_BB, E_EA, E_I, chi_A, chi_B, delta_chi, mean (arithmetic|geometric), mode (pauling|bond_energy|mulliken).",
+    "description": "Chemistry: molar mass from a formula, balancing and stoichiometry, pH of strong and weak acids and bases and buffers, dilution and molarity, ionic strength, Arrhenius and integrated rate laws, Nernst equation, Faraday electrolysis, Gibbs energy and K, electronegativity (Pauling and Mulliken). titration: pH curve and equivalence; V_analyte with its unit [25, \"mL\"], pKa a value or a list (pKb for a base). distillation_stages: ideal stages of a column (McCabe-Thiele). chemical_reactor: time or volume for a conversion. chemical_equilibrium: coefficients {species: number, negative for reagents}, start, K. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: molar_mass: formula, m, n; reaction_stoich: amounts ({species: amount}), reaction; acid_base: Ka, Kb, Kw, c, c_acid, c_base, kind (acid|base), mode (strong|weak|buffer), pKa, pKb; solution_prep: M, V, V1, V2, c, c1, c2, formula, m, mode (dilution|molarity), n; reaction_kinetics: A, Ea, T, T1, T2, c, c0, k, k1, k2, mode (arrhenius|integrated), order, t; electrochemistry: E, E0, I, K, M, Q, T, charge, dG, formula, ions, mode (nernst|electrolysis|gibbs|ionic_strength), n, t; electronegativity: E_AA, E_AB, E_BB, E_EA, E_I, chi_A, chi_B, delta_chi, mean (arithmetic|geometric), mode (pauling|bond_energy|mulliken); titration: Kw, V_analyte, c_analyte, c_titrant, kind (acid|base), pKa, volumes; distillation_stages: alpha, efficiency, feed, q, reflux, reflux_ratio_to_min, x_bottom, x_distillate, x_feed; chemical_reactor: Q, V, c0, conversion, k, order, tanks, time, type (batch|plug_flow|stirred|stirred_series); chemical_equilibrium: K, coefficients, start.",
     "parameters": {
       "type": "object",
       "properties": {
@@ -1641,7 +1656,11 @@
             "solution_prep",
             "reaction_kinetics",
             "electrochemistry",
-            "electronegativity"
+            "electronegativity",
+            "titration",
+            "distillation_stages",
+            "chemical_reactor",
+            "chemical_equilibrium"
           ]
         },
         "params": {
@@ -1657,7 +1676,7 @@
   },
   {
     "name": "statistics",
-    "description": "Statistical inference (D128). Put the inputs in params; data are lists of numbers. hypothesis_test: kind z_mean, t_one_sample, t_two_sample, t_paired, proportion, two_proportions, variance, two_variances, mann_whitney or wilcoxon; data x, y or summaries mean, sd, n (mean1, sd1, n1, ...); mu0, sigma, delta0, p0, sigma0, equal_var, alternative two-sided, less or greater, alpha. confidence_interval: kind mean, proportion (method wilson, wald, clopper_pearson), variance, mean_difference; confidence. regression: x (list or rows of predictors), y, x0, intercept, confidence. anova: groups, tukey, alpha. chi_square: table (independence, yates) or observed with expected or probabilities. sample_size: kind mean, proportion (margin, population), two_means (sigma, delta), two_proportions (p1, p2); power, alpha, alternative. bayes_conjugate: kind beta_binomial, normal_known_variance, gamma_poisson, diagnostic_test (sensitivity, specificity, prevalence). correlation: x, y, method pearson, spearman or kendall. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: hypothesis_test: alpha, alternative (two-sided|less|greater), delta0, equal_var, kind (z_mean|t_one_sample|t_two_sample|t_paired|proportion|two_proportions|variance|two_variances|mann_whitney|wilcoxon), mean, mean1, mean2, mu0, n, n1, n2, p0, sd, sd1, sd2, sigma, sigma0, successes, successes1, successes2, x, y; confidence_interval: confidence, equal_var, kind (mean|proportion|variance|mean_difference), mean, mean1, mean2, method (wilson|wald|clopper_pearson), n, n1, n2, sd, sd1, sd2, sigma, successes, x, y; regression: confidence, intercept, x, x0, y; anova: alpha, groups, tukey; chi_square: alpha, expected, observed, probabilities, table, yates; sample_size: alpha, alternative (two-sided|one-sided), confidence, delta, kind (mean|proportion|two_means|two_proportions), margin, p, p1, p2, population, power, sigma; bayes_conjugate: a, b, counts, credible, exposure, kind (beta_binomial|normal_known_variance|gamma_poisson|diagnostic_test), mean, mu0, n, prevalence, sensitivity, sigma, specificity, successes, tau0, total, x; correlation: alternative (two-sided|less|greater), confidence, method (pearson|spearman|kendall), x, y.",
+    "description": "Statistical inference (D128). Put the inputs in params; data are lists of numbers. hypothesis_test: kind z_mean, t_one_sample, t_two_sample, t_paired, proportion, two_proportions, variance, two_variances, mann_whitney or wilcoxon; data x, y or summaries mean, sd, n (mean1, sd1, n1, ...); mu0, sigma, delta0, p0, sigma0, equal_var, alternative two-sided, less or greater, alpha. confidence_interval: kind mean, proportion (method wilson, wald, clopper_pearson), variance, mean_difference; confidence. regression: x (list or rows of predictors), y, x0, intercept, confidence. anova: groups, tukey, alpha. chi_square: table (independence, yates) or observed with expected or probabilities. sample_size: kind mean, proportion (margin, population), two_means (sigma, delta), two_proportions (p1, p2); power, alpha, alternative. bayes_conjugate: kind beta_binomial, normal_known_variance, gamma_poisson, diagnostic_test (sensitivity, specificity, prevalence). correlation: x, y, method pearson, spearman or kendall. markov_chain: P (rows add up to 1), states, start, steps, target: long run, distribution, mean time. interpolate: x, y, at, method pchip, linear, cubic_spline, akima or polynomial, derivative. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: hypothesis_test: alpha, alternative (two-sided|less|greater), delta0, equal_var, kind (z_mean|t_one_sample|t_two_sample|t_paired|proportion|two_proportions|variance|two_variances|mann_whitney|wilcoxon), mean, mean1, mean2, mu0, n, n1, n2, p0, sd, sd1, sd2, sigma, sigma0, successes, successes1, successes2, x, y; confidence_interval: confidence, equal_var, kind (mean|proportion|variance|mean_difference), mean, mean1, mean2, method (wilson|wald|clopper_pearson), n, n1, n2, sd, sd1, sd2, sigma, successes, x, y; regression: confidence, intercept, x, x0, y; anova: alpha, groups, tukey; chi_square: alpha, expected, observed, probabilities, table, yates; sample_size: alpha, alternative (two-sided|one-sided), confidence, delta, kind (mean|proportion|two_means|two_proportions), margin, p, p1, p2, population, power, sigma; bayes_conjugate: a, b, counts, credible, exposure, kind (beta_binomial|normal_known_variance|gamma_poisson|diagnostic_test), mean, mu0, n, prevalence, sensitivity, sigma, specificity, successes, tau0, total, x; correlation: alternative (two-sided|less|greater), confidence, method (pearson|spearman|kendall), x, y; markov_chain: P, start, states, steps, target; interpolate: at, derivative (yes|no), method (linear|pchip|cubic_spline|akima|polynomial), x, y.",
     "parameters": {
       "type": "object",
       "properties": {
@@ -1671,7 +1690,9 @@
             "chi_square",
             "sample_size",
             "bayes_conjugate",
-            "correlation"
+            "correlation",
+            "markov_chain",
+            "interpolate"
           ]
         },
         "params": {
@@ -1687,7 +1708,7 @@
   },
   {
     "name": "optimization",
-    "description": "Optimization and operations research (D129). Put the inputs in params. transportation: supply, demand, cost (rows x columns), maximize. assignment: cost matrix, maximize. Graphs: edges [[from, to, weight or capacity]], nodes are numbers or names. shortest_path: edges, source, target, directed (default true; negative weights by Bellman-Ford). max_flow: edges, source, sink (min cut too). min_spanning_tree: edges, maximize. knapsack: values, weights (integers), capacity, kind zero_one, bounded (counts) or unbounded. quadratic_program: Q, c, A_eq, b_eq, A_ub, b_ub (convex, KKT multipliers). critical_path: activities [{name, duration or optimistic, most_likely, pessimistic, after}]. General LP and MILP: math_numeric linprog. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: transportation: cost, demand, maximize, supply; assignment: cost, maximize; shortest_path: directed, edges, source, target; max_flow: edges, sink, source; min_spanning_tree: edges, maximize; knapsack: capacity, counts, kind (zero_one|bounded|unbounded), values, weights; quadratic_program: A_eq, A_ub, Q, b_eq, b_ub, c; critical_path: activities.",
+    "description": "Optimization and operations research (D129). Put the inputs in params. transportation: supply, demand, cost (rows x columns), maximize. assignment: cost matrix, maximize. Graphs: edges [[from, to, weight or capacity]], nodes are numbers or names. shortest_path: edges, source, target, directed (default true; negative weights by Bellman-Ford). max_flow: edges, source, sink (min cut too). min_spanning_tree: edges, maximize. knapsack: values, weights (integers), capacity, kind zero_one, bounded (counts) or unbounded. quadratic_program: Q, c, A_eq, b_eq, A_ub, b_ub (convex, KKT multipliers). critical_path: activities [{name, duration or optimistic, most_likely, pessimistic, after}]. General LP and MILP: math_numeric linprog. game_matrix: payoff of the row player, payoff_column when the game is not zero-sum, rows, columns: equilibria and mixed strategies. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: transportation: cost, demand, maximize, supply; assignment: cost, maximize; shortest_path: directed, edges, source, target; max_flow: edges, sink, source; min_spanning_tree: edges, maximize; knapsack: capacity, counts, kind (zero_one|bounded|unbounded), values, weights; quadratic_program: A_eq, A_ub, Q, b_eq, b_ub, c; critical_path: activities; game_matrix: columns, payoff, payoff_column, rows.",
     "parameters": {
       "type": "object",
       "properties": {
@@ -1701,7 +1722,8 @@
             "min_spanning_tree",
             "knapsack",
             "quadratic_program",
-            "critical_path"
+            "critical_path",
+            "game_matrix"
           ]
         },
         "params": {
@@ -1717,7 +1739,7 @@
   },
   {
     "name": "finance",
-    "description": "Finance and valuation (D130). Put the inputs in params; money in any currency, rates as decimals per year (0.05 = 5 %). loan_schedule: principal, rate, years, periods_per_year (12), method french, italian or bullet, fees (APR). bond: face, coupon_rate, years, frequency (2), yield_rate or price (duration, convexity). cost_of_capital: rf, beta or beta_unlevered, market_return or market_premium, equity, debt, cost_of_debt, tax_rate. black_scholes: spot, strike, time (years), rate, dividend_yield, kind call or put, volatility or price (implied volatility). depreciation: cost, salvage, life, method straight_line, declining_balance (factor) or sum_of_years. break_even: fixed_costs, price, variable_cost, target_profit, expected_units. investment_appraisal: cash_flows from period 0, rate, reinvestment_rate. rates_annuities: mode convert, real_rate, annuity or perpetuity. One-line pmt, npv, irr: math_eval. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: loan_schedule: fees, method (french|italian|bullet), periods_per_year, principal, rate, years; bond: coupon_rate, face, frequency, price, years, yield_rate; cost_of_capital: beta, beta_unlevered, cost_of_debt, debt, equity, market_premium, market_return, rf, tax_rate; black_scholes: dividend_yield, kind (call|put), price, rate, spot, strike, time, volatility; depreciation: cost, factor, life, method (straight_line|declining_balance|sum_of_years), salvage; break_even: expected_units, fixed_costs, price, target_profit, variable_cost; investment_appraisal: cash_flows, rate, reinvestment_rate; rates_annuities: due, growth, inflation, mode (convert|real_rate|annuity|perpetuity), payment, periods, periods_per_year, rate, to (effective|nominal).",
+    "description": "Finance and valuation (D130). Put the inputs in params; money in any currency, rates as decimals per year (0.05 = 5 %). loan_schedule: principal, rate, years, periods_per_year (12), method french, italian or bullet, fees (APR). bond: face, coupon_rate, years, frequency (2), yield_rate or price (duration, convexity). cost_of_capital: rf, beta or beta_unlevered, market_return or market_premium, equity, debt, cost_of_debt, tax_rate. black_scholes: spot, strike, time (years), rate, dividend_yield, kind call or put, volatility or price (implied volatility). depreciation: cost, salvage, life, method straight_line, declining_balance (factor) or sum_of_years. break_even: fixed_costs, price, variable_cost, target_profit, expected_units. investment_appraisal: cash_flows from period 0, rate, reinvestment_rate. rates_annuities: mode convert, real_rate, annuity or perpetuity. One-line pmt, npv, irr: math_eval. portfolio_risk: weights or optimise least_risk or best_ratio, returns, volatilities, correlations or history, value, confidence, days: risk, value at risk. scenario_simulation: start, mean_return, volatility, years, contribution or withdrawal, target, inflation, seed: range of results. property_return: price, purchase_costs, works, yearly_rent, vacancy, yearly_costs, tax_rate, loan, loan_rate, loan_years, years, growth, income; comparables [[price, m2, factor], ...]. company_value: cash_flows, wacc, terminal_growth or exit_multiple with last_ebitda, net_debt, shares; or receipts, payments, cash_start. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: loan_schedule: fees, method (french|italian|bullet), periods_per_year, principal, rate, years; bond: coupon_rate, face, frequency, price, years, yield_rate; cost_of_capital: beta, beta_unlevered, cost_of_debt, debt, equity, market_premium, market_return, rf, tax_rate; black_scholes: dividend_yield, kind (call|put), price, rate, spot, strike, time, volatility; depreciation: cost, factor, life, method (straight_line|declining_balance|sum_of_years), salvage; break_even: expected_units, fixed_costs, price, target_profit, variable_cost; investment_appraisal: cash_flows, rate, reinvestment_rate; rates_annuities: due, growth, inflation, mode (convert|real_rate|annuity|perpetuity), payment, periods, periods_per_year, rate, to (effective|nominal); portfolio_risk: confidence, correlations, days, history, optimise (none|least_risk|best_ratio), returns, risk_free, value, volatilities, weights; scenario_simulation: contribution, inflation, mean_return, paths, seed, start, target, volatility, withdrawal, years; property_return: comparables, growth, income, loan, loan_rate, loan_years, price, purchase_costs, sale_costs, tax_rate, vacancy, works, yearly_costs, yearly_rent, years; company_value: cash_flows, cash_start, exit_multiple, last_ebitda, months, net_debt, payments, receipts, shares, terminal_growth, wacc.",
     "parameters": {
       "type": "object",
       "properties": {
@@ -1731,7 +1753,11 @@
             "depreciation",
             "break_even",
             "investment_appraisal",
-            "rates_annuities"
+            "rates_annuities",
+            "portfolio_risk",
+            "scenario_simulation",
+            "property_return",
+            "company_value"
           ]
         },
         "params": {
@@ -1747,7 +1773,7 @@
   },
   {
     "name": "vehicle_energy",
-    "description": "Vehicles, batteries and renewable energy (D131). Put the inputs in params, SI or [value, \"unit\"]. road_load: mass, cd, frontal_area, crr, grade (rise/run), speed, acceleration, rotational_mass_factor, or power (top speed). ev_range: battery_energy, usable_fraction, mass, cd, frontal_area, speed, drivetrain_efficiency, auxiliary_power, or consumption (J/m). battery_pack: cell_voltage, cell_capacity (Ah), series, parallel, cell_mass, cell_resistance, c_rate or current, peukert. solar_pv: mode sun_position (latitude, day_of_year, solar_time), module (p_stc, gamma, noct, irradiance, ambient), daily_energy. wind_turbine: diameter, wind_speed, cp (<= 16/27), rpm, weibull_k and weibull_c, altitude. gear_motor: stall_torque, no_load_speed, ratio, efficiency, load_torque, or motor_inertia and load_inertia. energy_storage: kind flywheel, pumped_hydro, capacitor, compressed_air. charging: energy, power, efficiency, soc_start, soc_end, price per kWh. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: road_load: acceleration, air_density, cd, crr, efficiency, frontal_area, grade, mass, power, rotational_mass_factor, speed; ev_range: air_density, auxiliary_power, battery_energy, cd, consumption, crr, drivetrain_efficiency, frontal_area, grade, mass, speed, usable_fraction; battery_pack: c_rate, cell_capacity, cell_mass, cell_resistance, cell_voltage, current, parallel, peukert, rated_hours, series; solar_pv: ambient, area, day_of_year, gamma, irradiance, latitude, mode (sun_position|module|daily_energy), noct, p_stc, peak_sun_hours, performance_ratio, solar_time; wind_turbine: air_density, altitude, cp, diameter, rpm, temperature, weibull_c, weibull_k, wind_speed; gear_motor: efficiency, load_inertia, load_torque, motor_inertia, no_load_speed, ratio, stall_torque; energy_storage: capacitance, density, efficiency, head, inertia, kind (flywheel|pumped_hydro|capacitor|compressed_air), mass, pressure, pressure_min, radius, shape (disc|ring), speed_max, speed_min, voltage_max, voltage_min, volume; charging: efficiency, energy, power, price, soc_end, soc_start.",
+    "description": "Vehicles, batteries and renewable energy (D131). Put the inputs in params, SI or [value, \"unit\"]. road_load: mass, cd, frontal_area, crr, grade (rise/run), speed, acceleration, rotational_mass_factor, or power (top speed). ev_range: battery_energy, usable_fraction, mass, cd, frontal_area, speed, drivetrain_efficiency, auxiliary_power, or consumption (J/m). battery_pack: cell_voltage, cell_capacity (Ah), series, parallel, cell_mass, cell_resistance, c_rate or current, peukert. solar_pv: mode sun_position (latitude, day_of_year, solar_time), module (p_stc, gamma, noct, irradiance, ambient), daily_energy. wind_turbine: diameter, wind_speed, cp (<= 16/27), rpm, weibull_k and weibull_c, altitude. gear_motor: stall_torque, no_load_speed, ratio, efficiency, load_torque, or motor_inertia and load_inertia. energy_storage: kind flywheel, pumped_hydro, capacitor, compressed_air. charging: energy, power, efficiency, soc_start, soc_end, price per kWh. drive_cycle: speeds (m/s) every step s, mass, cd, frontal_area, crr, efficiency, regeneration, auxiliary_power, battery_energy: consumption and range. vehicle_braking: speed, mu, wheelbase, cg_height, front_share, brake_front_share, mass, disc_mass, reaction_time, grade. vehicle_cornering: radius, mu, speed, track, cg_height, bank_deg, wheelbase, stiffness_front, stiffness_rear, mass. motor_constants: Kv (rpm/V) or Kt, R, V, I0, I or n, turns and new_turns: brushless motor, efficiency, rewinding. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: road_load: acceleration, air_density, cd, crr, efficiency, frontal_area, grade, mass, power, rotational_mass_factor, speed; ev_range: air_density, auxiliary_power, battery_energy, cd, consumption, crr, drivetrain_efficiency, frontal_area, grade, mass, speed, usable_fraction; battery_pack: c_rate, cell_capacity, cell_mass, cell_resistance, cell_voltage, current, parallel, peukert, rated_hours, series; solar_pv: ambient, area, day_of_year, gamma, irradiance, latitude, mode (sun_position|module|daily_energy), noct, p_stc, peak_sun_hours, performance_ratio, solar_time; wind_turbine: air_density, altitude, cp, diameter, rpm, temperature, weibull_c, weibull_k, wind_speed; gear_motor: efficiency, load_inertia, load_torque, motor_inertia, no_load_speed, ratio, stall_torque; energy_storage: capacitance, density, efficiency, head, inertia, kind (flywheel|pumped_hydro|capacitor|compressed_air), mass, pressure, pressure_min, radius, shape (disc|ring), speed_max, speed_min, voltage_max, voltage_min, volume; charging: efficiency, energy, power, price, soc_end, soc_start; drive_cycle: air_density, auxiliary_power, battery_energy, cd, crr, efficiency, frontal_area, fuel_lhv, grade, mass, regeneration, rotational_mass_factor, speeds, step; vehicle_braking: brake_front_share, cg_height, cp, deceleration, disc_mass, discs, front_share, grade, mass, mu, reaction_time, speed, wheelbase; vehicle_cornering: bank_deg, cg_height, front_share, lean, mass, mu, radius, speed, stiffness_front, stiffness_rear, track, wheelbase; motor_constants: I, I0, I_max, Kt, Kv, R, V, n, new_Kv, new_turns, turns.",
     "parameters": {
       "type": "object",
       "properties": {
@@ -1761,7 +1787,11 @@
             "wind_turbine",
             "gear_motor",
             "energy_storage",
-            "charging"
+            "charging",
+            "drive_cycle",
+            "vehicle_braking",
+            "vehicle_cornering",
+            "motor_constants"
           ]
         },
         "params": {
@@ -1777,7 +1807,7 @@
   },
   {
     "name": "information_codes",
-    "description": "Information theory, codes and radio links (D132). Put the inputs in params. entropy: probabilities (or counts), q (KL divergence), joint (mutual information), or text. huffman: probabilities with symbols, or text. hamming_code: data (bits \"1011\") to encode, or received with data_bits to decode; extended for SECDED. crc: preset (crc-8, crc-16/modbus, crc-16/ibm-3740, crc-32, crc-32c ...) or width, poly, init, refin, refout, xorout; data as text or hex. checksum: method luhn, isbn13, isbn10 (number as a string), internet, adler32, fletcher16, xor8, sum8 (text or hex). channel_capacity: kind awgn (bandwidth, snr_db, bit_rate), bsc, erasure. link_budget: frequency, distance, tx_power_dbm, gains in dBi, losses_db, bandwidth, noise_figure_db, sensitivity_dbm or required_snr_db. modulation_ber: modulation bpsk, qpsk, psk, qam, fsk_coherent, fsk_noncoherent, order, ebn0_db or target_ber. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: entropy: joint, probabilities, q, text; huffman: probabilities, symbols, text; hamming_code: data, data_bits, extended, received; crc: hex, init, poly, preset (crc-8|crc-8/maxim|crc-16/arc|crc-16/modbus|crc-16/ibm-3740|crc-16/xmodem|crc-16/kermit|crc-32|crc-32c|crc-32/mpeg-2), refin, refout, text, width, xorout; checksum: hex, method (luhn|isbn13|isbn10|internet|adler32|fletcher16|xor8|sum8), number, text; channel_capacity: bandwidth, bit_rate, erasure_probability, error_probability, kind (awgn|bsc|erasure), snr, snr_db; link_budget: bandwidth, distance, frequency, losses_db, noise_figure_db, required_snr_db, rx_gain_dbi, sensitivity_dbm, temperature, tx_gain_dbi, tx_power_dbm; modulation_ber: ebn0_db, modulation (bpsk|qpsk|psk|qam|fsk_coherent|fsk_noncoherent), order, target_ber.",
+    "description": "Information theory, codes and radio links (D132). Put the inputs in params. entropy: probabilities (or counts), q (KL divergence), joint (mutual information), or text. huffman: probabilities with symbols, or text. hamming_code: data (bits \"1011\") to encode, or received with data_bits to decode; extended for SECDED. crc: preset (crc-8, crc-16/modbus, crc-16/ibm-3740, crc-32, crc-32c ...) or width, poly, init, refin, refout, xorout; data as text or hex. checksum: method luhn, isbn13, isbn10 (number as a string), internet, adler32, fletcher16, xor8, sum8 (text or hex). channel_capacity: kind awgn (bandwidth, snr_db, bit_rate), bsc, erasure. link_budget: frequency, distance, tx_power_dbm, gains in dBi, losses_db, bandwidth, noise_figure_db, sensitivity_dbm or required_snr_db. modulation_ber: modulation bpsk, qpsk, psk, qam, fsk_coherent, fsk_noncoherent, order, ebn0_db or target_ber. raid_storage: level 0, 1, 5, 6, 10, 50, 60, z1, z2, z3, disks, disk_size, disk_iops, read_share, afr, rebuild_rate: space, speed, risk. ip_subnet: network \"192.0.2.0/24\", split, hosts [100, 50, 10], address. network_delay: bandwidth, distance or rtt, size, window, loss: delay, throughput, transfer time. boolean_logic: expression \"A AND (B OR NOT C)\", or variables with minterms and dont_care; equals: truth table, simplest form, equivalence. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: entropy: joint, probabilities, q, text; huffman: probabilities, symbols, text; hamming_code: data, data_bits, extended, received; crc: hex, init, poly, preset (crc-8|crc-8/maxim|crc-16/arc|crc-16/modbus|crc-16/ibm-3740|crc-16/xmodem|crc-16/kermit|crc-32|crc-32c|crc-32/mpeg-2), refin, refout, text, width, xorout; checksum: hex, method (luhn|isbn13|isbn10|internet|adler32|fletcher16|xor8|sum8), number, text; channel_capacity: bandwidth, bit_rate, erasure_probability, error_probability, kind (awgn|bsc|erasure), snr, snr_db; link_budget: bandwidth, distance, frequency, losses_db, noise_figure_db, required_snr_db, rx_gain_dbi, sensitivity_dbm, temperature, tx_gain_dbi, tx_power_dbm; modulation_ber: ebn0_db, modulation (bpsk|qpsk|psk|qam|fsk_coherent|fsk_noncoherent), order, target_ber; raid_storage: afr, disk_iops, disk_rate, disk_size, disks, groups, level (0|1|5|6|10|50|60|z1|z2|z3), read_share, rebuild_rate, ure_bits; ip_subnet: address, hosts, network, split; network_delay: bandwidth, distance, hops, loss, medium_speed, mss, overhead, processing, rtt, size, window; boolean_logic: dont_care, equals, expression, minterms, variables.",
     "parameters": {
       "type": "object",
       "properties": {
@@ -1791,7 +1821,11 @@
             "checksum",
             "channel_capacity",
             "link_budget",
-            "modulation_ber"
+            "modulation_ber",
+            "raid_storage",
+            "ip_subnet",
+            "network_delay",
+            "boolean_logic"
           ]
         },
         "params": {
@@ -1867,7 +1901,7 @@
   },
   {
     "name": "electrical_installations",
-    "description": "Low-voltage electrical installations, IEC 60364 and IEC 60909 (D135). Put the inputs in params, SI or [value, \"unit\"]; sections in mm^2. voltage_drop: system three_phase or single_phase, voltage, current, length, section, material, cos_phi, limit_percent (smallest section). short_circuit: voltage, network_power, transformer_power, transformer_uk (%), transformer_losses, length, section, pe_section, fault_time, insulation. power_factor_correction: power, cos_phi, target_cos_phi, voltage, frequency, connection delta, star or single_phase, short_circuit_power. overload_protection: design_current, rated_current, tabulated_iz (from the ampacity table, not included), ambient, insulation, grouping_factor. earth_electrode: electrode rod, hemisphere or plate, resistivity (ohm m), length, diameter, count, spacing, rcd_current. disconnection_tn: voltage, rated_current, curve B, C or D, length, section, pe_section, source_impedance. cable_losses: current, length, section, temperature, hours, price. lighting_lumen: illuminance, room_length, room_width, mounting_height, lumens_per_luminaire, utilisation_factor, maintenance_factor. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: voltage_drop: cos_phi, current, length, limit_percent, material (copper|aluminium), reactance_per_m, section, system (three_phase|single_phase), voltage; short_circuit: c_factor, fault_time, insulation (pvc|xlpe), length, material (copper|aluminium), network_power, pe_section, reactance_per_m, section, transformer_losses, transformer_power, transformer_uk, voltage; power_factor_correction: connection (delta|star|single_phase), cos_phi, frequency, power, short_circuit_power, target_cos_phi, voltage; overload_protection: ambient, design_current, grouping_factor, i2_ratio, insulation (pvc|xlpe), other_factor, rated_current, reference_ambient, tabulated_iz; earth_electrode: area, count, diameter, electrode (rod|hemisphere|plate), length, radius, rcd_current, resistivity, spacing, touch_limit; disconnection_tn: c_factor, curve (B|C|D), length, material (copper|aluminium), pe_section, rated_current, section, source_impedance, voltage; cable_losses: current, hours, length, material (copper|aluminium), price, section, system (three_phase|single_phase|dc), temperature; lighting_lumen: illuminance, lumens_per_luminaire, luminaire_power, maintenance_factor, mounting_height, room_length, room_width, utilisation_factor.",
+    "description": "Low-voltage electrical installations, IEC 60364 and IEC 60909 (D135). Put the inputs in params, SI or [value, \"unit\"]; sections in mm^2. voltage_drop: system three_phase or single_phase, voltage, current, length, section, material, cos_phi, limit_percent (smallest section). short_circuit: voltage, network_power, transformer_power, transformer_uk (%), transformer_losses, length, section, pe_section, fault_time, insulation. power_factor_correction: power, cos_phi, target_cos_phi, voltage, frequency, connection delta, star or single_phase, short_circuit_power. overload_protection: design_current, rated_current, tabulated_iz (from the ampacity table, not included), ambient, insulation, grouping_factor. earth_electrode: electrode rod, hemisphere or plate, resistivity (ohm m), length, diameter, count, spacing, rcd_current. disconnection_tn: voltage, rated_current, curve B, C or D, length, section, pe_section, source_impedance. cable_losses: current, length, section, temperature, hours, price. lighting_lumen: illuminance, room_length, room_width, mounting_height, lumens_per_luminaire, utilisation_factor, maintenance_factor. pv_string: Voc, Vmp, Isc, beta_voc, T_min, T_max, V_max, V_mppt_min, V_mppt_max, power, module_power: modules in series. motor_starting: power, voltage, current_ratio, method direct, star_delta, autotransformer or soft_starter, source_impedance, inertia. lightning_risk: length, width, height, ground_flash_density, location_factor, tolerable_frequency. demand_current: loads [{name, power, number, cos_phi, use, efficiency}], voltage, phases, diversity: current and breaker. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: voltage_drop: cos_phi, current, length, limit_percent, material (copper|aluminium), reactance_per_m, section, system (three_phase|single_phase), voltage; short_circuit: c_factor, fault_time, insulation (pvc|xlpe), length, material (copper|aluminium), network_power, pe_section, reactance_per_m, section, transformer_losses, transformer_power, transformer_uk, voltage; power_factor_correction: connection (delta|star|single_phase), cos_phi, frequency, power, short_circuit_power, target_cos_phi, voltage; overload_protection: ambient, design_current, grouping_factor, i2_ratio, insulation (pvc|xlpe), other_factor, rated_current, reference_ambient, tabulated_iz; earth_electrode: area, count, diameter, electrode (rod|hemisphere|plate), length, radius, rcd_current, resistivity, spacing, touch_limit; disconnection_tn: c_factor, curve (B|C|D), length, material (copper|aluminium), pe_section, rated_current, section, source_impedance, voltage; cable_losses: current, hours, length, material (copper|aluminium), price, section, system (three_phase|single_phase|dc), temperature; lighting_lumen: illuminance, lumens_per_luminaire, luminaire_power, maintenance_factor, mounting_height, room_length, room_width, utilisation_factor; pv_string: I_max, Isc, T_max, T_min, V_max, V_mppt_max, V_mppt_min, Vmp, Voc, beta_vmp, beta_voc, inverter_power, module_power, power; motor_starting: cos_phi, current_ratio, efficiency, inertia, load_torque_ratio, method (direct|star_delta|autotransformer|soft_starter), n, power, source_impedance, starting_cos_phi, tap, torque_ratio, voltage; lightning_risk: ground_flash_density, height, length, location_factor, tolerable_frequency, width; demand_current: breakers, diversity, growth, loads, phases, voltage.",
     "parameters": {
       "type": "object",
       "properties": {
@@ -1881,7 +1915,11 @@
             "earth_electrode",
             "disconnection_tn",
             "cable_losses",
-            "lighting_lumen"
+            "lighting_lumen",
+            "pv_string",
+            "motor_starting",
+            "lightning_risk",
+            "demand_current"
           ]
         },
         "params": {
@@ -2326,6 +2364,345 @@
             "process_capability",
             "tolerance_stack",
             "fit_limits"
+          ]
+        },
+        "params": {
+          "type": "object",
+          "description": "Inputs of the operation: a number in the SI unit, or [value, \"unit\"]. The keys of every operation are in the tool description."
+        }
+      },
+      "required": [
+        "operation",
+        "params"
+      ]
+    }
+  },
+  {
+    "name": "projects",
+    "description": "Guided design projects and chains of calculations. For a design (an engine, a footing, a pump, a circuit) start here: project_list, then project_guide to know what to ask, then project_run. project_list: the projects, by profession or by English words in search. project_guide: id: the inputs to ask the user, the steps and why, what is not computed. project_run: id and values {input: value}: runs every step; use_examples yes only for a demonstration. chain_run: steps [{\"name\": \"pipe\", \"operation\": \"fluid_pipe\", \"params\": {...}}, {\"name\": \"pump\", \"operation\": \"pump_system\", \"params\": {\"mode\": \"power\", \"H\": \"$pipe.h_friction\", ...}}]; \"$name.field\" is a result of an earlier step; tool for a step outside eng_calc, such as math_eval with expr and variables. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: project_list: profession, search; project_guide: id; project_run: id, use_examples (no|yes), values; chain_run: steps.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "project_list",
+            "project_guide",
+            "project_run",
+            "chain_run"
+          ]
+        },
+        "params": {
+          "type": "object",
+          "description": "Inputs of the operation: a number in the SI unit, or [value, \"unit\"]. The keys of every operation are in the tool description."
+        }
+      },
+      "required": [
+        "operation",
+        "params"
+      ]
+    }
+  },
+  {
+    "name": "design_common",
+    "description": "Calculations shared by the projects of many trades (D155). operating_point: where curve_1 and curve_2 meet (pump and pipes, motor and load): points [[x, y], ...] or coefficients [a0, a1, a2]; x_min, x_max. duty_cycle: segments [[value, time], ...]: mean, rms, equivalent of order exponent (3), peak; capacity (Ah with currents in A) gives the hours, life_target the capacity needed. load_combinations: permanent and variable [{value, psi0, psi1, psi2}]: ultimate, characteristic, frequent, quasi-permanent; gamma_g 1.35, gamma_q 1.5. part_cost: cost and price of a part: cycle_time, setup_time, lot, machine_rate and operator_rate per hour, material_mass, material_price, scrap_rate, margin. thermal_rise: heating of a motor or an oil bath: power lost, resistance (K/W), capacity (J/K), time, ambient (C), on_time and off_time, limit (C). stiffness_chain: stiffnesses {name: N/m} in series, springs_parallel; force, mass: which part gives way. motor_selection: segments [{time, speed_start, speed_end (rad/s), torque}] at the load, load_inertia, motor_inertia, ratio, efficiency; rated_torque, peak_torque, max_speed to check. cost_estimate: items [[description, quantity, unit price], ...], contingency, overhead and vat as shares. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: operating_point: curve_1, curve_2, x_max, x_min; duty_cycle: capacity, exponent, life_target, segments, usable_fraction; load_combinations: accidental, gamma_g, gamma_g_favourable, gamma_q, permanent, variable; part_cost: cycle_time, extra_cost, lot, machine_rate, margin, material_mass, material_price, operator_rate, operator_share, scrap_rate, setup_time, tool_cost; thermal_rise: ambient, capacity, limit, off_time, on_time, power, resistance, time; stiffness_chain: force, mass, springs_parallel, stiffnesses; motor_selection: efficiency, load_inertia, max_speed, motor_inertia, peak_torque, rated_torque, ratio, segments; cost_estimate: contingency, items, overhead, vat.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "operating_point",
+            "duty_cycle",
+            "load_combinations",
+            "part_cost",
+            "thermal_rise",
+            "stiffness_chain",
+            "motor_selection",
+            "cost_estimate"
+          ]
+        },
+        "params": {
+          "type": "object",
+          "description": "Inputs of the operation: a number in the SI unit, or [value, \"unit\"]. The keys of every operation are in the tool description."
+        }
+      },
+      "required": [
+        "operation",
+        "params"
+      ]
+    }
+  },
+  {
+    "name": "bearings_drives",
+    "description": "Bearings, bushings, shafts and drives (D156). shaft_reactions: support_a, support_b, forces [{x, y, z, moment_y, moment_z}]: load on each bearing and largest bending moment. critical_speed: d, L, masses [[kg, position]], n: whirling speed of a shaft on two bearings. bushing_wear: F, d, L, n or swing_deg with cycles_per_second; wear_rate in mm3/(N m), wear_allowed: life in hours; p_limit, v_limit, pv_limit (MPa m/s). bearing_spectrum: segments [[load, speed, share of the time], ...], type ball or roller, C, C0, life_required: equivalent load, life, static safety. linear_motion: kind screw (F, lead, C, n, root_diameter, free_length, support) or guide (C, F, type, speed): life in km, torque, buckling, critical speed. chain_drive: pitch, z1, z2, n1, P, center, breaking_load: links, speed, pull, safety. worm_gear: m, z1, z2, d1, mu, T1 or P with n1: ratio, efficiency, self-locking, forces, heat. bevel_gear: m, z1, z2, shaft_angle_deg, b, T1: cone angles and forces. gear_contact: m, z1, z2, b, T1, sigma_allow: contact stress of the teeth (pitting). key_joint: kind key (d, T, b, h, l) or spline (teeth, contact_height): pressure, shear, length needed. brake_clutch: kind disc (r_o, r_i, faces, theory), band (wrap_deg, r) or block (r); mu, F or torque_needed; inertia and omega: stop time and heat. rope_drum: load, parts (falls of rope), rope_diameter, drum_diameter, breaking_load, speed, rope_length with drum_length. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: shaft_reactions: forces, support_a, support_b; critical_speed: E, L, d, d_i, masses, n, rho; bushing_wear: F, L, cycles_per_second, d, life_required, mu, n, p_limit, pv_limit, swing_deg, v_limit, wear_allowed, wear_rate; bearing_spectrum: C, C0, a1, life_required, segments, static_load, type (ball|roller); linear_motion: C, E, F, efficiency, free_length, kind (screw|guide), lead, n, rho, root_diameter, speed, support (fixed_free|supported_supported|fixed_supported|fixed_fixed), type (ball|roller); chain_drive: P, breaking_load, center, n1, pitch, service_factor, z1, z2; worm_gear: P, T1, alpha_deg, d1, m, mu, n1, z1, z2; bevel_gear: P, T1, alpha_deg, b, m, n1, shaft_angle_deg, z1, z2; gear_contact: E1, E2, T1, alpha_deg, b, load_factor, m, nu1, nu2, sigma_allow, z1, z2; key_joint: T, b, contact_height, d, h, kind (key|spline), l, load_share, p_allow, tau_allow, teeth; brake_clutch: F, cp, faces, heated_mass, inertia, kind (disc|band|block), load_torque, mu, omega, r, r_i, r_o, theory (uniform_wear|uniform_pressure), torque_needed, wrap_deg; rope_drum: breaking_load, drum_diameter, drum_length, load, parts, rope_diameter, rope_length, sheave_efficiency, speed.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "shaft_reactions",
+            "critical_speed",
+            "bushing_wear",
+            "bearing_spectrum",
+            "linear_motion",
+            "chain_drive",
+            "worm_gear",
+            "bevel_gear",
+            "gear_contact",
+            "key_joint",
+            "brake_clutch",
+            "rope_drum"
+          ]
+        },
+        "params": {
+          "type": "object",
+          "description": "Inputs of the operation: a number in the SI unit, or [value, \"unit\"]. The keys of every operation are in the tool description."
+        }
+      },
+      "required": [
+        "operation",
+        "params"
+      ]
+    }
+  },
+  {
+    "name": "constructions",
+    "description": "Constructions (D157), a calculation aid and not a code check. column_resistance: A, I, L, end or K, fy, curve a0, a, b, c or d, gamma_M1, N: resistance of a real column or scaffold post. snow_wind_load: mode snow (q_ground, roof_deg) or wind (v_ref, terrain I to V, z, cp, area). footing_pressure: B, L, N, M_B, M_L: pressure under a footing, lift, effective area. bearing_capacity: B, L, depth, gamma (N/m3), phi_deg with c or c_u, H and N, gamma_R: limit pressure of the soil (EN 1997-1 annex D). soil_settlement: q, B with E_s, or L with layers [[thickness, oedometric modulus], ...]. earth_pressure: H, gamma (N/m3), phi_deg, delta_deg, backfill_deg, wall_deg, c, q, water_depth with gamma_sat, state active, at_rest or passive. retaining_wall: weights [[N/m, distance from the toe], ...], thrust, thrust_arm, B, mu: overturning, sliding, pressure. concrete_section: b, h, d, f_ck, f_yk, A_s, A_s2, M, V: bending resistance, steel needed, shear without stirrups. timber_beam: b, h, L, q or F, f_mk, f_vk, k_mod, E, q_service, k_def: bending, shear, deflection. stairs_ramp: height with rise and going (stairs) or run, max_slope (ramp). facade_anchors: wind_pressure, anchor_capacity, spacing_x and spacing_y, area: anchors of a scaffold or a facade. slope_stability: slope_deg, phi_deg, c, gamma, z, water_ratio: long uniform slope. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: column_resistance: A, E, I, K, L, N, curve (a0|a|b|c|d), end (pinned_pinned|fixed_free|fixed_pinned|fixed_fixed), fy, gamma_M1; snow_wind_load: air_density, area, cd, cp, exposure, k_r, mode (snow|wind), q_ground, roof_deg, terrain (I|II|III|IV|V), thermal, topography, v_ref, z, z_0, z_min; footing_pressure: B, L, M_B, M_L, N, q_allow; bearing_capacity: B, H, L, N, c, c_u, depth, gamma, gamma_R, gamma_deep, phi_deg, q; soil_settlement: B, E_s, L, layers, nu, q, shape_factor, step; earth_pressure: H, backfill_deg, c, delta_deg, gamma, gamma_sat, phi_deg, q, state (active|at_rest|passive), wall_deg, water_depth; retaining_wall: B, mu, passive, q_allow, thrust, thrust_arm, vertical_arm, vertical_thrust, weights; concrete_section: A_s, A_s2, M, N, V, alpha_cc, b, d, d_2, f_ck, f_yk, gamma_c, gamma_s, h; timber_beam: E, F, L, b, f_mk, f_vk, gamma_M, h, k_cr, k_crit, k_def, k_mod, q, q_service; stairs_ramp: going, height, max_slope, rise, run; facade_anchors: anchor_capacity, area, height, safety, spacing_x, spacing_y, width, wind_pressure; slope_stability: c, gamma, phi_deg, slope_deg, water_ratio, z.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "column_resistance",
+            "snow_wind_load",
+            "footing_pressure",
+            "bearing_capacity",
+            "soil_settlement",
+            "earth_pressure",
+            "retaining_wall",
+            "concrete_section",
+            "timber_beam",
+            "stairs_ramp",
+            "facade_anchors",
+            "slope_stability"
+          ]
+        },
+        "params": {
+          "type": "object",
+          "description": "Inputs of the operation: a number in the SI unit, or [value, \"unit\"]. The keys of every operation are in the tool description."
+        }
+      },
+      "required": [
+        "operation",
+        "params"
+      ]
+    }
+  },
+  {
+    "name": "surveying",
+    "description": "Surveying and maps (D158). Points are [latitude, longitude] in decimal degrees, north and east positive. geodesic: from, to or waypoints; speed: shortest distance, course, constant-course distance. map_projection: point to UTM, or zone, easting, northing, hemisphere back. traverse: legs [[length, azimuth from north], ...], start, end, angle_unit deg or gon: misclosure, adjusted points, area. earthwork: sections [[distance, cut area, fill area], ...] or grid of heights with cell_x, cell_y, level; swell, truck_volume. weighted_area: rooms [[name, area, weight], ...], price_per_area: commercial area of a property. standard_atmosphere: altitude or pressure, sea_level_pressure, temperature: pressure, density, height. tide_height: mean_level, constituents [[amplitude, period, phase deg], ...], time, hours, chart_depth with depth_needed. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: geodesic: from, speed, to, waypoints; map_projection: easting, hemisphere (north|south), northing, point, zone; traverse: angle_unit (deg|gon), end, legs, start; earthwork: cell_x, cell_y, grid, level, sections, swell, truck_volume; weighted_area: price_per_area, rooms; standard_atmosphere: altitude, pressure, sea_level_pressure, temperature; tide_height: chart_depth, constituents, depth_needed, hours, mean_level, time.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "geodesic",
+            "map_projection",
+            "traverse",
+            "earthwork",
+            "weighted_area",
+            "standard_atmosphere",
+            "tide_height"
+          ]
+        },
+        "params": {
+          "type": "object",
+          "description": "Inputs of the operation: a number in the SI unit, or [value, \"unit\"]. The keys of every operation are in the tool description."
+        }
+      },
+      "required": [
+        "operation",
+        "params"
+      ]
+    }
+  },
+  {
+    "name": "power_boards",
+    "description": "Power electronics and circuit boards (D159). switching_converter: type buck, boost, buck_boost; V_in, V_out, I_out, f, ripple_ratio or L, ripple_voltage or C, esr: duty, inductor, capacitor, peaks. mosfet_losses: V, I, R_ds_on, duty, f, t_rise, t_fall, Q_g, V_gate, R_th, ambient: losses and junction temperature. pcb_track: I, dT, layer outer or inner, thickness, width, length, via_drill: width, heating, drop, vias. track_impedance: type microstrip or stripline, height, eps_r, width or Z0, rise_time. preferred_value: value or ratio, series E6, E12, E24, E48, E96. circuit_solve: elements [{type R, C, L, V, I, opamp or vcvs, nodes, value, name}], ground \"0\", f: voltages and currents of any linear circuit. amplifier_noise: R_source, R_feedback, R_ground, e_n (nV/sqrt(Hz)), i_n (pA/sqrt(Hz)), bandwidth, signal. active_filter: f_cut, Q, C or C_1 and C_2: Sallen-Key low-pass. digital_line: mode i2c_pullup (V, bus_capacitance, rise_time), crystal (load_capacitance, stray_capacitance), uart (clock, baud). antenna: f, velocity_factor, R and X of the antenna, Z0, power with distance: lengths, SWR, field. strain_bridge: V_ex, gauge_factor and strain with bridge, or rated_output (mV/V); bits, V_ref, gain, capacity: counts of the converter. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: switching_converter: C, I_out, L, V_drop, V_in, V_out, efficiency, esr, f, ripple_ratio, ripple_voltage, type (buck|boost|buck_boost); mosfet_losses: C_oss, I, Q_g, Q_rr, R_ds_on, R_th, V, V_gate, ambient, duty, f, t_fall, t_rise; pcb_track: I, ambient, board_thickness, dT, layer (outer|inner), length, plating, thickness, via_drill, width; track_impedance: Z0, eps_r, height, length, rise_time, thickness, type (microstrip|stripline), width; preferred_value: ratio, series (E6|E12|E24|E48|E96), tolerance, value; circuit_solve: elements, f, ground, outputs; amplifier_noise: R_feedback, R_ground, R_source, bandwidth, e_n, i_n, signal, temperature; active_filter: C, C_1, C_2, Q, f_cut; digital_line: V, V_low, baud, bus_capacitance, clock, divider, load_capacitance, mode (i2c_pullup|crystal|uart), rise_time, sink_current, stray_capacitance; antenna: R, X, Z0, distance, f, gain_dbi, power, velocity_factor; strain_bridge: V_ex, V_ref, bits, bridge (quarter|half_bending|half_poisson|full_bending|full_poisson), capacity, gain, gauge_factor, poisson, rated_output, strain.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "switching_converter",
+            "mosfet_losses",
+            "pcb_track",
+            "track_impedance",
+            "preferred_value",
+            "circuit_solve",
+            "amplifier_noise",
+            "active_filter",
+            "digital_line",
+            "antenna",
+            "strain_bridge"
+          ]
+        },
+        "params": {
+          "type": "object",
+          "description": "Inputs of the operation: a number in the SI unit, or [value, \"unit\"]. The keys of every operation are in the tool description."
+        }
+      },
+      "required": [
+        "operation",
+        "params"
+      ]
+    }
+  },
+  {
+    "name": "piston_engines",
+    "description": "Piston engines (D160), 2 and 4 strokes. engine_power: bore, stroke, cylinders, strokes, n and one of bmep, power, torque or volumetric_efficiency with afr and brake_efficiency: power, torque, consumption. cylinder_pressure: bore, stroke, rod, compression_ratio, n, ignition_deg (-20), duration_deg (50), afr, heat_loss: pressure curve, peak, indicated mean pressure. crank_torque: bore, stroke, rod, n, curve [[deg, Pa], ...] of cylinder_pressure, reciprocating_mass, cylinders, speed_fluctuation: torque, rod force, flywheel. engine_balance: stroke, rod, n, reciprocating_mass, crank_angles [0, 180, ...], cylinder_spacing, balance_share: shaking forces and couples. valve_train: lift, duration_deg or open_btdc and close_abdc, n, valve_diameter, moving_mass, spring_rate, bore, stroke: passage, acceleration, valve float. pipe_tuning: kind exhaust, intake_wave or intake_helmholtz; n or length: tuned length or speed. fuel_mixture: atoms C, H, O of the fuel, lambda or dry_o2, exhaust_temperature with lhv: air needed, exhaust gas, flue loss. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: engine_power: afr, air_density, bmep, bore, brake_efficiency, compression_ratio, cylinders, lhv, n, power, stroke, strokes, torque, volumetric_efficiency; cylinder_pressure: T_intake, T_wall, afr, bore, combustion_efficiency, compression_ratio, duration_deg, gamma, heat_loss (yes|no), ignition_deg, lhv, n, p_intake, points, rod, stroke, wiebe_a, wiebe_m; crank_torque: bore, curve, cylinders, firing_angles, n, p_crankcase, reciprocating_mass, rod, speed_fluctuation, stroke; engine_balance: balance_share, crank_angles, cylinder_spacing, n, reciprocating_mass, rod, stroke; valve_train: bore, close_abdc, duration_deg, exhaust_close_atdc, exhaust_open_bbdc, flow_coefficient, lift, moving_mass, n, open_btdc, seat_deg, spring_preload, spring_rate, stem_diameter, stroke, valve_diameter; pipe_tuning: area, delta_deg, exhaust_open_deg, gamma, gas_temperature, harmonic, kind (exhaust|intake_wave|intake_helmholtz), length, n, volume; fuel_mixture: C, H, O, ambient, dry_co2, dry_o2, exhaust_temperature, lambda, lhv.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "engine_power",
+            "cylinder_pressure",
+            "crank_torque",
+            "engine_balance",
+            "valve_train",
+            "pipe_tuning",
+            "fuel_mixture"
+          ]
+        },
+        "params": {
+          "type": "object",
+          "description": "Inputs of the operation: a number in the SI unit, or [value, \"unit\"]. The keys of every operation are in the tool description."
+        }
+      },
+      "required": [
+        "operation",
+        "params"
+      ]
+    }
+  },
+  {
+    "name": "boats_aircraft",
+    "description": "Boats, aircraft, drones and rockets (D161). hull_stability: mass, waterplane_inertia or length and beam, draft or KB, KG, heel_deg, moved_mass with moved_distance: GM and righting moment. hull_resistance: mode displacement (speed, waterline_length, wetted_area, residuary_coefficient) or planing (mass, power or speed, crouch_c). propeller: mode disc (thrust or power, D, v, rho), coefficients (K_T, K_Q, n, D) or pitch (n, slip, v or pitch). anchor_chain: depth, weight_per_length (N/m in water), horizontal_force or wind_speed with wind_area, anchor_mass with holding_power: chain to let out. flight_performance: mass, S, span, Cd0, oswald, CL_max, speed, power, bank_deg, battery_energy or fuel_mass: glide, stall, power, climb, range. multirotor_hover: mass, payload, rotors, D, figure_of_merit, battery_energy, max_thrust of a rotor: hover power and time. rocket_flight: dry_mass, propellant_mass, thrust with burn_time or isp, Cd, diameter: speed and height; or stages [[m0, m1, isp], ...]. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: hull_stability: KB, KG, beam, draft, free_surface_inertia, heel_deg, length, mass, moved_distance, moved_mass, rho, waterplane_coefficient, waterplane_inertia; hull_resistance: crouch_c, mass, mode (displacement|planing), nu, power, propulsive_efficiency, residuary_coefficient, rho, roughness_allowance, speed, waterline_length, wetted_area; propeller: D, K_Q, K_T, mode (disc|coefficients|pitch), n, pitch, power, rho, slip, thrust, v; anchor_chain: anchor_mass, depth, drag_coefficient, holding_power, horizontal_force, weight_per_length, wind_area, wind_speed; flight_performance: CL_max, Cd0, S, bank_deg, battery_energy, fuel_mass, mass, oswald, power, propeller_efficiency, rho, span, specific_consumption, speed; multirotor_hover: D, battery_energy, drive_efficiency, figure_of_merit, mass, max_thrust, payload, rho, rotors, usable_fraction; rocket_flight: Cd, burn_time, diameter, dry_mass, ground_altitude, isp, launch_deg, propellant_mass, stages, thrust.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "hull_stability",
+            "hull_resistance",
+            "propeller",
+            "anchor_chain",
+            "flight_performance",
+            "multirotor_hover",
+            "rocket_flight"
+          ]
+        },
+        "params": {
+          "type": "object",
+          "description": "Inputs of the operation: a number in the SI unit, or [value, \"unit\"]. The keys of every operation are in the tool description."
+        }
+      },
+      "required": [
+        "operation",
+        "params"
+      ]
+    }
+  },
+  {
+    "name": "forming_molding",
+    "description": "Sheet metal, moulding, casting, welding and heat treatment (D162). sheet_bend: t, angle_deg (how much the sheet turns), r, K, flanges [outer lengths], Rm with length (force), Re (springback): flat length, force, overbend. sheet_blanking: perimeter or shapes [[perimeter, number], ...], t, Rm: force, clearance. deep_drawing: d, h, t, first_ratio, next_ratio, Rm: blank, number of draws, force. injection_molding: projected_area, cavities, cavity_pressure; wall, melt_temperature, mold_temperature, eject_temperature, diffusivity; shrinkage with part_size: clamp, cooling, cycle, cavity size. casting: volume, surface, chvorinov (s/m2), shrinkage, head and gate_time: modulus, riser, solidification, gates. welding_heat: U, I, speed, efficiency, composition {C, Mn, Cr, Mo, V, Ni, Cu} in %, thickness, preheat: heat input, carbon equivalent, t8/5, preheat needed. hardness_convert: one of HV, HB, HRC, Rm; or carbon (%): other scales, strength, hardness after quenching. tool_deflection: d, overhang, F or kc, ap, fz, holder_stiffness, tolerance: how much a cutter bends. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: sheet_bend: E, K, Re, Rm, angle_deg, die_width, flanges, legs_to (outer_corner|tangent), length, r, t; sheet_blanking: Rm, clearance_ratio, perimeter, shapes, shear_factor, strip_factor, t; deep_drawing: D, Rm, d, first_ratio, flange_trim, h, next_ratio, t; injection_molding: cavities, cavity_pressure, coolant_cp, coolant_flow, cp, criterion (centre|mean), diffusivity, eject_temperature, melt_temperature, mold_temperature, other_time, part_mass, part_size, projected_area, runner_mass, safety, shrinkage, tolerance, wall; casting: chvorinov, density, discharge, exponent, gate_time, head, riser_ratio, shrinkage, surface, volume; welding_heat: I, U, composition, efficiency, joint_factor, max_hardness, preheat, speed, t85_target, thickness; hardness_convert: HB, HRC, HV, Rm, carbon, martensite; tool_deflection: E, F, ap, core_ratio, d, fz, holder_stiffness, kc, overhang, teeth_engaged, tolerance.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "sheet_bend",
+            "sheet_blanking",
+            "deep_drawing",
+            "injection_molding",
+            "casting",
+            "welding_heat",
+            "hardness_convert",
+            "tool_deflection"
+          ]
+        },
+        "params": {
+          "type": "object",
+          "description": "Inputs of the operation: a number in the SI unit, or [value, \"unit\"]. The keys of every operation are in the tool description."
+        }
+      },
+      "required": [
+        "operation",
+        "params"
+      ]
+    }
+  },
+  {
+    "name": "reliability_production",
+    "description": "Reliability, maintenance and production (D163). component_reliability: mtbf or shape and scale (Weibull), time, target; or a test: hours, failures, confidence. system_reliability: block {\"series\": [0.99, {\"parallel\": [0.9, 0.9]}, {\"k\": 2, \"of\": [...]}]}, common_cause. availability: mtbf, mttr, logistic_delay, preventive_hours, target: downtime a year, copies needed. spare_parts: mtbf or failure_rate, units, period, service_level: spares to keep. replacement_age: shape, scale, cost_planned, cost_failure: when to change a part before it breaks. inventory_lot: demand a year, order_cost, unit_cost, holding_rate, lead_time, demand_deviation, service_level: lot and reorder point. line_cycle: available_time, demand, task_times: takt and stations; planned_time, downtime, ideal_cycle, pieces, good_pieces: OEE. safety_function: channels 1 or 2, mttf_d (years), dc, beta, test_interval (h), or pfh_parts; required a to e: range of performance level and SIL. backup_plan: data, daily_change, keep_fulls, daily_kept, compression, rate, window, copies: space and time. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: component_reliability: confidence, failures, hours, mtbf, scale, shape, target, time, units; system_reliability: block, common_cause; availability: logistic_delay, mtbf, mttr, period, preventive_hours, target; spare_parts: failure_rate, mtbf, period, service_level, units; replacement_age: cost_failure, cost_planned, scale, shape; inventory_lot: demand, demand_deviation, holding_rate, lead_time, order_cost, periods_per_year, service_level, unit_cost; line_cycle: available_time, demand, downtime, good_pieces, ideal_cycle, pieces, planned_time, task_times; safety_function: beta, channels, dc, mission_time, mttf_d, mttf_d_2, pfh_parts, required (a|b|c|d|e), test_interval; backup_plan: compression, copies, daily_change, daily_kept, data, full_every_days, keep_fulls, rate, restore_rate, window.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "component_reliability",
+            "system_reliability",
+            "availability",
+            "spare_parts",
+            "replacement_age",
+            "inventory_lot",
+            "line_cycle",
+            "safety_function",
+            "backup_plan"
+          ]
+        },
+        "params": {
+          "type": "object",
+          "description": "Inputs of the operation: a number in the SI unit, or [value, \"unit\"]. The keys of every operation are in the tool description."
+        }
+      },
+      "required": [
+        "operation",
+        "params"
+      ]
+    }
+  },
+  {
+    "name": "building_services",
+    "description": "Building services, water and energy balances (D164). Temperatures in C. heat_emitter: power, supply, return, room, rated_dT, element_power, floor_area: radiators or heated floor. heat_pump: source, sink, carnot_share or cop, heat; bins [[outside, kWh, water], ...]; electricity_price, fuel_price: COP, seasonal, cost. air_duct: Q or heat with dT, D or friction (Pa/m) or speed, a and b, L, K: size, speed, pressure, fan. cooling_load: surfaces [[A, U], ...], windows [[A, g, W/m2], ...], people, equipment, air_flow, outside, inside: summer heat to remove. expansion_vessel: water_volume, fill_temperature, max_temperature, static_height, safety_valve (gauge). chimney_draft: height, gas_temperature, ambient, diameter with mass_flow, needed. simultaneous_demand: flows [[tap flow, number], ...] with a, b, c; or powers [[W, number, share], ...]. solar_tilted: latitude, day_of_year, tilt_deg, azimuth_deg (0 = towards the equator, west positive), global_horizontal (Wh/m2 a day), obstacle_height, panel_length: sun on a panel, shadows, rows. energy_balance: production and consumption (kWh in every hour), battery (kWh), power_limit, efficiency, buy_price, sell_price: self-sufficiency, grid, saving. rain_runoff: surfaces [[m2, coefficient], ...], intensity (mm/h) or idf_a, idf_n, duration; pipe_slope; yearly_rain (mm): flow, pipe, water to collect. tank_balance: inflow and outflow in every step, capacity, start: size of a tank, overflow, shortage. solar_collector: area, irradiance, eta0, a1, a2, fluid, ambient, energy_day, tank_volume: efficiency and heat. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: heat_emitter: element_power, exponent, floor_area, floor_limit, power, rated_dT, rated_power, return, room, supply; heat_pump: bins, carnot_share, cop, electricity_price, fuel_efficiency, fuel_price, heat, mode (heating|cooling), sink, source; air_duct: D, K, L, Q, a, b, dT, density, fan_efficiency, friction, heat, roughness, speed, viscosity; cooling_load: air_flow, equipment, inside, inside_humidity, margin, outside, outside_humidity, people, person_latent, person_sensible, surfaces, windows; expansion_vessel: fill_temperature, hot_water, max_temperature, safety_valve, static_height, water_volume; chimney_draft: K, ambient, diameter, gas_temperature, height, mass_flow, needed, roughness; simultaneous_demand: a, b, c, flows, powers, speed; solar_tilted: albedo, azimuth_deg, day_of_year, diffuse_share, global_horizontal, latitude, obstacle_height, panel_length, tilt_deg; energy_balance: battery, buy_price, consumption, cyclic (yes|no), efficiency, min_share, power_limit, production, sell_price, start_share, step_hours; rain_runoff: area, duration, filter_efficiency, idf_a, idf_n, intensity, n, pipe_slope, roof_area, surfaces, yearly_rain; tank_balance: capacity, inflow, outflow, start, step_hours; solar_collector: a1, a2, ambient, area, energy_day, eta0, fluid, irradiance, start_temperature, tank_volume.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "heat_emitter",
+            "heat_pump",
+            "air_duct",
+            "cooling_load",
+            "expansion_vessel",
+            "chimney_draft",
+            "simultaneous_demand",
+            "solar_tilted",
+            "energy_balance",
+            "rain_runoff",
+            "tank_balance",
+            "solar_collector"
           ]
         },
         "params": {

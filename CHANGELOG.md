@@ -2,6 +2,29 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.36.0 - 2026-12-29
+
+- New: **guided projects and chains of calculations**, drawer `projects` in level 1 (D154): 100 projects of ten trades
+  (from a 50 cc engine to a footing, a circuit board, a heat pump, a mortgage). `project_list` finds them,
+  `project_guide` says what to ask and which steps follow, `project_run` runs them, `chain_run` runs any list of
+  steps. The result of a step enters the next one with its unit; a missing input is asked, never guessed.
+- New: 135 operations in all. Ten new levels, 41-50: calculations shared by many projects, bearings and drives,
+  constructions, surveying, power electronics and circuit boards, piston engines, boats and aircraft, forming and
+  moulding, reliability and production, building services (D155-D164).
+- New operations in 13 existing drawers (D165): pneumatics, valves, water hammer, pipe networks, accumulators,
+  refrigeration, heating of a slab, orbits, drive cycles, braking, cornering, brushless motors, solar strings, motor
+  starting, lightning, Kalman filter, sensor fusion, spectrum, cameras, colours, RAID, subnets, logic, Markov
+  chains, interpolation, games, portfolio, scenarios, property, company value, titration, distillation, reactors,
+  equilibrium.
+- `euler_buckling` now warns that it describes a perfect member: for a scaffold tube 2 m high it gave 59.3 kN against
+  40.0 kN with the imperfections of EN 1993-1-1. `column_resistance` gives the resistance of a real one.
+- In the new operations a bare number that cannot be in SI units is refused with the unit to write (a battery of 74, a
+  wear of 0.2, a copper layer of 0.035): a local model wrote all three.
+- Stiffness accepts N/um.
+- Documents: README with contents and a complete example of `project_run`; `docs/PROJECTS.md` with inputs, steps and
+  reasons of every project; how to choose the levels in `llms-install.md`; how to add a project in `CONTRIBUTING.md`.
+  The JSON examples of the README are now run by a test.
+
 ## 0.35.2 - 2026-12-23
 
 - Documents only, no change in the calculations: a check of every published page against the code.

@@ -55,7 +55,8 @@ def _functions(module: ModuleType) -> dict[str, ast.FunctionDef]:
 
 
 def _original(fn: Any) -> Any:
-    """The function under range_guard, which keeps it in its closure."""
+    """The function under range_guard, which keeps it in its closure, or under a wrapper that names it (D155)."""
+    fn = getattr(fn, "__wrapped__", fn)
     while fn.__name__ == "wrapped" and fn.__closure__:
         fn = next(c.cell_contents for c in fn.__closure__ if callable(c.cell_contents))
     return fn

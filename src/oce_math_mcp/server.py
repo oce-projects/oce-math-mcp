@@ -19,7 +19,8 @@ INSTRUCTIONS = (
     "warnings; when ok is false, error says how to correct the call. That JSON is for you: write the "
     "answer to the user in plain language, never as a list of those fields. Write small numbers "
     "as decimals, 0.000018 and not 1.8e-05: some clients cut the exponent. Use show_steps for the "
-    "steps and math_verify to check an answer before giving it."
+    "steps and math_verify to check an answer before giving it. To design something (an engine, a "
+    "footing, a circuit, a pump) start with the tool projects: project_list, then project_guide."
 )
 
 

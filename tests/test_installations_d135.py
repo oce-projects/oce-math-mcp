@@ -32,7 +32,7 @@ def bad(op: str, **params: object) -> str:
 
 def test_drawer_and_level_26() -> None:
     d = next(x for x in drawers.DRAWERS if x.name == "electrical_installations")
-    assert d.parent == "eng_calc" and len(d.ops) == 8 and "not included" in d.description
+    assert d.parent == "eng_calc" and len(d.ops) == 12 and "not included" in d.description
     assert next(x for x in levels.LEVELS if x.number == 26).tools == ("electrical_installations",)
 
 

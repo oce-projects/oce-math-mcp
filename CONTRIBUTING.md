@@ -72,6 +72,16 @@ An `eng_calc` operation (or another tool operation) is complete when it has:
   (decision D123): released level numbers never change, and every level stays below 9,500
   characters of schema (`tests/test_drawers_d122.py`).
 
+## New guided project
+
+A project is data, not code: an entry in `src/oce_math_mcp/data/projects.json` (decision D154).
+
+- `id`, `title`, `profession` and `goal`; `inputs`, each with the question to ask, its unit and an example.
+- `steps`, each with `name`, `operation`, `params` and `why`. `"$in.name"` is an input, `"$step.field"` a result of an
+  earlier step. A step outside `eng_calc` also has `tool`. Python, Lean and project operations cannot be steps.
+- `not_covered`: what the project does not compute. Be complete: the reader trusts this list.
+- Then write the page again with `uv run python tools/docs/projects_page.py`: a test compares it with the data.
+
 ## Checks before a pull request
 
 All four must pass, on your machine. There is no GitHub Actions pipeline (decision taken for this

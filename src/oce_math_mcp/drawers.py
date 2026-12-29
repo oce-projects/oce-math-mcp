@@ -1,9 +1,9 @@
 """Drawers (D122): the tools that a model sees, at most 12 operations each.
 
 The 10 computation tools of the contract (`tools.json`) stay as they are. The 4 largest ones
-(`eng_calc` 299 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
+(`eng_calc` 434 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
 drawers by subject: a drawer holds some operations of its parent tool and only the fields that
-these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 53 tools
+these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 64 tools
 (28 in D122, plus one drawer for each level added since D124)
 instead of 10, but no tool has more than 12 operations: the
 rule comes from an earlier assistant of the maintainer, where 167 flat tools made the local model
@@ -343,7 +343,10 @@ DRAWERS: tuple[Drawer, ...] = (
         "f_cut, or f_pass, f_stop, rp_dB, rs_dB; fs (Hz) for a digital filter. sampling: fs, f, "
         "bits, full_scale, bandwidth, f_pass, attenuation_dB. plc_timing: mode response "
         "(scan_time, input_filter, output_delay), analog_scaling (raw or value, raw_min, raw_max, "
-        "eng_min, eng_max) or pid (scan_time, Kp, Ti, Td). Results in SI units.",
+        "eng_min, eng_max) or pid (scan_time, Kp, Ti, Td). Results in SI units."
+        " kalman_filter: F, H, Q, R, x0, P0, measurements (null when missing), B, u. sensor_fusion: mode "
+        "weighted (values, deviations) or complementary (rates, references, dt, tau). spectrum: samples, fs, "
+        "window hann, rectangular or flattop, peaks.",
         (
             "tf_analysis",
             "frequency_response",
@@ -354,6 +357,9 @@ DRAWERS: tuple[Drawer, ...] = (
             "filter_design",
             "sampling",
             "plc_timing",
+            "kalman_filter",
+            "sensor_fusion",
+            "spectrum",
         ),
         fields=("params",),
     ),
@@ -458,7 +464,8 @@ DRAWERS: tuple[Drawer, ...] = (
         "frames with Coriolis, centrifugal and Euler accelerations, Euler's equations of a rigid "
         "body), Newtonian gravitation (two bodies, spheres, shells and rings, effective gravity, "
         "Gauss's law, gravitomagnetism and Lense-Thirring precession, gravitational waves of a "
-        "circular binary).",
+        "circular binary)."
+        " orbit_position: a body on its orbit (Kepler).",
         (
             "kinematics_dynamics",
             "vibration_1dof",
@@ -469,6 +476,7 @@ DRAWERS: tuple[Drawer, ...] = (
             "rotor_balance",
             "reference_frames",
             "gravitation",
+            "orbit_position",
         ),
         fields=("params",),
     ),
@@ -478,7 +486,11 @@ DRAWERS: tuple[Drawer, ...] = (
         "Fluids: pipe flow (Reynolds number, friction factor, pressure drop), local losses at "
         "sudden changes of section (Borda-Carnot), drag and lift, hydrostatics, pumps and "
         "hydraulic cylinders, open channels (Manning), flow meters and weirs, compressible flow "
-        "(isentropic with the Mach angle, normal shock, choked).",
+        "(isentropic with the Mach angle, normal shock, choked)."
+        " pneumatic_cylinder: force, air and time of a cylinder; p is a gauge pressure. valve_flow: liquid "
+        "from two of Kv, Q, dp; gas from Kv or Q with p1 and p2 absolute. water_hammer: pressure wave of a "
+        "closing valve. pipe_network: sources {node: head}, nodes {node: demand}, pipes [[from, to, length, "
+        "diameter], ...]: heads and flows, closed loops too.",
         (
             "fluid_pipe",
             "local_loss",
@@ -488,6 +500,10 @@ DRAWERS: tuple[Drawer, ...] = (
             "open_channel",
             "flow_meter",
             "compressible_flow",
+            "pneumatic_cylinder",
+            "valve_flow",
+            "water_hammer",
+            "pipe_network",
         ),
         fields=("params",),
     ),
@@ -502,7 +518,9 @@ DRAWERS: tuple[Drawer, ...] = (
         "theory of gases (molecular speeds, Maxwell-Boltzmann distribution, mean free path, "
         "effusion, Graham's law, equipartition, Fick's first law), statistical mechanics (Gibbs "
         "and Boltzmann entropy, partition functions, Fermi energy, Fermi-Dirac, Bose-Einstein "
-        "and Maxwell-Boltzmann occupation, Maxwell-Juttner gas).",
+        "and Maxwell-Boltzmann occupation, Maxwell-Juttner gas)."
+        " gas_accumulator: volume between two gauge pressures p1 and p2. refrigeration_cycle: COP and "
+        "compressor from the enthalpies h1, h2 or h2s, h3.",
         (
             "ideal_gas",
             "thermo_cycle",
@@ -511,6 +529,8 @@ DRAWERS: tuple[Drawer, ...] = (
             "psychrometrics",
             "kinetic_theory",
             "statistical_mechanics",
+            "gas_accumulator",
+            "refrigeration_cycle",
         ),
         fields=("params",),
     ),
@@ -524,7 +544,8 @@ DRAWERS: tuple[Drawer, ...] = (
         "change; rating and sizing), straight fins (four tip conditions, fin and array "
         "efficiency), lumped-capacitance transient with the Biot number check, radiation "
         "exchange between gray diffuse surfaces (view factors, enclosures, radiation shields, "
-        "radiosity method).",
+        "radiosity method)."
+        " transient_slab: temperatures through a wall in time (C).",
         (
             "heat_transfer",
             "heatsink_thermal",
@@ -533,6 +554,7 @@ DRAWERS: tuple[Drawer, ...] = (
             "fin_heat_transfer",
             "lumped_transient",
             "radiation_exchange",
+            "transient_slab",
         ),
         fields=("params",),
     ),
@@ -575,7 +597,11 @@ DRAWERS: tuple[Drawer, ...] = (
         "(AM, FM and PM modulation, damped waves, superposition, standing waves, beats, phase "
         "and group velocity, KdV soliton); electromagnetic radiation (Poynting vector, plane-wave "
         "fields, intensity, radiation pressure); astronomical photometry (luminosity distance, "
-        "magnitudes, distance modulus, colour indices, bolometric correction).",
+        "magnitudes, distance modulus, colour indices, bolometric correction)."
+        " camera_view: field, lens, pixel on the object, depth of field, exposure. camera_project: points [[X,"
+        " Y, Z], ...] to pixels and back, with distortion. stereo_depth: distance from two cameras. "
+        "color_convert: from hex, rgb, lab or xyz to the others; compare: another colour, CIEDE2000 and "
+        "contrast.",
         (
             "optics_acoustics",
             "geometric_optics",
@@ -583,6 +609,10 @@ DRAWERS: tuple[Drawer, ...] = (
             "waves",
             "em_radiation",
             "photometry",
+            "camera_view",
+            "camera_project",
+            "stereo_depth",
+            "color_convert",
         ),
         fields=("params",),
     ),
@@ -614,7 +644,11 @@ DRAWERS: tuple[Drawer, ...] = (
         "Chemistry: molar mass from a formula, balancing and stoichiometry, pH of strong and "
         "weak acids and bases and buffers, dilution and molarity, ionic strength, Arrhenius and "
         "integrated rate laws, Nernst equation, Faraday electrolysis, Gibbs energy and K, "
-        "electronegativity (Pauling and Mulliken).",
+        "electronegativity (Pauling and Mulliken)."
+        ' titration: pH curve and equivalence; V_analyte with its unit [25, "mL"], pKa a value or a list (pKb '
+        "for a base). distillation_stages: ideal stages of a column (McCabe-Thiele). chemical_reactor: time "
+        "or volume for a conversion. chemical_equilibrium: coefficients {species: number, negative for "
+        "reagents}, start, K.",
         (
             "molar_mass",
             "reaction_stoich",
@@ -623,6 +657,10 @@ DRAWERS: tuple[Drawer, ...] = (
             "reaction_kinetics",
             "electrochemistry",
             "electronegativity",
+            "titration",
+            "distillation_stages",
+            "chemical_reactor",
+            "chemical_equilibrium",
         ),
         fields=("params",),
     ),
@@ -641,7 +679,9 @@ DRAWERS: tuple[Drawer, ...] = (
         "two_means (sigma, delta), two_proportions (p1, p2); power, alpha, alternative. "
         "bayes_conjugate: kind beta_binomial, normal_known_variance, gamma_poisson, "
         "diagnostic_test (sensitivity, specificity, prevalence). correlation: x, y, method "
-        "pearson, spearman or kendall.",
+        "pearson, spearman or kendall."
+        " markov_chain: P (rows add up to 1), states, start, steps, target: long run, distribution, mean time."
+        " interpolate: x, y, at, method pchip, linear, cubic_spline, akima or polynomial, derivative.",
         (
             "hypothesis_test",
             "confidence_interval",
@@ -651,6 +691,8 @@ DRAWERS: tuple[Drawer, ...] = (
             "sample_size",
             "bayes_conjugate",
             "correlation",
+            "markov_chain",
+            "interpolate",
         ),
         fields=("params",),
     ),
@@ -665,7 +707,9 @@ DRAWERS: tuple[Drawer, ...] = (
         "maximize. knapsack: values, weights (integers), capacity, kind zero_one, bounded "
         "(counts) or unbounded. quadratic_program: Q, c, A_eq, b_eq, A_ub, b_ub (convex, KKT "
         "multipliers). critical_path: activities [{name, duration or optimistic, most_likely, "
-        "pessimistic, after}]. General LP and MILP: math_numeric linprog.",
+        "pessimistic, after}]. General LP and MILP: math_numeric linprog."
+        " game_matrix: payoff of the row player, payoff_column when the game is not zero-sum, rows, columns: "
+        "equilibria and mixed strategies.",
         (
             "transportation",
             "assignment",
@@ -675,6 +719,7 @@ DRAWERS: tuple[Drawer, ...] = (
             "knapsack",
             "quadratic_program",
             "critical_path",
+            "game_matrix",
         ),
         fields=("params",),
     ),
@@ -691,7 +736,14 @@ DRAWERS: tuple[Drawer, ...] = (
         "straight_line, declining_balance (factor) or sum_of_years. break_even: fixed_costs, "
         "price, variable_cost, target_profit, expected_units. investment_appraisal: cash_flows "
         "from period 0, rate, reinvestment_rate. rates_annuities: mode convert, real_rate, "
-        "annuity or perpetuity. One-line pmt, npv, irr: math_eval.",
+        "annuity or perpetuity. One-line pmt, npv, irr: math_eval."
+        " portfolio_risk: weights or optimise least_risk or best_ratio, returns, volatilities, correlations or"
+        " history, value, confidence, days: risk, value at risk. scenario_simulation: start, mean_return, "
+        "volatility, years, contribution or withdrawal, target, inflation, seed: range of results. "
+        "property_return: price, purchase_costs, works, yearly_rent, vacancy, yearly_costs, tax_rate, loan, "
+        "loan_rate, loan_years, years, growth, income; comparables [[price, m2, factor], ...]. company_value:"
+        " cash_flows, wacc, terminal_growth or exit_multiple with last_ebitda, net_debt, shares; or receipts,"
+        " payments, cash_start.",
         (
             "loan_schedule",
             "bond",
@@ -701,6 +753,10 @@ DRAWERS: tuple[Drawer, ...] = (
             "break_even",
             "investment_appraisal",
             "rates_annuities",
+            "portfolio_risk",
+            "scenario_simulation",
+            "property_return",
+            "company_value",
         ),
         fields=("params",),
     ),
@@ -718,7 +774,13 @@ DRAWERS: tuple[Drawer, ...] = (
         "weibull_c, altitude. gear_motor: stall_torque, no_load_speed, ratio, efficiency, "
         "load_torque, or motor_inertia and load_inertia. energy_storage: kind flywheel, "
         "pumped_hydro, capacitor, compressed_air. charging: energy, power, efficiency, soc_start, "
-        "soc_end, price per kWh.",
+        "soc_end, price per kWh."
+        " drive_cycle: speeds (m/s) every step s, mass, cd, frontal_area, crr, efficiency, regeneration, "
+        "auxiliary_power, battery_energy: consumption and range. vehicle_braking: speed, mu, wheelbase, "
+        "cg_height, front_share, brake_front_share, mass, disc_mass, reaction_time, grade. vehicle_cornering:"
+        " radius, mu, speed, track, cg_height, bank_deg, wheelbase, stiffness_front, stiffness_rear, mass. "
+        "motor_constants: Kv (rpm/V) or Kt, R, V, I0, I or n, turns and new_turns: brushless motor, "
+        "efficiency, rewinding.",
         (
             "road_load",
             "ev_range",
@@ -728,6 +790,10 @@ DRAWERS: tuple[Drawer, ...] = (
             "gear_motor",
             "energy_storage",
             "charging",
+            "drive_cycle",
+            "vehicle_braking",
+            "vehicle_cornering",
+            "motor_constants",
         ),
         fields=("params",),
     ),
@@ -744,7 +810,12 @@ DRAWERS: tuple[Drawer, ...] = (
         "awgn (bandwidth, snr_db, bit_rate), bsc, erasure. link_budget: frequency, distance, "
         "tx_power_dbm, gains in dBi, losses_db, bandwidth, noise_figure_db, sensitivity_dbm or "
         "required_snr_db. modulation_ber: modulation bpsk, qpsk, psk, qam, fsk_coherent, "
-        "fsk_noncoherent, order, ebn0_db or target_ber.",
+        "fsk_noncoherent, order, ebn0_db or target_ber."
+        " raid_storage: level 0, 1, 5, 6, 10, 50, 60, z1, z2, z3, disks, disk_size, disk_iops, read_share, "
+        'afr, rebuild_rate: space, speed, risk. ip_subnet: network "192.0.2.0/24", split, hosts [100, 50, '
+        "10], address. network_delay: bandwidth, distance or rtt, size, window, loss: delay, throughput, "
+        'transfer time. boolean_logic: expression "A AND (B OR NOT C)", or variables with minterms and '
+        "dont_care; equals: truth table, simplest form, equivalence.",
         (
             "entropy",
             "huffman",
@@ -754,6 +825,10 @@ DRAWERS: tuple[Drawer, ...] = (
             "channel_capacity",
             "link_budget",
             "modulation_ber",
+            "raid_storage",
+            "ip_subnet",
+            "network_delay",
+            "boolean_logic",
         ),
         fields=("params",),
     ),
@@ -825,7 +900,12 @@ DRAWERS: tuple[Drawer, ...] = (
         "disconnection_tn: voltage, rated_current, curve B, C or D, length, section, pe_section, "
         "source_impedance. cable_losses: current, length, section, temperature, hours, price. "
         "lighting_lumen: illuminance, room_length, room_width, mounting_height, "
-        "lumens_per_luminaire, utilisation_factor, maintenance_factor.",
+        "lumens_per_luminaire, utilisation_factor, maintenance_factor."
+        " pv_string: Voc, Vmp, Isc, beta_voc, T_min, T_max, V_max, V_mppt_min, V_mppt_max, power, "
+        "module_power: modules in series. motor_starting: power, voltage, current_ratio, method direct, "
+        "star_delta, autotransformer or soft_starter, source_impedance, inertia. lightning_risk: length, "
+        "width, height, ground_flash_density, location_factor, tolerable_frequency. demand_current: loads "
+        "[{name, power, number, cos_phi, use, efficiency}], voltage, phases, diversity: current and breaker.",
         (
             "voltage_drop",
             "short_circuit",
@@ -835,6 +915,10 @@ DRAWERS: tuple[Drawer, ...] = (
             "disconnection_tn",
             "cable_losses",
             "lighting_lumen",
+            "pv_string",
+            "motor_starting",
+            "lightning_risk",
+            "demand_current",
         ),
         fields=("params",),
     ),
@@ -1265,6 +1349,315 @@ DRAWERS: tuple[Drawer, ...] = (
             "process_capability",
             "tolerance_stack",
             "fit_limits",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "projects",
+        "eng_calc",
+        "Guided design projects and chains of calculations. For a design (an engine, a footing, a pump, a "
+        "circuit) start here: project_list, then project_guide to know what to ask, then project_run. "
+        "project_list: the projects, by profession or by English words in search. project_guide: id: the "
+        "inputs to ask the user, the steps and why, what is not computed. project_run: id and values {input: "
+        'value}: runs every step; use_examples yes only for a demonstration. chain_run: steps [{"name": '
+        '"pipe", "operation": "fluid_pipe", "params": {...}}, {"name": "pump", "operation": "pump_system", '
+        '"params": {"mode": "power", "H": "$pipe.h_friction", ...}}]; "$name.field" is a result of an earlier'
+        " step; tool for a step outside eng_calc, such as math_eval with expr and variables.",
+        (
+            "project_list",
+            "project_guide",
+            "project_run",
+            "chain_run",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "design_common",
+        "eng_calc",
+        "Calculations shared by the projects of many trades (D155). operating_point: where curve_1 and "
+        "curve_2 meet (pump and pipes, motor and load): points [[x, y], ...] or coefficients [a0, a1, a2]; "
+        "x_min, x_max. duty_cycle: segments [[value, time], ...]: mean, rms, equivalent of order exponent "
+        "(3), peak; capacity (Ah with currents in A) gives the hours, life_target the capacity needed. "
+        "load_combinations: permanent and variable [{value, psi0, psi1, psi2}]: ultimate, characteristic, "
+        "frequent, quasi-permanent; gamma_g 1.35, gamma_q 1.5. part_cost: cost and price of a part: "
+        "cycle_time, setup_time, lot, machine_rate and operator_rate per hour, material_mass, material_price,"
+        " scrap_rate, margin. thermal_rise: heating of a motor or an oil bath: power lost, resistance (K/W), "
+        "capacity (J/K), time, ambient (C), on_time and off_time, limit (C). stiffness_chain: stiffnesses "
+        "{name: N/m} in series, springs_parallel; force, mass: which part gives way. motor_selection: "
+        "segments [{time, speed_start, speed_end (rad/s), torque}] at the load, load_inertia, motor_inertia, "
+        "ratio, efficiency; rated_torque, peak_torque, max_speed to check. cost_estimate: items "
+        "[[description, quantity, unit price], ...], contingency, overhead and vat as shares.",
+        (
+            "operating_point",
+            "duty_cycle",
+            "load_combinations",
+            "part_cost",
+            "thermal_rise",
+            "stiffness_chain",
+            "motor_selection",
+            "cost_estimate",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "bearings_drives",
+        "eng_calc",
+        "Bearings, bushings, shafts and drives (D156). shaft_reactions: support_a, support_b, forces [{x, y, "
+        "z, moment_y, moment_z}]: load on each bearing and largest bending moment. critical_speed: d, L, "
+        "masses [[kg, position]], n: whirling speed of a shaft on two bearings. bushing_wear: F, d, L, n or "
+        "swing_deg with cycles_per_second; wear_rate in mm3/(N m), wear_allowed: life in hours; p_limit, "
+        "v_limit, pv_limit (MPa m/s). bearing_spectrum: segments [[load, speed, share of the time], ...], "
+        "type ball or roller, C, C0, life_required: equivalent load, life, static safety. linear_motion: kind"
+        " screw (F, lead, C, n, root_diameter, free_length, support) or guide (C, F, type, speed): life in "
+        "km, torque, buckling, critical speed. chain_drive: pitch, z1, z2, n1, P, center, breaking_load: "
+        "links, speed, pull, safety. worm_gear: m, z1, z2, d1, mu, T1 or P with n1: ratio, efficiency, self-"
+        "locking, forces, heat. bevel_gear: m, z1, z2, shaft_angle_deg, b, T1: cone angles and forces. "
+        "gear_contact: m, z1, z2, b, T1, sigma_allow: contact stress of the teeth (pitting). key_joint: kind "
+        "key (d, T, b, h, l) or spline (teeth, contact_height): pressure, shear, length needed. brake_clutch:"
+        " kind disc (r_o, r_i, faces, theory), band (wrap_deg, r) or block (r); mu, F or torque_needed; "
+        "inertia and omega: stop time and heat. rope_drum: load, parts (falls of rope), rope_diameter, "
+        "drum_diameter, breaking_load, speed, rope_length with drum_length.",
+        (
+            "shaft_reactions",
+            "critical_speed",
+            "bushing_wear",
+            "bearing_spectrum",
+            "linear_motion",
+            "chain_drive",
+            "worm_gear",
+            "bevel_gear",
+            "gear_contact",
+            "key_joint",
+            "brake_clutch",
+            "rope_drum",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "constructions",
+        "eng_calc",
+        "Constructions (D157), a calculation aid and not a code check. column_resistance: A, I, L, end or K, "
+        "fy, curve a0, a, b, c or d, gamma_M1, N: resistance of a real column or scaffold post. "
+        "snow_wind_load: mode snow (q_ground, roof_deg) or wind (v_ref, terrain I to V, z, cp, area). "
+        "footing_pressure: B, L, N, M_B, M_L: pressure under a footing, lift, effective area. "
+        "bearing_capacity: B, L, depth, gamma (N/m3), phi_deg with c or c_u, H and N, gamma_R: limit pressure"
+        " of the soil (EN 1997-1 annex D). soil_settlement: q, B with E_s, or L with layers [[thickness, "
+        "oedometric modulus], ...]. earth_pressure: H, gamma (N/m3), phi_deg, delta_deg, backfill_deg, "
+        "wall_deg, c, q, water_depth with gamma_sat, state active, at_rest or passive. retaining_wall: "
+        "weights [[N/m, distance from the toe], ...], thrust, thrust_arm, B, mu: overturning, sliding, "
+        "pressure. concrete_section: b, h, d, f_ck, f_yk, A_s, A_s2, M, V: bending resistance, steel needed, "
+        "shear without stirrups. timber_beam: b, h, L, q or F, f_mk, f_vk, k_mod, E, q_service, k_def: "
+        "bending, shear, deflection. stairs_ramp: height with rise and going (stairs) or run, max_slope "
+        "(ramp). facade_anchors: wind_pressure, anchor_capacity, spacing_x and spacing_y, area: anchors of a "
+        "scaffold or a facade. slope_stability: slope_deg, phi_deg, c, gamma, z, water_ratio: long uniform "
+        "slope.",
+        (
+            "column_resistance",
+            "snow_wind_load",
+            "footing_pressure",
+            "bearing_capacity",
+            "soil_settlement",
+            "earth_pressure",
+            "retaining_wall",
+            "concrete_section",
+            "timber_beam",
+            "stairs_ramp",
+            "facade_anchors",
+            "slope_stability",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "surveying",
+        "eng_calc",
+        "Surveying and maps (D158). Points are [latitude, longitude] in decimal degrees, north and east "
+        "positive. geodesic: from, to or waypoints; speed: shortest distance, course, constant-course "
+        "distance. map_projection: point to UTM, or zone, easting, northing, hemisphere back. traverse: legs "
+        "[[length, azimuth from north], ...], start, end, angle_unit deg or gon: misclosure, adjusted points,"
+        " area. earthwork: sections [[distance, cut area, fill area], ...] or grid of heights with cell_x, "
+        "cell_y, level; swell, truck_volume. weighted_area: rooms [[name, area, weight], ...], "
+        "price_per_area: commercial area of a property. standard_atmosphere: altitude or pressure, "
+        "sea_level_pressure, temperature: pressure, density, height. tide_height: mean_level, constituents "
+        "[[amplitude, period, phase deg], ...], time, hours, chart_depth with depth_needed.",
+        (
+            "geodesic",
+            "map_projection",
+            "traverse",
+            "earthwork",
+            "weighted_area",
+            "standard_atmosphere",
+            "tide_height",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "power_boards",
+        "eng_calc",
+        "Power electronics and circuit boards (D159). switching_converter: type buck, boost, buck_boost; "
+        "V_in, V_out, I_out, f, ripple_ratio or L, ripple_voltage or C, esr: duty, inductor, capacitor, "
+        "peaks. mosfet_losses: V, I, R_ds_on, duty, f, t_rise, t_fall, Q_g, V_gate, R_th, ambient: losses and"
+        " junction temperature. pcb_track: I, dT, layer outer or inner, thickness, width, length, via_drill: "
+        "width, heating, drop, vias. track_impedance: type microstrip or stripline, height, eps_r, width or "
+        "Z0, rise_time. preferred_value: value or ratio, series E6, E12, E24, E48, E96. circuit_solve: "
+        'elements [{type R, C, L, V, I, opamp or vcvs, nodes, value, name}], ground "0", f: voltages and '
+        "currents of any linear circuit. amplifier_noise: R_source, R_feedback, R_ground, e_n (nV/sqrt(Hz)), "
+        "i_n (pA/sqrt(Hz)), bandwidth, signal. active_filter: f_cut, Q, C or C_1 and C_2: Sallen-Key low-"
+        "pass. digital_line: mode i2c_pullup (V, bus_capacitance, rise_time), crystal (load_capacitance, "
+        "stray_capacitance), uart (clock, baud). antenna: f, velocity_factor, R and X of the antenna, Z0, "
+        "power with distance: lengths, SWR, field. strain_bridge: V_ex, gauge_factor and strain with bridge, "
+        "or rated_output (mV/V); bits, V_ref, gain, capacity: counts of the converter.",
+        (
+            "switching_converter",
+            "mosfet_losses",
+            "pcb_track",
+            "track_impedance",
+            "preferred_value",
+            "circuit_solve",
+            "amplifier_noise",
+            "active_filter",
+            "digital_line",
+            "antenna",
+            "strain_bridge",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "piston_engines",
+        "eng_calc",
+        "Piston engines (D160), 2 and 4 strokes. engine_power: bore, stroke, cylinders, strokes, n and one of"
+        " bmep, power, torque or volumetric_efficiency with afr and brake_efficiency: power, torque, "
+        "consumption. cylinder_pressure: bore, stroke, rod, compression_ratio, n, ignition_deg (-20), "
+        "duration_deg (50), afr, heat_loss: pressure curve, peak, indicated mean pressure. crank_torque: "
+        "bore, stroke, rod, n, curve [[deg, Pa], ...] of cylinder_pressure, reciprocating_mass, cylinders, "
+        "speed_fluctuation: torque, rod force, flywheel. engine_balance: stroke, rod, n, reciprocating_mass, "
+        "crank_angles [0, 180, ...], cylinder_spacing, balance_share: shaking forces and couples. "
+        "valve_train: lift, duration_deg or open_btdc and close_abdc, n, valve_diameter, moving_mass, "
+        "spring_rate, bore, stroke: passage, acceleration, valve float. pipe_tuning: kind exhaust, "
+        "intake_wave or intake_helmholtz; n or length: tuned length or speed. fuel_mixture: atoms C, H, O of "
+        "the fuel, lambda or dry_o2, exhaust_temperature with lhv: air needed, exhaust gas, flue loss.",
+        (
+            "engine_power",
+            "cylinder_pressure",
+            "crank_torque",
+            "engine_balance",
+            "valve_train",
+            "pipe_tuning",
+            "fuel_mixture",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "boats_aircraft",
+        "eng_calc",
+        "Boats, aircraft, drones and rockets (D161). hull_stability: mass, waterplane_inertia or length and "
+        "beam, draft or KB, KG, heel_deg, moved_mass with moved_distance: GM and righting moment. "
+        "hull_resistance: mode displacement (speed, waterline_length, wetted_area, residuary_coefficient) or "
+        "planing (mass, power or speed, crouch_c). propeller: mode disc (thrust or power, D, v, rho), "
+        "coefficients (K_T, K_Q, n, D) or pitch (n, slip, v or pitch). anchor_chain: depth, weight_per_length"
+        " (N/m in water), horizontal_force or wind_speed with wind_area, anchor_mass with holding_power: "
+        "chain to let out. flight_performance: mass, S, span, Cd0, oswald, CL_max, speed, power, bank_deg, "
+        "battery_energy or fuel_mass: glide, stall, power, climb, range. multirotor_hover: mass, payload, "
+        "rotors, D, figure_of_merit, battery_energy, max_thrust of a rotor: hover power and time. "
+        "rocket_flight: dry_mass, propellant_mass, thrust with burn_time or isp, Cd, diameter: speed and "
+        "height; or stages [[m0, m1, isp], ...].",
+        (
+            "hull_stability",
+            "hull_resistance",
+            "propeller",
+            "anchor_chain",
+            "flight_performance",
+            "multirotor_hover",
+            "rocket_flight",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "forming_molding",
+        "eng_calc",
+        "Sheet metal, moulding, casting, welding and heat treatment (D162). sheet_bend: t, angle_deg (how "
+        "much the sheet turns), r, K, flanges [outer lengths], Rm with length (force), Re (springback): flat "
+        "length, force, overbend. sheet_blanking: perimeter or shapes [[perimeter, number], ...], t, Rm: "
+        "force, clearance. deep_drawing: d, h, t, first_ratio, next_ratio, Rm: blank, number of draws, force."
+        " injection_molding: projected_area, cavities, cavity_pressure; wall, melt_temperature, "
+        "mold_temperature, eject_temperature, diffusivity; shrinkage with part_size: clamp, cooling, cycle, "
+        "cavity size. casting: volume, surface, chvorinov (s/m2), shrinkage, head and gate_time: modulus, "
+        "riser, solidification, gates. welding_heat: U, I, speed, efficiency, composition {C, Mn, Cr, Mo, V, "
+        "Ni, Cu} in %, thickness, preheat: heat input, carbon equivalent, t8/5, preheat needed. "
+        "hardness_convert: one of HV, HB, HRC, Rm; or carbon (%): other scales, strength, hardness after "
+        "quenching. tool_deflection: d, overhang, F or kc, ap, fz, holder_stiffness, tolerance: how much a "
+        "cutter bends.",
+        (
+            "sheet_bend",
+            "sheet_blanking",
+            "deep_drawing",
+            "injection_molding",
+            "casting",
+            "welding_heat",
+            "hardness_convert",
+            "tool_deflection",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "reliability_production",
+        "eng_calc",
+        "Reliability, maintenance and production (D163). component_reliability: mtbf or shape and scale "
+        "(Weibull), time, target; or a test: hours, failures, confidence. system_reliability: block "
+        '{"series": [0.99, {"parallel": [0.9, 0.9]}, {"k": 2, "of": [...]}]}, common_cause. availability: '
+        "mtbf, mttr, logistic_delay, preventive_hours, target: downtime a year, copies needed. spare_parts: "
+        "mtbf or failure_rate, units, period, service_level: spares to keep. replacement_age: shape, scale, "
+        "cost_planned, cost_failure: when to change a part before it breaks. inventory_lot: demand a year, "
+        "order_cost, unit_cost, holding_rate, lead_time, demand_deviation, service_level: lot and reorder "
+        "point. line_cycle: available_time, demand, task_times: takt and stations; planned_time, downtime, "
+        "ideal_cycle, pieces, good_pieces: OEE. safety_function: channels 1 or 2, mttf_d (years), dc, beta, "
+        "test_interval (h), or pfh_parts; required a to e: range of performance level and SIL. backup_plan: "
+        "data, daily_change, keep_fulls, daily_kept, compression, rate, window, copies: space and time.",
+        (
+            "component_reliability",
+            "system_reliability",
+            "availability",
+            "spare_parts",
+            "replacement_age",
+            "inventory_lot",
+            "line_cycle",
+            "safety_function",
+            "backup_plan",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "building_services",
+        "eng_calc",
+        "Building services, water and energy balances (D164). Temperatures in C. heat_emitter: power, supply,"
+        " return, room, rated_dT, element_power, floor_area: radiators or heated floor. heat_pump: source, "
+        "sink, carnot_share or cop, heat; bins [[outside, kWh, water], ...]; electricity_price, fuel_price: "
+        "COP, seasonal, cost. air_duct: Q or heat with dT, D or friction (Pa/m) or speed, a and b, L, K: "
+        "size, speed, pressure, fan. cooling_load: surfaces [[A, U], ...], windows [[A, g, W/m2], ...], "
+        "people, equipment, air_flow, outside, inside: summer heat to remove. expansion_vessel: water_volume,"
+        " fill_temperature, max_temperature, static_height, safety_valve (gauge). chimney_draft: height, "
+        "gas_temperature, ambient, diameter with mass_flow, needed. simultaneous_demand: flows [[tap flow, "
+        "number], ...] with a, b, c; or powers [[W, number, share], ...]. solar_tilted: latitude, "
+        "day_of_year, tilt_deg, azimuth_deg (0 = towards the equator, west positive), global_horizontal "
+        "(Wh/m2 a day), obstacle_height, panel_length: sun on a panel, shadows, rows. energy_balance: "
+        "production and consumption (kWh in every hour), battery (kWh), power_limit, efficiency, buy_price, "
+        "sell_price: self-sufficiency, grid, saving. rain_runoff: surfaces [[m2, coefficient], ...], "
+        "intensity (mm/h) or idf_a, idf_n, duration; pipe_slope; yearly_rain (mm): flow, pipe, water to "
+        "collect. tank_balance: inflow and outflow in every step, capacity, start: size of a tank, overflow, "
+        "shortage. solar_collector: area, irradiance, eta0, a1, a2, fluid, ambient, energy_day, tank_volume: "
+        "efficiency and heat.",
+        (
+            "heat_emitter",
+            "heat_pump",
+            "air_duct",
+            "cooling_load",
+            "expansion_vessel",
+            "chimney_draft",
+            "simultaneous_demand",
+            "solar_tilted",
+            "energy_balance",
+            "rain_runoff",
+            "tank_balance",
+            "solar_collector",
         ),
         fields=("params",),
     ),

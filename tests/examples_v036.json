@@ -1,0 +1,2347 @@
+{
+ "project_list": [
+  {
+   "search": "pump"
+  }
+ ],
+ "project_guide": [
+  {
+   "id": "well_pump"
+  }
+ ],
+ "project_run": [
+  {
+   "id": "well_pump",
+   "use_examples": "yes"
+  }
+ ],
+ "chain_run": [
+  {
+   "steps": [
+    {
+     "name": "a",
+     "tool": "math_eval",
+     "params": {
+      "expr": "30+h",
+      "variables": {
+       "h": 1.5
+      }
+     }
+    },
+    {
+     "name": "b",
+     "operation": "pump_system",
+     "params": {
+      "mode": "power",
+      "Q": 0.001,
+      "H": "$a.float",
+      "rho": 1000,
+      "eta": 0.55
+     }
+    }
+   ]
+  }
+ ],
+ "operating_point": [
+  {
+   "curve_1": {
+    "points": [
+     [
+      0,
+      40
+     ],
+     [
+      2,
+      36
+     ],
+     [
+      4,
+      25
+     ]
+    ]
+   },
+   "curve_2": {
+    "coefficients": [
+     10,
+     0,
+     1.2
+    ]
+   }
+  }
+ ],
+ "duty_cycle": [
+  {
+   "segments": [
+    [
+     0.08,
+     2
+    ],
+    [
+     1e-05,
+     598
+    ]
+   ],
+   "capacity": 2.6,
+   "usable_fraction": 0.8,
+   "life_target": 8760
+  }
+ ],
+ "load_combinations": [
+  {
+   "permanent": 12,
+   "variable": [
+    {
+     "value": 8,
+     "psi0": 0.7,
+     "psi1": 0.5,
+     "psi2": 0.3
+    },
+    {
+     "value": 3,
+     "psi0": 0.5,
+     "psi1": 0.2,
+     "psi2": 0
+    }
+   ],
+   "accidental": 5
+  }
+ ],
+ "part_cost": [
+  {
+   "cycle_time": [
+    4,
+    "min"
+   ],
+   "setup_time": [
+    1,
+    "h"
+   ],
+   "lot": 50,
+   "machine_rate": 45,
+   "operator_rate": 28,
+   "operator_share": 0.5,
+   "material_mass": 0.8,
+   "material_price": 3.2,
+   "scrap_rate": 0.03,
+   "margin": 0.2
+  }
+ ],
+ "thermal_rise": [
+  {
+   "power": 60,
+   "resistance": 1.2,
+   "capacity": 900,
+   "time": [
+    10,
+    "min"
+   ],
+   "on_time": 120,
+   "off_time": 240,
+   "limit": 80
+  }
+ ],
+ "stiffness_chain": [
+  {
+   "stiffnesses": {
+    "screw": [
+     80,
+     "N/um"
+    ],
+    "bearing": [
+     120,
+     "N/um"
+    ],
+    "frame": [
+     50,
+     "N/um"
+    ]
+   },
+   "springs_parallel": {
+    "a": 20000000.0,
+    "b": 20000000.0
+   },
+   "force": 300,
+   "mass": 25
+  }
+ ],
+ "motor_selection": [
+  {
+   "segments": [
+    {
+     "time": 0.2,
+     "speed_start": 0,
+     "speed_end": 30,
+     "torque": 2
+    },
+    {
+     "time": 0.5,
+     "speed_start": 30,
+     "speed_end": 30,
+     "torque": 2
+    },
+    {
+     "time": 0.2,
+     "speed_start": 30,
+     "speed_end": 0,
+     "torque": 2
+    }
+   ],
+   "load_inertia": 0.02,
+   "motor_inertia": 0.0003,
+   "ratio": 5,
+   "efficiency": 0.9,
+   "rated_torque": 1.2,
+   "peak_torque": 3.5,
+   "max_speed": 300
+  }
+ ],
+ "cost_estimate": [
+  {
+   "items": [
+    [
+     "plaster",
+     120,
+     18.5
+    ],
+    [
+     "windows",
+     6,
+     650
+    ]
+   ],
+   "contingency": 0.1,
+   "overhead": 0.05,
+   "vat": 0.1
+  }
+ ],
+ "shaft_reactions": [
+  {
+   "support_a": 0,
+   "support_b": 0.2,
+   "forces": [
+    {
+     "x": 0.08,
+     "y": -1200,
+     "z": 440
+    },
+    {
+     "x": 0.27,
+     "y": -600
+    }
+   ]
+  }
+ ],
+ "critical_speed": [
+  {
+   "d": 0.03,
+   "L": 0.5,
+   "masses": [
+    [
+     4,
+     0.25
+    ]
+   ],
+   "n": [
+    1500,
+    "rpm"
+   ]
+  }
+ ],
+ "bushing_wear": [
+  {
+   "F": 400,
+   "d": 0.02,
+   "L": 0.02,
+   "n": [
+    60,
+    "rpm"
+   ],
+   "wear_rate": 2e-06,
+   "wear_allowed": 0.0002,
+   "life_required": [
+    2000,
+    "h"
+   ],
+   "mu": 0.15,
+   "pv_limit": 1.0
+  }
+ ],
+ "bearing_spectrum": [
+  {
+   "C": 14000,
+   "C0": 8000,
+   "segments": [
+    [
+     3000,
+     [
+      1500,
+      "rpm"
+     ],
+     0.3
+    ],
+    [
+     1500,
+     [
+      1500,
+      "rpm"
+     ],
+     0.7
+    ]
+   ],
+   "life_required": [
+    10000,
+    "h"
+   ]
+  }
+ ],
+ "linear_motion": [
+  {
+   "kind": "screw",
+   "C": 12000,
+   "F": 1500,
+   "lead": 0.005,
+   "n": [
+    1500,
+    "rpm"
+   ],
+   "root_diameter": 0.017,
+   "free_length": 0.8
+  },
+  {
+   "kind": "guide",
+   "C": 20000,
+   "F": 1500,
+   "speed": 0.5
+  }
+ ],
+ "chain_drive": [
+  {
+   "pitch": 0.0127,
+   "z1": 17,
+   "z2": 38,
+   "n1": [
+    700,
+    "rpm"
+   ],
+   "P": 2000,
+   "center": 0.4,
+   "breaking_load": 18000
+  }
+ ],
+ "worm_gear": [
+  {
+   "m": 0.004,
+   "z1": 1,
+   "z2": 40,
+   "d1": 0.04,
+   "mu": 0.06,
+   "P": 370,
+   "n1": [
+    1400,
+    "rpm"
+   ]
+  }
+ ],
+ "bevel_gear": [
+  {
+   "m": 0.003,
+   "z1": 20,
+   "z2": 40,
+   "b": 0.02,
+   "T1": 30
+  }
+ ],
+ "gear_contact": [
+  {
+   "m": 0.002,
+   "z1": 18,
+   "z2": 54,
+   "b": 0.02,
+   "T1": 10,
+   "sigma_allow": 1100000000.0
+  }
+ ],
+ "key_joint": [
+  {
+   "d": 0.03,
+   "T": 120,
+   "b": 0.008,
+   "h": 0.007,
+   "l": 0.04,
+   "p_allow": 100000000.0,
+   "tau_allow": 60000000.0
+  },
+  {
+   "kind": "spline",
+   "d": 0.03,
+   "T": 300,
+   "l": 0.03,
+   "teeth": 6,
+   "contact_height": 0.002
+  }
+ ],
+ "brake_clutch": [
+  {
+   "kind": "disc",
+   "mu": 0.35,
+   "F": 2000,
+   "r_o": 0.08,
+   "r_i": 0.05,
+   "faces": 2,
+   "inertia": 0.5,
+   "omega": 150,
+   "heated_mass": 1.2
+  },
+  {
+   "kind": "band",
+   "mu": 0.3,
+   "wrap_deg": 270,
+   "r": 0.1,
+   "torque_needed": 80
+  }
+ ],
+ "rope_drum": [
+  {
+   "load": 10000,
+   "parts": 2,
+   "rope_diameter": 0.008,
+   "drum_diameter": 0.2,
+   "breaking_load": 40000,
+   "speed": 0.1,
+   "rope_length": 30,
+   "drum_length": 0.3
+  }
+ ],
+ "column_resistance": [
+  {
+   "A": 0.0004534,
+   "I": 1.15857e-07,
+   "L": 2,
+   "fy": 235000000.0,
+   "curve": "c",
+   "gamma_M1": 1.05,
+   "N": 12000
+  }
+ ],
+ "snow_wind_load": [
+  {
+   "mode": "snow",
+   "q_ground": 1500,
+   "roof_deg": 35
+  },
+  {
+   "mode": "wind",
+   "v_ref": 25,
+   "terrain": "III",
+   "z": 10,
+   "cp": 1.2,
+   "area": 20
+  }
+ ],
+ "footing_pressure": [
+  {
+   "B": 1.8,
+   "L": 1.8,
+   "N": 400000,
+   "M_B": 60000,
+   "q_allow": 200000
+  }
+ ],
+ "bearing_capacity": [
+  {
+   "B": 1.5,
+   "L": 1.8,
+   "depth": 1,
+   "gamma": 18000,
+   "phi_deg": 30,
+   "c": 0,
+   "N": 400000,
+   "H": 20000,
+   "gamma_R": 2.3
+  },
+  {
+   "B": 1.5,
+   "gamma": 18000,
+   "depth": 1,
+   "c_u": 50000
+  }
+ ],
+ "soil_settlement": [
+  {
+   "q": 100000,
+   "B": 2,
+   "E_s": 15000000.0
+  },
+  {
+   "q": 100000,
+   "B": 2,
+   "L": 2,
+   "layers": [
+    [
+     2,
+     10000000.0
+    ],
+    [
+     3,
+     20000000.0
+    ]
+   ]
+  }
+ ],
+ "earth_pressure": [
+  {
+   "H": 3,
+   "gamma": 18000,
+   "phi_deg": 30,
+   "q": 5000
+  },
+  {
+   "H": 3,
+   "gamma": 18000,
+   "phi_deg": 30,
+   "delta_deg": 20
+  }
+ ],
+ "retaining_wall": [
+  {
+   "weights": [
+    [
+     60000,
+     1.4
+    ],
+    [
+     25000,
+     0.4
+    ]
+   ],
+   "thrust": 30000,
+   "thrust_arm": 1.0,
+   "B": 2.2,
+   "mu": 0.5,
+   "q_allow": 200000
+  }
+ ],
+ "concrete_section": [
+  {
+   "b": 0.3,
+   "h": 0.5,
+   "d": 0.45,
+   "A_s": 0.000942,
+   "f_ck": 25000000.0,
+   "f_yk": 450000000.0,
+   "M": 100000,
+   "V": 50000
+  }
+ ],
+ "timber_beam": [
+  {
+   "b": 0.12,
+   "h": 0.24,
+   "L": 4,
+   "q": 4000,
+   "f_mk": 24000000.0,
+   "f_vk": 4000000.0,
+   "k_mod": 0.8,
+   "E": 11000000000.0,
+   "q_service": 2800,
+   "k_def": 0.6
+  }
+ ],
+ "stairs_ramp": [
+  {
+   "height": 2.9
+  },
+  {
+   "height": 0.5,
+   "run": 7,
+   "max_slope": 0.08
+  }
+ ],
+ "facade_anchors": [
+  {
+   "wind_pressure": 900,
+   "anchor_capacity": 12000,
+   "spacing_x": 3.6,
+   "spacing_y": 2,
+   "area": 150
+  }
+ ],
+ "slope_stability": [
+  {
+   "slope_deg": 20,
+   "phi_deg": 32,
+   "c": 2000,
+   "gamma": 19000,
+   "z": 2,
+   "water_ratio": 0.3
+  }
+ ],
+ "geodesic": [
+  {
+   "from": [
+    45.4642,
+    9.19
+   ],
+   "to": [
+    41.9028,
+    12.4964
+   ],
+   "speed": [
+    90,
+    "km/h"
+   ]
+  },
+  {
+   "waypoints": [
+    [
+     45.46,
+     10.55
+    ],
+    [
+     45.55,
+     10.68
+    ],
+    [
+     45.7,
+     10.7
+    ]
+   ]
+  }
+ ],
+ "map_projection": [
+  {
+   "point": [
+    45.4642,
+    9.19
+   ]
+  },
+  {
+   "zone": 32,
+   "easting": 514859.0,
+   "northing": 5034481.0
+  }
+ ],
+ "traverse": [
+  {
+   "legs": [
+    [
+     100.02,
+     0
+    ],
+    [
+     80,
+     90.05
+    ],
+    [
+     100,
+     180
+    ],
+    [
+     80.01,
+     270
+    ]
+   ]
+  }
+ ],
+ "earthwork": [
+  {
+   "sections": [
+    [
+     0,
+     12,
+     0
+    ],
+    [
+     20,
+     8,
+     3
+    ],
+    [
+     40,
+     0,
+     10
+    ]
+   ],
+   "truck_volume": 15
+  },
+  {
+   "grid": [
+    [
+     10,
+     10.4
+    ],
+    [
+     10.6,
+     11
+    ]
+   ],
+   "cell_x": 10,
+   "cell_y": 10,
+   "level": 10.3
+  }
+ ],
+ "weighted_area": [
+  {
+   "rooms": [
+    [
+     "flat",
+     82,
+     1
+    ],
+    [
+     "balcony",
+     9,
+     0.3
+    ],
+    [
+     "cellar",
+     6,
+     0.25
+    ]
+   ],
+   "price_per_area": 2300
+  }
+ ],
+ "standard_atmosphere": [
+  {
+   "altitude": 1500
+  },
+  {
+   "pressure": 90000
+  }
+ ],
+ "tide_height": [
+  {
+   "mean_level": 1.8,
+   "constituents": [
+    [
+     1.2,
+     [
+      12.4206,
+      "h"
+     ],
+     100
+    ],
+    [
+     0.4,
+     [
+      12,
+      "h"
+     ],
+     130
+    ]
+   ],
+   "time": [
+    3,
+    "h"
+   ],
+   "depth_needed": 2,
+   "chart_depth": 0.5
+  }
+ ],
+ "switching_converter": [
+  {
+   "type": "buck",
+   "V_in": 12,
+   "V_out": 5,
+   "I_out": 2,
+   "f": 300000,
+   "ripple_voltage": 0.03
+  },
+  {
+   "type": "boost",
+   "V_in": 3.7,
+   "V_out": 5,
+   "I_out": 0.5,
+   "f": 600000,
+   "L": 4.7e-06,
+   "C": 2.2e-05
+  }
+ ],
+ "mosfet_losses": [
+  {
+   "V": 12,
+   "I": 2,
+   "R_ds_on": 0.02,
+   "duty": 0.42,
+   "f": 300000,
+   "t_rise": 1e-08,
+   "t_fall": 1e-08,
+   "Q_g": 1e-08,
+   "V_gate": 5,
+   "R_th": 50,
+   "ambient": 40
+  }
+ ],
+ "pcb_track": [
+  {
+   "I": 2,
+   "dT": 10,
+   "width": 0.001,
+   "length": 0.05,
+   "via_drill": 0.0003
+  }
+ ],
+ "track_impedance": [
+  {
+   "height": 0.0002,
+   "eps_r": 4.3,
+   "Z0": 50,
+   "thickness": 3.5e-05,
+   "rise_time": 1e-09
+  },
+  {
+   "type": "stripline",
+   "height": 0.0005,
+   "eps_r": 4.3,
+   "width": 0.0002
+  }
+ ],
+ "preferred_value": [
+  {
+   "value": 4870,
+   "series": "E24"
+  },
+  {
+   "ratio": 3.7,
+   "series": "E24"
+  }
+ ],
+ "circuit_solve": [
+  {
+   "elements": [
+    {
+     "type": "V",
+     "name": "V1",
+     "nodes": [
+      "in",
+      "0"
+     ],
+     "value": 10
+    },
+    {
+     "type": "R",
+     "nodes": [
+      "in",
+      "out"
+     ],
+     "value": 1000
+    },
+    {
+     "type": "R",
+     "nodes": [
+      "out",
+      "0"
+     ],
+     "value": 2000
+    }
+   ]
+  },
+  {
+   "elements": [
+    {
+     "type": "V",
+     "nodes": [
+      "in",
+      "0"
+     ],
+     "value": 1
+    },
+    {
+     "type": "R",
+     "nodes": [
+      "in",
+      "out"
+     ],
+     "value": 1000
+    },
+    {
+     "type": "C",
+     "nodes": [
+      "out",
+      "0"
+     ],
+     "value": 1e-07
+    }
+   ],
+   "f": 1591.549
+  }
+ ],
+ "amplifier_noise": [
+  {
+   "R_source": 1000,
+   "R_feedback": 9000,
+   "R_ground": 1000,
+   "e_n": 5,
+   "i_n": 0.5,
+   "bandwidth": 20000,
+   "signal": 0.01
+  }
+ ],
+ "active_filter": [
+  {
+   "f_cut": 1000,
+   "C": 1e-08
+  }
+ ],
+ "digital_line": [
+  {
+   "mode": "i2c_pullup",
+   "V": 3.3,
+   "bus_capacitance": 1e-10,
+   "rise_time": 3e-07
+  },
+  {
+   "mode": "crystal",
+   "load_capacitance": 1.25e-11,
+   "stray_capacitance": 4e-12
+  },
+  {
+   "mode": "uart",
+   "clock": 16000000,
+   "baud": 115200
+  }
+ ],
+ "antenna": [
+  {
+   "f": 868000000.0,
+   "R": 36,
+   "X": 21,
+   "power": 0.025,
+   "distance": 10
+  }
+ ],
+ "strain_bridge": [
+  {
+   "V_ex": 5,
+   "gauge_factor": 2,
+   "strain": 0.0005,
+   "bridge": "full_bending"
+  },
+  {
+   "V_ex": 5,
+   "rated_output": 2,
+   "bits": 24,
+   "V_ref": 5,
+   "gain": 128,
+   "capacity": 50
+  }
+ ],
+ "engine_power": [
+  {
+   "bore": 0.039,
+   "stroke": 0.0414,
+   "n": [
+    7500,
+    "rpm"
+   ],
+   "volumetric_efficiency": 0.8,
+   "brake_efficiency": 0.24,
+   "compression_ratio": 10
+  }
+ ],
+ "cylinder_pressure": [
+  {
+   "bore": 0.039,
+   "stroke": 0.0414,
+   "rod": 0.078,
+   "n": [
+    7500,
+    "rpm"
+   ],
+   "compression_ratio": 10
+  }
+ ],
+ "crank_torque": [
+  {
+   "bore": 0.039,
+   "stroke": 0.0414,
+   "rod": 0.078,
+   "n": [
+    7500,
+    "rpm"
+   ],
+   "curve": [
+    [
+     -180,
+     95000
+    ],
+    [
+     -90,
+     150000
+    ],
+    [
+     -30,
+     900000
+    ],
+    [
+     0,
+     2900000
+    ],
+    [
+     12,
+     4300000
+    ],
+    [
+     30,
+     2700000
+    ],
+    [
+     60,
+     1000000
+    ],
+    [
+     120,
+     400000
+    ],
+    [
+     180,
+     280000
+    ]
+   ],
+   "reciprocating_mass": 0.11,
+   "speed_fluctuation": 0.05
+  }
+ ],
+ "engine_balance": [
+  {
+   "stroke": 0.0414,
+   "rod": 0.078,
+   "n": [
+    7500,
+    "rpm"
+   ],
+   "reciprocating_mass": 0.11,
+   "balance_share": 0.5
+  }
+ ],
+ "valve_train": [
+  {
+   "lift": 0.005,
+   "open_btdc": 10,
+   "close_abdc": 40,
+   "exhaust_close_atdc": 10,
+   "n": [
+    7500,
+    "rpm"
+   ],
+   "valve_diameter": 0.019,
+   "moving_mass": 0.04,
+   "spring_rate": 15000,
+   "spring_preload": 90,
+   "bore": 0.039,
+   "stroke": 0.0414
+  }
+ ],
+ "pipe_tuning": [
+  {
+   "kind": "exhaust",
+   "n": [
+    7500,
+    "rpm"
+   ],
+   "exhaust_open_deg": 50
+  },
+  {
+   "kind": "intake_helmholtz",
+   "area": 0.0002,
+   "length": 0.2,
+   "volume": 3e-05
+  }
+ ],
+ "fuel_mixture": [
+  {
+   "C": 8,
+   "H": 15,
+   "lambda": 1.1
+  }
+ ],
+ "hull_stability": [
+  {
+   "mass": 1800,
+   "length": 6.2,
+   "beam": 2.2,
+   "draft": 0.4,
+   "KG": 0.8,
+   "heel_deg": 10,
+   "moved_mass": 160,
+   "moved_distance": 0.8
+  }
+ ],
+ "hull_resistance": [
+  {
+   "speed": [
+    5,
+    "kn"
+   ],
+   "waterline_length": 7,
+   "wetted_area": 13,
+   "residuary_coefficient": 0.002
+  },
+  {
+   "mode": "planing",
+   "mass": 1800,
+   "power": [
+    85,
+    "kW"
+   ],
+   "crouch_c": 180
+  }
+ ],
+ "propeller": [
+  {
+   "mode": "disc",
+   "thrust": 900,
+   "D": 0.33,
+   "v": 4,
+   "rho": 1025
+  },
+  {
+   "mode": "coefficients",
+   "K_T": 0.17,
+   "K_Q": 0.026,
+   "n": [
+    1200,
+    "rpm"
+   ],
+   "D": 0.33,
+   "v": 4,
+   "rho": 1025
+  },
+  {
+   "mode": "pitch",
+   "v": 15,
+   "n": [
+    2700,
+    "rpm"
+   ],
+   "slip": 0.12
+  }
+ ],
+ "anchor_chain": [
+  {
+   "depth": 6,
+   "weight_per_length": 12,
+   "wind_speed": 15,
+   "wind_area": 6,
+   "anchor_mass": 12,
+   "holding_power": 15
+  }
+ ],
+ "flight_performance": [
+  {
+   "mass": 450,
+   "S": 12,
+   "span": 9,
+   "Cd0": 0.03,
+   "CL_max": 1.7,
+   "speed": 45,
+   "power": 60000,
+   "bank_deg": 30,
+   "battery_energy": [
+    20,
+    "kWh"
+   ]
+  }
+ ],
+ "multirotor_hover": [
+  {
+   "mass": 1.5,
+   "rotors": 4,
+   "D": 0.254,
+   "battery_energy": [
+    74,
+    "Wh"
+   ],
+   "max_thrust": 9
+  }
+ ],
+ "rocket_flight": [
+  {
+   "dry_mass": 0.12,
+   "propellant_mass": 0.012,
+   "thrust": 6,
+   "burn_time": 1.7,
+   "Cd": 0.6,
+   "diameter": 0.03
+  },
+  {
+   "stages": [
+    [
+     500000,
+     150000,
+     300
+    ],
+    [
+     120000,
+     30000,
+     340
+    ]
+   ]
+  }
+ ],
+ "sheet_bend": [
+  {
+   "t": 0.002,
+   "angle_deg": 90,
+   "r": 0.002,
+   "flanges": [
+    0.05,
+    0.08,
+    0.05
+   ],
+   "Rm": 400000000.0,
+   "length": 0.5,
+   "Re": 250000000.0
+  }
+ ],
+ "sheet_blanking": [
+  {
+   "t": 0.002,
+   "shapes": [
+    [
+     0.36,
+     1
+    ],
+    [
+     0.0251,
+     6
+    ]
+   ],
+   "Rm": 400000000.0
+  }
+ ],
+ "deep_drawing": [
+  {
+   "d": 0.06,
+   "h": 0.08,
+   "t": 0.001,
+   "Rm": 350000000.0
+  }
+ ],
+ "injection_molding": [
+  {
+   "projected_area": 0.006,
+   "cavities": 2,
+   "cavity_pressure": 40000000.0,
+   "wall": 0.002,
+   "melt_temperature": [
+    230,
+    "C"
+   ],
+   "mold_temperature": 50,
+   "eject_temperature": 90,
+   "diffusivity": 9e-08,
+   "other_time": 8,
+   "part_mass": 0.025,
+   "shrinkage": 0.005,
+   "part_size": 0.1
+  }
+ ],
+ "casting": [
+  {
+   "volume": 0.001,
+   "surface": 0.08,
+   "chvorinov": 1500000,
+   "shrinkage": 0.04,
+   "head": 0.15,
+   "gate_time": 6
+  }
+ ],
+ "welding_heat": [
+  {
+   "U": 26,
+   "I": 240,
+   "speed": 0.006,
+   "efficiency": 0.8,
+   "composition": {
+    "C": 0.18,
+    "Mn": 1.4,
+    "Cr": 0.1
+   },
+   "thickness": 0.02
+  }
+ ],
+ "hardness_convert": [
+  {
+   "HRC": 50
+  },
+  {
+   "HB": 200,
+   "carbon": 0.45
+  }
+ ],
+ "tool_deflection": [
+  {
+   "d": 0.008,
+   "overhang": 0.03,
+   "kc": 1800000000.0,
+   "ap": 0.002,
+   "fz": 4e-05,
+   "tolerance": 2e-05
+  }
+ ],
+ "component_reliability": [
+  {
+   "mtbf": 50000,
+   "time": 8760,
+   "target": 0.9
+  },
+  {
+   "hours": 20000,
+   "failures": 1,
+   "confidence": 0.9
+  },
+  {
+   "shape": 2.5,
+   "scale": 12000,
+   "time": 5000
+  }
+ ],
+ "system_reliability": [
+  {
+   "block": {
+    "series": [
+     0.99,
+     {
+      "parallel": [
+       0.9,
+       0.9
+      ]
+     },
+     {
+      "k": 2,
+      "of": [
+       0.95,
+       0.95,
+       0.95
+      ]
+     }
+    ]
+   },
+   "common_cause": 0.001
+  }
+ ],
+ "availability": [
+  {
+   "mtbf": 2000,
+   "mttr": 6,
+   "logistic_delay": 18,
+   "target": 0.999
+  }
+ ],
+ "spare_parts": [
+  {
+   "mtbf": 20000,
+   "units": 12,
+   "period": 4000,
+   "service_level": 0.95
+  }
+ ],
+ "replacement_age": [
+  {
+   "shape": 3,
+   "scale": 10000,
+   "cost_planned": 200,
+   "cost_failure": 1800
+  }
+ ],
+ "inventory_lot": [
+  {
+   "demand": 12000,
+   "order_cost": 60,
+   "unit_cost": 8,
+   "holding_rate": 0.2,
+   "lead_time": 7,
+   "demand_deviation": 9,
+   "service_level": 0.95
+  }
+ ],
+ "line_cycle": [
+  {
+   "available_time": 27000,
+   "demand": 450,
+   "task_times": [
+    25,
+    40,
+    18,
+    32,
+    12
+   ],
+   "planned_time": 28800,
+   "downtime": 2400,
+   "ideal_cycle": 50,
+   "pieces": 480,
+   "good_pieces": 470
+  }
+ ],
+ "safety_function": [
+  {
+   "channels": 2,
+   "mttf_d": 40,
+   "dc": 0.9,
+   "beta": 0.02,
+   "required": "d"
+  },
+  {
+   "pfh_parts": [
+    1e-07,
+    5e-08,
+    2e-07
+   ]
+  }
+ ],
+ "backup_plan": [
+  {
+   "data": [
+    4,
+    "TB"
+   ],
+   "daily_change": 0.02,
+   "rate": [
+    110,
+    "MB/s"
+   ],
+   "window": [
+    8,
+    "h"
+   ],
+   "compression": 1.4,
+   "copies": 2
+  }
+ ],
+ "heat_emitter": [
+  {
+   "power": 1500,
+   "supply": 45,
+   "return": 38,
+   "room": 20,
+   "element_power": 110,
+   "floor_area": 20
+  }
+ ],
+ "heat_pump": [
+  {
+   "source": 2,
+   "sink": 45,
+   "heat": 6000,
+   "electricity_price": 0.28,
+   "fuel_price": 0.11
+  },
+  {
+   "bins": [
+    [
+     -5,
+     1200,
+     45
+    ],
+    [
+     2,
+     5200,
+     40
+    ],
+    [
+     8,
+     4100,
+     35
+    ]
+   ]
+  }
+ ],
+ "air_duct": [
+  {
+   "Q": [
+    600,
+    "m3/h"
+   ],
+   "friction": 0.8,
+   "L": 25,
+   "K": 6
+  },
+  {
+   "heat": 3000,
+   "dT": 10,
+   "a": 0.3,
+   "b": 0.2,
+   "L": 10
+  }
+ ],
+ "cooling_load": [
+  {
+   "surfaces": [
+    [
+     60,
+     0.3
+    ],
+    [
+     12,
+     1.4
+    ]
+   ],
+   "windows": [
+    [
+     12,
+     0.35,
+     450
+    ]
+   ],
+   "people": 6,
+   "equipment": 900,
+   "air_flow": [
+    180,
+    "m3/h"
+   ],
+   "outside": 34,
+   "inside": 26
+  }
+ ],
+ "expansion_vessel": [
+  {
+   "water_volume": 0.2,
+   "max_temperature": 70,
+   "static_height": 8,
+   "safety_valve": 300000.0
+  }
+ ],
+ "chimney_draft": [
+  {
+   "height": 7,
+   "gas_temperature": 150,
+   "ambient": 10,
+   "diameter": 0.15,
+   "mass_flow": 0.015,
+   "needed": 12
+  }
+ ],
+ "simultaneous_demand": [
+  {
+   "flows": [
+    [
+     [
+      0.1,
+      "L/s"
+     ],
+     3
+    ],
+    [
+     [
+      0.2,
+      "L/s"
+     ],
+     1
+    ]
+   ]
+  },
+  {
+   "powers": [
+    [
+     2000,
+     6,
+     0.4
+    ],
+    [
+     3500,
+     1,
+     1
+    ]
+   ]
+  }
+ ],
+ "solar_tilted": [
+  {
+   "latitude": 45.5,
+   "day_of_year": 355,
+   "tilt_deg": 35,
+   "global_horizontal": 1300,
+   "obstacle_height": 2,
+   "panel_length": 1.7
+  }
+ ],
+ "energy_balance": [
+  {
+   "production": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0.3,
+    1,
+    2,
+    3,
+    3.6,
+    3.8,
+    3.5,
+    2.8,
+    1.8,
+    0.8,
+    0.2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "consumption": [
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.8,
+    0.5,
+    0.4,
+    0.4,
+    0.6,
+    1.2,
+    0.6,
+    0.4,
+    0.4,
+    0.5,
+    0.8,
+    1.5,
+    1.8,
+    1.4,
+    0.9,
+    0.5,
+    0.4
+   ],
+   "battery": 10,
+   "buy_price": 0.28,
+   "sell_price": 0.08,
+   "cyclic": "yes"
+  }
+ ],
+ "rain_runoff": [
+  {
+   "surfaces": [
+    [
+     250,
+     0.95
+    ],
+    [
+     400,
+     0.3
+    ]
+   ],
+   "intensity": 120,
+   "pipe_slope": 0.01,
+   "yearly_rain": 950
+  }
+ ],
+ "tank_balance": [
+  {
+   "inflow": [
+    5,
+    5,
+    5,
+    5
+   ],
+   "outflow": [
+    0,
+    12,
+    6,
+    2
+   ],
+   "capacity": 10
+  }
+ ],
+ "solar_collector": [
+  {
+   "area": 4,
+   "irradiance": 800,
+   "fluid": 50,
+   "ambient": 15,
+   "energy_day": 4500,
+   "tank_volume": 0.3
+  }
+ ],
+ "pneumatic_cylinder": [
+  {
+   "D": 0.05,
+   "d": 0.02,
+   "stroke": 0.2,
+   "p": 600000.0,
+   "cycles_per_minute": 15,
+   "valve_flow": [
+    600,
+    "L/min"
+   ]
+  }
+ ],
+ "valve_flow": [
+  {
+   "Kv": 10,
+   "dp": 100000.0
+  },
+  {
+   "fluid": "gas",
+   "Kv": 1,
+   "p1": 700000.0,
+   "p2": 300000.0
+  }
+ ],
+ "water_hammer": [
+  {
+   "v": 1.5,
+   "L": 500,
+   "D": 0.1,
+   "t_wall": 0.004,
+   "E": 200000000000.0,
+   "closing_time": 0.3,
+   "static_pressure": 500000.0
+  }
+ ],
+ "pipe_network": [
+  {
+   "sources": {
+    "tank": 30
+   },
+   "nodes": {
+    "A": 0.002,
+    "B": 0.003
+   },
+   "pipes": [
+    [
+     "tank",
+     "A",
+     100,
+     0.08
+    ],
+    [
+     "A",
+     "B",
+     80,
+     0.06
+    ],
+    [
+     "tank",
+     "B",
+     120,
+     0.06
+    ]
+   ]
+  }
+ ],
+ "gas_accumulator": [
+  {
+   "p1": 10000000.0,
+   "p2": 20000000.0,
+   "volume_needed": 0.002
+  }
+ ],
+ "refrigeration_cycle": [
+  {
+   "h1": 410000,
+   "h2s": 440000,
+   "h3": 250000,
+   "isentropic_efficiency": 0.7,
+   "cooling_power": 5000,
+   "v1": 0.05
+  }
+ ],
+ "transient_slab": [
+  {
+   "thickness": 0.1,
+   "k": 1.5,
+   "rho": 2200,
+   "cp": 900,
+   "T_initial": 20,
+   "left_temperature": 100,
+   "right_temperature": 20,
+   "right_h": 10,
+   "time": 3600
+  }
+ ],
+ "orbit_position": [
+  {
+   "a": 26600000,
+   "e": 0.74,
+   "time_since_periapsis": 7200,
+   "i_deg": 63.4
+  }
+ ],
+ "drive_cycle": [
+  {
+   "speeds": [
+    0,
+    3,
+    6,
+    9,
+    12,
+    12,
+    12,
+    12,
+    8,
+    4,
+    0
+   ],
+   "mass": 1400,
+   "cd": 0.3,
+   "frontal_area": 2.2,
+   "crr": 0.01,
+   "regeneration": 0.6,
+   "auxiliary_power": 300,
+   "battery_energy": [
+    50,
+    "kWh"
+   ]
+  }
+ ],
+ "vehicle_braking": [
+  {
+   "speed": 25,
+   "mu": 0.8,
+   "wheelbase": 2.6,
+   "cg_height": 0.55,
+   "front_share": 0.55,
+   "brake_front_share": 0.75,
+   "mass": 1400,
+   "disc_mass": 7
+  }
+ ],
+ "vehicle_cornering": [
+  {
+   "radius": 50,
+   "mu": 0.8,
+   "speed": 15,
+   "track": 1.5,
+   "cg_height": 0.55,
+   "wheelbase": 2.6,
+   "mass": 1400,
+   "front_share": 0.55,
+   "stiffness_front": 90000,
+   "stiffness_rear": 95000
+  }
+ ],
+ "motor_constants": [
+  {
+   "Kv": 900,
+   "R": 0.1,
+   "V": 14.8,
+   "I0": 0.6,
+   "I": 10,
+   "turns": 12,
+   "new_turns": 14
+  }
+ ],
+ "pv_string": [
+  {
+   "Voc": 49.5,
+   "Vmp": 41.5,
+   "Isc": 13.9,
+   "V_max": 1000,
+   "V_mppt_min": 200,
+   "V_mppt_max": 800,
+   "I_max": 22,
+   "power": 6000,
+   "module_power": 440,
+   "inverter_power": 6000
+  }
+ ],
+ "motor_starting": [
+  {
+   "power": 15000,
+   "method": "star_delta",
+   "source_impedance": 0.05,
+   "load_torque_ratio": 0.3,
+   "inertia": 0.8,
+   "n": [
+    1460,
+    "rpm"
+   ]
+  }
+ ],
+ "lightning_risk": [
+  {
+   "length": 20,
+   "width": 12,
+   "height": 9,
+   "ground_flash_density": 4,
+   "location_factor": 0.5,
+   "tolerable_frequency": 0.005
+  }
+ ],
+ "demand_current": [
+  {
+   "loads": [
+    {
+     "name": "lathe",
+     "power": 5500,
+     "cos_phi": 0.8,
+     "use": 0.75,
+     "number": 2
+    },
+    {
+     "name": "lights",
+     "power": 1200
+    }
+   ],
+   "diversity": 0.8
+  }
+ ],
+ "kalman_filter": [
+  {
+   "F": [
+    [
+     1,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "H": [
+    [
+     1,
+     0
+    ]
+   ],
+   "Q": [
+    [
+     0.01,
+     0
+    ],
+    [
+     0,
+     0.01
+    ]
+   ],
+   "R": [
+    [
+     1
+    ]
+   ],
+   "x0": [
+    0,
+    0
+   ],
+   "P0": [
+    [
+     10,
+     0
+    ],
+    [
+     0,
+     10
+    ]
+   ],
+   "measurements": [
+    1.1,
+    1.9,
+    3.2,
+    null,
+    5.1
+   ]
+  }
+ ],
+ "sensor_fusion": [
+  {
+   "values": [
+    20.1,
+    20.6
+   ],
+   "deviations": [
+    0.2,
+    0.5
+   ]
+  },
+  {
+   "mode": "complementary",
+   "rates": [
+    1,
+    1,
+    1
+   ],
+   "references": [
+    0,
+    0.02,
+    0.01
+   ],
+   "dt": 0.01,
+   "tau": 0.5
+  }
+ ],
+ "spectrum": [
+  {
+   "samples": [
+    0,
+    1,
+    0,
+    -1,
+    0,
+    1,
+    0,
+    -1,
+    0,
+    1,
+    0,
+    -1,
+    0,
+    1,
+    0,
+    -1,
+    0,
+    1,
+    0,
+    -1,
+    0,
+    1,
+    0,
+    -1,
+    0,
+    1,
+    0,
+    -1,
+    0,
+    1,
+    0,
+    -1
+   ],
+   "fs": 100
+  }
+ ],
+ "camera_view": [
+  {
+   "sensor_width": 0.0071,
+   "pixels": 2448,
+   "distance": 0.5,
+   "field_width": 0.15,
+   "f_number": 8,
+   "smallest_detail": 0.0002,
+   "speed": 0.3
+  }
+ ],
+ "camera_project": [
+  {
+   "fx": 1200,
+   "cx": 640,
+   "cy": 360,
+   "k1": -0.1,
+   "points": [
+    [
+     0.1,
+     0.05,
+     1
+    ]
+   ]
+  },
+  {
+   "fx": 1200,
+   "cx": 640,
+   "cy": 360,
+   "k1": -0.1,
+   "pixels": [
+    [
+     760,
+     420
+    ]
+   ],
+   "depth": 1
+  }
+ ],
+ "stereo_depth": [
+  {
+   "focal_pixels": 1200,
+   "baseline": 0.12,
+   "disparity": 48
+  }
+ ],
+ "color_convert": [
+  {
+   "hex": "#1E90FF",
+   "compare": {
+    "rgb": [
+     255,
+     255,
+     255
+    ]
+   }
+  }
+ ],
+ "raid_storage": [
+  {
+   "level": "6",
+   "disks": 8,
+   "disk_size": [
+    16,
+    "TB"
+   ],
+   "disk_iops": 150,
+   "afr": 0.015,
+   "rebuild_rate": [
+    150,
+    "MB/s"
+   ]
+  }
+ ],
+ "ip_subnet": [
+  {
+   "network": "192.0.2.0/24",
+   "hosts": [
+    100,
+    50,
+    10
+   ],
+   "address": "192.0.2.77"
+  }
+ ],
+ "network_delay": [
+  {
+   "bandwidth": [
+    1,
+    "Gbit/s"
+   ],
+   "distance": 8000000,
+   "size": [
+    10,
+    "GB"
+   ],
+   "window": [
+    4,
+    "MB"
+   ]
+  }
+ ],
+ "boolean_logic": [
+  {
+   "expression": "A AND B OR A AND NOT B OR NOT A AND C",
+   "equals": "A OR C"
+  }
+ ],
+ "markov_chain": [
+  {
+   "P": [
+    [
+     0.95,
+     0.04,
+     0.01
+    ],
+    [
+     0.3,
+     0.6,
+     0.1
+    ],
+    [
+     0.5,
+     0,
+     0.5
+    ]
+   ],
+   "states": [
+    "ok",
+    "worn",
+    "broken"
+   ],
+   "start": "ok",
+   "steps": 10,
+   "target": "broken"
+  }
+ ],
+ "interpolate": [
+  {
+   "x": [
+    0,
+    1,
+    2,
+    4
+   ],
+   "y": [
+    0,
+    1,
+    4,
+    16
+   ],
+   "at": [
+    1.5,
+    3
+   ],
+   "method": "cubic_spline",
+   "derivative": "yes"
+  }
+ ],
+ "game_matrix": [
+  {
+   "payoff": [
+    [
+     0,
+     -1,
+     1
+    ],
+    [
+     1,
+     0,
+     -1
+    ],
+    [
+     -1,
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "payoff": [
+    [
+     3,
+     0
+    ],
+    [
+     5,
+     1
+    ]
+   ],
+   "payoff_column": [
+    [
+     3,
+     5
+    ],
+    [
+     0,
+     1
+    ]
+   ]
+  }
+ ],
+ "portfolio_risk": [
+  {
+   "weights": [
+    0.6,
+    0.4
+   ],
+   "returns": [
+    0.07,
+    0.03
+   ],
+   "volatilities": [
+    0.16,
+    0.06
+   ],
+   "correlations": [
+    [
+     1,
+     0.1
+    ],
+    [
+     0.1,
+     1
+    ]
+   ],
+   "value": 50000,
+   "days": 21
+  }
+ ],
+ "scenario_simulation": [
+  {
+   "start": 10000,
+   "mean_return": 0.05,
+   "volatility": 0.12,
+   "years": 20,
+   "contribution": 3600,
+   "target": 100000,
+   "inflation": 0.02
+  }
+ ],
+ "property_return": [
+  {
+   "price": 150000,
+   "purchase_costs": 12000,
+   "yearly_rent": 8400,
+   "vacancy": 0.05,
+   "yearly_costs": 1500,
+   "tax_rate": 0.21,
+   "loan": 100000,
+   "loan_rate": 0.035,
+   "loan_years": 20,
+   "years": 10,
+   "growth": 0.01,
+   "income": 2600,
+   "comparables": [
+    [
+     210000,
+     95,
+     1
+    ],
+    [
+     185000,
+     80,
+     0.95
+    ]
+   ]
+  }
+ ],
+ "company_value": [
+  {
+   "cash_flows": [
+    90000,
+    95000,
+    100000
+   ],
+   "wacc": 0.09,
+   "net_debt": 200000,
+   "shares": 10000
+  },
+  {
+   "receipts": [
+    5000,
+    8000,
+    12000
+   ],
+   "payments": [
+    9000,
+    9000,
+    9000
+   ],
+   "cash_start": 3000
+  }
+ ],
+ "titration": [
+  {
+   "c_analyte": 0.1,
+   "V_analyte": [
+    25,
+    "mL"
+   ],
+   "c_titrant": 0.1,
+   "pKa": 4.76
+  }
+ ],
+ "distillation_stages": [
+  {
+   "alpha": 2.5,
+   "x_feed": 0.5,
+   "x_distillate": 0.95,
+   "x_bottom": 0.05,
+   "feed": 100,
+   "efficiency": 0.6
+  }
+ ],
+ "chemical_reactor": [
+  {
+   "type": "stirred_series",
+   "tanks": 3,
+   "k": 0.002,
+   "c0": 1000,
+   "Q": 0.001,
+   "conversion": 0.9
+  }
+ ],
+ "chemical_equilibrium": [
+  {
+   "coefficients": {
+    "N2O4": -1,
+    "NO2": 2
+   },
+   "start": {
+    "N2O4": 0.1
+   },
+   "K": 0.0046
+  }
+ ]
+}

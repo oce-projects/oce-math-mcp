@@ -1,6 +1,6 @@
 # `oce-math-mcp` V3 specification: final tool catalogue
 
-Spec version: **5.31.0** of 2026-12-23 (3.1.0: 3D drawing operations in `geom3d_calc` and the
+Spec version: **5.32.0** of 2026-12-29 (3.1.0: 3D drawing operations in `geom3d_calc` and the
 `show_steps` field, decisions D22 and D23; 3.2.0: `date_calc` with recurring events, time zones, real
 hours between two instants, age in months and weeks, decision D24; 3.3.0: tool status in server
 0.1.0, `lean_check` with code filter and axiom check, decision D36; 3.4.0:
@@ -65,7 +65,8 @@ decision D47;
 5.28.0: training of neural networks, decision D150: 12 operations of `eng_calc` in the drawer `model_training`, level 37;
 5.29.0: embeddings and search, decision D151: 10 operations of `eng_calc` in the drawer `retrieval`, level 38;
 5.30.0: basic and generative neural networks, decision D152: 12 operations of `eng_calc` in the drawer `neural_networks`, level 39;
-5.31.0: measurement uncertainty and tolerances, decision D153: 10 operations of `eng_calc` in the drawer `uncertainty_tolerances`, level 40). Server: `oce-math-mcp` (package `oce_math_mcp`).
+5.31.0: measurement uncertainty and tolerances, decision D153: 10 operations of `eng_calc` in the drawer `uncertainty_tolerances`, level 40;
+5.32.0: guided projects, chains of calculations and the calculations missing from 100 projects of ten trades, decisions D154-D165: 135 operations of `eng_calc`, levels 41-50). Server: `oce-math-mcp` (package `oce_math_mcp`).
 
 **This spec replaces V2** (`SPEC_OCE_MATH_MCP_E_PIANO_V2.md`) for the tool catalogue and for the
 JSON schemas. The decisions behind it are D13-D21 in `docs/DECISIONS.md`.
@@ -98,7 +99,7 @@ server are equal.
 | 7 | `lean_check` | formal proofs in Lean 4 + Mathlib | done in 0.1.0 |
 | 8 | `date_calc` | Italian calendar `Europe/Rome`, age, holidays, daylight saving time, deadlines | done in 0.1.0 |
 | 9 | `geom3d_calc` | 3D geometry, CAD, CNC, robotics, calculations for 3D drawing | done in 0.1.0 |
-| 10 | `eng_calc` | engineering formulas (299 operations) | done: the first 25 in 0.2.0 and with D44, the others one subject at a time |
+| 10 | `eng_calc` | engineering formulas (434 operations) | done: the first 25 in 0.2.0 and with D44, the others one subject at a time |
 
 Every operation of the contract is implemented. The error `NOT_IMPLEMENTED` stays reserved for an
 operation that is in the contract before its code.
@@ -114,7 +115,7 @@ A model sees **drawers**, not the 10 tools. The 4 largest tools are split by sub
 
 | Tool | Operations | Drawers |
 |---|---:|---:|
-| `eng_calc` | 299 | 34 |
+| `eng_calc` | 434 | 45 |
 | `math_solve` | 39 | 5 |
 | `number_theory` | 26 | 3 |
 | `geom3d_calc` | 36 | 5 |
@@ -125,7 +126,7 @@ are the same. The rule comes from an earlier assistant of the maintainer: 167 fl
 local model invent tool names, 14 drawers took the right choice from 52% to 100%. No tool has more
 than 12 operations; the split tools give drawers of 5 to 12.
 
-- `OCE_MATH_TOOLSET=drawers` (default) lists the 53 drawers: 28 in D122, the others added one subject at a
+- `OCE_MATH_TOOLSET=drawers` (default) lists the 64 drawers: 28 in D122, the others added one subject at a
   time (D124, D125, D127-D138, D143-D153);
   `classic` lists the 10 tools.
 - Every name of both sets can always be called; the response carries the name that was called.
@@ -156,27 +157,27 @@ than 12 operations; the split tools give drawers of 5 to 12.
 | `geom3d_measure` | `geom3d_calc` | `point_plane_distance`, `line_plane_intersect`, `point_line_distance`, `intersect`, `solid_properties`, `section_properties`, `mesh_properties`, `composite_properties`, `point_cloud` | 1917 |
 | `geom3d_sketch` | `geom3d_calc` | `pcd_holes`, `polygon_2d`, `circle_3pts`, `arc_fillet`, `triangle_solve`, `curve_points`, `feature_points`, `pattern` | 1342 |
 | `robotics` | `geom3d_calc` | `robot_fk`, `robot_jacobian`, `robot_ik`, `robot_dynamics`, `trajectory`, `mobile_robot` | 1295 |
-| `control_signals` | `eng_calc` | `tf_analysis`, `frequency_response`, `routh_hurwitz`, `root_locus`, `state_space`, `discretize`, `filter_design`, `sampling`, `plc_timing` | 2307 |
+| `control_signals` | `eng_calc` | `tf_analysis`, `frequency_response`, `routh_hurwitz`, `root_locus`, `state_space`, `discretize`, `filter_design`, `sampling`, `plc_timing`, `kalman_filter`, `sensor_fusion`, `spectrum` | 2813 |
 | `cnc` | `geom3d_calc` | `tool_life`, `surface_finish`, `gcode_arc`, `toolpath_offset`, `thread_geometry`, `five_axis` | 1161 |
 | `eng_structures` | `eng_calc` | `hooke_elastic`, `beam_calc`, `continuous_beam`, `plate_bending`, `truss`, `frame`, `cable_catenary`, `euler_buckling`, `torsion_section`, `pressure_vessel` | 2436 |
 | `eng_stress` | `eng_calc` | `stress_criterion`, `strain_analysis`, `stress_concentration`, `thermal_stress`, `fatigue_life`, `contact_hertz`, `interference_fit`, `material_lookup` | 1943 |
 | `eng_machine_design` | `eng_calc` | `shaft_torsion_bending`, `bolt_joint`, `weld_fillet`, `spring_helical`, `gear_spur`, `planetary_gear`, `bearing_life`, `journal_bearing`, `belt_drive`, `cnc_machining` | 1971 |
-| `eng_dynamics` | `eng_calc` | `kinematics_dynamics`, `vibration_1dof`, `control_system`, `rolling`, `friction`, `linkage`, `rotor_balance`, `reference_frames`, `gravitation` | 2974 |
-| `eng_fluids` | `eng_calc` | `fluid_pipe`, `local_loss`, `aero_hydro_force`, `hydrostatics`, `pump_system`, `open_channel`, `flow_meter`, `compressible_flow` | 1849 |
-| `eng_thermo` | `eng_calc` | `ideal_gas`, `thermo_cycle`, `calorimetry`, `water_steam`, `psychrometrics`, `kinetic_theory`, `statistical_mechanics` | 2715 |
-| `eng_heat` | `eng_calc` | `heat_transfer`, `heatsink_thermal`, `convection_correlation`, `heat_exchanger_ntu`, `fin_heat_transfer`, `lumped_transient`, `radiation_exchange` | 2760 |
+| `eng_dynamics` | `eng_calc` | `kinematics_dynamics`, `vibration_1dof`, `control_system`, `rolling`, `friction`, `linkage`, `rotor_balance`, `reference_frames`, `gravitation`, `orbit_position` | 3136 |
+| `eng_fluids` | `eng_calc` | `fluid_pipe`, `local_loss`, `aero_hydro_force`, `hydrostatics`, `pump_system`, `open_channel`, `flow_meter`, `compressible_flow`, `pneumatic_cylinder`, `valve_flow`, `water_hammer`, `pipe_network` | 2689 |
+| `eng_thermo` | `eng_calc` | `ideal_gas`, `thermo_cycle`, `calorimetry`, `water_steam`, `psychrometrics`, `kinetic_theory`, `statistical_mechanics`, `gas_accumulator`, `refrigeration_cycle` | 3100 |
+| `eng_heat` | `eng_calc` | `heat_transfer`, `heatsink_thermal`, `convection_correlation`, `heat_exchanger_ntu`, `fin_heat_transfer`, `lumped_transient`, `radiation_exchange`, `transient_slab` | 2986 |
 | `eng_electrical` | `eng_calc` | `circuit_ac_dc`, `rlc_filter`, `electronics`, `electric_machine`, `foc_clarke_park`, `electrostatics`, `magnetism`, `inductance`, `electromagnetic_induction`, `magnetic_dipole`, `magnetic_circuit` | 3794 |
-| `eng_optics_waves` | `eng_calc` | `optics_acoustics`, `geometric_optics`, `wave_optics`, `waves`, `em_radiation`, `photometry` | 2426 |
+| `eng_optics_waves` | `eng_calc` | `optics_acoustics`, `geometric_optics`, `wave_optics`, `waves`, `em_radiation`, `photometry`, `camera_view`, `camera_project`, `stereo_depth`, `color_convert` | 3141 |
 | `eng_modern_physics` | `eng_calc` | `physical_constant`, `modern_physics`, `special_relativity`, `nuclide_data`, `radioactive_decay`, `nuclear_reaction`, `nuclear_scattering` | 2496 |
-| `eng_chemistry` | `eng_calc` | `molar_mass`, `reaction_stoich`, `acid_base`, `solution_prep`, `reaction_kinetics`, `electrochemistry`, `electronegativity` | 1634 |
-| `statistics` | `eng_calc` | `hypothesis_test`, `confidence_interval`, `regression`, `anova`, `chi_square`, `sample_size`, `bayes_conjugate`, `correlation` | 2874 |
-| `optimization` | `eng_calc` | `transportation`, `assignment`, `shortest_path`, `max_flow`, `min_spanning_tree`, `knapsack`, `quadratic_program`, `critical_path` | 1807 |
-| `finance` | `eng_calc` | `loan_schedule`, `bond`, `cost_of_capital`, `black_scholes`, `depreciation`, `break_even`, `investment_appraisal`, `rates_annuities` | 2387 |
-| `vehicle_energy` | `eng_calc` | `road_load`, `ev_range`, `battery_pack`, `solar_pv`, `wind_turbine`, `gear_motor`, `energy_storage`, `charging` | 2742 |
-| `information_codes` | `eng_calc` | `entropy`, `huffman`, `hamming_code`, `crc`, `checksum`, `channel_capacity`, `link_budget`, `modulation_ber` | 2400 |
+| `eng_chemistry` | `eng_calc` | `molar_mass`, `reaction_stoich`, `acid_base`, `solution_prep`, `reaction_kinetics`, `electrochemistry`, `electronegativity`, `titration`, `distillation_stages`, `chemical_reactor`, `chemical_equilibrium` | 2376 |
+| `statistics` | `eng_calc` | `hypothesis_test`, `confidence_interval`, `regression`, `anova`, `chi_square`, `sample_size`, `bayes_conjugate`, `correlation`, `markov_chain`, `interpolate` | 3242 |
+| `optimization` | `eng_calc` | `transportation`, `assignment`, `shortest_path`, `max_flow`, `min_spanning_tree`, `knapsack`, `quadratic_program`, `critical_path`, `game_matrix` | 2005 |
+| `finance` | `eng_calc` | `loan_schedule`, `bond`, `cost_of_capital`, `black_scholes`, `depreciation`, `break_even`, `investment_appraisal`, `rates_annuities`, `portfolio_risk`, `scenario_simulation`, `property_return`, `company_value` | 3643 |
+| `vehicle_energy` | `eng_calc` | `road_load`, `ev_range`, `battery_pack`, `solar_pv`, `wind_turbine`, `gear_motor`, `energy_storage`, `charging`, `drive_cycle`, `vehicle_braking`, `vehicle_cornering`, `motor_constants` | 3842 |
+| `information_codes` | `eng_calc` | `entropy`, `huffman`, `hamming_code`, `crc`, `checksum`, `channel_capacity`, `link_budget`, `modulation_ber`, `raid_storage`, `ip_subnet`, `network_delay`, `boolean_logic` | 3267 |
 | `cryptography_study` | `eng_calc` | `rsa_textbook`, `diffie_hellman`, `elgamal`, `elliptic_curve`, `classical_cipher`, `cryptanalysis`, `hash_digest`, `key_strength` | 2109 |
 | `printer_motion` | `eng_calc` | `steps_per_mm`, `trapezoid_move`, `junction_speed`, `input_shaper`, `linear_advance`, `delta_kinematics`, `corexy`, `extrusion_flow` | 2547 |
-| `electrical_installations` | `eng_calc` | `voltage_drop`, `short_circuit`, `power_factor_correction`, `overload_protection`, `earth_electrode`, `disconnection_tn`, `cable_losses`, `lighting_lumen` | 3130 |
+| `electrical_installations` | `eng_calc` | `voltage_drop`, `short_circuit`, `power_factor_correction`, `overload_protection`, `earth_electrode`, `disconnection_tn`, `cable_losses`, `lighting_lumen`, `pv_string`, `motor_starting`, `lightning_risk`, `demand_current` | 4187 |
 | `acoustics_building` | `eng_calc` | `reverberation_time`, `sound_insulation`, `noise_levels`, `room_modes`, `resonant_absorber`, `u_value`, `glaser_condensation`, `building_heat_load` | 3044 |
 | `materials` | `eng_calc` | `composite_ply`, `laminate_clt`, `fracture_mechanics`, `crack_growth`, `creep`, `strain_life`, `rainflow_count`, `solid_diffusion` | 3694 |
 | `nuclear_radiation` | `eng_calc` | `reactor_criticality`, `reactor_kinetics`, `decay_heat`, `photon_shielding`, `gamma_dose`, `dose_weighting`, `neutron_moderation`, `counting_statistics` | 2951 |
@@ -191,13 +192,24 @@ than 12 operations; the split tools give drawers of 5 to 12.
 | `retrieval` | `eng_calc` | `vector_similarity`, `mmr_select`, `bm25_scores`, `rank_fusion`, `retrieval_metrics`, `index_size`, `search_cost`, `product_quantization`, `maxsim_score`, `contrastive_loss` | 2746 |
 | `neural_networks` | `eng_calc` | `activation_value`, `network_pass`, `weight_init`, `convolution_stack`, `convolve_2d`, `recurrent_cell`, `classification_scores`, `roc_curve`, `diffusion_schedule`, `diffusion_step`, `vae_loss`, `audio_frames` | 3775 |
 | `uncertainty_tolerances` | `eng_calc` | `standard_uncertainty`, `coverage_factor`, `uncertainty_budget`, `uncertainty_monte_carlo`, `round_uncertainty`, `compare_results`, `conformity`, `process_capability`, `tolerance_stack`, `fit_limits` | 2822 |
-| **53 tools** | | | **125117** |
+| `projects` | `eng_calc` | `project_list`, `project_guide`, `project_run`, `chain_run` | 1567 |
+| `design_common` | `eng_calc` | `operating_point`, `duty_cycle`, `load_combinations`, `part_cost`, `thermal_rise`, `stiffness_chain`, `motor_selection`, `cost_estimate` | 2648 |
+| `bearings_drives` | `eng_calc` | `shaft_reactions`, `critical_speed`, `bushing_wear`, `bearing_spectrum`, `linear_motion`, `chain_drive`, `worm_gear`, `bevel_gear`, `gear_contact`, `key_joint`, `brake_clutch`, `rope_drum` | 3400 |
+| `constructions` | `eng_calc` | `column_resistance`, `snow_wind_load`, `footing_pressure`, `bearing_capacity`, `soil_settlement`, `earth_pressure`, `retaining_wall`, `concrete_section`, `timber_beam`, `stairs_ramp`, `facade_anchors`, `slope_stability` | 3271 |
+| `surveying` | `eng_calc` | `geodesic`, `map_projection`, `traverse`, `earthwork`, `weighted_area`, `standard_atmosphere`, `tide_height` | 1972 |
+| `power_boards` | `eng_calc` | `switching_converter`, `mosfet_losses`, `pcb_track`, `track_impedance`, `preferred_value`, `circuit_solve`, `amplifier_noise`, `active_filter`, `digital_line`, `antenna`, `strain_bridge` | 3112 |
+| `piston_engines` | `eng_calc` | `engine_power`, `cylinder_pressure`, `crank_torque`, `engine_balance`, `valve_train`, `pipe_tuning`, `fuel_mixture` | 2781 |
+| `boats_aircraft` | `eng_calc` | `hull_stability`, `hull_resistance`, `propeller`, `anchor_chain`, `flight_performance`, `multirotor_hover`, `rocket_flight` | 2689 |
+| `forming_molding` | `eng_calc` | `sheet_bend`, `sheet_blanking`, `deep_drawing`, `injection_molding`, `casting`, `welding_heat`, `hardness_convert`, `tool_deflection` | 2712 |
+| `reliability_production` | `eng_calc` | `component_reliability`, `system_reliability`, `availability`, `spare_parts`, `replacement_age`, `inventory_lot`, `line_cycle`, `safety_function`, `backup_plan` | 2645 |
+| `building_services` | `eng_calc` | `heat_emitter`, `heat_pump`, `air_duct`, `cooling_load`, `expansion_vessel`, `chimney_draft`, `simultaneous_demand`, `solar_tilted`, `energy_balance`, `rain_runoff`, `tank_balance`, `solar_collector` | 3696 |
+| **64 tools** | | | **164054** |
 <!-- DRAWERS-END -->
 
 ### Levels (decision D123)
 
 The drawers are grouped into numbered **levels** by subject, so that an agent lists only what its
-work needs: an agent that writes web pages needs level 1 (2 tools), not the 53 drawers.
+work needs: an agent that writes web pages needs level 1 (3 tools), not the 64 drawers.
 
 - `OCE_MATH_LEVELS` chooses the listed levels: a list (`1,9`), a range with both ends included
   (`1-7`) or both (`1,3-5,9`). Spaces are ignored and a level written twice counts once.
@@ -216,8 +228,8 @@ The characters are those of each drawer schema in the table above, summed (MCP f
 <!-- LEVELS-START -->
 | Level | Subject | Tools | Characters of the schemas |
 |---|---|---|---|
-| 0 | every level | all 53 | 125011 |
-| 1 | basic arithmetic and checking | `math_eval`, `math_verify` | 2323 |
+| 0 | every level | all 64 | 163926 |
+| 1 | basic arithmetic and checking | `math_eval`, `math_verify`, `projects` | 3890 |
 | 2 | dates and deadlines | `date_calc` | 2027 |
 | 3 | algebra: equations, systems, matrices, polynomials | `math_algebra` | 1685 |
 | 4 | calculus: derivatives, integrals, limits, series | `math_calculus` | 1940 |
@@ -226,23 +238,23 @@ The characters are those of each drawer schema in the table above, summed (MCP f
 | 7 | numerical methods and plots | `math_numeric` | 2926 |
 | 8 | number theory | `number_primes`, `number_modular`, `number_integers` | 3230 |
 | 9 | 3D geometry and CAD | `geom3d_transforms`, `geom3d_measure`, `geom3d_sketch` | 4840 |
-| 10 | mechanics: structures, stress, machine design, dynamics | `eng_structures`, `eng_stress`, `eng_machine_design`, `eng_dynamics` | 9324 |
-| 11 | fluids and heat | `eng_fluids`, `eng_thermo`, `eng_heat` | 7324 |
-| 12 | electrical engineering and optics | `eng_electrical`, `eng_optics_waves` | 6220 |
-| 13 | modern physics and chemistry | `eng_modern_physics`, `eng_chemistry` | 4130 |
+| 10 | mechanics: structures, stress, machine design, dynamics | `eng_structures`, `eng_stress`, `eng_machine_design`, `eng_dynamics` | 9486 |
+| 11 | fluids and heat | `eng_fluids`, `eng_thermo`, `eng_heat` | 8775 |
+| 12 | electrical engineering and optics | `eng_electrical`, `eng_optics_waves` | 6935 |
+| 13 | modern physics and chemistry | `eng_modern_physics`, `eng_chemistry` | 4872 |
 | 14 | theoretical physics | `math_physics` | 4905 |
 | 15 | code execution: Python and Lean | `python_sandbox`, `lean_check` | 1198 |
 | 16 | robotics: robot arms and wheeled robots | `robotics` | 1295 |
 | 17 | CNC: tool life, finish, arcs, offsets, threads, 5 axes | `cnc` | 1161 |
-| 18 | control systems, signals and PLC timing | `control_signals` | 2307 |
-| 19 | statistics: tests, intervals, regression, ANOVA, Bayes | `statistics` | 2874 |
-| 20 | optimization: networks, transport, knapsack, QP, CPM | `optimization` | 1807 |
-| 21 | finance: loans, bonds, options, cost of capital, appraisal | `finance` | 2387 |
-| 22 | vehicle and energy: road load, EV range, batteries, PV, wind, gear motors, storage | `vehicle_energy` | 2742 |
-| 23 | information and codes: entropy, Huffman, Hamming, CRC, checksums, capacity, link budget, BER | `information_codes` | 2400 |
+| 18 | control systems, signals and PLC timing | `control_signals` | 2813 |
+| 19 | statistics: tests, intervals, regression, ANOVA, Bayes | `statistics` | 3242 |
+| 20 | optimization: networks, transport, knapsack, QP, CPM | `optimization` | 2005 |
+| 21 | finance: loans, bonds, options, cost of capital, appraisal | `finance` | 3643 |
+| 22 | vehicle and energy: road load, EV range, batteries, PV, wind, gear motors, storage | `vehicle_energy` | 3842 |
+| 23 | information and codes: entropy, Huffman, Hamming, CRC, checksums, capacity, link budget, BER | `information_codes` | 3267 |
 | 24 | cryptography for study (not for real keys): RSA, DH, ElGamal, elliptic curves, classical ciphers, hashes | `cryptography_study` | 2109 |
 | 25 | 3D-printer motion: steps/mm, trapezoids, junction deviation, input shaping, linear advance, delta, CoreXY, flow | `printer_motion` | 2547 |
-| 26 | electrical installations: voltage drop, short circuit, power-factor correction, protection, earthing, lighting | `electrical_installations` | 3130 |
+| 26 | electrical installations: voltage drop, short circuit, power-factor correction, protection, earthing, lighting | `electrical_installations` | 4187 |
 | 27 | acoustics and building physics: reverberation, sound insulation, noise, room modes, U-value, Glaser | `acoustics_building` | 3044 |
 | 28 | materials: composites, fracture mechanics, crack growth, creep, strain life, rainflow, diffusion | `materials` | 3694 |
 | 29 | reactor physics and radiation protection: criticality, kinetics, decay heat, shielding, dose, counting | `nuclear_radiation` | 2951 |
@@ -257,6 +269,16 @@ The characters are those of each drawer schema in the table above, summed (MCP f
 | 38 | embeddings and search: similarity, BM25, rank fusion, recall and nDCG, vector indexes, product quantization, MaxSim | `retrieval` | 2746 |
 | 39 | neural networks: activations, backpropagation, convolutions, LSTM, confusion and ROC, diffusion, VAE, audio | `neural_networks` | 3775 |
 | 40 | measurement uncertainty and tolerances: budget (GUM), Monte Carlo, conformity, Cpk, tolerance chains, fits | `uncertainty_tolerances` | 2822 |
+| 41 | shared by many projects: operating point, duty cycle, load combinations, heating, motor choice, costs | `design_common` | 2648 |
+| 42 | bearings, bushings, shafts and drives: wear, critical speed, chains, worm and bevel gears, keys, brakes | `bearings_drives` | 3400 |
+| 43 | constructions: columns and scaffolds, snow and wind, footings, soils, walls, concrete, timber, stairs | `constructions` | 3271 |
+| 44 | surveying and maps: distances on the Earth, UTM, traverses, earthwork, weighted areas, altitude, tides | `surveying` | 1972 |
+| 45 | power electronics and circuit boards: converters, MOSFET, tracks, impedance, circuits, noise, filters, antennas | `power_boards` | 3112 |
+| 46 | piston engines: power, cylinder pressure, crank torque, balance, valves, tuned pipes, mixture | `piston_engines` | 2781 |
+| 47 | boats, aircraft, drones and rockets: stability, resistance, propellers, anchoring, flight, hover, rocket flight | `boats_aircraft` | 2689 |
+| 48 | forming: sheet metal, deep drawing, injection moulding, casting, welding heat, hardness, tool deflection | `forming_molding` | 2712 |
+| 49 | reliability, maintenance and production: MTBF, redundancy, availability, spares, replacement, lots, OEE, backups | `reliability_production` | 2645 |
+| 50 | building services: radiators, heat pumps, ducts, cooling, flues, water demand, sun, batteries, rain, tanks | `building_services` | 3696 |
 <!-- LEVELS-END -->
 
 ---
@@ -1302,6 +1324,223 @@ Operations of `eng_calc`. Values are pure numbers in one unit chosen by the call
 | `tolerance_stack` | `parts` (`nominal`, `tolerance` or `plus` and `minus`, `direction`, `count`), `lower`, `upper`, `sigma_level` (3) | `nominal`, `middle`, `worst_case`, `smallest`, `largest`, `root_sum_square`, `statistical_range`, `shares`, `always_inside`, `ppm_outside` |
 | `fit_limits` | `nominal`, `hole_upper`, `hole_lower`, `shaft_upper`, `shaft_lower`, `sigma_level` (3) | `kind` (clearance, transition, interference), `largest_clearance`, `smallest_clearance`, `mean_clearance`, `hole`, `shaft`, `hole_tolerance`, `shaft_tolerance`, `fit_tolerance`, `interference_probability` |
 
+### Projects: guided designs and chains of calculations (decision D154, drawer `projects`, level 1)
+
+Operations of `eng_calc`.
+
+| Operation | Keys of `params` | What it does and keys of `result` |
+|---|---|---|
+| `project_list` | `profession`, `search` | the projects, by profession or by English words in search. Result: `projects`, `count`, `professions` |
+| `project_guide` | `id` | id: the inputs to ask the user, the steps and why, what is not computed. Result: `id`, `title`, `goal`, `inputs`, `steps`, `not_covered` |
+| `project_run` | `id`, `use_examples`, `values` | id and values {input: value}: runs every step; use_examples yes only for a demonstration. Result: `id`, `title`, `inputs`, `steps`, `count` |
+| `chain_run` | `steps` | steps [{"name": "pipe", "operation": "fluid_pipe", "params": {...}}, {"name": "pump", "operation": "pump_system", "params": {"mode": "power", "H": "$pipe.h_friction", ...}}]; "$name.field" is a result of an earlier step; tool for a step outside eng_calc, such as math_eval with expr and variables. Result: `steps`, `count` |
+
+### Shared by many projects: operating point, duty cycle, load combinations, heating, motor choice, costs (decision D155, drawer `design_common`, level 41)
+
+Operations of `eng_calc`.
+
+| Operation | Keys of `params` | What it does and keys of `result` |
+|---|---|---|
+| `operating_point` | `curve_1`, `curve_2`, `x_max`, `x_min` | where curve_1 and curve_2 meet (pump and pipes, motor and load): points [[x, y], ...] or coefficients [a0, a1, a2]; x_min, x_max. Result: `x`, `y`, `points` |
+| `duty_cycle` | `capacity`, `exponent`, `life_target`, `segments`, `usable_fraction` | segments [[value, time], ...]: mean, rms, equivalent of order exponent (3), peak; capacity (Ah with currents in A) gives the hours, life_target the capacity needed. Result: `mean`, `rms`, `equivalent`, `exponent`, `peak`, `period`, `total`, `runtime_hours`, `runtime_days`, `capacity_needed` |
+| `load_combinations` | `accidental`, `gamma_g`, `gamma_g_favourable`, `gamma_q`, `permanent`, `variable` | permanent and variable [{value, psi0, psi1, psi2}]: ultimate, characteristic, frequent, quasi-permanent; gamma_g 1.35, gamma_q 1.5. Result: `ultimate_max`, `ultimate_min`, `characteristic`, `frequent`, `quasi_permanent`, `accidental` |
+| `part_cost` | `cycle_time`, `extra_cost`, `lot`, `machine_rate`, `margin`, `material_mass`, `material_price`, `operator_rate`, `operator_share`, `scrap_rate`, `setup_time`, `tool_cost` | cost and price of a part: cycle_time, setup_time, lot, machine_rate and operator_rate per hour, material_mass, material_price, scrap_rate, margin. Result: `material`, `machining`, `setup`, `scrap`, `unit_cost`, `price`, `lot_cost`, `lot_hours` |
+| `thermal_rise` | `ambient`, `capacity`, `limit`, `off_time`, `on_time`, `power`, `resistance`, `time` | heating of a motor or an oil bath: power lost, resistance (K/W), capacity (J/K), time, ambient (C), on_time and off_time, limit (C). Result: `time_constant`, `steady_rise`, `steady_temperature`, `rise`, `temperature`, `peak_temperature`, `valley_temperature`, `time_to_limit`, `continuous_power` |
+| `stiffness_chain` | `force`, `mass`, `springs_parallel`, `stiffnesses` | stiffnesses {name: N/m} in series, springs_parallel; force, mass: which part gives way. Result: `stiffness`, `shares`, `weakest`, `deflection`, `frequency` |
+| `motor_selection` | `efficiency`, `load_inertia`, `max_speed`, `motor_inertia`, `peak_torque`, `rated_torque`, `ratio`, `segments` | segments [{time, speed_start, speed_end (rad/s), torque}] at the load, load_inertia, motor_inertia, ratio, efficiency; rated_torque, peak_torque, max_speed to check. Result: `rms_torque`, `peak_torque`, `peak_power`, `motor_speed`, `torques`, `cycle_time`, `inertia_ratio`, `ratio_for_acceleration`, `checks`, `suitable` |
+| `cost_estimate` | `contingency`, `items`, `overhead`, `vat` | items [[description, quantity, unit price], ...], contingency, overhead and vat as shares. Result: `rows`, `works`, `contingency`, `overhead`, `taxable`, `vat`, `total`, `largest` |
+
+### Bearings, bushings, shafts and drives: wear, critical speed, chains, worm and bevel gears, keys, brakes (decision D156, drawer `bearings_drives`, level 42)
+
+Operations of `eng_calc`.
+
+| Operation | Keys of `params` | What it does and keys of `result` |
+|---|---|---|
+| `shaft_reactions` | `forces`, `support_a`, `support_b` | support_a, support_b, forces [{x, y, z, moment_y, moment_z}]: load on each bearing and largest bending moment. Result: `reaction_a`, `reaction_b`, `a_components`, `b_components`, `bending_max`, `bending_at` |
+| `critical_speed` | `E`, `L`, `d`, `d_i`, `masses`, `n`, `rho` | d, L, masses [[kg, position]], n: whirling speed of a shaft on two bearings. Result: `critical_speed`, `critical_rpm`, `shaft_alone_rpm`, `speed_ratio` |
+| `bushing_wear` | `F`, `L`, `cycles_per_second`, `d`, `life_required`, `mu`, `n`, `p_limit`, `pv_limit`, `swing_deg`, `v_limit`, `wear_allowed`, `wear_rate` | F, d, L, n or swing_deg with cycles_per_second; wear_rate in mm3/(N m), wear_allowed: life in hours; p_limit, v_limit, pv_limit (MPa m/s). Result: `pressure`, `speed`, `pv`, `wear_per_1000_hours`, `life_hours`, `wear_at_life`, `friction_torque`, `friction_power`, `checks`, `suitable` |
+| `bearing_spectrum` | `C`, `C0`, `a1`, `life_required`, `segments`, `static_load`, `type` | segments [[load, speed, share of the time], ...], type ball or roller, C, C0, life_required: equivalent load, life, static safety. Result: `equivalent_load`, `mean_rpm`, `exponent`, `life_hours`, `C_required`, `static_safety` |
+| `linear_motion` | `C`, `E`, `F`, `efficiency`, `free_length`, `kind`, `lead`, `n`, `rho`, `root_diameter`, `speed`, `support`, `type` | kind screw (F, lead, C, n, root_diameter, free_length, support) or guide (C, F, type, speed): life in km, torque, buckling, critical speed. Result: `torque`, `screw_rpm`, `power`, `life_km`, `buckling_load`, `buckling_safety`, `critical_rpm`, `life_hours` |
+| `chain_drive` | `P`, `breaking_load`, `center`, `n1`, `pitch`, `service_factor`, `z1`, `z2` | pitch, z1, z2, n1, P, center, breaking_load: links, speed, pull, safety. Result: `d1`, `d2`, `ratio`, `speed_variation`, `speed`, `pull`, `safety`, `links`, `links_even`, `center_exact` |
+| `worm_gear` | `P`, `T1`, `alpha_deg`, `d1`, `m`, `mu`, `n1`, `z1`, `z2` | m, z1, z2, d1, mu, T1 or P with n1: ratio, efficiency, self-locking, forces, heat. Result: `ratio`, `lead_angle_deg`, `center_distance`, `efficiency`, `back_efficiency`, `self_locking`, `sliding_speed`, `T2`, `worm_tangential`, `wheel_tangential`, `radial`, `heat` |
+| `bevel_gear` | `P`, `T1`, `alpha_deg`, `b`, `m`, `n1`, `shaft_angle_deg`, `z1`, `z2` | m, z1, z2, shaft_angle_deg, b, T1: cone angles and forces. Result: `ratio`, `cone_angle_1_deg`, `cone_angle_2_deg`, `cone_distance`, `d1`, `d2`, `mean_diameter_1`, `tangential`, `radial_1`, `axial_1` |
+| `gear_contact` | `E1`, `E2`, `T1`, `alpha_deg`, `b`, `load_factor`, `m`, `nu1`, `nu2`, `sigma_allow`, `z1`, `z2` | m, z1, z2, b, T1, sigma_allow: contact stress of the teeth (pitting). Result: `contact_stress`, `tangential`, `Z_H`, `Z_E`, `safety` |
+| `key_joint` | `T`, `b`, `contact_height`, `d`, `h`, `kind`, `l`, `load_share`, `p_allow`, `tau_allow`, `teeth` | kind key (d, T, b, h, l) or spline (teeth, contact_height): pressure, shear, length needed. Result: `tangential`, `bearing_pressure`, `shear_stress`, `length_for_p_allow`, `length_for_tau_allow` |
+| `brake_clutch` | `F`, `cp`, `faces`, `heated_mass`, `inertia`, `kind`, `load_torque`, `mu`, `omega`, `r`, `r_i`, `r_o`, `theory`, `torque_needed`, `wrap_deg` | kind disc (r_o, r_i, faces, theory), band (wrap_deg, r) or block (r); mu, F or torque_needed; inertia and omega: stop time and heat. Result: `mean_radius`, `torque`, `pressure_max`, `stop_time`, `turns_to_stop`, `heat`, `temperature_rise`, `tension_ratio`, `force_needed` |
+| `rope_drum` | `breaking_load`, `drum_diameter`, `drum_length`, `load`, `parts`, `rope_diameter`, `rope_length`, `sheave_efficiency`, `speed` | load, parts (falls of rope), rope_diameter, drum_diameter, breaking_load, speed, rope_length with drum_length. Result: `rope_pull`, `reeving_efficiency`, `drum_torque`, `diameter_ratio`, `safety`, `drum_rpm`, `power`, `turns_per_layer`, `layers` |
+
+### Constructions: columns and scaffolds, snow and wind, footings, soils, walls, concrete, timber, stairs (decision D157, drawer `constructions`, level 43)
+
+Operations of `eng_calc`.
+
+| Operation | Keys of `params` | What it does and keys of `result` |
+|---|---|---|
+| `column_resistance` | `A`, `E`, `I`, `K`, `L`, `N`, `curve`, `end`, `fy`, `gamma_M1` | A, I, L, end or K, fy, curve a0, a, b, c or d, gamma_M1, N: resistance of a real column or scaffold post. Result: `N_b_Rd`, `chi`, `relative_slenderness`, `slenderness`, `N_cr`, `utilisation` |
+| `snow_wind_load` | `air_density`, `area`, `cd`, `cp`, `exposure`, `k_r`, `mode`, `q_ground`, `roof_deg`, `terrain`, `thermal`, `topography`, `v_ref`, `z`, `z_0`, `z_min` | mode snow (q_ground, roof_deg) or wind (v_ref, terrain I to V, z, cp, area). Result: `shape_coefficient`, `load`, `reference_pressure`, `exposure_coefficient`, `peak_pressure`, `force` |
+| `footing_pressure` | `B`, `L`, `M_B`, `M_L`, `N`, `q_allow` | B, L, N, M_B, M_L: pressure under a footing, lift, effective area. Result: `eccentricity_B`, `eccentricity_L`, `mean_pressure`, `max_pressure`, `min_pressure`, `contact_share`, `effective_B`, `effective_L`, `effective_pressure`, `utilisation` |
+| `bearing_capacity` | `B`, `H`, `L`, `N`, `c`, `c_u`, `depth`, `gamma`, `gamma_R`, `gamma_deep`, `phi_deg`, `q` | B, L, depth, gamma (N/m3), phi_deg with c or c_u, H and N, gamma_R: limit pressure of the soil (EN 1997-1 annex D). Result: `N_q`, `N_c`, `N_gamma`, `s_q`, `s_c`, `s_gamma`, `i_q`, `i_c`, `i_gamma`, `bearing_capacity`, `design_capacity`, `capacity_force`, `utilisation` |
+| `soil_settlement` | `B`, `E_s`, `L`, `layers`, `nu`, `q`, `shape_factor`, `step` | q, B with E_s, or L with layers [[thickness, oedometric modulus], ...]. Result: `settlement`, `by_layer`, `depth` |
+| `earth_pressure` | `H`, `backfill_deg`, `c`, `delta_deg`, `gamma`, `gamma_sat`, `phi_deg`, `q`, `state`, `wall_deg`, `water_depth` | H, gamma (N/m3), phi_deg, delta_deg, backfill_deg, wall_deg, c, q, water_depth with gamma_sat, state active, at_rest or passive. Result: `coefficient`, `soil_force`, `water_force`, `total_force`, `arm`, `pressure_at_base`, `horizontal`, `vertical` |
+| `retaining_wall` | `B`, `mu`, `passive`, `q_allow`, `thrust`, `thrust_arm`, `vertical_arm`, `vertical_thrust`, `weights` | weights [[N/m, distance from the toe], ...], thrust, thrust_arm, B, mu: overturning, sliding, pressure. Result: `overturning_safety`, `sliding_safety`, `vertical_load`, `resultant_from_toe`, `eccentricity`, `max_pressure`, `pressure_utilisation` |
+| `concrete_section` | `A_s`, `A_s2`, `M`, `N`, `V`, `alpha_cc`, `b`, `d`, `d_2`, `f_ck`, `f_yk`, `gamma_c`, `gamma_s`, `h` | b, h, d, f_ck, f_yk, A_s, A_s2, M, V: bending resistance, steel needed, shear without stirrups. Result: `f_cd`, `f_yd`, `A_s_required`, `M_Rd`, `neutral_axis`, `x_over_d`, `steel_yields`, `bending_utilisation`, `V_Rd_c`, `shear_utilisation`, `A_s_min` |
+| `timber_beam` | `E`, `F`, `L`, `b`, `f_mk`, `f_vk`, `gamma_M`, `h`, `k_cr`, `k_crit`, `k_def`, `k_mod`, `q`, `q_service` | b, h, L, q or F, f_mk, f_vk, k_mod, E, q_service, k_def: bending, shear, deflection. Result: `bending_stress`, `shear_stress`, `f_md`, `f_vd`, `bending_utilisation`, `shear_utilisation`, `deflection`, `final_deflection`, `span_over_deflection` |
+| `stairs_ramp` | `going`, `height`, `max_slope`, `rise`, `run` | height with rise and going (stairs) or run, max_slope (ramp). Result: `risers`, `rise`, `treads`, `going`, `blondel`, `run`, `angle_deg`, `slope`, `run_needed`, `ramp_length` |
+| `facade_anchors` | `anchor_capacity`, `area`, `height`, `safety`, `spacing_x`, `spacing_y`, `width`, `wind_pressure` | wind_pressure, anchor_capacity, spacing_x and spacing_y, area: anchors of a scaffold or a facade. Result: `area_per_anchor`, `force_per_anchor`, `safety`, `anchors` |
+| `slope_stability` | `c`, `gamma`, `phi_deg`, `slope_deg`, `water_ratio`, `z` | slope_deg, phi_deg, c, gamma, z, water_ratio: long uniform slope. Result: `safety` |
+
+### Surveying and maps: distances on the Earth, UTM, traverses, earthwork, weighted areas, altitude, tides (decision D158, drawer `surveying`, level 44)
+
+Operations of `eng_calc`.
+
+| Operation | Keys of `params` | What it does and keys of `result` |
+|---|---|---|
+| `geodesic` | `from`, `speed`, `to`, `waypoints` | from, to or waypoints; speed: shortest distance, course, constant-course distance. Result: `distance`, `nautical_miles`, `initial_bearing_deg`, `final_bearing_deg`, `rhumb_distance`, `rhumb_bearing_deg`, `hours`, `legs` |
+| `map_projection` | `easting`, `hemisphere`, `northing`, `point`, `zone` | point to UTM, or zone, easting, northing, hemisphere back. Result: `zone`, `hemisphere`, `easting`, `northing`, `epsg`, `latitude`, `longitude` |
+| `traverse` | `angle_unit`, `end`, `legs`, `start` | legs [[length, azimuth from north], ...], start, end, angle_unit deg or gon: misclosure, adjusted points, area. Result: `misclosure`, `misclosure_east`, `misclosure_north`, `length`, `precision`, `points`, `area` |
+| `earthwork` | `cell_x`, `cell_y`, `grid`, `level`, `sections`, `swell`, `truck_volume` | sections [[distance, cut area, fill area], ...] or grid of heights with cell_x, cell_y, level; swell, truck_volume. Result: `cut`, `fill`, `net`, `loose_volume`, `trucks` |
+| `weighted_area` | `price_per_area`, `rooms` | rooms [[name, area, weight], ...], price_per_area: commercial area of a property. Result: `weighted_area`, `real_area`, `rows`, `value` |
+| `standard_atmosphere` | `altitude`, `pressure`, `sea_level_pressure`, `temperature` | altitude or pressure, sea_level_pressure, temperature: pressure, density, height. Result: `altitude`, `pressure`, `temperature`, `density`, `density_ratio` |
+| `tide_height` | `chart_depth`, `constituents`, `depth_needed`, `hours`, `mean_level`, `time` | mean_level, constituents [[amplitude, period, phase deg], ...], time, hours, chart_depth with depth_needed. Result: `height`, `highest`, `lowest`, `turns`, `share_of_time_passable` |
+
+### Power electronics and circuit boards: converters, MOSFET, tracks, impedance, circuits, noise, filters, antennas (decision D159, drawer `power_boards`, level 45)
+
+Operations of `eng_calc`.
+
+| Operation | Keys of `params` | What it does and keys of `result` |
+|---|---|---|
+| `switching_converter` | `C`, `I_out`, `L`, `V_drop`, `V_in`, `V_out`, `efficiency`, `esr`, `f`, `ripple_ratio`, `ripple_voltage`, `type` | type buck, boost, buck_boost; V_in, V_out, I_out, f, ripple_ratio or L, ripple_voltage or C, esr: duty, inductor, capacitor, peaks. Result: `duty`, `inductance`, `ripple_current`, `inductor_mean`, `inductor_peak`, `inductor_rms`, `discontinuous_below`, `input_current`, `capacitance`, `capacitor_rms`, `ripple_voltage` |
+| `mosfet_losses` | `C_oss`, `I`, `Q_g`, `Q_rr`, `R_ds_on`, `R_th`, `V`, `V_gate`, `ambient`, `duty`, `f`, `t_fall`, `t_rise` | V, I, R_ds_on, duty, f, t_rise, t_fall, Q_g, V_gate, R_th, ambient: losses and junction temperature. Result: `conduction`, `switching`, `gate`, `recovery`, `output_capacitance`, `total`, `junction_temperature` |
+| `pcb_track` | `I`, `ambient`, `board_thickness`, `dT`, `layer`, `length`, `plating`, `thickness`, `via_drill`, `width` | I, dT, layer outer or inner, thickness, width, length, via_drill: width, heating, drop, vias. Result: `width_needed`, `area_needed`, `capacity`, `heating`, `resistance`, `voltage_drop`, `power`, `via_capacity`, `vias`, `via_resistance` |
+| `track_impedance` | `Z0`, `eps_r`, `height`, `length`, `rise_time`, `thickness`, `type`, `width` | type microstrip or stripline, height, eps_r, width or Z0, rise_time. Result: `width`, `impedance`, `effective_permittivity`, `speed`, `delay`, `capacitance`, `inductance`, `critical_length` |
+| `preferred_value` | `ratio`, `series`, `tolerance`, `value` | value or ratio, series E6, E12, E24, E48, E96. Result: `nearest`, `below`, `above`, `error`, `r1`, `r2`, `ratio` |
+| `circuit_solve` | `elements`, `f`, `ground`, `outputs` | elements [{type R, C, L, V, I, opamp or vcvs, nodes, value, name}], ground "0", f: voltages and currents of any linear circuit. Result: `voltages`, `currents`, `nodes` |
+| `amplifier_noise` | `R_feedback`, `R_ground`, `R_source`, `bandwidth`, `e_n`, `i_n`, `signal`, `temperature` | R_source, R_feedback, R_ground, e_n (nV/sqrt(Hz)), i_n (pA/sqrt(Hz)), bandwidth, signal. Result: `input_density`, `input_noise`, `output_noise`, `gain`, `shares`, `snr_db` |
+| `active_filter` | `C`, `C_1`, `C_2`, `Q`, `f_cut` | f_cut, Q, C or C_1 and C_2: Sallen-Key low-pass. Result: `R1`, `R2`, `C_1`, `C_2`, `f_cut`, `Q` |
+| `digital_line` | `V`, `V_low`, `baud`, `bus_capacitance`, `clock`, `divider`, `load_capacitance`, `mode`, `rise_time`, `sink_current`, `stray_capacitance` | mode i2c_pullup (V, bus_capacitance, rise_time), crystal (load_capacitance, stray_capacitance), uart (clock, baud). Result: `r_min`, `r_max`, `possible`, `capacitor`, `register_divider`, `real_baud`, `error` |
+| `antenna` | `R`, `X`, `Z0`, `distance`, `f`, `gain_dbi`, `power`, `velocity_factor` | f, velocity_factor, R and X of the antenna, Z0, power with distance: lengths, SWR, field. Result: `wavelength`, `quarter_wave`, `half_wave_dipole`, `reflection`, `swr`, `return_loss_db`, `mismatch_loss_db`, `match`, `power_density`, `field` |
+| `strain_bridge` | `V_ex`, `V_ref`, `bits`, `bridge`, `capacity`, `gain`, `gauge_factor`, `poisson`, `rated_output`, `strain` | V_ex, gauge_factor and strain with bridge, or rated_output (mV/V); bits, V_ref, gain, capacity: counts of the converter. Result: `linear_output`, `output`, `output_per_volt`, `step`, `counts`, `resolution` |
+
+### Piston engines: power, cylinder pressure, crank torque, balance, valves, tuned pipes, mixture (decision D160, drawer `piston_engines`, level 46)
+
+Operations of `eng_calc`.
+
+| Operation | Keys of `params` | What it does and keys of `result` |
+|---|---|---|
+| `engine_power` | `afr`, `air_density`, `bmep`, `bore`, `brake_efficiency`, `compression_ratio`, `cylinders`, `lhv`, `n`, `power`, `stroke`, `strokes`, `torque`, `volumetric_efficiency` | bore, stroke, cylinders, strokes, n and one of bmep, power, torque or volumetric_efficiency with afr and brake_efficiency: power, torque, consumption. Result: `displacement`, `displacement_cm3`, `piston_speed`, `chamber_volume`, `air_flow`, `fuel_flow`, `specific_consumption`, `power`, `torque`, `bmep`, `power_per_litre` |
+| `cylinder_pressure` | `T_intake`, `T_wall`, `afr`, `bore`, `combustion_efficiency`, `compression_ratio`, `duration_deg`, `gamma`, `heat_loss`, `ignition_deg`, `lhv`, `n`, `p_intake`, `points`, `rod`, `stroke`, `wiebe_a`, `wiebe_m` | bore, stroke, rod, compression_ratio, n, ignition_deg (-20), duration_deg (50), afr, heat_loss: pressure curve, peak, indicated mean pressure. Result: `peak_pressure`, `peak_angle_deg`, `peak_temperature`, `indicated_work`, `imep`, `indicated_efficiency`, `heat_released`, `heat_to_walls`, `curve` |
+| `crank_torque` | `bore`, `curve`, `cylinders`, `firing_angles`, `n`, `p_crankcase`, `reciprocating_mass`, `rod`, `speed_fluctuation`, `stroke` | bore, stroke, rod, n, curve [[deg, Pa], ...] of cylinder_pressure, reciprocating_mass, cylinders, speed_fluctuation: torque, rod force, flywheel. Result: `mean_torque`, `max_torque`, `min_torque`, `energy_swing`, `max_gas_force`, `max_inertia_force`, `max_rod_force`, `torque`, `flywheel_inertia` |
+| `engine_balance` | `balance_share`, `crank_angles`, `cylinder_spacing`, `n`, `reciprocating_mass`, `rod`, `stroke` | stroke, rod, n, reciprocating_mass, crank_angles [0, 180, ...], cylinder_spacing, balance_share: shaking forces and couples. Result: `first_order_force`, `second_order_force`, `first_order_couple`, `second_order_couple`, `counterweight`, `along_cylinder`, `across_cylinder` |
+| `valve_train` | `bore`, `close_abdc`, `duration_deg`, `exhaust_close_atdc`, `exhaust_open_bbdc`, `flow_coefficient`, `lift`, `moving_mass`, `n`, `open_btdc`, `seat_deg`, `spring_preload`, `spring_rate`, `stem_diameter`, `stroke`, `valve_diameter` | lift, duration_deg or open_btdc and close_abdc, n, valve_diameter, moving_mass, spring_rate, bore, stroke: passage, acceleration, valve float. Result: `duration_deg`, `open_time`, `max_velocity`, `max_acceleration`, `overlap_deg`, `spring_force_needed`, `spring_force`, `float_rpm`, `curtain_area`, `mean_area`, `lift_over_diameter`, `inlet_mach_index` |
+| `pipe_tuning` | `area`, `delta_deg`, `exhaust_open_deg`, `gamma`, `gas_temperature`, `harmonic`, `kind`, `length`, `n`, `volume` | kind exhaust, intake_wave or intake_helmholtz; n or length: tuned length or speed. Result: `sound_speed`, `length`, `frequency`, `tuned_rpm` |
+| `fuel_mixture` | `C`, `H`, `O`, `ambient`, `dry_co2`, `dry_o2`, `exhaust_temperature`, `lambda`, `lhv` | atoms C, H, O of the fuel, lambda or dry_o2, exhaust_temperature with lhv: air needed, exhaust gas, flue loss. Result: `stoichiometric_afr`, `lambda`, `afr`, `fuel_air_ratio`, `dry_co2`, `dry_o2`, `water_per_kg_fuel`, `co2_per_kg_fuel` |
+
+### Boats, aircraft, drones and rockets: stability, resistance, propellers, anchoring, flight, hover, rocket flight (decision D161, drawer `boats_aircraft`, level 47)
+
+Operations of `eng_calc`.
+
+| Operation | Keys of `params` | What it does and keys of `result` |
+|---|---|---|
+| `hull_stability` | `KB`, `KG`, `beam`, `draft`, `free_surface_inertia`, `heel_deg`, `length`, `mass`, `moved_distance`, `moved_mass`, `rho`, `waterplane_coefficient`, `waterplane_inertia` | mass, waterplane_inertia or length and beam, draft or KB, KG, heel_deg, moved_mass with moved_distance: GM and righting moment. Result: `displaced_volume`, `BM`, `KM`, `GM`, `GZ`, `righting_moment`, `heel_from_moved_mass_deg` |
+| `hull_resistance` | `crouch_c`, `mass`, `mode`, `nu`, `power`, `propulsive_efficiency`, `residuary_coefficient`, `rho`, `roughness_allowance`, `speed`, `waterline_length`, `wetted_area` | mode displacement (speed, waterline_length, wetted_area, residuary_coefficient) or planing (mass, power or speed, crouch_c). Result: `reynolds`, `froude`, `friction_coefficient`, `resistance`, `effective_power`, `shaft_power`, `hull_speed`, `knots`, `speed`, `power` |
+| `propeller` | `D`, `K_Q`, `K_T`, `mode`, `n`, `pitch`, `power`, `rho`, `slip`, `thrust`, `v` | mode disc (thrust or power, D, v, rho), coefficients (K_T, K_Q, n, D) or pitch (n, slip, v or pitch). Result: `thrust`, `ideal_power`, `induced_speed`, `disc_loading`, `efficiency`, `advance_ratio`, `torque`, `power`, `pitch` |
+| `anchor_chain` | `anchor_mass`, `depth`, `drag_coefficient`, `holding_power`, `horizontal_force`, `weight_per_length`, `wind_area`, `wind_speed` | depth, weight_per_length (N/m in water), horizontal_force or wind_speed with wind_area, anchor_mass with holding_power: chain to let out. Result: `horizontal_force`, `chain_length`, `scope`, `horizontal_distance`, `tension_at_bow`, `holding_force`, `holding_safety` |
+| `flight_performance` | `CL_max`, `Cd0`, `S`, `bank_deg`, `battery_energy`, `fuel_mass`, `mass`, `oswald`, `power`, `propeller_efficiency`, `rho`, `span`, `specific_consumption`, `speed` | mass, S, span, Cd0, oswald, CL_max, speed, power, bank_deg, battery_energy or fuel_mass: glide, stall, power, climb, range. Result: `aspect_ratio`, `best_glide`, `best_glide_speed`, `min_drag`, `min_sink_speed`, `min_sink`, `min_power`, `stall_speed`, `load_factor`, `drag`, `shaft_power`, `climb_rate`, `range` |
+| `multirotor_hover` | `D`, `battery_energy`, `drive_efficiency`, `figure_of_merit`, `mass`, `max_thrust`, `payload`, `rho`, `rotors`, `usable_fraction` | mass, payload, rotors, D, figure_of_merit, battery_energy, max_thrust of a rotor: hover power and time. Result: `thrust_per_rotor`, `ideal_power`, `shaft_power`, `electric_power`, `grams_per_watt`, `hover_minutes`, `thrust_to_weight` |
+| `rocket_flight` | `Cd`, `burn_time`, `diameter`, `dry_mass`, `ground_altitude`, `isp`, `launch_deg`, `propellant_mass`, `stages`, `thrust` | dry_mass, propellant_mass, thrust with burn_time or isp, Cd, diameter: speed and height; or stages [[m0, m1, isp], ...]. Result: `delta_v`, `isp`, `burn_time`, `thrust_to_weight`, `burnout_altitude`, `max_speed`, `apogee`, `time_to_apogee`, `downrange`, `by_stage` |
+
+### Forming: sheet metal, deep drawing, injection moulding, casting, welding heat, hardness, tool deflection (decision D162, drawer `forming_molding`, level 48)
+
+Operations of `eng_calc`.
+
+| Operation | Keys of `params` | What it does and keys of `result` |
+|---|---|---|
+| `sheet_bend` | `E`, `K`, `Re`, `Rm`, `angle_deg`, `die_width`, `flanges`, `legs_to`, `length`, `r`, `t` | t, angle_deg (how much the sheet turns), r, K, flanges [outer lengths], Rm with length (force), Re (springback): flat length, force, overbend. Result: `K`, `bend_allowance`, `bend_deduction`, `flat_length`, `force`, `die_width`, `smallest_flange`, `springback_ratio`, `final_radius`, `overbend_deg` |
+| `sheet_blanking` | `Rm`, `clearance_ratio`, `perimeter`, `shapes`, `shear_factor`, `strip_factor`, `t` | perimeter or shapes [[perimeter, number], ...], t, Rm: force, clearance. Result: `force`, `press_force`, `stripping_force`, `clearance`, `work` |
+| `deep_drawing` | `D`, `Rm`, `d`, `first_ratio`, `flange_trim`, `h`, `next_ratio`, `t` | d, h, t, first_ratio, next_ratio, Rm: blank, number of draws, force. Result: `blank_diameter`, `total_ratio`, `draws`, `diameters`, `first_force` |
+| `injection_molding` | `cavities`, `cavity_pressure`, `coolant_cp`, `coolant_flow`, `cp`, `criterion`, `diffusivity`, `eject_temperature`, `melt_temperature`, `mold_temperature`, `other_time`, `part_mass`, `part_size`, `projected_area`, `runner_mass`, `safety`, `shrinkage`, `tolerance`, `wall` | projected_area, cavities, cavity_pressure; wall, melt_temperature, mold_temperature, eject_temperature, diffusivity; shrinkage with part_size: clamp, cooling, cycle, cavity size. Result: `clamp_force`, `cooling_time`, `cycle_time`, `parts_per_hour`, `shot_mass`, `heat_per_shot`, `cooling_power`, `mold_size` |
+| `casting` | `chvorinov`, `density`, `discharge`, `exponent`, `gate_time`, `head`, `riser_ratio`, `shrinkage`, `surface`, `volume` | volume, surface, chvorinov (s/m2), shrinkage, head and gate_time: modulus, riser, solidification, gates. Result: `modulus`, `riser_diameter`, `riser_volume`, `solidification_time`, `feed_volume`, `gate_area` |
+| `welding_heat` | `I`, `U`, `composition`, `efficiency`, `joint_factor`, `max_hardness`, `preheat`, `speed`, `t85_target`, `thickness` | U, I, speed, efficiency, composition {C, Mn, Cr, Mo, V, Ni, Cu} in %, thickness, preheat: heat input, carbon equivalent, t8/5, preheat needed. Result: `CE_IIW`, `CET`, `heat_input`, `t8_5`, `heat_flow`, `preheat_needed` |
+| `hardness_convert` | `HB`, `HRC`, `HV`, `Rm`, `carbon`, `martensite` | one of HV, HB, HRC, Rm; or carbon (%): other scales, strength, hardness after quenching. Result: `HV`, `Rm`, `HRC`, `max_quenched_HRC`, `HB` |
+| `tool_deflection` | `E`, `F`, `ap`, `core_ratio`, `d`, `fz`, `holder_stiffness`, `kc`, `overhang`, `teeth_engaged`, `tolerance` | d, overhang, F or kc, ap, fz, holder_stiffness, tolerance: how much a cutter bends. Result: `force`, `stiffness`, `deflection`, `overhang_ratio`, `bending_stress`, `force_allowed` |
+
+### Reliability, maintenance and production: MTBF, redundancy, availability, spares, replacement, lots, OEE, backups (decision D163, drawer `reliability_production`, level 49)
+
+Operations of `eng_calc`.
+
+| Operation | Keys of `params` | What it does and keys of `result` |
+|---|---|---|
+| `component_reliability` | `confidence`, `failures`, `hours`, `mtbf`, `scale`, `shape`, `target`, `time`, `units` | mtbf or shape and scale (Weibull), time, target; or a test: hours, failures, confidence. Result: `mean_life`, `scale`, `shape`, `median_life`, `reliability`, `failure_probability`, `failure_rate`, `time_for_target`, `mtbf_lower`, `test_hours`, `mtbf` |
+| `system_reliability` | `block`, `common_cause` | block {"series": [0.99, {"parallel": [0.9, 0.9]}, {"k": 2, "of": [...]}]}, common_cause. Result: `reliability`, `failure_probability`, `downtime_hours_per_year` |
+| `availability` | `logistic_delay`, `mtbf`, `mttr`, `period`, `preventive_hours`, `target` | mtbf, mttr, logistic_delay, preventive_hours, target: downtime a year, copies needed. Result: `availability`, `downtime_hours_per_year`, `failures_per_year`, `mttr_allowed`, `units_in_parallel` |
+| `spare_parts` | `failure_rate`, `mtbf`, `period`, `service_level`, `units` | mtbf or failure_rate, units, period, service_level: spares to keep. Result: `expected_failures`, `spares`, `probability_enough`, `probability_enough_with_one_less` |
+| `replacement_age` | `cost_failure`, `cost_planned`, `scale`, `shape` | shape, scale, cost_planned, cost_failure: when to change a part before it breaks. Result: `replace_at`, `cost_rate`, `cost_rate_run_to_failure`, `saving`, `reliability_at_replacement` |
+| `inventory_lot` | `demand`, `demand_deviation`, `holding_rate`, `lead_time`, `order_cost`, `periods_per_year`, `service_level`, `unit_cost` | demand a year, order_cost, unit_cost, holding_rate, lead_time, demand_deviation, service_level: lot and reorder point. Result: `lot`, `orders_per_year`, `yearly_cost`, `safety_stock`, `reorder_point` |
+| `line_cycle` | `available_time`, `demand`, `downtime`, `good_pieces`, `ideal_cycle`, `pieces`, `planned_time`, `task_times` | available_time, demand, task_times: takt and stations; planned_time, downtime, ideal_cycle, pieces, good_pieces: OEE. Result: `takt_time`, `stations_minimum`, `stations`, `cycle_time`, `balance_efficiency`, `availability`, `performance`, `quality`, `oee` |
+| `safety_function` | `beta`, `channels`, `dc`, `mission_time`, `mttf_d`, `mttf_d_2`, `pfh_parts`, `required`, `test_interval` | channels 1 or 2, mttf_d (years), dc, beta, test_interval (h), or pfh_parts; required a to e: range of performance level and SIL. Result: `pfh_d`, `performance_level`, `sil`, `reached` |
+| `backup_plan` | `compression`, `copies`, `daily_change`, `daily_kept`, `data`, `full_every_days`, `keep_fulls`, `rate`, `restore_rate`, `window` | data, daily_change, keep_fulls, daily_kept, compression, rate, window, copies: space and time. Result: `full_size`, `daily_size`, `space`, `full_hours`, `daily_hours`, `restore_hours`, `fits_window` |
+
+### Building services: radiators, heat pumps, ducts, cooling, flues, water demand, sun, batteries, rain, tanks (decision D164, drawer `building_services`, level 50)
+
+Operations of `eng_calc`.
+
+| Operation | Keys of `params` | What it does and keys of `result` |
+|---|---|---|
+| `heat_emitter` | `element_power`, `exponent`, `floor_area`, `floor_limit`, `power`, `rated_dT`, `rated_power`, `return`, `room`, `supply` | power, supply, return, room, rated_dT, element_power, floor_area: radiators or heated floor. Result: `mean_difference`, `correction`, `rated_power_needed`, `flow_rate`, `elements`, `floor_flux`, `floor_temperature` |
+| `heat_pump` | `bins`, `carnot_share`, `cop`, `electricity_price`, `fuel_efficiency`, `fuel_price`, `heat`, `mode`, `sink`, `source` | source, sink, carnot_share or cop, heat; bins [[outside, kWh, water], ...]; electricity_price, fuel_price: COP, seasonal, cost. Result: `cop`, `electric_power`, `other_side`, `cost_per_kwh_heat`, `fuel_cost_per_kwh_heat`, `break_even_cop`, `seasonal_cop`, `heat`, `electricity` |
+| `air_duct` | `D`, `K`, `L`, `Q`, `a`, `b`, `dT`, `density`, `fan_efficiency`, `friction`, `heat`, `roughness`, `speed`, `viscosity` | Q or heat with dT, D or friction (Pa/m) or speed, a and b, L, K: size, speed, pressure, fan. Result: `diameter`, `flow`, `velocity`, `friction_per_metre`, `pressure_drop`, `fan_power`, `air_flow_for_heat`, `equivalent_diameter` |
+| `cooling_load` | `air_flow`, `equipment`, `inside`, `inside_humidity`, `margin`, `outside`, `outside_humidity`, `people`, `person_latent`, `person_sensible`, `surfaces`, `windows` | surfaces [[A, U], ...], windows [[A, g, W/m2], ...], people, equipment, air_flow, outside, inside: summer heat to remove. Result: `sensible`, `latent`, `total`, `sensible_share`, `items` |
+| `expansion_vessel` | `fill_temperature`, `hot_water`, `max_temperature`, `safety_valve`, `static_height`, `water_volume` | water_volume, fill_temperature, max_temperature, static_height, safety_valve (gauge). Result: `expansion`, `expansion_volume`, `precharge`, `final_pressure`, `vessel_volume` |
+| `chimney_draft` | `K`, `ambient`, `diameter`, `gas_temperature`, `height`, `mass_flow`, `needed`, `roughness` | height, gas_temperature, ambient, diameter with mass_flow, needed. Result: `static_draft`, `velocity`, `losses`, `net_draft` |
+| `simultaneous_demand` | `a`, `b`, `c`, `flows`, `powers`, `speed` | flows [[tap flow, number], ...] with a, b, c; or powers [[W, number, share], ...]. Result: `installed`, `simultaneous`, `factor`, `diameter` |
+| `solar_tilted` | `albedo`, `azimuth_deg`, `day_of_year`, `diffuse_share`, `global_horizontal`, `latitude`, `obstacle_height`, `panel_length`, `tilt_deg` | latitude, day_of_year, tilt_deg, azimuth_deg (0 = towards the equator, west positive), global_horizontal (Wh/m2 a day), obstacle_height, panel_length: sun on a panel, shadows, rows. Result: `beam_ratio`, `noon_height_deg`, `day_length_hours`, `extraterrestrial`, `clearness`, `diffuse_share`, `tilted`, `gain`, `shadow_length`, `row_pitch` |
+| `energy_balance` | `battery`, `buy_price`, `consumption`, `cyclic`, `efficiency`, `min_share`, `power_limit`, `production`, `sell_price`, `start_share`, `step_hours` | production and consumption (kWh in every hour), battery (kWh), power_limit, efficiency, buy_price, sell_price: self-sufficiency, grid, saving. Result: `produced`, `consumed`, `from_grid`, `to_grid`, `from_battery`, `self_sufficiency`, `self_consumption`, `battery_level`, `cost`, `saving` |
+| `rain_runoff` | `area`, `duration`, `filter_efficiency`, `idf_a`, `idf_n`, `intensity`, `n`, `pipe_slope`, `roof_area`, `surfaces`, `yearly_rain` | surfaces [[m2, coefficient], ...], intensity (mm/h) or idf_a, idf_n, duration; pipe_slope; yearly_rain (mm): flow, pipe, water to collect. Result: `effective_area`, `runoff_coefficient`, `intensity`, `peak_flow`, `pipe_diameter`, `yearly_volume` |
+| `tank_balance` | `capacity`, `inflow`, `outflow`, `start`, `step_hours` | inflow and outflow in every step, capacity, start: size of a tank, overflow, shortage. Result: `volume_needed`, `start_needed`, `balance`, `levels`, `overflow`, `shortage`, `served` |
+| `solar_collector` | `a1`, `a2`, `ambient`, `area`, `energy_day`, `eta0`, `fluid`, `irradiance`, `start_temperature`, `tank_volume` | area, irradiance, eta0, a1, a2, fluid, ambient, energy_day, tank_volume: efficiency and heat. Result: `efficiency`, `power`, `stagnation_rise`, `heat_per_day`, `tank_temperature` |
+
+### Operations added to existing drawers (decision D165)
+
+| Operation | Keys of `params` | What it does and keys of `result` |
+|---|---|---|
+| `pneumatic_cylinder` | `D`, `F`, `air_price`, `cycles_per_minute`, `d`, `double_acting`, `load_ratio`, `p`, `stroke`, `tube_diameter`, `tube_length`, `valve_flow` | force, air and time of a cylinder; p is a gauge pressure. Result: `push`, `pull`, `usable_push`, `free_air_per_cycle`, `free_air_flow`, `stroke_time` |
+| `valve_flow` | `Cv`, `F_L`, `Kv`, `Q`, `density`, `dp`, `fluid`, `gas_density`, `p1`, `p2`, `temperature`, `vapour_pressure` | liquid from two of Kv, Q, dp; gas from Kv or Q with p1 and p2 absolute. Result: `Kv`, `Cv`, `flow`, `pressure_drop`, `normal_flow`, `choked` |
+| `water_hammer` | `D`, `E`, `L`, `bulk_modulus`, `closing_time`, `density`, `pipe_limit`, `static_pressure`, `t_wall`, `v` | pressure wave of a closing valve. Result: `wave_speed`, `critical_time`, `overpressure`, `fast_closing`, `largest_overpressure`, `peak_pressure` |
+| `pipe_network` | `density`, `nodes`, `pipes`, `roughness`, `sources`, `viscosity` | sources {node: head}, nodes {node: demand}, pipes [[from, to, length, diameter], ...]: heads and flows, closed loops too. Result: `heads`, `flows`, `supply` |
+| `gas_accumulator` | `V0`, `n`, `p0`, `p1`, `p2`, `process`, `volume_needed` | volume between two gauge pressures p1 and p2. Result: `V0`, `usable_volume`, `precharge` |
+| `refrigeration_cycle` | `cooling_power`, `h1`, `h2`, `h2s`, `h3`, `heating_power`, `isentropic_efficiency`, `v1`, `volumetric_efficiency` | COP and compressor from the enthalpies h1, h2 or h2s, h3. Result: `h2`, `cooling_effect`, `work`, `eer`, `cop`, `mass_flow`, `compressor_power`, `evaporator_power`, `condenser_power`, `displacement_flow` |
+| `transient_slab` | `T_initial`, `cp`, `k`, `left_h`, `left_temperature`, `nodes`, `rho`, `right_h`, `right_insulated`, `right_temperature`, `source`, `thickness`, `time` | temperatures through a wall in time (C). Result: `left`, `middle`, `right`, `mean`, `fourier`, `profile` |
+| `orbit_position` | `a`, `e`, `i_deg`, `mean_anomaly_deg`, `mu`, `node_deg`, `periapsis_deg`, `time_since_periapsis` | a body on its orbit (Kepler). Result: `period`, `eccentric_anomaly_deg`, `true_anomaly_deg`, `distance`, `speed`, `position` |
+| `drive_cycle` | `air_density`, `auxiliary_power`, `battery_energy`, `cd`, `crr`, `efficiency`, `frontal_area`, `fuel_lhv`, `grade`, `mass`, `regeneration`, `rotational_mass_factor`, `speeds`, `step` | speeds (m/s) every step s, mass, cd, frontal_area, crr, efficiency, regeneration, auxiliary_power, battery_energy: consumption and range. Result: `distance`, `time`, `mean_speed`, `wheel_energy`, `braking_energy`, `energy`, `consumption`, `kwh_per_100_km`, `peak_wheel_power`, `range` |
+| `vehicle_braking` | `brake_front_share`, `cg_height`, `cp`, `deceleration`, `disc_mass`, `discs`, `front_share`, `grade`, `mass`, `mu`, `reaction_time`, `speed`, `wheelbase` | speed, mu, wheelbase, cg_height, front_share, brake_front_share, mass, disc_mass, reaction_time, grade. Result: `front_load_at_limit`, `ideal_front_share`, `locks_first`, `deceleration`, `braking_distance`, `stopping_distance`, `braking_time`, `energy`, `disc_temperature_rise` |
+| `vehicle_cornering` | `bank_deg`, `cg_height`, `front_share`, `lean`, `mass`, `mu`, `radius`, `speed`, `stiffness_front`, `stiffness_rear`, `track`, `wheelbase` | radius, mu, speed, track, cg_height, bank_deg, wheelbase, stiffness_front, stiffness_rear, mass. Result: `slide_speed`, `rollover_speed`, `lateral_acceleration`, `lean_angle_deg`, `lateral_load_transfer`, `understeer_gradient`, `behaviour`, `steer_angle_deg` |
+| `motor_constants` | `I`, `I0`, `I_max`, `Kt`, `Kv`, `R`, `V`, `n`, `new_Kv`, `new_turns`, `turns` | Kv (rpm/V) or Kt, R, V, I0, I or n, turns and new_turns: brushless motor, efficiency, rewinding. Result: `Kt`, `Kv`, `no_load_rpm`, `stall_current`, `stall_torque`, `best_efficiency`, `best_current`, `point`, `rewound` |
+| `pv_string` | `I_max`, `Isc`, `T_max`, `T_min`, `V_max`, `V_mppt_max`, `V_mppt_min`, `Vmp`, `Voc`, `beta_vmp`, `beta_voc`, `inverter_power`, `module_power`, `power` | Voc, Vmp, Isc, beta_voc, T_min, T_max, V_max, V_mppt_min, V_mppt_max, power, module_power: modules in series. Result: `min_modules`, `max_modules`, `possible`, `Voc_cold`, `Vmp_hot`, `parallel_strings`, `modules`, `dc_ac_ratio` |
+| `motor_starting` | `cos_phi`, `current_ratio`, `efficiency`, `inertia`, `load_torque_ratio`, `method`, `n`, `power`, `source_impedance`, `starting_cos_phi`, `tap`, `torque_ratio`, `voltage` | power, voltage, current_ratio, method direct, star_delta, autotransformer or soft_starter, source_impedance, inertia. Result: `rated_current`, `starting_current`, `starting_torque_ratio`, `voltage_dip`, `real_starting_current`, `run_up_time` |
+| `lightning_risk` | `ground_flash_density`, `height`, `length`, `location_factor`, `tolerable_frequency`, `width` | length, width, height, ground_flash_density, location_factor, tolerable_frequency. Result: `collection_area`, `strikes_per_year`, `years_between_strikes`, `efficiency_needed`, `protection_level` |
+| `demand_current` | `breakers`, `diversity`, `growth`, `loads`, `phases`, `voltage` | loads [{name, power, number, cos_phi, use, efficiency}], voltage, phases, diversity: current and breaker. Result: `installed`, `active_power`, `apparent_power`, `cos_phi`, `current`, `breaker` |
+| `kalman_filter` | `B`, `F`, `H`, `P0`, `Q`, `R`, `measurements`, `u`, `x0` | F, H, Q, R, x0, P0, measurements (null when missing), B, u. Result: `states`, `state`, `covariance`, `gain`, `outliers` |
+| `sensor_fusion` | `deviations`, `dt`, `mode`, `rates`, `references`, `start`, `tau`, `values` | mode weighted (values, deviations) or complementary (rates, references, dt, tau). Result: `value`, `deviation`, `weights`, `chi_square`, `values`, `weight` |
+| `spectrum` | `fs`, `peaks`, `samples`, `window` | samples, fs, window hann, rectangular or flattop, peaks. Result: `peaks`, `mean`, `rms`, `resolution` |
+| `camera_view` | `blur_pixels`, `distance`, `f_number`, `field_width`, `focal_length`, `pixel_size`, `pixels`, `pixels_per_detail`, `sensor_width`, `smallest_detail`, `speed` | field, lens, pixel on the object, depth of field, exposure. Result: `focal_length`, `field_width`, `angle_deg`, `magnification`, `object_pixel`, `pixels_needed`, `enough`, `hyperfocal`, `near_limit`, `far_limit`, `longest_exposure` |
+| `camera_project` | `cx`, `cy`, `depth`, `fx`, `fy`, `k1`, `k2`, `pixels`, `points`, `rotation`, `translation` | points [[X, Y, Z], ...] to pixels and back, with distortion. Result: `pixels`, `depths`, `points` |
+| `stereo_depth` | `baseline`, `depth`, `disparity`, `disparity_error`, `focal_pixels` | distance from two cameras. Result: `depth`, `disparity`, `depth_error` |
+| `color_convert` | `compare`, `hex`, `lab`, `rgb`, `xyz` | from hex, rgb, lab or xyz to the others; compare: another colour, CIEDE2000 and contrast. Result: `hex`, `rgb`, `hsv`, `xyz`, `lab`, `lch`, `in_srgb`, `delta_e_2000`, `delta_e_76`, `contrast_ratio` |
+| `raid_storage` | `afr`, `disk_iops`, `disk_rate`, `disk_size`, `disks`, `groups`, `level`, `read_share`, `rebuild_rate`, `ure_bits` | level 0, 1, 5, 6, 10, 50, 60, z1, z2, z3, disks, disk_size, disk_iops, read_share, afr, rebuild_rate: space, speed, risk. Result: `usable`, `efficiency`, `failures_survived`, `write_penalty`, `iops`, `rebuild_hours`, `read_error_in_rebuild`, `data_loss_per_year` |
+| `ip_subnet` | `address`, `hosts`, `network`, `split` | network "192.0.2.0/24", split, hosts [100, 50, 10], address. Result: `network`, `netmask`, `wildcard`, `broadcast`, `first_host`, `last_host`, `hosts`, `private`, `contains`, `plan` |
+| `network_delay` | `bandwidth`, `distance`, `hops`, `loss`, `medium_speed`, `mss`, `overhead`, `processing`, `rtt`, `size`, `window` | bandwidth, distance or rtt, size, window, loss: delay, throughput, transfer time. Result: `rtt`, `bandwidth_delay`, `throughput`, `limited_by`, `transfer_time` |
+| `boolean_logic` | `dont_care`, `equals`, `expression`, `minterms`, `variables` | expression "A AND (B OR NOT C)", or variables with minterms and dont_care; equals: truth table, simplest form, equivalence. Result: `variables`, `minterms`, `simplified`, `always_true`, `always_false`, `table`, `equivalent`, `counterexample` |
+| `markov_chain` | `P`, `start`, `states`, `steps`, `target` | P (rows add up to 1), states, start, steps, target: long run, distribution, mean time. Result: `absorbing`, `stationary`, `distribution`, `mean_steps_to_target` |
+| `interpolate` | `at`, `derivative`, `method`, `x`, `y` | x, y, at, method pchip, linear, cubic_spline, akima or polynomial, derivative. Result: `values`, `method`, `derivatives` |
+| `game_matrix` | `columns`, `payoff`, `payoff_column`, `rows` | payoff of the row player, payoff_column when the game is not zero-sum, rows, columns: equilibria and mixed strategies. Result: `pure_equilibria`, `value`, `row_strategy`, `column_strategy` |
+| `portfolio_risk` | `confidence`, `correlations`, `days`, `history`, `optimise`, `returns`, `risk_free`, `value`, `volatilities`, `weights` | weights or optimise least_risk or best_ratio, returns, volatilities, correlations or history, value, confidence, days: risk, value at risk. Result: `weights`, `return`, `volatility`, `sharpe`, `risk_shares`, `diversification`, `value_at_risk`, `expected_shortfall` |
+| `scenario_simulation` | `contribution`, `inflation`, `mean_return`, `paths`, `seed`, `start`, `target`, `volatility`, `withdrawal`, `years` | start, mean_return, volatility, years, contribution or withdrawal, target, inflation, seed: range of results. Result: `percentiles`, `mean`, `paid_in`, `probability_of_ruin`, `median_by_year`, `paths`, `probability_of_target` |
+| `property_return` | `comparables`, `growth`, `income`, `loan`, `loan_rate`, `loan_years`, `price`, `purchase_costs`, `sale_costs`, `tax_rate`, `vacancy`, `works`, `yearly_costs`, `yearly_rent`, `years` | price, purchase_costs, works, yearly_rent, vacancy, yearly_costs, tax_rate, loan, loan_rate, loan_years, years, growth, income; comparables [[price, m2, factor], ...]. Result: `unit_price_mean`, `unit_price_low`, `unit_price_high`, `investment`, `own_money`, `gross_yield`, `net_yield`, `monthly_payment`, `yearly_cash_flow`, `cash_on_cash`, `payment_to_income`, `sale_value`, `loan_left`, `irr` |
+| `company_value` | `cash_flows`, `cash_start`, `exit_multiple`, `last_ebitda`, `months`, `net_debt`, `payments`, `receipts`, `shares`, `terminal_growth`, `wacc` | cash_flows, wacc, terminal_growth or exit_multiple with last_ebitda, net_debt, shares; or receipts, payments, cash_start. Result: `enterprise_value`, `from_flows`, `from_terminal`, `terminal_share`, `equity_value`, `per_share`, `cash`, `lowest`, `lowest_period`, `funding_needed` |
+| `titration` | `Kw`, `V_analyte`, `c_analyte`, `c_titrant`, `kind`, `pKa`, `volumes` | pH curve and equivalence; V_analyte with its unit [25, "mL"], pKa a value or a list (pKb for a base). Result: `equivalence_volumes`, `equivalence_pH`, `curve`, `half_way_pH` |
+| `distillation_stages` | `alpha`, `efficiency`, `feed`, `q`, `reflux`, `reflux_ratio_to_min`, `x_bottom`, `x_distillate`, `x_feed` | ideal stages of a column (McCabe-Thiele). Result: `minimum_reflux`, `reflux`, `minimum_stages`, `stages`, `feed_stage`, `distillate_share`, `recovery`, `real_trays`, `distillate`, `bottom`, `vapour` |
+| `chemical_reactor` | `Q`, `V`, `c0`, `conversion`, `k`, `order`, `tanks`, `time`, `type` | time or volume for a conversion. Result: `time`, `conversion`, `concentration`, `volume` |
+| `chemical_equilibrium` | `K`, `coefficients`, `start` | coefficients {species: number, negative for reagents}, start, K. Result: `extent`, `concentrations` |
+
 ## 12. `eng_calc`
 
 Schema fixed (JSON block of section 14). The first 25 operations and their formulas are those of spec
@@ -2332,7 +2571,7 @@ the interpreter runs without errors.
             "psychrometrics", "convection_correlation", "heat_exchanger_ntu", "fin_heat_transfer",
             "lumped_transient", "radiation_exchange", "electrostatics", "magnetism", "inductance",
             "electromagnetic_induction", "linkage", "planetary_gear", "cable_catenary", "journal_bearing",
-            "truss", "frame", "tf_analysis", "frequency_response", "routh_hurwitz", "root_locus", "state_space", "discretize", "filter_design", "sampling", "plc_timing", "hypothesis_test", "confidence_interval", "regression", "anova", "chi_square", "sample_size", "bayes_conjugate", "correlation", "transportation", "assignment", "shortest_path", "max_flow", "min_spanning_tree", "knapsack", "quadratic_program", "critical_path", "loan_schedule", "bond", "cost_of_capital", "black_scholes", "depreciation", "break_even", "investment_appraisal", "rates_annuities", "road_load", "ev_range", "battery_pack", "solar_pv", "wind_turbine", "gear_motor", "energy_storage", "charging", "entropy", "huffman", "hamming_code", "crc", "checksum", "channel_capacity", "link_budget", "modulation_ber", "rsa_textbook", "diffie_hellman", "elgamal", "elliptic_curve", "classical_cipher", "cryptanalysis", "hash_digest", "key_strength", "steps_per_mm", "trapezoid_move", "junction_speed", "input_shaper", "linear_advance", "delta_kinematics", "corexy", "extrusion_flow", "voltage_drop", "short_circuit", "power_factor_correction", "overload_protection", "earth_electrode", "disconnection_tn", "cable_losses", "lighting_lumen", "reverberation_time", "sound_insulation", "noise_levels", "room_modes", "resonant_absorber", "u_value", "glaser_condensation", "building_heat_load", "composite_ply", "laminate_clt", "fracture_mechanics", "crack_growth", "creep", "strain_life", "rainflow_count", "solid_diffusion", "reactor_criticality", "reactor_kinetics", "decay_heat", "photon_shielding", "gamma_dose", "dose_weighting", "neutron_moderation", "counting_statistics", "llm_memory", "llm_decode_speed", "llm_prefill_time", "llm_request_time", "llm_conversation", "speculative_decoding", "moe_expert_reads", "llm_serving_queue", "memory_bandwidth", "clock_multiplier", "compute_peak", "cache_access_time", "io_rate", "pcie_link", "serial_link", "data_path", "mixed_memory_speed", "chip_power_scaling", "compute_cost", "power_supply_load", "float_format", "quantize_values", "codebook_quantize", "quantized_size", "quantization_noise", "requantize_multiplier", "dot_product_width", "gptq_row", "smoothquant_scales", "sparse_storage", "parallel_speedup", "collective_time", "tensor_parallel", "pipeline_parallel", "split_layers", "proportional_split", "expert_balance", "split_serving", "transformer_parameters", "transformer_operations", "kv_cache_elements", "rope_frequencies", "attention_scores", "alibi_slopes", "normalize_vector", "moe_routing", "ssm_scan", "image_patches", "bpe_train", "bpe_encode", "wordpiece_train", "wordpiece_encode", "unigram_encode", "utf8_bytes", "token_statistics", "vocabulary_growth", "chunk_plan", "token_budget", "sampling_distribution", "perplexity", "distribution_distance", "beam_search", "calibration", "compare_models", "arena_rating", "text_overlap", "pass_at_k", "judge_agreement", "optimizer_step", "learning_rate_schedule", "training_run", "training_memory", "scaling_law", "lora_size", "distillation_loss", "preference_loss", "advantages", "ppo_loss", "model_merge", "checkpoint_interval", "vector_similarity", "mmr_select", "bm25_scores", "rank_fusion", "retrieval_metrics", "index_size", "search_cost", "product_quantization", "maxsim_score", "contrastive_loss", "activation_value", "network_pass", "weight_init", "convolution_stack", "convolve_2d", "recurrent_cell", "classification_scores", "roc_curve", "diffusion_schedule", "diffusion_step", "vae_loss", "audio_frames", "standard_uncertainty", "coverage_factor", "uncertainty_budget", "uncertainty_monte_carlo", "round_uncertainty", "compare_results", "conformity", "process_capability", "tolerance_stack", "fit_limits", "torsion_section", "geometric_optics", "wave_optics", "electronics",
+            "truss", "frame", "tf_analysis", "frequency_response", "routh_hurwitz", "root_locus", "state_space", "discretize", "filter_design", "sampling", "plc_timing", "hypothesis_test", "confidence_interval", "regression", "anova", "chi_square", "sample_size", "bayes_conjugate", "correlation", "transportation", "assignment", "shortest_path", "max_flow", "min_spanning_tree", "knapsack", "quadratic_program", "critical_path", "loan_schedule", "bond", "cost_of_capital", "black_scholes", "depreciation", "break_even", "investment_appraisal", "rates_annuities", "road_load", "ev_range", "battery_pack", "solar_pv", "wind_turbine", "gear_motor", "energy_storage", "charging", "entropy", "huffman", "hamming_code", "crc", "checksum", "channel_capacity", "link_budget", "modulation_ber", "rsa_textbook", "diffie_hellman", "elgamal", "elliptic_curve", "classical_cipher", "cryptanalysis", "hash_digest", "key_strength", "steps_per_mm", "trapezoid_move", "junction_speed", "input_shaper", "linear_advance", "delta_kinematics", "corexy", "extrusion_flow", "voltage_drop", "short_circuit", "power_factor_correction", "overload_protection", "earth_electrode", "disconnection_tn", "cable_losses", "lighting_lumen", "reverberation_time", "sound_insulation", "noise_levels", "room_modes", "resonant_absorber", "u_value", "glaser_condensation", "building_heat_load", "composite_ply", "laminate_clt", "fracture_mechanics", "crack_growth", "creep", "strain_life", "rainflow_count", "solid_diffusion", "reactor_criticality", "reactor_kinetics", "decay_heat", "photon_shielding", "gamma_dose", "dose_weighting", "neutron_moderation", "counting_statistics", "llm_memory", "llm_decode_speed", "llm_prefill_time", "llm_request_time", "llm_conversation", "speculative_decoding", "moe_expert_reads", "llm_serving_queue", "memory_bandwidth", "clock_multiplier", "compute_peak", "cache_access_time", "io_rate", "pcie_link", "serial_link", "data_path", "mixed_memory_speed", "chip_power_scaling", "compute_cost", "power_supply_load", "float_format", "quantize_values", "codebook_quantize", "quantized_size", "quantization_noise", "requantize_multiplier", "dot_product_width", "gptq_row", "smoothquant_scales", "sparse_storage", "parallel_speedup", "collective_time", "tensor_parallel", "pipeline_parallel", "split_layers", "proportional_split", "expert_balance", "split_serving", "transformer_parameters", "transformer_operations", "kv_cache_elements", "rope_frequencies", "attention_scores", "alibi_slopes", "normalize_vector", "moe_routing", "ssm_scan", "image_patches", "bpe_train", "bpe_encode", "wordpiece_train", "wordpiece_encode", "unigram_encode", "utf8_bytes", "token_statistics", "vocabulary_growth", "chunk_plan", "token_budget", "sampling_distribution", "perplexity", "distribution_distance", "beam_search", "calibration", "compare_models", "arena_rating", "text_overlap", "pass_at_k", "judge_agreement", "optimizer_step", "learning_rate_schedule", "training_run", "training_memory", "scaling_law", "lora_size", "distillation_loss", "preference_loss", "advantages", "ppo_loss", "model_merge", "checkpoint_interval", "vector_similarity", "mmr_select", "bm25_scores", "rank_fusion", "retrieval_metrics", "index_size", "search_cost", "product_quantization", "maxsim_score", "contrastive_loss", "activation_value", "network_pass", "weight_init", "convolution_stack", "convolve_2d", "recurrent_cell", "classification_scores", "roc_curve", "diffusion_schedule", "diffusion_step", "vae_loss", "audio_frames", "standard_uncertainty", "coverage_factor", "uncertainty_budget", "uncertainty_monte_carlo", "round_uncertainty", "compare_results", "conformity", "process_capability", "tolerance_stack", "fit_limits", "project_list", "project_guide", "project_run", "chain_run", "operating_point", "duty_cycle", "load_combinations", "part_cost", "thermal_rise", "stiffness_chain", "motor_selection", "cost_estimate", "shaft_reactions", "critical_speed", "bushing_wear", "bearing_spectrum", "linear_motion", "chain_drive", "worm_gear", "bevel_gear", "gear_contact", "key_joint", "brake_clutch", "rope_drum", "column_resistance", "snow_wind_load", "footing_pressure", "bearing_capacity", "soil_settlement", "earth_pressure", "retaining_wall", "concrete_section", "timber_beam", "stairs_ramp", "facade_anchors", "slope_stability", "geodesic", "map_projection", "traverse", "earthwork", "weighted_area", "standard_atmosphere", "tide_height", "switching_converter", "mosfet_losses", "pcb_track", "track_impedance", "preferred_value", "circuit_solve", "amplifier_noise", "active_filter", "digital_line", "antenna", "strain_bridge", "engine_power", "cylinder_pressure", "crank_torque", "engine_balance", "valve_train", "pipe_tuning", "fuel_mixture", "hull_stability", "hull_resistance", "propeller", "anchor_chain", "flight_performance", "multirotor_hover", "rocket_flight", "sheet_bend", "sheet_blanking", "deep_drawing", "injection_molding", "casting", "welding_heat", "hardness_convert", "tool_deflection", "component_reliability", "system_reliability", "availability", "spare_parts", "replacement_age", "inventory_lot", "line_cycle", "safety_function", "backup_plan", "heat_emitter", "heat_pump", "air_duct", "cooling_load", "expansion_vessel", "chimney_draft", "simultaneous_demand", "solar_tilted", "energy_balance", "rain_runoff", "tank_balance", "solar_collector", "pneumatic_cylinder", "valve_flow", "water_hammer", "pipe_network", "gas_accumulator", "refrigeration_cycle", "transient_slab", "orbit_position", "drive_cycle", "vehicle_braking", "vehicle_cornering", "motor_constants", "pv_string", "motor_starting", "lightning_risk", "demand_current", "kalman_filter", "sensor_fusion", "spectrum", "camera_view", "camera_project", "stereo_depth", "color_convert", "raid_storage", "ip_subnet", "network_delay", "boolean_logic", "markov_chain", "interpolate", "game_matrix", "portfolio_risk", "scenario_simulation", "property_return", "company_value", "titration", "distillation_stages", "chemical_reactor", "chemical_equilibrium", "torsion_section", "geometric_optics", "wave_optics", "electronics",
             "friction", "electric_machine", "plate_bending", "continuous_beam", "local_loss", "stress_concentration", "rotor_balance", "rolling",
             "kinetic_theory", "gravitation", "statistical_mechanics", "waves", "reference_frames", "nuclear_scattering", "em_radiation", "photometry",
              "magnetic_dipole", "magnetic_circuit", "electronegativity"

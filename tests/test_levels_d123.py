@@ -25,7 +25,7 @@ README = (ROOT / "README.md").read_text(encoding="utf-8")
 
 # Frozen on 2026-12-21 (decision D123): a client that writes `1,9-10` must always get the same tools.
 FROZEN = {
-    1: ("math_eval", "math_verify"),
+    1: ("math_eval", "math_verify", "projects"),
     2: ("date_calc",),
     3: ("math_algebra",),
     4: ("math_calculus",),
@@ -65,6 +65,16 @@ FROZEN = {
     38: ("retrieval",),
     39: ("neural_networks",),
     40: ("uncertainty_tolerances",),
+    41: ("design_common",),
+    42: ("bearings_drives",),
+    43: ("constructions",),
+    44: ("surveying",),
+    45: ("power_boards",),
+    46: ("piston_engines",),
+    47: ("boats_aircraft",),
+    48: ("forming_molding",),
+    49: ("reliability_production",),
+    50: ("building_services",),
 }
 
 
@@ -116,7 +126,7 @@ def test_zero_or_empty_means_every_level(spec: str) -> None:
 @pytest.mark.parametrize(
     ("spec", "message"),
     [
-        ("41", "unknown level 41"),
+        ("51", "unknown level 51"),
         ("1,99", "unknown level 99"),
         ("5-3", "range 5-3"),
         ("1,,3", "empty"),
@@ -131,17 +141,18 @@ def test_wrong_levels_are_refused_with_the_valid_ones(spec: str, message: str) -
     with pytest.raises(ValueError, match="OCE_MATH_LEVELS") as err:
         levels.parse(spec)
     assert message in str(err.value)
-    assert "1-40" in str(err.value)
+    assert "1-50" in str(err.value)
 
 
 def test_listed_drawers_keep_the_order_of_the_drawers() -> None:
-    assert _names("1") == ["math_eval", "math_verify"]
+    assert _names("1") == ["math_eval", "math_verify", "projects"]
     assert _names("9,1") == [
         "math_eval",
         "math_verify",
         "geom3d_transforms",
         "geom3d_measure",
         "geom3d_sketch",
+        "projects",
     ]
     assert _names("0") == [d.name for d in DRAWERS]
 
@@ -156,6 +167,7 @@ def test_environment_variable_chooses_the_listed_drawers(monkeypatch: pytest.Mon
         "eng_stress",
         "eng_machine_design",
         "eng_dynamics",
+        "projects",
     ]
     monkeypatch.setenv(ENV, "0")
     assert drawers.listed_names() == [d.name for d in DRAWERS]
@@ -173,7 +185,7 @@ def test_levels_need_the_drawers(monkeypatch: pytest.MonkeyPatch) -> None:
 def test_server_lists_only_the_chosen_levels(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv(ENV, "1")
     tools = anyio.run(build_server(pool=None).list_tools)
-    assert [t.name for t in tools] == ["math_eval", "math_verify"]
+    assert [t.name for t in tools] == ["math_eval", "math_verify", "projects"]
 
 
 def test_a_hidden_drawer_can_still_be_called(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -186,10 +198,10 @@ def test_a_hidden_drawer_can_still_be_called(monkeypatch: pytest.MonkeyPatch) ->
 def test_wrong_levels_stop_the_server_at_start(
     monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    monkeypatch.setenv(ENV, "1,42")
+    monkeypatch.setenv(ENV, "1,99")
     assert main(["--no-pool"]) == 2
     err = capsys.readouterr().err
-    assert "unknown level 42" in err
+    assert "unknown level 99" in err
 
 
 def test_dump_schemas_prints_only_the_chosen_levels(
@@ -213,7 +225,7 @@ def test_dump_schemas_refuses_wrong_levels(
 def test_level_1_is_small() -> None:
     # The point of the levels: an agent that only needs arithmetic reads a short menu.
     # Measured on 2026-12-21: 2,323 characters in the spec table (MCP format).
-    assert levels.size(levels.parse("1")) < 2_500
+    assert levels.size(levels.parse("1")) < 4_000  # 2,323 before the projects (D154)
     assert levels.size(None) == sum(levels.size((lv.number,)) for lv in LEVELS)
 
 
@@ -235,7 +247,7 @@ def test_self_check_passes_with_levels(
     code = main(["--self-check"])
     rep = json.loads(capsys.readouterr().out)
     assert code == 0, rep
-    assert rep["tools"] == 2
+    assert rep["tools"] == 3
     assert [c["name"] for c in rep["checks"]] == [
         "initialize",
         "tools/list",

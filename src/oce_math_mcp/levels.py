@@ -26,7 +26,7 @@ class Level:
 
 
 LEVELS: tuple[Level, ...] = (
-    Level(1, "basic arithmetic and checking", ("math_eval", "math_verify")),
+    Level(1, "basic arithmetic and checking", ("math_eval", "math_verify", "projects")),
     Level(2, "dates and deadlines", ("date_calc",)),
     Level(3, "algebra: equations, systems, matrices, polynomials", ("math_algebra",)),
     Level(4, "calculus: derivatives, integrals, limits, series", ("math_calculus",)),
@@ -145,6 +145,56 @@ LEVELS: tuple[Level, ...] = (
         40,
         "measurement uncertainty and tolerances: budget (GUM), Monte Carlo, conformity, Cpk, tolerance chains, fits",
         ("uncertainty_tolerances",),
+    ),
+    Level(
+        41,
+        "shared by many projects: operating point, duty cycle, load combinations, heating, motor choice, costs",
+        ("design_common",),
+    ),
+    Level(
+        42,
+        "bearings, bushings, shafts and drives: wear, critical speed, chains, worm and bevel gears, keys, brakes",
+        ("bearings_drives",),
+    ),
+    Level(
+        43,
+        "constructions: columns and scaffolds, snow and wind, footings, soils, walls, concrete, timber, stairs",
+        ("constructions",),
+    ),
+    Level(
+        44,
+        "surveying and maps: distances on the Earth, UTM, traverses, earthwork, weighted areas, altitude, tides",
+        ("surveying",),
+    ),
+    Level(
+        45,
+        "power electronics and circuit boards: converters, MOSFET, tracks, impedance, circuits, noise, filters, antennas",
+        ("power_boards",),
+    ),
+    Level(
+        46,
+        "piston engines: power, cylinder pressure, crank torque, balance, valves, tuned pipes, mixture",
+        ("piston_engines",),
+    ),
+    Level(
+        47,
+        "boats, aircraft, drones and rockets: stability, resistance, propellers, anchoring, flight, hover, rocket flight",
+        ("boats_aircraft",),
+    ),
+    Level(
+        48,
+        "forming: sheet metal, deep drawing, injection moulding, casting, welding heat, hardness, tool deflection",
+        ("forming_molding",),
+    ),
+    Level(
+        49,
+        "reliability, maintenance and production: MTBF, redundancy, availability, spares, replacement, lots, OEE, backups",
+        ("reliability_production",),
+    ),
+    Level(
+        50,
+        "building services: radiators, heat pumps, ducts, cooling, flues, water demand, sun, batteries, rain, tanks",
+        ("building_services",),
     ),
 )
 

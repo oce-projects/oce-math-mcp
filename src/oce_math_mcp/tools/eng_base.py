@@ -34,7 +34,7 @@ _EXTRA: dict[str, dict[str, float]] = {
     "line_load": {"N/m": 1.0, "kN/m": 1e3, "N/mm": 1e3},
     "angular_velocity": {"rad/s": 1.0, "rpm": 2 * math.pi / 60},
     "velocity": {"m/min": 1 / 60, "mm/min": 1 / 60000, "mm/s": 1e-3, "km/s": 1e3},
-    "stiffness": {"N/m": 1.0, "kN/m": 1e3, "N/mm": 1e3, "kN/mm": 1e6},
+    "stiffness": {"N/m": 1.0, "kN/m": 1e3, "N/mm": 1e3, "kN/mm": 1e6, "N/um": 1e6},
     "damping": {"N*s/m": 1.0, "Ns/m": 1.0, "kg/s": 1.0, "N*s/mm": 1e3},
     "frequency": {"Hz": 1.0, "kHz": 1e3, "MHz": 1e6, "GHz": 1e9, "THz": 1e12, "PHz": 1e15},
     "acceleration": {"m/s2": 1.0},

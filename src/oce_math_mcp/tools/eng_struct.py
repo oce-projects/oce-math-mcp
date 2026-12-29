@@ -535,6 +535,10 @@ def _euler(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         },
     )
     ctx.formula = "; ".join(formulas)
+    ctx.warn(  # D154: 56 % above the buckling resistance of a scaffold tube 2 m high
+        "Critical load of a perfect, straight member: a real one carries less. Not a design resistance: for a "
+        "column, a strut or a scaffold post use the buckling curves (imperfections) and the partial factors."
+    )
     text = f"Critical load {fmt_float(out['P_cr'] / 1000, 4)} kN ({out['method']}), K = {fmt_float(K, 4)}"
     if "slenderness" in out:
         text += f", slenderness {fmt_float(out['slenderness'], 2)}"
