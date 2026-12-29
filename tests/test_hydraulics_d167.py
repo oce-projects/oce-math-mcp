@@ -478,8 +478,16 @@ def test_load_on_the_elements() -> None:
     }
     r = run("oil_heating", **p, heater_power=6000, elements=3)
     close(r["surface_load"], 2000 / (math.pi * 0.05 * 0.5))
-    assert "burn" in warned("oil_heating", **p, heater_power=6000, elements=3)
-    assert "burn" not in warned("oil_heating", **p, heater_power=6000, elements=4)
+    assert r["elements_least"] == 11  # 6000 W at 0.7 W/cm2 on 785.4 cm2
+    close(r["power_each"], 2000)
+    assert "burns the oil" in warned("oil_heating", **p, heater_power=6000, elements=10)
+    free = run("oil_heating", **p, heater_power=6000)
+    assert free["elements"] == 11 and free["surface_load"] < 7000
+    assert "burns the oil" not in warned("oil_heating", **p, heater_power=6000)
+    assert run("oil_heating", **p, heater_power=6000, oil_moves="yes")["elements"] == 4
+    timed = run("oil_heating", **p, time=[2, "h"])
+    close(timed["power_each"] * timed["elements"], timed["power_needed"])
+    assert timed["elements"] == math.ceil(timed["power_needed"] / (7000 * math.pi * 0.025))
 
 
 # ---------------------------------------------------------------- tank, pilot oil, terminals
@@ -506,13 +514,18 @@ def test_tank() -> None:
     assert r["levels"][0]["below_previous"] is None
     close(r["level_drop"], 0.1 / area)
     close(r["level_after"], 0.7 - 0.1 / area)
-    close(r["rest_time"], area * 0.79 / (0.2 / 60))
+    close(r["rest_time"], area * 0.7 / (0.2 / 60))
+    close(r["times_flow"], area * 700 / 200)
+    close(r["outer_surface"], 2 * (0.9 * 2.5 + 1.5))
     first = run("oil_tank", **p, swing=[100, "L"])
     close(first["level_after"], 0.75 - 0.1 / area)
     assert "a larger tank" in warned("oil_tank", **p, nominal="nominal", swing=[350, "L"])
     assert "a larger tank" not in warned("oil_tank", **p, nominal="nominal", swing=[340, "L"])
-    assert "lose air" in warned("oil_tank", **p, pump_flow=[400, "L/min"])
-    assert "lose air" not in warned("oil_tank", **p, pump_flow=[350, "L/min"])
+    # the level max holds 1033 L: 5 times 206 L/min
+    assert "For 5 times: 1050 L" in warned("oil_tank", **p, pump_flow=[210, "L/min"])
+    assert "5-6 times" not in warned("oil_tank", **p, pump_flow=[205, "L/min"])
+    plain = {k: v for k, v in p.items() if k != "levels"}
+    close(run("oil_tank", **plain, pump_flow=[100, "L/min"])["times_flow"], area * 7.9)
     high = {**p, "levels": [["max", 800]]}
     assert "above the useful height" in warned("oil_tank", **high)
     assert "one of the levels" in bad("oil_tank", **p, nominal="x", swing=0.1)
@@ -568,7 +581,7 @@ def test_default_values_and_ends_of_the_ranges() -> None:
     close(r["balance_temperature"], 10 + 3200 / 60)
     one = {"element_diameter": 0.05, "element_length": 0.5}
     close(
-        run("oil_heating", **base, heater_power=1200, **one)["surface_load"],
+        run("oil_heating", **base, heater_power=1200, elements=1, **one)["surface_load"],
         1200 / (math.pi * 0.025),
     )
     close(run("pilot_flow", volume=6e-6, time=0.06)["flow"], 1e-4)
@@ -595,3 +608,40 @@ def test_power_for_a_wanted_time_everywhere(hours: float, air: float, on: float)
         close(run("oil_heating", **p, heater_power=power)["time"], hours * 3600, 1e-6)
     else:
         assert run("oil_heating", **p)["time"] <= hours * 3600
+
+
+def test_surface_from_the_sizes_of_the_tank_and_insulation() -> None:
+    base: dict[str, Any] = {
+        "volume": 0.5,
+        "ambient": 10,
+        "start": 10,
+        "end": 40,
+        "heater_power": 5e3,
+    }
+    size = [[800, "mm"], [1200, "mm"], [900, "mm"]]
+    r = run("oil_heating", **base, tank=size, level=[500, "mm"])
+    wet = 2 * 0.5 * 2.1 + 1.2 * 0.9
+    close(r["surface"], wet)
+    close(r["loss_at_end"], 10 * wet * 30)
+    close(run("oil_heating", **base, tank=size)["surface"], 2 * 0.8 * 2.1 + 1.2 * 0.9)
+    r = run("oil_heating", **base, tank=size, insulation=[19, "mm"], **{"lambda": 0.04})
+    close(r["k"], 1 / (0.1 + 0.019 / 0.04))
+    assert r["time"] < run("oil_heating", **base, tank=size)["time"]
+    close(run("oil_heating", **base, tank=size, insulation=0.019)["k"], 1 / (0.1 + 0.019 / 0.038))
+    assert "Give surface" in bad("oil_heating", **base)
+    assert "Give surface" in bad("oil_heating", **base, tank=size, surface=3)
+    assert "above the tank" in bad("oil_heating", **base, tank=size, level=0.9)
+    assert "[height, width, depth]" in bad("oil_heating", **base, tank=[1, 2])
+
+
+@pytest.mark.parametrize(
+    ("area", "at_20", "at_30", "at_40"),
+    [(0.89, 0.21, 0.32, 0.42), (2.12, 0.51, 0.76, 1.02), (5.4, 1.30, 1.94, 2.60)],
+)
+def test_heat_that_leaves_a_standard_tank(
+    area: float, at_20: float, at_30: float, at_40: float
+) -> None:
+    """Table of the tanks of DIN 24336 in a hydraulics handbook, with 12 W/(m2 K)."""
+    for rise, kw in ((20, at_20), (30, at_30), (40, at_40)):
+        r = run("oil_heating", volume=0.1, surface=area, k=12, ambient=20, start=0, end=20 + rise)
+        assert r["loss_at_end"] / 1000 == pytest.approx(kw, abs=0.011)

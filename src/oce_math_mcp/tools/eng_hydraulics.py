@@ -572,6 +572,20 @@ def _curves(raw: Any, work: float, q: float) -> list[dict[str, Any]]:
     return sorted(out, key=lambda r: abs(r["difference"]))
 
 
+def _tank_surface(raw: Any, p: dict[str, Any]) -> float:
+    """Surface wetted by the oil: the sides up to the level and the bottom, with air under it."""
+    if not isinstance(raw, list) or len(raw) != 3:
+        raise _bad(
+            "params.tank: [height, width, depth].",
+            '{"tank": [[800, "mm"], [1200, "mm"], [900, "mm"]]}',
+        )
+    h, w, d = (_length({"tank": v}, "tank", 30) for v in raw)
+    level = h if p.get("level") is None else _length(p, "level", 30)
+    if level > h * (1 + 1e-9):
+        raise _bad("params.level: the height of the oil cannot be above the tank.")
+    return 2 * level * (w + d) + w * d
+
+
 @op(
     "oil_heating",
     (
@@ -591,6 +605,11 @@ def _curves(raw: Any, work: float, q: float) -> list[dict[str, Any]]:
         "element_diameter",
         "element_length",
         "elements",
+        "tank",
+        "level",
+        "insulation",
+        "lambda",
+        "oil_moves",
     ),
 )
 def _heating(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
@@ -598,7 +617,18 @@ def _heating(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     c = 1890.0 if p.get("c") is None else need(p, "c", "specific_heat")
     k = 10.0 if p.get("k") is None else need(p, "k", "heat_transfer_coefficient")
     heat = need(p, "volume", "volume") * rho * c
-    ka = k * need(p, "surface", "area")
+    if (p.get("surface") is None) == (p.get("tank") is None):
+        raise _bad(
+            "Give surface, or tank [height, width, depth] and, if it is not full, level.",
+            '{"tank": [[800, "mm"], [1200, "mm"], [900, "mm"]], "level": [650, "mm"]}',
+        )
+    box = p.get("tank")
+    surface = need(p, "surface", "area") if box is None else _tank_surface(box, p)
+    if p.get("insulation") is not None:
+        layer = _length(p, "insulation", 0.5)
+        lam = 0.038 if p.get("lambda") is None else need(p, "lambda", "thermal_conductivity")
+        k = 1 / (1 / k + layer / lam)
+    ka = k * surface
     air, a, b = celsius(p, "ambient"), celsius(p, "start"), celsius(p, "end")
     if not a < b:
         raise _bad("The oil is heated: end must be above start.")
@@ -627,6 +657,8 @@ def _heating(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         return total
 
     out: dict[str, Any] = {
+        "surface": surface,
+        "k": k,
         "heat": heat * (b - a),
         "loss_at_end": ka * (b - air),
         "relief_power": relief,
@@ -654,13 +686,27 @@ def _heating(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         out["power_needed"] = power
         text += f"; for {fmt_sig(goal / 60, 4)} min: heaters of {fmt_sig(power / 1000, 4)} kW"
     if p.get("element_diameter") is not None:
-        n = _count(p, "elements", 1)
         d, long = _length(p, "element_diameter", 1), _length(p, "element_length", 10)
-        load = heater / n / (math.pi * d * long)
-        out["surface_load"] = load
-        text += f"; {fmt_sig(load / 1e4, 3)} W/cm2 on each element"
-        if load > 2e4:
-            ctx.warn("More than about 2 W/cm2 on the element can burn a mineral oil.")
+        limit = 2e4 if choice(p, "oil_moves", ("no", "yes"), "no") == "yes" else 7e3
+        power = heater or out.get("power_needed", 0.0)
+        least = max(1, math.ceil(power / (limit * math.pi * d * long) - 1e-9))
+        n = _count(p, "elements", least)
+        load = power / n / (math.pi * d * long)
+        out |= {
+            "elements": n,
+            "elements_least": least,
+            "power_each": power / n,
+            "surface_load": load,
+        }
+        text += (
+            f"; {n} element{'s' if n > 1 else ''} of {fmt_sig(power / n / 1000, 4)} kW, {fmt_sig(load / 1e4, 3)} W/cm2 "
+            f"(at most {limit / 1e4:g})"
+        )
+        if load > limit * (1 + 1e-9):
+            ctx.warn(
+                f"{fmt_sig(load / 1e4, 3)} W/cm2 burns the oil on the element: at least {least} elements of this size, or "
+                "longer ones."
+            )
     ctx.units = {
         "heat": "J",
         "loss_at_end": "W",
@@ -669,11 +715,15 @@ def _heating(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         "time": "s",
         "power_needed": "W",
         "surface_load": "W/m2",
+        "power_each": "W",
+        "surface": "m2",
+        "k": "W/(m2*K)",
     }
     ctx.formula = "t = m c / (k A) ln((P - k A (T1 - Ta)) / (P - k A (T2 - Ta))); relief P = p Q"
     ctx.formatted = text + "."
     ctx.warn(
-        "k: about 10 W/(m2 K) in still air, 20 with moving air. Without the heat of the steel of the tank and of the pipes: "
+        "k: about 10-12 W/(m2 K) in still air, 20 with moving air. Load on the sheath: at most 0.7 W/cm2 in still oil, 2 with a "
+        "pump that always moves it (oil_moves yes). Without the heat of the steel of the tank and of the pipes: "
         "the real time is longer."
     )
     return out
@@ -710,6 +760,8 @@ def _oil_tank(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         raise _bad("Nothing is left inside: check wall, free_top and free_side.", _TANK)
     area = w * d
     out: dict[str, Any] = {"base_area": area, "volume": area * h}
+    sides = [_length(p, k, 30) for k in ("height", "width", "depth")]
+    out["outer_surface"] = 2 * (sides[0] * (sides[1] + sides[2]) + sides[1] * sides[2])
     text = f"{fmt_sig(area * h * 1000)} L inside, {fmt_sig(area * 10)} L for each cm of level"
     raw = p.get("levels")
     rows: list[dict[str, Any]] = []
@@ -756,12 +808,22 @@ def _oil_tank(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
                     f"With all the rods out the level goes to '{rows[-1]['name']}' or below: a larger tank."
                 )
     if p.get("pump_flow") is not None:
-        out["rest_time"] = area * h / _flow(p, "pump_flow")
-        text += f"; all the oil passes every {fmt_sig(out['rest_time'] / 60, 3)} min"
-        if out["rest_time"] < 180:
-            ctx.warn("Less than about 3 minutes of flow: the oil has little time to lose air.")
+        flow = _flow(p, "pump_flow")
+        oil = area * h
+        if rows:
+            key = p.get("nominal", rows[0]["name"])
+            oil = next((r["volume"] for r in rows if r["name"] == key), oil)
+        times = oil / (flow * 60)
+        out |= {"rest_time": oil / flow, "times_flow": times}
+        text += f"; the oil is {fmt_sig(times, 3)} times the flow of a minute"
+        if times < 5:
+            ctx.warn(
+                "Usual rule: oil for 5-6 times what the pumps suck in a minute (some sources 3-5), so that it can lose air and "
+                f"heat before it goes round again. For 5 times: {fmt_sig(flow * 300 * 1000, 4)} L."
+            )
     ctx.units = {
         "base_area": "m2",
+        "outer_surface": "m2",
         "volume": "m3",
         "level_drop": "m",
         "level_after": "m",

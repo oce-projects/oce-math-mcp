@@ -6839,14 +6839,24 @@
  },
  {
   "id": "tapped_hole",
-  "title": "M10 thread",
+  "title": "Threaded blind hole",
   "profession": "workshop",
-  "goal": "Drill, speed and resistance.",
+  "goal": "Drill, depth, cutting data, screw and stripping of the thread.",
   "inputs": [
    {
     "name": "size",
-    "ask": "thread",
+    "ask": "thread, such as M10",
     "example": "M10"
+   },
+   {
+    "name": "length",
+    "ask": "length of complete thread in the hole, m",
+    "example": 0.015
+   },
+   {
+    "name": "thickness",
+    "ask": "thickness of the part, m",
+    "example": 0.03
    },
    {
     "name": "Vc",
@@ -6855,39 +6865,30 @@
    },
    {
     "name": "f",
-    "ask": "feed for a turn, m",
+    "ask": "feed, m/rev",
     "example": 0.00015
    },
    {
     "name": "load",
-    "ask": "pull on the bolt, N",
+    "ask": "pull on the screw, N",
     "example": 15000
+   },
+   {
+    "name": "Rm_part",
+    "ask": "tensile strength of the part, Pa",
+    "example": 250000000.0
    }
   ],
   "steps": [
    {
-    "name": "thread",
-    "tool": "geom3d_calc",
-    "operation": "thread_geometry",
+    "name": "hole",
+    "operation": "blind_hole",
     "params": {
-     "params": {
-      "size": "$in.size"
-     }
+     "size": "$in.size",
+     "length": "$in.length",
+     "thickness": "$in.thickness"
     },
-    "why": "tap drill"
-   },
-   {
-    "name": "d",
-    "tool": "math_eval",
-    "operation": null,
-    "params": {
-     "expr": "x/1000",
-     "variables": {
-      "x": "$thread.tap_drill"
-     },
-     "exact_mode": "float"
-    },
-    "why": "drill in m"
+    "why": "drill, depths and metal left under the point"
    },
    {
     "name": "drill",
@@ -6898,7 +6899,7 @@
       "$in.Vc",
       "m/min"
      ],
-     "D": "$d.float",
+     "D": "$hole.drill",
      "f": "$in.f",
      "kc": 2000000000.0
     },
@@ -6912,18 +6913,31 @@
      "grade": "8.8",
      "Ft": "$in.load"
     },
-    "why": "bolt under the pull"
+    "why": "screw under the pull"
+   },
+   {
+    "name": "strip",
+    "operation": "thread_shear",
+    "params": {
+     "size": "$in.size",
+     "length": "$in.length",
+     "Rm_screw": 800000000.0,
+     "Rm_hole": "$in.Rm_part",
+     "F": "$in.load"
+    },
+    "why": "does the thread strip before the screw breaks?"
    }
   ],
   "not_covered": [
-   "length of the thread in soft metals"
+   "tightening torque",
+   "threaded inserts for soft metals"
   ]
  },
  {
   "id": "shaft_hole_fit",
   "title": "Fit of a shaft in a hole",
   "profession": "workshop",
-  "goal": "Clearance, chance of interference and process capability.",
+  "goal": "Limits of ISO 286, clearance and whether the machine holds the tolerance.",
   "inputs": [
    {
     "name": "size",
@@ -6931,24 +6945,14 @@
     "example": 30
    },
    {
-    "name": "hole_up",
-    "ask": "upper deviation of the hole, mm",
-    "example": 0.021
+    "name": "hole",
+    "ask": "zone of the hole, capital letter, such as H7",
+    "example": "H7"
    },
    {
-    "name": "hole_low",
-    "ask": "lower deviation of the hole, mm",
-    "example": 0.0
-   },
-   {
-    "name": "shaft_up",
-    "ask": "upper deviation of the shaft, mm",
-    "example": -0.007
-   },
-   {
-    "name": "shaft_low",
-    "ask": "lower deviation of the shaft, mm",
-    "example": -0.02
+    "name": "shaft",
+    "ask": "zone of the shaft, small letter, such as g6",
+    "example": "g6"
    },
    {
     "name": "mean",
@@ -6957,50 +6961,46 @@
    },
    {
     "name": "sigma",
-    "ask": "standard deviation, mm",
+    "ask": "standard deviation of the shafts, mm",
     "example": 0.0018
    }
   ],
   "steps": [
    {
     "name": "fit",
-    "operation": "fit_limits",
+    "operation": "iso_fit",
     "params": {
-     "nominal": "$in.size",
-     "hole_upper": "$in.hole_up",
-     "hole_lower": "$in.hole_low",
-     "shaft_upper": "$in.shaft_up",
-     "shaft_lower": "$in.shaft_low"
+     "size": "$in.size",
+     "hole": "$in.hole",
+     "shaft": "$in.shaft"
     },
-    "why": "clearance"
+    "why": "limits and clearance"
    },
    {
     "name": "lo",
     "tool": "math_eval",
     "operation": null,
     "params": {
-     "expr": "n+a",
+     "expr": "1000*x",
      "variables": {
-      "n": "$in.size",
-      "a": "$in.shaft_low"
+      "x": "$fit.shaft_min"
      },
      "exact_mode": "float"
     },
-    "why": "lower limit"
+    "why": "lower limit of the shaft, mm"
    },
    {
     "name": "hi",
     "tool": "math_eval",
     "operation": null,
     "params": {
-     "expr": "n+a",
+     "expr": "1000*x",
      "variables": {
-      "n": "$in.size",
-      "a": "$in.shaft_up"
+      "x": "$fit.shaft_max"
      },
      "exact_mode": "float"
     },
-    "why": "upper limit"
+    "why": "upper limit of the shaft, mm"
    },
    {
     "name": "process",
@@ -7015,7 +7015,9 @@
    }
   ],
   "not_covered": [
-   "the deviations come from the tables of ISO 286"
+   "temperature: the limits are at 20 C",
+   "form and roughness",
+   "sizes above 500 mm"
   ]
  },
  {

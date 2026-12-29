@@ -19,6 +19,10 @@ published under the Creative Commons Attribution 3.0 licence
   - F.G. Kondev, M. Wang, W.J. Huang, S. Naimi, G. Audi, "The NUBASE2020 evaluation of nuclear
     physics properties", Chinese Physics C 45, 030001 (2021), doi:10.1088/1674-1137/abddae
 
+hydraulic_lines.json and iso286.json contain dimensions fixed by standards: ASME B36.10M (pipes), ISO 228 (G threads), ISO 286-1
+(tolerances), and usual catalogue values of the hoses of EN 853, EN 856 and SAE 100 R13. They were compared with public tables;
+the text of the standards is not included. The standards and the catalogue of the maker rule.
+
 src/oce_math_mcp/tools/if97_data.py contains the coefficients of the IAPWS Industrial
 Formulation 1997 for the Thermodynamic Properties of Water and Steam (IAPWS-IF97), extracted
 from the IAPWS release R7-97(2012), "Revised Release on the IAPWS Industrial Formulation 1997

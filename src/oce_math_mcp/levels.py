@@ -201,6 +201,11 @@ LEVELS: tuple[Level, ...] = (
         "oil hydraulics: cylinders, cycle and accumulator, pump, tubes, hoses, tank, heating of the oil",
         ("oil_hydraulics",),
     ),
+    Level(
+        52,
+        "hydraulic parts and workshop: intensifiers, dampers, coolers, ports, blind holes, threads, lifting lugs",
+        ("hydraulic_parts",),
+    ),
 )
 
 _BY_NUMBER = {lv.number: lv for lv in LEVELS}

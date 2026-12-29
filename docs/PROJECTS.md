@@ -96,8 +96,8 @@ steps that it contains; it is named in their details. The others have no such co
 |---|---|---|
 | [`turned_shaft`](#turned_shaft) | Turning a pin | Speed, power, finish, tool life and cost. |
 | [`milled_plate`](#milled_plate) | Milling a plate | Power, tool path, deflection and cost. |
-| [`tapped_hole`](#tapped_hole) | M10 thread | Drill, speed and resistance. |
-| [`shaft_hole_fit`](#shaft_hole_fit) | Fit of a shaft in a hole | Clearance, chance of interference and process capability. |
+| [`tapped_hole`](#tapped_hole) | Threaded blind hole | Drill, depth, cutting data, screw and stripping of the thread. |
+| [`shaft_hole_fit`](#shaft_hole_fit) | Fit of a shaft in a hole | Limits of ISO 286, clearance and whether the machine holds the tolerance. |
 | [`sheet_box`](#sheet_box) | Punched and bent sheet part | Holes, flat length, forces and cost. |
 | [`injection_mold`](#injection_mold) | Injection mould | Clamp, cooling, cavity and cost of a part. |
 | [`printed_bracket`](#printed_bracket) | 3D-printed bracket | Flow, time, bending and cost. |
@@ -1444,46 +1444,47 @@ Not computed: chatter; clamping.
 
 ### `tapped_hole`
 
-M10 thread. Drill, speed and resistance.
+Threaded blind hole. Drill, depth, cutting data, screw and stripping of the thread.
 
 Inputs:
 
-- `size`: thread (example: `"M10"`)
+- `size`: thread, such as M10 (example: `"M10"`)
+- `length`: length of complete thread in the hole, m (example: `0.015`)
+- `thickness`: thickness of the part, m (example: `0.03`)
 - `Vc`: cutting speed, m/min (example: `25`)
-- `f`: feed for a turn, m (example: `0.00015`)
-- `load`: pull on the bolt, N (example: `15000`)
+- `f`: feed, m/rev (example: `0.00015`)
+- `load`: pull on the screw, N (example: `15000`)
+- `Rm_part`: tensile strength of the part, Pa (example: `250000000.0`)
 
 Steps:
 
-1. `thread`, with `thread_geometry`: tap drill
-2. `d`, with `math_eval`: drill in m. Formula: `x/1000`, x = `thread.tap_drill`
-3. `drill`, with `cnc_machining`: speed and torque. Fixed: `mode = "drilling", kc = 2000000000.0`
-4. `bolt`, with `bolt_joint`: bolt under the pull. Fixed: `grade = "8.8"`
+1. `hole`, with `blind_hole`: drill, depths and metal left under the point
+2. `drill`, with `cnc_machining`: speed and torque. Fixed: `mode = "drilling", kc = 2000000000.0`
+3. `bolt`, with `bolt_joint`: screw under the pull. Fixed: `grade = "8.8"`
+4. `strip`, with `thread_shear`: does the thread strip before the screw breaks?. Fixed: `Rm_screw = 800000000.0`
 
-Not computed: length of the thread in soft metals.
+Not computed: tightening torque; threaded inserts for soft metals.
 
 ### `shaft_hole_fit`
 
-Fit of a shaft in a hole. Clearance, chance of interference and process capability.
+Fit of a shaft in a hole. Limits of ISO 286, clearance and whether the machine holds the tolerance.
 
 Inputs:
 
 - `size`: nominal size, mm (example: `30`)
-- `hole_up`: upper deviation of the hole, mm (example: `0.021`)
-- `hole_low`: lower deviation of the hole, mm (example: `0.0`)
-- `shaft_up`: upper deviation of the shaft, mm (example: `-0.007`)
-- `shaft_low`: lower deviation of the shaft, mm (example: `-0.02`)
+- `hole`: zone of the hole, capital letter, such as H7 (example: `"H7"`)
+- `shaft`: zone of the shaft, small letter, such as g6 (example: `"g6"`)
 - `mean`: mean of the measured shafts, mm (example: `29.987`)
-- `sigma`: standard deviation, mm (example: `0.0018`)
+- `sigma`: standard deviation of the shafts, mm (example: `0.0018`)
 
 Steps:
 
-1. `fit`, with `fit_limits`: clearance
-2. `lo`, with `math_eval`: lower limit. Formula: `n+a`, n = `size`, a = `shaft_low`
-3. `hi`, with `math_eval`: upper limit. Formula: `n+a`, n = `size`, a = `shaft_up`
+1. `fit`, with `iso_fit`: limits and clearance
+2. `lo`, with `math_eval`: lower limit of the shaft, mm. Formula: `1000*x`, x = `fit.shaft_min`
+3. `hi`, with `math_eval`: upper limit of the shaft, mm. Formula: `1000*x`, x = `fit.shaft_max`
 4. `process`, with `process_capability`: does the machine hold the tolerance?
 
-Not computed: the deviations come from the tables of ISO 286.
+Not computed: temperature: the limits are at 20 C; form and roughness; sizes above 500 mm.
 
 ### `sheet_box`
 

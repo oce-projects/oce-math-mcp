@@ -2,10 +2,26 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.38.0 - 2026-12-29
+
+- New drawer `hydraulic_parts`, level 52 (D168), 12 operations. **`power_unit` sizes a whole power unit from the flow that
+  its pumps suck**: oil and tank (5-6 times the flow of a minute), pipes, heat, cooler, number of heaters. Then
+  `hydraulic_motor`, `hand_pump`, `pressure_intensifier`, `accumulator_damper` (shock of a
+  closing valve), `oil_cooler`, `port_select` (threaded ports and flanges for a flow), `blind_hole` (drill and depths,
+  metric and G threads), `thread_shear` (stripping), `lifting_lug`, `bend_thrust`, `wound_roll`.
+- `oil_heating` takes the sizes of the tank instead of its surface, an insulation, and gives the number of heaters: at most
+  0.7 W/cm2 in still oil, 2 when a pump always moves it (0.37.0 warned only above 2). `oil_tank` compares the oil with
+  the flow of the pumps.
+- `oil_hydraulics`: `oil_viscosity` (ASTM D341, with the temperatures where an oil can work) and `orifice_flow`.
+- `uncertainty_tolerances`: **`iso_fit`, the limits of ISO 286** for holes and shafts up to 500 mm (`H7/g6`), with the
+  table in `data/iso286.json`. It was among the missing parts since the first projects.
+- Projects: `shaft_hole_fit` asks the zones (H7, g6) instead of four deviations; `tapped_hole` gives the depths and says
+  if the thread strips before the screw breaks.
+
 ## 0.37.0 - 2026-12-29
 
-- New drawer `oil_hydraulics`, level 51 (D167), 10 operations for hydraulic power units and lines, from the working method
-  of the maintainer: `hydraulic_cylinders` (flows in and out, forces, movement of the tank level), `hydraulic_cycle`
+- New drawer `oil_hydraulics`, level 51 (D167), 10 operations for hydraulic power units and lines, from worksheets used
+  in practice: `hydraulic_cylinders` (flows in and out, forces, movement of the tank level), `hydraulic_cycle`
   (flow over a cycle and volume of the accumulator), `tube_pressure` and `tube_select` (steel tubes for flow and
   pressure), `hose_select`, `hydraulic_pump` (displacement, choice from a catalogue, curves), `oil_heating`, `oil_tank`,
   `pilot_flow`, `terminal_strip`.

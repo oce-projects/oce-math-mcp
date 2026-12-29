@@ -1,0 +1,275 @@
+{
+ "pressure_intensifier": [
+  {
+   "D": [
+    200,
+    "mm"
+   ],
+   "d": [
+    50,
+    "mm"
+   ],
+   "stroke": [
+    250,
+    "mm"
+   ],
+   "p_out": [
+    1500,
+    "bar"
+   ],
+   "volume": [
+    2,
+    "L"
+   ],
+   "air": 0.01,
+   "time": 30
+  }
+ ],
+ "accumulator_damper": [
+  {
+   "Q": [
+    170,
+    "L/min"
+   ],
+   "D": [
+    34,
+    "mm"
+   ],
+   "L": 20,
+   "p1": [
+    100,
+    "bar"
+   ],
+   "p2": [
+    120,
+    "bar"
+   ]
+  }
+ ],
+ "oil_cooler": [
+  {
+   "pump_power": 30000,
+   "heat_share": 0.3,
+   "oil_flow": [
+    100,
+    "L/min"
+   ],
+   "oil_in": 50,
+   "water_flow": [
+    40,
+    "L/min"
+   ],
+   "water_in": 20,
+   "U": 400
+  }
+ ],
+ "port_select": [
+  {
+   "Q": [
+    300,
+    "L/min"
+   ],
+   "v_max": 5
+  }
+ ],
+ "blind_hole": [
+  {
+   "size": "M10",
+   "length": [
+    15,
+    "mm"
+   ],
+   "thickness": [
+    30,
+    "mm"
+   ]
+  }
+ ],
+ "thread_shear": [
+  {
+   "size": "M10",
+   "length": [
+    10,
+    "mm"
+   ],
+   "Rm_screw": [
+    800,
+    "MPa"
+   ],
+   "Rm_hole": [
+    250,
+    "MPa"
+   ],
+   "F": 10000
+  }
+ ],
+ "lifting_lug": [
+  {
+   "F": 5000,
+   "t": [
+    12,
+    "mm"
+   ],
+   "width": [
+    80,
+    "mm"
+   ],
+   "hole": [
+    25,
+    "mm"
+   ],
+   "edge": [
+    35,
+    "mm"
+   ],
+   "pin": [
+    20,
+    "mm"
+   ],
+   "Rm": [
+    360,
+    "MPa"
+   ],
+   "height": [
+    45,
+    "mm"
+   ],
+   "angle_in": 30,
+   "weld": [
+    5,
+    "mm"
+   ]
+  }
+ ],
+ "bend_thrust": [
+  {
+   "p": [
+    250,
+    "bar"
+   ],
+   "D": [
+    19,
+    "mm"
+   ],
+   "angle_deg": 90
+  }
+ ],
+ "wound_roll": [
+  {
+   "core": [
+    100,
+    "mm"
+   ],
+   "thickness": [
+    20,
+    "mm"
+   ],
+   "turns": 5
+  }
+ ],
+ "oil_viscosity": [
+  {
+   "grade": 46,
+   "temperatures": [
+    10,
+    50
+   ],
+   "nu_min": [
+    12,
+    "cSt"
+   ],
+   "nu_max": [
+    1000,
+    "cSt"
+   ]
+  }
+ ],
+ "orifice_flow": [
+  {
+   "d": [
+    1.2,
+    "mm"
+   ],
+   "dp": [
+    290,
+    "bar"
+   ]
+  }
+ ],
+ "iso_fit": [
+  {
+   "size": 40,
+   "hole": "H7",
+   "shaft": "g6"
+  }
+ ],
+ "power_unit": [
+  {
+   "pumps": [
+    {
+     "name": "main",
+     "flow": [
+      100,
+      "L/min"
+     ],
+     "p": [
+      180,
+      "bar"
+     ],
+     "kind": "variable"
+    }
+   ],
+   "swing": [
+    40,
+    "L"
+   ],
+   "ambient": 30,
+   "start": 5,
+   "end": 25,
+   "time": [
+    3,
+    "h"
+   ],
+   "element_diameter": [
+    54,
+    "mm"
+   ],
+   "element_length": [
+    600,
+    "mm"
+   ]
+  }
+ ],
+ "hydraulic_motor": [
+  {
+   "V": [
+    103,
+    "cm3"
+   ],
+   "Q": [
+    100,
+    "L/min"
+   ],
+   "p": [
+    150,
+    "bar"
+   ]
+  }
+ ],
+ "hand_pump": [
+  {
+   "volume": [
+    1,
+    "L"
+   ],
+   "displacement": [
+    10,
+    "cm3"
+   ],
+   "p": [
+    100,
+    "bar"
+   ]
+  }
+ ]
+}

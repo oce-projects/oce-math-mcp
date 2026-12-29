@@ -350,6 +350,7 @@ def _readme_calls() -> list[dict]:
 
 def test_the_examples_of_the_readme_run() -> None:
     """A call copied from the README must work, and the numbers printed under it must be its results."""
+    assert all(call("projects", **c)["ok"] for c in _readme_calls())
     calls = {c["operation"]: call("projects", **c) for c in _readme_calls()}
     assert set(calls) == {"project_run", "chain_run"}
     assert all(r["ok"] for r in calls.values()), calls

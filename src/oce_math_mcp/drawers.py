@@ -1,9 +1,9 @@
 """Drawers (D122): the tools that a model sees, at most 12 operations each.
 
 The 10 computation tools of the contract (`tools.json`) stay as they are. The 4 largest ones
-(`eng_calc` 444 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
+(`eng_calc` 459 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
 drawers by subject: a drawer holds some operations of its parent tool and only the fields that
-these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 65 tools
+these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 66 tools
 (28 in D122, plus one drawer for each level added since D124)
 instead of 10, but no tool has more than 12 operations: the
 rule comes from an earlier assistant of the maintainer, where 167 flat tools made the local model
@@ -1337,7 +1337,8 @@ DRAWERS: tuple[Drawer, ...] = (
         "value, u, lower, upper, k, risk (0.05). process_capability: data, or mean and sigma; lower, upper, target. "
         'tolerance_stack: parts [{"nominal": 50, "plus": 0.1, "minus": 0.05, "direction": 1, "count": 1}, {"nominal":'
         ' 20, "tolerance": 0.1, "direction": -1}], lower, upper, sigma_level (3). fit_limits: nominal, hole_upper, '
-        "hole_lower, shaft_upper, shaft_lower (deviations, from the ISO 286 table), sigma_level.",
+        "hole_lower, shaft_upper, shaft_lower (deviations, from the ISO 286 table), sigma_level."
+        " iso_fit: size in mm, hole (H7), shaft (g6): limits of ISO 286 and clearance.",
         (
             "standard_uncertainty",
             "coverage_factor",
@@ -1349,6 +1350,7 @@ DRAWERS: tuple[Drawer, ...] = (
             "process_capability",
             "tolerance_stack",
             "fit_limits",
+            "iso_fit",
         ),
         fields=("params",),
     ),
@@ -1673,12 +1675,16 @@ DRAWERS: tuple[Drawer, ...] = (
         "sch80, sch160 or xxs, or stock [[outer mm, wall mm]]: smallest tubes for flow and pressure, with the"
         " loss. hose_select: Q, v_max, p, types 1SN, 2SN, 4SP, 4SH, R13: smallest hose of each type, bend "
         "radius, loss. hydraulic_pump: Q, n, p, sizes [cm3], curves {name: [[bar, L/min]]}: displacement, "
-        "pump of a catalogue, power and torque. oil_heating: volume, surface, ambient, start, end (C), "
-        "heater_power, relief_pressure, relief_flow, time wanted: time to heat the oil of a tank or power "
-        "needed. oil_tank: height, width, depth, wall, free_top, free_side, levels [[name, mm]], nominal, "
+        "pump of a catalogue, power and torque. oil_heating: volume, surface or tank [h, w, d] with level, "
+        "insulation, ambient, start, end (C), heater_power, relief_pressure, relief_flow, time wanted, "
+        "element_diameter, element_length: time to heat the oil of a tank, power needed, number of "
+        "heaters. oil_tank: height, width, depth, wall, free_top, free_side, levels [[name, mm]], nominal, "
         "swing (volume of the rods), pump_flow: volume at every level and movement of the level. pilot_flow: "
         "volume, time, valves: pilot oil while the spools shift. terminal_strip: devices [[name, quantity, "
-        "wires, shields, earths]], pitch, spare: terminals and length of rail of the board.",
+        "wires, shields, earths]], pitch, spare: terminals and length of rail of the board."
+        " oil_viscosity: grade 32, 46, 68 or 100, or points [[C, cSt], [C, cSt]], temperatures, nu_min, "
+        "nu_max: viscosity of an oil and the temperatures where it can work. orifice_flow: two of Q, d, dp, "
+        "with Cd, holes: nozzles and calibrated holes.",
         (
             "hydraulic_cylinders",
             "hydraulic_cycle",
@@ -1690,6 +1696,45 @@ DRAWERS: tuple[Drawer, ...] = (
             "oil_tank",
             "pilot_flow",
             "terminal_strip",
+            "oil_viscosity",
+            "orifice_flow",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "hydraulic_parts",
+        "eng_calc",
+        "Parts of hydraulic machines and workshop checks. pressure_intensifier: D piston, d plunger, stroke, "
+        "p_out, volume to press, air share, time: ratio, stroke needed to compress oil and air, flows. "
+        "accumulator_damper: Q, D bore, L of the pipe, p1 working, p2 allowed (gauge), source open or closed:"
+        " accumulator that stops the shock of a closing valve. oil_cooler: power or pump_power with "
+        "heat_share, oil_flow, oil_in, water_flow, water_in (C), U: heat, temperatures, UA and surface. "
+        "port_select: Q, v_max, kinds G, SAE, square250, square400: smallest threaded port or flange. "
+        "blind_hole: size (M10, M10x1 or G 1/2), length of thread, thickness: drill, depth of the hole and of"
+        " the point, metal left. thread_shear: size, length of thread, Rm_screw, Rm_hole, F: stripping of the"
+        " thread against the strength of the screw, length needed. lifting_lug: F on one lug, t, width, hole,"
+        " edge (centre to rim), pin, Rm, safety, height, angle_in, angle_out, weld throat: weakest section "
+        "and allowed load. bend_thrust: p, D bore, angle_deg, Q: force of the pressure on a bend or on a hose"
+        " joint. wound_roll: core, thickness and one of turns, outer, length: strip, hose or tape wound in a "
+        "spiral."
+        " power_unit: pumps [{name, flow, p, kind variable or fixed}], swing, tank, ambient, start, end, time,"
+        " element_diameter, element_length: a whole power unit from the flow sucked by the pumps: oil and "
+        "tank (5-6 times the flow of a minute), pipes, heat, cooler, heaters. hydraulic_motor: V "
+        "displacement, Q or n, p: speed, torque and power of a hydraulic motor. hand_pump: volume to move, "
+        "displacement of a stroke, strokes_per_minute, p: strokes and time.",
+        (
+            "pressure_intensifier",
+            "accumulator_damper",
+            "oil_cooler",
+            "port_select",
+            "blind_hole",
+            "thread_shear",
+            "lifting_lug",
+            "bend_thrust",
+            "wound_roll",
+            "power_unit",
+            "hydraulic_motor",
+            "hand_pump",
         ),
         fields=("params",),
     ),
