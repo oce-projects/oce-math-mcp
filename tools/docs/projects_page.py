@@ -33,7 +33,12 @@ def page() -> str:
         "How to run one: `project_guide` with its `id` gives the inputs to ask, `project_run` with `id` and `values`",
         "runs the steps. The examples below are only examples: use the values of your own project.",
         "",
-        "The first part is the list by trade; the second part has the details of every project.",
+        "The first part is the list by trade; the second part has the details of every project: also the",
+        "formulas and the fixed values, such as the class of a steel, that are not asked. If yours are different,",
+        "run the same steps with `chain_run`.",
+        "",
+        f"{sum('checked_against' in x for x in data)} projects are compared with a worked example published by others, in the",
+        "steps that it contains; it is named in their details. The others have no such comparison yet.",
     ]
     for key, name in TRADES.items():
         out += ["", f"## {name}", "", "| id | Project | Goal |", "|---|---|---|"]
@@ -48,8 +53,24 @@ def page() -> str:
             out.append(f"- `{i['name']}`: {i['ask']} (example: `{example}`)")
         out += ["", "Steps:", ""]
         for n, s in enumerate(x["steps"], start=1):
-            out.append(f"{n}. `{s['name']}`, with `{s['operation']}`: {s['why']}")
+            tool = s["operation"] or s["tool"]
+            line = f"{n}. `{s['name']}`, with `{tool}`: {s['why']}"
+            if s.get("tool") == "math_eval":
+                line += f". Formula: `{s['params']['expr']}`"
+                names = s["params"].get("variables", {})
+                line += "".join(
+                    f", {k} = `{str(v).removeprefix('$in.').removeprefix('$').removesuffix('.float')}`"
+                    for k, v in names.items()
+                )
+            else:
+                fixed = {k: v for k, v in s["params"].items() if "$" not in json.dumps(v)}
+                if fixed:
+                    shown = ", ".join(f"{k} = {json.dumps(v)}" for k, v in fixed.items())
+                    line += f". Fixed: `{shown}`"
+            out.append(line)
         out += ["", f"Not computed: {'; '.join(x['not_covered']) or 'nothing noted'}."]
+        for c in x.get("checked_against", []):
+            out += ["", f"Checked against a published example: [{c['source']}]({c['url']})."]
     return "\n".join(out) + "\n"
 
 

@@ -262,6 +262,23 @@ def _list(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     }
 
 
+def _is_fixed(v: Any) -> bool:
+    return "$" not in json.dumps(v)
+
+
+def _guide_step(s: dict[str, Any]) -> dict[str, Any]:
+    """What the user must be able to judge: the formula, and the values that are not asked."""
+    out = {"name": s["name"], "operation": s["operation"], "why": s.get("why", "")}
+    if s.get("tool") == "math_eval":
+        return {
+            **out,
+            "formula": s["params"]["expr"],
+            "variables": s["params"].get("variables", {}),
+        }
+    fixed = {k: v for k, v in s["params"].items() if _is_fixed(v)}
+    return {**out, "fixed": fixed} if fixed else out
+
+
 @op("project_guide", ("id",))
 def _guide(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     x = _project(p)
@@ -275,11 +292,9 @@ def _guide(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         "title": x["title"],
         "goal": x["goal"],
         "inputs": x["inputs"],
-        "steps": [
-            {"name": s["name"], "operation": s["operation"], "why": s.get("why", "")}
-            for s in x["steps"]
-        ],
+        "steps": [_guide_step(s) for s in x["steps"]],
         "not_covered": x.get("not_covered", []),
+        **({"checked_against": x["checked_against"]} if x.get("checked_against") else {}),
     }
 
 

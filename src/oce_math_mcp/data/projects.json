@@ -114,7 +114,7 @@
   "id": "portal_frame",
   "title": "Frame of a shed",
   "profession": "construction",
-  "goal": "Forces, resistance of the posts and drift of a portal frame.",
+  "goal": "Forces, resistance of the posts and beam of a portal frame.",
   "inputs": [
    {
     "name": "span",
@@ -155,6 +155,11 @@
     "name": "modulus",
     "ask": "section modulus, m3",
     "example": 0.000389
+   },
+   {
+    "name": "fy",
+    "ask": "yield strength of the steel, Pa",
+    "example": 275000000.0
    }
   ],
   "steps": [
@@ -198,7 +203,7 @@
      },
      "exact_mode": "float"
     },
-    "why": "design wind"
+    "why": "design wind, together with all the snow: on the safe side"
    },
    {
     "name": "frame",
@@ -272,18 +277,33 @@
     "why": "moments and axial forces"
    },
    {
-    "name": "stress",
+    "name": "beam",
     "tool": "math_eval",
     "operation": null,
     "params": {
-     "expr": "M/W/1e6",
+     "expr": "M/W/(f/1.05)",
      "variables": {
       "M": "$frame.moment_max.1",
-      "W": "$in.modulus"
+      "W": "$in.modulus",
+      "f": "$in.fy"
      },
      "exact_mode": "float"
     },
-    "why": "bending stress of the beam in MPa: compare with fy"
+    "why": "bending of the beam: share of the strength used"
+   },
+   {
+    "name": "force",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "max(abs(a),abs(b))",
+     "variables": {
+      "a": "$frame.axial.0.0",
+      "b": "$frame.axial.2.0"
+     },
+     "exact_mode": "float"
+    },
+    "why": "axial force of the most loaded post, N"
    },
    {
     "name": "post",
@@ -292,23 +312,44 @@
      "A": "$in.area",
      "I": "$in.inertia",
      "L": "$in.height",
-     "fy": 275000000.0,
-     "curve": "b"
+     "K": 2,
+     "fy": "$in.fy",
+     "curve": "b",
+     "N": "$force.float"
     },
-    "why": "buckling of the posts"
+    "why": "buckling of a post free to sway"
+   },
+   {
+    "name": "both",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "n+max(a,b)/W/(f/1.05)/(1-min(0.9,N/c))",
+     "variables": {
+      "n": "$post.utilisation",
+      "a": "$frame.moment_max.0",
+      "b": "$frame.moment_max.2",
+      "W": "$in.modulus",
+      "f": "$in.fy",
+      "N": "$force.float",
+      "c": "$post.N_cr"
+     },
+     "exact_mode": "float"
+    },
+    "why": "compression and bending together in a post: keep it below 1"
    }
   ],
   "not_covered": [
-   "axial force and bending together",
-   "lateral-torsional buckling",
-   "joints and earthquake"
+   "buckling in the weak direction and lateral-torsional buckling: they need the profile and the restraints",
+   "joints and base plates",
+   "earthquake"
   ]
  },
  {
   "id": "footing",
   "title": "Isolated footing",
   "profession": "construction",
-  "goal": "Pressure, resistance of the soil, settlement and steel of a footing.",
+  "goal": "Pressure, resistance of the soil, settlement, steel and punching of a square footing.",
   "inputs": [
    {
     "name": "dead",
@@ -322,13 +363,18 @@
    },
    {
     "name": "moment",
-    "ask": "moment at the base, N m",
+    "ask": "characteristic moment at the base, N m",
     "example": 30000
    },
    {
     "name": "side",
     "ask": "side of the square footing, m",
     "example": 1.8
+   },
+   {
+    "name": "column",
+    "ask": "side of the square column, m",
+    "example": 0.3
    },
    {
     "name": "depth",
@@ -354,6 +400,11 @@
     "name": "d",
     "ask": "effective depth of the concrete, m",
     "example": 0.44
+   },
+   {
+    "name": "f_ck",
+    "ask": "strength of the concrete f_ck, Pa",
+    "example": 25000000.0
    }
   ],
   "steps": [
@@ -374,13 +425,26 @@
     "why": "design and service loads"
    },
    {
+    "name": "m_design",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "1.5*M",
+     "variables": {
+      "M": "$in.moment"
+     },
+     "exact_mode": "float"
+    },
+    "why": "design moment, all taken as variable: on the safe side"
+   },
+   {
     "name": "pressure",
     "operation": "footing_pressure",
     "params": {
      "B": "$in.side",
      "L": "$in.side",
      "N": "$loads.ultimate_max",
-     "M_B": "$in.moment"
+     "M_B": "$m_design.float"
     },
     "why": "pressure and effective area"
    },
@@ -430,14 +494,15 @@
     "tool": "math_eval",
     "operation": null,
     "params": {
-     "expr": "p*(b/2)^2/2*b",
+     "expr": "p*b*((b-a)/2)^2/2",
      "variables": {
       "p": "$pressure.max_pressure",
-      "b": "$in.side"
+      "b": "$in.side",
+      "a": "$in.column"
      },
      "exact_mode": "float"
     },
-    "why": "moment at the middle of the footing, on the safe side"
+    "why": "moment at the face of the column, N m"
    },
    {
     "name": "steel",
@@ -445,24 +510,124 @@
     "params": {
      "b": "$in.side",
      "d": "$in.d",
-     "f_ck": 25000000.0,
+     "f_ck": "$in.f_ck",
      "f_yk": 450000000.0,
      "M": "$arm.float"
     },
     "why": "bars needed"
+   },
+   {
+    "name": "v_min",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "0.035*min(2,1+sqrt(0.2/d))^1.5*sqrt(f/1e6)*1e6",
+     "variables": {
+      "d": "$in.d",
+      "f": "$in.f_ck"
+     },
+     "exact_mode": "float"
+    },
+    "why": "least shear strength of concrete without stirrups, Pa (EN 1992-1-1, 6.2.2)"
+   },
+   {
+    "name": "one_way",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "p*b*max(0,(b-a)/2-d)/(v*b*d)",
+     "variables": {
+      "p": "$pressure.max_pressure",
+      "b": "$in.side",
+      "a": "$in.column",
+      "d": "$in.d",
+      "v": "$v_min.float"
+     },
+     "exact_mode": "float"
+    },
+    "why": "shear across the footing: share of the resistance used"
+   },
+   {
+    "name": "punch_force",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "p*max(0,b^2-(a^2+8*a*d+4*pi*d^2))",
+     "variables": {
+      "p": "$pressure.max_pressure",
+      "b": "$in.side",
+      "a": "$in.column",
+      "d": "$in.d"
+     },
+     "exact_mode": "float"
+    },
+    "why": "punching force outside the perimeter at 2d, N"
+   },
+   {
+    "name": "perimeter",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "4*a+4*pi*d",
+     "variables": {
+      "a": "$in.column",
+      "d": "$in.d"
+     },
+     "exact_mode": "float"
+    },
+    "why": "perimeter at 2d from the column, m"
+   },
+   {
+    "name": "punch_far",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "F/(u*d*v)",
+     "variables": {
+      "F": "$punch_force.float",
+      "u": "$perimeter.float",
+      "d": "$in.d",
+      "v": "$v_min.float"
+     },
+     "exact_mode": "float"
+    },
+    "why": "punching at 2d: share of the resistance used"
+   },
+   {
+    "name": "punch_near",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "p*max(0,b^2-(a^2+4*a*d+pi*d^2))/((4*a+2*pi*d)*d*2*v)",
+     "variables": {
+      "p": "$pressure.max_pressure",
+      "b": "$in.side",
+      "a": "$in.column",
+      "d": "$in.d",
+      "v": "$v_min.float"
+     },
+     "exact_mode": "float"
+    },
+    "why": "punching at d, where the concrete resists twice as much: share used"
    }
   ],
   "not_covered": [
-   "punching shear",
+   "punching with a large moment: the stress is not even",
    "earthquake",
    "weight of the footing if not in the loads"
+  ],
+  "checked_against": [
+   {
+    "source": "Mosley, Bungey and Hulse, Reinforced Concrete Design to Eurocode 2, p. 300, quoted by SkyCiv",
+    "url": "https://skyciv.com/docs/skyciv-foundation/isolated-footings/verification-2/en-1992-verification-1/"
+   }
   ]
  },
  {
   "id": "retaining_wall",
   "title": "Gravity retaining wall",
   "profession": "construction",
-  "goal": "Thrust of the soil and safety of the wall.",
+  "goal": "Thrust of the soil and safety of the wall, with the drains working and blocked.",
   "inputs": [
    {
     "name": "height",
@@ -478,6 +643,11 @@
     "name": "gamma",
     "ask": "unit weight of the soil, N/m3",
     "example": 18000
+   },
+   {
+    "name": "gamma_sat",
+    "ask": "unit weight of the soil full of water, N/m3",
+    "example": 20000
    },
    {
     "name": "surcharge",
@@ -520,7 +690,7 @@
      "phi_deg": "$in.phi",
      "q": "$in.surcharge"
     },
-    "why": "thrust of the soil"
+    "why": "thrust of the soil, dry"
    },
    {
     "name": "wall",
@@ -539,10 +709,54 @@
      "q_allow": "$in.q_allow"
     },
     "why": "overturning, sliding, pressure"
+   },
+   {
+    "name": "water",
+    "operation": "earth_pressure",
+    "params": {
+     "H": "$in.height",
+     "gamma": "$in.gamma",
+     "phi_deg": "$in.phi",
+     "q": "$in.surcharge",
+     "water_depth": 0,
+     "gamma_sat": "$in.gamma_sat"
+    },
+    "why": "thrust with the drains blocked and water up to the top"
+   },
+   {
+    "name": "slide_wet",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "mu*W/T",
+     "variables": {
+      "mu": "$in.mu",
+      "W": "$in.wall_weight",
+      "T": "$water.total_force"
+     },
+     "exact_mode": "float"
+    },
+    "why": "safety against sliding with the drains blocked: below 1 the wall moves"
+   },
+   {
+    "name": "turn_wet",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "W*x/(T*a)",
+     "variables": {
+      "W": "$in.wall_weight",
+      "x": "$in.wall_arm",
+      "T": "$water.total_force",
+      "a": "$water.arm"
+     },
+     "exact_mode": "float"
+    },
+    "why": "safety against overturning with the drains blocked"
    }
   ],
   "not_covered": [
-   "water behind the wall: drains are taken as working",
+   "water pressure under the base, which makes it worse",
    "earthquake",
    "global stability"
   ]
@@ -551,7 +765,7 @@
   "id": "timber_floor",
   "title": "Timber floor",
   "profession": "construction",
-  "goal": "Bending, shear and deflection of the joists.",
+  "goal": "Bending, shear, deflection, supports and vibration of the joists.",
   "inputs": [
    {
     "name": "span",
@@ -582,6 +796,41 @@
     "name": "h",
     "ask": "height of a joist, m",
     "example": 0.24
+   },
+   {
+    "name": "bearing",
+    "ask": "length of the support of a joist, m",
+    "example": 0.08
+   },
+   {
+    "name": "width",
+    "ask": "width of the room, across the joists, m",
+    "example": 4
+   },
+   {
+    "name": "deck_t",
+    "ask": "thickness of the boards, m",
+    "example": 0.022
+   },
+   {
+    "name": "deck_E",
+    "ask": "elastic modulus of the boards along the room width, Pa",
+    "example": 4900000000.0
+   },
+   {
+    "name": "f_mk",
+    "ask": "bending strength, Pa (C24: 24e6)",
+    "example": 24000000.0
+   },
+   {
+    "name": "E",
+    "ask": "mean elastic modulus of the joists, Pa (C24: 11e9)",
+    "example": 11000000000.0
+   },
+   {
+    "name": "k_def",
+    "ask": "creep factor: 0.6 indoors, 0.8 under a roof",
+    "example": 0.6
    }
   ],
   "steps": [
@@ -613,7 +862,7 @@
      },
      "exact_mode": "float"
     },
-    "why": "design load of a joist"
+    "why": "design load of a joist, N/m"
    },
    {
     "name": "service",
@@ -627,7 +876,7 @@
      },
      "exact_mode": "float"
     },
-    "why": "service load of a joist"
+    "why": "service load of a joist, N/m"
    },
    {
     "name": "joist",
@@ -637,27 +886,172 @@
      "h": "$in.h",
      "L": "$in.span",
      "q": "$design.float",
-     "f_mk": 24000000.0,
+     "f_mk": "$in.f_mk",
      "f_vk": 4000000.0,
      "k_mod": 0.8,
-     "E": 11000000000.0,
+     "E": "$in.E",
      "q_service": "$service.float",
-     "k_def": 0.6
+     "k_def": "$in.k_def"
     },
-    "why": "C24 timber"
+    "why": "bending, shear and deflection"
+   },
+   {
+    "name": "support",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "q*L/2/(b*l)/(0.8*2.5e6/1.3)",
+     "variables": {
+      "q": "$design.float",
+      "L": "$in.span",
+      "b": "$in.b",
+      "l": "$in.bearing"
+     },
+     "exact_mode": "float"
+    },
+    "why": "crushing at the supports, f_c90 of 2.5 MPa: share used"
+   },
+   {
+    "name": "stiff",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "E*b*h^3/12",
+     "variables": {
+      "E": "$in.E",
+      "b": "$in.b",
+      "h": "$in.h"
+     },
+     "exact_mode": "float"
+    },
+    "why": "stiffness of a joist, N m2"
+   },
+   {
+    "name": "deck",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "E*t^3/12",
+     "variables": {
+      "E": "$in.deck_E",
+      "t": "$in.deck_t"
+     },
+     "exact_mode": "float"
+    },
+    "why": "stiffness of the boards for a metre, N m2/m"
+   },
+   {
+    "name": "f1",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "pi/(2*L^2)*sqrt(EI/s/(g/9.81))",
+     "variables": {
+      "L": "$in.span",
+      "EI": "$stiff.float",
+      "s": "$in.spacing",
+      "g": "$in.dead"
+     },
+     "exact_mode": "float"
+    },
+    "why": "natural frequency, Hz: below 8 Hz a special study is needed"
+   },
+   {
+    "name": "beta",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "EI/s/D*(s/L)^4",
+     "variables": {
+      "EI": "$stiff.float",
+      "s": "$in.spacing",
+      "D": "$deck.float",
+      "L": "$in.span"
+     },
+     "exact_mode": "float"
+    },
+    "why": "how much the boards share a load"
+   },
+   {
+    "name": "w1",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "(-4.7*min(b,0.3)^2+2.9*min(b,0.3)+0.4+0.2*max(0,b-0.3))*1000*L^3/(48*EI)*1000",
+     "variables": {
+      "b": "$beta.float",
+      "L": "$in.span",
+      "EI": "$stiff.float"
+     },
+     "exact_mode": "float"
+    },
+    "why": "deflection under one person (1 kN), mm: 1.5 mm or less is a usual limit"
+   },
+   {
+    "name": "modes",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "(max(0,(40/f)^2-1)*(B/L)^4*EI/s/D)^0.25",
+     "variables": {
+      "f": "$f1.float",
+      "B": "$in.width",
+      "L": "$in.span",
+      "EI": "$stiff.float",
+      "s": "$in.spacing",
+      "D": "$deck.float"
+     },
+     "exact_mode": "float"
+    },
+    "why": "modes below 40 Hz"
+   },
+   {
+    "name": "v",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "4*(0.4+0.6*n)/(g/9.81*B*L+200)",
+     "variables": {
+      "n": "$modes.float",
+      "g": "$in.dead",
+      "B": "$in.width",
+      "L": "$in.span"
+     },
+     "exact_mode": "float"
+    },
+    "why": "speed after a blow, m/(N s2)"
+   },
+   {
+    "name": "v_max",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "100^(f*0.01-1)",
+     "variables": {
+      "f": "$f1.float"
+     },
+     "exact_mode": "float"
+    },
+    "why": "largest speed allowed, with 1 % of damping and b = 100"
    }
   ],
   "not_covered": [
-   "vibration",
    "fire",
-   "supports"
+   "partitions and concentrated loads",
+   "national limits for vibration"
+  ],
+  "checked_against": [
+   {
+    "source": "Swedish Wood, Design of timber structures, volume 3, example 7.2",
+    "url": "https://www.svenskttra.se/siteassets/5-publikationer/pdfer/sw-design-of-timber-structures-vol3-2022.pdf"
+   }
   ]
  },
  {
   "id": "concrete_beam",
   "title": "Reinforced concrete beam",
   "profession": "construction",
-  "goal": "Moments, bars and shear of a beam on three supports.",
+  "goal": "Moments, bars and stirrups of a beam on three supports, also with the load on one span only.",
   "inputs": [
    {
     "name": "span_1",
@@ -693,6 +1087,16 @@
     "name": "d",
     "ask": "effective depth, m",
     "example": 0.45
+   },
+   {
+    "name": "f_ck",
+    "ask": "strength of the concrete f_ck, Pa",
+    "example": 25000000.0
+   },
+   {
+    "name": "f_yk",
+    "ask": "strength of the steel f_yk, Pa",
+    "example": 450000000.0
    }
   ],
   "steps": [
@@ -710,10 +1114,10 @@
       }
      ]
     },
-    "why": "design load"
+    "why": "largest and smallest design load"
    },
    {
-    "name": "beam",
+    "name": "both",
     "operation": "continuous_beam",
     "params": {
      "EI": 10000000.0,
@@ -730,34 +1134,117 @@
       }
      ]
     },
-    "why": "moments"
+    "why": "load on both spans"
+   },
+   {
+    "name": "first",
+    "operation": "continuous_beam",
+    "params": {
+     "EI": 10000000.0,
+     "left": "pinned",
+     "right": "pinned",
+     "spans": [
+      {
+       "L": "$in.span_1",
+       "w": "$loads.ultimate_max"
+      },
+      {
+       "L": "$in.span_2",
+       "w": "$loads.ultimate_min"
+      }
+     ]
+    },
+    "why": "load on the first span only"
+   },
+   {
+    "name": "second",
+    "operation": "continuous_beam",
+    "params": {
+     "EI": 10000000.0,
+     "left": "pinned",
+     "right": "pinned",
+     "spans": [
+      {
+       "L": "$in.span_1",
+       "w": "$loads.ultimate_min"
+      },
+      {
+       "L": "$in.span_2",
+       "w": "$loads.ultimate_max"
+      }
+     ]
+    },
+    "why": "load on the second span only"
+   },
+   {
+    "name": "top",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "abs(M)",
+     "variables": {
+      "M": "$both.M_supports.1"
+     },
+     "exact_mode": "float"
+    },
+    "why": "largest moment over the middle support: bars at the top"
+   },
+   {
+    "name": "bottom",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "max(a,b)",
+     "variables": {
+      "a": "$first.M_span_max.0",
+      "b": "$second.M_span_max.1"
+     },
+     "exact_mode": "float"
+    },
+    "why": "largest moment in the spans: bars at the bottom"
    },
    {
     "name": "shear",
     "tool": "math_eval",
     "operation": null,
     "params": {
-     "expr": "q*l*0.625",
+     "expr": "max(q*a-r,q*b-s)",
      "variables": {
       "q": "$loads.ultimate_max",
-      "l": "$in.span_2"
+      "a": "$in.span_1",
+      "b": "$in.span_2",
+      "r": "$both.reactions.0",
+      "s": "$both.reactions.2"
      },
      "exact_mode": "float"
     },
-    "why": "shear near the middle support"
+    "why": "largest shear, beside the middle support, N"
    },
    {
-    "name": "bars",
+    "name": "bars_top",
     "operation": "concrete_section",
     "params": {
      "b": "$in.b",
      "h": "$in.h",
      "d": "$in.d",
-     "f_ck": 25000000.0,
-     "f_yk": 450000000.0,
-     "M": "$beam.M_max_abs"
+     "f_ck": "$in.f_ck",
+     "f_yk": "$in.f_yk",
+     "M": "$top.float"
     },
-    "why": "steel needed"
+    "why": "steel at the top"
+   },
+   {
+    "name": "bars_bottom",
+    "operation": "concrete_section",
+    "params": {
+     "b": "$in.b",
+     "h": "$in.h",
+     "d": "$in.d",
+     "f_ck": "$in.f_ck",
+     "f_yk": "$in.f_yk",
+     "M": "$bottom.float"
+    },
+    "why": "steel at the bottom"
    },
    {
     "name": "check",
@@ -766,18 +1253,57 @@
      "b": "$in.b",
      "h": "$in.h",
      "d": "$in.d",
-     "A_s": "$bars.A_s_required",
-     "f_ck": 25000000.0,
-     "f_yk": 450000000.0,
+     "A_s": "$bars_top.A_s_required",
+     "f_ck": "$in.f_ck",
+     "f_yk": "$in.f_yk",
      "V": "$shear.float"
     },
     "why": "is concrete alone enough for the shear?"
+   },
+   {
+    "name": "stirrups",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "max(V/(0.9*d*2.5*f/1.15),0.08*sqrt(c/1e6)*1e6/f*b)*1e6",
+     "variables": {
+      "V": "$shear.float",
+      "d": "$in.d",
+      "f": "$in.f_yk",
+      "c": "$in.f_ck",
+      "b": "$in.b"
+     },
+     "exact_mode": "float"
+    },
+    "why": "area of the stirrups for a metre of beam, mm2/m, counting all the legs"
+   },
+   {
+    "name": "strut",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "V/(b*0.9*d)/(0.6*(1-c/250e6)*c/1.5/2.9)",
+     "variables": {
+      "V": "$shear.float",
+      "b": "$in.b",
+      "d": "$in.d",
+      "c": "$in.f_ck"
+     },
+     "exact_mode": "float"
+    },
+    "why": "compressed concrete: share used; above 1 the beam is too small"
    }
   ],
   "not_covered": [
-   "load on one span only",
-   "stirrups",
-   "cracks and deflection"
+   "cracks and deflection",
+   "anchorage and spacing of the bars",
+   "national reduction of the strength of concrete (0.85)"
+  ],
+  "checked_against": [
+   {
+    "source": "The Concrete Centre, shear to Eurocode 2 (stirrups and strut limit)",
+    "url": "https://www.concretecentre.com/Codes/Eurocode-2/Shear.aspx"
+   }
   ]
  },
  {
@@ -1417,9 +1943,9 @@
  },
  {
   "id": "two_stage_gearbox",
-  "title": "Gearbox",
+  "title": "Two-stage gearbox",
   "profession": "mechanical",
-  "goal": "Teeth, shaft and bearings of a stage.",
+  "goal": "Two pairs of gears, intermediate shaft and its bearings.",
   "inputs": [
    {
     "name": "power",
@@ -1428,157 +1954,258 @@
    },
    {
     "name": "n1",
-    "ask": "input speed",
+    "ask": "speed of the input, rad/s or [value, \"rpm\"]",
     "example": [
      1400,
      "rpm"
     ]
    },
    {
-    "name": "module",
-    "ask": "module, m",
+    "name": "m1",
+    "ask": "module of the first pair, m",
     "example": 0.002
    },
    {
     "name": "z1",
-    "ask": "teeth of the pinion",
+    "ask": "teeth of the first pinion",
     "example": 18
    },
    {
     "name": "z2",
-    "ask": "teeth of the wheel",
+    "ask": "teeth of the first wheel",
     "example": 54
    },
    {
-    "name": "face",
-    "ask": "face width, m",
+    "name": "b1",
+    "ask": "face width of the first pair, m",
     "example": 0.02
    },
    {
+    "name": "m2",
+    "ask": "module of the second pair, m",
+    "example": 0.0025
+   },
+   {
+    "name": "z3",
+    "ask": "teeth of the second pinion",
+    "example": 18
+   },
+   {
+    "name": "z4",
+    "ask": "teeth of the second wheel",
+    "example": 54
+   },
+   {
+    "name": "b2",
+    "ask": "face width of the second pair, m",
+    "example": 0.03
+   },
+   {
+    "name": "x1",
+    "ask": "distance of the first wheel from the left bearing, m",
+    "example": 0.03
+   },
+   {
+    "name": "x2",
+    "ask": "distance of the second pinion from the left bearing, m",
+    "example": 0.08
+   },
+   {
+    "name": "L",
+    "ask": "distance between the bearings, m",
+    "example": 0.11
+   },
+   {
     "name": "shaft",
-    "ask": "diameter of the output shaft, m",
+    "ask": "diameter of the intermediate shaft, m",
     "example": 0.025
    },
    {
     "name": "C",
-    "ask": "dynamic rating of the bearings, N",
+    "ask": "dynamic rating of its bearings, N",
     "example": 14000
+   },
+   {
+    "name": "key",
+    "ask": "key: width, height, length, m",
+    "example": [
+     0.008,
+     0.007,
+     0.03
+    ]
    }
   ],
   "steps": [
    {
-    "name": "teeth",
+    "name": "first",
     "operation": "gear_spur",
     "params": {
-     "m": "$in.module",
+     "m": "$in.m1",
      "z1": "$in.z1",
      "z2": "$in.z2",
      "P": "$in.power",
      "n1": "$in.n1",
-     "b": "$in.face",
+     "b": "$in.b1",
      "Y": 0.3
     },
-    "why": "forces and bending"
+    "why": "first pair"
    },
    {
-    "name": "pitting",
+    "name": "n2",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "n*pi/30",
+     "variables": {
+      "n": "$first.n2_rpm"
+     },
+     "exact_mode": "float"
+    },
+    "why": "speed of the intermediate shaft, rad/s"
+   },
+   {
+    "name": "second",
+    "operation": "gear_spur",
+    "params": {
+     "m": "$in.m2",
+     "z1": "$in.z3",
+     "z2": "$in.z4",
+     "P": "$in.power",
+     "n1": [
+      "$n2.float",
+      "rad/s"
+     ],
+     "b": "$in.b2",
+     "Y": 0.3
+    },
+    "why": "second pair, with more torque"
+   },
+   {
+    "name": "wear_1",
     "operation": "gear_contact",
     "params": {
-     "m": "$in.module",
+     "m": "$in.m1",
      "z1": "$in.z1",
      "z2": "$in.z2",
-     "b": "$in.face",
-     "T1": "$teeth.T1",
+     "b": "$in.b1",
+     "T1": "$first.T1",
      "load_factor": 1.5,
      "sigma_allow": 1100000000.0
     },
-    "why": "wear of the teeth"
+    "why": "wear of the first pair"
    },
    {
-    "name": "fy",
+    "name": "wear_2",
+    "operation": "gear_contact",
+    "params": {
+     "m": "$in.m2",
+     "z1": "$in.z3",
+     "z2": "$in.z4",
+     "b": "$in.b2",
+     "T1": "$second.T1",
+     "load_factor": 1.5,
+     "sigma_allow": 1100000000.0
+    },
+    "why": "wear of the second pair, usually the hardest"
+   },
+   {
+    "name": "back",
     "tool": "math_eval",
     "operation": null,
     "params": {
      "expr": "-F",
      "variables": {
-      "F": "$teeth.Ft"
+      "F": "$first.Ft"
      },
      "exact_mode": "float"
     },
-    "why": "tangential force on the shaft"
+    "why": "the two tangential forces are opposite on the intermediate shaft"
    },
    {
     "name": "supports",
     "operation": "shaft_reactions",
     "params": {
      "support_a": 0,
-     "support_b": 0.08,
+     "support_b": "$in.L",
      "forces": [
       {
-       "x": 0.04,
-       "y": "$fy.float",
-       "z": "$teeth.Fr"
+       "x": "$in.x1",
+       "y": "$first.Fr",
+       "z": "$back.float"
+      },
+      {
+       "x": "$in.x2",
+       "y": "$second.Fr",
+       "z": "$second.Ft"
       }
      ]
     },
-    "why": "loads on the bearings"
+    "why": "loads on the bearings, input and output shaft in line"
    },
    {
     "name": "shaft",
     "operation": "shaft_torsion_bending",
     "params": {
      "d": "$in.shaft",
-     "T": "$teeth.T2",
+     "T": "$second.T1",
      "M": "$supports.bending_max",
      "sigma_allow": 120000000.0
     },
-    "why": "stress of the shaft"
+    "why": "stress of the intermediate shaft"
    },
    {
-    "name": "speed",
+    "name": "worst",
     "tool": "math_eval",
     "operation": null,
     "params": {
-     "expr": "n*pi/30",
+     "expr": "max(a,b)",
      "variables": {
-      "n": "$teeth.n2_rpm"
+      "a": "$supports.reaction_a",
+      "b": "$supports.reaction_b"
      },
      "exact_mode": "float"
     },
-    "why": "output speed in rad/s"
+    "why": "load on the most loaded bearing, N"
    },
    {
     "name": "life",
     "operation": "bearing_life",
     "params": {
      "C": "$in.C",
-     "P": "$supports.reaction_a",
+     "P": "$worst.float",
      "type": "ball",
      "n": [
-      "$speed.float",
+      "$n2.float",
       "rad/s"
      ]
     },
-    "why": "life of the bearings"
+    "why": "life of that bearing"
    },
    {
     "name": "key",
     "operation": "key_joint",
     "params": {
      "d": "$in.shaft",
-     "T": "$teeth.T2",
-     "b": 0.008,
-     "h": 0.007,
-     "l": 0.03,
+     "T": "$second.T1",
+     "b": "$in.key.0",
+     "h": "$in.key.1",
+     "l": "$in.key.2",
      "p_allow": 100000000.0
     },
-    "why": "key of the wheel"
+    "why": "key of a gear"
    }
   ],
   "not_covered": [
-   "second stage: run it again with its numbers",
+   "fatigue and deflection of the shaft at the shoulders and keyways",
+   "input and output shaft: only their gears are here",
    "heating of the oil",
    "tooth corrections"
+  ],
+  "checked_against": [
+   {
+    "source": "Shigley's Mechanical Engineering Design, chapter 18, power transmission case study",
+    "url": "https://highered.mheducation.com/sites/dl/free/0073398209/1036702/Chapter18.pdf"
+   }
   ]
  },
  {
@@ -2105,7 +2732,7 @@
   "id": "hydraulic_press",
   "title": "20 tonne press",
   "profession": "mechanical",
-  "goal": "Cylinder, frame, accumulator and pump.",
+  "goal": "Cylinder, rod, frame and pump.",
   "inputs": [
    {
     "name": "force",
@@ -2114,7 +2741,7 @@
    },
    {
     "name": "p",
-    "ask": "working pressure, Pa",
+    "ask": "pressure, Pa",
     "example": 25000000.0
    },
    {
@@ -2128,23 +2755,33 @@
     "example": 10
    },
    {
+    "name": "rod",
+    "ask": "diameter of the rod, m",
+    "example": 0.056
+   },
+   {
+    "name": "wall",
+    "ask": "thickness of the cylinder, m",
+    "example": 0.015
+   },
+   {
     "name": "width",
-    "ask": "inner width of the frame, m",
+    "ask": "width of the frame, m",
     "example": 0.8
    },
    {
     "name": "height",
-    "ask": "height, m",
+    "ask": "height of the frame, m",
     "example": 1.2
    },
    {
     "name": "inertia",
-    "ask": "second moment of area of the beams, m4",
+    "ask": "second moment of area of the frame, m4",
     "example": 2e-05
    },
    {
     "name": "modulus",
-    "ask": "section modulus, m3",
+    "ask": "section modulus of the frame, m3",
     "example": 0.0002
    }
   ],
@@ -2185,7 +2822,7 @@
     "params": {
      "mode": "cylinder",
      "D": "$bore.float",
-     "d": 0.056,
+     "d": "$in.rod",
      "p": "$in.p",
      "Q": "$flow.float"
     },
@@ -2199,10 +2836,50 @@
      "ends": "open",
      "p": "$in.p",
      "d_i": "$bore.float",
-     "t": 0.015,
+     "t": "$in.wall",
      "Sy": 355000000.0
     },
     "why": "wall of the cylinder"
+   },
+   {
+    "name": "section",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "pi*d^2/4",
+     "variables": {
+      "d": "$in.rod"
+     },
+     "exact_mode": "float"
+    },
+    "why": "area of the rod, m2"
+   },
+   {
+    "name": "i_rod",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "pi*d^4/64",
+     "variables": {
+      "d": "$in.rod"
+     },
+     "exact_mode": "float"
+    },
+    "why": "second moment of area of the rod, m4"
+   },
+   {
+    "name": "rod",
+    "operation": "column_resistance",
+    "params": {
+     "A": "$section.float",
+     "I": "$i_rod.float",
+     "L": "$in.stroke",
+     "K": 2,
+     "fy": 355000000.0,
+     "curve": "c",
+     "N": "$in.force"
+    },
+    "why": "buckling of the rod all out, with its end free to move"
    },
    {
     "name": "motor",
@@ -2321,7 +2998,7 @@
   "not_covered": [
    "guards and two-hand control required by law",
    "fatigue of the welds",
-   "buckling of the rod"
+   "side loads on the rod"
   ]
  },
  {
@@ -4977,6 +5654,16 @@
     "name": "gas",
     "ask": "price of gas",
     "example": 0.11
+   },
+   {
+    "name": "outside",
+    "ask": "coldest temperature of the place, C",
+    "example": -5
+   },
+   {
+    "name": "floor",
+    "ask": "heated floor, m2",
+    "example": 100
    }
   ],
   "steps": [
@@ -4988,7 +5675,7 @@
      "air_changes": 0.5,
      "volume": "$in.volume",
      "inside": 20,
-     "outside": -5
+     "outside": "$in.outside"
     },
     "why": "power on the coldest day"
    },
@@ -4996,7 +5683,7 @@
     "name": "cold",
     "operation": "heat_pump",
     "params": {
-     "source": -5,
+     "source": "$in.outside",
      "sink": 40,
      "heat": "$house.design_load"
     },
@@ -5019,7 +5706,7 @@
      "power": "$house.design_load",
      "supply": 40,
      "room": 20,
-     "floor_area": 100,
+     "floor_area": "$in.floor",
      "return": 34
     },
     "why": "is a heated floor enough?"
@@ -5239,14 +5926,34 @@
  },
  {
   "id": "well_pump",
-  "title": "Pump of a well",
+  "title": "Well pump",
   "profession": "plumbing_heating",
-  "goal": "Head, power, meeting point with the curve of the pump, hammer.",
+  "goal": "Head with the water level while pumping, working point and power.",
   "inputs": [
    {
     "name": "Q",
-    "ask": "flow, m3/s",
+    "ask": "wanted flow, m3/s",
     "example": 0.001
+   },
+   {
+    "name": "level",
+    "ask": "depth of the water when the pump is still, m",
+    "example": 18
+   },
+   {
+    "name": "drawdown",
+    "ask": "how much the level falls while pumping, m: from the test of the well",
+    "example": 4
+   },
+   {
+    "name": "rise",
+    "ask": "height of the tank or tap above the ground, m",
+    "example": 8
+   },
+   {
+    "name": "tap",
+    "ask": "pressure wanted at the top, Pa (0 for an open tank)",
+    "example": 0
    },
    {
     "name": "L",
@@ -5259,13 +5966,8 @@
     "example": 0.04
    },
    {
-    "name": "dz",
-    "ask": "height to lift with the pressure wanted, m",
-    "example": 30
-   },
-   {
     "name": "curve",
-    "ask": "curve of the pump [[m3/s, m], ...]",
+    "ask": "curve of the pump [[flow m3/s, head m], ...]",
     "example": [
      [
       0,
@@ -5288,6 +5990,22 @@
   ],
   "steps": [
    {
+    "name": "lift",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "a+b+c+p/(1000*9.81)",
+     "variables": {
+      "a": "$in.level",
+      "b": "$in.drawdown",
+      "c": "$in.rise",
+      "p": "$in.tap"
+     },
+     "exact_mode": "float"
+    },
+    "why": "head without friction, with the level while pumping, m"
+   },
+   {
     "name": "pipe",
     "operation": "fluid_pipe",
     "params": {
@@ -5307,7 +6025,7 @@
     "params": {
      "expr": "z+1.1*h",
      "variables": {
-      "z": "$in.dz",
+      "z": "$lift.float",
       "h": "$pipe.h_friction"
      },
      "exact_mode": "float"
@@ -5337,7 +6055,7 @@
      },
      "curve_2": {
       "coefficients": [
-       "$in.dz",
+       "$lift.float",
        0,
        "$k.float"
       ]
@@ -5372,8 +6090,9 @@
    }
   ],
   "not_covered": [
-   "level of the water while pumping",
-   "permits for the well"
+   "the test of the well: only that gives the drawdown",
+   "permits for the well",
+   "voltage drop in the long cable: see voltage_drop"
   ]
  },
  {
@@ -6714,9 +7433,9 @@
  },
  {
   "id": "diy_cnc_router",
-  "title": "Axis of a CNC router",
+  "title": "Home-made CNC router",
   "profession": "workshop",
-  "goal": "Screw, motor, stiffness, guides and resolution.",
+  "goal": "Screw, motor, guides and stiffness of an axis.",
   "inputs": [
    {
     "name": "mass",
@@ -6740,12 +7459,12 @@
    },
    {
     "name": "length",
-    "ask": "free length, m",
+    "ask": "free length of the screw, m",
     "example": 0.8
    },
    {
     "name": "speed",
-    "ask": "fast speed, m/s",
+    "ask": "rapid speed, m/s",
     "example": 0.1
    },
    {
@@ -6762,6 +7481,11 @@
     "name": "C_guide",
     "ask": "dynamic rating of a carriage, N",
     "example": 12000
+   },
+   {
+    "name": "J_motor",
+    "ask": "inertia of the motor, kg m2",
+    "example": 3e-05
    }
   ],
   "steps": [
@@ -6810,10 +7534,10 @@
      "free_length": "$in.length",
      "support": "fixed_supported"
     },
-    "why": "life, torque, buckling, critical speed"
+    "why": "life, torque, buckling, critical speed: stay below 80 % of it"
    },
    {
-    "name": "jl",
+    "name": "j_table",
     "tool": "math_eval",
     "operation": null,
     "params": {
@@ -6824,7 +7548,49 @@
      },
      "exact_mode": "float"
     },
-    "why": "inertia of the table at the screw"
+    "why": "inertia of the table at the screw, kg m2"
+   },
+   {
+    "name": "j_screw",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "pi*7850*l*d^4/32",
+     "variables": {
+      "l": "$in.length",
+      "d": "$in.root"
+     },
+     "exact_mode": "float"
+    },
+    "why": "inertia of the steel screw, kg m2: often larger than the table"
+   },
+   {
+    "name": "j_load",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "a+b",
+     "variables": {
+      "a": "$j_table.float",
+      "b": "$j_screw.float"
+     },
+     "exact_mode": "float"
+    },
+    "why": "inertia moved by the motor"
+   },
+   {
+    "name": "ratio",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "j/m",
+     "variables": {
+      "j": "$j_load.float",
+      "m": "$in.J_motor"
+     },
+     "exact_mode": "float"
+    },
+    "why": "inertia of the load over that of the motor: better below 10"
    },
    {
     "name": "w",
@@ -6876,10 +7642,24 @@
        "speed_end": 0
       }
      ],
-     "load_inertia": "$jl.float",
-     "motor_inertia": 3e-05
+     "load_inertia": "$j_load.float",
+     "motor_inertia": "$in.J_motor"
     },
     "why": "torque of the motor"
+   },
+   {
+    "name": "on_guide",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "F+m*9.81",
+     "variables": {
+      "F": "$in.force",
+      "m": "$in.mass"
+     },
+     "exact_mode": "float"
+    },
+    "why": "cut and weight on one carriage: on the safe side"
    },
    {
     "name": "guide",
@@ -6887,7 +7667,7 @@
     "params": {
      "kind": "guide",
      "C": "$in.C_guide",
-     "F": "$in.force",
+     "F": "$on_guide.float",
      "speed": "$in.speed"
     },
     "why": "life of the guides"
@@ -6922,18 +7702,38 @@
     "why": "deflection under the cut"
    },
    {
+    "name": "mm",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "1000*p",
+     "variables": {
+      "p": "$in.lead"
+     },
+     "exact_mode": "float"
+    },
+    "why": "lead in mm"
+   },
+   {
     "name": "steps",
     "operation": "steps_per_mm",
     "params": {
      "drive": "leadscrew",
-     "lead": 5
+     "lead": "$mm.float"
     },
-    "why": "resolution with a 5 mm lead"
+    "why": "steps for a mm"
    }
   ],
   "not_covered": [
    "spindle and vibration",
-   "torque of a stepper falls with the speed"
+   "torque of a stepper falls with the speed: read its curve",
+   "tilting moments on the guides"
+  ],
+  "checked_against": [
+   {
+    "source": "European Spallation Source, motor sizing exercise (inertia)",
+    "url": "https://indico.ess.eu/event/1123/sessions/3983/attachments/8333/12286/Motor_sizing_exercise_Solution.pdf"
+   }
   ]
  },
  {
@@ -7173,6 +7973,60 @@
   ],
   "steps": [
    {
+    "name": "c1",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "-l/2",
+     "variables": {
+      "l": "$in.l1"
+     },
+     "exact_mode": "float"
+    },
+    "why": "centre of the first link, from its end"
+   },
+   {
+    "name": "c2",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "-l/2",
+     "variables": {
+      "l": "$in.l2"
+     },
+     "exact_mode": "float"
+    },
+    "why": "centre of the second link"
+   },
+   {
+    "name": "i1",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "m*l^2/12",
+     "variables": {
+      "m": "$in.m1",
+      "l": "$in.l1"
+     },
+     "exact_mode": "float"
+    },
+    "why": "inertia of the first link as a rod"
+   },
+   {
+    "name": "i2",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "m*l^2/12",
+     "variables": {
+      "m": "$in.m2",
+      "l": "$in.l2"
+     },
+     "exact_mode": "float"
+    },
+    "why": "inertia of the second link as a rod"
+   },
+   {
     "name": "place",
     "tool": "geom3d_calc",
     "operation": "robot_fk",
@@ -7186,25 +8040,25 @@
          "d": 0,
          "mass": "$in.m1",
          "com": [
-          -0.15,
+          "$c1.float",
           0,
           0
          ],
          "inertia": [
           [
-           0.01,
+           0,
            0,
            0
           ],
           [
            0,
-           0.01,
+           "$i1.float",
            0
           ],
           [
            0,
            0,
-           0.01
+           "$i1.float"
           ]
          ]
         },
@@ -7214,25 +8068,25 @@
          "d": 0,
          "mass": "$in.m2",
          "com": [
-          -0.12,
+          "$c2.float",
           0,
           0
          ],
          "inertia": [
           [
-           0.005,
+           0,
            0,
            0
           ],
           [
            0,
-           0.005,
+           "$i2.float",
            0
           ],
           [
            0,
            0,
-           0.005
+           "$i2.float"
           ]
          ]
         }
@@ -7262,25 +8116,25 @@
          "d": 0,
          "mass": "$in.m1",
          "com": [
-          -0.15,
+          "$c1.float",
           0,
           0
          ],
          "inertia": [
           [
-           0.01,
+           0,
            0,
            0
           ],
           [
            0,
-           0.01,
+           "$i1.float",
            0
           ],
           [
            0,
            0,
-           0.01
+           "$i1.float"
           ]
          ]
         },
@@ -7290,25 +8144,25 @@
          "d": 0,
          "mass": "$in.m2",
          "com": [
-          -0.12,
+          "$c2.float",
           0,
           0
          ],
          "inertia": [
           [
-           0.005,
+           0,
            0,
            0
           ],
           [
            0,
-           0.005,
+           "$i2.float",
            0
           ],
           [
            0,
            0,
-           0.005
+           "$i2.float"
           ]
          ]
         }
@@ -7364,15 +8218,16 @@
     "tool": "math_eval",
     "operation": null,
     "params": {
-     "expr": "m*(l+k)^2/2+0.1",
+     "expr": "a*l^2/3+b*((l+k/2)^2+k^2/12)",
      "variables": {
-      "m": "$in.m2",
+      "a": "$in.m1",
+      "b": "$in.m2",
       "l": "$in.l1",
       "k": "$in.l2"
      },
      "exact_mode": "float"
     },
-    "why": "inertia at the shoulder, estimate"
+    "why": "inertia at the shoulder, arm stretched, kg m2"
    },
    {
     "name": "motor",
@@ -7410,12 +8265,22 @@
   "id": "conveyor",
   "title": "Belt conveyor",
   "profession": "automation",
-  "goal": "Pull, motor, belt and bearings.",
+  "goal": "Pull, belt tension, motor and bearings.",
   "inputs": [
    {
     "name": "load",
-    "ask": "load on the belt, kg",
+    "ask": "mass on the belt, kg",
     "example": 200
+   },
+   {
+    "name": "belt",
+    "ask": "mass of the whole belt, kg",
+    "example": 15
+   },
+   {
+    "name": "rollers",
+    "ask": "mass of the rollers that turn, without the drive drum, kg",
+    "example": 20
    },
    {
     "name": "speed",
@@ -7430,16 +8295,31 @@
    {
     "name": "mu",
     "ask": "friction of the belt on its table",
-    "example": 0.3
+    "example": 0.33
+   },
+   {
+    "name": "mu_r",
+    "ask": "friction on the rollers",
+    "example": 0.033
    },
    {
     "name": "slope",
-    "ask": "slope (rise over run)",
+    "ask": "slope: rise over length",
     "example": 0.05
    },
    {
+    "name": "grip",
+    "ask": "grip factor of the drum C1: 1.6 rubber and half a turn, more if smooth or wet",
+    "example": 1.6
+   },
+   {
+    "name": "ratio",
+    "ask": "ratio of the gearbox",
+    "example": 20
+   },
+   {
     "name": "C",
-    "ask": "dynamic rating of the bearings, N",
+    "ask": "dynamic rating of a bearing, N",
     "example": 9000
    }
   ],
@@ -7449,15 +8329,60 @@
     "tool": "math_eval",
     "operation": null,
     "params": {
-     "expr": "m*9.81*(mu+s)",
+     "expr": "9.81*(mu*(m+b/2)+r*(b/2+k)+m*s)",
      "variables": {
       "m": "$in.load",
+      "b": "$in.belt",
+      "k": "$in.rollers",
       "mu": "$in.mu",
+      "r": "$in.mu_r",
       "s": "$in.slope"
      },
      "exact_mode": "float"
     },
-    "why": "pull, N"
+    "why": "effective pull, N"
+   },
+   {
+    "name": "tight",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "F*c",
+     "variables": {
+      "F": "$pull.float",
+      "c": "$in.grip"
+     },
+     "exact_mode": "float"
+    },
+    "why": "largest pull in the belt, N"
+   },
+   {
+    "name": "on_drum",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "F*(2*c-1)",
+     "variables": {
+      "F": "$pull.float",
+      "c": "$in.grip"
+     },
+     "exact_mode": "float"
+    },
+    "why": "load of the belt on the drive drum, N: about twice the pull"
+   },
+   {
+    "name": "drive",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "F*v/0.8",
+     "variables": {
+      "F": "$pull.float",
+      "v": "$in.speed"
+     },
+     "exact_mode": "float"
+    },
+    "why": "power of the motor, W, with 0.8 of efficiency"
    },
    {
     "name": "torque",
@@ -7471,7 +8396,7 @@
      },
      "exact_mode": "float"
     },
-    "why": "torque, N m"
+    "why": "torque at the drum, N m"
    },
    {
     "name": "w",
@@ -7486,6 +8411,22 @@
      "exact_mode": "float"
     },
     "why": "speed of the drum, rad/s"
+   },
+   {
+    "name": "inertia",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "(m+b+k)*(d/2)^2",
+     "variables": {
+      "m": "$in.load",
+      "b": "$in.belt",
+      "k": "$in.rollers",
+      "d": "$in.drum"
+     },
+     "exact_mode": "float"
+    },
+    "why": "inertia seen by the drum, kg m2"
    },
    {
     "name": "motor",
@@ -7505,30 +8446,50 @@
        "torque": "$torque.float"
       }
      ],
-     "load_inertia": 0.5,
-     "ratio": 20,
+     "load_inertia": "$inertia.float",
+     "ratio": "$in.ratio",
      "efficiency": 0.8
     },
-    "why": "motor with a 1:20 gearbox"
+    "why": "torque of the motor"
+   },
+   {
+    "name": "half",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "F/2",
+     "variables": {
+      "F": "$on_drum.float"
+     },
+     "exact_mode": "float"
+    },
+    "why": "load on one bearing of the drum"
    },
    {
     "name": "life",
     "operation": "bearing_life",
     "params": {
      "C": "$in.C",
-     "P": "$pull.float",
+     "P": "$half.float",
      "type": "ball",
      "n": [
       "$w.float",
       "rad/s"
      ]
     },
-    "why": "bearings: the belt pulls twice, on two bearings"
+    "why": "life of the bearings"
    }
   ],
   "not_covered": [
-   "tension of the belt",
+   "goods that pile up against a stop: they add friction",
+   "strength of the belt: compare the largest pull with the catalogue",
    "guards"
+  ],
+  "checked_against": [
+   {
+    "source": "Forbo Siegling, calculation methods, example for unit goods",
+    "url": "https://forbo.com/media/document/4ebaace0-008f-466a-b319-6313530e12d8"
+   }
   ]
  },
  {
@@ -8269,9 +9230,28 @@
      4,
      2
     ]
+   },
+   {
+    "name": "tall",
+    "ask": "height of the tank, m",
+    "example": 4.8
    }
   ],
   "steps": [
+   {
+    "name": "size",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "pi*d^2/4*h",
+     "variables": {
+      "d": "$in.D",
+      "h": "$in.tall"
+     },
+     "exact_mode": "float"
+    },
+    "why": "volume of the full tank, m3"
+   },
    {
     "name": "p",
     "operation": "hydrostatics",
@@ -8316,7 +9296,7 @@
      "inflow": "$in.inflow",
      "outflow": "$in.outflow",
      "start": "$v.float",
-     "capacity": 15
+     "capacity": "$size.float"
     },
     "why": "next hours"
    }
@@ -9064,7 +10044,7 @@
     "tool": "math_eval",
     "operation": null,
     "params": {
-     "expr": "n*m*9.80665*b/(3*pi*2)",
+     "expr": "n*m*9.80665*b/(3*pi)",
      "variables": {
       "n": "$in.load",
       "m": "$in.mass",
@@ -9072,7 +10052,7 @@
      },
      "exact_mode": "float"
     },
-    "why": "bending at the root with elliptical lift, N m, weight of the wing not counted"
+    "why": "bending at the root, N m: half of the lift at 4/(3 pi) of the half span; weight of the wing not counted, on the safe side"
    },
    {
     "name": "stress",
@@ -9369,7 +10349,7 @@
   "id": "model_rocket",
   "title": "Model rocket",
   "profession": "vehicles",
-  "goal": "Speed, height, stability in words and parachute.",
+  "goal": "Height, parachute and stability.",
   "inputs": [
    {
     "name": "dry",
@@ -9378,7 +10358,7 @@
    },
    {
     "name": "prop",
-    "ask": "propellant, kg",
+    "ask": "mass of the propellant, kg",
     "example": 0.012
    },
    {
@@ -9393,13 +10373,53 @@
    },
    {
     "name": "d",
-    "ask": "diameter, m",
+    "ask": "diameter of the body, m",
     "example": 0.03
    },
    {
     "name": "descent",
-    "ask": "descent speed wanted, m/s",
+    "ask": "speed wanted under the parachute, m/s",
     "example": 5
+   },
+   {
+    "name": "nose",
+    "ask": "length of the nose (ogive), m",
+    "example": 0.1
+   },
+   {
+    "name": "fins",
+    "ask": "number of fins, 3 or 4",
+    "example": 3
+   },
+   {
+    "name": "root",
+    "ask": "root chord of a fin, m",
+    "example": 0.06
+   },
+   {
+    "name": "tip",
+    "ask": "tip chord of a fin, m",
+    "example": 0.03
+   },
+   {
+    "name": "fin_span",
+    "ask": "height of a fin from the body, m",
+    "example": 0.04
+   },
+   {
+    "name": "sweep",
+    "ask": "how far back the tip starts, along the body, m",
+    "example": 0.03
+   },
+   {
+    "name": "fin_x",
+    "ask": "distance from the tip of the nose to the front of the fins, m",
+    "example": 0.38
+   },
+   {
+    "name": "balance",
+    "ask": "distance from the tip of the nose to the balance point, ready to fly, m",
+    "example": 0.28
    }
   ],
   "steps": [
@@ -9415,6 +10435,70 @@
      "diameter": "$in.d"
     },
     "why": "height"
+   },
+   {
+    "name": "cn_fins",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "(1+d/2/(s+d/2))*4*n*(s/d)^2/(1+sqrt(1+(2*sqrt(s^2+(x+t/2-r/2)^2)/(r+t))^2))",
+     "variables": {
+      "d": "$in.d",
+      "s": "$in.fin_span",
+      "n": "$in.fins",
+      "x": "$in.sweep",
+      "t": "$in.tip",
+      "r": "$in.root"
+     },
+     "exact_mode": "float"
+    },
+    "why": "lift slope of the fins (Barrowman); the nose has 2"
+   },
+   {
+    "name": "x_fins",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "X+x*(r+2*t)/(3*(r+t))+(r+t-r*t/(r+t))/6",
+     "variables": {
+      "X": "$in.fin_x",
+      "x": "$in.sweep",
+      "r": "$in.root",
+      "t": "$in.tip"
+     },
+     "exact_mode": "float"
+    },
+    "why": "where the fins push, m from the tip"
+   },
+   {
+    "name": "pressure",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "(2*0.466*l+c*x)/(2+c)",
+     "variables": {
+      "l": "$in.nose",
+      "c": "$cn_fins.float",
+      "x": "$x_fins.float"
+     },
+     "exact_mode": "float"
+    },
+    "why": "centre of pressure, m from the tip"
+   },
+   {
+    "name": "margin",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "(p-g)/d",
+     "variables": {
+      "p": "$pressure.float",
+      "g": "$in.balance",
+      "d": "$in.d"
+     },
+     "exact_mode": "float"
+    },
+    "why": "stability in body diameters: at least 1, below 0 it tumbles"
    },
    {
     "name": "para",
@@ -9446,19 +10530,25 @@
    }
   ],
   "not_covered": [
-   "centre of pressure behind the centre of gravity by at least one diameter",
+   "speed at the end of the launch rod",
    "laws and safety distances"
+  ],
+  "checked_against": [
+   {
+    "source": "R. Culp, Barrowman equations, spreadsheet of the MinieMagg",
+    "url": "https://www.rocketmime.com/rockets/Barrowman.html"
+   }
   ]
  },
  {
   "id": "camper_power",
   "title": "Power of a camper",
   "profession": "vehicles",
-  "goal": "Consumption, battery, panels.",
+  "goal": "Energy of a day, battery for the days without sun, and panels.",
   "inputs": [
    {
     "name": "use",
-    "ask": "loads [[W, h], ...] of a day",
+    "ask": "loads [[W, hours a day], ...], with the losses of the inverter",
     "example": [
      [
       45,
@@ -9476,8 +10566,18 @@
    },
    {
     "name": "battery",
-    "ask": "battery, Wh",
+    "ask": "energy of the battery, Wh",
     "example": 1280
+   },
+   {
+    "name": "depth",
+    "ask": "share of the battery you can use: 0.8 lithium, 0.5 lead",
+    "example": 0.8
+   },
+   {
+    "name": "autonomy",
+    "ask": "days without sun",
+    "example": 2
    },
    {
     "name": "panel",
@@ -9486,8 +10586,13 @@
    },
    {
     "name": "sun",
-    "ask": "sun hours of the season",
+    "ask": "hours of full sun of the worst month you travel in",
     "example": 3.5
+   },
+   {
+    "name": "V",
+    "ask": "voltage of the battery, V",
+    "example": 12.8
    }
   ],
   "steps": [
@@ -9497,9 +10602,52 @@
     "params": {
      "segments": "$in.use",
      "capacity": "$in.battery",
-     "usable_fraction": 0.8
+     "usable_fraction": "$in.depth"
     },
     "why": "energy of a day and hours"
+   },
+   {
+    "name": "need",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "E*n/k",
+     "variables": {
+      "E": "$day.total",
+      "n": "$in.autonomy",
+      "k": "$in.depth"
+     },
+     "exact_mode": "float"
+    },
+    "why": "battery needed for the days without sun, Wh"
+   },
+   {
+    "name": "need_ah",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "E/V",
+     "variables": {
+      "E": "$need.float",
+      "V": "$in.V"
+     },
+     "exact_mode": "float"
+    },
+    "why": "the same in Ah"
+   },
+   {
+    "name": "panels",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "E/0.85/(h*0.9)",
+     "variables": {
+      "E": "$day.total",
+      "h": "$in.sun"
+     },
+     "exact_mode": "float"
+    },
+    "why": "panels needed, W: 0.85 for the battery, 0.9 for the heat"
    },
    {
     "name": "make",
@@ -9508,9 +10656,9 @@
      "mode": "daily_energy",
      "p_stc": "$in.panel",
      "peak_sun_hours": "$in.sun",
-     "performance_ratio": 0.7
+     "performance_ratio": 0.765
     },
-    "why": "energy of the panels"
+    "why": "energy of your panels in a day"
    },
    {
     "name": "left",
@@ -9537,14 +10685,21 @@
       }
      ],
      "phases": 1,
-     "voltage": 12.8
+     "voltage": "$in.V"
     },
-    "why": "current of the 12 V line"
+    "why": "current of the line from the panels"
    }
   ],
   "not_covered": [
-   "shade and winter",
-   "fuses near the battery"
+   "shade, and panels lying flat in winter",
+   "fuses near the battery",
+   "charging from the engine"
+  ],
+  "checked_against": [
+   {
+    "source": "CED Engineering R08-002, annexure 3, stand-alone system",
+    "url": "https://www.cedengineering.com/userfiles/R08-002%20-%20Design%20and%20Sizing%20of%20Solar%20Photovoltaic%20Systems%20-%20US.pdf"
+   }
   ]
  },
  {

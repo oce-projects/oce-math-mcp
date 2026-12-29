@@ -2,6 +2,28 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.36.1 - 2026-12-29
+
+The guided projects were compared with worked examples published by others, and every formula in them was read again.
+**Update if you use the projects marked "wrong": their results were on the unsafe side.**
+
+- Wrong, `glider_wing`: the bending moment at the root of the wing, and its stress, were half of the right value.
+- Wrong, `concrete_beam`: the shear used the second span only; with spans of 6 and 4 m it was 30 % too low.
+- Wrong, values fixed inside a project that did not follow the inputs: the capacity in `tank_level` (15 m3), the lead for
+  the steps in `diy_cnc_router` (5 mm), the centres and inertias of the links in `two_axis_arm`, the moving mass in
+  `conveyor`, the outside temperature and floor area in `heat_pump_house`.
+- `footing`: the moment now has its partial factor; new checks of shear and punching; bending at the face of the column.
+- `diy_cnc_router`: the inertia of the screw, forgotten, is often larger than that of the table; ratio to the motor.
+- `conveyor`: mass of the belt and rollers, tension of the belt, load on the drum.
+- `portal_frame`: compression and bending together in the posts, free to sway.
+- More steps: `timber_floor` (supports, vibration), `concrete_beam` (load on one span only, stirrups, compressed concrete),
+  `two_stage_gearbox` (really two stages, with the intermediate shaft), `retaining_wall` (blocked drains),
+  `hydraulic_press` (buckling of the rod), `well_pump` (drawdown, pressure at the top), `model_rocket` (centre of
+  pressure and stability), `camper_power` (days without sun).
+- `project_guide` shows the formula and the fixed values of every step, and the published example when there is one;
+  `docs/PROJECTS.md` too.
+- Some projects ask new inputs: `project_run` names the missing ones.
+
 ## 0.36.0 - 2026-12-29
 
 - New: **guided projects and chains of calculations**, drawer `projects` in level 1 (D154): 100 projects of ten trades

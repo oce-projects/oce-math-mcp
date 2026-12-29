@@ -1331,7 +1331,7 @@ Operations of `eng_calc`.
 | Operation | Keys of `params` | What it does and keys of `result` |
 |---|---|---|
 | `project_list` | `profession`, `search` | the projects, by profession or by English words in search. Result: `projects`, `count`, `professions` |
-| `project_guide` | `id` | id: the inputs to ask the user, the steps and why, what is not computed. Result: `id`, `title`, `goal`, `inputs`, `steps`, `not_covered` |
+| `project_guide` | `id` | id: the inputs to ask the user, the steps and why, what is not computed. Every step has its `formula` with the `variables`, or its `fixed` values. Result: `id`, `title`, `goal`, `inputs`, `steps`, `not_covered`, and `checked_against` when a published example was compared |
 | `project_run` | `id`, `use_examples`, `values` | id and values {input: value}: runs every step; use_examples yes only for a demonstration. Result: `id`, `title`, `inputs`, `steps`, `count` |
 | `chain_run` | `steps` | steps [{"name": "pipe", "operation": "fluid_pipe", "params": {...}}, {"name": "pump", "operation": "pump_system", "params": {"mode": "power", "H": "$pipe.h_friction", ...}}]; "$name.field" is a result of an earlier step; tool for a step outside eng_calc, such as math_eval with expr and variables. Result: `steps`, `count` |
 

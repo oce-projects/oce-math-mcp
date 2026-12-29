@@ -79,6 +79,10 @@ A project is data, not code: an entry in `src/oce_math_mcp/data/projects.json` (
 - `id`, `title`, `profession` and `goal`; `inputs`, each with the question to ask, its unit and an example.
 - `steps`, each with `name`, `operation`, `params` and `why`. `"$in.name"` is an input, `"$step.field"` a result of an
   earlier step. A step outside `eng_calc` also has `tool`. Python, Lean and project operations cannot be steps.
+- No hidden numbers: a value that depends on an input is computed from it or asked. The values left in a step are shown
+  to the user as `fixed`.
+- `checked_against`: a published worked example (`source` and `url`), with a test in
+  `tests/test_project_references_v0361.py` that runs the project on its inputs and compares every number it prints.
 - `not_covered`: what the project does not compute. Be complete: the reader trusts this list.
 - Then write the page again with `uv run python tools/docs/projects_page.py`: a test compares it with the data.
 

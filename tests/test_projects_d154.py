@@ -129,7 +129,16 @@ def test_every_project_reaches_its_end(key: str) -> None:
     used = json.dumps(x["steps"])
     for i in x["inputs"]:
         assert f"$in.{i['name']}" in used, f"{key}: input {i['name']} is never used"
-    assert set(x) <= {"id", "title", "profession", "goal", "inputs", "steps", "not_covered"}
+    assert set(x) <= {
+        "id",
+        "title",
+        "profession",
+        "goal",
+        "inputs",
+        "steps",
+        "not_covered",
+        "checked_against",
+    }
     assert all(s.get("why") for s in x["steps"]), key
 
 

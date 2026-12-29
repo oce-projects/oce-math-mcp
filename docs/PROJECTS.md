@@ -8,18 +8,23 @@ The projects help and check a design. They do not replace the standards in force
 How to run one: `project_guide` with its `id` gives the inputs to ask, `project_run` with `id` and `values`
 runs the steps. The examples below are only examples: use the values of your own project.
 
-The first part is the list by trade; the second part has the details of every project.
+The first part is the list by trade; the second part has the details of every project: also the
+formulas and the fixed values, such as the class of a steel, that are not asked. If yours are different,
+run the same steps with `chain_run`.
+
+8 projects are compared with a worked example published by others, in the
+steps that it contains; it is named in their details. The others have no such comparison yet.
 
 ## Construction and surveying
 
 | id | Project | Goal |
 |---|---|---|
 | [`facade_scaffold`](#facade_scaffold) | Facade scaffold | Is a post strong enough, and how many anchors are needed? |
-| [`portal_frame`](#portal_frame) | Frame of a shed | Forces, resistance of the posts and drift of a portal frame. |
-| [`footing`](#footing) | Isolated footing | Pressure, resistance of the soil, settlement and steel of a footing. |
-| [`retaining_wall`](#retaining_wall) | Gravity retaining wall | Thrust of the soil and safety of the wall. |
-| [`timber_floor`](#timber_floor) | Timber floor | Bending, shear and deflection of the joists. |
-| [`concrete_beam`](#concrete_beam) | Reinforced concrete beam | Moments, bars and shear of a beam on three supports. |
+| [`portal_frame`](#portal_frame) | Frame of a shed | Forces, resistance of the posts and beam of a portal frame. |
+| [`footing`](#footing) | Isolated footing | Pressure, resistance of the soil, settlement, steel and punching of a square footing. |
+| [`retaining_wall`](#retaining_wall) | Gravity retaining wall | Thrust of the soil and safety of the wall, with the drains working and blocked. |
+| [`timber_floor`](#timber_floor) | Timber floor | Bending, shear, deflection, supports and vibration of the joists. |
+| [`concrete_beam`](#concrete_beam) | Reinforced concrete beam | Moments, bars and stirrups of a beam on three supports, also with the load on one span only. |
 | [`truss_roof`](#truss_roof) | Roof truss | Forces in the bars, buckling and bolts of a small truss. |
 | [`land_survey`](#land_survey) | Survey of a plot | Closing error, area, map position and digging. |
 | [`wall_insulation`](#wall_insulation) | Insulation of a wall | U-value, condensation and saving. |
@@ -30,12 +35,12 @@ The first part is the list by trade; the second part has the details of every pr
 | id | Project | Goal |
 |---|---|---|
 | [`engine_50cc`](#engine_50cc) | Four-stroke 50 cc engine | From bore and stroke to power, pressure, torque, flywheel, valves and bearings. |
-| [`two_stage_gearbox`](#two_stage_gearbox) | Gearbox | Teeth, shaft and bearings of a stage. |
+| [`two_stage_gearbox`](#two_stage_gearbox) | Two-stage gearbox | Two pairs of gears, intermediate shaft and its bearings. |
 | [`pump_shaft`](#pump_shaft) | Shaft of a pump | Bearings, stress, critical speed and key. |
 | [`bushing_joint`](#bushing_joint) | Joint with a bushing | Pressure, wear life and contact of a pin in a bushing. |
 | [`winch`](#winch) | Winch with a brake | Rope, drum, worm gear and brake. |
 | [`pressure_tank`](#pressure_tank) | Pressure vessel | Thickness, weld and energy of a small tank. |
-| [`hydraulic_press`](#hydraulic_press) | 20 tonne press | Cylinder, frame, accumulator and pump. |
+| [`hydraulic_press`](#hydraulic_press) | 20 tonne press | Cylinder, rod, frame and pump. |
 | [`sheet_bracket`](#sheet_bracket) | Bent sheet bracket | Flat length, forces of the press and cost. |
 | [`spring_damper`](#spring_damper) | Spring and damper | Spring, vibration and fatigue. |
 | [`chain_transmission`](#chain_transmission) | Chain drive | Chain, shaft loads and life of the bearings. |
@@ -78,7 +83,7 @@ The first part is the list by trade; the second part has the details of every pr
 | [`heat_pump_house`](#heat_pump_house) | Heat pump for a house | Power, COP of the season and cost against gas. |
 | [`office_cooling`](#office_cooling) | Air conditioning of an office | Heat to remove, air, duct and electricity. |
 | [`water_supply`](#water_supply) | Water supply of a house | Peak flow, pipe and pressure left. |
-| [`well_pump`](#well_pump) | Pump of a well | Head, power, meeting point with the curve of the pump, hammer. |
+| [`well_pump`](#well_pump) | Well pump | Head with the water level while pumping, working point and power. |
 | [`solar_hot_water`](#solar_hot_water) | Solar hot water | Light on the collectors, heat and tank. |
 | [`plate_exchanger`](#plate_exchanger) | Plate heat exchanger | Surface and check with the other method. |
 | [`rainwater`](#rainwater) | Rainwater collection | Gutter pipe, water of a year and tank. |
@@ -96,7 +101,7 @@ The first part is the list by trade; the second part has the details of every pr
 | [`sheet_box`](#sheet_box) | Punched and bent sheet part | Holes, flat length, forces and cost. |
 | [`injection_mold`](#injection_mold) | Injection mould | Clamp, cooling, cavity and cost of a part. |
 | [`printed_bracket`](#printed_bracket) | 3D-printed bracket | Flow, time, bending and cost. |
-| [`diy_cnc_router`](#diy_cnc_router) | Axis of a CNC router | Screw, motor, stiffness, guides and resolution. |
+| [`diy_cnc_router`](#diy_cnc_router) | Home-made CNC router | Screw, motor, guides and stiffness of an axis. |
 | [`welded_frame`](#welded_frame) | Welded frame | Resistance of the weld, heat and preheating. |
 | [`hardened_pin`](#hardened_pin) | Hardened pin | Hardness from carbon, strength and depth of case. |
 
@@ -105,7 +110,7 @@ The first part is the list by trade; the second part has the details of every pr
 | id | Project | Goal |
 |---|---|---|
 | [`two_axis_arm`](#two_axis_arm) | Two-axis robot arm | Position, torques and motor of the shoulder. |
-| [`conveyor`](#conveyor) | Belt conveyor | Pull, motor, belt and bearings. |
+| [`conveyor`](#conveyor) | Belt conveyor | Pull, belt tension, motor and bearings. |
 | [`pneumatic_gripper`](#pneumatic_gripper) | Pneumatic cylinder | Bore, air, time and compressor. |
 | [`oven_control`](#oven_control) | Temperature control of an oven | PID from the step response, sampling and stability. |
 | [`position_axis`](#position_axis) | Position servo | Stability, speed of the answer and profile. |
@@ -127,8 +132,8 @@ The first part is the list by trade; the second part has the details of every pr
 | [`glider_wing`](#glider_wing) | Wing of a glider | Glide, stall, bending of the spar. |
 | [`trailer_axle`](#trailer_axle) | Axle of a trailer | Axle, bearings and braking. |
 | [`motorcycle_suspension`](#motorcycle_suspension) | Motorcycle suspension | Spring, sag, damping and bends. |
-| [`model_rocket`](#model_rocket) | Model rocket | Speed, height, stability in words and parachute. |
-| [`camper_power`](#camper_power) | Power of a camper | Consumption, battery, panels. |
+| [`model_rocket`](#model_rocket) | Model rocket | Height, parachute and stability. |
+| [`camper_power`](#camper_power) | Power of a camper | Energy of a day, battery for the days without sun, and panels. |
 
 ## Computing and AI
 
@@ -180,16 +185,16 @@ Inputs:
 
 Steps:
 
-1. `ledger`, with `beam_calc`: bending of the ledger, tube 48.3 x 3.2 mm
-2. `post`, with `column_resistance`: buckling with imperfections, not the ideal load
-3. `wind`, with `snow_wind_load`: wind on a netted scaffold
-4. `anchors`, with `facade_anchors`: number of anchors
+1. `ledger`, with `beam_calc`: bending of the ledger, tube 48.3 x 3.2 mm. Fixed: `support = "simply_supported", load = "uniform", E = 210000000000.0, I = 1.15857e-07, W = 4.797e-06`
+2. `post`, with `column_resistance`: buckling with imperfections, not the ideal load. Fixed: `A = 0.0004534, I = 1.15857e-07, fy = 235000000.0, curve = "c", gamma_M1 = 1.05`
+3. `wind`, with `snow_wind_load`: wind on a netted scaffold. Fixed: `mode = "wind", cp = 1.3`
+4. `anchors`, with `facade_anchors`: number of anchors. Fixed: `safety = 1.5`
 
 Not computed: eccentric couplers and ledger-post interaction; bracing; assembly plan required by law.
 
 ### `portal_frame`
 
-Frame of a shed. Forces, resistance of the posts and drift of a portal frame.
+Frame of a shed. Forces, resistance of the posts and beam of a portal frame.
 
 Inputs:
 
@@ -201,55 +206,70 @@ Inputs:
 - `area`: area of the profile, m2 (example: `0.00538`)
 - `inertia`: second moment of area, m4 (example: `3.69e-05`)
 - `modulus`: section modulus, m3 (example: `0.000389`)
+- `fy`: yield strength of the steel, Pa (example: `275000000.0`)
 
 Steps:
 
 1. `loads`, with `load_combinations`: design load of the beam
-2. `down`, with `None`: downwards, for the frame
-3. `side`, with `None`: design wind
-4. `frame`, with `frame`: moments and axial forces
-5. `stress`, with `None`: bending stress of the beam in MPa: compare with fy
-6. `post`, with `column_resistance`: buckling of the posts
+2. `down`, with `math_eval`: downwards, for the frame. Formula: `-q`, q = `loads.ultimate_max`
+3. `side`, with `math_eval`: design wind, together with all the snow: on the safe side. Formula: `1.5*w`, w = `wind`
+4. `frame`, with `frame`: moments and axial forces. Fixed: `members = [[1, 2], [2, 3], [3, 4]], supports = [[1, 1, 1, 1], [4, 1, 1, 1]], E = 210000000000.0`
+5. `beam`, with `math_eval`: bending of the beam: share of the strength used. Formula: `M/W/(f/1.05)`, M = `frame.moment_max.1`, W = `modulus`, f = `fy`
+6. `force`, with `math_eval`: axial force of the most loaded post, N. Formula: `max(abs(a),abs(b))`, a = `frame.axial.0.0`, b = `frame.axial.2.0`
+7. `post`, with `column_resistance`: buckling of a post free to sway. Fixed: `K = 2, curve = "b"`
+8. `both`, with `math_eval`: compression and bending together in a post: keep it below 1. Formula: `n+max(a,b)/W/(f/1.05)/(1-min(0.9,N/c))`, n = `post.utilisation`, a = `frame.moment_max.0`, b = `frame.moment_max.2`, W = `modulus`, f = `fy`, N = `force`, c = `post.N_cr`
 
-Not computed: axial force and bending together; lateral-torsional buckling; joints and earthquake.
+Not computed: buckling in the weak direction and lateral-torsional buckling: they need the profile and the restraints; joints and base plates; earthquake.
 
 ### `footing`
 
-Isolated footing. Pressure, resistance of the soil, settlement and steel of a footing.
+Isolated footing. Pressure, resistance of the soil, settlement, steel and punching of a square footing.
 
 Inputs:
 
 - `dead`: permanent vertical load, N (example: `250000`)
 - `live`: variable vertical load, N (example: `100000`)
-- `moment`: moment at the base, N m (example: `30000`)
+- `moment`: characteristic moment at the base, N m (example: `30000`)
 - `side`: side of the square footing, m (example: `1.8`)
+- `column`: side of the square column, m (example: `0.3`)
 - `depth`: depth of the base, m (example: `1.0`)
 - `phi`: friction angle from the geotechnical report, degrees (example: `30`)
 - `gamma`: unit weight of the soil, N/m3 (example: `18000`)
 - `E_oed`: oedometric modulus, Pa (example: `15000000.0`)
 - `d`: effective depth of the concrete, m (example: `0.44`)
+- `f_ck`: strength of the concrete f_ck, Pa (example: `25000000.0`)
 
 Steps:
 
 1. `loads`, with `load_combinations`: design and service loads
-2. `pressure`, with `footing_pressure`: pressure and effective area
-3. `soil`, with `bearing_capacity`: resistance of the soil
-4. `service`, with `footing_pressure`: pressure in service
-5. `settle`, with `soil_settlement`: settlement
-6. `arm`, with `None`: moment at the middle of the footing, on the safe side
-7. `steel`, with `concrete_section`: bars needed
+2. `m_design`, with `math_eval`: design moment, all taken as variable: on the safe side. Formula: `1.5*M`, M = `moment`
+3. `pressure`, with `footing_pressure`: pressure and effective area
+4. `soil`, with `bearing_capacity`: resistance of the soil. Fixed: `c = 0, gamma_R = 2.3`
+5. `service`, with `footing_pressure`: pressure in service
+6. `settle`, with `soil_settlement`: settlement
+7. `arm`, with `math_eval`: moment at the face of the column, N m. Formula: `p*b*((b-a)/2)^2/2`, p = `pressure.max_pressure`, b = `side`, a = `column`
+8. `steel`, with `concrete_section`: bars needed. Fixed: `f_yk = 450000000.0`
+9. `v_min`, with `math_eval`: least shear strength of concrete without stirrups, Pa (EN 1992-1-1, 6.2.2). Formula: `0.035*min(2,1+sqrt(0.2/d))^1.5*sqrt(f/1e6)*1e6`, d = `d`, f = `f_ck`
+10. `one_way`, with `math_eval`: shear across the footing: share of the resistance used. Formula: `p*b*max(0,(b-a)/2-d)/(v*b*d)`, p = `pressure.max_pressure`, b = `side`, a = `column`, d = `d`, v = `v_min`
+11. `punch_force`, with `math_eval`: punching force outside the perimeter at 2d, N. Formula: `p*max(0,b^2-(a^2+8*a*d+4*pi*d^2))`, p = `pressure.max_pressure`, b = `side`, a = `column`, d = `d`
+12. `perimeter`, with `math_eval`: perimeter at 2d from the column, m. Formula: `4*a+4*pi*d`, a = `column`, d = `d`
+13. `punch_far`, with `math_eval`: punching at 2d: share of the resistance used. Formula: `F/(u*d*v)`, F = `punch_force`, u = `perimeter`, d = `d`, v = `v_min`
+14. `punch_near`, with `math_eval`: punching at d, where the concrete resists twice as much: share used. Formula: `p*max(0,b^2-(a^2+4*a*d+pi*d^2))/((4*a+2*pi*d)*d*2*v)`, p = `pressure.max_pressure`, b = `side`, a = `column`, d = `d`, v = `v_min`
 
-Not computed: punching shear; earthquake; weight of the footing if not in the loads.
+Not computed: punching with a large moment: the stress is not even; earthquake; weight of the footing if not in the loads.
+
+Checked against a published example: [Mosley, Bungey and Hulse, Reinforced Concrete Design to Eurocode 2, p. 300, quoted by SkyCiv](https://skyciv.com/docs/skyciv-foundation/isolated-footings/verification-2/en-1992-verification-1/).
 
 ### `retaining_wall`
 
-Gravity retaining wall. Thrust of the soil and safety of the wall.
+Gravity retaining wall. Thrust of the soil and safety of the wall, with the drains working and blocked.
 
 Inputs:
 
 - `height`: height of the soil, m (example: `3`)
 - `phi`: friction angle, degrees (example: `30`)
 - `gamma`: unit weight of the soil, N/m3 (example: `18000`)
+- `gamma_sat`: unit weight of the soil full of water, N/m3 (example: `20000`)
 - `surcharge`: load on the soil behind, Pa (example: `5000`)
 - `wall_weight`: weight of the wall for a metre, N/m (example: `80000`)
 - `wall_arm`: distance of its centre from the toe, m (example: `1.2`)
@@ -259,14 +279,17 @@ Inputs:
 
 Steps:
 
-1. `thrust`, with `earth_pressure`: thrust of the soil
+1. `thrust`, with `earth_pressure`: thrust of the soil, dry
 2. `wall`, with `retaining_wall`: overturning, sliding, pressure
+3. `water`, with `earth_pressure`: thrust with the drains blocked and water up to the top. Fixed: `water_depth = 0`
+4. `slide_wet`, with `math_eval`: safety against sliding with the drains blocked: below 1 the wall moves. Formula: `mu*W/T`, mu = `mu`, W = `wall_weight`, T = `water.total_force`
+5. `turn_wet`, with `math_eval`: safety against overturning with the drains blocked. Formula: `W*x/(T*a)`, W = `wall_weight`, x = `wall_arm`, T = `water.total_force`, a = `water.arm`
 
-Not computed: water behind the wall: drains are taken as working; earthquake; global stability.
+Not computed: water pressure under the base, which makes it worse; earthquake; global stability.
 
 ### `timber_floor`
 
-Timber floor. Bending, shear and deflection of the joists.
+Timber floor. Bending, shear, deflection, supports and vibration of the joists.
 
 Inputs:
 
@@ -276,19 +299,37 @@ Inputs:
 - `live`: live load, N/m2 (example: `2000`)
 - `b`: width of a joist, m (example: `0.12`)
 - `h`: height of a joist, m (example: `0.24`)
+- `bearing`: length of the support of a joist, m (example: `0.08`)
+- `width`: width of the room, across the joists, m (example: `4`)
+- `deck_t`: thickness of the boards, m (example: `0.022`)
+- `deck_E`: elastic modulus of the boards along the room width, Pa (example: `4900000000.0`)
+- `f_mk`: bending strength, Pa (C24: 24e6) (example: `24000000.0`)
+- `E`: mean elastic modulus of the joists, Pa (C24: 11e9) (example: `11000000000.0`)
+- `k_def`: creep factor: 0.6 indoors, 0.8 under a roof (example: `0.6`)
 
 Steps:
 
 1. `area`, with `load_combinations`: loads for a square metre
-2. `design`, with `None`: design load of a joist
-3. `service`, with `None`: service load of a joist
-4. `joist`, with `timber_beam`: C24 timber
+2. `design`, with `math_eval`: design load of a joist, N/m. Formula: `q*s`, q = `area.ultimate_max`, s = `spacing`
+3. `service`, with `math_eval`: service load of a joist, N/m. Formula: `q*s`, q = `area.characteristic`, s = `spacing`
+4. `joist`, with `timber_beam`: bending, shear and deflection. Fixed: `f_vk = 4000000.0, k_mod = 0.8`
+5. `support`, with `math_eval`: crushing at the supports, f_c90 of 2.5 MPa: share used. Formula: `q*L/2/(b*l)/(0.8*2.5e6/1.3)`, q = `design`, L = `span`, b = `b`, l = `bearing`
+6. `stiff`, with `math_eval`: stiffness of a joist, N m2. Formula: `E*b*h^3/12`, E = `E`, b = `b`, h = `h`
+7. `deck`, with `math_eval`: stiffness of the boards for a metre, N m2/m. Formula: `E*t^3/12`, E = `deck_E`, t = `deck_t`
+8. `f1`, with `math_eval`: natural frequency, Hz: below 8 Hz a special study is needed. Formula: `pi/(2*L^2)*sqrt(EI/s/(g/9.81))`, L = `span`, EI = `stiff`, s = `spacing`, g = `dead`
+9. `beta`, with `math_eval`: how much the boards share a load. Formula: `EI/s/D*(s/L)^4`, EI = `stiff`, s = `spacing`, D = `deck`, L = `span`
+10. `w1`, with `math_eval`: deflection under one person (1 kN), mm: 1.5 mm or less is a usual limit. Formula: `(-4.7*min(b,0.3)^2+2.9*min(b,0.3)+0.4+0.2*max(0,b-0.3))*1000*L^3/(48*EI)*1000`, b = `beta`, L = `span`, EI = `stiff`
+11. `modes`, with `math_eval`: modes below 40 Hz. Formula: `(max(0,(40/f)^2-1)*(B/L)^4*EI/s/D)^0.25`, f = `f1`, B = `width`, L = `span`, EI = `stiff`, s = `spacing`, D = `deck`
+12. `v`, with `math_eval`: speed after a blow, m/(N s2). Formula: `4*(0.4+0.6*n)/(g/9.81*B*L+200)`, n = `modes`, g = `dead`, B = `width`, L = `span`
+13. `v_max`, with `math_eval`: largest speed allowed, with 1 % of damping and b = 100. Formula: `100^(f*0.01-1)`, f = `f1`
 
-Not computed: vibration; fire; supports.
+Not computed: fire; partitions and concentrated loads; national limits for vibration.
+
+Checked against a published example: [Swedish Wood, Design of timber structures, volume 3, example 7.2](https://www.svenskttra.se/siteassets/5-publikationer/pdfer/sw-design-of-timber-structures-vol3-2022.pdf).
 
 ### `concrete_beam`
 
-Reinforced concrete beam. Moments, bars and shear of a beam on three supports.
+Reinforced concrete beam. Moments, bars and stirrups of a beam on three supports, also with the load on one span only.
 
 Inputs:
 
@@ -299,16 +340,27 @@ Inputs:
 - `b`: width, m (example: `0.3`)
 - `h`: height, m (example: `0.5`)
 - `d`: effective depth, m (example: `0.45`)
+- `f_ck`: strength of the concrete f_ck, Pa (example: `25000000.0`)
+- `f_yk`: strength of the steel f_yk, Pa (example: `450000000.0`)
 
 Steps:
 
-1. `loads`, with `load_combinations`: design load
-2. `beam`, with `continuous_beam`: moments
-3. `shear`, with `None`: shear near the middle support
-4. `bars`, with `concrete_section`: steel needed
-5. `check`, with `concrete_section`: is concrete alone enough for the shear?
+1. `loads`, with `load_combinations`: largest and smallest design load
+2. `both`, with `continuous_beam`: load on both spans. Fixed: `EI = 10000000.0, left = "pinned", right = "pinned"`
+3. `first`, with `continuous_beam`: load on the first span only. Fixed: `EI = 10000000.0, left = "pinned", right = "pinned"`
+4. `second`, with `continuous_beam`: load on the second span only. Fixed: `EI = 10000000.0, left = "pinned", right = "pinned"`
+5. `top`, with `math_eval`: largest moment over the middle support: bars at the top. Formula: `abs(M)`, M = `both.M_supports.1`
+6. `bottom`, with `math_eval`: largest moment in the spans: bars at the bottom. Formula: `max(a,b)`, a = `first.M_span_max.0`, b = `second.M_span_max.1`
+7. `shear`, with `math_eval`: largest shear, beside the middle support, N. Formula: `max(q*a-r,q*b-s)`, q = `loads.ultimate_max`, a = `span_1`, b = `span_2`, r = `both.reactions.0`, s = `both.reactions.2`
+8. `bars_top`, with `concrete_section`: steel at the top
+9. `bars_bottom`, with `concrete_section`: steel at the bottom
+10. `check`, with `concrete_section`: is concrete alone enough for the shear?
+11. `stirrups`, with `math_eval`: area of the stirrups for a metre of beam, mm2/m, counting all the legs. Formula: `max(V/(0.9*d*2.5*f/1.15),0.08*sqrt(c/1e6)*1e6/f*b)*1e6`, V = `shear`, d = `d`, f = `f_yk`, c = `f_ck`, b = `b`
+12. `strut`, with `math_eval`: compressed concrete: share used; above 1 the beam is too small. Formula: `V/(b*0.9*d)/(0.6*(1-c/250e6)*c/1.5/2.9)`, V = `shear`, b = `b`, d = `d`, c = `f_ck`
 
-Not computed: load on one span only; stirrups; cracks and deflection.
+Not computed: cracks and deflection; anchorage and spacing of the bars; national reduction of the strength of concrete (0.85).
+
+Checked against a published example: [The Concrete Centre, shear to Eurocode 2 (stirrups and strut limit)](https://www.concretecentre.com/Codes/Eurocode-2/Shear.aspx).
 
 ### `truss_roof`
 
@@ -324,12 +376,12 @@ Inputs:
 
 Steps:
 
-1. `mid`, with `None`: position of the ridge
-2. `down`, with `None`: downwards
-3. `truss`, with `truss`: axial forces
-4. `rafter`, with `column_resistance`: buckling of the rafter
-5. `force`, with `None`: force to carry in the joint
-6. `bolt`, with `bolt_joint`: one bolt in shear
+1. `mid`, with `math_eval`: position of the ridge. Formula: `L/2`, L = `span`
+2. `down`, with `math_eval`: downwards. Formula: `-F`, F = `load`
+3. `truss`, with `truss`: axial forces. Fixed: `members = [[1, 2], [2, 3], [1, 3]], supports = [[1, 1, 1], [2, 0, 1]], E = 210000000000.0`
+4. `rafter`, with `column_resistance`: buckling of the rafter. Fixed: `fy = 235000000.0, curve = "c"`
+5. `force`, with `math_eval`: force to carry in the joint. Formula: `abs(F)`, F = `truss.forces.1`
+6. `bolt`, with `bolt_joint`: one bolt in shear. Fixed: `size = "M12", grade = "8.8"`
 
 Not computed: wind uplift; secondary bending in the joints; purlins.
 
@@ -350,7 +402,7 @@ Steps:
 
 1. `plot`, with `traverse`: error and area
 2. `map`, with `map_projection`: UTM coordinates
-3. `dig`, with `earthwork`: cut and fill
+3. `dig`, with `earthwork`: cut and fill. Fixed: `truck_volume = 15`
 
 Not computed: datum of the land registry.
 
@@ -367,10 +419,10 @@ Inputs:
 
 Steps:
 
-1. `before`, with `u_value`: wall as it is
-2. `after`, with `u_value`: insulated wall
-3. `damp`, with `glaser_condensation`: water inside the wall
-4. `saving`, with `None`: money saved in a year
+1. `before`, with `u_value`: wall as it is. Fixed: `layers = [[0.015, 0.7], [0.25, 0.3], [0.015, 0.9]], inside = 20, outside = -5`
+2. `after`, with `u_value`: insulated wall. Fixed: `inside = 20, outside = -5`
+3. `damp`, with `glaser_condensation`: water inside the wall. Fixed: `inside = 20, outside = 0, inside_rh = 0.6, outside_rh = 0.8`
+4. `saving`, with `math_eval`: money saved in a year. Formula: `(a-b)*A*d*24/1000*p`, a = `before.u`, b = `after.u`, A = `area`, d = `days`, p = `price`
 
 Not computed: thermal bridges; summer behaviour.
 
@@ -410,46 +462,59 @@ Inputs:
 
 Steps:
 
-1. `mixture`, with `fuel_mixture`: air for the petrol
-2. `power`, with `engine_power`: power, torque, consumption
-3. `gas`, with `cylinder_pressure`: pressure degree by degree
+1. `mixture`, with `fuel_mixture`: air for the petrol. Fixed: `C = 8, H = 15, lambda = 0.95`
+2. `power`, with `engine_power`: power, torque, consumption. Fixed: `volumetric_efficiency = 0.8, brake_efficiency = 0.24`
+3. `gas`, with `cylinder_pressure`: pressure degree by degree. Fixed: `p_intake = 80000.0, points = 120`
 4. `crank`, with `crank_torque`: torque, rod force and flywheel
-5. `shake`, with `engine_balance`: vibration
-6. `valve`, with `valve_train`: passage of the mixture
-7. `exhaust`, with `pipe_tuning`: length of the pipe
-8. `liner`, with `pressure_vessel`: stress of the cylinder
-9. `half`, with `None`: mean load on one of two main bearings, about half of the peak
-10. `bearing`, with `bearing_life`: life of the main bearings
+5. `shake`, with `engine_balance`: vibration. Fixed: `balance_share = 0.5`
+6. `valve`, with `valve_train`: passage of the mixture. Fixed: `open_btdc = 10, close_abdc = 40, exhaust_close_atdc = 10`
+7. `exhaust`, with `pipe_tuning`: length of the pipe. Fixed: `kind = "exhaust", exhaust_open_deg = 50`
+8. `liner`, with `pressure_vessel`: stress of the cylinder. Fixed: `shape = "cylinder", ends = "open", t = 0.004`
+9. `half`, with `math_eval`: mean load on one of two main bearings, about half of the peak. Formula: `F/2*0.5`, F = `crank.max_rod_force`
+10. `bearing`, with `bearing_life`: life of the main bearings. Fixed: `type = "ball"`
 
 Not computed: piston rings and lubrication; carburettor or injection map; knock; thermal deformation of the head; emissions.
 
 ### `two_stage_gearbox`
 
-Gearbox. Teeth, shaft and bearings of a stage.
+Two-stage gearbox. Two pairs of gears, intermediate shaft and its bearings.
 
 Inputs:
 
 - `power`: power, W (example: `1500`)
-- `n1`: input speed (example: `[1400, "rpm"]`)
-- `module`: module, m (example: `0.002`)
-- `z1`: teeth of the pinion (example: `18`)
-- `z2`: teeth of the wheel (example: `54`)
-- `face`: face width, m (example: `0.02`)
-- `shaft`: diameter of the output shaft, m (example: `0.025`)
-- `C`: dynamic rating of the bearings, N (example: `14000`)
+- `n1`: speed of the input, rad/s or [value, "rpm"] (example: `[1400, "rpm"]`)
+- `m1`: module of the first pair, m (example: `0.002`)
+- `z1`: teeth of the first pinion (example: `18`)
+- `z2`: teeth of the first wheel (example: `54`)
+- `b1`: face width of the first pair, m (example: `0.02`)
+- `m2`: module of the second pair, m (example: `0.0025`)
+- `z3`: teeth of the second pinion (example: `18`)
+- `z4`: teeth of the second wheel (example: `54`)
+- `b2`: face width of the second pair, m (example: `0.03`)
+- `x1`: distance of the first wheel from the left bearing, m (example: `0.03`)
+- `x2`: distance of the second pinion from the left bearing, m (example: `0.08`)
+- `L`: distance between the bearings, m (example: `0.11`)
+- `shaft`: diameter of the intermediate shaft, m (example: `0.025`)
+- `C`: dynamic rating of its bearings, N (example: `14000`)
+- `key`: key: width, height, length, m (example: `[0.008, 0.007, 0.03]`)
 
 Steps:
 
-1. `teeth`, with `gear_spur`: forces and bending
-2. `pitting`, with `gear_contact`: wear of the teeth
-3. `fy`, with `None`: tangential force on the shaft
-4. `supports`, with `shaft_reactions`: loads on the bearings
-5. `shaft`, with `shaft_torsion_bending`: stress of the shaft
-6. `speed`, with `None`: output speed in rad/s
-7. `life`, with `bearing_life`: life of the bearings
-8. `key`, with `key_joint`: key of the wheel
+1. `first`, with `gear_spur`: first pair. Fixed: `Y = 0.3`
+2. `n2`, with `math_eval`: speed of the intermediate shaft, rad/s. Formula: `n*pi/30`, n = `first.n2_rpm`
+3. `second`, with `gear_spur`: second pair, with more torque. Fixed: `Y = 0.3`
+4. `wear_1`, with `gear_contact`: wear of the first pair. Fixed: `load_factor = 1.5, sigma_allow = 1100000000.0`
+5. `wear_2`, with `gear_contact`: wear of the second pair, usually the hardest. Fixed: `load_factor = 1.5, sigma_allow = 1100000000.0`
+6. `back`, with `math_eval`: the two tangential forces are opposite on the intermediate shaft. Formula: `-F`, F = `first.Ft`
+7. `supports`, with `shaft_reactions`: loads on the bearings, input and output shaft in line. Fixed: `support_a = 0`
+8. `shaft`, with `shaft_torsion_bending`: stress of the intermediate shaft. Fixed: `sigma_allow = 120000000.0`
+9. `worst`, with `math_eval`: load on the most loaded bearing, N. Formula: `max(a,b)`, a = `supports.reaction_a`, b = `supports.reaction_b`
+10. `life`, with `bearing_life`: life of that bearing. Fixed: `type = "ball"`
+11. `key`, with `key_joint`: key of a gear. Fixed: `p_allow = 100000000.0`
 
-Not computed: second stage: run it again with its numbers; heating of the oil; tooth corrections.
+Not computed: fatigue and deflection of the shaft at the shoulders and keyways; input and output shaft: only their gears are here; heating of the oil; tooth corrections.
+
+Checked against a published example: [Shigley's Mechanical Engineering Design, chapter 18, power transmission case study](https://highered.mheducation.com/sites/dl/free/0073398209/1036702/Chapter18.pdf).
 
 ### `pump_shaft`
 
@@ -468,14 +533,14 @@ Inputs:
 
 Steps:
 
-1. `x`, with `None`: position of the impeller
-2. `f`, with `None`: downwards
-3. `supports`, with `shaft_reactions`: loads on the bearings
-4. `stress`, with `shaft_torsion_bending`: stress
-5. `mid`, with `None`: equivalent position of the mass
+1. `x`, with `math_eval`: position of the impeller. Formula: `a+b`, a = `span`, b = `overhang`
+2. `f`, with `math_eval`: downwards. Formula: `-F`, F = `force`
+3. `supports`, with `shaft_reactions`: loads on the bearings. Fixed: `support_a = 0`
+4. `stress`, with `shaft_torsion_bending`: stress. Fixed: `sigma_allow = 80000000.0`
+5. `mid`, with `math_eval`: equivalent position of the mass. Formula: `L/2`, L = `span`
 6. `whirl`, with `critical_speed`: critical speed
-7. `life`, with `bearing_life`: life of the loaded bearing
-8. `key`, with `key_joint`: key
+7. `life`, with `bearing_life`: life of the loaded bearing. Fixed: `type = "ball"`
+8. `key`, with `key_joint`: key. Fixed: `b = 0.008, h = 0.007, l = 0.04, p_allow = 100000000.0`
 
 Not computed: overhung mass: the critical speed is approximate; seals.
 
@@ -496,11 +561,11 @@ Inputs:
 
 Steps:
 
-1. `bush`, with `bushing_wear`: pressure, speed and hours
-2. `half`, with `None`: load on one side of the pin
-3. `arm`, with `None`: bending of the pin
-4. `pin`, with `shaft_torsion_bending`: stress of the pin
-5. `shear`, with `None`: shear stress of the pin in MPa
+1. `bush`, with `bushing_wear`: pressure, speed and hours. Fixed: `mu = 0.12`
+2. `half`, with `math_eval`: load on one side of the pin. Formula: `F/2`, F = `load`
+3. `arm`, with `math_eval`: bending of the pin. Formula: `F*L/8`, F = `load`, L = `L`
+4. `pin`, with `shaft_torsion_bending`: stress of the pin. Fixed: `T = 0.001, sigma_allow = 150000000.0`
+5. `shear`, with `math_eval`: shear stress of the pin in MPa. Formula: `4*F/(3*pi*d^2/4)/1e6`, F = `half`, d = `d`
 
 Not computed: dirt, heat and edge loading.
 
@@ -519,13 +584,13 @@ Inputs:
 
 Steps:
 
-1. `rope`, with `rope_drum`: pull and torque
-2. `n`, with `None`: speed of the worm
-3. `worm`, with `worm_gear`: efficiency and self-locking
-4. `t`, with `None`: torque on the motor
-5. `motor`, with `None`: power of the motor in W
-6. `hold`, with `None`: braking torque with a safety of 2
-7. `brake`, with `brake_clutch`: force of the brake
+1. `rope`, with `rope_drum`: pull and torque. Fixed: `parts = 2`
+2. `n`, with `math_eval`: speed of the worm. Formula: `n*z`, n = `rope.drum_rpm`, z = `z2`
+3. `worm`, with `worm_gear`: efficiency and self-locking. Fixed: `m = 0.006, z1 = 1, d1 = 0.05, mu = 0.06, T1 = 1`
+4. `t`, with `math_eval`: torque on the motor. Formula: `T/(z*e)`, T = `rope.drum_torque`, z = `z2`, e = `worm.efficiency`
+5. `motor`, with `math_eval`: power of the motor in W. Formula: `T*n*pi/30`, T = `t`, n = `n`
+6. `hold`, with `math_eval`: braking torque with a safety of 2. Formula: `2*T/z`, T = `rope.drum_torque`, z = `z2`
+7. `brake`, with `brake_clutch`: force of the brake. Fixed: `kind = "disc", mu = 0.35, r_o = 0.06, r_i = 0.04`
 
 Not computed: lifting rules and tests required by law; dynamic loads; end stops.
 
@@ -543,40 +608,45 @@ Inputs:
 
 Steps:
 
-1. `shell`, with `pressure_vessel`: stress of the shell
-2. `pull`, with `None`: axial force for a metre of the circular weld
-3. `weld`, with `weld_fillet`: circular weld
-4. `energy`, with `None`: p V in kJ, for the class of the vessel
+1. `shell`, with `pressure_vessel`: stress of the shell. Fixed: `shape = "cylinder", ends = "closed"`
+2. `pull`, with `math_eval`: axial force for a metre of the circular weld. Formula: `p*d/4`, p = `p`, d = `d`
+3. `weld`, with `weld_fillet`: circular weld. Fixed: `a = 0.004, steel = "S235", L = 1`
+4. `energy`, with `math_eval`: p V in kJ, for the class of the vessel. Formula: `p*V/1000`, p = `p`, V = `volume`
 
 Not computed: dished ends, nozzles and flanges; fatigue; certification: a pressure vessel follows the law (PED).
 
 ### `hydraulic_press`
 
-20 tonne press. Cylinder, frame, accumulator and pump.
+20 tonne press. Cylinder, rod, frame and pump.
 
 Inputs:
 
 - `force`: force, N (example: `196000`)
-- `p`: working pressure, Pa (example: `25000000.0`)
+- `p`: pressure, Pa (example: `25000000.0`)
 - `stroke`: stroke, m (example: `0.15`)
 - `time`: time of the stroke, s (example: `10`)
-- `width`: inner width of the frame, m (example: `0.8`)
-- `height`: height, m (example: `1.2`)
-- `inertia`: second moment of area of the beams, m4 (example: `2e-05`)
-- `modulus`: section modulus, m3 (example: `0.0002`)
+- `rod`: diameter of the rod, m (example: `0.056`)
+- `wall`: thickness of the cylinder, m (example: `0.015`)
+- `width`: width of the frame, m (example: `0.8`)
+- `height`: height of the frame, m (example: `1.2`)
+- `inertia`: second moment of area of the frame, m4 (example: `2e-05`)
+- `modulus`: section modulus of the frame, m3 (example: `0.0002`)
 
 Steps:
 
-1. `bore`, with `None`: bore of the cylinder in m
-2. `flow`, with `None`: flow of oil in m3/s
-3. `cyl`, with `pump_system`: force and speed
-4. `wall`, with `pressure_vessel`: wall of the cylinder
-5. `motor`, with `None`: power of the pump in W
-6. `mid`, with `None`: where the cylinder pushes
-7. `frame`, with `frame`: moments of the frame
-8. `stress`, with `None`: bending stress in MPa: compare with the steel
+1. `bore`, with `math_eval`: bore of the cylinder in m. Formula: `sqrt(4*F/(pi*p))`, F = `force`, p = `p`
+2. `flow`, with `math_eval`: flow of oil in m3/s. Formula: `F/p*s/t`, F = `force`, p = `p`, s = `stroke`, t = `time`
+3. `cyl`, with `pump_system`: force and speed. Fixed: `mode = "cylinder"`
+4. `wall`, with `pressure_vessel`: wall of the cylinder. Fixed: `shape = "cylinder", ends = "open", Sy = 355000000.0`
+5. `section`, with `math_eval`: area of the rod, m2. Formula: `pi*d^2/4`, d = `rod`
+6. `i_rod`, with `math_eval`: second moment of area of the rod, m4. Formula: `pi*d^4/64`, d = `rod`
+7. `rod`, with `column_resistance`: buckling of the rod all out, with its end free to move. Fixed: `K = 2, fy = 355000000.0, curve = "c"`
+8. `motor`, with `math_eval`: power of the pump in W. Formula: `p*Q/0.85`, p = `p`, Q = `flow`
+9. `mid`, with `math_eval`: where the cylinder pushes. Formula: `L/2`, L = `width`
+10. `frame`, with `frame`: moments of the frame. Fixed: `members = [[1, 2], [2, 3], [3, 4], [4, 5]], supports = [[1, 1, 1, 1], [5, 1, 1, 1]], E = 210000000000.0, A = 0.004`
+11. `stress`, with `math_eval`: bending stress in MPa: compare with the steel. Formula: `M/W/1e6`, M = `frame.moment_max.1`, W = `modulus`
 
-Not computed: guards and two-hand control required by law; fatigue of the welds; buckling of the rod.
+Not computed: guards and two-hand control required by law; fatigue of the welds; side loads on the rod.
 
 ### `sheet_bracket`
 
@@ -596,11 +666,11 @@ Inputs:
 
 Steps:
 
-1. `bend`, with `sheet_bend`: flat length, force, springback
-2. `edge`, with `None`: perimeter to cut
+1. `bend`, with `sheet_bend`: flat length, force, springback. Fixed: `angle_deg = 90`
+2. `edge`, with `math_eval`: perimeter to cut. Formula: `2*(a+b)`, a = `bend.flat_length`, b = `width`
 3. `cut`, with `sheet_blanking`: cutting force
-4. `mass`, with `None`: mass of the blank
-5. `cost`, with `part_cost`: cost of a part
+4. `mass`, with `math_eval`: mass of the blank. Formula: `a*b*t*7850`, a = `bend.flat_length`, b = `width`, t = `t`
+5. `cost`, with `part_cost`: cost of a part. Fixed: `cycle_time = 90, setup_time = [45, "min"], scrap_rate = 0.03`
 
 Not computed: strength of the bracket under its load.
 
@@ -619,10 +689,10 @@ Inputs:
 
 Steps:
 
-1. `spring`, with `spring_helical`: stiffness and stress
+1. `spring`, with `spring_helical`: stiffness and stress. Fixed: `G = 79000000000.0`
 2. `move`, with `vibration_1dof`: frequency and damping
-3. `alt`, with `None`: alternating stress with half of the load moving
-4. `fatigue`, with `fatigue_life`: fatigue in shear
+3. `alt`, with `math_eval`: alternating stress with half of the load moving. Formula: `t*0.5`, t = `spring.tau_wahl`
+4. `fatigue`, with `fatigue_life`: fatigue in shear. Fixed: `mode = "mean_stress", Se = 310000000.0, Sut = 1000000000.0, Sy = 700000000.0`
 
 Not computed: buckling of the spring; coil clash.
 
@@ -643,12 +713,12 @@ Inputs:
 
 Steps:
 
-1. `chain`, with `chain_drive`: links, pull, safety
-2. `pull`, with `None`: pull on the shaft
-3. `supports`, with `shaft_reactions`: overhung sprocket
-4. `life`, with `bearing_life`: life
-5. `arm`, with `None`: torque of the shaft, N m
-6. `key`, with `key_joint`: key
+1. `chain`, with `chain_drive`: links, pull, safety. Fixed: `service_factor = 1.3`
+2. `pull`, with `math_eval`: pull on the shaft. Formula: `-F`, F = `chain.pull`
+3. `supports`, with `shaft_reactions`: overhung sprocket. Fixed: `support_a = 0, support_b = 0.1`
+4. `life`, with `bearing_life`: life. Fixed: `type = "ball"`
+5. `arm`, with `math_eval`: torque of the shaft, N m. Formula: `P*d/(2*v)`, P = `power`, d = `chain.d1`, v = `chain.speed`
+6. `key`, with `key_joint`: key. Fixed: `d = 0.02, b = 0.006, h = 0.006, l = 0.025, p_allow = 100000000.0`
 
 Not computed: lubrication and wear of the chain.
 
@@ -669,14 +739,14 @@ Inputs:
 
 Steps:
 
-1. `buck`, with `switching_converter`: inductor and capacitor
-2. `high`, with `mosfet_losses`: high-side transistor
-3. `rest`, with `None`: time of the low side
+1. `buck`, with `switching_converter`: inductor and capacitor. Fixed: `type = "buck"`
+2. `high`, with `mosfet_losses`: high-side transistor. Fixed: `t_rise = 1e-08, t_fall = 1e-08, Q_g = 1e-08, V_gate = 5`
+3. `rest`, with `math_eval`: time of the low side. Formula: `1-D`, D = `buck.duty`
 4. `low`, with `mosfet_losses`: low-side transistor
-5. `eff`, with `None`: efficiency without the losses of the inductor
-6. `track`, with `pcb_track`: width of the power tracks
-7. `uh`, with `None`: inductor in uH
-8. `value`, with `preferred_value`: inductor to buy
+5. `eff`, with `math_eval`: efficiency without the losses of the inductor. Formula: `V*I/(V*I+a+b)`, V = `V_out`, I = `I_out`, a = `high.total`, b = `low.total`
+6. `track`, with `pcb_track`: width of the power tracks. Fixed: `dT = 10`
+7. `uh`, with `math_eval`: inductor in uH. Formula: `L*1e6`, L = `buck.inductance`
+8. `value`, with `preferred_value`: inductor to buy. Fixed: `series = "E12"`
 
 Not computed: loop compensation; losses of the inductor; layout and interference.
 
@@ -697,11 +767,11 @@ Inputs:
 Steps:
 
 1. `use`, with `duty_cycle`: mean current and hours
-2. `i2c`, with `digital_line`: limits of the pull-ups
-3. `mean`, with `None`: value in the middle
-4. `pull`, with `preferred_value`: resistor to buy
-5. `quartz`, with `digital_line`: capacitors of the crystal
-6. `track`, with `pcb_track`: supply track
+2. `i2c`, with `digital_line`: limits of the pull-ups. Fixed: `mode = "i2c_pullup", rise_time = 3e-07`
+3. `mean`, with `math_eval`: value in the middle. Formula: `sqrt(a*b)`, a = `i2c.r_min`, b = `i2c.r_max`
+4. `pull`, with `preferred_value`: resistor to buy. Fixed: `series = "E12"`
+5. `quartz`, with `digital_line`: capacitors of the crystal. Fixed: `mode = "crystal", stray_capacitance = 4e-12`
+6. `track`, with `pcb_track`: supply track. Fixed: `dT = 5`
 
 Not computed: self-discharge and cold of the battery; firmware.
 
@@ -721,10 +791,10 @@ Inputs:
 
 Steps:
 
-1. `rf`, with `None`: feedback resistor
-2. `stage`, with `electronics`: output voltage
-3. `bass`, with `rlc_filter`: lowest frequency
-4. `noise`, with `amplifier_noise`: signal to noise
+1. `rf`, with `math_eval`: feedback resistor. Formula: `(g-1)*r`, g = `gain`, r = `R1`
+2. `stage`, with `electronics`: output voltage. Fixed: `mode = "opamp", config = "non_inverting"`
+3. `bass`, with `rlc_filter`: lowest frequency. Fixed: `type = "rc_highpass"`
+4. `noise`, with `amplifier_noise`: signal to noise. Fixed: `i_n = 0.5, bandwidth = 20000`
 
 Not computed: distortion; supply hum.
 
@@ -740,10 +810,10 @@ Inputs:
 Steps:
 
 1. `filter`, with `active_filter`: exact values
-2. `ra`, with `preferred_value`: first resistor to buy
-3. `rb`, with `preferred_value`: second resistor
-4. `ca`, with `preferred_value`: capacitor of the feedback
-5. `check`, with `circuit_solve`: real gain at the cutoff: 0.707 is the goal
+2. `ra`, with `preferred_value`: first resistor to buy. Fixed: `series = "E24"`
+3. `rb`, with `preferred_value`: second resistor. Fixed: `series = "E24"`
+4. `ca`, with `preferred_value`: capacitor of the feedback. Fixed: `series = "E24"`
+5. `check`, with `circuit_solve`: real gain at the cutoff: 0.707 is the goal. Fixed: `outputs = ["out"]`
 
 Not computed: tolerance of the parts; bandwidth of the amplifier.
 
@@ -762,10 +832,10 @@ Inputs:
 
 Steps:
 
-1. `motor`, with `electric_machine`: speed, current, stall
-2. `fet`, with `mosfet_losses`: losses in steady running
+1. `motor`, with `electric_machine`: speed, current, stall. Fixed: `mode = "dc_motor"`
+2. `fet`, with `mosfet_losses`: losses in steady running. Fixed: `t_rise = 5e-08, t_fall = 5e-08, R_th = 50, ambient = 40`
 3. `start`, with `mosfet_losses`: power in the transistor at the start
-4. `track`, with `pcb_track`: tracks of the motor
+4. `track`, with `pcb_track`: tracks of the motor. Fixed: `dT = 20, length = 0.05`
 
 Not computed: energy returned when braking; limit of the current; protection from short circuit.
 
@@ -785,9 +855,9 @@ Inputs:
 
 Steps:
 
-1. `antenna`, with `antenna`: length and matching
-2. `line`, with `track_impedance`: width of a 50 ohm line
-3. `link`, with `link_budget`: margin and range in open air
+1. `antenna`, with `antenna`: length and matching. Fixed: `X = 0`
+2. `line`, with `track_impedance`: width of a 50 ohm line. Fixed: `Z0 = 50, thickness = 3.5e-05`
+3. `link`, with `link_budget`: margin and range in open air. Fixed: `tx_gain_dbi = 0, rx_gain_dbi = 0, losses_db = 3`
 
 Not computed: walls and hills; legal limits of power and time on air.
 
@@ -806,10 +876,10 @@ Inputs:
 
 Steps:
 
-1. `ntc`, with `electronics`: resistance at that temperature
-2. `adc`, with `None`: counts
-3. `error`, with `uncertainty_budget`: uncertainty from the parts
-4. `noise`, with `amplifier_noise`: thermal noise, usually negligible
+1. `ntc`, with `electronics`: resistance at that temperature. Fixed: `mode = "thermistor", model = "beta", T0 = [25, "C"]`
+2. `adc`, with `math_eval`: counts. Formula: `V*r/(r+u)/V*2^n`, V = `V`, r = `ntc.R`, u = `R_up`, n = `bits`
+3. `error`, with `uncertainty_budget`: uncertainty from the parts. Fixed: `expression = "r/(r+u)"`
+4. `noise`, with `amplifier_noise`: thermal noise, usually negligible. Fixed: `R_source = 5000, bandwidth = 100`
 
 Not computed: self-heating of the sensor; position of the sensor.
 
@@ -828,9 +898,9 @@ Inputs:
 
 Steps:
 
-1. `led`, with `electronics`: exact resistor
-2. `buy`, with `preferred_value`: resistor to buy
-3. `timer`, with `electronics`: frequency and duty
+1. `led`, with `electronics`: exact resistor. Fixed: `mode = "led_resistor"`
+2. `buy`, with `preferred_value`: resistor to buy. Fixed: `series = "E12"`
+3. `timer`, with `electronics`: frequency and duty. Fixed: `mode = "timer_555", circuit = "astable"`
 
 Not computed: nothing noted.
 
@@ -850,8 +920,8 @@ Inputs:
 Steps:
 
 1. `bridge`, with `strain_bridge`: signal and counts
-2. `noise`, with `amplifier_noise`: noise at the input
-3. `grams`, with `None`: noise peak to peak in grams: the real resolution
+2. `noise`, with `amplifier_noise`: noise at the input. Fixed: `R_source = 1000, bandwidth = 10`
+3. `grams`, with `math_eval`: noise peak to peak in grams: the real resolution. Formula: `6.6*n/v*m*1000`, n = `noise.input_noise`, v = `bridge.output`, m = `capacity`
 
 Not computed: creep and temperature of the cell; legal metrology for trade.
 
@@ -872,10 +942,10 @@ Inputs:
 Steps:
 
 1. `pack`, with `battery_pack`: voltage, energy, current
-2. `buck`, with `switching_converter`: inductor and capacitor
-3. `p`, with `None`: charging power
-4. `time`, with `charging`: time and energy from the mains
-5. `track`, with `pcb_track`: tracks
+2. `buck`, with `switching_converter`: inductor and capacitor. Fixed: `type = "buck", f = 300000, ripple_voltage = 0.05`
+3. `p`, with `math_eval`: charging power. Formula: `V*I`, V = `pack.pack_voltage`, I = `pack.current`
+4. `time`, with `charging`: time and energy from the mains. Fixed: `efficiency = 0.9, soc_start = 0.1, soc_end = 1`
+5. `track`, with `pcb_track`: tracks. Fixed: `dT = 10`
 
 Not computed: balancing and protection of the cells: mandatory; constant-voltage phase: the end is slower.
 
@@ -894,10 +964,10 @@ Inputs:
 
 Steps:
 
-1. `load`, with `demand_current`: current
+1. `load`, with `demand_current`: current. Fixed: `phases = 1`
 2. `cable`, with `overload_protection`: cable and breaker
-3. `drop`, with `voltage_drop`: voltage drop
-4. `fault`, with `disconnection_tn`: does the breaker open in time?
+3. `drop`, with `voltage_drop`: voltage drop. Fixed: `system = "single_phase", voltage = 230, material = "copper", cos_phi = 1`
+4. `fault`, with `disconnection_tn`: does the breaker open in time?. Fixed: `voltage = 230, curve = "C", material = "copper"`
 
 Not computed: the ampacity table is in the standard; the residual-current device.
 
@@ -915,9 +985,9 @@ Inputs:
 
 Steps:
 
-1. `rods`, with `earth_electrode`: resistance
-2. `dry`, with `None`: in a dry season, twice the value
-3. `touch`, with `None`: touch voltage in the dry season
+1. `rods`, with `earth_electrode`: resistance. Fixed: `electrode = "rod", diameter = 0.02`
+2. `dry`, with `math_eval`: in a dry season, twice the value. Formula: `r*2`, r = `rods.resistance`
+3. `touch`, with `math_eval`: touch voltage in the dry season. Formula: `r*i`, r = `dry`, i = `rcd`
 
 Not computed: measure it: the number is only a forecast.
 
@@ -935,10 +1005,10 @@ Inputs:
 
 Steps:
 
-1. `demand`, with `demand_current`: current and breaker
-2. `drop`, with `voltage_drop`: voltage drop
-3. `short`, with `short_circuit`: breaking capacity
-4. `rephase`, with `power_factor_correction`: capacitors
+1. `demand`, with `demand_current`: current and breaker. Fixed: `growth = 0.2`
+2. `drop`, with `voltage_drop`: voltage drop. Fixed: `system = "three_phase", voltage = 400, material = "copper"`
+3. `short`, with `short_circuit`: breaking capacity. Fixed: `voltage = 400, transformer_uk = 4`
+4. `rephase`, with `power_factor_correction`: capacitors. Fixed: `target_cos_phi = 0.95, voltage = 400, frequency = 50, connection = "delta"`
 
 Not computed: ampacity from the table; selectivity; certification of the panel.
 
@@ -956,10 +1026,10 @@ Inputs:
 
 Steps:
 
-1. `caps`, with `power_factor_correction`: size
-2. `before`, with `None`: current before
-3. `loss`, with `cable_losses`: losses of the cable before
-4. `saved`, with `None`: losses avoided, W
+1. `caps`, with `power_factor_correction`: size. Fixed: `voltage = 400, frequency = 50, connection = "delta"`
+2. `before`, with `math_eval`: current before. Formula: `P/(sqrt(3)*400*c)`, P = `power`, c = `cos_phi`
+3. `loss`, with `cable_losses`: losses of the cable before. Fixed: `hours = 2000, price = 0.25`
+4. `saved`, with `math_eval`: losses avoided, W. Formula: `p*(1-k)`, p = `loss.power_loss`, k = `caps.loss_ratio`
 
 Not computed: harmonics and resonance.
 
@@ -981,13 +1051,13 @@ Inputs:
 
 Steps:
 
-1. `string`, with `pv_string`: modules in series
-2. `sun`, with `solar_tilted`: light on the panels
-3. `day`, with `None`: energy of a day, kWh
-4. `h1`, with `None`: morning and evening hours
-5. `h2`, with `None`: middle hours
-6. `h3`, with `None`: hours of noon
-7. `house`, with `energy_balance`: grid and self-sufficiency
+1. `string`, with `pv_string`: modules in series. Fixed: `V_max = 1000, V_mppt_min = 200, V_mppt_max = 800`
+2. `sun`, with `solar_tilted`: light on the panels. Fixed: `day_of_year = 105`
+3. `day`, with `math_eval`: energy of a day, kWh. Formula: `n*w*h/1000*0.8/1000`, n = `string.modules`, w = `module`, h = `sun.tilted`
+4. `h1`, with `math_eval`: morning and evening hours. Formula: `e*0.05`, e = `day`
+5. `h2`, with `math_eval`: middle hours. Formula: `e*0.10`, e = `day`
+6. `h3`, with `math_eval`: hours of noon. Formula: `e*0.15`, e = `day`
+7. `house`, with `energy_balance`: grid and self-sufficiency. Fixed: `cyclic = "yes", buy_price = 0.28, sell_price = 0.08`
 
 Not computed: shadows; strength of the roof; rules of the grid operator.
 
@@ -1006,9 +1076,9 @@ Inputs:
 Steps:
 
 1. `load`, with `demand_current`: current
-2. `drop`, with `voltage_drop`: voltage drop
-3. `loss`, with `cable_losses`: heat in the cable
-4. `time`, with `charging`: time and cost
+2. `drop`, with `voltage_drop`: voltage drop. Fixed: `system = "three_phase", voltage = 400, material = "copper", cos_phi = 1`
+3. `loss`, with `cable_losses`: heat in the cable. Fixed: `hours = 500`
+4. `time`, with `charging`: time and cost. Fixed: `efficiency = 0.9, soc_start = 0.2, soc_end = 0.8`
 
 Not computed: protection from direct current faults; power of the contract.
 
@@ -1027,9 +1097,9 @@ Inputs:
 
 Steps:
 
-1. `lamps`, with `lighting_lumen`: number
-2. `power`, with `None`: power, W
-3. `line`, with `demand_current`: current
+1. `lamps`, with `lighting_lumen`: number. Fixed: `utilisation_factor = 0.6, maintenance_factor = 0.8`
+2. `power`, with `math_eval`: power, W. Formula: `n*w`, n = `lamps.luminaires`, w = `watt`
+3. `line`, with `demand_current`: current. Fixed: `phases = 1`
 
 Not computed: glare and uniformity; emergency lighting.
 
@@ -1048,10 +1118,10 @@ Inputs:
 
 Steps:
 
-1. `z`, with `None`: resistance of the cable when warm, ohm
-2. `direct`, with `motor_starting`: direct on line
-3. `star`, with `motor_starting`: star-delta
-4. `run`, with `voltage_drop`: drop in service
+1. `z`, with `math_eval`: resistance of the cable when warm, ohm. Formula: `0.0225*l/s`, l = `length`, s = `section`
+2. `direct`, with `motor_starting`: direct on line. Fixed: `method = "direct"`
+3. `star`, with `motor_starting`: star-delta. Fixed: `method = "star_delta"`
+4. `run`, with `voltage_drop`: drop in service. Fixed: `system = "three_phase", voltage = 400, material = "copper", cos_phi = 0.85`
 
 Not computed: protection curve; number of starts in an hour.
 
@@ -1069,12 +1139,12 @@ Inputs:
 
 Steps:
 
-1. `energy`, with `None`: energy of the battery in Wh, with losses and fast discharge
-2. `ah`, with `None`: capacity, Ah
-3. `i`, with `None`: current of the battery
-4. `life`, with `duty_cycle`: check of the hours
-5. `one`, with `availability`: availability of one unit
-6. `two`, with `system_reliability`: two units
+1. `energy`, with `math_eval`: energy of the battery in Wh, with losses and fast discharge. Formula: `P*t/60/0.9/0.7`, P = `load`, t = `minutes`
+2. `ah`, with `math_eval`: capacity, Ah. Formula: `E/V`, E = `energy`, V = `V`
+3. `i`, with `math_eval`: current of the battery. Formula: `P/0.9/V`, P = `load`, V = `V`
+4. `life`, with `duty_cycle`: check of the hours. Fixed: `usable_fraction = 0.7`
+5. `one`, with `availability`: availability of one unit. Fixed: `target = 0.9999`
+6. `two`, with `system_reliability`: two units. Fixed: `common_cause = 1e-05`
 
 Not computed: ageing of the battery: change it every 3 to 5 years.
 
@@ -1093,9 +1163,9 @@ Inputs:
 
 Steps:
 
-1. `risk`, with `lightning_risk`: strikes and level
-2. `earth`, with `earth_electrode`: earthing
-3. `volts`, with `None`: voltage on the earthing with 100 kA, kV: why everything must be bonded
+1. `risk`, with `lightning_risk`: strikes and level. Fixed: `tolerable_frequency = 0.005`
+2. `earth`, with `earth_electrode`: earthing. Fixed: `electrode = "rod", length = 2.5, diameter = 0.02, count = 4, spacing = 5`
+3. `volts`, with `math_eval`: voltage on the earthing with 100 kA, kV: why everything must be bonded. Formula: `r*100000/1000`, r = `earth.resistance`
 
 Not computed: full risk analysis of IEC 62305-2; surge arresters.
 
@@ -1116,10 +1186,10 @@ Inputs:
 
 Steps:
 
-1. `house`, with `building_heat_load`: power and energy
-2. `radiators`, with `heat_emitter`: size
-3. `vessel`, with `expansion_vessel`: expansion vessel
-4. `cost`, with `None`: cost of a year
+1. `house`, with `building_heat_load`: power and energy. Fixed: `bridges = [[30, 0.1]], air_changes = 0.5, inside = 20`
+2. `radiators`, with `heat_emitter`: size. Fixed: `room = 20, element_power = 110`
+3. `vessel`, with `expansion_vessel`: expansion vessel. Fixed: `max_temperature = 80, static_height = 6, safety_valve = 300000.0`
+4. `cost`, with `math_eval`: cost of a year. Formula: `E/0.95*p`, E = `house.annual_energy_kwh`, p = `price`
 
 Not computed: hot water for the taps; balancing of the circuits.
 
@@ -1134,13 +1204,15 @@ Inputs:
 - `bins`: season [[outside C, kWh, water C], ...] (example: `[[-5, 1200, 40], [2, 5200, 37], [8, 4100, 34]]`)
 - `electricity`: price of electricity (example: `0.28`)
 - `gas`: price of gas (example: `0.11`)
+- `outside`: coldest temperature of the place, C (example: `-5`)
+- `floor`: heated floor, m2 (example: `100`)
 
 Steps:
 
-1. `house`, with `building_heat_load`: power on the coldest day
-2. `cold`, with `heat_pump`: electric power on that day
+1. `house`, with `building_heat_load`: power on the coldest day. Fixed: `air_changes = 0.5, inside = 20`
+2. `cold`, with `heat_pump`: electric power on that day. Fixed: `sink = 40`
 3. `season`, with `heat_pump`: season and cost
-4. `floor`, with `heat_emitter`: is a heated floor enough?
+4. `floor`, with `heat_emitter`: is a heated floor enough?. Fixed: `supply = 40, room = 20, return = 34`
 
 Not computed: defrosting; noise; data of the real machine.
 
@@ -1158,9 +1230,9 @@ Inputs:
 
 Steps:
 
-1. `load`, with `cooling_load`: heat
-2. `air`, with `air_duct`: air and duct
-3. `machine`, with `heat_pump`: electricity
+1. `load`, with `cooling_load`: heat. Fixed: `outside = 34, inside = 26`
+2. `air`, with `air_duct`: air and duct. Fixed: `dT = 10, speed = 4, L = 20, K = 5`
+3. `machine`, with `heat_pump`: electricity. Fixed: `mode = "cooling", source = 8, sink = 45`
 
 Not computed: mass of the building; noise.
 
@@ -1179,35 +1251,39 @@ Inputs:
 Steps:
 
 1. `peak`, with `simultaneous_demand`: flow together
-2. `q`, with `None`: in m3/s
-3. `pipe`, with `fluid_pipe`: friction
-4. `left`, with `None`: pressure left at the tap in bar, with 30 % for the fittings
-5. `hammer`, with `water_hammer`: a tap that closes fast
+2. `q`, with `math_eval`: in m3/s. Formula: `x/1000`, x = `peak.simultaneous`
+3. `pipe`, with `fluid_pipe`: friction. Fixed: `rho = 1000, mu = 0.001, eps = 7e-06`
+4. `left`, with `math_eval`: pressure left at the tap in bar, with 30 % for the fittings. Formula: `(p-1000*9.81*h-1.3*d)/100000`, p = `pressure`, h = `lift`, d = `pipe.dp_friction`
+5. `hammer`, with `water_hammer`: a tap that closes fast. Fixed: `t_wall = 0.002, E = 110000000000.0, closing_time = 0.05`
 
 Not computed: rules on drinking water; hot water recirculation.
 
 ### `well_pump`
 
-Pump of a well. Head, power, meeting point with the curve of the pump, hammer.
+Well pump. Head with the water level while pumping, working point and power.
 
 Inputs:
 
-- `Q`: flow, m3/s (example: `0.001`)
+- `Q`: wanted flow, m3/s (example: `0.001`)
+- `level`: depth of the water when the pump is still, m (example: `18`)
+- `drawdown`: how much the level falls while pumping, m: from the test of the well (example: `4`)
+- `rise`: height of the tank or tap above the ground, m (example: `8`)
+- `tap`: pressure wanted at the top, Pa (0 for an open tank) (example: `0`)
 - `L`: length of the pipe, m (example: `60`)
 - `D`: inner diameter, m (example: `0.04`)
-- `dz`: height to lift with the pressure wanted, m (example: `30`)
-- `curve`: curve of the pump [[m3/s, m], ...] (example: `[[0, 48], [0.0005, 45], [0.001, 38], [0.0015, 27]]`)
+- `curve`: curve of the pump [[flow m3/s, head m], ...] (example: `[[0, 48], [0.0005, 45], [0.001, 38], [0.0015, 27]]`)
 
 Steps:
 
-1. `pipe`, with `fluid_pipe`: friction
-2. `head`, with `None`: total head, with 10 % for the fittings
-3. `k`, with `None`: resistance of the pipe
-4. `point`, with `operating_point`: where pump and pipe meet
-5. `power`, with `pump_system`: power
-6. `hammer`, with `water_hammer`: when the pump stops
+1. `lift`, with `math_eval`: head without friction, with the level while pumping, m. Formula: `a+b+c+p/(1000*9.81)`, a = `level`, b = `drawdown`, c = `rise`, p = `tap`
+2. `pipe`, with `fluid_pipe`: friction. Fixed: `rho = 1000, mu = 0.001, eps = 1e-05`
+3. `head`, with `math_eval`: total head, with 10 % for the fittings. Formula: `z+1.1*h`, z = `lift`, h = `pipe.h_friction`
+4. `k`, with `math_eval`: resistance of the pipe. Formula: `1.1*h/q^2`, h = `pipe.h_friction`, q = `Q`
+5. `point`, with `operating_point`: where pump and pipe meet
+6. `power`, with `pump_system`: power. Fixed: `mode = "power", rho = 1000, eta = 0.55`
+7. `hammer`, with `water_hammer`: when the pump stops. Fixed: `t_wall = 0.003, E = 900000000.0, static_pressure = 300000.0`
 
-Not computed: level of the water while pumping; permits for the well.
+Not computed: the test of the well: only that gives the drawdown; permits for the well; voltage drop in the long cable: see voltage_drop.
 
 ### `solar_hot_water`
 
@@ -1225,9 +1301,9 @@ Inputs:
 Steps:
 
 1. `sun`, with `solar_tilted`: light on the plane
-2. `heat`, with `solar_collector`: heat and temperature
-3. `need`, with `calorimetry`: heat for four people
-4. `share`, with `None`: share of the need
+2. `heat`, with `solar_collector`: heat and temperature. Fixed: `irradiance = 700, fluid = 45, ambient = 15`
+3. `need`, with `calorimetry`: heat for four people. Fixed: `mode = "sensible", m = 200, c = 4186, dT = 35`
+4. `share`, with `math_eval`: share of the need. Formula: `min(1, q*3600/n)`, q = `heat.heat_per_day`, n = `need.Q`
 
 Not computed: losses of the tank; overheating in summer; legionella.
 
@@ -1246,11 +1322,11 @@ Inputs:
 
 Steps:
 
-1. `size`, with `heat_transfer`: surface
-2. `ua`, with `None`: conductance
-3. `ntu`, with `None`: number of transfer units
-4. `cr`, with `None`: ratio of the capacities
-5. `check`, with `heat_exchanger_ntu`: effectiveness: must agree
+1. `size`, with `heat_transfer`: surface. Fixed: `mode = "lmtd", flow = "counter"`
+2. `ua`, with `math_eval`: conductance. Formula: `U*A`, U = `U`, A = `size.A_required`
+3. `ntu`, with `math_eval`: number of transfer units. Formula: `x/c`, x = `ua`, c = `size.C_hot`
+4. `cr`, with `math_eval`: ratio of the capacities. Formula: `min(a,b)/max(a,b)`, a = `size.C_hot`, b = `size.C_cold`
+5. `check`, with `heat_exchanger_ntu`: effectiveness: must agree. Fixed: `mode = "effectiveness", flow = "counter"`
 
 Not computed: fouling; pressure drop.
 
@@ -1269,7 +1345,7 @@ Inputs:
 
 Steps:
 
-1. `pipe`, with `rain_runoff`: flow and volume
+1. `pipe`, with `rain_runoff`: flow and volume. Fixed: `pipe_slope = 0.01`
 2. `tank`, with `tank_balance`: is the tank enough?
 
 Not computed: filters and first flush; rules on the use of rainwater.
@@ -1289,9 +1365,9 @@ Inputs:
 
 Steps:
 
-1. `burn`, with `fuel_mixture`: air for the wood
-2. `m`, with `None`: smoke, kg/s
-3. `draft`, with `chimney_draft`: draught
+1. `burn`, with `fuel_mixture`: air for the wood. Fixed: `C = 1, H = 1.44, O = 0.66`
+2. `m`, with `math_eval`: smoke, kg/s. Formula: `P/0.75/L*(1+a)`, P = `power`, L = `lhv`, a = `burn.afr`
+3. `draft`, with `chimney_draft`: draught. Fixed: `ambient = 5, needed = 12`
 
 Not computed: distance from what can burn; the installer and the rules decide: carbon monoxide kills.
 
@@ -1308,10 +1384,10 @@ Inputs:
 
 Steps:
 
-1. `q`, with `None`: air, m3/s
-2. `duct`, with `air_duct`: duct and fan
-3. `exchange`, with `heat_exchanger_ntu`: recovery
-4. `saved`, with `None`: heat recovered, W
+1. `q`, with `math_eval`: air, m3/s. Formula: `V*n/3600`, V = `volume`, n = `changes`
+2. `duct`, with `air_duct`: duct and fan. Fixed: `speed = 3, L = 25, K = 8`
+3. `exchange`, with `heat_exchanger_ntu`: recovery. Fixed: `mode = "effectiveness", flow = "counter", Cr = 1`
+4. `saved`, with `math_eval`: heat recovered, W. Formula: `1.2*1006*q*(20-t)*e`, q = `q`, t = `outside`, e = `exchange.epsilon`
 
 Not computed: noise in the bedrooms; condensate and frost.
 
@@ -1332,12 +1408,12 @@ Inputs:
 
 Steps:
 
-1. `cut`, with `cnc_machining`: power and speed
-2. `fmm`, with `None`: feed in mm
+1. `cut`, with `cnc_machining`: power and speed. Fixed: `mode = "turning", kc = 2000000000.0, eta = 0.8`
+2. `fmm`, with `math_eval`: feed in mm. Formula: `f*1000`, f = `f`
 3. `finish`, with `surface_finish`: roughness
 4. `tool`, with `tool_life`: minutes of an edge
-5. `time`, with `None`: seconds for a part
-6. `cost`, with `part_cost`: cost
+5. `time`, with `math_eval`: seconds for a part. Formula: `p*l*1000/v*60+60`, p = `passes`, l = `length`, v = `cut.Vf_mm_min`
+6. `cost`, with `part_cost`: cost. Fixed: `setup_time = [30, "min"], scrap_rate = 0.02`
 
 Not computed: bending of a long, thin part; cost of the material.
 
@@ -1359,10 +1435,10 @@ Inputs:
 
 Steps:
 
-1. `cut`, with `cnc_machining`: power and feed
-2. `bend`, with `tool_deflection`: bending of the cutter
-3. `time`, with `None`: seconds for a part
-4. `cost`, with `part_cost`: cost
+1. `cut`, with `cnc_machining`: power and feed. Fixed: `mode = "milling", eta = 0.8`
+2. `bend`, with `tool_deflection`: bending of the cutter. Fixed: `tolerance = 2e-05`
+3. `time`, with `math_eval`: seconds for a part. Formula: `l*1000/v*60+90`, l = `length`, v = `cut.Vf_mm_min`
+4. `cost`, with `part_cost`: cost. Fixed: `lot = 20, setup_time = [40, "min"], machine_rate = 60`
 
 Not computed: chatter; clamping.
 
@@ -1380,9 +1456,9 @@ Inputs:
 Steps:
 
 1. `thread`, with `thread_geometry`: tap drill
-2. `d`, with `None`: drill in m
-3. `drill`, with `cnc_machining`: speed and torque
-4. `bolt`, with `bolt_joint`: bolt under the pull
+2. `d`, with `math_eval`: drill in m. Formula: `x/1000`, x = `thread.tap_drill`
+3. `drill`, with `cnc_machining`: speed and torque. Fixed: `mode = "drilling", kc = 2000000000.0`
+4. `bolt`, with `bolt_joint`: bolt under the pull. Fixed: `grade = "8.8"`
 
 Not computed: length of the thread in soft metals.
 
@@ -1403,8 +1479,8 @@ Inputs:
 Steps:
 
 1. `fit`, with `fit_limits`: clearance
-2. `lo`, with `None`: lower limit
-3. `hi`, with `None`: upper limit
+2. `lo`, with `math_eval`: lower limit. Formula: `n+a`, n = `size`, a = `shaft_low`
+3. `hi`, with `math_eval`: upper limit. Formula: `n+a`, n = `size`, a = `shaft_up`
 4. `process`, with `process_capability`: does the machine hold the tolerance?
 
 Not computed: the deviations come from the tables of ISO 286.
@@ -1426,11 +1502,11 @@ Inputs:
 Steps:
 
 1. `circle`, with `pcd_holes`: positions of the holes
-2. `bend`, with `sheet_bend`: flat length and force
-3. `around`, with `None`: outer perimeter
-4. `one`, with `None`: perimeter of a hole
+2. `bend`, with `sheet_bend`: flat length and force. Fixed: `angle_deg = 90`
+3. `around`, with `math_eval`: outer perimeter. Formula: `2*(a+b)`, a = `bend.flat_length`, b = `width`
+4. `one`, with `math_eval`: perimeter of a hole. Formula: `pi*d`, d = `hole`
 5. `punch`, with `sheet_blanking`: force
-6. `cost`, with `part_cost`: cost of the work
+6. `cost`, with `part_cost`: cost of the work. Fixed: `cycle_time = 60, lot = 200, setup_time = [1, "h"], machine_rate = 55`
 
 Not computed: holes too near the bend.
 
@@ -1455,10 +1531,10 @@ Inputs:
 
 Steps:
 
-1. `press`, with `injection_molding`: press, cycle, cavity
-2. `each`, with `None`: seconds for a part
-3. `tool`, with `None`: mould for each part
-4. `cost`, with `part_cost`: cost
+1. `press`, with `injection_molding`: press, cycle, cavity. Fixed: `diffusivity = 9e-08, other_time = 8`
+2. `each`, with `math_eval`: seconds for a part. Formula: `t/n`, t = `press.cycle_time`, n = `cavities`
+3. `tool`, with `math_eval`: mould for each part. Formula: `c/n`, c = `mould_cost`, n = `lot`
+4. `cost`, with `part_cost`: cost. Fixed: `setup_time = [3, "h"], machine_rate = 40, scrap_rate = 0.02`
 
 Not computed: filling and weld lines; warping; cooling channels.
 
@@ -1479,18 +1555,18 @@ Inputs:
 
 Steps:
 
-1. `flow`, with `extrusion_flow`: flow of the nozzle
-2. `time`, with `None`: seconds, with 40 % for moves
+1. `flow`, with `extrusion_flow`: flow of the nozzle. Fixed: `filament_diameter = 1.75`
+2. `time`, with `math_eval`: seconds, with 40 % for moves. Formula: `V*1000/q*1.4`, V = `volume`, q = `flow.volumetric_flow_mm3_s`
 3. `section`, with `section_properties`: section
-4. `beam`, with `beam_calc`: stress and deflection
-5. `mass`, with `None`: kg of PLA
-6. `cost`, with `part_cost`: cost
+4. `beam`, with `beam_calc`: stress and deflection. Fixed: `support = "cantilever", load = "point", E = 2300000000.0`
+5. `mass`, with `math_eval`: kg of PLA. Formula: `V*1.24/1000`, V = `volume`
+6. `cost`, with `part_cost`: cost. Fixed: `machine_rate = 1.5, material_price = 22`
 
 Not computed: between the layers the part is weaker, often by half; creep and heat.
 
 ### `diy_cnc_router`
 
-Axis of a CNC router. Screw, motor, stiffness, guides and resolution.
+Home-made CNC router. Screw, motor, guides and stiffness of an axis.
 
 Inputs:
 
@@ -1498,27 +1574,35 @@ Inputs:
 - `force`: cutting force, N (example: `200`)
 - `lead`: lead of the screw, m (example: `0.005`)
 - `root`: root diameter of the screw, m (example: `0.0135`)
-- `length`: free length, m (example: `0.8`)
-- `speed`: fast speed, m/s (example: `0.1`)
+- `length`: free length of the screw, m (example: `0.8`)
+- `speed`: rapid speed, m/s (example: `0.1`)
 - `acc`: acceleration, m/s2 (example: `0.5`)
 - `C_screw`: dynamic rating of the screw, N (example: `9000`)
 - `C_guide`: dynamic rating of a carriage, N (example: `12000`)
+- `J_motor`: inertia of the motor, kg m2 (example: `3e-05`)
 
 Steps:
 
-1. `push`, with `None`: largest force on the screw
-2. `n`, with `None`: speed of the screw, rpm
-3. `screw`, with `linear_motion`: life, torque, buckling, critical speed
-4. `jl`, with `None`: inertia of the table at the screw
-5. `w`, with `None`: screw speed, rad/s
-6. `ta`, with `None`: time to accelerate
-7. `motor`, with `motor_selection`: torque of the motor
-8. `guide`, with `linear_motion`: life of the guides
-9. `ks`, with `None`: axial stiffness of the screw
-10. `stiff`, with `stiffness_chain`: deflection under the cut
-11. `steps`, with `steps_per_mm`: resolution with a 5 mm lead
+1. `push`, with `math_eval`: largest force on the screw. Formula: `F+m*(a+9.81*0.01)`, F = `force`, m = `mass`, a = `acc`
+2. `n`, with `math_eval`: speed of the screw, rpm. Formula: `v/p*60`, v = `speed`, p = `lead`
+3. `screw`, with `linear_motion`: life, torque, buckling, critical speed: stay below 80 % of it. Fixed: `kind = "screw", support = "fixed_supported"`
+4. `j_table`, with `math_eval`: inertia of the table at the screw, kg m2. Formula: `m*(p/(2*pi))^2`, m = `mass`, p = `lead`
+5. `j_screw`, with `math_eval`: inertia of the steel screw, kg m2: often larger than the table. Formula: `pi*7850*l*d^4/32`, l = `length`, d = `root`
+6. `j_load`, with `math_eval`: inertia moved by the motor. Formula: `a+b`, a = `j_table`, b = `j_screw`
+7. `ratio`, with `math_eval`: inertia of the load over that of the motor: better below 10. Formula: `j/m`, j = `j_load`, m = `J_motor`
+8. `w`, with `math_eval`: screw speed, rad/s. Formula: `n*pi/30`, n = `n`
+9. `ta`, with `math_eval`: time to accelerate. Formula: `v/a`, v = `speed`, a = `acc`
+10. `motor`, with `motor_selection`: torque of the motor
+11. `on_guide`, with `math_eval`: cut and weight on one carriage: on the safe side. Formula: `F+m*9.81`, F = `force`, m = `mass`
+12. `guide`, with `linear_motion`: life of the guides. Fixed: `kind = "guide"`
+13. `ks`, with `math_eval`: axial stiffness of the screw. Formula: `2.1e11*pi*d^2/4/l`, d = `root`, l = `length`
+14. `stiff`, with `stiffness_chain`: deflection under the cut
+15. `mm`, with `math_eval`: lead in mm. Formula: `1000*p`, p = `lead`
+16. `steps`, with `steps_per_mm`: steps for a mm. Fixed: `drive = "leadscrew"`
 
-Not computed: spindle and vibration; torque of a stepper falls with the speed.
+Not computed: spindle and vibration; torque of a stepper falls with the speed: read its curve; tilting moments on the guides.
+
+Checked against a published example: [European Spallation Source, motor sizing exercise (inertia)](https://indico.ess.eu/event/1123/sessions/3983/attachments/8333/12286/Motor_sizing_exercise_Solution.pdf).
 
 ### `welded_frame`
 
@@ -1537,9 +1621,9 @@ Inputs:
 
 Steps:
 
-1. `weld`, with `weld_fillet`: resistance
+1. `weld`, with `weld_fillet`: resistance. Fixed: `steel = "S275"`
 2. `heat`, with `welding_heat`: heat and preheating
-3. `fatigue`, with `None`: stress in the throat in MPa: with repeated loads the limit is far lower
+3. `fatigue`, with `math_eval`: stress in the throat in MPa: with repeated loads the limit is far lower. Formula: `F/(a*l)/1e6`, F = `force`, a = `throat`, l = `length`
 
 Not computed: distortion; fatigue class of the detail; qualification of the welder.
 
@@ -1558,9 +1642,9 @@ Inputs:
 Steps:
 
 1. `quench`, with `hardness_convert`: reachable hardness and strength
-2. `s`, with `None`: seconds
-3. `case`, with `solid_diffusion`: carbon at 0.5 mm
-4. `shear`, with `None`: share of the shear strength used
+2. `s`, with `math_eval`: seconds. Formula: `h*3600`, h = `hours`
+3. `case`, with `solid_diffusion`: carbon at 0.5 mm. Fixed: `diffusivity = 1e-11, surface_concentration = 1.0, initial_concentration = 0.2, depth = 0.0005`
+4. `shear`, with `math_eval`: share of the shear strength used. Formula: `F/(pi*d^2/4)/(0.577*R)`, F = `load`, d = `d`, R = `quench.Rm`
 
 Not computed: tempering and toughness; distortion in the bath.
 
@@ -1581,37 +1665,53 @@ Inputs:
 
 Steps:
 
-1. `place`, with `robot_fk`: position of the hand
-2. `hold`, with `robot_dynamics`: torques to stand still, arm stretched
-3. `w`, with `None`: peak speed with a triangular profile
-4. `half`, with `None`: half of the move
-5. `j`, with `None`: inertia at the shoulder, estimate
-6. `motor`, with `motor_selection`: motor
+1. `c1`, with `math_eval`: centre of the first link, from its end. Formula: `-l/2`, l = `l1`
+2. `c2`, with `math_eval`: centre of the second link. Formula: `-l/2`, l = `l2`
+3. `i1`, with `math_eval`: inertia of the first link as a rod. Formula: `m*l^2/12`, m = `m1`, l = `l1`
+4. `i2`, with `math_eval`: inertia of the second link as a rod. Formula: `m*l^2/12`, m = `m2`, l = `l2`
+5. `place`, with `robot_fk`: position of the hand
+6. `hold`, with `robot_dynamics`: torques to stand still, arm stretched
+7. `w`, with `math_eval`: peak speed with a triangular profile. Formula: `2*a*pi/180/t`, a = `angle`, t = `time`
+8. `half`, with `math_eval`: half of the move. Formula: `t/2`, t = `time`
+9. `j`, with `math_eval`: inertia at the shoulder, arm stretched, kg m2. Formula: `a*l^2/3+b*((l+k/2)^2+k^2/12)`, a = `m1`, b = `m2`, l = `l1`, k = `l2`
+10. `motor`, with `motor_selection`: motor. Fixed: `motor_inertia = 2e-05, efficiency = 0.7`
 
 Not computed: real inertia in every position (robot_dynamics gives the matrix); vibration; safety around the robot.
 
 ### `conveyor`
 
-Belt conveyor. Pull, motor, belt and bearings.
+Belt conveyor. Pull, belt tension, motor and bearings.
 
 Inputs:
 
-- `load`: load on the belt, kg (example: `200`)
+- `load`: mass on the belt, kg (example: `200`)
+- `belt`: mass of the whole belt, kg (example: `15`)
+- `rollers`: mass of the rollers that turn, without the drive drum, kg (example: `20`)
 - `speed`: speed, m/s (example: `0.5`)
 - `drum`: diameter of the drum, m (example: `0.1`)
-- `mu`: friction of the belt on its table (example: `0.3`)
-- `slope`: slope (rise over run) (example: `0.05`)
-- `C`: dynamic rating of the bearings, N (example: `9000`)
+- `mu`: friction of the belt on its table (example: `0.33`)
+- `mu_r`: friction on the rollers (example: `0.033`)
+- `slope`: slope: rise over length (example: `0.05`)
+- `grip`: grip factor of the drum C1: 1.6 rubber and half a turn, more if smooth or wet (example: `1.6`)
+- `ratio`: ratio of the gearbox (example: `20`)
+- `C`: dynamic rating of a bearing, N (example: `9000`)
 
 Steps:
 
-1. `pull`, with `None`: pull, N
-2. `torque`, with `None`: torque, N m
-3. `w`, with `None`: speed of the drum, rad/s
-4. `motor`, with `motor_selection`: motor with a 1:20 gearbox
-5. `life`, with `bearing_life`: bearings: the belt pulls twice, on two bearings
+1. `pull`, with `math_eval`: effective pull, N. Formula: `9.81*(mu*(m+b/2)+r*(b/2+k)+m*s)`, m = `load`, b = `belt`, k = `rollers`, mu = `mu`, r = `mu_r`, s = `slope`
+2. `tight`, with `math_eval`: largest pull in the belt, N. Formula: `F*c`, F = `pull`, c = `grip`
+3. `on_drum`, with `math_eval`: load of the belt on the drive drum, N: about twice the pull. Formula: `F*(2*c-1)`, F = `pull`, c = `grip`
+4. `drive`, with `math_eval`: power of the motor, W, with 0.8 of efficiency. Formula: `F*v/0.8`, F = `pull`, v = `speed`
+5. `torque`, with `math_eval`: torque at the drum, N m. Formula: `F*d/2`, F = `pull`, d = `drum`
+6. `w`, with `math_eval`: speed of the drum, rad/s. Formula: `2*v/d`, v = `speed`, d = `drum`
+7. `inertia`, with `math_eval`: inertia seen by the drum, kg m2. Formula: `(m+b+k)*(d/2)^2`, m = `load`, b = `belt`, k = `rollers`, d = `drum`
+8. `motor`, with `motor_selection`: torque of the motor. Fixed: `efficiency = 0.8`
+9. `half`, with `math_eval`: load on one bearing of the drum. Formula: `F/2`, F = `on_drum`
+10. `life`, with `bearing_life`: life of the bearings. Fixed: `type = "ball"`
 
-Not computed: tension of the belt; guards.
+Not computed: goods that pile up against a stop: they add friction; strength of the belt: compare the largest pull with the catalogue; guards.
+
+Checked against a published example: [Forbo Siegling, calculation methods, example for unit goods](https://forbo.com/media/document/4ebaace0-008f-466a-b319-6313530e12d8).
 
 ### `pneumatic_gripper`
 
@@ -1629,10 +1729,10 @@ Inputs:
 Steps:
 
 1. `size`, with `pneumatic_cylinder`: smallest bore
-2. `mm`, with `None`: in mm: take the next commercial bore
+2. `mm`, with `math_eval`: in mm: take the next commercial bore. Formula: `d*1000`, d = `size.bore_needed`
 3. `air`, with `pneumatic_cylinder`: air and time
-4. `all`, with `None`: compressor, L/min, with 30 % for leaks
-5. `plc`, with `plc_timing`: delay of the control
+4. `all`, with `math_eval`: compressor, L/min, with 30 % for leaks. Formula: `q*n*60000*1.3`, q = `air.free_air_flow`, n = `number`
+5. `plc`, with `plc_timing`: delay of the control. Fixed: `mode = "response", scan_time = 0.01, input_filter = 0.003, output_delay = 0.01`
 
 Not computed: what happens when the air fails; cushioning.
 
@@ -1648,10 +1748,10 @@ Inputs:
 
 Steps:
 
-1. `pid`, with `control_system`: first tuning
-2. `ts`, with `None`: sampling time
-3. `digital`, with `discretize`: digital model
-4. `warm`, with `None`: rise after a time constant for each % of power
+1. `pid`, with `control_system`: first tuning. Fixed: `mode = "pid_zn", method = "step", controller = "PID"`
+2. `ts`, with `math_eval`: sampling time. Formula: `L/10`, L = `L`
+3. `digital`, with `discretize`: digital model. Fixed: `method = "zoh"`
+4. `warm`, with `math_eval`: rise after a time constant for each % of power. Formula: `K*0.632`, K = `K`
 
 Not computed: Ziegler-Nichols overshoots: halve the gain for a soft response; safety thermostat apart.
 
@@ -1669,8 +1769,8 @@ Inputs:
 
 Steps:
 
-1. `loop`, with `tf_analysis`: overshoot and settling
-2. `bode`, with `frequency_response`: bandwidth
+1. `loop`, with `tf_analysis`: overshoot and settling. Fixed: `feedback = "unity"`
+2. `bode`, with `frequency_response`: bandwidth. Fixed: `w = [1, 3, 10]`
 3. `move`, with `trajectory`: time of the move
 
 Not computed: mechanical resonance; saturation of the drive.
@@ -1694,7 +1794,7 @@ Steps:
 
 1. `wheels`, with `mobile_robot`: speed of the wheels
 2. `fuse`, with `sensor_fusion`: best position
-3. `run`, with `duty_cycle`: hours
+3. `run`, with `duty_cycle`: hours. Fixed: `usable_fraction = 0.8`
 
 Not computed: mapping and obstacles.
 
@@ -1717,9 +1817,9 @@ Inputs:
 
 Steps:
 
-1. `camera`, with `camera_view`: lens and light
+1. `camera`, with `camera_view`: lens and light. Fixed: `f_number = 8`
 2. `parts`, with `process_capability`: parts outside
-3. `u`, with `None`: uncertainty of a pixel, mm
+3. `u`, with `math_eval`: uncertainty of a pixel, mm. Formula: `p*1000/sqrt(12)`, p = `camera.object_pixel`
 4. `accept`, with `conformity`: is the part surely good?
 
 Not computed: lighting; calibration.
@@ -1740,9 +1840,9 @@ Steps:
 
 1. `line`, with `line_cycle`: stations
 2. `one`, with `availability`: one machine
-3. `cell`, with `system_reliability`: three in a row
-4. `real`, with `None`: parts a day with the stops
-5. `spares`, with `spare_parts`: spares for 1000 hours
+3. `cell`, with `system_reliability`: three in a row. Fixed: `common_cause = 0.0001`
+4. `real`, with `math_eval`: parts a day with the stops. Formula: `T/t*a`, T = `day`, t = `line.cycle_time`, a = `cell.reliability`
+5. `spares`, with `spare_parts`: spares for 1000 hours. Fixed: `units = 3, period = 1000, service_level = 0.95`
 
 Not computed: buffers between the machines.
 
@@ -1762,9 +1862,9 @@ Inputs:
 
 Steps:
 
-1. `output`, with `safety_function`: two contactors
+1. `output`, with `safety_function`: two contactors. Fixed: `channels = 2`
 2. `chain`, with `safety_function`: the whole function
-3. `distance`, with `None`: distance of the curtain, m, with a hand at 2 m/s (ISO 13855)
+3. `distance`, with `math_eval`: distance of the curtain, m, with a hand at 2 m/s (ISO 13855). Formula: `2.0*t+c`, t = `stop`, c = `C`
 
 Not computed: category, software and validation; risk assessment by qualified people.
 
@@ -1780,13 +1880,15 @@ Inputs:
 - `range`: range of the sensor, m (example: `5`)
 - `inflow`: water in, m3 for each hour (example: `[5, 5, 5, 5, 5, 5]`)
 - `outflow`: water out, m3 for each hour (example: `[0, 8, 10, 6, 4, 2]`)
+- `tall`: height of the tank, m (example: `4.8`)
 
 Steps:
 
-1. `p`, with `hydrostatics`: pressure on the sensor
-2. `read`, with `plc_timing`: level from the value
-3. `v`, with `None`: volume, m3
-4. `buffer`, with `tank_balance`: next hours
+1. `size`, with `math_eval`: volume of the full tank, m3. Formula: `pi*d^2/4*h`, d = `D`, h = `tall`
+2. `p`, with `hydrostatics`: pressure on the sensor. Fixed: `mode = "pressure", rho = 1000`
+3. `read`, with `plc_timing`: level from the value. Fixed: `mode = "analog_scaling", raw_min = 0, raw_max = 27648, eng_min = 0`
+4. `v`, with `math_eval`: volume, m3. Formula: `pi*d^2/4*h`, d = `D`, h = `read.value`
+5. `buffer`, with `tank_balance`: next hours
 
 Not computed: protection from overflow.
 
@@ -1807,14 +1909,14 @@ Inputs:
 
 Steps:
 
-1. `climb`, with `road_load`: force and power
-2. `rpm`, with `None`: speed of a hub motor
-3. `torque`, with `None`: torque with 60 % from the motor
+1. `climb`, with `road_load`: force and power. Fixed: `cd = 1.0, frontal_area = 0.5, crr = 0.007`
+2. `rpm`, with `math_eval`: speed of a hub motor. Formula: `v/r*30/pi`, v = `speed`, r = `wheel`
+3. `torque`, with `math_eval`: torque with 60 % from the motor. Formula: `F*r*0.6`, F = `climb.force_total`, r = `wheel`
 4. `k`, with `motor_constants`: torque constant
-5. `amp`, with `None`: current of the motor
-6. `motor`, with `motor_constants`: what the motor does at full voltage
-7. `range`, with `ev_range`: range on the flat without pedalling
-8. `brake`, with `vehicle_braking`: braking
+5. `amp`, with `math_eval`: current of the motor. Formula: `T/k+0.5`, T = `torque`, k = `k.Kt`
+6. `motor`, with `motor_constants`: what the motor does at full voltage. Fixed: `I0 = 0.5`
+7. `range`, with `ev_range`: range on the flat without pedalling. Fixed: `usable_fraction = 0.9, cd = 1.0, frontal_area = 0.5, crr = 0.007, speed = 6, drivetrain_efficiency = 0.8`
+8. `brake`, with `vehicle_braking`: braking. Fixed: `speed = 7, mu = 0.7, wheelbase = 1.1, cg_height = 1.1, front_share = 0.45`
 
 Not computed: legal limits of power and speed; heat of the motor on a long climb.
 
@@ -1835,13 +1937,13 @@ Inputs:
 
 Steps:
 
-1. `engine`, with `engine_power`: power
-2. `top`, with `road_load`: top speed on the flat
-3. `bend`, with `vehicle_cornering`: speed in a bend of 10 m
-4. `brake`, with `vehicle_braking`: braking, mostly on the rear axle
-5. `counter`, with `None`: speed after a first reduction of 3
-6. `chain`, with `chain_drive`: chain after a first reduction of 3
-7. `wheelspeed`, with `None`: road speed at that ratio, m/s: compare with the top speed
+1. `engine`, with `engine_power`: power. Fixed: `bmep = 700000.0`
+2. `top`, with `road_load`: top speed on the flat. Fixed: `cd = 0.8, frontal_area = 0.6, crr = 0.015, efficiency = 0.85`
+3. `bend`, with `vehicle_cornering`: speed in a bend of 10 m. Fixed: `radius = 10, mu = 1.0`
+4. `brake`, with `vehicle_braking`: braking, mostly on the rear axle. Fixed: `speed = 15, mu = 1.0, front_share = 0.43, brake_front_share = 0.2`
+5. `counter`, with `math_eval`: speed after a first reduction of 3. Formula: `n/3`, n = `rpm`
+6. `chain`, with `chain_drive`: chain after a first reduction of 3. Fixed: `pitch = 0.0127, z1 = 14, z2 = 30, breaking_load = 18000`
+7. `wheelspeed`, with `math_eval`: road speed at that ratio, m/s: compare with the top speed. Formula: `n*14/30*pi/30*r`, n = `counter`, r = `wheel`
 
 Not computed: clutch; steering geometry; race rules.
 
@@ -1862,13 +1964,13 @@ Inputs:
 
 Steps:
 
-1. `hover`, with `multirotor_hover`: power and time
-2. `n`, with `None`: speed in hover, rpm
-3. `prop`, with `propeller`: torque and power of a propeller
+1. `hover`, with `multirotor_hover`: power and time. Fixed: `rotors = 4`
+2. `n`, with `math_eval`: speed in hover, rpm. Formula: `sqrt(T/(k*1.225*D^4))*60`, T = `hover.thrust_per_rotor`, k = `K_T`, D = `D`
+3. `prop`, with `propeller`: torque and power of a propeller. Fixed: `mode = "coefficients", rho = 1.225`
 4. `k`, with `motor_constants`: torque constant
-5. `amp`, with `None`: current of a motor
-6. `volt`, with `None`: share of the battery voltage used in hover: about half leaves room to climb
-7. `cell`, with `battery_pack`: battery
+5. `amp`, with `math_eval`: current of a motor. Formula: `Q/k+0.6`, Q = `prop.torque`, k = `k.Kt`
+6. `volt`, with `math_eval`: share of the battery voltage used in hover: about half leaves room to climb. Formula: `(I*R+n/K)/V`, I = `amp`, R = `R`, n = `n`, K = `Kv`, V = `V`
+7. `cell`, with `battery_pack`: battery. Fixed: `cell_voltage = 3.7, cell_capacity = 5, series = 4, parallel = 1, current = 20`
 
 Not computed: flight control and vibration; rules for drones.
 
@@ -1889,11 +1991,11 @@ Inputs:
 
 Steps:
 
-1. `hull`, with `hull_stability`: stability
-2. `speed`, with `hull_resistance`: speed on the plane
-3. `pitch`, with `propeller`: pitch of the propeller
-4. `use`, with `None`: petrol, kg for each hour at full power
-5. `range`, with `None`: nautical miles, with 30 % in reserve
+1. `hull`, with `hull_stability`: stability. Fixed: `heel_deg = 10, moved_mass = 160, moved_distance = 0.8`
+2. `speed`, with `hull_resistance`: speed on the plane. Fixed: `mode = "planing", crouch_c = 180`
+3. `pitch`, with `propeller`: pitch of the propeller. Fixed: `mode = "pitch", slip = 0.12`
+4. `use`, with `math_eval`: petrol, kg for each hour at full power. Formula: `P/1000*0.27`, P = `power`
+5. `range`, with `math_eval`: nautical miles, with 30 % in reserve. Formula: `f/u*k*0.7`, f = `fuel`, u = `use`, k = `speed.knots`
 
 Not computed: strength of the hull; trim; rules and certification.
 
@@ -1913,8 +2015,8 @@ Inputs:
 Steps:
 
 1. `route`, with `geodesic`: distance and time
-2. `fuel`, with `None`: fuel with a reserve, kg
-3. `anchor`, with `anchor_chain`: chain to let out
+2. `fuel`, with `math_eval`: fuel with a reserve, kg. Formula: `h*f*1.3`, h = `route.hours`, f = `fuel`
+3. `anchor`, with `anchor_chain`: chain to let out. Fixed: `wind_area = 6, anchor_mass = 12, holding_power = 15`
 
 Not computed: chart, weather, depths and safety equipment.
 
@@ -1934,10 +2036,10 @@ Inputs:
 
 Steps:
 
-1. `polar`, with `flight_performance`: glide and stall
-2. `root`, with `None`: bending at the root with elliptical lift, N m, weight of the wing not counted
-3. `stress`, with `None`: stress of the spar in MPa
-4. `va`, with `None`: manoeuvring speed, m/s
+1. `polar`, with `flight_performance`: glide and stall. Fixed: `oswald = 0.9`
+2. `root`, with `math_eval`: bending at the root, N m: half of the lift at 4/(3 pi) of the half span; weight of the wing not counted, on the safe side. Formula: `n*m*9.80665*b/(3*pi)`, n = `load`, m = `mass`, b = `span`
+3. `stress`, with `math_eval`: stress of the spar in MPa. Formula: `M/W/1e6`, M = `root`, W = `modulus`
+4. `va`, with `math_eval`: manoeuvring speed, m/s. Formula: `v*sqrt(n)`, v = `polar.stall_speed`, n = `load`
 
 Not computed: flutter, torsion, certification.
 
@@ -1957,13 +2059,13 @@ Inputs:
 
 Steps:
 
-1. `f`, with `None`: load of a spring
-2. `x2`, with `None`: second spring
-3. `axle`, with `shaft_reactions`: bending of the axle
-4. `stress`, with `None`: stress in MPa with a dynamic factor of 2.5
-5. `w`, with `None`: speed of the wheel, rad/s
-6. `life`, with `bearing_life`: life
-7. `km`, with `None`: life in km
+1. `f`, with `math_eval`: load of a spring. Formula: `-F/2`, F = `load`
+2. `x2`, with `math_eval`: second spring. Formula: `L-a`, L = `track`, a = `springs`
+3. `axle`, with `shaft_reactions`: bending of the axle. Fixed: `support_a = 0`
+4. `stress`, with `math_eval`: stress in MPa with a dynamic factor of 2.5. Formula: `2.5*M/W/1e6`, M = `axle.bending_max`, W = `W`
+5. `w`, with `math_eval`: speed of the wheel, rad/s. Formula: `v/r`, v = `speed`, r = `wheel`
+6. `life`, with `bearing_life`: life. Fixed: `type = "ball"`
+7. `km`, with `math_eval`: life in km. Formula: `h*3600*v/1000`, h = `life.L10h`, v = `speed`
 
 Not computed: approval of the vehicle; fatigue.
 
@@ -1982,54 +2084,76 @@ Inputs:
 
 Steps:
 
-1. `k`, with `None`: stiffness at the wheel, N/m
-2. `spring`, with `None`: stiffness of the spring, N/m
-3. `c`, with `None`: damping at the wheel
+1. `k`, with `math_eval`: stiffness at the wheel, N/m. Formula: `m*9.80665/s`, m = `mass`, s = `travel`
+2. `spring`, with `math_eval`: stiffness of the spring, N/m. Formula: `k/r^2`, k = `k`, r = `ratio`
+3. `c`, with `math_eval`: damping at the wheel. Formula: `2*z*sqrt(k*m)`, z = `zeta`, k = `k`, m = `mass`
 4. `move`, with `vibration_1dof`: frequency
-5. `bend`, with `vehicle_cornering`: lean angle
+5. `bend`, with `vehicle_cornering`: lean angle. Fixed: `mu = 0.9`
 
 Not computed: travel and bump stops; geometry of the fork.
 
 ### `model_rocket`
 
-Model rocket. Speed, height, stability in words and parachute.
+Model rocket. Height, parachute and stability.
 
 Inputs:
 
 - `dry`: mass without propellant, kg (example: `0.12`)
-- `prop`: propellant, kg (example: `0.012`)
+- `prop`: mass of the propellant, kg (example: `0.012`)
 - `thrust`: mean thrust, N (example: `6`)
 - `burn`: burn time, s (example: `1.7`)
-- `d`: diameter, m (example: `0.03`)
-- `descent`: descent speed wanted, m/s (example: `5`)
+- `d`: diameter of the body, m (example: `0.03`)
+- `descent`: speed wanted under the parachute, m/s (example: `5`)
+- `nose`: length of the nose (ogive), m (example: `0.1`)
+- `fins`: number of fins, 3 or 4 (example: `3`)
+- `root`: root chord of a fin, m (example: `0.06`)
+- `tip`: tip chord of a fin, m (example: `0.03`)
+- `fin_span`: height of a fin from the body, m (example: `0.04`)
+- `sweep`: how far back the tip starts, along the body, m (example: `0.03`)
+- `fin_x`: distance from the tip of the nose to the front of the fins, m (example: `0.38`)
+- `balance`: distance from the tip of the nose to the balance point, ready to fly, m (example: `0.28`)
 
 Steps:
 
-1. `flight`, with `rocket_flight`: height
-2. `para`, with `None`: diameter of the parachute, m
-3. `drift`, with `None`: drift with 5 m/s of wind, m
+1. `flight`, with `rocket_flight`: height. Fixed: `Cd = 0.6`
+2. `cn_fins`, with `math_eval`: lift slope of the fins (Barrowman); the nose has 2. Formula: `(1+d/2/(s+d/2))*4*n*(s/d)^2/(1+sqrt(1+(2*sqrt(s^2+(x+t/2-r/2)^2)/(r+t))^2))`, d = `d`, s = `fin_span`, n = `fins`, x = `sweep`, t = `tip`, r = `root`
+3. `x_fins`, with `math_eval`: where the fins push, m from the tip. Formula: `X+x*(r+2*t)/(3*(r+t))+(r+t-r*t/(r+t))/6`, X = `fin_x`, x = `sweep`, r = `root`, t = `tip`
+4. `pressure`, with `math_eval`: centre of pressure, m from the tip. Formula: `(2*0.466*l+c*x)/(2+c)`, l = `nose`, c = `cn_fins`, x = `x_fins`
+5. `margin`, with `math_eval`: stability in body diameters: at least 1, below 0 it tumbles. Formula: `(p-g)/d`, p = `pressure`, g = `balance`, d = `d`
+6. `para`, with `math_eval`: diameter of the parachute, m. Formula: `sqrt(8*m*9.81/(pi*1.225*1.5*v^2))`, m = `dry`, v = `descent`
+7. `drift`, with `math_eval`: drift with 5 m/s of wind, m. Formula: `h/v*5`, h = `flight.apogee`, v = `descent`
 
-Not computed: centre of pressure behind the centre of gravity by at least one diameter; laws and safety distances.
+Not computed: speed at the end of the launch rod; laws and safety distances.
+
+Checked against a published example: [R. Culp, Barrowman equations, spreadsheet of the MinieMagg](https://www.rocketmime.com/rockets/Barrowman.html).
 
 ### `camper_power`
 
-Power of a camper. Consumption, battery, panels.
+Power of a camper. Energy of a day, battery for the days without sun, and panels.
 
 Inputs:
 
-- `use`: loads [[W, h], ...] of a day (example: `[[45, 10], [20, 5], [3, 9]]`)
-- `battery`: battery, Wh (example: `1280`)
+- `use`: loads [[W, hours a day], ...], with the losses of the inverter (example: `[[45, 10], [20, 5], [3, 9]]`)
+- `battery`: energy of the battery, Wh (example: `1280`)
+- `depth`: share of the battery you can use: 0.8 lithium, 0.5 lead (example: `0.8`)
+- `autonomy`: days without sun (example: `2`)
 - `panel`: power of the panels, W (example: `300`)
-- `sun`: sun hours of the season (example: `3.5`)
+- `sun`: hours of full sun of the worst month you travel in (example: `3.5`)
+- `V`: voltage of the battery, V (example: `12.8`)
 
 Steps:
 
 1. `day`, with `duty_cycle`: energy of a day and hours
-2. `make`, with `solar_pv`: energy of the panels
-3. `left`, with `None`: left over in a day, Wh (negative: it is not enough)
-4. `current`, with `demand_current`: current of the 12 V line
+2. `need`, with `math_eval`: battery needed for the days without sun, Wh. Formula: `E*n/k`, E = `day.total`, n = `autonomy`, k = `depth`
+3. `need_ah`, with `math_eval`: the same in Ah. Formula: `E/V`, E = `need`, V = `V`
+4. `panels`, with `math_eval`: panels needed, W: 0.85 for the battery, 0.9 for the heat. Formula: `E/0.85/(h*0.9)`, E = `day.total`, h = `sun`
+5. `make`, with `solar_pv`: energy of your panels in a day. Fixed: `mode = "daily_energy", performance_ratio = 0.765`
+6. `left`, with `math_eval`: left over in a day, Wh (negative: it is not enough). Formula: `m*1000-u`, m = `make.energy_kwh`, u = `day.total`
+7. `current`, with `demand_current`: current of the line from the panels. Fixed: `phases = 1`
 
-Not computed: shade and winter; fuses near the battery.
+Not computed: shade, and panels lying flat in winter; fuses near the battery; charging from the engine.
+
+Checked against a published example: [CED Engineering R08-002, annexure 3, stand-alone system](https://www.cedengineering.com/userfiles/R08-002%20-%20Design%20and%20Sizing%20of%20Solar%20Photovoltaic%20Systems%20-%20US.pdf).
 
 ### `local_llm_server`
 
@@ -2048,11 +2172,11 @@ Inputs:
 
 Steps:
 
-1. `memory`, with `llm_memory`: does it fit?
-2. `speed`, with `llm_decode_speed`: tokens a second
-3. `supply`, with `power_supply_load`: power supply
-4. `cost`, with `None`: electricity of a year at full load
-5. `air`, with `air_duct`: air to take the heat away
+1. `memory`, with `llm_memory`: does it fit?. Fixed: `kv_layers = 36, kv_heads = 4, head_dim = 128, kv_bits = 16`
+2. `speed`, with `llm_decode_speed`: tokens a second. Fixed: `efficiency = 0.6`
+3. `supply`, with `power_supply_load`: power supply. Fixed: `rating = 1200`
+4. `cost`, with `math_eval`: electricity of a year at full load. Formula: `w*24*365/1000*0.25`, w = `supply.wall_power`
+5. `air`, with `air_duct`: air to take the heat away. Fixed: `dT = 12`
 
 Not computed: quality of the answers.
 
@@ -2071,9 +2195,9 @@ Inputs:
 
 Steps:
 
-1. `array`, with `raid_storage`: space, speed, risk
-2. `backup`, with `backup_plan`: copy elsewhere
-3. `free`, with `None`: share of the array left free
+1. `array`, with `raid_storage`: space, speed, risk. Fixed: `afr = 0.015`
+2. `backup`, with `backup_plan`: copy elsewhere. Fixed: `daily_change = 0.01, rate = [110, "MB/s"], keep_fulls = 2, daily_kept = 14`
+3. `free`, with `math_eval`: share of the array left free. Formula: `1-d/u`, d = `backup.full_size`, u = `array.usable`
 
 Not computed: integrity checks; same batch of disks.
 
@@ -2092,9 +2216,9 @@ Inputs:
 Steps:
 
 1. `plan`, with `ip_subnet`: subnets
-2. `line`, with `network_delay`: transfer
-3. `wifi`, with `channel_capacity`: upper limit of the Wi-Fi
-4. `real`, with `None`: about half in practice, Mbit/s
+2. `line`, with `network_delay`: transfer. Fixed: `rtt = 0.02`
+3. `wifi`, with `channel_capacity`: upper limit of the Wi-Fi. Fixed: `kind = "awgn", bandwidth = 80000000.0`
+4. `real`, with `math_eval`: about half in practice, Mbit/s. Formula: `c*0.5/1e6`, c = `wifi.capacity`
 
 Not computed: firewall; coverage.
 
@@ -2112,9 +2236,9 @@ Inputs:
 
 Steps:
 
-1. `plan`, with `backup_plan`: space and time
-2. `ok`, with `None`: a copy is good
-3. `safe`, with `system_reliability`: at least one of three copies is good
+1. `plan`, with `backup_plan`: space and time. Fixed: `compression = 1.4, copies = 2`
+2. `ok`, with `math_eval`: a copy is good. Formula: `1-f`, f = `fail`
+3. `safe`, with `system_reliability`: at least one of three copies is good. Fixed: `common_cause = 0.001`
 
 Not computed: try a restore.
 
@@ -2133,8 +2257,8 @@ Inputs:
 Steps:
 
 1. `queue`, with `llm_serving_queue`: waiting
-2. `one`, with `availability`: one server
-3. `two`, with `system_reliability`: two servers behind a balancer
+2. `one`, with `availability`: one server. Fixed: `target = 0.9999`
+3. `two`, with `system_reliability`: two servers behind a balancer. Fixed: `common_cause = 0.0002`
 
 Not computed: peaks of traffic; database.
 
@@ -2155,7 +2279,7 @@ Steps:
 
 1. `cut`, with `chunk_plan`: pieces
 2. `index`, with `index_size`: memory
-3. `quality`, with `retrieval_metrics`: quality on a question
+3. `quality`, with `retrieval_metrics`: quality on a question. Fixed: `k = 3`
 
 Not computed: a test set of real questions.
 
@@ -2175,9 +2299,9 @@ Inputs:
 Steps:
 
 1. `size`, with `lora_size`: parameters
-2. `rate`, with `learning_rate_schedule`: learning rate
-3. `hours`, with `None`: hours
-4. `cost`, with `None`: electricity
+2. `rate`, with `learning_rate_schedule`: learning rate. Fixed: `peak = 0.0002, warmup = 100, steps = [0, 100, 1000]`
+3. `hours`, with `math_eval`: hours. Formula: `n*s/3600`, n = `steps`, s = `seconds`
+4. `cost`, with `math_eval`: electricity. Formula: `h*w/1000*0.25`, h = `hours`, w = `watts`
 
 Not computed: quality of the data; evaluation.
 
@@ -2194,8 +2318,8 @@ Inputs:
 Steps:
 
 1. `key`, with `key_strength`: random password
-2. `short`, with `key_strength`: the same with 8 characters
-3. `gain`, with `None`: bits gained
+2. `short`, with `key_strength`: the same with 8 characters. Fixed: `length = 8`
+3. `gain`, with `math_eval`: bits gained. Formula: `a-b`, a = `key.password_entropy_bits`, b = `short.password_entropy_bits`
 
 Not computed: passwords chosen by people are far weaker; second factor.
 
@@ -2212,11 +2336,11 @@ Inputs:
 
 Steps:
 
-1. `load`, with `cooling_load`: heat
-2. `air`, with `air_duct`: air
-3. `machine`, with `heat_pump`: electricity
-4. `pue`, with `None`: all the power over that of the machines
-5. `year`, with `None`: cost of a year of cooling
+1. `load`, with `cooling_load`: heat. Fixed: `surfaces = [[40, 0.5]], inside = 24`
+2. `air`, with `air_duct`: air. Fixed: `speed = 5, L = 10, K = 5`
+3. `machine`, with `heat_pump`: electricity. Fixed: `mode = "cooling", source = 12, sink = 45`
+4. `pue`, with `math_eval`: all the power over that of the machines. Formula: `(h+w+f)/h`, h = `heat`, w = `machine.electric_power`, f = `air.fan_power`
+5. `year`, with `math_eval`: cost of a year of cooling. Formula: `w*8760/1000*p`, w = `machine.electric_power`, p = `price`
 
 Not computed: a second machine for when the first stops.
 
@@ -2234,7 +2358,7 @@ Inputs:
 Steps:
 
 1. `test`, with `compare_models`: is it chance?
-2. `size`, with `sample_size`: questions to be sure with independent sets
+2. `size`, with `sample_size`: questions to be sure with independent sets. Fixed: `kind = "two_proportions", power = 0.8, alpha = 0.05`
 
 Not computed: questions like the real use.
 
@@ -2253,10 +2377,10 @@ Inputs:
 
 Steps:
 
-1. `loan`, with `loan_schedule`: payment
+1. `loan`, with `loan_schedule`: payment. Fixed: `method = "french"`
 2. `home`, with `property_return`: share of the income
-3. `up`, with `None`: rate two points higher
-4. `worse`, with `loan_schedule`: payment if a variable rate rises by 2 points
+3. `up`, with `math_eval`: rate two points higher. Formula: `r+0.02`, r = `rate`
+4. `worse`, with `loan_schedule`: payment if a variable rate rises by 2 points. Fixed: `method = "french"`
 
 Not computed: insurance and bank costs; the bank decides.
 
@@ -2278,9 +2402,9 @@ Inputs:
 
 Steps:
 
-1. `home`, with `property_return`: yields
-2. `bad`, with `property_return`: with a quarter of the time empty and prices still
-3. `even`, with `None`: payments of a year, to compare with the rent
+1. `home`, with `property_return`: yields. Fixed: `vacancy = 0.05, loan_years = 20, sale_costs = 0.03`
+2. `bad`, with `property_return`: with a quarter of the time empty and prices still. Fixed: `vacancy = 0.25, loan_years = 20, growth = 0, sale_costs = 0.03`
+3. `even`, with `math_eval`: payments of a year, to compare with the rent. Formula: `12*p`, p = `home.monthly_payment`
 
 Not computed: taxes change with the law and the buyer.
 
@@ -2297,9 +2421,9 @@ Steps:
 
 1. `area`, with `weighted_area`: commercial area
 2. `market`, with `property_return`: price for a m2
-3. `value`, with `None`: value
-4. `low`, with `None`: low end
-5. `high`, with `None`: high end
+3. `value`, with `math_eval`: value. Formula: `a*p`, a = `area.weighted_area`, p = `market.unit_price_mean`
+4. `low`, with `math_eval`: low end. Formula: `a*p`, a = `area.weighted_area`, p = `market.unit_price_low`
+5. `high`, with `math_eval`: high end. Formula: `a*p`, a = `area.weighted_area`, p = `market.unit_price_high`
 
 Not computed: state, floor, light, documents: they are in the factors.
 
@@ -2316,12 +2440,12 @@ Inputs:
 
 Steps:
 
-1. `fixed`, with `loan_schedule`: fixed
-2. `today`, with `loan_schedule`: variable, if it never moves
-3. `r2`, with `None`: two points more
-4. `bad`, with `loan_schedule`: variable after a rise, on the whole loan
-5. `gain`, with `None`: interest saved if the rates stay still
-6. `risk`, with `None`: interest lost if they rise at once
+1. `fixed`, with `loan_schedule`: fixed. Fixed: `method = "french"`
+2. `today`, with `loan_schedule`: variable, if it never moves. Fixed: `method = "french"`
+3. `r2`, with `math_eval`: two points more. Formula: `r+0.02`, r = `variable`
+4. `bad`, with `loan_schedule`: variable after a rise, on the whole loan. Fixed: `method = "french"`
+5. `gain`, with `math_eval`: interest saved if the rates stay still. Formula: `a-b`, a = `fixed.total_interest`, b = `today.total_interest`
+6. `risk`, with `math_eval`: interest lost if they rise at once. Formula: `b-a`, a = `fixed.total_interest`, b = `bad.total_interest`
 
 Not computed: when the rates move decides the result.
 
@@ -2342,7 +2466,7 @@ Inputs:
 Steps:
 
 1. `range`, with `scenario_simulation`: range
-2. `more`, with `None`: a quarter more every year
+2. `more`, with `math_eval`: a quarter more every year. Formula: `1.25*c`, c = `yearly`
 3. `better`, with `scenario_simulation`: with more savings
 
 Not computed: costs and taxes of the products.
@@ -2361,9 +2485,9 @@ Inputs:
 
 Steps:
 
-1. `now`, with `portfolio_risk`: risk in a year
-2. `least`, with `portfolio_risk`: mix with the least risk
-3. `future`, with `scenario_simulation`: ten years
+1. `now`, with `portfolio_risk`: risk in a year. Fixed: `days = 252`
+2. `least`, with `portfolio_risk`: mix with the least risk. Fixed: `optimise = "least_risk"`
+3. `future`, with `scenario_simulation`: ten years. Fixed: `years = 10`
 
 Not computed: crashes are larger than the normal law says; costs and taxes.
 
@@ -2380,10 +2504,10 @@ Inputs:
 
 Steps:
 
-1. `bond`, with `bond`: yield
-2. `y`, with `None`: rates one point higher
-3. `then`, with `bond`: price after the rise
-4. `loss`, with `None`: loss if sold then
+1. `bond`, with `bond`: yield. Fixed: `frequency = 2`
+2. `y`, with `math_eval`: rates one point higher. Formula: `y+0.01`, y = `bond.yield_rate`
+3. `then`, with `bond`: price after the rise. Fixed: `frequency = 2`
+4. `loss`, with `math_eval`: loss if sold then. Formula: `1-b/a`, a = `price`, b = `then.price`
 
 Not computed: risk of the issuer; taxes.
 
@@ -2405,7 +2529,7 @@ Steps:
 
 1. `even`, with `break_even`: pieces to break even
 2. `cash`, with `company_value`: does the money run out?
-3. `profit`, with `None`: profit of a year before taxes
+3. `profit`, with `math_eval`: profit of a year before taxes. Formula: `n*(p-v)-f`, n = `units`, p = `price`, v = `variable`, f = `fixed`
 
 Not computed: taxes and VAT; demand.
 
@@ -2423,11 +2547,11 @@ Inputs:
 
 Steps:
 
-1. `works`, with `cost_estimate`: cost of the works
-2. `all`, with `None`: all the costs, 4 % for the sale
-3. `profit`, with `None`: profit before taxes
-4. `year`, with `None`: return for a year
-5. `bad`, with `None`: profit if the sale is 8 % lower and the works 10 % dearer
+1. `works`, with `cost_estimate`: cost of the works. Fixed: `contingency = 0.15, vat = 0.1`
+2. `all`, with `math_eval`: all the costs, 4 % for the sale. Formula: `p+c+w+0.04*s`, p = `price`, c = `costs`, w = `works.total`, s = `sale`
+3. `profit`, with `math_eval`: profit before taxes. Formula: `s-a`, s = `sale`, a = `all`
+4. `year`, with `math_eval`: return for a year. Formula: `(1+g/a)^(12/m)-1`, g = `profit`, a = `all`, m = `months`
+5. `bad`, with `math_eval`: profit if the sale is 8 % lower and the works 10 % dearer. Formula: `0.92*s-1.0*a-0.1*w`, s = `sale`, a = `all`, w = `works.total`
 
 Not computed: taxes on the gain; time to sell.
 
@@ -2446,10 +2570,10 @@ Inputs:
 
 Steps:
 
-1. `capital`, with `cost_of_capital`: discount rate
-2. `net`, with `None`: net debt
+1. `capital`, with `cost_of_capital`: discount rate. Fixed: `rf = 0.03, market_premium = 0.05, cost_of_debt = 0.05, tax_rate = 0.24`
+2. `net`, with `math_eval`: net debt. Formula: `d-c`, d = `debt`, c = `cash`
 3. `value`, with `company_value`: value
-4. `w2`, with `None`: one point more
+4. `w2`, with `math_eval`: one point more. Formula: `w+0.01`, w = `capital.wacc`
 5. `low`, with `company_value`: value if the rate is one point higher
 
 Not computed: quality of the forecast; comparables of the market.
