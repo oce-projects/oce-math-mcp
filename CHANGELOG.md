@@ -2,6 +2,16 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.39.1 - 2026-12-29
+
+- **Fixed, unsafe side:** `oring_select`, `oring_groove`, `oring_gap` and `oring_material` ignored `"moving": "yes"` written as a
+  text: the seal counted as still and the back-up ring was missing. Same fault in `silicone`, `both_sides` and `heavy`
+  (`circlip`). In `geom3d_calc` the text `"no"` counted as yes (`invert`, `intrinsic`, `clockwise`, `left_hand`). Every
+  yes/no input now accepts true, false, "yes", "no", 1 and 0, and refuses any other value (D170).
+- `pump_suction`: the atmosphere given as `p_tank` is refused, because `p_tank` is a gauge pressure; a warning tells that
+  `fittings` = 1 is assumed. A bare pressure between 1,000 and 10,000 is suggested as Pa turned into bar, not as thousands of bar.
+- Limit per call: 10 s, it was 5 (D170).
+
 ## 0.39.0 - 2026-12-29
 
 - New drawer `seals_flanges`, level 53 (D169), 12 operations. **`oring_select` chooses an O-ring from the diameter and the

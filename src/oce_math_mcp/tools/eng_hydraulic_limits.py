@@ -349,7 +349,16 @@ def _suction(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     if height > 9000:
         raise _bad("params.altitude: height above the sea in m, up to 9000.")
     around = _ATM * (1 - 2.25577e-5 * height) ** 5.25588
-    tank = around + _gauge(p, "p_tank")
+    above = _gauge(p, "p_tank")
+    if abs(above - _ATM) < 0.02e5:
+        raise _bad(
+            "params.p_tank is the gauge pressure in the tank, above the atmosphere: leave it out for an open tank."
+        )
+    tank = around + above
+    if p.get("fittings") is None:
+        ctx.warn(
+            "fittings = 1 assumed (sum of the loss coefficients: inlet, bends, valve): give yours, or 0."
+        )
     strainer = _gauge(p, "filter_dp")
     t = celsius(p, "temperature", 20.0 if wet else 40.0)
     boil = _vapour(t, wet)

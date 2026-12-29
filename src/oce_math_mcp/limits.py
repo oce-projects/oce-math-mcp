@@ -14,10 +14,11 @@ SANDBOX_CODE_MAX = 8_000
 SANDBOX_OUTPUT_MAX = 10_000
 SANDBOX_SEQ_MAX = 10_000_000
 LEAN_CODE_MAX = 20_000
-TIMEOUT_S = 5.0
+# D170: 10 s, it was 5: the Hamiltonian of a double pendulum takes 3.1-5.6 s on a loaded computer.
+TIMEOUT_S = 10.0
 LEAN_TIMEOUT_S = 60.0
 # D104: degree of legendre/hermite/laguerre and of math_numeric.polyroots. Measured 2026-11-26: building
-# laguerre(200, x) 0.30 s, laguerre(300, x) 1.06 s, laguerre(500, x) 6.07 s (over the 5 s limit per call).
+# laguerre(200, x) 0.30 s, laguerre(300, x) 1.06 s, laguerre(500, x) 6.07 s (over the limit of that day, 5 s).
 POLY_DEGREE_MAX = 200
 # D103: loading Mathlib into the Lean REPL took 16.16 s (measured 2026-11-26); a cold disk can take much longer.
 LEAN_REPL_START_S = 300.0

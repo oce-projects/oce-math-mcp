@@ -17,8 +17,8 @@ def pool() -> ComputePool:
     p.close()
 
 
-def test_default_timeout_is_five_seconds() -> None:
-    assert limits.TIMEOUT_S == 5.0
+def test_default_timeout_is_ten_seconds() -> None:
+    assert limits.TIMEOUT_S == 10.0
     assert limits.LEAN_TIMEOUT_S == 60.0
 
 

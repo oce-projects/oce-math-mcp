@@ -22,6 +22,7 @@ import pytest
 import sympy as sp
 from scipy.integrate import quad
 
+from oce_math_mcp import limits
 from oce_math_mcp.envelope import Ctx
 from oce_math_mcp.errors import ToolError
 from oce_math_mcp.expr import parse
@@ -189,7 +190,7 @@ def test_woods_saxon_has_no_closed_form_but_a_number_with_at() -> None:
     with pytest.raises(ToolError, match="'at'") as err:
         run(potential_energy=v_text)
     # SymPy's default strategy took 16.03 s to give up here, over the 5 s limit of a call; Meijer G 0.10 s
-    assert time.perf_counter() - t0 < 5
+    assert time.perf_counter() - t0 < limits.TIMEOUT_S
     assert err.value.code == "MATH_ERROR"
     at = {"V0": 2.1, "R": 3.0, "a": 0.5, "mu": 1.3, "hbar": 0.7, "q": 1.9}
     out = run(potential_energy=v_text, at=at)
@@ -269,7 +270,7 @@ def test_woods_saxon_numbers_within_the_time_limit() -> None:
     at = {"V0": 50, "R": 4, "a": 0.6, "mu": 1, "hbar": 1, "q": 1}
     t0 = time.perf_counter()
     out = run(potential_energy="-V0/(1 + exp((r - R)/a))", at=at)
-    assert time.perf_counter() - t0 < 5
+    assert time.perf_counter() - t0 < limits.TIMEOUT_S
     want = born_numeric(lambda r: -50 / (1 + math.exp((r - 4) / 0.6)), 1.0, 1.0, 1.0)
     assert out["values"]["f"] == approx(want, 1e-10)
 

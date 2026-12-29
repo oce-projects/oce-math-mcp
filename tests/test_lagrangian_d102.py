@@ -18,6 +18,7 @@ import pytest
 import sympy as sp
 from scipy.optimize import minimize, minimize_scalar
 
+from oce_math_mcp import limits
 from oce_math_mcp.envelope import Ctx
 from oce_math_mcp.errors import ToolError
 from oce_math_mcp.expr import parse
@@ -154,7 +155,7 @@ def test_double_pendulum_textbook_and_time() -> None:
     )
     t0 = time.perf_counter()
     out = run(expr=lag, variables=["a", "b"], domain="positive")
-    assert time.perf_counter() - t0 < 5
+    assert time.perf_counter() - t0 < limits.TIMEOUT_S
     assert out["verified"] is True
     m1, m2, l1, l2, g = 1.2, 0.7, 1.5, 0.9, 9.81
     a, b, ad, bd, add, bdd = 0.4, -0.3, 0.8, -1.1, 0.25, -0.6

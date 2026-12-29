@@ -504,6 +504,8 @@ def choice(
     p: dict[str, Any], key: str, options: tuple[str, ...], default: str | None = None
 ) -> str:
     v = p.get(key, default)
+    if isinstance(v, bool) and "yes" in options:  # D170: true for "yes"
+        v = "yes" if v else "no"
     if v not in options and isinstance(v, str):  # D140: "simply supported", "Pinned-Pinned"
         same = [o for o in options if _spelling(o) == _spelling(v)]
         v = same[0] if len(same) == 1 else v

@@ -23,6 +23,7 @@ from typing import Any
 
 from ..envelope import Ctx
 from ..errors import ToolError
+from .common import yes_no
 from .eng_base import celsius, choice, fmt_sig, need, only, op, qty, within
 
 DELTA0 = 2.0e-10  # kg/(m s Pa), water vapour permeability of still air (ISO 13788)
@@ -318,9 +319,7 @@ def _absorber(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         r = need(p, "neck_radius", "length")
         s = need(p, "neck_area", "area") if p.get("neck_area") is not None else math.pi * r * r
         ln = need(p, "neck_length", "length", positive=False)
-        fl = p.get("flanged", True)
-        if not isinstance(fl, bool):
-            raise _bad("params.flanged: true (0.85 r per end) or false (0.85 r + 0.61 r).")
+        fl = yes_no(p, "flanged", True)
         leff = ln + (1.7 if fl else 1.46) * r
         vol = need(p, "cavity_volume", "volume")
         f = c / (2 * math.pi) * math.sqrt(s / (vol * leff))

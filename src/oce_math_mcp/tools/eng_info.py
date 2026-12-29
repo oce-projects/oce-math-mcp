@@ -25,6 +25,7 @@ from scipy.special import erfc, erfcinv
 
 from ..envelope import Ctx
 from ..errors import ToolError
+from .common import yes_no
 from .eng_base import choice, fmt_sig, integer, need, only, op, qty, temperature
 
 C0 = 299_792_458.0  # m/s, speed of light (exact, SI 2019)
@@ -231,9 +232,7 @@ def _ham_positions(k: int) -> tuple[int, int]:
 
 @op("hamming_code", ("data", "received", "extended", "data_bits"))
 def _hamming(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
-    ext = p.get("extended", False)
-    if not isinstance(ext, bool):
-        raise _bad("params.extended: true (SECDED, one overall parity bit) or false.")
+    ext = yes_no(p, "extended")
     if (p.get("data") is None) == (p.get("received") is None):
         raise _bad(
             "Give params.data (to encode) or params.received with params.data_bits (to decode)."
@@ -365,9 +364,7 @@ def _crc_op(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         poly, init, xorout = _int(p, "poly"), _int(p, "init", 0), _int(p, "xorout", 0)
         if max(poly, init, xorout) >> w:
             raise _bad(f"poly, init and xorout must fit in {w} bits.")
-        refin, refout = p.get("refin", False), p.get("refout", False)
-        if not isinstance(refin, bool) or not isinstance(refout, bool):
-            raise _bad("params.refin and params.refout: true or false.")
+        refin, refout = yes_no(p, "refin"), yes_no(p, "refout")
     v = _crc(data, w, poly, init, refin, refout, xorout)
     digits = (w + 3) // 4
     out = {"crc": v, "crc_hex": f"0x{v:0{digits}X}", "width": w, "poly": f"0x{poly:0{digits}X}", "preset": name,

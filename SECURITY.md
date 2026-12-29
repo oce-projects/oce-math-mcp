@@ -25,7 +25,7 @@ The server runs mathematics written by a language model. It treats that text as 
 | no code execution from model text | allow-list AST parser; no `eval`, `exec`, `sympify` or `parse_expr` on input | D5, D31 |
 | `python_sandbox` | an AST interpreter written for this project, not `exec`; modules and functions from an allow list; dangerous attributes blocked | D13, D28, D29 |
 | `lean_check` | code that can run programs or add axioms is refused (`#eval`, `elab`, `macro`, `run_cmd`, `axiom`, `native_decide` and others) | D36 |
-| runaway computations | every call runs in a separate process; after 5 s the process is killed and replaced; Lean has 60 s | D6, D16, D32 |
+| runaway computations | every call runs in a separate process; after 10 s the process is killed and replaced; Lean has 60 s | D6, D16, D32 |
 | memory | 2,048 MB per computing process (Job Object on Windows, `RLIMIT_AS` on Linux) | D13 |
 | input size | expressions up to 2,000 characters, exponents up to 10,000 in absolute value | D6 |
 

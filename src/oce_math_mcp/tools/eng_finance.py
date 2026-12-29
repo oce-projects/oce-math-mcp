@@ -22,6 +22,7 @@ from scipy.stats import norm
 
 from ..envelope import Ctx
 from ..errors import ToolError
+from .common import yes_no
 from .eng_base import choice, fmt_sig, from_text, integer, only, op
 
 
@@ -525,9 +526,7 @@ def _rates(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     else:
         c, r = _f(p, "payment", strict=False), _f(p, "rate", lo=-1.0)
         g = _f(p, "growth", lo=-1.0, default=0.0)
-        due = p.get("due", False)
-        if not isinstance(due, bool):
-            raise _bad("params.due: true (payments at the start of each period) or false.")
+        due = yes_no(p, "due")
         if mode == "perpetuity":
             if r <= g:
                 raise _bad("A perpetuity needs rate > growth.")

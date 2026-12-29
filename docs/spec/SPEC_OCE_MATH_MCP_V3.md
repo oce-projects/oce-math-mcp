@@ -369,7 +369,7 @@ Wrong keys, fields, operations and functions get the closest valid names; a hint
 | `math_numeric.digits` | <= 1,000 |
 | `python_sandbox.code` | <= 8,000 characters; output <= 10,000 characters, beyond that it is truncated with a warning |
 | `lean_check.code` | <= 20,000 characters |
-| Time per call | 5.0 s; `lean_check` 60 s (and 300 s once to load Mathlib into the Lean REPL, D103) |
+| Time per call | 10.0 s (5.0 s before 0.39.1, D170); `lean_check` 60 s (and 300 s once to load Mathlib into the Lean REPL, D103) |
 | Memory of the calculation process | 2 GiB (Windows: Job Object; Linux: `RLIMIT_AS`) |
 
 ### 2.4 Security (D5, D13)
@@ -658,7 +658,7 @@ The second pass also matters for the breaks, whose thresholds follow the window 
 `sin(1/x) + 1/(x - 0.5)` the first window (-281 to 283) turned the oscillation at 0 into a jump.
 
 Limits: at most 5 functions (`LIMIT_EXCEEDED`); the sampling stops at 2.5 s with a warning, so the call
-stays within the 5 s timeout (one `besselj` point takes 0.82-2.11 ms); the grid and the refinement stop
+stays within the 10 s timeout (one `besselj` point takes 0.82-2.11 ms); the grid and the refinement stop
 at 70% of it, so the break searches always run, and each x is evaluated once (the second pass reuses
 the values); SVG at most 120,000 characters
 (`LIMIT_EXCEEDED`); no real value on the interval: `MATH_ERROR`; one curve without real values: warning.

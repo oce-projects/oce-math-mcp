@@ -38,6 +38,7 @@ from typing import Any
 from ..constants import lookup
 from ..envelope import Ctx
 from ..errors import ToolError
+from .common import yes_no
 from .eng_base import choice, fmt_sig, need, one_of, only, op, qty, range_guard, units_for
 
 G = lookup("Newtonian constant of gravitation")[1]
@@ -246,11 +247,7 @@ def _sphere(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         mu = G * mass
     else:
         mass, mu = None, need(p, "mu", None)
-    shell = p.get("shell", False)
-    if not isinstance(shell, bool):
-        raise ToolError(
-            "INVALID_ARGUMENT", "params.shell: true (hollow thin shell) or false (solid)."
-        )
+    shell = yes_no(p, "shell")
     if r >= big_r:
         g, phi = mu / (r * r), -mu / r
         ctx.formula = "outside: g = G M / r^2, Phi = -G M / r"

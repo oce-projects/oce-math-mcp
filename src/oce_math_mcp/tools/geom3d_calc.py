@@ -17,6 +17,7 @@ import numpy as np
 from .. import limits
 from ..envelope import Ctx
 from ..errors import NOT_FINITE, ToolError
+from .common import yes_no
 
 Op = Callable[[dict[str, Any], Ctx], dict[str, Any]]
 OPS: dict[str, Op] = {}
@@ -272,7 +273,7 @@ def _transform(args: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         t = vec(args["translation"], "translation") if args.get("translation") else np.zeros(3)
         T = _hom(euler_matrix(angles, str(p.get("sequence", "XYZ"))), t)
     inv = np.linalg.inv(T)
-    if p.get("invert"):
+    if yes_no(p, "invert"):
         T, inv = inv, T
     out: dict[str, Any] = {"matrix": T.tolist(), "inverse": inv.tolist()}
     if args.get("v1"):
@@ -287,7 +288,7 @@ def _quat(args: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     p = P(args)
     seq = str(p.get("sequence", "XYZ"))
     Rot = _scipy_rot()
-    scipy_seq = seq.upper() if p.get("intrinsic") else seq.lower()
+    scipy_seq = seq.upper() if yes_no(p, "intrinsic") else seq.lower()
     if args.get("quat"):
         q = vec(args["quat"], "quat", 4)
         q = unit(q, "quat")
@@ -427,7 +428,7 @@ def _pcd(args: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     r = num(p, "pcd_diameter") / 2
     start = num(p, "start_angle_deg", 0.0, positive=False)
     c = vec(p.get("center", [0, 0]), "params.center", 2)
-    sign = -1 if p.get("clockwise") else 1
+    sign = -1 if yes_no(p, "clockwise") else 1
     step = 360.0 / n
     holes = []
     for k in range(n):
@@ -871,7 +872,7 @@ def _curve(args: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     if kind == "helix":
         r, pitch, turns = num(p, "radius"), num(p, "pitch"), num(p, "turns")
         t = np.linspace(0, 2 * math.pi * turns, n)
-        sign = -1 if p.get("left_hand") else 1
+        sign = -1 if yes_no(p, "left_hand") else 1
         pts = np.column_stack([r * np.cos(t), sign * r * np.sin(t), pitch * t / (2 * math.pi)]) + c
         length = turns * math.hypot(2 * math.pi * r, pitch)
     elif kind == "involute":

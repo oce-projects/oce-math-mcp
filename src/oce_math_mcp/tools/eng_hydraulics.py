@@ -36,9 +36,10 @@ def _pressure(p: dict[str, Any], key: str = "p") -> float:
     """A hydraulic pressure: a bare 180 is bar written without its unit, not 180 Pa."""
     raw = from_text(p.get(key))
     if isinstance(raw, int | float) and not isinstance(raw, bool) and 0 < raw < 1e4:
+        bar = raw / 1e5 if raw >= 1000 else raw  # D170: 5000 is Pa, 180 is bar without its unit
         raise _bad(
-            f'params.{key} = {raw:g} without a unit is in Pa, too small here: write [{raw:g}, "bar"].',
-            f'{{"{key}": [{raw:g}, "bar"]}}',
+            f'params.{key} = {raw:g} without a unit is in Pa, too small here: write [{bar:g}, "bar"].',
+            f'{{"{key}": [{bar:g}, "bar"]}}',
         )
     return need(p, key, "pressure")
 

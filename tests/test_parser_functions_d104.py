@@ -134,7 +134,7 @@ def test_degree_limit_and_bad_degrees() -> None:
             with pytest.raises(ToolError) as exc:
                 p(f"{name}({deg}, x)")
             assert exc.value.code == "LIMIT_EXCEEDED", (name, deg)
-    assert time.perf_counter() - t0 < 5
+    assert time.perf_counter() - t0 < limits.TIMEOUT_S
     assert p("laguerre(-2, x)") == (x + 1) * sp.exp(x)  # SymPy: L_(-n) = exp(x) L_(n-1)(-x)
     for bad in ("hermite(-1, x)", "laguerre(5/2, x)"):
         with pytest.raises(ToolError) as exc:

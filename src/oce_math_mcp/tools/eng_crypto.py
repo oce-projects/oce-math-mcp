@@ -23,6 +23,7 @@ from sympy import isprime
 
 from ..envelope import Ctx
 from ..errors import ToolError
+from .common import yes_no
 from .eng_base import choice, fmt_sig, integer, need, only, op
 
 _MAX_BITS = 4096
@@ -254,7 +255,7 @@ def _ec(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         out["double"] = _fmt_pt(_ec_add(g, g, a, pm))
         if p.get("scalar") is not None:
             out["multiple"] = _fmt_pt(_ec_mul(_big(p, "scalar"), g, a, pm))
-    if p.get("count_points", False):
+    if yes_no(p, "count_points"):
         if pm > 200_003:
             raise _bad("count_points: only for p <= 200003 (naive count).")
         # N = p + 1 + sum over x of the Legendre symbol of x^3 + a x + b
@@ -337,9 +338,7 @@ def _classical(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     }
     only(p, cipher, allowed[cipher] | {"text", "decrypt"}, "cipher")
     t = _text(p)
-    dec = p.get("decrypt", False)
-    if not isinstance(dec, bool):
-        raise _bad("params.decrypt: true or false.")
+    dec = yes_no(p, "decrypt")
     sign = -1 if dec else 1
     if cipher in ("caesar", "rot13"):
         k = 13 if cipher == "rot13" else _big(p, "shift", default=3) % 26

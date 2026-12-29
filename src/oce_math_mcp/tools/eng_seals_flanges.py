@@ -17,6 +17,7 @@ from itertools import pairwise
 from typing import Any, cast
 
 from ..envelope import Ctx
+from .common import yes_no
 from .eng_base import celsius, choice, fmt_sig, need
 from .eng_design import op, share
 from .eng_hydraulic_parts import _limits
@@ -219,7 +220,7 @@ def _oring_gap(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
             "Give p, gap (bore minus piston or rod) or both.",
             '{"p": [250, "bar"], "gap": [0.1, "mm"]}',
         )
-    soft = 0.4 if p.get("silicone") is True else 1.0
+    soft = 0.4 if yes_no(p, "silicone") else 1.0
     out: dict[str, Any] = {}
     text = []
     bar = 0.0
@@ -236,7 +237,7 @@ def _oring_gap(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         gap = _length(p, "gap", 0.05) * 1000
         if gap > 2:
             raise _bad("params.gap: the clearance on the diameter, up to 2 mm.")
-        pick, limits = _hardness(bar, gap, p.get("moving") is True, soft)
+        pick, limits = _hardness(bar, gap, yes_no(p, "moving"), soft)
         out["largest_pressure"] = {n: v * 1e5 for n, v in limits}
         text.append(
             f"with {fmt_sig(gap)} mm: "
@@ -263,7 +264,8 @@ def _oring_gap(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
 )
 def _oring_select(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     kind, size, bar = choice(p, "kind", _KINDS, "piston"), _mm(p, "D"), _pressure(p) / 1e5
-    moving, face = p.get("moving") is True, kind.startswith("face")
+    moving, face = yes_no(p, "moving"), kind.startswith("face")
+    rings = 2 if yes_no(p, "both_sides") else 1
     all_series = ("as568", "metric")  # without series: AS568 first, metric when none of them fits
     wanted = all_series if p.get("series") is None else (choice(p, "series", all_series),)
     if face and moving:
@@ -299,13 +301,7 @@ def _oring_select(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
                     "These two zones leave no clearance: the parts would not go together freely."
                 )
         pick, limits = _hardness(bar, gap, moving, 1.0)
-    backup = (
-        0
-        if pick is not None and "back-up" not in pick
-        else 0
-        if face
-        else (2 if p.get("both_sides") is True else 1)
-    )
+    backup = 0 if pick is not None and "back-up" not in pick else 0 if face else rings
     top_e, low_e = {
         "piston": (0.06, 0.0),
         "rod": (0.01, -0.03),
@@ -419,7 +415,7 @@ def _oring_select(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
 @op("oring_groove", ("d1", "d2", "dash", "kind", "D", "depth", "width", "moving", "swell"))
 def _oring_groove(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     """Check of a groove already drawn."""
-    kind, moving = choice(p, "kind", _KINDS, "piston"), p.get("moving") is True
+    kind, moving = choice(p, "kind", _KINDS, "piston"), yes_no(p, "moving")
     if p.get("dash") is not None:
         cs, d1, _ = _dash(_dash_of(p))
     else:
@@ -511,7 +507,7 @@ def _oring_material(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
             why.append(f"stiff below {a} C")
         if high > b:
             why.append(f"too hot above {b} C")
-        if p.get("moving") is True and name == "VMQ":
+        if yes_no(p, "moving") and name == "VMQ":
             why.append("too weak to move")
         verdict = "no" if why else "good" if marks[i] == 2 else "fair"
         rows.append(
@@ -870,7 +866,7 @@ def _circlip(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     if (p.get("shaft") is None) == (p.get("bore") is None):
         raise _bad("Give shaft or bore, the diameter of the part.", '{"shaft": [30, "mm"]}')
     key = "shaft" if p.get("shaft") is not None else "bore"
-    rows = _table()["circlip"][key + ("_heavy" if p.get("heavy") is True else "")]
+    rows = _table()["circlip"][key + ("_heavy" if yes_no(p, "heavy") else "")]
     d = _mm(p, key, 1)
     row = next((r for r in rows if abs(r[0] - d) < 1e-6), None)
     if row is None:

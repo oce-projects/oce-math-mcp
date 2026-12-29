@@ -66,6 +66,18 @@ def test_apex_not_terminal_and_landing_terminal() -> None:
     assert r["stopped_by"] == 1 and rel(r["t_end"], t_land) and len(r["t"]) == 5
 
 
+def test_terminal_as_text_and_the_refusal_names_the_event() -> None:
+    args = {**PROJ, "x0": [0, 3, 12, 15], "bounds": [0, 50]}
+    apex = {"expr": "vy", "direction": "falling"}
+    land = {"expr": "y", "direction": "falling", "terminal": "yes"}
+    assert ode(**args, events=[apex | {"terminal": "no"}, land])["stopped_by"] == 1
+    assert ode(**args, events=[apex | {"terminal": "yes"}, land])["stopped_by"] == 0
+    resp = call(
+        "math_numeric", operation="ode_ivp", **args, events=[apex, land | {"terminal": "maybe"}]
+    )
+    assert "events[1].terminal" in resp["error"]["message"]
+
+
 def test_linear_drag_against_exact_solution() -> None:
     k, vx0, vy0, h0 = 0.3, 25.0, 18.0, 2.0
 
@@ -125,7 +137,10 @@ def test_without_events_result_keys_unchanged() -> None:
     [
         ([{"expr": "z"}], "INVALID_ARGUMENT"),  # unknown variable
         ([{"expr": "y", "direction": "down"}], "INVALID_ARGUMENT"),
-        ([{"expr": "y", "terminal": "yes"}], "INVALID_ARGUMENT"),
+        (
+            [{"expr": "y", "terminal": "maybe"}],
+            "INVALID_ARGUMENT",
+        ),  # "yes" and "no" are valid (D170)
         ([{"expr": "y", "when": 1}], "INVALID_ARGUMENT"),  # unexpected key
         (["y"], "INVALID_ARGUMENT"),  # an object is needed
         ([{"direction": "falling"}], "INVALID_ARGUMENT"),  # expr missing

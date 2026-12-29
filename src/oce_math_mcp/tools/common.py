@@ -221,6 +221,20 @@ def check_bound_order(lims: list[tuple[Any, Any, Any]]) -> None:
             )
 
 
+def yes_no(p: dict[str, Any], key: str, default: bool = False, where: str = "params") -> bool:
+    """D170: a yes/no input as true, false, "yes", "no", 1 or 0; any other value is an error, never ignored."""
+    raw = p.get(key)
+    if raw is None:
+        return default
+    word = raw.strip().lower() if isinstance(raw, str) else raw
+    if isinstance(word, str | int):
+        if word in ("yes", "true", 1):
+            return True
+        if word in ("no", "false", 0):
+            return False
+    raise ToolError("INVALID_ARGUMENT", f"{where}.{key}: true or false.", f'{{"{key}": true}}')
+
+
 def is_zero(expr: Any) -> bool:
     """Symbolic zero, with numeric fallback on fixed points.
 

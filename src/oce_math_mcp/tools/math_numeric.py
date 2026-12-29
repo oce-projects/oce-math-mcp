@@ -18,7 +18,16 @@ from ..envelope import Ctx
 from ..errors import ToolError
 from ..expr import parse, parse_relation, split_list
 from ..numfunc import compile_expr, compile_mp, to_mp
-from .common import auto_vars, check_bound_order, expr_of, grammar, rel_parts, symbols_for, value_of
+from .common import (
+    auto_vars,
+    check_bound_order,
+    expr_of,
+    grammar,
+    rel_parts,
+    symbols_for,
+    value_of,
+    yes_no,
+)
 
 Op = Callable[[dict[str, Any], Ctx], dict[str, Any]]
 OPS: dict[str, Op] = {}
@@ -695,9 +704,7 @@ def _ode_events(
                 f"events[{i}].direction: use both, rising or falling.",
                 _EVENT_EXAMPLE,
             )
-        terminal = ev.get("terminal", True)
-        if not isinstance(terminal, bool):
-            raise ToolError("INVALID_ARGUMENT", f"events[{i}].terminal must be true or false.")
+        terminal = yes_no(ev, "terminal", True, f"events[{i}]")
         e = parse(text, g)
         unknown = sorted(str(s) for s in getattr(e, "free_symbols", set()) - set(syms))
         if unknown:

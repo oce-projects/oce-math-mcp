@@ -21,6 +21,7 @@ from scipy import stats
 
 from ..envelope import Ctx
 from ..errors import ToolError
+from .common import yes_no
 from .eng_base import choice, fmt_sig, integer, only, op
 
 _ALT = ("two-sided", "less", "greater")
@@ -129,9 +130,7 @@ def _hypothesis(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         m1, s1, n1 = _summary(p, "x", "1")
         m2, s2, n2 = _summary(p, "y", "2")
         d0 = _f(p, "delta0", default=0.0)
-        eq = p.get("equal_var", False)
-        if not isinstance(eq, bool):
-            raise _bad("params.equal_var: true (pooled) or false (Welch, default).")
+        eq = yes_no(p, "equal_var")
         if eq:
             sp2 = ((n1 - 1) * s1**2 + (n2 - 1) * s2**2) / (n1 + n2 - 2)
             se, df = math.sqrt(sp2 * (1 / n1 + 1 / n2)), float(n1 + n2 - 2)
@@ -331,7 +330,7 @@ def _ci(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     else:
         m1, s1, n1 = _summary(p, "x", "1")
         m2, s2, n2 = _summary(p, "y", "2")
-        if p.get("equal_var", False) is True:
+        if yes_no(p, "equal_var"):
             sp2 = ((n1 - 1) * s1**2 + (n2 - 1) * s2**2) / (n1 + n2 - 2)
             se, df = math.sqrt(sp2 * (1 / n1 + 1 / n2)), float(n1 + n2 - 2)
         else:
@@ -368,9 +367,7 @@ def _regression(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         )
     if xm.shape[0] != y.size:
         raise _bad("params.x and params.y must have the same number of observations.")
-    icpt = p.get("intercept", True)
-    if not isinstance(icpt, bool):
-        raise _bad("params.intercept: true (default) or false.")
+    icpt = yes_no(p, "intercept", True)
     conf = _f(p, "confidence", lo=0.0, hi=1.0, default=0.95)
     design = np.hstack([np.ones((y.size, 1)), xm]) if icpt else xm
     n, k = design.shape
@@ -483,9 +480,7 @@ def _anova(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         "group_means": [float(x.mean()) for x in groups],
         "alpha": alpha,
     }
-    tk = p.get("tukey", False)
-    if not isinstance(tk, bool):
-        raise _bad("params.tukey: true or false.")
+    tk = yes_no(p, "tukey")
     if tk:
         pairs = []
         for i in range(a):

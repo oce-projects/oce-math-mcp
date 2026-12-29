@@ -149,6 +149,6 @@ Never fill a missing input with the example: ask for it.
 ## Do not
 
 - Do not start the HTTP transport with `--host 0.0.0.0`: it has no authentication.
-- Do not use `--no-pool` for normal use: without the computing processes the 5 s timeout cannot stop a
+- Do not use `--no-pool` for normal use: without the computing processes the 10 s timeout cannot stop a
   computation.
 - Do not edit files inside the repo to make a check pass. Report the failing check to the user instead.

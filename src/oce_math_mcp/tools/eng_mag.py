@@ -26,6 +26,7 @@ import scipy.constants as _sc
 
 from ..envelope import Ctx
 from ..errors import ToolError
+from .common import yes_no
 from .eng_base import acosh1p, choice, fmt_sig, integer, log_ratio, need, only, op, qty, units_for
 
 MU0 = float(_sc.mu_0)
@@ -355,7 +356,7 @@ def _inductance(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     if (
         geo in ("circular_loop", "rectangle", "parallel_wires")
         and p.get("Y") is None
-        and not p.get("hf")
+        and not yes_no(p, "hf")
     ):
         ctx.warn("Y = 1 (uniform current, low frequency) if not given.")
     ctx.units = units_for(out, _IND_UNITS)
