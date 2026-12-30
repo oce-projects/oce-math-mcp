@@ -62,7 +62,20 @@
   ["cutting force of an end mill", "milling_force"],
   ["stiffness of a CNC router gantry", "gantry_stiffness"],
   ["stepper motor for a ball screw axis", "axis_drive"],
-  ["load on linear rails", "rail_load"]
+  ["load on linear rails", "rail_load"],
+  ["wall thickness of a 3D print", "print_wall"],
+  ["clearance for a 3D printed hole", "print_hole"],
+  ["heat-set insert in a 3D print", "print_screw"],
+  ["self-tapping screw in plastic", "print_screw"],
+  ["snap-fit hook", "snap_arm"],
+  ["snap lid of a round box", "snap_ring"],
+  ["strength of a 3D printed bracket", "print_strength"],
+  ["how to orient the layers of a print", "print_orientation"],
+  ["press a steel shaft into a printed hub", "print_press_fit"],
+  ["shrinkage of ABS prints", "print_size"],
+  ["do I need supports for this overhang", "print_overhang"],
+  ["living hinge", "living_hinge"],
+  ["3D printed bolt", "print_thread"]
  ],
  "held_out": [
   ["how thick must the wall of a gas cylinder be", "pressure_vessel"],

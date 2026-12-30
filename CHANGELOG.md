@@ -2,6 +2,14 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.44.0 - 2026-12-30
+
+- **Design of 3D-printed parts**: new drawer `printed_parts` in level 25 (D179), 12 operations for any CAD program and any slicer:
+  `print_wall`, `print_hole`, `print_screw`, `print_thread`, `snap_arm`, `snap_ring`, `print_strength`, `print_orientation`,
+  `print_press_fit`, `print_size`, `print_overhang`, `living_hinge`. Plastics: PLA, PETG, ABS, ASA, PC, or measured values.
+- Four guided projects: `printed_snap_box`, `printed_load_bracket`, `printed_shaft_joint`, `printed_water_vessel`.
+- Guided projects can hold `design_rules`: rules for the shape, given with the results.
+
 ## 0.43.0 - 2026-12-30
 
 - **Fixed, unsafe side: `pv_string` ignored the tolerance of the data sheet on the voltage of the modules.**

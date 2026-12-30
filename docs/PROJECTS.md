@@ -1,6 +1,6 @@
 # Guided projects
 
-109 chains of calculations, run by the tool `projects`. This page is written by
+113 chains of calculations, run by the tool `projects`. This page is written by
 `tools/docs/projects_page.py` from the data of the package: do not edit it by hand.
 
 The projects help and check a design. They do not replace the standards in force or a professional.
@@ -50,6 +50,8 @@ steps that it contains; it is named in their details. The others have no such co
 | [`engine_four_stroke_parts`](#engine_four_stroke_parts) | Parts of a four-stroke engine | From bore, stroke and speed to piston, pin, rings, rod, crankshaft, flywheel, head and cooling. |
 | [`small_generator`](#small_generator) | Small generator compared: engine, gas turbine, fuel cell | Fuel that 500 W to a few kW need with a piston engine, a microturbine and a fuel cell, and why no set can feed itself. |
 | [`small_router`](#small_router) | Small milling machine for aluminium | Cutting force, stiffness of the gantry, rails, screw and motor of a small CNC machine. |
+| [`printed_shaft_joint`](#printed_shaft_joint) | Printed knob, wheel or pulley on a metal shaft | Hold a shaft and a bearing in a printed part: press fit, screw on a flat, and holes to draw. |
+| [`printed_water_vessel`](#printed_water_vessel) | 3D-printed container for water, outdoors | Wall and bottom of a round container, leaks, sun and movement with the temperature. |
 
 ## Electronics
 
@@ -113,6 +115,8 @@ steps that it contains; it is named in their details. The others have no such co
 | [`diy_cnc_router`](#diy_cnc_router) | Home-made CNC router | Screw, motor, guides and stiffness of an axis. |
 | [`welded_frame`](#welded_frame) | Welded frame | Resistance of the weld, heat and preheating. |
 | [`hardened_pin`](#hardened_pin) | Hardened pin | Hardness from carbon, strength and depth of case. |
+| [`printed_snap_box`](#printed_snap_box) | 3D-printed box with a snap lid | Walls, snap hooks, play of the lid and screws of a printed box that opens and closes. |
+| [`printed_load_bracket`](#printed_load_bracket) | 3D-printed bracket for a constant load | Is a printed bracket strong enough for years, how to orient it, and which screws? |
 
 ## Automation and robotics
 
@@ -2883,3 +2887,163 @@ Steps:
 5. `axis`, with `axis_drive`: torque of the motor and lost steps. Fixed: `type = "screw", acceleration = 0.5, motor_current = 2.8, inductance = 0.0032, resistance = 1.1, supply_voltage = 36`
 
 Not computed: joints, spindle holder and tool: the real machine is softer; vibration and chatter: tool_deflection and a tap test; chips, coolant, guards and emergency stop; tolerances of the assembly.
+
+### `printed_snap_box`
+
+3D-printed box with a snap lid. Walls, snap hooks, play of the lid and screws of a printed box that opens and closes.
+
+Inputs:
+
+- `material`: plastic: PLA, PETG, ABS, ASA or PC (example: `"PETG"`)
+- `nozzle`: diameter of the nozzle, m (example: `0.0004`)
+- `layer`: layer height, m (example: `0.0002`)
+- `size`: longest inside dimension of the box, m (example: `0.12`)
+- `arm`: length available for the snap arm, m (example: `0.02`)
+- `undercut`: how far the hook holds, m (example: `0.001`)
+- `width`: width of a hook, m (example: `0.008`)
+- `hooks`: number of hooks (example: `2`)
+- `screw`: screw that holds the board inside, M2 to M6 (example: `"M3"`)
+- `hole_error`: how much smaller a printed hole comes out, m (measure a test piece) (example: `0.0002`)
+
+Steps:
+
+1. `wall`, with `print_wall`: wall made of whole perimeters. Fixed: `use = "functional"`
+2. `hook`, with `snap_arm`: thickness of the hook, strain, forces to close and to open. Fixed: `use = "often"`
+3. `hook_lines`, with `print_wall`: the hook too is made of whole perimeters: take the nearest value below thickness_max. Fixed: `use = "visual"`
+4. `lid`, with `print_hole`: play between the lid and the box: use the clearance, not the diameter. Fixed: `fit = "sliding", shaft = "printed", hole_error = 0`
+5. `size`, with `print_size`: shrinkage on the longest side
+6. `post`, with `print_screw`: hole and post for the screws of the board
+7. `slot`, with `print_overhang`: the slot above the hook is a bridge
+
+Rules for the shape:
+
+- Print the hooks lying: the layers must run along the arm. If the box stands upright, make the hooks as separate parts or bend the wall sideways.
+- Fillet at the root of the hook of half its thickness; no sharp corner.
+- Entry slope 30 degrees; return slope 45 degrees if it must open, 90 if it must never open.
+- A stop behind the hook limits the bending; when closed the hook is free of stress.
+- A step all around, not the hooks, centres the lid; round the vertical corners, 2 mm or more, against warping.
+- Chamfer the lower edge by 0.3-0.5 mm: the first layer comes out wider.
+
+Not computed: impact when the box falls; dust and water: a seal needs its own groove; heat of the electronics.
+
+### `printed_load_bracket`
+
+3D-printed bracket for a constant load. Is a printed bracket strong enough for years, how to orient it, and which screws?
+
+Inputs:
+
+- `material`: plastic: PLA, PETG, ABS, ASA or PC (example: `"PETG"`)
+- `force`: load, N (example: `40`)
+- `arm`: distance of the load from the wall, m (example: `0.08`)
+- `b`: width of the bracket, m (example: `0.03`)
+- `h`: height at the root, m (example: `0.03`)
+- `infill`: infill, share from 0 to 1 (example: `0.3`)
+- `notch`: stress concentration at the root: 1.5 with a good fillet, 3 with a sharp corner (example: `1.5`)
+- `spacing`: vertical distance between the upper screw and the lower edge, m (example: `0.05`)
+- `screw`: screw, M2 to M12 (example: `"M5"`)
+- `temperature`: highest temperature of use, C (example: `40`)
+- `nozzle`: diameter of the nozzle, m (example: `0.0004`)
+- `layer`: layer height, m (example: `0.0002`)
+
+Steps:
+
+1. `wall`, with `print_wall`: structural wall. Fixed: `use = "structural"`
+2. `root`, with `print_strength`: root with the layers along the arm: this is the design. Fixed: `load_type = "sustained", layers = "along"`
+3. `wrong`, with `print_strength`: the same bracket printed so that the load opens the layers: to compare. Fixed: `load_type = "sustained", layers = "across"`
+4. `side`, with `print_orientation`: which axis must be vertical: x along the arm, y sideways, z upwards. Fixed: `load_type = "sustained"`
+5. `pull`, with `math_eval`: pull on the upper screw, N. Formula: `F*L/a`, F = `force`, L = `arm`, a = `spacing`
+6. `head`, with `print_screw`: plastic under the washer of the upper screw. Fixed: `method = "through", load_type = "sustained"`
+7. `brace`, with `print_overhang`: a brace under the arm prints without support up to this angle. Fixed: `angle_deg = 45`
+
+Rules for the shape:
+
+- Lay the bracket on its side: the layers follow the L from the wall to the load.
+- Fillet the inner corner with a radius of at least half the thickness, better a triangular brace.
+- Put material far from the centre: more perimeters and more height before more infill.
+- Solid plastic (perimeters only) around the screws, a wide washer or a metal sleeve under each head.
+- Hang twice the load for some days before use; for a load above people use metal.
+
+Not computed: anchors in the wall: use the operations for anchors; shocks and vibration; sunlight and ageing.
+
+### `printed_shaft_joint`
+
+Printed knob, wheel or pulley on a metal shaft. Hold a shaft and a bearing in a printed part: press fit, screw on a flat, and holes to draw.
+
+Inputs:
+
+- `material`: plastic: PLA, PETG, ABS, ASA or PC (example: `"PETG"`)
+- `d`: diameter of the shaft, m (example: `0.008`)
+- `D`: outside diameter of the hub, m (example: `0.024`)
+- `L`: length of the hub, m (example: `0.015`)
+- `torque`: torque to transmit, N m (example: `0.5`)
+- `bearing`: outside diameter of the bearing, m (example: `0.022`)
+- `bearing_width`: width of the bearing, m (example: `0.007`)
+- `bearing_hub`: outside diameter of the plastic around the bearing, m (example: `0.032`)
+- `screw`: screw on the flat of the shaft, M2 to M6 (example: `"M4"`)
+- `hole_error`: how much smaller a printed hole comes out, m (measure a test piece) (example: `0.0002`)
+- `temperature`: highest temperature of use, C (example: `40`)
+
+Steps:
+
+1. `press`, with `print_press_fit`: does friction alone hold the torque after creep?
+2. `share`, with `math_eval`: torque asked / torque held by the press fit: above 1 the screw is needed. Formula: `T/H`, T = `torque`, H = `press.holding_torque`
+3. `hole`, with `print_hole`: hole for the shaft. Fixed: `fit = "snug"`
+4. `push`, with `math_eval`: force of the screw on the flat of the shaft, N. Formula: `2*T/d`, T = `torque`, d = `d`
+5. `nut`, with `print_screw`: nut in a pocket of the hub against that force. Fixed: `method = "nut", axis = "horizontal"`
+6. `seat`, with `print_hole`: seat of the bearing. Fixed: `fit = "snug"`
+7. `seat_force`, with `print_press_fit`: largest interference of the seat of the bearing
+8. `heat`, with `print_size`: play lost or gained with the temperature against steel. Fixed: `T_min = 0, alpha_other = 1.2e-05`
+
+Rules for the shape:
+
+- Print with the axis of the hole vertical: the hub is made of closed rings.
+- A flat, a square or a key carries the torque; friction in plastic fades with time.
+- Print the test holes first and keep the measured error for that plastic and that printer.
+- Chamfer the entry by 0.5 mm; stop the bearing with a shoulder that touches only its outer ring.
+- Three thin ribs in the hole that crush give a better press fit than an exact diameter.
+
+Not computed: teeth of a printed gear or pulley; heat of a motor shaft; balance at high speed.
+
+### `printed_water_vessel`
+
+3D-printed container for water, outdoors. Wall and bottom of a round container, leaks, sun and movement with the temperature.
+
+Inputs:
+
+- `material`: plastic: PLA, PETG, ABS, ASA or PC (example: `"ASA"`)
+- `nozzle`: diameter of the nozzle, m (example: `0.0004`)
+- `layer`: layer height, m (example: `0.0002`)
+- `depth`: depth of the water, m (example: `0.3`)
+- `d`: inside diameter, m (example: `0.2`)
+- `wall`: thickness wanted for the wall, m (example: `0.004`)
+- `bottom`: thickness of the bottom, m (example: `0.008`)
+- `E`: elastic modulus of the plastic, Pa (example: `2380000000.0`)
+- `fixing`: distance between the outer screws of the support, m (example: `0.25`)
+- `T_min`: lowest temperature, C (example: `-10`)
+- `T_max`: highest temperature in the sun, C (example: `50`)
+
+Steps:
+
+1. `pressure`, with `math_eval`: pressure at the bottom, Pa. Formula: `1000*9.81*h`, h = `depth`
+2. `wall`, with `print_wall`: watertight wall. Fixed: `use = "watertight"`
+3. `shell`, with `pressure_vessel`: stress in the wall
+4. `radius`, with `math_eval`: radius, m. Formula: `d/2`, d = `d`
+5. `base`, with `plate_bending`: bottom resting on its edge: stress in the middle, along the layers. Fixed: `shape = "circle", support = "simply_supported", nu = 0.35`
+6. `soft`, with `math_eval`: how fast the bending of the wall fades with the height, 1/m. Formula: `(3*(1-v**2))**(1/4)/sqrt(r*t)`, v = `0.35`, r = `radius`, t = `wall.wall`
+7. `ratio`, with `math_eval`: stiffness of the wall against the bottom. Formula: `2*k*r*(t/h)**3/(1+v)`, k = `soft`, r = `radius`, t = `wall.wall`, h = `bottom`, v = `0.35`
+8. `corner`, with `math_eval`: bending stress of the wall where it meets the bottom, Pa: it opens the layers. Formula: `6*(c*p*r**2/8+p/(2*k**2))/(1+c)/t**2`, c = `ratio`, p = `pressure`, r = `radius`, k = `soft`, t = `wall.wall`
+9. `layers`, with `print_orientation`: printed upright, look at the axis z: the ring stress is in the layers, the bending in the corner is across them. Fixed: `load_type = "sustained"`
+10. `strip`, with `math_eval`: force that gives the same stress in the strip, N. Formula: `s*0.01*h`, s = `base.sigma_max`, h = `bottom`
+11. `floor`, with `print_strength`: strip of the bottom 1 cm wide with the stress of the step base, along the layers. Fixed: `load = "tension", b = 0.01, load_type = "sustained"`
+12. `move`, with `print_size`: slots for the screws against a steel support. Fixed: `alpha_other = 1.2e-05`
+
+Rules for the shape:
+
+- ASA outdoors; PETG only in the shade or in a light colour; not PLA: it softens in the sun and ages in the wet.
+- Print it upright, round, with one closed line for each perimeter: seams and square corners are where it leaks.
+- Fillet between wall and bottom of at least the thickness of the wall.
+- Holes for pipes: a flat face with a rubber seal and a nut on both sides, never a thread alone.
+- Leave room for ice, or empty it in winter; fill it for a day before use.
+- Not for drinking water: layer lines hold dirt and the plastic may not be certified.
+
+Not computed: ageing in the sun: published losses go from 0 to 40 % of the strength; wind and impact; pressure from a pump: do not use a printed vessel.

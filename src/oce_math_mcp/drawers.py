@@ -895,6 +895,35 @@ DRAWERS: tuple[Drawer, ...] = (
         fields=("params",),
     ),
     Drawer(
+        "printed_parts",
+        "eng_calc",
+        "Design of parts for filament 3D printing, for any CAD program (D179). Put the inputs in params, lengths as "
+        '[value, "mm"]; material PLA, PETG, ABS, ASA, PC or custom (E, strength, strength_z). print_wall: nozzle, layer_height, '
+        "thickness, use: perimeters and wall. print_hole: d, fit press, snug, sliding, free, print_in_place, hole_error "
+        "(measured), axis: hole to draw. print_screw: size, method self_tapping, insert, nut, through, force: hole, boss, "
+        "pull-out, torque. print_thread: size, print: printed screw. snap_arm: length, thickness, undercut (one may be "
+        "missing), width, arms, use: snap hook, strain and forces. snap_ring: d, wall, undercut: round lid. print_strength: "
+        "force, arm, b, h or d, wall, infill, layers along or across, load_type short, sustained, cyclic, temperature: stress, "
+        "largest force. print_orientation: sigma_x to tau_xz: which side up. print_press_fit: d, D_o, L, interference: shaft in "
+        "a printed hub. print_size: size, shrinkage or drawn and measured, T_min, T_max: scale, slots. print_overhang: "
+        "angle_deg, bridge: supports. living_hinge: thickness, length, angle_deg.",
+        (
+            "print_wall",
+            "print_hole",
+            "print_screw",
+            "print_thread",
+            "snap_arm",
+            "snap_ring",
+            "print_strength",
+            "print_orientation",
+            "print_press_fit",
+            "print_size",
+            "print_overhang",
+            "living_hinge",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
         "electrical_installations",
         "eng_calc",
         "Low-voltage electrical installations, IEC 60364 and IEC 60909 (D135). Put the inputs in "

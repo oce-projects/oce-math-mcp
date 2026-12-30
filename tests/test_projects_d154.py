@@ -138,6 +138,7 @@ def test_every_project_reaches_its_end(key: str) -> None:
         "steps",
         "not_covered",
         "checked_against",
+        "design_rules",
     }
     assert all(s.get("why") for s in x["steps"]), key
 

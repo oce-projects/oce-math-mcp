@@ -14476,5 +14476,749 @@
    "chips, coolant, guards and emergency stop",
    "tolerances of the assembly"
   ]
+ },
+ {
+  "id": "printed_snap_box",
+  "title": "3D-printed box with a snap lid",
+  "profession": "workshop",
+  "goal": "Walls, snap hooks, play of the lid and screws of a printed box that opens and closes.",
+  "inputs": [
+   {
+    "name": "material",
+    "ask": "plastic: PLA, PETG, ABS, ASA or PC",
+    "example": "PETG"
+   },
+   {
+    "name": "nozzle",
+    "ask": "diameter of the nozzle, m",
+    "example": 0.0004
+   },
+   {
+    "name": "layer",
+    "ask": "layer height, m",
+    "example": 0.0002
+   },
+   {
+    "name": "size",
+    "ask": "longest inside dimension of the box, m",
+    "example": 0.12
+   },
+   {
+    "name": "arm",
+    "ask": "length available for the snap arm, m",
+    "example": 0.02
+   },
+   {
+    "name": "undercut",
+    "ask": "how far the hook holds, m",
+    "example": 0.001
+   },
+   {
+    "name": "width",
+    "ask": "width of a hook, m",
+    "example": 0.008
+   },
+   {
+    "name": "hooks",
+    "ask": "number of hooks",
+    "example": 2
+   },
+   {
+    "name": "screw",
+    "ask": "screw that holds the board inside, M2 to M6",
+    "example": "M3"
+   },
+   {
+    "name": "hole_error",
+    "ask": "how much smaller a printed hole comes out, m (measure a test piece)",
+    "example": 0.0002
+   }
+  ],
+  "steps": [
+   {
+    "name": "wall",
+    "operation": "print_wall",
+    "params": {
+     "nozzle": "$in.nozzle",
+     "layer_height": "$in.layer",
+     "use": "functional"
+    },
+    "why": "wall made of whole perimeters"
+   },
+   {
+    "name": "hook",
+    "operation": "snap_arm",
+    "params": {
+     "material": "$in.material",
+     "length": "$in.arm",
+     "undercut": "$in.undercut",
+     "width": "$in.width",
+     "arms": "$in.hooks",
+     "use": "often"
+    },
+    "why": "thickness of the hook, strain, forces to close and to open"
+   },
+   {
+    "name": "hook_lines",
+    "operation": "print_wall",
+    "params": {
+     "nozzle": "$in.nozzle",
+     "layer_height": "$in.layer",
+     "thickness": "$hook.thickness",
+     "use": "visual"
+    },
+    "why": "the hook too is made of whole perimeters: take the nearest value below thickness_max"
+   },
+   {
+    "name": "lid",
+    "operation": "print_hole",
+    "params": {
+     "d": "$in.size",
+     "fit": "sliding",
+     "material": "$in.material",
+     "shaft": "printed",
+     "hole_error": 0
+    },
+    "why": "play between the lid and the box: use the clearance, not the diameter"
+   },
+   {
+    "name": "size",
+    "operation": "print_size",
+    "params": {
+     "size": "$in.size",
+     "material": "$in.material"
+    },
+    "why": "shrinkage on the longest side"
+   },
+   {
+    "name": "post",
+    "operation": "print_screw",
+    "params": {
+     "size": "$in.screw",
+     "material": "$in.material",
+     "hole_error": "$in.hole_error"
+    },
+    "why": "hole and post for the screws of the board"
+   },
+   {
+    "name": "slot",
+    "operation": "print_overhang",
+    "params": {
+     "material": "$in.material",
+     "bridge": "$in.width",
+     "nozzle": "$in.nozzle",
+     "layer_height": "$in.layer"
+    },
+    "why": "the slot above the hook is a bridge"
+   }
+  ],
+  "design_rules": [
+   "Print the hooks lying: the layers must run along the arm. If the box stands upright, make the hooks as separate parts or bend the wall sideways.",
+   "Fillet at the root of the hook of half its thickness; no sharp corner.",
+   "Entry slope 30 degrees; return slope 45 degrees if it must open, 90 if it must never open.",
+   "A stop behind the hook limits the bending; when closed the hook is free of stress.",
+   "A step all around, not the hooks, centres the lid; round the vertical corners, 2 mm or more, against warping.",
+   "Chamfer the lower edge by 0.3-0.5 mm: the first layer comes out wider."
+  ],
+  "not_covered": [
+   "impact when the box falls",
+   "dust and water: a seal needs its own groove",
+   "heat of the electronics"
+  ]
+ },
+ {
+  "id": "printed_load_bracket",
+  "title": "3D-printed bracket for a constant load",
+  "profession": "workshop",
+  "goal": "Is a printed bracket strong enough for years, how to orient it, and which screws?",
+  "inputs": [
+   {
+    "name": "material",
+    "ask": "plastic: PLA, PETG, ABS, ASA or PC",
+    "example": "PETG"
+   },
+   {
+    "name": "force",
+    "ask": "load, N",
+    "example": 40
+   },
+   {
+    "name": "arm",
+    "ask": "distance of the load from the wall, m",
+    "example": 0.08
+   },
+   {
+    "name": "b",
+    "ask": "width of the bracket, m",
+    "example": 0.03
+   },
+   {
+    "name": "h",
+    "ask": "height at the root, m",
+    "example": 0.03
+   },
+   {
+    "name": "infill",
+    "ask": "infill, share from 0 to 1",
+    "example": 0.3
+   },
+   {
+    "name": "notch",
+    "ask": "stress concentration at the root: 1.5 with a good fillet, 3 with a sharp corner",
+    "example": 1.5
+   },
+   {
+    "name": "spacing",
+    "ask": "vertical distance between the upper screw and the lower edge, m",
+    "example": 0.05
+   },
+   {
+    "name": "screw",
+    "ask": "screw, M2 to M12",
+    "example": "M5"
+   },
+   {
+    "name": "temperature",
+    "ask": "highest temperature of use, C",
+    "example": 40
+   },
+   {
+    "name": "nozzle",
+    "ask": "diameter of the nozzle, m",
+    "example": 0.0004
+   },
+   {
+    "name": "layer",
+    "ask": "layer height, m",
+    "example": 0.0002
+   }
+  ],
+  "steps": [
+   {
+    "name": "wall",
+    "operation": "print_wall",
+    "params": {
+     "nozzle": "$in.nozzle",
+     "layer_height": "$in.layer",
+     "use": "structural"
+    },
+    "why": "structural wall"
+   },
+   {
+    "name": "root",
+    "operation": "print_strength",
+    "params": {
+     "material": "$in.material",
+     "force": "$in.force",
+     "arm": "$in.arm",
+     "b": "$in.b",
+     "h": "$in.h",
+     "wall": "$wall.wall",
+     "infill": "$in.infill",
+     "stress_concentration": "$in.notch",
+     "load_type": "sustained",
+     "temperature": "$in.temperature",
+     "layers": "along"
+    },
+    "why": "root with the layers along the arm: this is the design"
+   },
+   {
+    "name": "wrong",
+    "operation": "print_strength",
+    "params": {
+     "material": "$in.material",
+     "force": "$in.force",
+     "arm": "$in.arm",
+     "b": "$in.b",
+     "h": "$in.h",
+     "wall": "$wall.wall",
+     "infill": "$in.infill",
+     "stress_concentration": "$in.notch",
+     "load_type": "sustained",
+     "temperature": "$in.temperature",
+     "layers": "across"
+    },
+    "why": "the same bracket printed so that the load opens the layers: to compare"
+   },
+   {
+    "name": "side",
+    "operation": "print_orientation",
+    "params": {
+     "material": "$in.material",
+     "sigma_x": "$root.stress",
+     "load_type": "sustained",
+     "temperature": "$in.temperature"
+    },
+    "why": "which axis must be vertical: x along the arm, y sideways, z upwards"
+   },
+   {
+    "name": "pull",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "F*L/a",
+     "variables": {
+      "F": "$in.force",
+      "L": "$in.arm",
+      "a": "$in.spacing"
+     },
+     "exact_mode": "float"
+    },
+    "why": "pull on the upper screw, N"
+   },
+   {
+    "name": "head",
+    "operation": "print_screw",
+    "params": {
+     "size": "$in.screw",
+     "method": "through",
+     "material": "$in.material",
+     "force": "$pull.float",
+     "load_type": "sustained",
+     "temperature": "$in.temperature"
+    },
+    "why": "plastic under the washer of the upper screw"
+   },
+   {
+    "name": "brace",
+    "operation": "print_overhang",
+    "params": {
+     "material": "$in.material",
+     "angle_deg": 45,
+     "nozzle": "$in.nozzle",
+     "layer_height": "$in.layer"
+    },
+    "why": "a brace under the arm prints without support up to this angle"
+   }
+  ],
+  "design_rules": [
+   "Lay the bracket on its side: the layers follow the L from the wall to the load.",
+   "Fillet the inner corner with a radius of at least half the thickness, better a triangular brace.",
+   "Put material far from the centre: more perimeters and more height before more infill.",
+   "Solid plastic (perimeters only) around the screws, a wide washer or a metal sleeve under each head.",
+   "Hang twice the load for some days before use; for a load above people use metal."
+  ],
+  "not_covered": [
+   "anchors in the wall: use the operations for anchors",
+   "shocks and vibration",
+   "sunlight and ageing"
+  ]
+ },
+ {
+  "id": "printed_shaft_joint",
+  "title": "Printed knob, wheel or pulley on a metal shaft",
+  "profession": "mechanical",
+  "goal": "Hold a shaft and a bearing in a printed part: press fit, screw on a flat, and holes to draw.",
+  "inputs": [
+   {
+    "name": "material",
+    "ask": "plastic: PLA, PETG, ABS, ASA or PC",
+    "example": "PETG"
+   },
+   {
+    "name": "d",
+    "ask": "diameter of the shaft, m",
+    "example": 0.008
+   },
+   {
+    "name": "D",
+    "ask": "outside diameter of the hub, m",
+    "example": 0.024
+   },
+   {
+    "name": "L",
+    "ask": "length of the hub, m",
+    "example": 0.015
+   },
+   {
+    "name": "torque",
+    "ask": "torque to transmit, N m",
+    "example": 0.5
+   },
+   {
+    "name": "bearing",
+    "ask": "outside diameter of the bearing, m",
+    "example": 0.022
+   },
+   {
+    "name": "bearing_width",
+    "ask": "width of the bearing, m",
+    "example": 0.007
+   },
+   {
+    "name": "bearing_hub",
+    "ask": "outside diameter of the plastic around the bearing, m",
+    "example": 0.032
+   },
+   {
+    "name": "screw",
+    "ask": "screw on the flat of the shaft, M2 to M6",
+    "example": "M4"
+   },
+   {
+    "name": "hole_error",
+    "ask": "how much smaller a printed hole comes out, m (measure a test piece)",
+    "example": 0.0002
+   },
+   {
+    "name": "temperature",
+    "ask": "highest temperature of use, C",
+    "example": 40
+   }
+  ],
+  "steps": [
+   {
+    "name": "press",
+    "operation": "print_press_fit",
+    "params": {
+     "material": "$in.material",
+     "d": "$in.d",
+     "D_o": "$in.D",
+     "L": "$in.L",
+     "temperature": "$in.temperature"
+    },
+    "why": "does friction alone hold the torque after creep?"
+   },
+   {
+    "name": "share",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "T/H",
+     "variables": {
+      "T": "$in.torque",
+      "H": "$press.holding_torque"
+     },
+     "exact_mode": "float"
+    },
+    "why": "torque asked / torque held by the press fit: above 1 the screw is needed"
+   },
+   {
+    "name": "hole",
+    "operation": "print_hole",
+    "params": {
+     "d": "$in.d",
+     "fit": "snug",
+     "material": "$in.material",
+     "hole_error": "$in.hole_error"
+    },
+    "why": "hole for the shaft"
+   },
+   {
+    "name": "push",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "2*T/d",
+     "variables": {
+      "T": "$in.torque",
+      "d": "$in.d"
+     },
+     "exact_mode": "float"
+    },
+    "why": "force of the screw on the flat of the shaft, N"
+   },
+   {
+    "name": "nut",
+    "operation": "print_screw",
+    "params": {
+     "size": "$in.screw",
+     "method": "nut",
+     "material": "$in.material",
+     "force": "$push.float",
+     "axis": "horizontal",
+     "temperature": "$in.temperature",
+     "hole_error": "$in.hole_error"
+    },
+    "why": "nut in a pocket of the hub against that force"
+   },
+   {
+    "name": "seat",
+    "operation": "print_hole",
+    "params": {
+     "d": "$in.bearing",
+     "fit": "snug",
+     "material": "$in.material",
+     "hole_error": "$in.hole_error"
+    },
+    "why": "seat of the bearing"
+   },
+   {
+    "name": "seat_force",
+    "operation": "print_press_fit",
+    "params": {
+     "material": "$in.material",
+     "d": "$in.bearing",
+     "D_o": "$in.bearing_hub",
+     "L": "$in.bearing_width",
+     "temperature": "$in.temperature"
+    },
+    "why": "largest interference of the seat of the bearing"
+   },
+   {
+    "name": "heat",
+    "operation": "print_size",
+    "params": {
+     "size": "$in.bearing",
+     "material": "$in.material",
+     "T_min": 0,
+     "T_max": "$in.temperature",
+     "alpha_other": 1.2e-05
+    },
+    "why": "play lost or gained with the temperature against steel"
+   }
+  ],
+  "design_rules": [
+   "Print with the axis of the hole vertical: the hub is made of closed rings.",
+   "A flat, a square or a key carries the torque; friction in plastic fades with time.",
+   "Print the test holes first and keep the measured error for that plastic and that printer.",
+   "Chamfer the entry by 0.5 mm; stop the bearing with a shoulder that touches only its outer ring.",
+   "Three thin ribs in the hole that crush give a better press fit than an exact diameter."
+  ],
+  "not_covered": [
+   "teeth of a printed gear or pulley",
+   "heat of a motor shaft",
+   "balance at high speed"
+  ]
+ },
+ {
+  "id": "printed_water_vessel",
+  "title": "3D-printed container for water, outdoors",
+  "profession": "mechanical",
+  "goal": "Wall and bottom of a round container, leaks, sun and movement with the temperature.",
+  "inputs": [
+   {
+    "name": "material",
+    "ask": "plastic: PLA, PETG, ABS, ASA or PC",
+    "example": "ASA"
+   },
+   {
+    "name": "nozzle",
+    "ask": "diameter of the nozzle, m",
+    "example": 0.0004
+   },
+   {
+    "name": "layer",
+    "ask": "layer height, m",
+    "example": 0.0002
+   },
+   {
+    "name": "depth",
+    "ask": "depth of the water, m",
+    "example": 0.3
+   },
+   {
+    "name": "d",
+    "ask": "inside diameter, m",
+    "example": 0.2
+   },
+   {
+    "name": "wall",
+    "ask": "thickness wanted for the wall, m",
+    "example": 0.004
+   },
+   {
+    "name": "bottom",
+    "ask": "thickness of the bottom, m",
+    "example": 0.008
+   },
+   {
+    "name": "E",
+    "ask": "elastic modulus of the plastic, Pa",
+    "example": 2380000000.0
+   },
+   {
+    "name": "fixing",
+    "ask": "distance between the outer screws of the support, m",
+    "example": 0.25
+   },
+   {
+    "name": "T_min",
+    "ask": "lowest temperature, C",
+    "example": -10
+   },
+   {
+    "name": "T_max",
+    "ask": "highest temperature in the sun, C",
+    "example": 50
+   }
+  ],
+  "steps": [
+   {
+    "name": "pressure",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "1000*9.81*h",
+     "variables": {
+      "h": "$in.depth"
+     },
+     "exact_mode": "float"
+    },
+    "why": "pressure at the bottom, Pa"
+   },
+   {
+    "name": "wall",
+    "operation": "print_wall",
+    "params": {
+     "nozzle": "$in.nozzle",
+     "layer_height": "$in.layer",
+     "thickness": "$in.wall",
+     "use": "watertight"
+    },
+    "why": "watertight wall"
+   },
+   {
+    "name": "shell",
+    "operation": "pressure_vessel",
+    "params": {
+     "p": "$pressure.float",
+     "d_i": "$in.d",
+     "t": "$wall.wall"
+    },
+    "why": "stress in the wall"
+   },
+   {
+    "name": "radius",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "d/2",
+     "variables": {
+      "d": "$in.d"
+     },
+     "exact_mode": "float"
+    },
+    "why": "radius, m"
+   },
+   {
+    "name": "base",
+    "operation": "plate_bending",
+    "params": {
+     "shape": "circle",
+     "support": "simply_supported",
+     "a": "$radius.float",
+     "h": "$in.bottom",
+     "E": "$in.E",
+     "nu": 0.35,
+     "q": "$pressure.float"
+    },
+    "why": "bottom resting on its edge: stress in the middle, along the layers"
+   },
+   {
+    "name": "soft",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "(3*(1-v**2))**(1/4)/sqrt(r*t)",
+     "variables": {
+      "v": 0.35,
+      "r": "$radius.float",
+      "t": "$wall.wall"
+     },
+     "exact_mode": "float"
+    },
+    "why": "how fast the bending of the wall fades with the height, 1/m"
+   },
+   {
+    "name": "ratio",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "2*k*r*(t/h)**3/(1+v)",
+     "variables": {
+      "k": "$soft.float",
+      "r": "$radius.float",
+      "t": "$wall.wall",
+      "h": "$in.bottom",
+      "v": 0.35
+     },
+     "exact_mode": "float"
+    },
+    "why": "stiffness of the wall against the bottom"
+   },
+   {
+    "name": "corner",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "6*(c*p*r**2/8+p/(2*k**2))/(1+c)/t**2",
+     "variables": {
+      "c": "$ratio.float",
+      "p": "$pressure.float",
+      "r": "$radius.float",
+      "k": "$soft.float",
+      "t": "$wall.wall"
+     },
+     "exact_mode": "float"
+    },
+    "why": "bending stress of the wall where it meets the bottom, Pa: it opens the layers"
+   },
+   {
+    "name": "layers",
+    "operation": "print_orientation",
+    "params": {
+     "material": "$in.material",
+     "sigma_x": "$shell.sigma_t_inner",
+     "sigma_z": "$corner.float",
+     "load_type": "sustained",
+     "temperature": "$in.T_max"
+    },
+    "why": "printed upright, look at the axis z: the ring stress is in the layers, the bending in the corner is across them"
+   },
+   {
+    "name": "strip",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "s*0.01*h",
+     "variables": {
+      "s": "$base.sigma_max",
+      "h": "$in.bottom"
+     },
+     "exact_mode": "float"
+    },
+    "why": "force that gives the same stress in the strip, N"
+   },
+   {
+    "name": "floor",
+    "operation": "print_strength",
+    "params": {
+     "material": "$in.material",
+     "load": "tension",
+     "force": "$strip.float",
+     "b": 0.01,
+     "h": "$in.bottom",
+     "load_type": "sustained",
+     "temperature": "$in.T_max"
+    },
+    "why": "strip of the bottom 1 cm wide with the stress of the step base, along the layers"
+   },
+   {
+    "name": "move",
+    "operation": "print_size",
+    "params": {
+     "size": "$in.fixing",
+     "material": "$in.material",
+     "T_min": "$in.T_min",
+     "T_max": "$in.T_max",
+     "alpha_other": 1.2e-05
+    },
+    "why": "slots for the screws against a steel support"
+   }
+  ],
+  "design_rules": [
+   "ASA outdoors; PETG only in the shade or in a light colour; not PLA: it softens in the sun and ages in the wet.",
+   "Print it upright, round, with one closed line for each perimeter: seams and square corners are where it leaks.",
+   "Fillet between wall and bottom of at least the thickness of the wall.",
+   "Holes for pipes: a flat face with a rubber seal and a nut on both sides, never a thread alone.",
+   "Leave room for ice, or empty it in winter; fill it for a day before use.",
+   "Not for drinking water: layer lines hold dirt and the plastic may not be certified."
+  ],
+  "not_covered": [
+   "ageing in the sun: published losses go from 0 to 40 % of the strength",
+   "wind and impact",
+   "pressure from a pump: do not use a printed vessel"
+  ]
  }
 ]

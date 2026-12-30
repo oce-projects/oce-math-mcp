@@ -661,5 +661,17 @@
  "wordpiece_train": "train a WordPiece tokenizer",
  "worm_gear": "worm gear: efficiency, forces, self-locking",
  "wound_roll": "length and diameter of a wound roll of sheet or film",
- "year_balance": "months of the year without enough energy, solar against consumption, off grid"
+ "year_balance": "months of the year without enough energy, solar against consumption, off grid",
+ "print_wall": "3D-printed wall thickness: nozzle, perimeters, layers, smallest details",
+ "print_hole": "3D-printed hole or shaft: clearance, tolerance, fit, teardrop, test piece",
+ "print_screw": "screws in 3D-printed parts: self-tapping hole, heat-set insert, nut pocket, boss, pull-out",
+ "print_thread": "3D-printed thread, screw or bolt: clearance and strength",
+ "snap_arm": "snap-fit hook, clip or latch: strain, length, undercut, closing and opening force",
+ "snap_ring": "round snap-fit lid or cap, annular snap: undercut and force",
+ "print_strength": "strength of a 3D-printed part, bracket or hook: perimeters, infill, layers, creep, heat",
+ "print_orientation": "best orientation of the layers of a 3D print for its loads",
+ "print_press_fit": "press fit of a metal shaft, pin or bearing in a 3D-printed hub",
+ "print_size": "shrinkage of a 3D print, scale factor, thermal expansion against metal, slots",
+ "print_overhang": "overhang, bridge and support limits of a 3D print",
+ "living_hinge": "living hinge of plastic: thickness, length, strain"
 }

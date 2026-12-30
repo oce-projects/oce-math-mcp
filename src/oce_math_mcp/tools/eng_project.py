@@ -293,6 +293,7 @@ def _guide(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         "goal": x["goal"],
         "inputs": x["inputs"],
         "steps": [_guide_step(s) for s in x["steps"]],
+        **({"design_rules": x["design_rules"]} if x.get("design_rules") else {}),
         "not_covered": x.get("not_covered", []),
         **({"checked_against": x["checked_against"]} if x.get("checked_against") else {}),
     }
@@ -323,4 +324,5 @@ def _project_run(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     ctx.warn(
         "Calculations to help and check a design; they do not replace the standards in force or a professional."
     )
-    return {"id": x["id"], "title": x["title"], "inputs": given, **out}
+    rules = {"design_rules": x["design_rules"]} if x.get("design_rules") else {}
+    return {"id": x["id"], "title": x["title"], "inputs": given, **out, **rules}

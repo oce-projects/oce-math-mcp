@@ -68,8 +68,8 @@ LEVELS: tuple[Level, ...] = (
     ),
     Level(
         25,
-        "3D printers and small milling machines: firmware motion, shapers, delta, CoreXY; cutting force, stiffness, rails, axes",
-        ("printer_motion",),
+        "3D printing: design of printed parts (walls, fits, snaps, screws, strength), motion of printers and small mills",
+        ("printer_motion", "printed_parts"),
     ),
     Level(
         26,

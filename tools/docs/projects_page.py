@@ -68,6 +68,8 @@ def page() -> str:
                     shown = ", ".join(f"{k} = {json.dumps(v)}" for k, v in fixed.items())
                     line += f". Fixed: `{shown}`"
             out.append(line)
+        if x.get("design_rules"):
+            out += ["", "Rules for the shape:", "", *[f"- {r}" for r in x["design_rules"]]]
         out += ["", f"Not computed: {'; '.join(x['not_covered']) or 'nothing noted'}."]
         for c in x.get("checked_against", []):
             out += ["", f"Checked against a published example: [{c['source']}]({c['url']})."]

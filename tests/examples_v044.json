@@ -1,0 +1,14 @@
+{
+ "print_wall": [{"nozzle": [0.4, "mm"], "layer_height": [0.2, "mm"], "thickness": [2, "mm"], "use": "structural"}],
+ "print_hole": [{"d": [8, "mm"], "fit": "sliding", "material": "PETG", "hole_error": [0.25, "mm"], "axis": "horizontal"}, {"d": [5, "mm"], "fit": "print_in_place", "shaft": "printed"}],
+ "print_screw": [{"size": "M3", "method": "self_tapping", "material": "PETG", "engagement": [7, "mm"], "force": 100}, {"size": "M4", "method": "insert", "material": "ASA", "force": 300}, {"size": "M5", "method": "nut", "material": "PLA"}, {"size": "M6", "method": "through", "load_type": "sustained"}],
+ "print_thread": [{"size": "M12", "material": "PETG", "print": "lying", "force": 200}],
+ "snap_arm": [{"material": "PETG", "length": [20, "mm"], "undercut": [1, "mm"], "width": [8, "mm"], "arms": 2, "taper": "half_thickness"}],
+ "snap_ring": [{"material": "PETG", "d": [60, "mm"], "wall": [1.6, "mm"], "undercut": [0.8, "mm"]}],
+ "print_strength": [{"force": 50, "arm": [60, "mm"], "b": [20, "mm"], "h": [12, "mm"], "wall": [2, "mm"], "infill": 0.3, "material": "PETG", "load_type": "sustained", "temperature": 35}, {"load": "tension", "force": 200, "d": [12, "mm"], "layers": "across", "load_type": "cyclic", "cycles": 10000}],
+ "print_orientation": [{"sigma_x": [12, "MPa"], "tau_xy": [3, "MPa"], "material": "PETG"}],
+ "print_press_fit": [{"d": [8, "mm"], "D_o": [20, "mm"], "L": [12, "mm"], "material": "PETG"}],
+ "print_size": [{"size": [200, "mm"], "material": "ASA", "drawn": [100, "mm"], "measured": [99.4, "mm"], "T_min": -10, "T_max": 60, "alpha_other": 1.2e-05}],
+ "print_overhang": [{"material": "PETG", "angle_deg": 55, "bridge": [15, "mm"], "layer_height": [0.2, "mm"]}],
+ "living_hinge": [{"material": "PETG", "thickness": [0.4, "mm"], "angle_deg": 90, "width": [40, "mm"]}]
+}

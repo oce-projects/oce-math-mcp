@@ -36,6 +36,9 @@ Of Worldwide Energy Resources (POWER) project, NASA Langley Research Center, fun
 https://power.larc.nasa.gov/ , licence CC BY 4.0. Changes: rounded to whole numbers, temperature moved to a grid of one degree,
 packed. NASA does not endorse this project.
 
+The list of subjects and some usual clearances of the drawer printed_parts (src/oce_math_mcp/tools/eng_printed.py) come from the
+project https://github.com/wilsonwaters/3d-printing , Copyright 2026 Wilson Waters, MIT licence. No code or text was copied.
+
 src/oce_math_mcp/tools/if97_data.py contains the coefficients of the IAPWS Industrial
 Formulation 1997 for the Thermodynamic Properties of Water and Steam (IAPWS-IF97), extracted
 from the IAPWS release R7-97(2012), "Revised Release on the IAPWS Industrial Formulation 1997

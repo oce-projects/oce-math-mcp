@@ -49,7 +49,7 @@ FROZEN = {
     22: ("vehicle_energy",),
     23: ("information_codes",),
     24: ("cryptography_study",),
-    25: ("printer_motion",),
+    25: ("printer_motion", "printed_parts"),
     26: ("electrical_installations",),
     27: ("acoustics_building",),
     28: ("materials",),
