@@ -2,6 +2,16 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.40.0 - 2026-12-30
+
+- New drawer `hydrogen`, level 55 (D171), 11 operations: `electrolyzer`, `hydrogen_drying`, `hydrogen_compression`,
+  `hydrogen_storage`, `hydrogen_gas` (real gas), `hydrogen_engine` (four strokes, 100 % hydrogen, sized from the power or
+  from the bore), `hydrogen_injector`, `generator_set`, `fuel_cell`, `hydrogen_leak` (ventilation of the room) and
+  `hydrogen_chain` (energy that comes back at the sockets, against a battery).
+- New guided project `hydrogen_generator`: from the loads of a house to alternator, engine, electrolyser, tank and ventilation.
+- `cylinder_pressure`: new key `gas_constant`. With a mixture of air and hydrogen the gas constant of air gave too much
+  trapped mass (17 % with an air ratio of 2.2); the default, 287 J/(kg K), does not change.
+
 ## 0.39.1 - 2026-12-29
 
 - **Fixed, unsafe side:** `oring_select`, `oring_groove`, `oring_gap` and `oring_material` ignored `"moving": "yes"` written as a

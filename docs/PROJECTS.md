@@ -1,6 +1,6 @@
 # Guided projects
 
-100 chains of calculations, run by the tool `projects`. This page is written by
+101 chains of calculations, run by the tool `projects`. This page is written by
 `tools/docs/projects_page.py` from the data of the package: do not edit it by hand.
 
 The projects help and check a design. They do not replace the standards in force or a professional.
@@ -44,6 +44,7 @@ steps that it contains; it is named in their details. The others have no such co
 | [`sheet_bracket`](#sheet_bracket) | Bent sheet bracket | Flat length, forces of the press and cost. |
 | [`spring_damper`](#spring_damper) | Spring and damper | Spring, vibration and fatigue. |
 | [`chain_transmission`](#chain_transmission) | Chain drive | Chain, shaft loads and life of the bearings. |
+| [`hydrogen_generator`](#hydrogen_generator) | Hydrogen engine generator for a house | From the loads of the house to alternator, four-stroke hydrogen engine, electrolyser, tank, ventilation and energy to give. |
 
 ## Electronics
 
@@ -2578,3 +2579,41 @@ Steps:
 5. `low`, with `company_value`: value if the rate is one point higher
 
 Not computed: quality of the forecast; comparables of the market.
+
+### `hydrogen_generator`
+
+Hydrogen engine generator for a house. From the loads of the house to alternator, four-stroke hydrogen engine, electrolyser, tank, ventilation and energy to give.
+
+Inputs:
+
+- `load`: power of the loads on together, W (example: `3000`)
+- `start`: largest power at the start of a motor, W (example: `4500`)
+- `pf`: power factor of the loads (example: `0.9`)
+- `hours`: hours of use a day at that power (example: `3`)
+- `rpm`: speed of the alternator with 2 poles at 50 Hz, rpm (example: `3000`)
+- `air`: air ratio lambda, 2 to 2.5 (example: `2.2`)
+- `ratio`: compression ratio (example: `11`)
+- `eta`: brake efficiency of the engine, measured or assumed (example: `0.28`)
+- `cells`: cells of the electrolyser (example: `40`)
+- `make`: hours a day in which the hydrogen is made (example: `6`)
+- `p_tank`: pressure of the tank, absolute, Pa (example: `3000000`)
+- `room`: volume of the engine room, m3 (example: `30`)
+
+Steps:
+
+1. `set`, with `generator_set`: alternator and power of the engine. Fixed: `V = 230, f = 50, poles = 2`
+2. `engine`, with `hydrogen_engine`: bore, stroke, consumption
+3. `gas`, with `cylinder_pressure`: pressure degree by degree. Fixed: `p_intake = 86000, ignition_deg = -15, duration_deg = 40, points = 120`
+4. `crank`, with `crank_torque`: rod force, and a flywheel for a steady voltage. Fixed: `reciprocating_mass = 0.5, speed_fluctuation = 0.01`
+5. `liner`, with `pressure_vessel`: stress of the cylinder. Fixed: `shape = "cylinder", ends = "open", t = 0.006`
+6. `injector`, with `hydrogen_injector`: hole of the injector. Fixed: `p = 500000, window_deg = 120`
+7. `fuel`, with `math_eval`: hydrogen of a day, kg. Formula: `P*h*3600/(L*e)`, P = `set.shaft_power`, h = `hours`, L = `engine.lhv`, e = `eta`
+8. `make_s`, with `math_eval`: seconds in which it is made. Formula: `h*3600`, h = `make`
+9. `cell`, with `electrolyzer`: current, power and water of the electrolyser. Fixed: `type = "pem"`
+10. `dry`, with `hydrogen_drying`: water to take out. Fixed: `temperature = 60, dew_point = -40`
+11. `tank`, with `hydrogen_storage`: tank for one day. Fixed: `p_min = 600000`
+12. `leak`, with `hydrogen_leak`: fresh air for a leak of 1 mm in the line of the engine. Fixed: `p = 600000, d = 0.001`
+13. `day`, with `math_eval`: energy at the sockets, J. Formula: `P*h*3600`, P = `load`, h = `hours`
+14. `chain`, with `hydrogen_chain`: energy to give, against a battery. Fixed: `generator_efficiency = 0.85`
+
+Not computed: safety assessment of the site, explosive zones and permits: a qualified designer; certified tank, valves and materials against hydrogen embrittlement; engine control: injection, ignition and speed governor; backfire and knock: only a test bench shows them; lubrication, cooling circuit and life of the engine; wear and curve of the real electrolyser; change-over switch and electrical protections of the house.

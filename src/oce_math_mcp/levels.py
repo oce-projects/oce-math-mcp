@@ -216,6 +216,11 @@ LEVELS: tuple[Level, ...] = (
         "limits of hydraulics: water and oil hammer, closed oil, pump cavitation, cushions, proportional valves, clean oil",
         ("hydraulic_limits",),
     ),
+    Level(
+        55,
+        "hydrogen: cell that makes it, drying, compression, tank, four-stroke engine, fuel cell, generator set, leaks",
+        ("hydrogen",),
+    ),
 )
 
 _BY_NUMBER = {lv.number: lv for lv in LEVELS}

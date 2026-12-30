@@ -1808,6 +1808,36 @@ DRAWERS: tuple[Drawer, ...] = (
         ),
         fields=("params",),
     ),
+    Drawer(
+        "hydrogen",
+        "eng_calc",
+        "Hydrogen from water to the sockets of a house. Pressures are absolute. electrolyzer: type pem or "
+        "alkaline, cells, I or mass with time, V_cell, area, auxiliary (kWh/kg): hydrogen, power, water, "
+        "heat. hydrogen_drying: p, temperature, dew_point, rate: water to remove. hydrogen_compression: p1, "
+        "p2, stages, rate: work, outlet temperature. hydrogen_storage: mass or volume, p, p_min, consumption:"
+        " tank, energy, duration. hydrogen_gas: p, temperature, mass or volume: density, energy. "
+        "hydrogen_engine: four strokes, 100 % hydrogen; power, or bore and stroke; n, lambda (air ratio, "
+        "about 2.2), injection port or direct, brake_efficiency: displacement, bore, consumption; its afr, "
+        "lhv and mixture_gas_constant (gas_constant) go to cylinder_pressure. hydrogen_injector: "
+        "fuel_per_cycle, n, p, window_deg: hole. generator_set: power, power_factor, V, f, poles, phases, "
+        "starting_power: speed, current, power of the engine. fuel_cell: cells, I or power: hydrogen, heat. "
+        "hydrogen_leak: d with p, or rate; volume of the room, air_flow: ventilation, time to the 4 % that "
+        "burns. hydrogen_chain: energy_out or energy_in: how much comes back, compared with a battery.",
+        (
+            "electrolyzer",
+            "hydrogen_drying",
+            "hydrogen_compression",
+            "hydrogen_storage",
+            "hydrogen_gas",
+            "hydrogen_engine",
+            "hydrogen_injector",
+            "generator_set",
+            "fuel_cell",
+            "hydrogen_leak",
+            "hydrogen_chain",
+        ),
+        fields=("params",),
+    ),
 )
 
 _BY_NAME = {d.name: d for d in DRAWERS}

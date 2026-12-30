@@ -12615,5 +12615,271 @@
    "quality of the forecast",
    "comparables of the market"
   ]
+ },
+ {
+  "id": "hydrogen_generator",
+  "title": "Hydrogen engine generator for a house",
+  "profession": "mechanical",
+  "goal": "From the loads of the house to alternator, four-stroke hydrogen engine, electrolyser, tank, ventilation and energy to give.",
+  "inputs": [
+   {
+    "name": "load",
+    "ask": "power of the loads on together, W",
+    "example": 3000
+   },
+   {
+    "name": "start",
+    "ask": "largest power at the start of a motor, W",
+    "example": 4500
+   },
+   {
+    "name": "pf",
+    "ask": "power factor of the loads",
+    "example": 0.9
+   },
+   {
+    "name": "hours",
+    "ask": "hours of use a day at that power",
+    "example": 3
+   },
+   {
+    "name": "rpm",
+    "ask": "speed of the alternator with 2 poles at 50 Hz, rpm",
+    "example": 3000
+   },
+   {
+    "name": "air",
+    "ask": "air ratio lambda, 2 to 2.5",
+    "example": 2.2
+   },
+   {
+    "name": "ratio",
+    "ask": "compression ratio",
+    "example": 11
+   },
+   {
+    "name": "eta",
+    "ask": "brake efficiency of the engine, measured or assumed",
+    "example": 0.28
+   },
+   {
+    "name": "cells",
+    "ask": "cells of the electrolyser",
+    "example": 40
+   },
+   {
+    "name": "make",
+    "ask": "hours a day in which the hydrogen is made",
+    "example": 6
+   },
+   {
+    "name": "p_tank",
+    "ask": "pressure of the tank, absolute, Pa",
+    "example": 3000000
+   },
+   {
+    "name": "room",
+    "ask": "volume of the engine room, m3",
+    "example": 30
+   }
+  ],
+  "steps": [
+   {
+    "name": "set",
+    "operation": "generator_set",
+    "params": {
+     "power": "$in.load",
+     "starting_power": "$in.start",
+     "power_factor": "$in.pf",
+     "V": 230,
+     "f": 50,
+     "poles": 2
+    },
+    "why": "alternator and power of the engine"
+   },
+   {
+    "name": "engine",
+    "operation": "hydrogen_engine",
+    "params": {
+     "power": "$set.engine_power_needed",
+     "n": [
+      "$in.rpm",
+      "rpm"
+     ],
+     "lambda": "$in.air",
+     "compression_ratio": "$in.ratio",
+     "brake_efficiency": "$in.eta"
+    },
+    "why": "bore, stroke, consumption"
+   },
+   {
+    "name": "gas",
+    "operation": "cylinder_pressure",
+    "params": {
+     "bore": "$engine.bore",
+     "stroke": "$engine.stroke",
+     "n": [
+      "$in.rpm",
+      "rpm"
+     ],
+     "compression_ratio": "$in.ratio",
+     "p_intake": 86000,
+     "afr": "$engine.afr",
+     "lhv": "$engine.lhv",
+     "gas_constant": "$engine.mixture_gas_constant",
+     "ignition_deg": -15,
+     "duration_deg": 40,
+     "points": 120
+    },
+    "why": "pressure degree by degree"
+   },
+   {
+    "name": "crank",
+    "operation": "crank_torque",
+    "params": {
+     "bore": "$engine.bore",
+     "stroke": "$engine.stroke",
+     "n": [
+      "$in.rpm",
+      "rpm"
+     ],
+     "curve": "$gas.curve",
+     "reciprocating_mass": 0.5,
+     "speed_fluctuation": 0.01
+    },
+    "why": "rod force, and a flywheel for a steady voltage"
+   },
+   {
+    "name": "liner",
+    "operation": "pressure_vessel",
+    "params": {
+     "shape": "cylinder",
+     "ends": "open",
+     "p": "$gas.peak_pressure",
+     "d_i": "$engine.bore",
+     "t": 0.006
+    },
+    "why": "stress of the cylinder"
+   },
+   {
+    "name": "injector",
+    "operation": "hydrogen_injector",
+    "params": {
+     "fuel_per_cycle": "$engine.fuel_per_cycle",
+     "n": [
+      "$in.rpm",
+      "rpm"
+     ],
+     "p": 500000,
+     "window_deg": 120
+    },
+    "why": "hole of the injector"
+   },
+   {
+    "name": "fuel",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "P*h*3600/(L*e)",
+     "variables": {
+      "P": "$set.shaft_power",
+      "h": "$in.hours",
+      "L": "$engine.lhv",
+      "e": "$in.eta"
+     },
+     "exact_mode": "float"
+    },
+    "why": "hydrogen of a day, kg"
+   },
+   {
+    "name": "make_s",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "h*3600",
+     "variables": {
+      "h": "$in.make"
+     },
+     "exact_mode": "float"
+    },
+    "why": "seconds in which it is made"
+   },
+   {
+    "name": "cell",
+    "operation": "electrolyzer",
+    "params": {
+     "type": "pem",
+     "cells": "$in.cells",
+     "mass": "$fuel.float",
+     "time": "$make_s.float"
+    },
+    "why": "current, power and water of the electrolyser"
+   },
+   {
+    "name": "dry",
+    "operation": "hydrogen_drying",
+    "params": {
+     "p": "$in.p_tank",
+     "temperature": 60,
+     "dew_point": -40,
+     "rate": "$cell.hydrogen_rate"
+    },
+    "why": "water to take out"
+   },
+   {
+    "name": "tank",
+    "operation": "hydrogen_storage",
+    "params": {
+     "mass": "$fuel.float",
+     "p": "$in.p_tank",
+     "p_min": 600000
+    },
+    "why": "tank for one day"
+   },
+   {
+    "name": "leak",
+    "operation": "hydrogen_leak",
+    "params": {
+     "p": 600000,
+     "d": 0.001,
+     "volume": "$in.room"
+    },
+    "why": "fresh air for a leak of 1 mm in the line of the engine"
+   },
+   {
+    "name": "day",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "P*h*3600",
+     "variables": {
+      "P": "$in.load",
+      "h": "$in.hours"
+     },
+     "exact_mode": "float"
+    },
+    "why": "energy at the sockets, J"
+   },
+   {
+    "name": "chain",
+    "operation": "hydrogen_chain",
+    "params": {
+     "energy_out": "$day.float",
+     "electrolyzer_kwh_per_kg": "$cell.system_kwh_per_kg",
+     "engine_efficiency": "$in.eta",
+     "generator_efficiency": 0.85
+    },
+    "why": "energy to give, against a battery"
+   }
+  ],
+  "not_covered": [
+   "safety assessment of the site, explosive zones and permits: a qualified designer",
+   "certified tank, valves and materials against hydrogen embrittlement",
+   "engine control: injection, ignition and speed governor",
+   "backfire and knock: only a test bench shows them",
+   "lubrication, cooling circuit and life of the engine",
+   "wear and curve of the real electrolyser",
+   "change-over switch and electrical protections of the house"
+  ]
  }
 ]

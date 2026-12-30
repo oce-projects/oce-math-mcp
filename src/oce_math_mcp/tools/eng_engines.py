@@ -159,6 +159,7 @@ def _power(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         "wiebe_a",
         "wiebe_m",
         "gamma",
+        "gas_constant",
         "T_wall",
         "heat_loss",
         "points",
@@ -172,7 +173,7 @@ def _pressure(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     p1 = number(p, "p_intake", "pressure", 95e3)
     t1 = temperature(p, "T_intake", need=False) or 330.0
     tw = temperature(p, "T_wall", need=False) or 450.0
-    g, gas = number(p, "gamma", None, 1.32), 287.0
+    g, gas = number(p, "gamma", None, 1.32), number(p, "gas_constant", "specific_heat", 287.0)
     if g <= 1:
         raise _bad("params.gamma is above 1.")
     vc = vd / (cr - 1)
