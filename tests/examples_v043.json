@@ -1,0 +1,17 @@
+{
+ "pv_string": [{"Voc": 41.24, "Vmp": 34.8, "Isc": 14.35, "beta_voc": -0.0022, "beta_vmp": -0.0022, "tolerance": 0.03, "T_min": -10, "T_max": 70, "V_max": 500, "V_mppt_min": 120, "V_mppt_max": 450, "V_start": 160, "I_max": 16, "mppt_count": 2, "mppt_power": 4000, "pv_power_max": 8000, "module_power": 475}],
+ "battery_bank": [{"count": 6, "energy_each": [4.8, "kWh"], "voltage": 48, "V_min": 43.5, "I_recommended": 80, "I_max": 100, "I_short_circuit": 2500, "load_power": [10, "kW"], "charge_current": 200, "daily_use": [20, "kWh"]}],
+ "dc_line": [{"power": [6, "kW"], "efficiency": 0.93, "voltage": 43.5, "length": 2, "limit_percent": 1, "ampacity": 207}],
+ "shelter_air": [{"people": 8, "volume": 50, "air_per_person": 3, "equipment": 300, "outside": 20, "inside_limit": 30}],
+ "overpressure_valve": [{"flow": [150, "m3/h"], "dp": 50}],
+ "carbon_filter": [{"flow": [60, "m3/h"], "area": 0.17, "depth": [50, "mm"]}],
+ "filter_train": [{"flow": [120, "m3/h"], "stages": [["coarse", 50, [500, "m3/h"], 1.5], ["carbon", 200, [150, "m3/h"], 1], ["HEPA", 250, [300, "m3/h"], 1]], "overpressure": 50}],
+ "fallout_decay": [{"rate": 80, "time": [3, "h"], "at": [21, "h"], "stay_from": [3, "h"], "stay_to": [48, "h"], "shelter_factor": 40}],
+ "rain_tank": [{"roof_area": 120, "monthly_rain": [60, 60, 70, 90, 110, 90, 80, 90, 110, 100, 90, 70], "tank": 10, "daily_use": 0.3, "dry_days": 30}],
+ "water_disinfection": [{"volume": 1, "residual": 0.5, "demand": 1.5, "product_share": 0.05}, {"flow": [30, "L/min"], "uv_nominal_flow": [38, "L/min"], "uv_power": 60}],
+ "pressure_tank": [{"flow": [40, "L/min"], "p_on": [2, "bar"], "p_off": [3.5, "bar"]}],
+ "milling_force": [{"material": "aluminium", "tool_d": [6, "mm"], "teeth": 2, "n": [18000, "rpm"], "feed": [1200, "mm/min"], "depth": [2, "mm"], "width": [3, "mm"]}],
+ "gantry_stiffness": [{"force": 100, "span": 0.4, "E": [70, "GPa"], "I": [60, "cm4"], "J": [80, "cm4"], "offset": 0.1, "limit": [0.02, "mm"]}],
+ "rail_load": [{"force_x": 100, "force_y": 60, "force_z": -80, "point": [0, 0, -0.1], "rail_spacing": 0.15, "carriage_spacing": 0.12, "C": 8000, "C0": 12000, "distance": [2, "m/min"]}],
+ "axis_drive": [{"type": "screw", "mass": 12, "force": 150, "speed": [3, "m/min"], "acceleration": 0.5, "lead": [5, "mm"], "screw_d": [16, "mm"], "screw_length": 0.4, "holding_torque": 1.9, "motor_current": 2.8, "inductance": [3.2, "mH"], "resistance": 1.1, "supply_voltage": 36}]
+}

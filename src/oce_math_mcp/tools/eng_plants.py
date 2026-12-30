@@ -970,12 +970,19 @@ def _brushless(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         "Isc",
         "beta_voc",
         "beta_vmp",
+        "alpha_isc",
+        "tolerance",
         "T_min",
         "T_max",
         "V_max",
         "V_mppt_min",
         "V_mppt_max",
+        "V_start",
         "I_max",
+        "mppt_count",
+        "mppt_power",
+        "strings_per_mppt",
+        "pv_power_max",
         "power",
         "module_power",
         "inverter_power",
@@ -987,36 +994,87 @@ def _string(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     b2 = qty(p, "beta_vmp", None, positive=False, default=-0.0035) or 0.0
     if min(b1, b2) < -0.02 or max(b1, b2) > 0:
         raise _bad("beta_voc and beta_vmp are shares for each kelvin, as -0.0028 (for -0.28 %/K).")
+    tol = _opt(p, "tolerance", None, 0.03)
+    if tol > 0.1:
+        raise _bad("params.tolerance is the share of the data sheet on Voc and Isc: 0.03 for 3 %.")
     cold, hot = celsius(p, "T_min", -10.0), celsius(p, "T_max", 70.0)
-    vc, vh, vw = (
-        voc * (1 + b1 * (cold - 25)),
-        vmp * (1 + b2 * (hot - 25)),
-        vmp * (1 + b2 * (cold - 25)),
-    )
-    top = math.floor(need(p, "V_max", "voltage") / vc + 1e-9)
+    vc = voc * (1 + b1 * (cold - 25))
+    vh, vw = vmp * (1 + b2 * (hot - 25)), vmp * (1 + b2 * (cold - 25))
+    worst = vc * (1 + tol)
+    top = math.floor(need(p, "V_max", "voltage") / worst + 1e-9)
     if p.get("V_mppt_max") is not None:
         top = min(top, math.floor(need(p, "V_mppt_max", "voltage") / vw + 1e-9))
     low = math.ceil(need(p, "V_mppt_min", "voltage") / vh - 1e-9)
+    if p.get("V_start") is not None:
+        weak = voc * (1 + b1 * (hot - 25)) * (1 - tol)
+        low = max(low, math.ceil(need(p, "V_start", "voltage") / weak - 1e-9))
     out: dict[str, Any] = {
         "min_modules": low,
         "max_modules": top,
         "possible": low <= top,
         "Voc_cold": vc,
+        "Voc_worst": worst,
         "Vmp_hot": vh,
     }
+    ctx.units = {"Voc_cold": "V", "Voc_worst": "V", "Vmp_hot": "V"}
     text = (
         (
-            f"From {low} to {top} modules in series (each {fmt_sig(vc)} V open at {cold:g} C, {fmt_sig(vh)} "
-            f"V working at {hot:g} C)"
+            f"From {low} to {top} modules in series (each {fmt_sig(worst)} V open at {cold:g} C with a tolerance of "
+            f"{fmt_sig(100 * tol, 3)} %, {fmt_sig(vh)} V working at {hot:g} C)"
         )
         if low <= top
         else "No string fits this inverter"
     )
+    strings = 1
     if p.get("I_max") is not None and p.get("Isc") is not None:
-        out["parallel_strings"] = math.floor(
-            need(p, "I_max", "current") / (1.25 * need(p, "Isc", "current")) + 1e-9
+        isc, limit = need(p, "Isc", "current"), need(p, "I_max", "current")
+        warm = isc * (1 + _opt(p, "alpha_isc", None, 0.0005) * (hot - 25)) * (1 + tol)
+        strings = math.floor(limit / warm + 1e-9)
+        if p.get("strings_per_mppt") is not None:
+            strings = min(strings, integer(p, "strings_per_mppt"))
+        out |= {"Isc_worst": warm, "parallel_strings": strings, "cable_current": 1.25 * isc}
+        ctx.units |= {"Isc_worst": "A", "cable_current": "A"}
+        text += (
+            f"; {strings} string(s) in parallel for each input (at most {fmt_sig(warm, 4)} A each); cable for "
+            f"{fmt_sig(1.25 * isc, 4)} A"
         )
-        text += f"; {out['parallel_strings']} string(s) in parallel for each input"
+        if strings == 0:
+            ctx.warn(
+                f"One string gives up to {fmt_sig(warm, 4)} A, above the {fmt_sig(limit, 4)} A of the input: this module does "
+                "not suit this inverter."
+            )
+        elif strings * 1.25 * isc > limit:
+            ctx.warn(
+                "1.25 Isc, the current for the cable, is above the limit of the input: check in the manual if the limit is on "
+                "the working current or on the short-circuit current."
+            )
+    if p.get("module_power") is not None and low <= top and strings:
+        each = need(p, "module_power", "power")
+        inputs = integer({"mppt_count": p.get("mppt_count", 1)}, "mppt_count")
+        room = need(p, "mppt_power", "power") if p.get("mppt_power") is not None else math.inf
+        options = [
+            (s * n, -s, n)
+            for s in range(1, strings + 1)
+            for n in range(low, top + 1)
+            if s * n * each <= room * (1 + 1e-9)
+        ]
+        whole = need(p, "pv_power_max", "power") if p.get("pv_power_max") is not None else math.inf
+        fit = [o for o in options if inputs * o[0] * each <= whole * (1 + 1e-9)]
+        if fit:
+            total, s, n = max(fit)
+            out |= {
+                "strings_chosen": -s,
+                "modules_in_series": n,
+                "modules_per_inverter": inputs * total,
+                "power_per_inverter": inputs * total * each,
+            }
+            ctx.units["power_per_inverter"] = "W"
+            text += (
+                f"; best on each of {inputs} input(s): {-s} string(s) of {n}, {inputs * total} modules and "
+                f"{fmt_sig(inputs * total * each)} W for each inverter"
+            )
+        else:
+            ctx.warn("Even the shortest string passes the power allowed for the input.")
     if p.get("power") is not None:
         n = math.ceil(need(p, "power", "power") / need(p, "module_power", "power") - 1e-9)
         out["modules"] = n
@@ -1025,12 +1083,20 @@ def _string(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
             out["dc_ac_ratio"] = (
                 n * need(p, "module_power", "power") / need(p, "inverter_power", "power")
             )
-    ctx.units = {"Voc_cold": "V", "Vmp_hot": "V"}
     ctx.formula = (
-        "V(T) = V_stc (1 + beta (T - 25)); N_max = V_max / Voc(T_min), N_min = V_mppt,min / Vmp(T_max); "
-        "currents with a factor 1.25"
+        "V(T) = V_stc (1 + beta (T - 25)); N_max = V_max / (Voc(T_min) (1 + tolerance)), N_min = V_mppt,min / "
+        "Vmp(T_max); strings = "
+        "I_max / (Isc(T_max) (1 + tolerance)); cable 1.25 Isc"
     )
     ctx.formatted = text + "."
+    if p.get("tolerance") is None:
+        ctx.warn(
+            "Tolerance of 3 % assumed on Voc and Isc: take it from the data sheet of the module."
+        )
+    if low <= top and out["max_modules"] * worst > 0.97 * need(p, "V_max", "voltage"):
+        ctx.warn(
+            "The longest string is within 3 % of the limit of the inverter: too much voltage breaks it. One module less is safer."
+        )
     ctx.warn(
         "T_min and T_max are temperatures of the cells. Direct current up to 1,000 V: work for qualified people only."
     )

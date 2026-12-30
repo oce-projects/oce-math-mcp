@@ -68,7 +68,7 @@ LEVELS: tuple[Level, ...] = (
     ),
     Level(
         25,
-        "3D-printer motion: steps/mm, trapezoids, junction deviation, input shaping, linear advance, delta, CoreXY, flow",
+        "3D printers and small milling machines: firmware motion, shapers, delta, CoreXY; cutting force, stiffness, rails, axes",
         ("printer_motion",),
     ),
     Level(
@@ -193,8 +193,8 @@ LEVELS: tuple[Level, ...] = (
     ),
     Level(
         50,
-        "building services: radiators, heat pumps, ducts, cooling, flues, water demand, sun, batteries, rain, tanks",
-        ("building_services",),
+        "building services: heating, heat pumps, ducts, cooling, flues, water, sun, rain; shelter air, filters, disinfection",
+        ("building_services", "shelter_water"),
     ),
     Level(
         51,

@@ -1,9 +1,9 @@
 """Drawers (D122): the tools that a model sees, at most 12 operations each.
 
 The 10 computation tools of the contract (`tools.json`) stay as they are. The 4 largest ones
-(`eng_calc` 516 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
+(`eng_calc` 530 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
 drawers by subject: a drawer holds some operations of its parent tool and only the fields that
-these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 71 tools
+these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 72 tools
 (28 in D122, plus one drawer for each level added since D124)
 instead of 10, but no tool has more than 12 operations: the
 rule comes from an earlier assistant of the maintainer, where 167 flat tools made the local model
@@ -872,7 +872,12 @@ DRAWERS: tuple[Drawer, ...] = (
         "e_steps_per_mm, e_jerk. delta_kinematics: radius, diagonal_rod, position or carriages. "
         "corexy: x, y or a, b; feed_x, feed_y, steps_per_mm. extrusion_flow: print_speed, "
         "line_width, layer_height, filament_diameter, max_flow, steps_per_mm, e_steps_per_mm, "
-        "max_step_rate, length.",
+        "max_step_rate, length. For the design of a small milling machine or printer (D178, SI units or [value, unit]): "
+        "milling_force: material, tool_d, teeth, n, feed, depth, width: force, power. gantry_stiffness: force, span, E, I, J, "
+        "offset of the tool, ends: deflection of the beam. rail_load: force_x, force_y, force_z, point, rail_spacing, "
+        "carriage_spacing, C, C0: load of four carriages, life. axis_drive: type screw or belt, mass, force, speed, "
+        "acceleration, "
+        "lead or pulley_d, holding_torque, motor_current, inductance, supply_voltage: torque of the stepper, lost steps.",
         (
             "steps_per_mm",
             "trapezoid_move",
@@ -882,6 +887,10 @@ DRAWERS: tuple[Drawer, ...] = (
             "delta_kinematics",
             "corexy",
             "extrusion_flow",
+            "milling_force",
+            "gantry_stiffness",
+            "rail_load",
+            "axis_drive",
         ),
         fields=("params",),
     ),
@@ -902,8 +911,9 @@ DRAWERS: tuple[Drawer, ...] = (
         "source_impedance. cable_losses: current, length, section, temperature, hours, price. "
         "lighting_lumen: illuminance, room_length, room_width, mounting_height, "
         "lumens_per_luminaire, utilisation_factor, maintenance_factor."
-        " pv_string: Voc, Vmp, Isc, beta_voc, T_min, T_max, V_max, V_mppt_min, V_mppt_max, power, "
-        "module_power: modules in series. motor_starting: power, voltage, current_ratio, method direct, "
+        " pv_string: Voc, Vmp, Isc, beta_voc, tolerance (of the data sheet, 0.03), T_min, T_max, V_max, "
+        "V_mppt_min, V_mppt_max, V_start, I_max, mppt_count, mppt_power, module_power: modules in series and in "
+        "parallel. motor_starting: power, voltage, current_ratio, method direct, "
         "star_delta, autotransformer or soft_starter, source_impedance, inertia. lightning_risk: length, "
         "width, height, ground_flash_density, location_factor, tolerable_frequency. demand_current: loads "
         "[{name, power, number, cos_phi, use, efficiency}], voltage, phases, diversity: current and breaker.",
@@ -1862,7 +1872,11 @@ DRAWERS: tuple[Drawer, ...] = (
         "stirling, orc or steam, heat, hot, cold: power from a stove or waste heat. year_balance: sources "
         "{name: 12 kWh}, consumption, electricity_price: months without enough energy. pv_simulation: "
         "latitude, longitude, power, tilt_deg, azimuth_deg, consumption (kWh a year), profile (24 hours), battery (kWh): "
-        "photovoltaic production of any place on the Earth, month by month, best tilt, share of the consumption, panels needed.",
+        "photovoltaic production of any place on the Earth, month by month, best tilt, share of the consumption, "
+        "panels needed. battery_bank: count, "
+        "energy_each, voltage, V_min, I_recommended, I_max, load_power, charge_current, daily_use: current, batteries needed, "
+        "hours, days, short circuit. dc_line: power with the lowest voltage, or current; length, limit_percent, ampacity, "
+        "parallel: section of a direct-current cable, drop, fuse.",
         (
             "fuel_generator",
             "energy_loop",
@@ -1874,6 +1888,8 @@ DRAWERS: tuple[Drawer, ...] = (
             "heat_to_power",
             "year_balance",
             "pv_simulation",
+            "battery_bank",
+            "dc_line",
         ),
         fields=("params",),
     ),
@@ -1905,6 +1921,32 @@ DRAWERS: tuple[Drawer, ...] = (
             "flywheel_size",
             "cylinder_head",
             "engine_cooling",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "shelter_water",
+        "eng_calc",
+        "Air of a closed shelter and rain water. shelter_air: people, volume, air_per_person (m3/h) or "
+        "air_flow, co2_limit (0.01 for 1 %), equipment (W of servers), outside, inside_limit, wall_loss: CO2 "
+        "reached, time without air, heat, temperature. overpressure_valve: flow with dp, or area of the "
+        "leaks: openings that keep the over-pressure. carbon_filter: flow, area, depth or residence_time; "
+        "concentration, capacity, rate_constant: activated carbon, contact time, life. filter_train: flow, "
+        "stages [[name, Pa, at this flow, exponent], ...], overpressure, duct_loss: pressure and power of the"
+        " fan. fallout_decay: rate at time, at, stay_from, stay_to, shelter_factor: rule of seven and ten. "
+        "rain_tank: roof_area, monthly_rain (12 values in mm), rainy_days, tank, daily_use, dry_days: water "
+        "collected, share covered, roof needed. water_disinfection: volume with residual, demand, "
+        "product_share: chlorine; or flow with uv_nominal_flow: ultraviolet. pressure_tank: flow, p_on, "
+        "p_off, starts_per_hour: tank of a water pump.",
+        (
+            "shelter_air",
+            "overpressure_valve",
+            "carbon_filter",
+            "filter_train",
+            "fallout_decay",
+            "rain_tank",
+            "water_disinfection",
+            "pressure_tank",
         ),
         fields=("params",),
     ),

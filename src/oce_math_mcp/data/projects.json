@@ -4875,7 +4875,8 @@
      "V_mppt_min": 200,
      "V_mppt_max": 800,
      "power": "$in.power",
-     "module_power": "$in.module"
+     "module_power": "$in.module",
+     "tolerance": 0.03
     },
     "why": "modules in series"
    },
@@ -13740,6 +13741,740 @@
    "taxes and incentives of the year: ask an accountant",
    "shadows, roof and grid connection",
    "wind: measure it for a year first"
+  ]
+ },
+ {
+  "id": "offgrid_solar",
+  "title": "Off-grid photovoltaic system with batteries",
+  "profession": "electrical",
+  "goal": "From the coordinates and the data sheets to strings, production, battery bank, cables and fuses.",
+  "inputs": [
+   {
+    "name": "latitude",
+    "ask": "latitude, degrees, north positive",
+    "example": 45.5
+   },
+   {
+    "name": "longitude",
+    "ask": "longitude, degrees, east positive",
+    "example": 9.5
+   },
+   {
+    "name": "tilt",
+    "ask": "tilt of the panels, degrees",
+    "example": 25
+   },
+   {
+    "name": "azimuth",
+    "ask": "direction: 0 south, 90 west, -90 east",
+    "example": 0
+   },
+   {
+    "name": "use",
+    "ask": "consumption in a year, kWh",
+    "example": 6000
+   },
+   {
+    "name": "Voc",
+    "ask": "open-circuit voltage of the module, V",
+    "example": 41.24
+   },
+   {
+    "name": "Vmp",
+    "ask": "working voltage of the module, V",
+    "example": 34.8
+   },
+   {
+    "name": "Isc",
+    "ask": "short-circuit current of the module, A",
+    "example": 14.35
+   },
+   {
+    "name": "beta",
+    "ask": "temperature coefficient of Voc, share for each kelvin (-0.0022 for -0.22 %/K)",
+    "example": -0.0022
+   },
+   {
+    "name": "tol",
+    "ask": "tolerance of the data sheet on Voc and Isc, share",
+    "example": 0.03
+   },
+   {
+    "name": "module",
+    "ask": "power of a module, W",
+    "example": 475
+   },
+   {
+    "name": "cold",
+    "ask": "lowest temperature of the place, C",
+    "example": -10
+   },
+   {
+    "name": "vmax",
+    "ask": "highest open-circuit voltage of the inverter, V",
+    "example": 500
+   },
+   {
+    "name": "vlow",
+    "ask": "lower limit of the MPPT, V",
+    "example": 120
+   },
+   {
+    "name": "vhigh",
+    "ask": "upper limit of the MPPT, V",
+    "example": 450
+   },
+   {
+    "name": "imax",
+    "ask": "highest current of each MPPT, A",
+    "example": 16
+   },
+   {
+    "name": "inputs",
+    "ask": "number of MPPT of an inverter",
+    "example": 2
+   },
+   {
+    "name": "pmppt",
+    "ask": "highest power of each MPPT, W",
+    "example": 4000
+   },
+   {
+    "name": "inverters",
+    "ask": "number of inverters",
+    "example": 1
+   },
+   {
+    "name": "pinv",
+    "ask": "power of an inverter, W",
+    "example": 6000
+   },
+   {
+    "name": "batteries",
+    "ask": "number of batteries",
+    "example": 5
+   },
+   {
+    "name": "ebat",
+    "ask": "energy of a battery, kWh",
+    "example": 4.8
+   },
+   {
+    "name": "vbat",
+    "ask": "voltage of the bank, V",
+    "example": 48
+   },
+   {
+    "name": "vend",
+    "ask": "lowest voltage of the bank, V",
+    "example": 43.5
+   },
+   {
+    "name": "irec",
+    "ask": "recommended current of a battery, A",
+    "example": 80
+   },
+   {
+    "name": "ibat",
+    "ask": "highest current of a battery, A",
+    "example": 100
+   },
+   {
+    "name": "lstring",
+    "ask": "length of the cable from the panels, one way, m",
+    "example": 20
+   },
+   {
+    "name": "lbat",
+    "ask": "length of the battery cable, one way, m",
+    "example": 2
+   }
+  ],
+  "steps": [
+   {
+    "name": "string",
+    "operation": "pv_string",
+    "params": {
+     "Voc": "$in.Voc",
+     "Vmp": "$in.Vmp",
+     "Isc": "$in.Isc",
+     "beta_voc": "$in.beta",
+     "beta_vmp": "$in.beta",
+     "tolerance": "$in.tol",
+     "T_min": "$in.cold",
+     "T_max": 70,
+     "V_max": "$in.vmax",
+     "V_mppt_min": "$in.vlow",
+     "V_mppt_max": "$in.vhigh",
+     "I_max": "$in.imax",
+     "mppt_count": "$in.inputs",
+     "mppt_power": "$in.pmppt",
+     "strings_per_mppt": 1,
+     "module_power": "$in.module"
+    },
+    "why": "modules in series that the inverter bears in the cold"
+   },
+   {
+    "name": "power",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "p*n",
+     "variables": {
+      "p": "$string.power_per_inverter",
+      "n": "$in.inverters"
+     },
+     "exact_mode": "float"
+    },
+    "why": "power of all the panels, W"
+   },
+   {
+    "name": "kwh",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "n*e*0.95",
+     "variables": {
+      "n": "$in.batteries",
+      "e": "$in.ebat"
+     },
+     "exact_mode": "float"
+    },
+    "why": "usable energy of the batteries, kWh"
+   },
+   {
+    "name": "sun",
+    "operation": "pv_simulation",
+    "params": {
+     "latitude": "$in.latitude",
+     "longitude": "$in.longitude",
+     "tilt_deg": "$in.tilt",
+     "azimuth_deg": "$in.azimuth",
+     "power": "$power.float",
+     "consumption": "$in.use",
+     "battery": "$kwh.float",
+     "battery_efficiency": 0.88
+    },
+    "why": "production of the year and share of the consumption"
+   },
+   {
+    "name": "load",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "p*n",
+     "variables": {
+      "p": "$in.pinv",
+      "n": "$in.inverters"
+     },
+     "exact_mode": "float"
+    },
+    "why": "power of all the inverters, W"
+   },
+   {
+    "name": "day",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "u/365*3600000",
+     "variables": {
+      "u": "$in.use"
+     },
+     "exact_mode": "float"
+    },
+    "why": "energy of a day, J"
+   },
+   {
+    "name": "bank",
+    "operation": "battery_bank",
+    "params": {
+     "count": "$in.batteries",
+     "energy_each": [
+      "$in.ebat",
+      "kWh"
+     ],
+     "voltage": "$in.vbat",
+     "V_min": "$in.vend",
+     "I_recommended": "$in.irec",
+     "I_max": "$in.ibat",
+     "load_power": "$load.float",
+     "daily_use": "$day.float"
+    },
+    "why": "current, batteries needed, days without sun"
+   },
+   {
+    "name": "vstring",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "n*v",
+     "variables": {
+      "n": "$string.modules_in_series",
+      "v": "$string.Vmp_hot"
+     },
+     "exact_mode": "float"
+    },
+    "why": "working voltage of the string in the heat, V"
+   },
+   {
+    "name": "cable_pv",
+    "operation": "dc_line",
+    "params": {
+     "current": "$string.cable_current",
+     "voltage": "$vstring.float",
+     "length": "$in.lstring",
+     "limit_percent": 1
+    },
+    "why": "cable of a string"
+   },
+   {
+    "name": "cable_bat",
+    "operation": "dc_line",
+    "params": {
+     "power": "$in.pinv",
+     "efficiency": 0.93,
+     "voltage": "$in.vend",
+     "length": "$in.lbat",
+     "limit_percent": 1
+    },
+    "why": "cable from the bank to each inverter"
+   }
+  ],
+  "not_covered": [
+   "current that the cable carries in its place: ampacity of the maker",
+   "earthing, surge protection and switches for direct current",
+   "shadows and wind load on the roof",
+   "connection to the grid and rules of the operator: a qualified installer signs the system"
+  ]
+ },
+ {
+  "id": "shelter_ventilation",
+  "title": "Ventilation of a closed shelter",
+  "profession": "construction",
+  "goal": "Air for the people, heat, over-pressure, filters and fan of a room that is closed in an emergency.",
+  "inputs": [
+   {
+    "name": "people",
+    "ask": "people",
+    "example": 8
+   },
+   {
+    "name": "volume",
+    "ask": "volume of the room, m3",
+    "example": 50
+   },
+   {
+    "name": "fresh",
+    "ask": "filtered air for each person, m3/h: 3 is the Swiss minimum, more in the heat",
+    "example": 6
+   },
+   {
+    "name": "equipment",
+    "ask": "heat of machines and servers, W",
+    "example": 200
+   },
+   {
+    "name": "outside",
+    "ask": "outside temperature, C",
+    "example": 25
+   },
+   {
+    "name": "walls",
+    "ask": "heat that the walls let out, W/K",
+    "example": 60
+   },
+   {
+    "name": "over",
+    "ask": "over-pressure wanted, Pa",
+    "example": 50
+   },
+   {
+    "name": "area",
+    "ask": "area of the carbon bed, m2",
+    "example": 0.17
+   },
+   {
+    "name": "depth",
+    "ask": "depth of the carbon bed, m",
+    "example": 0.05
+   }
+  ],
+  "steps": [
+   {
+    "name": "air",
+    "operation": "shelter_air",
+    "params": {
+     "people": "$in.people",
+     "volume": "$in.volume",
+     "air_per_person": "$in.fresh",
+     "equipment": "$in.equipment",
+     "outside": "$in.outside",
+     "inside_limit": 32,
+     "wall_loss": "$in.walls"
+    },
+    "why": "CO2, time without air, temperature"
+   },
+   {
+    "name": "valve",
+    "operation": "overpressure_valve",
+    "params": {
+     "flow": "$air.air_flow",
+     "dp": "$in.over"
+    },
+    "why": "openings that keep the over-pressure"
+   },
+   {
+    "name": "carbon",
+    "operation": "carbon_filter",
+    "params": {
+     "flow": "$air.air_flow",
+     "area": "$in.area",
+     "depth": "$in.depth"
+    },
+    "why": "mass of carbon and contact time"
+   },
+   {
+    "name": "filters",
+    "operation": "filter_train",
+    "params": {
+     "flow": "$air.air_flow",
+     "stages": [
+      [
+       "coarse",
+       50,
+       [
+        500,
+        "m3/h"
+       ],
+       1.5
+      ],
+      [
+       "carbon",
+       200,
+       [
+        150,
+        "m3/h"
+       ],
+       1
+      ],
+      [
+       "HEPA",
+       250,
+       [
+        300,
+        "m3/h"
+       ],
+       1
+      ]
+     ],
+     "overpressure": "$in.over",
+     "duct_loss": 50
+    },
+    "why": "pressure and power of the fan"
+   },
+   {
+    "name": "fan",
+    "operation": "battery_bank",
+    "params": {
+     "count": 1,
+     "energy_each": [
+      4.8,
+      "kWh"
+     ],
+     "load_power": "$filters.fan_power",
+     "efficiency": 0.9
+    },
+    "why": "hours of the fan on one battery"
+   }
+  ],
+  "not_covered": [
+   "certified filters and their tests: only those protect from toxic gas",
+   "tightness of doors and passages: measured with a manometer",
+   "blast, radiation and structure",
+   "batteries, engines and stoves stay out of the room",
+   "orders of the authorities in a real emergency"
+  ]
+ },
+ {
+  "id": "rain_water_system",
+  "title": "Rain water for a house",
+  "profession": "plumbing_heating",
+  "goal": "Tank, share of the use, pump tank and disinfection of rain water.",
+  "inputs": [
+   {
+    "name": "roof",
+    "ask": "roof that collects, m2",
+    "example": 100
+   },
+   {
+    "name": "rain",
+    "ask": "rain of the twelve months, mm, January first",
+    "example": [
+     60,
+     60,
+     70,
+     90,
+     110,
+     90,
+     80,
+     90,
+     110,
+     100,
+     90,
+     70
+    ]
+   },
+   {
+    "name": "tank",
+    "ask": "tank, m3",
+    "example": 10
+   },
+   {
+    "name": "use",
+    "ask": "use in a day, m3",
+    "example": 0.3
+   },
+   {
+    "name": "dry",
+    "ask": "longest spell without rain, days",
+    "example": 30
+   },
+   {
+    "name": "flow",
+    "ask": "flow of the pump, m3/s or [value, \"L/min\"]",
+    "example": [
+     40,
+     "L/min"
+    ]
+   }
+  ],
+  "steps": [
+   {
+    "name": "balance",
+    "operation": "rain_tank",
+    "params": {
+     "roof_area": "$in.roof",
+     "monthly_rain": "$in.rain",
+     "tank": "$in.tank",
+     "daily_use": "$in.use",
+     "dry_days": "$in.dry"
+    },
+    "why": "water of the year, dry spell, roof needed"
+   },
+   {
+    "name": "vessel",
+    "operation": "pressure_tank",
+    "params": {
+     "flow": "$in.flow",
+     "p_on": [
+      2,
+      "bar"
+     ],
+     "p_off": [
+      3.5,
+      "bar"
+     ]
+    },
+    "why": "pressure tank of the pump"
+   },
+   {
+    "name": "chlorine",
+    "operation": "water_disinfection",
+    "params": {
+     "volume": "$in.tank",
+     "residual": 0.5,
+     "demand": 1.5
+    },
+    "why": "chlorine for the whole tank, only in an emergency"
+   },
+   {
+    "name": "light",
+    "operation": "water_disinfection",
+    "params": {
+     "flow": "$in.flow",
+     "uv_nominal_flow": [
+      38,
+      "L/min"
+     ],
+     "uv_power": 60
+    },
+    "why": "ultraviolet lamp on the line"
+   }
+  ],
+  "not_covered": [
+   "rain water is not drinking water: analysis and health authority",
+   "no pipe in common with the mains: free outlet",
+   "filters before the lamp, 20 and 5 um",
+   "frost and pipes: fluid_pipe and pump_system"
+  ]
+ },
+ {
+  "id": "small_router",
+  "title": "Small milling machine for aluminium",
+  "profession": "mechanical",
+  "goal": "Cutting force, stiffness of the gantry, rails, screw and motor of a small CNC machine.",
+  "inputs": [
+   {
+    "name": "tool",
+    "ask": "diameter of the tool, m",
+    "example": 0.006
+   },
+   {
+    "name": "teeth",
+    "ask": "teeth of the tool",
+    "example": 2
+   },
+   {
+    "name": "rpm",
+    "ask": "speed of the spindle, rpm",
+    "example": 18000
+   },
+   {
+    "name": "feed",
+    "ask": "feed, m/s or [value, \"mm/min\"]",
+    "example": [
+     1200,
+     "mm/min"
+    ]
+   },
+   {
+    "name": "depth",
+    "ask": "depth of the cut, m",
+    "example": 0.001
+   },
+   {
+    "name": "width",
+    "ask": "width of the cut, m",
+    "example": 0.003
+   },
+   {
+    "name": "span",
+    "ask": "span of the gantry, m",
+    "example": 0.35
+   },
+   {
+    "name": "I",
+    "ask": "second moment of area of the gantry, m4",
+    "example": 6e-07
+   },
+   {
+    "name": "J",
+    "ask": "torsion constant of the gantry, m4",
+    "example": 8e-07
+   },
+   {
+    "name": "offset",
+    "ask": "distance of the tool below the gantry, m",
+    "example": 0.1
+   },
+   {
+    "name": "mass",
+    "ask": "moving mass, kg",
+    "example": 10
+   },
+   {
+    "name": "lead",
+    "ask": "lead of the screw, m",
+    "example": 0.005
+   },
+   {
+    "name": "rapid",
+    "ask": "rapid speed, m/s",
+    "example": 0.05
+   },
+   {
+    "name": "hold",
+    "ask": "holding torque of the stepper, N m",
+    "example": 1.9
+   }
+  ],
+  "steps": [
+   {
+    "name": "cut",
+    "operation": "milling_force",
+    "params": {
+     "material": "aluminium",
+     "tool_d": "$in.tool",
+     "teeth": "$in.teeth",
+     "n": [
+      "$in.rpm",
+      "rpm"
+     ],
+     "feed": "$in.feed",
+     "depth": "$in.depth",
+     "width": "$in.width"
+    },
+    "why": "force and power of the spindle"
+   },
+   {
+    "name": "design",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "2*f",
+     "variables": {
+      "f": "$cut.force_peak"
+     },
+     "exact_mode": "float"
+    },
+    "why": "design force: twice the peak, N"
+   },
+   {
+    "name": "gantry",
+    "operation": "gantry_stiffness",
+    "params": {
+     "force": "$design.float",
+     "span": "$in.span",
+     "E": 70000000000.0,
+     "I": "$in.I",
+     "J": "$in.J",
+     "offset": "$in.offset",
+     "limit": 5e-05
+    },
+    "why": "how much the tool moves"
+   },
+   {
+    "name": "rails",
+    "operation": "rail_load",
+    "params": {
+     "force_x": "$design.float",
+     "force_y": "$design.float",
+     "point": [
+      0,
+      0,
+      "$in.offset"
+     ],
+     "rail_spacing": 0.12,
+     "carriage_spacing": 0.1,
+     "C": 5000,
+     "C0": 8000
+    },
+    "why": "load of the carriages"
+   },
+   {
+    "name": "axis",
+    "operation": "axis_drive",
+    "params": {
+     "type": "screw",
+     "mass": "$in.mass",
+     "force": "$design.float",
+     "speed": "$in.rapid",
+     "acceleration": 0.5,
+     "lead": "$in.lead",
+     "holding_torque": "$in.hold",
+     "motor_current": 2.8,
+     "inductance": 0.0032,
+     "resistance": 1.1,
+     "supply_voltage": 36
+    },
+    "why": "torque of the motor and lost steps"
+   }
+  ],
+  "not_covered": [
+   "joints, spindle holder and tool: the real machine is softer",
+   "vibration and chatter: tool_deflection and a tap test",
+   "chips, coolant, guards and emergency stop",
+   "tolerances of the assembly"
   ]
  }
 ]

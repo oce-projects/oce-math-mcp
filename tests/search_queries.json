@@ -49,7 +49,20 @@
   ["SAE hydraulic flange", "sae_flange"],
   ["hydraulic power unit", "power_unit"],
   ["H7 g6 fit", "iso_fit"],
-  ["robot arm inverse kinematics", "robot_ik"]
+  ["robot arm inverse kinematics", "robot_ik"],
+  ["battery bank for an off-grid house", "battery_bank"],
+  ["cable from the batteries to the inverter", "dc_line"],
+  ["how many solar panels in a string", "pv_string"],
+  ["ventilation of a bunker for ten people", "shelter_air"],
+  ["activated carbon filter", "carbon_filter"],
+  ["fan pressure for HEPA filters", "filter_train"],
+  ["rain water tank size", "rain_tank"],
+  ["bleach to disinfect water", "water_disinfection"],
+  ["autoclave of a water pump", "pressure_tank"],
+  ["cutting force of an end mill", "milling_force"],
+  ["stiffness of a CNC router gantry", "gantry_stiffness"],
+  ["stepper motor for a ball screw axis", "axis_drive"],
+  ["load on linear rails", "rail_load"]
  ],
  "held_out": [
   ["how thick must the wall of a gas cylinder be", "pressure_vessel"],

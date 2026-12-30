@@ -74,7 +74,7 @@ FROZEN = {
     47: ("boats_aircraft",),
     48: ("forming_molding",),
     49: ("reliability_production",),
-    50: ("building_services",),
+    50: ("building_services", "shelter_water"),
     51: ("oil_hydraulics",),
     52: ("hydraulic_parts",),
     53: ("seals_flanges",),

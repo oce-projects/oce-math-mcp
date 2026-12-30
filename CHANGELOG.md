@@ -2,6 +2,19 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.43.0 - 2026-12-30
+
+- **Fixed, unsafe side: `pv_string` ignored the tolerance of the data sheet on the voltage of the modules.**
+  With modules of 475 W and an inverter of 500 V it allowed 11 in series, up to 503 V in the cold: now 10. New keys: `tolerance`
+  (3 % when missing, with a warning), `alpha_isc`, `V_start`, `mppt_count`, `mppt_power`, `strings_per_mppt`, `pv_power_max`; it chooses
+  the string for each input. The strings in parallel now use the current of the module in the heat, not 1.25 Isc, which is given
+  apart for the cable (D177).
+- `battery_bank` and `dc_line` in the drawer `home_energy` (D177): batteries in parallel, direct-current cables and fuses.
+- New drawer `shelter_water` in level 50 (D177), 8 operations: `shelter_air`, `overpressure_valve`, `carbon_filter`, `filter_train`,
+  `fallout_decay`, `rain_tank`, `water_disinfection`, `pressure_tank`.
+- `milling_force`, `gantry_stiffness`, `rail_load` and `axis_drive` in the drawer `printer_motion` (D178).
+- Four guided projects: `offgrid_solar`, `shelter_ventilation`, `rain_water_system`, `small_router`.
+
 ## 0.42.0 - 2026-12-30
 
 - **`pv_simulation` (D176): photovoltaic production of any place on the Earth from latitude and longitude**, without network: light

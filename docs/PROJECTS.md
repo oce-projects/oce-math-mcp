@@ -1,6 +1,6 @@
 # Guided projects
 
-105 chains of calculations, run by the tool `projects`. This page is written by
+109 chains of calculations, run by the tool `projects`. This page is written by
 `tools/docs/projects_page.py` from the data of the package: do not edit it by hand.
 
 The projects help and check a design. They do not replace the standards in force or a professional.
@@ -29,6 +29,7 @@ steps that it contains; it is named in their details. The others have no such co
 | [`land_survey`](#land_survey) | Survey of a plot | Closing error, area, map position and digging. |
 | [`wall_insulation`](#wall_insulation) | Insulation of a wall | U-value, condensation and saving. |
 | [`stairs_and_ramp`](#stairs_and_ramp) | Stairs and access ramp | Steps, slope and length. |
+| [`shelter_ventilation`](#shelter_ventilation) | Ventilation of a closed shelter | Air for the people, heat, over-pressure, filters and fan of a room that is closed in an emergency. |
 
 ## Mechanical design
 
@@ -48,6 +49,7 @@ steps that it contains; it is named in their details. The others have no such co
 | [`engine_two_stroke`](#engine_two_stroke) | Two-stroke engine with ports and tuned exhaust | From bore and stroke to ports, transfers, crankcase, expansion chamber, piston, pin, rod, crankshaft, head and cooling. |
 | [`engine_four_stroke_parts`](#engine_four_stroke_parts) | Parts of a four-stroke engine | From bore, stroke and speed to piston, pin, rings, rod, crankshaft, flywheel, head and cooling. |
 | [`small_generator`](#small_generator) | Small generator compared: engine, gas turbine, fuel cell | Fuel that 500 W to a few kW need with a piston engine, a microturbine and a fuel cell, and why no set can feed itself. |
+| [`small_router`](#small_router) | Small milling machine for aluminium | Cutting force, stiffness of the gantry, rails, screw and motor of a small CNC machine. |
 
 ## Electronics
 
@@ -79,6 +81,7 @@ steps that it contains; it is named in their details. The others have no such co
 | [`ups`](#ups) | Uninterruptible supply | Battery, time and reliability. |
 | [`lightning_protection`](#lightning_protection) | Lightning protection | Risk, level and earthing. |
 | [`home_energy_plan`](#home_energy_plan) | Energy plan of a house | Which source costs less for a house: solar, battery, cogeneration, stream, and the months without enough energy. |
+| [`offgrid_solar`](#offgrid_solar) | Off-grid photovoltaic system with batteries | From the coordinates and the data sheets to strings, production, battery bank, cables and fuses. |
 
 ## Heating, cooling and water
 
@@ -94,6 +97,7 @@ steps that it contains; it is named in their details. The others have no such co
 | [`rainwater`](#rainwater) | Rainwater collection | Gutter pipe, water of a year and tank. |
 | [`stove_flue`](#stove_flue) | Flue of a stove | Combustion, draught and loss. |
 | [`heat_recovery_ventilation`](#heat_recovery_ventilation) | Ventilation with heat recovery | Air, ducts, recovery and saving. |
+| [`rain_water_system`](#rain_water_system) | Rain water for a house | Tank, share of the use, pump tank and disinfection of rain water. |
 
 ## Workshop and manufacturing
 
@@ -1056,7 +1060,7 @@ Inputs:
 
 Steps:
 
-1. `string`, with `pv_string`: modules in series. Fixed: `V_max = 1000, V_mppt_min = 200, V_mppt_max = 800`
+1. `string`, with `pv_string`: modules in series. Fixed: `V_max = 1000, V_mppt_min = 200, V_mppt_max = 800, tolerance = 0.03`
 2. `sun`, with `solar_tilted`: light on the panels. Fixed: `day_of_year = 105`
 3. `day`, with `math_eval`: energy of a day, kWh. Formula: `n*w*h/1000*0.8/1000`, n = `string.modules`, w = `module`, h = `sun.tilted`
 4. `h1`, with `math_eval`: morning and evening hours. Formula: `e*0.05`, e = `day`
@@ -2750,3 +2754,132 @@ Steps:
 10. `stove`, with `heat_to_power`: electricity from a stove in a winter. Fixed: `type = "thermoelectric", heat = 8000, hot = [250, "C"], cold = 50, hours = 1500`
 
 Not computed: real prices: three written offers; taxes and incentives of the year: ask an accountant; shadows, roof and grid connection; wind: measure it for a year first.
+
+### `offgrid_solar`
+
+Off-grid photovoltaic system with batteries. From the coordinates and the data sheets to strings, production, battery bank, cables and fuses.
+
+Inputs:
+
+- `latitude`: latitude, degrees, north positive (example: `45.5`)
+- `longitude`: longitude, degrees, east positive (example: `9.5`)
+- `tilt`: tilt of the panels, degrees (example: `25`)
+- `azimuth`: direction: 0 south, 90 west, -90 east (example: `0`)
+- `use`: consumption in a year, kWh (example: `6000`)
+- `Voc`: open-circuit voltage of the module, V (example: `41.24`)
+- `Vmp`: working voltage of the module, V (example: `34.8`)
+- `Isc`: short-circuit current of the module, A (example: `14.35`)
+- `beta`: temperature coefficient of Voc, share for each kelvin (-0.0022 for -0.22 %/K) (example: `-0.0022`)
+- `tol`: tolerance of the data sheet on Voc and Isc, share (example: `0.03`)
+- `module`: power of a module, W (example: `475`)
+- `cold`: lowest temperature of the place, C (example: `-10`)
+- `vmax`: highest open-circuit voltage of the inverter, V (example: `500`)
+- `vlow`: lower limit of the MPPT, V (example: `120`)
+- `vhigh`: upper limit of the MPPT, V (example: `450`)
+- `imax`: highest current of each MPPT, A (example: `16`)
+- `inputs`: number of MPPT of an inverter (example: `2`)
+- `pmppt`: highest power of each MPPT, W (example: `4000`)
+- `inverters`: number of inverters (example: `1`)
+- `pinv`: power of an inverter, W (example: `6000`)
+- `batteries`: number of batteries (example: `5`)
+- `ebat`: energy of a battery, kWh (example: `4.8`)
+- `vbat`: voltage of the bank, V (example: `48`)
+- `vend`: lowest voltage of the bank, V (example: `43.5`)
+- `irec`: recommended current of a battery, A (example: `80`)
+- `ibat`: highest current of a battery, A (example: `100`)
+- `lstring`: length of the cable from the panels, one way, m (example: `20`)
+- `lbat`: length of the battery cable, one way, m (example: `2`)
+
+Steps:
+
+1. `string`, with `pv_string`: modules in series that the inverter bears in the cold. Fixed: `T_max = 70, strings_per_mppt = 1`
+2. `power`, with `math_eval`: power of all the panels, W. Formula: `p*n`, p = `string.power_per_inverter`, n = `inverters`
+3. `kwh`, with `math_eval`: usable energy of the batteries, kWh. Formula: `n*e*0.95`, n = `batteries`, e = `ebat`
+4. `sun`, with `pv_simulation`: production of the year and share of the consumption. Fixed: `battery_efficiency = 0.88`
+5. `load`, with `math_eval`: power of all the inverters, W. Formula: `p*n`, p = `pinv`, n = `inverters`
+6. `day`, with `math_eval`: energy of a day, J. Formula: `u/365*3600000`, u = `use`
+7. `bank`, with `battery_bank`: current, batteries needed, days without sun
+8. `vstring`, with `math_eval`: working voltage of the string in the heat, V. Formula: `n*v`, n = `string.modules_in_series`, v = `string.Vmp_hot`
+9. `cable_pv`, with `dc_line`: cable of a string. Fixed: `limit_percent = 1`
+10. `cable_bat`, with `dc_line`: cable from the bank to each inverter. Fixed: `efficiency = 0.93, limit_percent = 1`
+
+Not computed: current that the cable carries in its place: ampacity of the maker; earthing, surge protection and switches for direct current; shadows and wind load on the roof; connection to the grid and rules of the operator: a qualified installer signs the system.
+
+### `shelter_ventilation`
+
+Ventilation of a closed shelter. Air for the people, heat, over-pressure, filters and fan of a room that is closed in an emergency.
+
+Inputs:
+
+- `people`: people (example: `8`)
+- `volume`: volume of the room, m3 (example: `50`)
+- `fresh`: filtered air for each person, m3/h: 3 is the Swiss minimum, more in the heat (example: `6`)
+- `equipment`: heat of machines and servers, W (example: `200`)
+- `outside`: outside temperature, C (example: `25`)
+- `walls`: heat that the walls let out, W/K (example: `60`)
+- `over`: over-pressure wanted, Pa (example: `50`)
+- `area`: area of the carbon bed, m2 (example: `0.17`)
+- `depth`: depth of the carbon bed, m (example: `0.05`)
+
+Steps:
+
+1. `air`, with `shelter_air`: CO2, time without air, temperature. Fixed: `inside_limit = 32`
+2. `valve`, with `overpressure_valve`: openings that keep the over-pressure
+3. `carbon`, with `carbon_filter`: mass of carbon and contact time
+4. `filters`, with `filter_train`: pressure and power of the fan. Fixed: `stages = [["coarse", 50, [500, "m3/h"], 1.5], ["carbon", 200, [150, "m3/h"], 1], ["HEPA", 250, [300, "m3/h"], 1]], duct_loss = 50`
+5. `fan`, with `battery_bank`: hours of the fan on one battery. Fixed: `count = 1, energy_each = [4.8, "kWh"], efficiency = 0.9`
+
+Not computed: certified filters and their tests: only those protect from toxic gas; tightness of doors and passages: measured with a manometer; blast, radiation and structure; batteries, engines and stoves stay out of the room; orders of the authorities in a real emergency.
+
+### `rain_water_system`
+
+Rain water for a house. Tank, share of the use, pump tank and disinfection of rain water.
+
+Inputs:
+
+- `roof`: roof that collects, m2 (example: `100`)
+- `rain`: rain of the twelve months, mm, January first (example: `[60, 60, 70, 90, 110, 90, 80, 90, 110, 100, 90, 70]`)
+- `tank`: tank, m3 (example: `10`)
+- `use`: use in a day, m3 (example: `0.3`)
+- `dry`: longest spell without rain, days (example: `30`)
+- `flow`: flow of the pump, m3/s or [value, "L/min"] (example: `[40, "L/min"]`)
+
+Steps:
+
+1. `balance`, with `rain_tank`: water of the year, dry spell, roof needed
+2. `vessel`, with `pressure_tank`: pressure tank of the pump. Fixed: `p_on = [2, "bar"], p_off = [3.5, "bar"]`
+3. `chlorine`, with `water_disinfection`: chlorine for the whole tank, only in an emergency. Fixed: `residual = 0.5, demand = 1.5`
+4. `light`, with `water_disinfection`: ultraviolet lamp on the line. Fixed: `uv_nominal_flow = [38, "L/min"], uv_power = 60`
+
+Not computed: rain water is not drinking water: analysis and health authority; no pipe in common with the mains: free outlet; filters before the lamp, 20 and 5 um; frost and pipes: fluid_pipe and pump_system.
+
+### `small_router`
+
+Small milling machine for aluminium. Cutting force, stiffness of the gantry, rails, screw and motor of a small CNC machine.
+
+Inputs:
+
+- `tool`: diameter of the tool, m (example: `0.006`)
+- `teeth`: teeth of the tool (example: `2`)
+- `rpm`: speed of the spindle, rpm (example: `18000`)
+- `feed`: feed, m/s or [value, "mm/min"] (example: `[1200, "mm/min"]`)
+- `depth`: depth of the cut, m (example: `0.001`)
+- `width`: width of the cut, m (example: `0.003`)
+- `span`: span of the gantry, m (example: `0.35`)
+- `I`: second moment of area of the gantry, m4 (example: `6e-07`)
+- `J`: torsion constant of the gantry, m4 (example: `8e-07`)
+- `offset`: distance of the tool below the gantry, m (example: `0.1`)
+- `mass`: moving mass, kg (example: `10`)
+- `lead`: lead of the screw, m (example: `0.005`)
+- `rapid`: rapid speed, m/s (example: `0.05`)
+- `hold`: holding torque of the stepper, N m (example: `1.9`)
+
+Steps:
+
+1. `cut`, with `milling_force`: force and power of the spindle. Fixed: `material = "aluminium"`
+2. `design`, with `math_eval`: design force: twice the peak, N. Formula: `2*f`, f = `cut.force_peak`
+3. `gantry`, with `gantry_stiffness`: how much the tool moves. Fixed: `E = 70000000000.0, limit = 5e-05`
+4. `rails`, with `rail_load`: load of the carriages. Fixed: `rail_spacing = 0.12, carriage_spacing = 0.1, C = 5000, C0 = 8000`
+5. `axis`, with `axis_drive`: torque of the motor and lost steps. Fixed: `type = "screw", acceleration = 0.5, motor_current = 2.8, inductance = 0.0032, resistance = 1.1, supply_voltage = 36`
+
+Not computed: joints, spindle holder and tool: the real machine is softer; vibration and chatter: tool_deflection and a tap test; chips, coolant, guards and emergency stop; tolerances of the assembly.

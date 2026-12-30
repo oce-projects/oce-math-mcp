@@ -892,7 +892,9 @@ def test_motors_and_installations() -> None:
     dc = run("electric_machine", mode="dc_motor", V_m=14.8, R_m=0.1, k=m["Kt"], T_load=0)
     speed = next(v for k, v in dc.items() if "rpm" in k)
     assert run("motor_constants", Kv=900, R=0.1, V=14.8)["no_load_rpm"] == pytest.approx(speed)
-    s = run("pv_string", Voc=50, Vmp=40, V_max=1000, V_mppt_min=200, T_min=25, T_max=25)
+    s = run(
+        "pv_string", Voc=50, Vmp=40, V_max=1000, V_mppt_min=200, T_min=25, T_max=25, tolerance=0
+    )
     assert (s["min_modules"], s["max_modules"]) == (5, 20)
     d = run("motor_starting", power=15000)
     y = run("motor_starting", power=15000, method="star_delta")
