@@ -173,8 +173,8 @@ LEVELS: tuple[Level, ...] = (
     ),
     Level(
         46,
-        "piston engines: power, cylinder pressure, crank torque, balance, valves, tuned pipes, mixture",
-        ("piston_engines",),
+        "piston engines: power, pressure, balance, valves; two-stroke ports, piston, rod, crankshaft, head, cooling",
+        ("piston_engines", "engine_design"),
     ),
     Level(
         47,
@@ -218,8 +218,8 @@ LEVELS: tuple[Level, ...] = (
     ),
     Level(
         55,
-        "hydrogen: cell that makes it, drying, compression, tank, four-stroke engine, fuel cell, generator set, leaks",
-        ("hydrogen",),
+        "energy for a house and hydrogen: costs, cogeneration, water, biogas; cell, tank, engine, fuel cell, microturbine",
+        ("home_energy", "hydrogen"),
     ),
 )
 

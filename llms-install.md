@@ -12,7 +12,7 @@ Ask these questions once, before any change:
 2. Whether you may install `uv` if it is missing (step 1). It installs into the user's profile.
 3. Whether they want Lean 4 for `lean_check` (step 6). It downloads about 10 GB and is optional.
 4. Which MCP client to register the server in (step 5).
-5. What they will use it for. All 69 tools make a long list: a small local model works better with a few levels (step 5).
+5. What they will use it for. All 71 tools make a long list: for a local model use the automatic mode, which lists only 3 (step 5).
 
 ## Step 1: tools
 
@@ -64,7 +64,7 @@ folder first (README, step 2).
 uv run --directory <REPO> oce-math-mcp --self-check
 ```
 
-Check: the exit code is 0 and the JSON report has `"ok": true` and `"tools": 69` (the drawers; 10 with
+Check: the exit code is 0 and the JSON report has `"ok": true` and `"tools": 71` (the drawers; 10 with
 `OCE_MATH_TOOLSET=classic`). The command starts the
 server over stdio exactly as an MCP client does, so a pass here means the server works.
 
@@ -114,6 +114,15 @@ Gemini CLI reads the same `mcpServers` entry as above from `~/.gemini/settings.j
 (`%USERPROFILE%\.gemini\settings.json` on Windows). The Codex and Gemini CLI entries follow the
 documentation of those clients; the project has not tested them.
 
+For a local model, or to keep the prompt short, give the server the variable `OCE_MATH_TOOLSET=auto`: it lists three tools
+(`find_calculation`, `calculate`, `math_eval`) and the model searches the other operations by itself. In an `mcpServers` file:
+
+```json
+"env": {"OCE_MATH_TOOLSET": "auto"}
+```
+
+With Claude Code add `--env OCE_MATH_TOOLSET=auto` before `--scope`. Check: step 4 with the same variable reports 3 as the number of tools.
+
 To list only some levels, give the server the variable `OCE_MATH_LEVELS`. In an `mcpServers` file add it to the entry:
 
 ```json
@@ -142,7 +151,7 @@ ones take less than 0.1 s (decision D103). If the first one answers `TIMEOUT` on
 
 ## After the installation
 
-Tell the user what they can ask. For a whole design the tool `projects` has 101 guided projects
+Tell the user what they can ask. For a whole design the tool `projects` has 105 guided projects
 (`docs/PROJECTS.md`): `project_list`, then `project_guide`, then `project_run` with the values given by the user.
 Never fill a missing input with the example: ask for it.
 

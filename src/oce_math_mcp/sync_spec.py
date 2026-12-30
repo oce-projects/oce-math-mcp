@@ -6,6 +6,7 @@ Source: docs/spec/oce_math_mcp_tools.json and the drawer table of drawers.py (D1
    the drawer table, between the DRAWERS-START/END markers, and the level table (LEVELS-START/END);
 3. the drawer schemas, generated: src/oce_math_mcp/drawers.json and
    docs/spec/oce_math_mcp_drawers.json (same bytes);
+   src/oce_math_mcp/catalogue.json, the catalogue searched by the automatic mode (D175);
 4. optional dataset folder (OCE_MATH_DATASET_DIR): the three files (same bytes as the repo);
 5. optional spec document (OCE_MATH_RAG_DOC): its frontmatter is kept, then the changelog, the
    full spec and the kept appendix.
@@ -30,6 +31,7 @@ SPEC_MD = ROOT / "docs" / "spec" / "SPEC_OCE_MATH_MCP_V3.md"
 PKG_JSON = Path(__file__).resolve().parent / "tools.json"
 DRAWERS_JSON = ROOT / "docs" / "spec" / "oce_math_mcp_drawers.json"
 PKG_DRAWERS = Path(__file__).resolve().parent / "drawers.json"
+PKG_CATALOGUE = Path(__file__).resolve().parent / "catalogue.json"
 _START, _END = "<!-- SCHEMAS-START -->", "<!-- SCHEMAS-END -->"
 _D_START, _D_END = "<!-- DRAWERS-START -->", "<!-- DRAWERS-END -->"
 _L_START, _L_END = "<!-- LEVELS-START -->", "<!-- LEVELS-END -->"
@@ -123,6 +125,15 @@ def sync(note: str | None = None) -> dict[str, Any]:
     from . import levels
 
     md = embed_table(md, levels.markdown_table(), _L_START, _L_END)
+    from . import auto
+
+    examples: dict[str, Any] = {}
+    for file in sorted((ROOT / "tests").glob("examples_v*.json")):
+        examples |= json.loads(file.read_text(encoding="utf-8"))
+    c_bytes = auto.dumps(auto.build(md, examples)).encode("utf-8")
+    if not PKG_CATALOGUE.is_file() or PKG_CATALOGUE.read_bytes() != c_bytes:
+        report["written"].append(_write(PKG_CATALOGUE, c_bytes))
+    auto.catalogue.cache_clear()
     md_bytes = md.encode("utf-8")
     if SPEC_MD.read_bytes() != md_bytes:
         report["written"].append(_write(SPEC_MD, md_bytes))

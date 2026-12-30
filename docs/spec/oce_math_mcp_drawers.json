@@ -2855,7 +2855,7 @@
   },
   {
     "name": "hydrogen",
-    "description": "Hydrogen from water to the sockets of a house. Pressures are absolute. electrolyzer: type pem or alkaline, cells, I or mass with time, V_cell, area, auxiliary (kWh/kg): hydrogen, power, water, heat. hydrogen_drying: p, temperature, dew_point, rate: water to remove. hydrogen_compression: p1, p2, stages, rate: work, outlet temperature. hydrogen_storage: mass or volume, p, p_min, consumption: tank, energy, duration. hydrogen_gas: p, temperature, mass or volume: density, energy. hydrogen_engine: four strokes, 100 % hydrogen; power, or bore and stroke; n, lambda (air ratio, about 2.2), injection port or direct, brake_efficiency: displacement, bore, consumption; its afr, lhv and mixture_gas_constant (gas_constant) go to cylinder_pressure. hydrogen_injector: fuel_per_cycle, n, p, window_deg: hole. generator_set: power, power_factor, V, f, poles, phases, starting_power: speed, current, power of the engine. fuel_cell: cells, I or power: hydrogen, heat. hydrogen_leak: d with p, or rate; volume of the room, air_flow: ventilation, time to the 4 % that burns. hydrogen_chain: energy_out or energy_in: how much comes back, compared with a battery. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: electrolyzer: I, V_cell, area, auxiliary, cells, faraday_efficiency, mass, time, type (pem|alkaline); hydrogen_drying: dew_point, p, rate, temperature, time; hydrogen_compression: T_limit, efficiency, motor_efficiency, p1, p2, rate, stages, temperature; hydrogen_storage: T_max, consumption, mass, p, p_min, temperature, volume; hydrogen_gas: mass, p, temperature, volume; hydrogen_engine: T_intake, bore, bore_stroke_ratio, brake_efficiency, compression_ratio, cylinders, injection (port|direct), lambda, n, p_intake, power, stroke, volumetric_efficiency; hydrogen_injector: Cd, fuel_per_cycle, n, p, p_back, temperature, window_deg; generator_set: V, efficiency, f, phases, poles, power, power_factor, ratio, starting_power; fuel_cell: I, V_cell, cells, power, time, utilization; hydrogen_leak: Cd, air_flow, d, limit, p, p_out, rate, temperature, volume; hydrogen_chain: battery_efficiency, compression_kwh_per_kg, electrolyzer_kwh_per_kg, energy_in, energy_out, engine_efficiency, generator_efficiency, heat_recovery, losses.",
+    "description": "Hydrogen from water to the sockets of a house. Pressures are absolute. electrolyzer: type pem or alkaline, cells, I or mass with time, V_cell, area, auxiliary (kWh/kg): hydrogen, power, water, heat. hydrogen_drying: p, temperature, dew_point, rate: water to remove. hydrogen_compression: p1, p2, stages, rate: work, outlet temperature. hydrogen_storage: mass or volume, p, p_min, consumption: tank, energy, duration. hydrogen_gas: p, temperature, mass or volume: density, energy. hydrogen_engine: four strokes, 100 % hydrogen; power, or bore and stroke; n, lambda (air ratio, about 2.2), injection port or direct, brake_efficiency: displacement, bore, consumption; its afr, lhv and mixture_gas_constant (gas_constant) go to cylinder_pressure. hydrogen_injector: fuel_per_cycle, n, p, window_deg: hole. generator_set: power, power_factor, V, f, poles, phases, starting_power: speed, current, power of the engine. fuel_cell: cells, I or power: hydrogen, heat. hydrogen_leak: d with p, or rate; volume of the room, air_flow: ventilation, time to the 4 % that burns. hydrogen_chain: energy_out or energy_in: how much comes back, compared with a battery. microturbine: power, or impeller_diameter of a turbocharger, fuel hydrogen, methane, propane, diesel or ethanol, pressure_ratio, turbine_inlet, compressor_efficiency, turbine_efficiency, recuperator (0 without), heat_loss, time: efficiency, consumption with every fuel, hot water, wheel, rpm. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: electrolyzer: I, V_cell, area, auxiliary, cells, faraday_efficiency, mass, time, type (pem|alkaline); hydrogen_drying: dew_point, p, rate, temperature, time; hydrogen_compression: T_limit, efficiency, motor_efficiency, p1, p2, rate, stages, temperature; hydrogen_storage: T_max, consumption, mass, p, p_min, temperature, volume; hydrogen_gas: mass, p, temperature, volume; hydrogen_engine: T_intake, bore, bore_stroke_ratio, brake_efficiency, compression_ratio, cylinders, injection (port|direct), lambda, n, p_intake, power, stroke, volumetric_efficiency; hydrogen_injector: Cd, fuel_per_cycle, n, p, p_back, temperature, window_deg; generator_set: V, efficiency, f, phases, poles, power, power_factor, ratio, starting_power; fuel_cell: I, V_cell, cells, power, time, utilization; hydrogen_leak: Cd, air_flow, d, limit, p, p_out, rate, temperature, volume; hydrogen_chain: battery_efficiency, compression_kwh_per_kg, electrolyzer_kwh_per_kg, energy_in, energy_out, engine_efficiency, generator_efficiency, heat_recovery, losses; microturbine: ambient, combustion_efficiency, compressor_efficiency, flow_coefficient, fuel (hydrogen|methane|propane|diesel|ethanol), generator_efficiency, heat_loss, impeller_diameter, mechanical_efficiency, power, pressure_loss, pressure_ratio, recuperator, stack_temperature, time, turbine_efficiency, turbine_inlet, work_coefficient.",
     "parameters": {
       "type": "object",
       "properties": {
@@ -2872,7 +2872,72 @@
             "generator_set",
             "fuel_cell",
             "hydrogen_leak",
-            "hydrogen_chain"
+            "hydrogen_chain",
+            "microturbine"
+          ]
+        },
+        "params": {
+          "type": "object",
+          "description": "Inputs of the operation: a number in the SI unit, or [value, \"unit\"]. The keys of every operation are in the tool description."
+        }
+      },
+      "required": [
+        "operation",
+        "params"
+      ]
+    }
+  },
+  {
+    "name": "home_energy",
+    "description": "Energy for a house: what each way costs and gives. Prices are asked to the user, in any currency for each kWh or kg. fuel_generator: power, fuel (propane, methane, hydrogen, diesel, kerosene, petrol, ethanol, wood_pellet) and one of efficiency, consumption, volume_consumption; stock, time, fuel_price: efficiency, kg for each kWh, duration. energy_loop: stages [[name, efficiency], ...], energy: how much comes back when a generator feeds the machine that makes its own fuel (always less than it started with). hydrogen_source: source water, methane, methane_steam, ammonia or hydrogen_sulfide, mass, generator_efficiency: least energy to free hydrogen, compared. cogeneration: power, electric_efficiency, heat_efficiency, hours, gas_price, electricity_price, used_heat, cost: saving, payback. energy_cost: options [{name, cost, energy, used_share, sell_price, upkeep, fuel_cost, life, incentive, yearly_loss}], electricity_price, rate: cost of a kWh, payback, best. micro_hydro: Q, H, efficiency: power of a stream. biogas: feed [[name, kg a day, volatile share, m3 of methane for each kg], ...]: gas, electricity, digester. heat_to_power: type thermoelectric, stirling, orc or steam, heat, hot, cold: power from a stove or waste heat. year_balance: sources {name: 12 kWh}, consumption, electricity_price: months without enough energy. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: fuel_generator: consumption, density, efficiency, fuel (hydrogen|methane|propane|diesel|ethanol|kerosene|petrol|wood_pellet), fuel_price, heat_share, lhv, power, stock, time, volume_consumption; energy_loop: energy, stages; hydrogen_source: generator_efficiency, kwh_per_kg, mass, source (water|methane|methane_steam|ammonia|hydrogen_sulfide); cogeneration: boiler_efficiency, cost, electric_efficiency, electricity_price, gas_price, heat_efficiency, hours, maintenance, power, sell_price, used_electricity, used_heat; energy_cost: electricity_price, options, rate; micro_hydro: H, Q, efficiency, head_loss, hours, speed; biogas: dilution, feed, generator_efficiency, heat_share, retention_days; heat_to_power: cold, heat, hot, hours, share_of_carnot, type (thermoelectric|stirling|orc|steam); year_balance: backup_efficiency, consumption, electricity_price, fuel_kwh_per_kg, sources.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "fuel_generator",
+            "energy_loop",
+            "hydrogen_source",
+            "cogeneration",
+            "energy_cost",
+            "micro_hydro",
+            "biogas",
+            "heat_to_power",
+            "year_balance"
+          ]
+        },
+        "params": {
+          "type": "object",
+          "description": "Inputs of the operation: a number in the SI unit, or [value, \"unit\"]. The keys of every operation are in the tool description."
+        }
+      },
+      "required": [
+        "operation",
+        "params"
+      ]
+    }
+  },
+  {
+    "name": "engine_design",
+    "description": "Parts of a two-stroke or four-stroke piston engine, to design one from bore and stroke. two_stroke_ports: bore, stroke, rod, n and for exhaust, transfer and intake the opening (exhaust_deg, transfer_deg, intake_deg) or the height, and the width; intake_type, chamber_volume: heights of the ports from the crank angles, time-area against the usual values, width needed, blowdown, trapped compression. crankcase_pump: volume or ratio, n, transfer_area: primary compression, reeds. expansion_chamber: exhaust_deg, n, inlet_diameter or port_area: every length and diameter of the tuned exhaust. piston_design: bore, p, material, heat: crown, skirt, play when cold. piston_pin: p with bore, or force; d: size, stress. piston_rings: bore: section, end gap. connecting_rod: p with bore, stroke, rod, n, reciprocating_mass: I-section, buckling, fatigue, bolts. crankshaft: p with bore, stroke, rod, span, p_torque at angle_deg: pin, webs, journals, stresses. flywheel_size: inertia, or energy_swing with fluctuation; n, D: width, mass, burst speed. cylinder_head: bore, p, studs: thickness, studs. engine_cooling: power, efficiency, type water or air: coolant, radiator, fins. Power and pressure come from the drawer piston_engines. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: two_stroke_ports: bore, chamber_volume, exhaust_deg, exhaust_height, exhaust_width, intake_deg, intake_height, intake_type (piston|rotary|reed), intake_width, n, rod, shape, stroke, transfer_deg, transfer_height, transfer_width; crankcase_pump: bore, delivery_ratio, n, ratio, reed_velocity, stroke, transfer_area, transfer_deg, volume; expansion_chamber: area_ratio, baffle_deg, diffuser_deg, exhaust_deg, header_factor, inlet_diameter, n, port_area, stinger_factor, wave_speed; piston_design: T_cylinder, T_piston, bore, expansion_cylinder, expansion_piston, force_ratio, heat, material (aluminium|cast_iron|steel), p, rod, running_clearance, side_pressure, stress, stroke; piston_pin: bearing_pressure, bore, d, d_i, force, length, p, ratio, small_end, stress; piston_rings: T_cylinder, T_ring, bore, expansion, gap_hot, rings, stress, wall_pressure; connecting_rod: I, area, bolt_stress, bolts, bore, fatigue_limit, force, kf, n, p, rankine, reciprocating_mass, rho, rod, safety, stroke, t, ultimate_stress, yield_stress; crankshaft: angle_deg, bearing_pressure, bending_stress, bore, flywheel_moment, force, journal_d, p, p_torque, pin_d, pin_length, rod, shear_stress, span, stroke, web_t, web_w; flywheel_size: D, D_i, energy_swing, fluctuation, inertia, n, poisson, rho, stress, width; cylinder_head: bore, gasket_d, head_stress, p, preload_share, stud_stress, studs, wall_stress, wear; engine_cooling: T_air, T_wall, air_speed, cp, dT, dT_radiator, efficiency, fin_efficiency, h, heat_share, power, radiator_U, rho, type (water|air).",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "two_stroke_ports",
+            "crankcase_pump",
+            "expansion_chamber",
+            "piston_design",
+            "piston_pin",
+            "piston_rings",
+            "connecting_rod",
+            "crankshaft",
+            "flywheel_size",
+            "cylinder_head",
+            "engine_cooling"
           ]
         },
         "params": {

@@ -42,7 +42,15 @@ _EXTRA: dict[str, dict[str, float]] = {
     "linear_mass": {"kg/m": 1.0, "g/m": 1e-3},
     "density": {"kg/m3": 1.0, "g/cm3": 1e3, "kg/L": 1e3, "kg/dm3": 1e3},
     "specific_volume": {"m3/kg": 1.0, "L/kg": 1e-3, "dm3/kg": 1e-3, "cm3/g": 1e-3},
-    "mass_flow_rate": {"kg/s": 1.0, "kg/h": 1 / 3600, "t/h": 1000 / 3600, "kg/min": 1 / 60},
+    "mass_flow_rate": {
+        "kg/s": 1.0,
+        "g/h": 1e-3 / 3600,
+        "g/s": 1e-3,
+        "kg/h": 1 / 3600,
+        "t/h": 1000 / 3600,
+        "kg/min": 1 / 60,
+    },
+    "flow_rate": {"L/h": 1e-3 / 3600, "mL/min": 1e-6 / 60},
     "dynamic_viscosity": {"Pa*s": 1.0, "Pas": 1.0, "mPa*s": 1e-3, "cP": 1e-3, "P": 0.1},
     "kinematic_viscosity": {"m2/s": 1.0, "mm2/s": 1e-6, "cSt": 1e-6, "St": 1e-4},
     "diffusivity": {"m2/s": 1.0, "cm2/s": 1e-4, "mm2/s": 1e-6},  # D116, Fick's law

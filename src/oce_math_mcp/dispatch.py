@@ -6,7 +6,7 @@ import logging
 from collections.abc import Callable
 from typing import Any
 
-from . import drawers, schemas
+from . import auto, drawers, schemas
 from .envelope import Ctx, build_error, build_ok
 from .errors import ToolError
 
@@ -84,7 +84,14 @@ def run_tool(name: str, args: dict[str, Any] | None) -> dict[str, Any]:
     operation = args.get("operation") if isinstance(args, dict) else None
     op_str = operation if isinstance(operation, str) else None
     ctx = Ctx()
+    called = name
     try:
+        if name in auto.NAMES:
+            args = args if isinstance(args, dict) else {}
+            if name == auto.FIND:
+                found, ctx.formatted, ctx.warnings = auto.find(args)
+                return build_ok(name, None, found, ctx)
+            name, args = auto.target(args)
         parent = drawers.parent_of(name)
         if parent != name:
             drawers.check(name, args)
@@ -93,9 +100,12 @@ def run_tool(name: str, args: dict[str, Any] | None) -> dict[str, Any]:
         result = handlers()[parent](clean, ctx)
         if ctx.show_steps and not ctx.steps:
             _generic_steps(ctx, op_str, clean, result)
-        return build_ok(name, op_str, result, ctx)
+        return build_ok(called, op_str, result, ctx)
     except ToolError as exc:
-        return build_error(name, op_str, exc.code, exc.message, exc.example, ctx.warnings)
+        example = exc.example
+        if called == auto.CALCULATE and op_str:  # the example in the form of calculate
+            example = auto.example_of(op_str) or example
+        return build_error(called, op_str, exc.code, exc.message, example, ctx.warnings)
     except RecursionError:
         return build_error(
             name, op_str, "LIMIT_EXCEEDED", "Expression or computation nested too deeply."

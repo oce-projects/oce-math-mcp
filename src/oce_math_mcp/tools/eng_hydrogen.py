@@ -5,12 +5,15 @@ density of hydrogen with the equation of Lemmon, Huber and Leachman (2008, NIST)
 isentropic nozzle, choked or not; volume taken by the hydrogen in the mixture; energy of the mixture for the power of a
 four-stroke engine; Buck for the water vapour. Usual figures of electrolysers: US DOE technical targets, status 2022.
 Rules for the engine: US DOE course on hydrogen engines (2001) and Goyal et al., Int. J. Hydrogen Energy 86 (2024).
+Microturbine: air with cp(T) (polynomial of the thermodynamics tables), compared with the measurements of the 3 kW
+turbine of MTT in the thesis of W. Visser (TU Delft, chapter 18).
 Pressures are absolute, except where the name says otherwise.
 """
 
 from __future__ import annotations
 
 import math
+from collections.abc import Callable
 from typing import Any
 
 from ..envelope import Ctx
@@ -775,5 +778,197 @@ def _chain(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     ctx.warn(
         "The set cannot feed its own electrolyser: it gives back only this share. The energy must come from "
         "outside, for example from solar panels: hydrogen is a store, not a source."
+    )
+    return out
+
+
+# fuel -> lower heating value J/kg, kg of CO2 for 1 kg
+_FUELS: dict[str, tuple[float, float]] = {
+    "hydrogen": (_LHV, 0.0),
+    "methane": (50.01e6, 2.743),
+    "propane": (46.35e6, 2.994),
+    "diesel": (42.8e6, 3.16),
+    "ethanol": (26.8e6, 1.911),
+}
+# cp of air in J/(mol K) as a polynomial of T, 273 to 1800 K (Kyle 1984, in the tables of Cengel and Boles)
+_CP = (28.11, 0.1967e-2, 0.4802e-5, -1.966e-9)
+
+
+def _enthalpy(t: float) -> float:
+    """Enthalpy of air in J/kg, from 0 K along the polynomial: only differences have a meaning."""
+    return math.fsum(c * t ** (i + 1) / (i + 1) for i, c in enumerate(_CP)) / _M_AIR
+
+
+def _entropy(t: float) -> float:
+    """Entropy of air at constant pressure, J/(mol K)."""
+    return _CP[0] * math.log(t) + math.fsum(c * t**i / i for i, c in enumerate(_CP) if i)
+
+
+def _solve(f: Callable[[float], float], value: float) -> float:
+    """Temperature at which a rising function has a value."""
+    lo, hi = 150.0, 2500.0
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if f(mid) < value else (lo, mid)
+    return (lo + hi) / 2
+
+
+def _isentropic(t: float, ratio: float) -> float:
+    return _solve(_entropy, _entropy(t) + _R * math.log(ratio))
+
+
+@op(
+    "microturbine",
+    (
+        "power",
+        "pressure_ratio",
+        "turbine_inlet",
+        "compressor_efficiency",
+        "turbine_efficiency",
+        "recuperator",
+        "generator_efficiency",
+        "mechanical_efficiency",
+        "combustion_efficiency",
+        "pressure_loss",
+        "heat_loss",
+        "fuel",
+        "ambient",
+        "stack_temperature",
+        "time",
+        "work_coefficient",
+        "flow_coefficient",
+        "impeller_diameter",
+    ),
+)
+def _microturbine(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
+    if (p.get("power") is None) == (p.get("impeller_diameter") is None):
+        raise _bad(
+            "Give power, to size the turbine, or impeller_diameter, the wheel of a turbocharger that you have.",
+            '{"impeller_diameter": [60, "mm"], "pressure_ratio": 2, "recuperator": 0, "fuel": "propane"}',
+        )
+    r = number(p, "pressure_ratio", None, 3.0)
+    t1, t4 = _kelvin(p, "ambient", 15.0), _kelvin(p, "turbine_inlet", 900.0)
+    if r <= 1:
+        raise _bad("params.pressure_ratio is above 1, about 3 for a small turbine.")
+    ec, et = share(p, "compressor_efficiency", 0.70), share(p, "turbine_efficiency", 0.70)
+    gen, mech = share(p, "generator_efficiency", 0.85), share(p, "mechanical_efficiency", 0.95)
+    burn, loss = share(p, "combustion_efficiency", 0.98), _opt(p, "pressure_loss", None, 0.06)
+    rec, lost = _opt(p, "recuperator", None, 0.85), _opt(p, "heat_loss", None, 0.25)
+    if rec >= 1 or loss >= 1 or lost >= 1:
+        raise _bad(
+            "recuperator, pressure_loss and heat_loss are shares below 1: 0.85 for 85 %, 0 without a recuperator."
+        )
+    fuel = choice(p, "fuel", tuple(_FUELS), "hydrogen")
+    h1, h4 = _enthalpy(t1), _enthalpy(t4)
+    if t4 > 1800:
+        raise _bad("params.turbine_inlet: up to 1526 C (1800 K), about 900 C for a small turbine.")
+    wc = (_enthalpy(_isentropic(t1, r)) - h1) / ec
+    h2 = h1 + wc
+    expand = r * (1 - loss)
+    if expand <= 1:
+        raise _bad("The pressure losses leave nothing to the turbine: raise pressure_ratio.")
+    wt = et * (h4 - _enthalpy(_isentropic(t4, 1 / expand)))
+    h5 = h4 - wt
+    back = rec * max(h5 - h2, 0.0)
+    h3, h6 = h2 + back, h5 - back
+    net = wt * mech - wc
+    if net <= 0:
+        raise _bad(
+            f"The turbine gives {wt * mech / 1e3:.0f} kJ for each kg of air and its compressor takes {wc / 1e3:.0f}: it does "
+            "not even keep itself turning. Better efficiencies or a higher turbine_inlet are needed."
+        )
+    heat = (h4 - h3) / burn / (1 - lost)
+    psi, phi = number(p, "work_coefficient", None, 0.7), number(p, "flow_coefficient", None, 0.06)
+    tip = math.sqrt(wc / psi)
+    per_area = _ATM * _M_AIR / (_R * t1) * tip * phi  # air in kg/s for D^2 = 1 m2
+    if p.get("power") is not None:
+        pw = need(p, "power", "power")
+        air = pw / (gen * net)
+        d = math.sqrt(air / per_area)
+    else:
+        d = need(p, "impeller_diameter", "length")
+        air = per_area * d * d
+        pw = air * net * gen
+    eta = net * gen / heat
+    t2, t3, t5, t6 = (_solve(_enthalpy, h) for h in (h2, h3, h5, h6))
+    stack = _kelvin(p, "stack_temperature", 70.0)
+    water = air * max(h6 - _enthalpy(stack), 0.0)
+    q = air * heat
+    out: dict[str, Any] = {
+        "power": pw,
+        "electric_efficiency": eta,
+        "fuel_power": q,
+        "fuel_flow": q / _FUELS[fuel][0],
+        "air_flow": air,
+        "compressor_power": air * wc,
+        "turbine_power": air * wt,
+        "back_work": wc / (wt * mech),
+        "T_compressor_out": t2,
+        "T_combustor_in": t3,
+        "T_turbine_out": t5,
+        "T_exhaust": t6,
+        "heat_recovered": water,
+        "total_efficiency": eta + water / q,
+        "tip_speed": tip,
+        "impeller_diameter": d,
+        "rpm": tip / (math.pi * d) * 60,
+        "fuels": [
+            {"fuel": k, "kg_per_h": q / h * 3600, "co2_kg_per_h": q / h * 3600 * c}
+            for k, (h, c) in _FUELS.items()
+        ],
+    }
+    ctx.units = {
+        "power": "W",
+        "fuel_power": "W",
+        "fuel_flow": "kg/s",
+        "air_flow": "kg/s",
+        "compressor_power": "W",
+        "turbine_power": "W",
+        "T_compressor_out": "K",
+        "T_combustor_in": "K",
+        "T_turbine_out": "K",
+        "T_exhaust": "K",
+        "heat_recovered": "W",
+        "tip_speed": "m/s",
+        "impeller_diameter": "m",
+        "rpm": "rpm",
+    }
+    parts = [
+        f"{fmt_sig(pw, 4)} W electric with an efficiency of {fmt_sig(100 * eta, 3)} %: {fmt_sig(q / 1e3, 4)} kW of fuel, "
+        f"{fmt_sig(out['fuel_flow'] * 3.6e6, 4)} g/h of {fuel}",
+        f"air {fmt_sig(air * 1e3, 4)} g/s; the compressor takes {fmt_sig(100 * out['back_work'], 3)} % of the turbine work",
+        f"{fmt_sig(water / 1e3, 4)} kW of hot water, {fmt_sig(100 * out['total_efficiency'], 3)} % in all",
+        f"impeller of about {fmt_sig(d * 1e3, 3)} mm at {fmt_sig(out['rpm'], 3)} rpm, tip speed {fmt_sig(tip, 3)} m/s",
+    ]
+    if p.get("time") is not None:
+        out["fuel_mass"] = out["fuel_flow"] * need(p, "time", "time")
+        ctx.units["fuel_mass"] = "kg"
+        parts.append(f"{fmt_sig(out['fuel_mass'], 4)} kg of fuel in all")
+    ctx.formula = (
+        "Brayton cycle with a recuperator, air with cp(T): w_c = dh_s / eta_c, w_t = eta_t dh_s, h3 = h2 + e (h5 - h2); "
+        "efficiency = (w_t eta_m - w_c) eta_g eta_b (1 - heat_loss) / (h4 - h3); U^2 = w_c / psi, D^2 = m / (rho U phi)"
+    )
+    ctx.formatted = sentence(parts)
+    if t5 > 1023.15 and rec > 0:
+        ctx.warn(
+            f"Gas at {fmt_sig(t5 - 273.15, 4)} C enters the recuperator: common stainless steel stops near 750 C."
+        )
+    if t4 > 1223.15:
+        ctx.warn(
+            "Above about 950 C a small turbine wheel without cooling needs special alloys or ceramic."
+        )
+    if d < 0.03:
+        ctx.warn(
+            "Impeller below 30 mm: clearances of a tenth of a millimetre and heat passing to the compressor lower the "
+            "efficiencies a lot. Values of 0.70 are then optimistic: use measured ones."
+        )
+    ctx.warn(
+        "The cycle is optimistic: for a turbine of 2.7 kW measured at 12.3 % it gives 16 %, because heat also leaves the "
+        "turbine wheel. Below 1 kW no complete measurement was found."
+    )
+    ctx.warn(
+        "One burner does not take every fuel: hydrogen burns much faster than methane and can flash back. Nozzles, "
+        "control and flame detector are made for each fuel. The rotor stores energy and can burst: it needs a "
+        "containment ring."
     )
     return out

@@ -18,11 +18,16 @@ datasets (for example `mix_v4`).
 - **Schema contract**: tool names and JSON schemas are shared with the training pipeline. A change
   goes into `docs/spec/oce_math_mcp_tools.json` and the spec, then `oce-math-mcp --sync-spec`
   copies it to the package and to the optional mirrors (`OCE_MATH_DATASET_DIR`, `OCE_MATH_RAG_DOC`).
-- **Drawers** (D122): a model sees 69 drawers of at most 12 operations, defined in
+- **Drawers** (D122): a model sees 71 drawers of at most 12 operations, defined in
   `src/oce_math_mcp/drawers.py`; `--sync-spec` generates their schemas. A new operation goes into the
   drawer of its subject.
 - **Levels** (D123): the drawers are grouped into 55 numbered levels in `src/oce_math_mcp/levels.py`.
   A new subject gets a new drawer and a new level at the end; released numbers never change.
+- **Automatic mode** (D175): `auto.py` lists three tools and the model searches the rest. A new operation needs a plain phrase in
+  `data/about.json` (what it computes, in the words of a user) and an example in `tests/examples_v*.json`. The search reads
+  English only, like everything in the repo: the model translates the words of its user. A new subject joins an existing level when it can: no level for every request.
+- **Purpose**: the model that uses the server does no arithmetic. A calculation done by hand to answer the maintainer is a gap:
+  it becomes an operation, and its steps become a guided project.
 - **Projects** (D154): guided projects are data in `src/oce_math_mcp/data/projects.json`; after a change run
   `tools/docs/projects_page.py`, which writes `docs/PROJECTS.md`. Never edit that page by hand.
 - **Security**: never `eval`, `exec`, `compile`, `sympify`, `parse_expr`, `__import__` on input

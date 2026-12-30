@@ -10,7 +10,7 @@ from mcp.server.mcpserver import MCPServer
 from mcp_types import CallToolResult, TextContent
 from mcp_types import Tool as MCPTool
 
-from . import __version__, drawers, schemas
+from . import __version__, auto, drawers, schemas
 from .dispatch import run_tool
 from .pool import ComputePool
 
@@ -28,7 +28,8 @@ class OceMathServer(MCPServer):
     """MCPServer with listing and calling of the tools taken from the JSON-Schema contract."""
 
     def __init__(self, pool: ComputePool | None) -> None:
-        super().__init__(name="oce-math-mcp", version=__version__, instructions=INSTRUCTIONS)
+        text = auto.INSTRUCTIONS if drawers.toolset() == "auto" else INSTRUCTIONS
+        super().__init__(name="oce-math-mcp", version=__version__, instructions=text)
         self._pool = pool
 
     async def list_tools(self) -> list[MCPTool]:  # type: ignore[override]
@@ -38,6 +39,9 @@ class OceMathServer(MCPServer):
         ]
 
     def _tool_input_schema(self, name: str) -> dict[str, Any] | None:
+        for tool in auto.TOOLS:
+            if tool["name"] == name:
+                return tool["parameters"]
         found = drawers.drawer_schema(name)
         if found is not None:
             return found["parameters"]

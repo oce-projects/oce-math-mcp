@@ -70,7 +70,7 @@ FROZEN = {
     43: ("constructions",),
     44: ("surveying",),
     45: ("power_boards",),
-    46: ("piston_engines",),
+    46: ("piston_engines", "engine_design"),
     47: ("boats_aircraft",),
     48: ("forming_molding",),
     49: ("reliability_production",),
@@ -79,7 +79,7 @@ FROZEN = {
     52: ("hydraulic_parts",),
     53: ("seals_flanges",),
     54: ("hydraulic_limits",),
-    55: ("hydrogen",),
+    55: ("home_energy", "hydrogen"),
 }
 
 

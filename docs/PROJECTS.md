@@ -1,6 +1,6 @@
 # Guided projects
 
-101 chains of calculations, run by the tool `projects`. This page is written by
+105 chains of calculations, run by the tool `projects`. This page is written by
 `tools/docs/projects_page.py` from the data of the package: do not edit it by hand.
 
 The projects help and check a design. They do not replace the standards in force or a professional.
@@ -45,6 +45,9 @@ steps that it contains; it is named in their details. The others have no such co
 | [`spring_damper`](#spring_damper) | Spring and damper | Spring, vibration and fatigue. |
 | [`chain_transmission`](#chain_transmission) | Chain drive | Chain, shaft loads and life of the bearings. |
 | [`hydrogen_generator`](#hydrogen_generator) | Hydrogen engine generator for a house | From the loads of the house to alternator, four-stroke hydrogen engine, electrolyser, tank, ventilation and energy to give. |
+| [`engine_two_stroke`](#engine_two_stroke) | Two-stroke engine with ports and tuned exhaust | From bore and stroke to ports, transfers, crankcase, expansion chamber, piston, pin, rod, crankshaft, head and cooling. |
+| [`engine_four_stroke_parts`](#engine_four_stroke_parts) | Parts of a four-stroke engine | From bore, stroke and speed to piston, pin, rings, rod, crankshaft, flywheel, head and cooling. |
+| [`small_generator`](#small_generator) | Small generator compared: engine, gas turbine, fuel cell | Fuel that 500 W to a few kW need with a piston engine, a microturbine and a fuel cell, and why no set can feed itself. |
 
 ## Electronics
 
@@ -75,6 +78,7 @@ steps that it contains; it is named in their details. The others have no such co
 | [`motor_start`](#motor_start) | Starting of a motor | Current, voltage dip and run-up. |
 | [`ups`](#ups) | Uninterruptible supply | Battery, time and reliability. |
 | [`lightning_protection`](#lightning_protection) | Lightning protection | Risk, level and earthing. |
+| [`home_energy_plan`](#home_energy_plan) | Energy plan of a house | Which source costs less for a house: solar, battery, cogeneration, stream, and the months without enough energy. |
 
 ## Heating, cooling and water
 
@@ -2617,3 +2621,124 @@ Steps:
 14. `chain`, with `hydrogen_chain`: energy to give, against a battery. Fixed: `generator_efficiency = 0.85`
 
 Not computed: safety assessment of the site, explosive zones and permits: a qualified designer; certified tank, valves and materials against hydrogen embrittlement; engine control: injection, ignition and speed governor; backfire and knock: only a test bench shows them; lubrication, cooling circuit and life of the engine; wear and curve of the real electrolyser; change-over switch and electrical protections of the house.
+
+### `engine_two_stroke`
+
+Two-stroke engine with ports and tuned exhaust. From bore and stroke to ports, transfers, crankcase, expansion chamber, piston, pin, rod, crankshaft, head and cooling.
+
+Inputs:
+
+- `bore`: bore, m (example: `0.054`)
+- `stroke`: stroke, m (example: `0.0545`)
+- `rod`: length of the rod between the centres, m (example: `0.105`)
+- `rpm`: speed of maximum power, rpm (example: `9000`)
+- `exhaust`: exhaust open, degrees of the crank in all (example: `184`)
+- `transfer`: transfers open, degrees in all (example: `128`)
+- `ex_w`: width of the exhaust port, m (example: `0.033`)
+- `tr_w`: width of all the transfer ports together, m (example: `0.062`)
+- `chamber`: volume of the combustion chamber, m3 (example: `1.1e-05`)
+- `bmep`: mean effective pressure expected, Pa: 5e5 quiet, 8e5 sport, 1.1e6 racing (example: `700000`)
+- `recip`: mass of piston, rings, pin and a third of the rod, kg (example: `0.2`)
+- `pipe`: inner diameter of the exhaust pipe at the cylinder, m (example: `0.038`)
+- `span`: distance between the main bearings, m (example: `0.07`)
+
+Steps:
+
+1. `ports`, with `two_stroke_ports`: heights of the ports, time-area, blowdown, compression. Fixed: `intake_type = "reed"`
+2. `case`, with `crankcase_pump`: volume of the crankcase and reeds. Fixed: `ratio = 1.45`
+3. `power`, with `engine_power`: power and torque. Fixed: `strokes = 2`
+4. `gas`, with `cylinder_pressure`: estimate of the peak pressure from the trapped compression; its mean pressure is too high, because the ports open before the end of the stroke. Fixed: `p_intake = 110000, ignition_deg = -18, duration_deg = 50, points = 120`
+5. `pipe`, with `expansion_chamber`: every length of the exhaust. Fixed: `header_factor = 7`
+6. `piston`, with `piston_design`: crown, skirt, play. Fixed: `T_piston = 230`
+7. `rings`, with `piston_rings`: rings. Fixed: `rings = 2`
+8. `pin`, with `piston_pin`: pin on a needle cage. Fixed: `stress = 200000000.0, bearing_pressure = 50000000.0`
+9. `rod`, with `connecting_rod`: section and fatigue of the rod, one-piece big end. Fixed: `yield_stress = 600000000.0, bolts = 0`
+10. `crank`, with `crankshaft`: crank pin and journals of a pressed crank in case-hardened steel. Fixed: `bending_stress = 250000000.0, shear_stress = 120000000.0, bearing_pressure = 45000000.0, web_t = 0.014, web_w = 0.04`
+11. `shake`, with `engine_balance`: vibration. Fixed: `balance_share = 0.5`
+12. `head`, with `cylinder_head`: head and studs. Fixed: `studs = 4, stud_stress = 200000000.0`
+13. `cool`, with `engine_cooling`: heat, coolant and radiator. Fixed: `efficiency = 0.22, type = "water"`
+
+Not computed: direction and shape of the transfer ducts: flow bench; interference of the crank pin: interference_fit; carburettor, ignition map and lubrication; torsional vibration of the crankshaft; temperatures of the piston: measured on the first engine.
+
+### `engine_four_stroke_parts`
+
+Parts of a four-stroke engine. From bore, stroke and speed to piston, pin, rings, rod, crankshaft, flywheel, head and cooling.
+
+Inputs:
+
+- `bore`: bore, m (example: `0.07`)
+- `stroke`: stroke, m (example: `0.055`)
+- `rod`: length of the rod between the centres, m (example: `0.095`)
+- `rpm`: speed of maximum power, rpm (example: `3600`)
+- `ratio`: compression ratio (example: `9`)
+- `bmep`: mean effective pressure expected, Pa: 7e5 quiet, 1e6 good (example: `750000`)
+- `recip`: mass of piston, rings, pin and a third of the rod, kg (example: `0.3`)
+- `span`: distance between the main bearings, m (example: `0.1`)
+- `fly`: outer diameter of the flywheel, m (example: `0.2`)
+
+Steps:
+
+1. `power`, with `engine_power`: displacement, power, torque. Fixed: `strokes = 4`
+2. `gas`, with `cylinder_pressure`: pressure degree by degree. Fixed: `points = 120`
+3. `turn`, with `crank_torque`: torque and energy that the flywheel must store. Fixed: `speed_fluctuation = 0.02`
+4. `piston`, with `piston_design`: crown, skirt, play
+5. `rings`, with `piston_rings`: rings. Fixed: `rings = 3`
+6. `pin`, with `piston_pin`: piston pin
+7. `rod`, with `connecting_rod`: section, fatigue, bolts. Fixed: `bolt_stress = 150000000.0`
+8. `crank`, with `crankshaft`: crank pin, webs, journals. Fixed: `bending_stress = 150000000.0, shear_stress = 70000000.0, bearing_pressure = 25000000.0, web_t = 0.018, web_w = 0.06`
+9. `wheel`, with `flywheel_size`: width, mass and burst speed of the flywheel
+10. `head`, with `cylinder_head`: head and studs. Fixed: `studs = 4, stud_stress = 150000000.0`
+11. `cool`, with `engine_cooling`: surface of the fins. Fixed: `efficiency = 0.25, type = "air", air_speed = 12`
+
+Not computed: valves and camshaft: guided project engine_50cc; knock; oil pump and oil film of the bearings: journal_bearing; torsional vibration of the crankshaft; casting and machining of the parts.
+
+### `small_generator`
+
+Small generator compared: engine, gas turbine, fuel cell. Fuel that 500 W to a few kW need with a piston engine, a microturbine and a fuel cell, and why no set can feed itself.
+
+Inputs:
+
+- `power`: electric power wanted, W (example: `500`)
+- `hours`: hours of use a day (example: `4`)
+- `engine`: efficiency of the engine with its generator, measured or assumed (example: `0.16`)
+- `wheel`: compressor wheel of the turbocharger, m (example: `0.06`)
+- `cells`: cells of the fuel cell (example: `20`)
+
+Steps:
+
+1. `seconds`, with `math_eval`: seconds of a day of use. Formula: `h*3600`, h = `hours`
+2. `piston`, with `fuel_generator`: propane for a piston engine, with its hot water. Fixed: `fuel = "propane", heat_share = 0.5`
+3. `turbine`, with `microturbine`: a turbine made for this power. Fixed: `fuel = "propane", turbine_inlet = [900, "C"]`
+4. `turbo`, with `microturbine`: what a car turbocharger gives without a recuperator. Fixed: `pressure_ratio = 2, recuperator = 0, compressor_efficiency = 0.74, turbine_efficiency = 0.67, heat_loss = 0.1, fuel = "propane"`
+5. `cell`, with `fuel_cell`: hydrogen for a fuel cell
+6. `loop`, with `energy_loop`: share that comes back if the set makes its own hydrogen. Fixed: `stages = [["fuel cell", 0.49], ["inverter", 0.95], ["battery", 0.9], ["electrolyser", 0.6]], energy = [1, "kWh"]`
+7. `source`, with `hydrogen_source`: hydrogen from methane instead of water. Fixed: `source = "methane", generator_efficiency = 0.49`
+
+Not computed: measured efficiency of the machine: ask the maker, or measure fuel and power; exhaust gas, noise and permits; burner of the turbine and its control; safety of hydrogen: guided project hydrogen_generator.
+
+### `home_energy_plan`
+
+Energy plan of a house. Which source costs less for a house: solar, battery, cogeneration, stream, and the months without enough energy.
+
+Inputs:
+
+- `month_use`: consumption of the house in a month, kWh (example: `350`)
+- `solar`: energy of the panels month by month, kWh, 12 values from January (PVGIS gives them for the place) (example: `[260, 350, 560, 640, 730, 760, 830, 740, 580, 400, 260, 220]`)
+- `buy`: price paid for a kWh of electricity (example: `0.35`)
+- `sell`: price received for a kWh sold (example: `0.08`)
+- `gas`: price of a kWh of gas (example: `0.12`)
+- `cost_pv`: price of the panels, installed (example: `9000`)
+- `cost_bat`: price of panels and battery, installed (example: `15000`)
+- `used`: share of the solar energy used in the house without battery (example: `0.35`)
+- `used_bat`: share used with the battery (example: `0.65`)
+- `incentive`: share of the price given back by the state (example: `0`)
+
+Steps:
+
+1. `year`, with `year_balance`: months in which the sun is not enough
+2. `compare`, with `energy_cost`: cost of a kWh and years to pay back
+3. `winter`, with `cogeneration`: a small cogenerator in the hours in which heat is needed. Fixed: `power = 1000, electric_efficiency = 0.25, heat_efficiency = 0.65, hours = 1500, cost = 12000, maintenance = 300`
+4. `stream`, with `micro_hydro`: what a stream would give, if there is one. Fixed: `Q = [5, "L/s"], H = 20`
+5. `stove`, with `heat_to_power`: electricity from a stove in a winter. Fixed: `type = "thermoelectric", heat = 8000, hot = [250, "C"], cold = 50, hours = 1500`
+
+Not computed: real prices: three written offers; taxes and incentives of the year: ask an accountant; shadows, roof and grid connection; wind: measure it for a year first.

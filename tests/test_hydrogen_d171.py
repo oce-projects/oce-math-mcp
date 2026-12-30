@@ -507,3 +507,151 @@ def test_text_of_injector_leak_generator_and_chain() -> None:
     assert r["hydrogen_volume_normal"] == pytest.approx(r["hydrogen_mass"] / 0.08994, rel=1e-3)
     said("hydrogen_chain", p, ("kWh go in", r["energy_in"], 1 / KWH), ("kWh come", 10, 1), ("%\\)", r["round_trip"], 100),
          ("kg of", r["hydrogen_mass"], 1), ("kWh\\.", 10 / 0.9, 1))  # fmt: skip
+
+
+# ---------------------------------------------------------------- microturbine (D172)
+
+# test bench Mk4 of MTT, thesis of W. Visser (TU Delft), table 18.2 and figure 18.9, corrected to ISA
+MTT: dict[str, Any] = {
+    "power": 2733, "pressure_ratio": 2.69, "turbine_inlet": [1334, "K"], "compressor_efficiency": 0.738,
+    "turbine_efficiency": 0.67, "recuperator": 0.85, "pressure_loss": 0.04, "heat_loss": 0.264,
+    "mechanical_efficiency": 0.97, "generator_efficiency": 2733 / 2983,
+}  # fmt: skip
+
+
+def test_microturbine_against_the_measured_one() -> None:
+    """Measured: 12.28 %, 44.4 g/s, 235,487 rpm, wheel of about 34 mm; the ideal walls make the cycle optimistic."""
+    r = run("microturbine", **MTT)
+    assert r["electric_efficiency"] == pytest.approx(0.162, abs=0.001)
+    assert 0.1228 < r["electric_efficiency"] < 1.35 * 0.1228
+    assert r["air_flow"] == pytest.approx(0.0444, rel=0.2)
+    assert r["rpm"] == pytest.approx(235487, rel=0.03)
+    assert r["impeller_diameter"] == pytest.approx(0.034, rel=0.02)
+    simple = run("microturbine", **(MTT | {"recuperator": 0}))
+    assert simple["electric_efficiency"] == pytest.approx(0.0628, rel=0.2)
+    assert simple["T_combustor_in"] == pytest.approx(simple["T_compressor_out"])
+    assert simple["T_exhaust"] == pytest.approx(simple["T_turbine_out"])
+
+
+@pytest.mark.parametrize(
+    ("ratio", "hot", "compressor", "turbine"),
+    [(3, 1200, 111.07, 331.43), (8, 1700, 244.35, 800.92)],
+)
+def test_microturbine_works_of_published_cycles(
+    ratio: float, hot: float, compressor: float, turbine: float
+) -> None:
+    """Ideal cycles from 300 K, kJ/kg: one stage of problem 9-121 of Cengel and Boles (air tables); the Brayton example
+    of the ThermoState documentation (real air), with an efficiency of 41.65 %."""
+    r = run(
+        "microturbine",
+        power=1000, pressure_ratio=ratio, ambient=26.85, turbine_inlet=[hot, "K"], compressor_efficiency=1,
+        turbine_efficiency=1, pressure_loss=0, recuperator=0, heat_loss=0, combustion_efficiency=1,
+        mechanical_efficiency=1, generator_efficiency=1,
+    )  # fmt: skip
+    assert r["compressor_power"] / r["air_flow"] == pytest.approx(compressor * 1e3, rel=0.01)
+    assert r["turbine_power"] / r["air_flow"] == pytest.approx(turbine * 1e3, rel=0.01)
+    if ratio == 8:
+        assert r["electric_efficiency"] == pytest.approx(0.4165, abs=0.003)
+
+
+def test_microturbine_energy_balance() -> None:
+    ideal = {
+        "heat_loss": 0,
+        "combustion_efficiency": 1,
+        "mechanical_efficiency": 1,
+        "generator_efficiency": 1,
+    }
+    r = run("microturbine", power=500, stack_temperature=15, **ideal)
+    assert r["total_efficiency"] == pytest.approx(
+        1, rel=1e-6
+    )  # nothing is lost when all is given back
+    assert r["electric_efficiency"] * r["fuel_power"] == pytest.approx(500)
+    assert r["turbine_power"] - r["compressor_power"] == pytest.approx(500)
+    assert r["back_work"] == pytest.approx(r["compressor_power"] / r["turbine_power"])
+    real = run(
+        "microturbine",
+        power=500,
+        stack_temperature=15,
+        **(ideal | {"heat_loss": 0.2, "combustion_efficiency": 0.9}),
+    )
+    assert real["fuel_power"] == pytest.approx(r["fuel_power"] / 0.72)
+    drag = run("microturbine", power=500, mechanical_efficiency=0.9, generator_efficiency=0.8)
+    assert 0.8 * (0.9 * drag["turbine_power"] - drag["compressor_power"]) == pytest.approx(500)
+    assert drag["back_work"] == pytest.approx(
+        drag["compressor_power"] / drag["turbine_power"] / 0.9
+    )
+    assert run("microturbine", power=1000)["fuel_power"] == pytest.approx(
+        2 * run("microturbine", power=500)["fuel_power"]
+    )
+
+
+def test_microturbine_fuels_and_wheel() -> None:
+    r = run("microturbine", power=500, fuel="methane", time=7200)
+    table = {x["fuel"]: x for x in r["fuels"]}
+    assert table["methane"]["kg_per_h"] == pytest.approx(r["fuel_flow"] * 3600)
+    assert r["fuel_mass"] == pytest.approx(r["fuel_flow"] * 7200)
+    for name, lhv in (
+        ("hydrogen", 119.96e6),
+        ("methane", 50.0e6),
+        ("propane", 46.35e6),
+        ("diesel", 42.8e6),
+        ("ethanol", 26.8e6),
+    ):
+        assert table[name]["kg_per_h"] * lhv / 3600 == pytest.approx(r["fuel_power"], rel=1e-3)
+    assert table["methane"]["co2_kg_per_h"] / table["methane"]["kg_per_h"] == pytest.approx(
+        44.01 / 16.04, rel=1e-3
+    )
+    assert table["propane"]["co2_kg_per_h"] / table["propane"]["kg_per_h"] == pytest.approx(
+        3 * 44.01 / 44.1, rel=1e-3
+    )
+    assert table["ethanol"]["co2_kg_per_h"] / table["ethanol"]["kg_per_h"] == pytest.approx(
+        2 * 44.01 / 46.07, rel=1e-3
+    )
+    assert table["hydrogen"]["co2_kg_per_h"] == 0
+    assert r["tip_speed"] == pytest.approx(math.pi * r["impeller_diameter"] * r["rpm"] / 60)
+    assert r["tip_speed"] ** 2 * 0.7 == pytest.approx(r["compressor_power"] / r["air_flow"])
+    rho = 101325 * 28.9647e-3 / (R * 288.15)
+    assert r["air_flow"] == pytest.approx(0.06 * rho * r["tip_speed"] * r["impeller_diameter"] ** 2)
+
+
+def test_microturbine_text_warnings_refusals() -> None:
+    p: dict[str, Any] = {"power": 1200, "time": 7200, "fuel": "propane"}
+    r = run("microturbine", **p)
+    said("microturbine", p, ("W electric", 1200, 1), ("%: ", r["electric_efficiency"], 100),
+         ("kW of fuel", r["fuel_power"], 1e-3),
+         ("g/h of propane", r["fuel_flow"], 3.6e6), ("g/s", r["air_flow"], 1e3), ("% of the turbine", r["back_work"], 100),
+         ("kW of hot", r["heat_recovered"], 1e-3), ("% in all", r["total_efficiency"], 100),
+         ("mm at", r["impeller_diameter"], 1e3),
+         ("rpm", r["rpm"], 1), ("m/s", r["tip_speed"], 1), ("kg of fuel in all", r["fuel_mass"], 1))  # fmt: skip
+    assert warned("microturbine", "12.3 %", power=500)
+    assert warned("microturbine", "below 30 mm", power=500) and not warned(
+        "microturbine", "below 30 mm", power=3000
+    )
+    hot = [1000, "C"]
+    assert warned("microturbine", "recuperator: common", power=500, turbine_inlet=hot)
+    assert warned(
+        "microturbine",
+        "Gas at 8[0-9.]+ C",
+        power=500,
+        turbine_inlet=hot,
+        turbine_efficiency=0.6,
+        compressor_efficiency=0.75,
+    )
+    assert not warned(
+        "microturbine", "recuperator: common", power=500, turbine_inlet=hot, recuperator=0
+    )
+    assert not warned("microturbine", "recuperator: common", power=500)
+    assert warned("microturbine", "special alloys", power=500, turbine_inlet=[960, "C"])
+    assert not warned("microturbine", "special alloys", power=500, turbine_inlet=[940, "C"])
+    weak = {"compressor_efficiency": 0.55, "turbine_efficiency": 0.6}
+    # the work of each wheel is in proportion to its efficiency: found from a turbine that does run
+    good = run("microturbine", power=500, turbine_efficiency=0.7, compressor_efficiency=0.7)
+    turbine = good["turbine_power"] / good["air_flow"] / 1e3 * 0.6 / 0.7 * 0.95
+    compressor = good["compressor_power"] / good["air_flow"] / 1e3 * 0.7 / 0.55
+    text = f"gives {turbine:.0f} kJ .* takes {compressor:.0f}: .*keep itself turning"
+    refused("microturbine", text, power=500, **weak)
+    refused("microturbine", "above 1", power=500, pressure_ratio=1)
+    refused("microturbine", "nothing to the turbine", power=500, pressure_ratio=1.05)
+    refused("microturbine", "shares below 1", power=500, recuperator=1)
+    refused("microturbine", "shares below 1", power=500, heat_loss=1)
+    refused("microturbine", "up to 1526 C", power=500, turbine_inlet=[1600, "C"])

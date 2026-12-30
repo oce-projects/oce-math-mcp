@@ -43,7 +43,7 @@ def test_every_operation_is_in_exactly_one_drawer() -> None:
 def test_30_tools_and_the_4_split_parents_are_not_listed() -> None:
     names = [d.name for d in DRAWERS]
     assert (
-        len(names) == len(set(names)) == 69
+        len(names) == len(set(names)) == 71
     )  # robotics: D124, cnc: D125, control_signals: D127, statistics: D128
     assert set(schemas.tool_names()) - set(names) == SPLIT
     assert {d.parent for d in DRAWERS if d.ops} == SPLIT
@@ -249,11 +249,11 @@ def test_unknown_tool_lists_the_listed_tools(monkeypatch: pytest.MonkeyPatch) ->
     from oce_math_mcp.dispatch import run_tool
 
     monkeypatch.delenv(ENV, raising=False)
-    msg = run_tool("calculate", {"expr": "1"})["error"]["message"]
-    assert "Unknown tool 'calculate'" in msg and "eng_structures" in msg
+    msg = run_tool("compute_it", {"expr": "1"})["error"]["message"]
+    assert "Unknown tool 'compute_it'" in msg and "eng_structures" in msg
     assert "eng_calc" not in msg
     monkeypatch.setenv(ENV, "classic")
-    msg = run_tool("calculate", {"expr": "1"})["error"]["message"]
+    msg = run_tool("compute_it", {"expr": "1"})["error"]["message"]
     assert "eng_calc" in msg and "eng_structures" not in msg
 
 

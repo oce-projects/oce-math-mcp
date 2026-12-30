@@ -2,6 +2,19 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.41.0 - 2026-12-30
+
+- **Automatic mode, `OCE_MATH_TOOLSET=auto` (D175):** three tools instead of 71. `find_calculation` searches all the operations in
+  plain English words and gives the keys and an example; `calculate` runs any of them. 2,333 characters of schemas
+  instead of 187,854. The default mode does not change.
+- New drawer `engine_design` in level 46 (D174), 11 operations: `two_stroke_ports`, `crankcase_pump`, `expansion_chamber`,
+  `piston_design`, `piston_pin`, `piston_rings`, `connecting_rod`, `crankshaft`, `flywheel_size`, `cylinder_head`, `engine_cooling`.
+- New drawer `home_energy` in level 55 (D173), 9 operations: `fuel_generator`, `energy_loop`, `hydrogen_source`, `cogeneration`,
+  `energy_cost`, `micro_hydro`, `biogas`, `heat_to_power`, `year_balance`.
+- `microturbine` (D172): small gas turbine from the efficiencies of its parts, or from the wheel of a turbocharger; five fuels.
+- Four guided projects: `engine_two_stroke`, `engine_four_stroke_parts`, `small_generator`, `home_energy_plan`.
+- New units: L/h, mL/min, g/h and g/s.
+
 ## 0.40.0 - 2026-12-30
 
 - New drawer `hydrogen`, level 55 (D171), 11 operations: `electrolyzer`, `hydrogen_drying`, `hydrogen_compression`,

@@ -12881,5 +12881,794 @@
    "wear and curve of the real electrolyser",
    "change-over switch and electrical protections of the house"
   ]
+ },
+ {
+  "id": "engine_two_stroke",
+  "title": "Two-stroke engine with ports and tuned exhaust",
+  "profession": "mechanical",
+  "goal": "From bore and stroke to ports, transfers, crankcase, expansion chamber, piston, pin, rod, crankshaft, head and cooling.",
+  "inputs": [
+   {
+    "name": "bore",
+    "ask": "bore, m",
+    "example": 0.054
+   },
+   {
+    "name": "stroke",
+    "ask": "stroke, m",
+    "example": 0.0545
+   },
+   {
+    "name": "rod",
+    "ask": "length of the rod between the centres, m",
+    "example": 0.105
+   },
+   {
+    "name": "rpm",
+    "ask": "speed of maximum power, rpm",
+    "example": 9000
+   },
+   {
+    "name": "exhaust",
+    "ask": "exhaust open, degrees of the crank in all",
+    "example": 184
+   },
+   {
+    "name": "transfer",
+    "ask": "transfers open, degrees in all",
+    "example": 128
+   },
+   {
+    "name": "ex_w",
+    "ask": "width of the exhaust port, m",
+    "example": 0.033
+   },
+   {
+    "name": "tr_w",
+    "ask": "width of all the transfer ports together, m",
+    "example": 0.062
+   },
+   {
+    "name": "chamber",
+    "ask": "volume of the combustion chamber, m3",
+    "example": 1.1e-05
+   },
+   {
+    "name": "bmep",
+    "ask": "mean effective pressure expected, Pa: 5e5 quiet, 8e5 sport, 1.1e6 racing",
+    "example": 700000
+   },
+   {
+    "name": "recip",
+    "ask": "mass of piston, rings, pin and a third of the rod, kg",
+    "example": 0.2
+   },
+   {
+    "name": "pipe",
+    "ask": "inner diameter of the exhaust pipe at the cylinder, m",
+    "example": 0.038
+   },
+   {
+    "name": "span",
+    "ask": "distance between the main bearings, m",
+    "example": 0.07
+   }
+  ],
+  "steps": [
+   {
+    "name": "ports",
+    "operation": "two_stroke_ports",
+    "params": {
+     "bore": "$in.bore",
+     "stroke": "$in.stroke",
+     "rod": "$in.rod",
+     "n": [
+      "$in.rpm",
+      "rpm"
+     ],
+     "exhaust_deg": "$in.exhaust",
+     "transfer_deg": "$in.transfer",
+     "intake_type": "reed",
+     "exhaust_width": "$in.ex_w",
+     "transfer_width": "$in.tr_w",
+     "chamber_volume": "$in.chamber"
+    },
+    "why": "heights of the ports, time-area, blowdown, compression"
+   },
+   {
+    "name": "case",
+    "operation": "crankcase_pump",
+    "params": {
+     "bore": "$in.bore",
+     "stroke": "$in.stroke",
+     "ratio": 1.45,
+     "n": [
+      "$in.rpm",
+      "rpm"
+     ],
+     "transfer_deg": "$in.transfer"
+    },
+    "why": "volume of the crankcase and reeds"
+   },
+   {
+    "name": "power",
+    "operation": "engine_power",
+    "params": {
+     "bore": "$in.bore",
+     "stroke": "$in.stroke",
+     "strokes": 2,
+     "n": [
+      "$in.rpm",
+      "rpm"
+     ],
+     "bmep": "$in.bmep"
+    },
+    "why": "power and torque"
+   },
+   {
+    "name": "gas",
+    "operation": "cylinder_pressure",
+    "params": {
+     "bore": "$in.bore",
+     "stroke": "$in.stroke",
+     "rod": "$in.rod",
+     "n": [
+      "$in.rpm",
+      "rpm"
+     ],
+     "compression_ratio": "$ports.trapped_compression",
+     "p_intake": 110000,
+     "ignition_deg": -18,
+     "duration_deg": 50,
+     "points": 120
+    },
+    "why": "estimate of the peak pressure from the trapped compression; its mean pressure is too high, because the ports open before the end of the stroke"
+   },
+   {
+    "name": "pipe",
+    "operation": "expansion_chamber",
+    "params": {
+     "exhaust_deg": "$in.exhaust",
+     "n": [
+      "$in.rpm",
+      "rpm"
+     ],
+     "inlet_diameter": "$in.pipe",
+     "header_factor": 7
+    },
+    "why": "every length of the exhaust"
+   },
+   {
+    "name": "piston",
+    "operation": "piston_design",
+    "params": {
+     "bore": "$in.bore",
+     "p": "$gas.peak_pressure",
+     "stroke": "$in.stroke",
+     "rod": "$in.rod",
+     "T_piston": 230
+    },
+    "why": "crown, skirt, play"
+   },
+   {
+    "name": "rings",
+    "operation": "piston_rings",
+    "params": {
+     "bore": "$in.bore",
+     "rings": 2
+    },
+    "why": "rings"
+   },
+   {
+    "name": "pin",
+    "operation": "piston_pin",
+    "params": {
+     "bore": "$in.bore",
+     "p": "$gas.peak_pressure",
+     "length": [
+      "$in.bore",
+      "m"
+     ],
+     "stress": 200000000.0,
+     "bearing_pressure": 50000000.0
+    },
+    "why": "pin on a needle cage"
+   },
+   {
+    "name": "rod",
+    "operation": "connecting_rod",
+    "params": {
+     "bore": "$in.bore",
+     "p": "$gas.peak_pressure",
+     "stroke": "$in.stroke",
+     "rod": "$in.rod",
+     "n": [
+      "$in.rpm",
+      "rpm"
+     ],
+     "reciprocating_mass": "$in.recip",
+     "yield_stress": 600000000.0,
+     "bolts": 0
+    },
+    "why": "section and fatigue of the rod, one-piece big end"
+   },
+   {
+    "name": "crank",
+    "operation": "crankshaft",
+    "params": {
+     "bore": "$in.bore",
+     "p": "$gas.peak_pressure",
+     "stroke": "$in.stroke",
+     "rod": "$in.rod",
+     "span": "$in.span",
+     "bending_stress": 250000000.0,
+     "shear_stress": 120000000.0,
+     "bearing_pressure": 45000000.0,
+     "web_t": 0.014,
+     "web_w": 0.04
+    },
+    "why": "crank pin and journals of a pressed crank in case-hardened steel"
+   },
+   {
+    "name": "shake",
+    "operation": "engine_balance",
+    "params": {
+     "stroke": "$in.stroke",
+     "rod": "$in.rod",
+     "n": [
+      "$in.rpm",
+      "rpm"
+     ],
+     "reciprocating_mass": "$in.recip",
+     "balance_share": 0.5
+    },
+    "why": "vibration"
+   },
+   {
+    "name": "head",
+    "operation": "cylinder_head",
+    "params": {
+     "bore": "$in.bore",
+     "p": "$gas.peak_pressure",
+     "studs": 4,
+     "stud_stress": 200000000.0
+    },
+    "why": "head and studs"
+   },
+   {
+    "name": "cool",
+    "operation": "engine_cooling",
+    "params": {
+     "power": "$power.power",
+     "efficiency": 0.22,
+     "type": "water"
+    },
+    "why": "heat, coolant and radiator"
+   }
+  ],
+  "not_covered": [
+   "direction and shape of the transfer ducts: flow bench",
+   "interference of the crank pin: interference_fit",
+   "carburettor, ignition map and lubrication",
+   "torsional vibration of the crankshaft",
+   "temperatures of the piston: measured on the first engine"
+  ]
+ },
+ {
+  "id": "engine_four_stroke_parts",
+  "title": "Parts of a four-stroke engine",
+  "profession": "mechanical",
+  "goal": "From bore, stroke and speed to piston, pin, rings, rod, crankshaft, flywheel, head and cooling.",
+  "inputs": [
+   {
+    "name": "bore",
+    "ask": "bore, m",
+    "example": 0.07
+   },
+   {
+    "name": "stroke",
+    "ask": "stroke, m",
+    "example": 0.055
+   },
+   {
+    "name": "rod",
+    "ask": "length of the rod between the centres, m",
+    "example": 0.095
+   },
+   {
+    "name": "rpm",
+    "ask": "speed of maximum power, rpm",
+    "example": 3600
+   },
+   {
+    "name": "ratio",
+    "ask": "compression ratio",
+    "example": 9
+   },
+   {
+    "name": "bmep",
+    "ask": "mean effective pressure expected, Pa: 7e5 quiet, 1e6 good",
+    "example": 750000
+   },
+   {
+    "name": "recip",
+    "ask": "mass of piston, rings, pin and a third of the rod, kg",
+    "example": 0.3
+   },
+   {
+    "name": "span",
+    "ask": "distance between the main bearings, m",
+    "example": 0.1
+   },
+   {
+    "name": "fly",
+    "ask": "outer diameter of the flywheel, m",
+    "example": 0.2
+   }
+  ],
+  "steps": [
+   {
+    "name": "power",
+    "operation": "engine_power",
+    "params": {
+     "bore": "$in.bore",
+     "stroke": "$in.stroke",
+     "strokes": 4,
+     "n": [
+      "$in.rpm",
+      "rpm"
+     ],
+     "bmep": "$in.bmep",
+     "compression_ratio": "$in.ratio"
+    },
+    "why": "displacement, power, torque"
+   },
+   {
+    "name": "gas",
+    "operation": "cylinder_pressure",
+    "params": {
+     "bore": "$in.bore",
+     "stroke": "$in.stroke",
+     "rod": "$in.rod",
+     "n": [
+      "$in.rpm",
+      "rpm"
+     ],
+     "compression_ratio": "$in.ratio",
+     "points": 120
+    },
+    "why": "pressure degree by degree"
+   },
+   {
+    "name": "turn",
+    "operation": "crank_torque",
+    "params": {
+     "bore": "$in.bore",
+     "stroke": "$in.stroke",
+     "rod": "$in.rod",
+     "n": [
+      "$in.rpm",
+      "rpm"
+     ],
+     "curve": "$gas.curve",
+     "reciprocating_mass": "$in.recip",
+     "speed_fluctuation": 0.02
+    },
+    "why": "torque and energy that the flywheel must store"
+   },
+   {
+    "name": "piston",
+    "operation": "piston_design",
+    "params": {
+     "bore": "$in.bore",
+     "p": "$gas.peak_pressure",
+     "stroke": "$in.stroke",
+     "rod": "$in.rod"
+    },
+    "why": "crown, skirt, play"
+   },
+   {
+    "name": "rings",
+    "operation": "piston_rings",
+    "params": {
+     "bore": "$in.bore",
+     "rings": 3
+    },
+    "why": "rings"
+   },
+   {
+    "name": "pin",
+    "operation": "piston_pin",
+    "params": {
+     "bore": "$in.bore",
+     "p": "$gas.peak_pressure"
+    },
+    "why": "piston pin"
+   },
+   {
+    "name": "rod",
+    "operation": "connecting_rod",
+    "params": {
+     "bore": "$in.bore",
+     "p": "$gas.peak_pressure",
+     "stroke": "$in.stroke",
+     "rod": "$in.rod",
+     "n": [
+      "$in.rpm",
+      "rpm"
+     ],
+     "reciprocating_mass": "$in.recip",
+     "bolt_stress": 150000000.0
+    },
+    "why": "section, fatigue, bolts"
+   },
+   {
+    "name": "crank",
+    "operation": "crankshaft",
+    "params": {
+     "bore": "$in.bore",
+     "p": "$gas.peak_pressure",
+     "stroke": "$in.stroke",
+     "rod": "$in.rod",
+     "span": "$in.span",
+     "bending_stress": 150000000.0,
+     "shear_stress": 70000000.0,
+     "bearing_pressure": 25000000.0,
+     "web_t": 0.018,
+     "web_w": 0.06
+    },
+    "why": "crank pin, webs, journals"
+   },
+   {
+    "name": "wheel",
+    "operation": "flywheel_size",
+    "params": {
+     "inertia": "$turn.flywheel_inertia",
+     "n": [
+      "$in.rpm",
+      "rpm"
+     ],
+     "D": "$in.fly"
+    },
+    "why": "width, mass and burst speed of the flywheel"
+   },
+   {
+    "name": "head",
+    "operation": "cylinder_head",
+    "params": {
+     "bore": "$in.bore",
+     "p": "$gas.peak_pressure",
+     "studs": 4,
+     "stud_stress": 150000000.0
+    },
+    "why": "head and studs"
+   },
+   {
+    "name": "cool",
+    "operation": "engine_cooling",
+    "params": {
+     "power": "$power.power",
+     "efficiency": 0.25,
+     "type": "air",
+     "air_speed": 12
+    },
+    "why": "surface of the fins"
+   }
+  ],
+  "not_covered": [
+   "valves and camshaft: guided project engine_50cc",
+   "knock",
+   "oil pump and oil film of the bearings: journal_bearing",
+   "torsional vibration of the crankshaft",
+   "casting and machining of the parts"
+  ]
+ },
+ {
+  "id": "small_generator",
+  "title": "Small generator compared: engine, gas turbine, fuel cell",
+  "profession": "mechanical",
+  "goal": "Fuel that 500 W to a few kW need with a piston engine, a microturbine and a fuel cell, and why no set can feed itself.",
+  "inputs": [
+   {
+    "name": "power",
+    "ask": "electric power wanted, W",
+    "example": 500
+   },
+   {
+    "name": "hours",
+    "ask": "hours of use a day",
+    "example": 4
+   },
+   {
+    "name": "engine",
+    "ask": "efficiency of the engine with its generator, measured or assumed",
+    "example": 0.16
+   },
+   {
+    "name": "wheel",
+    "ask": "compressor wheel of the turbocharger, m",
+    "example": 0.06
+   },
+   {
+    "name": "cells",
+    "ask": "cells of the fuel cell",
+    "example": 20
+   }
+  ],
+  "steps": [
+   {
+    "name": "seconds",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "h*3600",
+     "variables": {
+      "h": "$in.hours"
+     },
+     "exact_mode": "float"
+    },
+    "why": "seconds of a day of use"
+   },
+   {
+    "name": "piston",
+    "operation": "fuel_generator",
+    "params": {
+     "power": "$in.power",
+     "efficiency": "$in.engine",
+     "fuel": "propane",
+     "time": "$seconds.float",
+     "heat_share": 0.5
+    },
+    "why": "propane for a piston engine, with its hot water"
+   },
+   {
+    "name": "turbine",
+    "operation": "microturbine",
+    "params": {
+     "power": "$in.power",
+     "fuel": "propane",
+     "turbine_inlet": [
+      900,
+      "C"
+     ],
+     "time": "$seconds.float"
+    },
+    "why": "a turbine made for this power"
+   },
+   {
+    "name": "turbo",
+    "operation": "microturbine",
+    "params": {
+     "impeller_diameter": "$in.wheel",
+     "pressure_ratio": 2,
+     "recuperator": 0,
+     "compressor_efficiency": 0.74,
+     "turbine_efficiency": 0.67,
+     "heat_loss": 0.1,
+     "fuel": "propane"
+    },
+    "why": "what a car turbocharger gives without a recuperator"
+   },
+   {
+    "name": "cell",
+    "operation": "fuel_cell",
+    "params": {
+     "power": "$in.power",
+     "cells": "$in.cells",
+     "time": "$seconds.float"
+    },
+    "why": "hydrogen for a fuel cell"
+   },
+   {
+    "name": "loop",
+    "operation": "energy_loop",
+    "params": {
+     "stages": [
+      [
+       "fuel cell",
+       0.49
+      ],
+      [
+       "inverter",
+       0.95
+      ],
+      [
+       "battery",
+       0.9
+      ],
+      [
+       "electrolyser",
+       0.6
+      ]
+     ],
+     "energy": [
+      1,
+      "kWh"
+     ]
+    },
+    "why": "share that comes back if the set makes its own hydrogen"
+   },
+   {
+    "name": "source",
+    "operation": "hydrogen_source",
+    "params": {
+     "source": "methane",
+     "mass": "$cell.hydrogen_mass",
+     "generator_efficiency": 0.49
+    },
+    "why": "hydrogen from methane instead of water"
+   }
+  ],
+  "not_covered": [
+   "measured efficiency of the machine: ask the maker, or measure fuel and power",
+   "exhaust gas, noise and permits",
+   "burner of the turbine and its control",
+   "safety of hydrogen: guided project hydrogen_generator"
+  ]
+ },
+ {
+  "id": "home_energy_plan",
+  "title": "Energy plan of a house",
+  "profession": "electrical",
+  "goal": "Which source costs less for a house: solar, battery, cogeneration, stream, and the months without enough energy.",
+  "inputs": [
+   {
+    "name": "month_use",
+    "ask": "consumption of the house in a month, kWh",
+    "example": 350
+   },
+   {
+    "name": "solar",
+    "ask": "energy of the panels month by month, kWh, 12 values from January (PVGIS gives them for the place)",
+    "example": [
+     260,
+     350,
+     560,
+     640,
+     730,
+     760,
+     830,
+     740,
+     580,
+     400,
+     260,
+     220
+    ]
+   },
+   {
+    "name": "buy",
+    "ask": "price paid for a kWh of electricity",
+    "example": 0.35
+   },
+   {
+    "name": "sell",
+    "ask": "price received for a kWh sold",
+    "example": 0.08
+   },
+   {
+    "name": "gas",
+    "ask": "price of a kWh of gas",
+    "example": 0.12
+   },
+   {
+    "name": "cost_pv",
+    "ask": "price of the panels, installed",
+    "example": 9000
+   },
+   {
+    "name": "cost_bat",
+    "ask": "price of panels and battery, installed",
+    "example": 15000
+   },
+   {
+    "name": "used",
+    "ask": "share of the solar energy used in the house without battery",
+    "example": 0.35
+   },
+   {
+    "name": "used_bat",
+    "ask": "share used with the battery",
+    "example": 0.65
+   },
+   {
+    "name": "incentive",
+    "ask": "share of the price given back by the state",
+    "example": 0
+   }
+  ],
+  "steps": [
+   {
+    "name": "year",
+    "operation": "year_balance",
+    "params": {
+     "sources": {
+      "solar": "$in.solar"
+     },
+     "consumption": "$in.month_use",
+     "electricity_price": "$in.buy"
+    },
+    "why": "months in which the sun is not enough"
+   },
+   {
+    "name": "compare",
+    "operation": "energy_cost",
+    "params": {
+     "options": [
+      {
+       "name": "solar",
+       "cost": "$in.cost_pv",
+       "energy": "$year.produced",
+       "used_share": "$in.used",
+       "sell_price": "$in.sell",
+       "upkeep": 100,
+       "life": 25,
+       "incentive": "$in.incentive",
+       "yearly_loss": 0.005
+      },
+      {
+       "name": "solar and battery",
+       "cost": "$in.cost_bat",
+       "energy": "$year.produced",
+       "used_share": "$in.used_bat",
+       "sell_price": "$in.sell",
+       "upkeep": 100,
+       "life": 20,
+       "incentive": "$in.incentive",
+       "yearly_loss": 0.005
+      }
+     ],
+     "electricity_price": "$in.buy"
+    },
+    "why": "cost of a kWh and years to pay back"
+   },
+   {
+    "name": "winter",
+    "operation": "cogeneration",
+    "params": {
+     "power": 1000,
+     "electric_efficiency": 0.25,
+     "heat_efficiency": 0.65,
+     "hours": 1500,
+     "gas_price": "$in.gas",
+     "electricity_price": "$in.buy",
+     "cost": 12000,
+     "maintenance": 300
+    },
+    "why": "a small cogenerator in the hours in which heat is needed"
+   },
+   {
+    "name": "stream",
+    "operation": "micro_hydro",
+    "params": {
+     "Q": [
+      5,
+      "L/s"
+     ],
+     "H": 20
+    },
+    "why": "what a stream would give, if there is one"
+   },
+   {
+    "name": "stove",
+    "operation": "heat_to_power",
+    "params": {
+     "type": "thermoelectric",
+     "heat": 8000,
+     "hot": [
+      250,
+      "C"
+     ],
+     "cold": 50,
+     "hours": 1500
+    },
+    "why": "electricity from a stove in a winter"
+   }
+  ],
+  "not_covered": [
+   "real prices: three written offers",
+   "taxes and incentives of the year: ask an accountant",
+   "shadows, roof and grid connection",
+   "wind: measure it for a year first"
+  ]
  }
 ]

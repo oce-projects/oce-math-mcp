@@ -1,15 +1,16 @@
 """Drawers (D122): the tools that a model sees, at most 12 operations each.
 
 The 10 computation tools of the contract (`tools.json`) stay as they are. The 4 largest ones
-(`eng_calc` 483 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
+(`eng_calc` 515 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
 drawers by subject: a drawer holds some operations of its parent tool and only the fields that
-these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 68 tools
+these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 71 tools
 (28 in D122, plus one drawer for each level added since D124)
 instead of 10, but no tool has more than 12 operations: the
 rule comes from an earlier assistant of the maintainer, where 167 flat tools made the local model
 invent tool names and 14 drawers took the right choice from 52% to 100%.
 
-`OCE_MATH_TOOLSET` chooses what tools/list shows: `drawers` (default) or `classic` (the 10 tools).
+`OCE_MATH_TOOLSET` chooses what tools/list shows: `drawers` (default), `classic` (the 10 tools) or `auto`
+(three tools: the model searches the others, `auto.py`).
 Every name of both sets can always be called. An operation asked of the wrong drawer gets the name
 of the drawer that has it.
 
@@ -30,7 +31,7 @@ from . import schemas
 from .errors import ToolError
 
 ENV = "OCE_MATH_TOOLSET"
-TOOLSETS = ("drawers", "classic")
+TOOLSETS = ("drawers", "classic", "auto")
 MAX_OPS = 12
 
 
@@ -1822,7 +1823,11 @@ DRAWERS: tuple[Drawer, ...] = (
         "fuel_per_cycle, n, p, window_deg: hole. generator_set: power, power_factor, V, f, poles, phases, "
         "starting_power: speed, current, power of the engine. fuel_cell: cells, I or power: hydrogen, heat. "
         "hydrogen_leak: d with p, or rate; volume of the room, air_flow: ventilation, time to the 4 % that "
-        "burns. hydrogen_chain: energy_out or energy_in: how much comes back, compared with a battery.",
+        "burns. hydrogen_chain: energy_out or energy_in: how much comes back, compared with a battery. microturbine: "
+        "power, or impeller_diameter of a turbocharger, fuel hydrogen, methane, propane, diesel or ethanol, "
+        "pressure_ratio, turbine_inlet, compressor_efficiency, "
+        "turbine_efficiency, recuperator (0 without), heat_loss, time: efficiency, "
+        "consumption with every fuel, hot water, wheel, rpm.",
         (
             "electrolyzer",
             "hydrogen_drying",
@@ -1835,6 +1840,68 @@ DRAWERS: tuple[Drawer, ...] = (
             "fuel_cell",
             "hydrogen_leak",
             "hydrogen_chain",
+            "microturbine",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "home_energy",
+        "eng_calc",
+        "Energy for a house: what each way costs and gives. Prices are asked to the user, in any currency for"
+        " each kWh or kg. fuel_generator: power, fuel (propane, methane, hydrogen, diesel, kerosene, petrol, "
+        "ethanol, wood_pellet) and one of efficiency, consumption, volume_consumption; stock, time, "
+        "fuel_price: efficiency, kg for each kWh, duration. energy_loop: stages [[name, efficiency], ...], "
+        "energy: how much comes back when a generator feeds the machine that makes its own fuel (always less "
+        "than it started with). hydrogen_source: source water, methane, methane_steam, ammonia or "
+        "hydrogen_sulfide, mass, generator_efficiency: least energy to free hydrogen, compared. cogeneration:"
+        " power, electric_efficiency, heat_efficiency, hours, gas_price, electricity_price, used_heat, cost: "
+        "saving, payback. energy_cost: options [{name, cost, energy, used_share, sell_price, upkeep, "
+        "fuel_cost, life, incentive, yearly_loss}], electricity_price, rate: cost of a kWh, payback, best. "
+        "micro_hydro: Q, H, efficiency: power of a stream. biogas: feed [[name, kg a day, volatile share, m3 "
+        "of methane for each kg], ...]: gas, electricity, digester. heat_to_power: type thermoelectric, "
+        "stirling, orc or steam, heat, hot, cold: power from a stove or waste heat. year_balance: sources "
+        "{name: 12 kWh}, consumption, electricity_price: months without enough energy.",
+        (
+            "fuel_generator",
+            "energy_loop",
+            "hydrogen_source",
+            "cogeneration",
+            "energy_cost",
+            "micro_hydro",
+            "biogas",
+            "heat_to_power",
+            "year_balance",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "engine_design",
+        "eng_calc",
+        "Parts of a two-stroke or four-stroke piston engine, to design one from bore and stroke. "
+        "two_stroke_ports: bore, stroke, rod, n and for exhaust, transfer and intake the opening "
+        "(exhaust_deg, transfer_deg, intake_deg) or the height, and the width; intake_type, chamber_volume: "
+        "heights of the ports from the crank angles, time-area against the usual values, width needed, "
+        "blowdown, trapped compression. crankcase_pump: volume or ratio, n, transfer_area: primary "
+        "compression, reeds. expansion_chamber: exhaust_deg, n, inlet_diameter or port_area: every length and"
+        " diameter of the tuned exhaust. piston_design: bore, p, material, heat: crown, skirt, play when "
+        "cold. piston_pin: p with bore, or force; d: size, stress. piston_rings: bore: section, end gap. "
+        "connecting_rod: p with bore, stroke, rod, n, reciprocating_mass: I-section, buckling, fatigue, "
+        "bolts. crankshaft: p with bore, stroke, rod, span, p_torque at angle_deg: pin, webs, journals, "
+        "stresses. flywheel_size: inertia, or energy_swing with fluctuation; n, D: width, mass, burst speed. "
+        "cylinder_head: bore, p, studs: thickness, studs. engine_cooling: power, efficiency, type water or "
+        "air: coolant, radiator, fins. Power and pressure come from the drawer piston_engines.",
+        (
+            "two_stroke_ports",
+            "crankcase_pump",
+            "expansion_chamber",
+            "piston_design",
+            "piston_pin",
+            "piston_rings",
+            "connecting_rod",
+            "crankshaft",
+            "flywheel_size",
+            "cylinder_head",
+            "engine_cooling",
         ),
         fields=("params",),
     ),
@@ -1939,6 +2006,11 @@ def listed_tools(
                 f"(use {levels.ENV}=0 or unset it)"
             )
         return schemas.load_tools()
+    if which == "auto":  # D175: three tools, the model searches the rest
+        from . import auto
+
+        tools = [*auto.TOOLS, schemas.get_tool("math_eval")]
+        return [json.loads(json.dumps(t)) for t in tools]
     names = levels.tool_names(chosen)
     return [
         json.loads(json.dumps(t)) for t in _drawer_tools() if names is None or t["name"] in names

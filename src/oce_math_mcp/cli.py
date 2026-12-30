@@ -34,7 +34,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument(
         "--dump-schemas",
         action="store_true",
-        help="Print the schemas of the listed tools (OCE_MATH_TOOLSET: drawers or classic) and exit.",
+        help="Print the schemas of the listed tools (OCE_MATH_TOOLSET: drawers, classic or auto) and exit.",
     )
     ap.add_argument("--format", choices=["mcp", "openai"], default="mcp")
     ap.add_argument(
