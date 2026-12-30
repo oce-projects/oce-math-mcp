@@ -671,3 +671,139 @@ def test_text_carries_the_results() -> None:
         x["cost_per_kwh"],
     ):
         assert f"{value:.4g}" in r["formatted"]
+
+
+def test_every_source_of_hydrogen_by_hand() -> None:
+    """kJ for 1 mol of H2: water 285.83, methane 74.87 / 2, with steam 252.9 / 4, ammonia 45.94 / 1.5, H2S 20.6."""
+    mol = 2.01588e-3
+    rows = {r["source"]: r for r in run("hydrogen_source")["sources"]}
+    want = {"water": (285.83, 18.015, 0), "methane": (37.435, 16.0425 / 2, 50.01), "methane_steam": (63.225, 16.0425 / 4, 50.01),
+            "ammonia": (45.94 / 1.5, 17.0305 / 1.5, 18.6), "hydrogen_sulfide": (20.6, 34.081, 15.2)}  # fmt: skip
+    assert set(rows) == set(want)
+    for name, (kj, grams, mj) in want.items():
+        assert rows[name]["least_kwh_per_kg"] == pytest.approx(kj / 3600 / mol, rel=1e-4)
+        assert rows[name]["feed_kg_per_kg"] == pytest.approx(grams / 1e3 / mol, rel=1e-4)
+        assert rows[name]["feed_energy_kwh_per_kg"] == pytest.approx(
+            grams / 1e3 / mol * mj / 3.6, rel=1e-3
+        )
+    r = run("hydrogen_source", source="methane", mass=3, kwh_per_kg=20, generator_efficiency=0.4)
+    assert r["energy"] == pytest.approx(60 * KWH) and r["least_energy"] == pytest.approx(
+        3 * 5.158 * KWH, rel=1e-3
+    )
+    assert r["feed_mass"] == pytest.approx(3 * 3.979, rel=1e-3)
+    assert r["electricity_from_hydrogen"] == pytest.approx(3 * 33.32 * 0.4 * KWH, rel=1e-3)
+    assert r["electricity_from_feed"] == pytest.approx(
+        3 * 3.979 * 50.01 / 3.6 * 0.4 * KWH, rel=1e-3
+    )
+    assert warned("hydrogen_source", "39.4 kWh")
+
+
+def test_more_numbers_of_the_house() -> None:
+    p: dict[str, Any] = {
+        "power": 2000,
+        "electric_efficiency": 0.25,
+        "heat_efficiency": 0.6,
+        "hours": 1000,
+        "gas_price": 0.1,
+        "electricity_price": 0.3,
+    }
+    r = run("cogeneration", **p, boiler_efficiency=0.8, used_heat=0.5, maintenance=40)
+    assert r["gas_cost"] == pytest.approx(800) and r["heat_credit"] == pytest.approx(
+        4800 * 0.5 / 0.8 * 0.1
+    )
+    assert r["highest_gas_price"] == pytest.approx((600 - 40) / (8000 - 3000))
+    said = call("eng_calc", operation="cogeneration", params=p | {"cost": 1000, "gas_price": 0.9})
+    assert "never pays itself back" in said["formatted"] and said["result"]["payback_years"] is None
+    assert (
+        "years"
+        in call("eng_calc", operation="cogeneration", params=p | {"cost": 1000})["formatted"]
+    )
+    h = run("micro_hydro", Q=[10, "L/s"], H=10, head_loss=0, efficiency=0.6, speed=[1500, "rpm"])
+    kw = 998 * 9.80665 * 0.01 * 10 * 0.6 / 1000
+    assert h["energy_day"] == pytest.approx(kw * 24) and h["jet_speed"] == pytest.approx(
+        math.sqrt(2 * 9.80665 * 10)
+    )
+    assert h["specific_speed"] == pytest.approx(1500 * math.sqrt(kw) / 10**1.25)
+    assert run("micro_hydro", Q=[10, "L/s"], H=10, head_loss=0, efficiency=0.6, hours=730)[
+        "energy_day"
+    ] == pytest.approx(kw * 2)
+    b = run("biogas", feed=[["waste", 10, 0.2, 0.4]])
+    assert b["feeds"][0]["methane_m3_per_day"] == pytest.approx(0.8)
+    refused(
+        "biogas",
+        "at most 1",
+        feed=[["waste", 10, 0.2, 0.4]],
+        generator_efficiency=0.6,
+        heat_share=0.5,
+    )
+    e = run("heat_to_power", heat=1000, hot=[600, "K"], cold=[300, "K"], share_of_carnot=0.4)
+    assert e["efficiency"] == pytest.approx(0.2)
+    names = [
+        o["name"]
+        for o in run(
+            "energy_cost",
+            options=[{"cost": 1, "energy": 10, "life": 2}, {"cost": 9, "energy": 10, "life": 2}],
+        )["options"]
+    ]
+    assert names == ["1", "2"]
+    loop = call("eng_calc", operation="energy_loop", params={"stages": [["a", 0.1]]})
+    assert loop["result"]["turns_to_one_percent"] == 2 and "after 2 turn" in loop["formatted"]
+
+
+def test_port_opening_uses_the_right_half_angle() -> None:
+    """Height open at half of the opening angle, by the law of cosines, for the port at the bottom and the one at the top."""
+    b, s, rod, n = 60.0, 60.0, 115.0, 6000.0
+    p: dict[str, Any] = {"bore": mm(b), "stroke": mm(s), "rod": mm(rod), "n": [n, "rpm"]}
+    r = run(
+        "two_stroke_ports",
+        **p,
+        exhaust_deg=170,
+        intake_deg=140,
+        exhaust_width=mm(30),
+        intake_width=mm(25),
+        shape=0.9,
+    )["ports"]
+
+    def down(deg: float) -> float:
+        a, q = math.radians(deg), s / 2
+        return q + rod - (q * math.cos(a) + math.sqrt(rod**2 - q**2 + (q * math.cos(a)) ** 2))
+
+    vd = math.pi / 4 * b * b * s / 1e3
+    ex = 3.0 * (down(180 - 42.5) - down(95)) / 10 * 0.9 / vd * 170 / 6 / n
+    inl = 2.5 * (down(70) - down(35)) / 10 * 0.9 / vd * 140 / 6 / n
+    assert r["exhaust"]["time_area"] == pytest.approx(ex) and r["intake"][
+        "time_area"
+    ] == pytest.approx(inl)
+    assert r["exhaust"]["width_needed"] == pytest.approx(0.03 * 0.000145 / ex)
+    q = run("crankshaft", bore=mm(60), p=[50, "bar"], stroke=mm(60), rod=mm(115), span=mm(130))
+    given = run(
+        "crankshaft",
+        bore=mm(60),
+        p=[50, "bar"],
+        stroke=mm(60),
+        rod=mm(115),
+        span=mm(130),
+        p_torque=[22.5, "bar"],
+    )
+    assert q["torque"] == pytest.approx(given["torque"])  # 45 % of the peak when it is not given
+    m = call("eng_calc", operation="connecting_rod", params=EXAMPLES["connecting_rod"][0])
+    assert m["result"]["width"] == pytest.approx(4 * m["result"]["t"]) and m["result"][
+        "height"
+    ] == pytest.approx(5 * m["result"]["t"])
+    assert f"M{math.ceil(m['result']['bolt_diameter'] * 1e3 - 0.05)}" in m["formatted"]
+
+
+def test_the_text_says_if_a_port_is_small_or_large() -> None:
+    p: dict[str, Any] = {
+        "bore": mm(54),
+        "stroke": mm(54.5),
+        "n": [9000, "rpm"],
+        "intake_type": "reed",
+    }
+    said = [
+        call("eng_calc", operation="two_stroke_ports", params=p | {"exhaust_width": mm(w)})[
+            "formatted"
+        ]
+        for w in (15, 45)
+    ]
+    assert "(too small, usual" in said[0] and "(large, usual" in said[1]

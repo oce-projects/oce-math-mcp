@@ -5,7 +5,7 @@
 
 ## Badges
 
-![Version](https://img.shields.io/badge/version-0.41.0-blue)
+![Version](https://img.shields.io/badge/version-0.42.0-blue)
 ![Python](https://img.shields.io/badge/python-3.12%2B-blue)
 ![Platform](https://img.shields.io/badge/platform-windows%20%7C%20linux-lightgrey)
 ![License](https://img.shields.io/badge/license-Apache--2.0-green)
@@ -13,7 +13,7 @@
 A mathematics MCP (Model Context Protocol) server for any language model that can call tools, local
 or hosted, through any MCP client. It lets the model work on calculations that it cannot do in its
 head: exact arithmetic, symbolic algebra, calculus, number theory, numerical methods, answer checking,
-the Italian calendar, 3D geometry for CAD/CNC, formal proofs in Lean 4 and 515 engineering, physics,
+the Italian calendar, 3D geometry for CAD/CNC, formal proofs in Lean 4 and 516 engineering, physics,
 chemistry and AI-model operations (memory and speed, hardware, quantization, architecture, training, search).
 It also holds 105 [guided projects](docs/PROJECTS.md), from a scaffold to a circuit board: it says what to ask, runs
 every calculation in order and passes each result to the next one.
@@ -22,11 +22,11 @@ Any AI with MCP access can use it, local or in the cloud: assistants such as Cla
 OpenAI Codex and Gemini CLI, and local models run through an MCP client. A model without an MCP client
 can use the same tools as function definitions (step 4).
 
-**Status: version 0.41.0.** All 71 tools answer: the 10 computation tools, the 4 largest split into
+**Status: version 0.42.0.** All 71 tools answer: the 10 computation tools, the 4 largest split into
 drawers of at most 12 operations (decision D122), grouped into 55 numbered levels that a client can
 list one by one (decision D123, table in "Levels" below). Levels 16-55 were added one subject at a
-time (decisions D124-D175); level 10 has 2D and 3D frames (decision D126). The contract defines 646
-operations and all 646 are implemented (for `eng_calc` a test compares the contract with the code).
+time (decisions D124-D176); level 10 has 2D and 3D frames (decision D126). The contract defines 647
+operations and all 647 are implemented (for `eng_calc` a test compares the contract with the code).
 
 ## Contents
 
@@ -123,7 +123,7 @@ computation tools instead; every name of both sets can always be called.
 | `seals_flanges` | O-rings chosen by diameter, pressure and gap, with groove and compound; SAE, square and EN 1092-1 flanges with their screws; threaded sleeves, circlips, eye bolts | 12 |
 | `hydraulic_limits` | pressure shock (water hammer) in oil and in water, oil closed and heated, cavitation of pumps and valves, multiplied pressure and runaway loads, cushions, regenerative circuit, proportional valves, oscillation, filters and cleanliness | 12 |
 | `hydrogen` | electrolyser, drying, compression, tank, four-stroke engine on 100 % hydrogen, injector, generator set, fuel cell, leaks and ventilation, energy that comes back, microturbine with five fuels | 12 |
-| `home_energy` | consumption and cost of a generator, energy that comes back in a closed loop, hydrogen from water or methane, cogeneration, cost of a kWh and payback, small water power, biogas, electricity from heat, months without enough energy | 9 |
+| `home_energy` | consumption and cost of a generator, energy that comes back in a closed loop, hydrogen from water or methane, cogeneration, cost of a kWh and payback, small water power, biogas, electricity from heat, months without enough energy, **photovoltaic simulator from latitude and longitude** | 10 |
 | `engine_design` | two-stroke ports and time-area, crankcase, expansion chamber, piston, pin, rings, connecting rod, crankshaft, flywheel, head and studs, cooling | 11 |
 
 The 52 drawers from `eng_structures` to `engine_design` are computed by `eng_calc`: inputs in SI units (or `[value, "unit"]`),
@@ -225,7 +225,7 @@ reading all their schemas. With `OCE_MATH_TOOLSET=auto` the server lists three t
 | Tool | What it does |
 |---|---|
 | `find_calculation` | the model says in a few words, in plain English, what it needs (it translates the words of its user); it gets the best operations with their keys and an example, and the guided projects for a whole machine |
-| `calculate` | runs any of the 646 operations |
+| `calculate` | runs any of the 647 operations |
 | `math_eval` | plain arithmetic |
 
 ```text
@@ -233,7 +233,7 @@ reading all their schemas. With `OCE_MATH_TOOLSET=auto` the server lists three t
 {"name": "calculate", "arguments": {"operation": "connecting_rod", "params": {"bore": [54, "mm"], "p": [60, "bar"], "stroke": [54.5, "mm"], "rod": [105, "mm"], "n": [9000, "rpm"], "reciprocating_mass": 0.18}}}
 ```
 
-The schemas take 2,333 characters instead of 187,854, and an answer of the search about 2,000. On 40 questions never used to
+The schemas take 2,333 characters instead of 188,316, and an answer of the search about 2,000. On 40 questions never used to
 tune it, the search gave the right operation among the first four 38 times (33 times in the first place). It has not been tested yet
 with a model in the loop. The levels below do the same job by hand, when the subject is known before.
 
@@ -307,7 +307,7 @@ and `OCE_MATH_LEVELS` lists only the chosen ones:
 - A wrong value stops the server at start with a message that gives the valid levels.
 - The numbers never change once released: new levels are added at the end.
 
-Level 1 lists 3 tools in 3,890 characters of schema; all 71 drawers take 187,854. The size of every
+Level 1 lists 3 tools in 3,890 characters of schema; all 71 drawers take 188,316. The size of every
 level is in the spec (`docs/spec/SPEC_OCE_MATH_MCP_V3.md`, section "Levels").
 
 Levels 1-17 stay below 64,434 characters (OpenAI functions, compact JSON): the size of the tools of
@@ -377,14 +377,14 @@ calls with known answers. It prints a JSON report and exits with code 0 only if 
 ```json
 {
   "ok": true,
-  "server_version": "0.41.0",
+  "server_version": "0.42.0",
   "python": "3.12.13",
   "tools": 71,
   "checks": [
     {
       "name": "initialize",
       "ok": true,
-      "detail": "oce-math-mcp 0.41.0"
+      "detail": "oce-math-mcp 0.42.0"
     },
     {
       "name": "tools/list",
@@ -477,8 +477,8 @@ Only `lean_check` needs it. See [Lean 4 and Mathlib](#lean-4-and-mathlib).
 
 ### Platform
 
-Version 0.41.0 was tested on Ubuntu 22.04 (x86_64) with Python 3.12.13 (2026-12-30): `--self-check`
-passes and the test suite gives 3,882 passed and 9 skipped (Lean and `pyarrow` not installed). Earlier
+Version 0.42.0 was tested on Ubuntu 22.04 (x86_64) with Python 3.12.13 (2026-12-30): `--self-check`
+passes and the test suite gives 3,908 passed and 9 skipped (Lean and `pyarrow` not installed). Earlier
 versions were also tested on Windows 10 with Python 3.12.13 and 3.13.13; this one was not. On Linux the memory
 limit of the computing process is `RLIMIT_AS`: `/proc/<pid>/limits` of a worker shows 1,073,741,824
 bytes for `memory_mb = 1024`, and a 12.8 GB array is refused. Not tested: Lean on Linux, and macOS.

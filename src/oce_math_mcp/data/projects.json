@@ -13513,27 +13513,39 @@
   "goal": "Which source costs less for a house: solar, battery, cogeneration, stream, and the months without enough energy.",
   "inputs": [
    {
-    "name": "month_use",
-    "ask": "consumption of the house in a month, kWh",
-    "example": 350
+    "name": "latitude",
+    "ask": "latitude of the house, degrees, north positive",
+    "example": 45.5
    },
    {
-    "name": "solar",
-    "ask": "energy of the panels month by month, kWh, 12 values from January (PVGIS gives them for the place)",
-    "example": [
-     260,
-     350,
-     560,
-     640,
-     730,
-     760,
-     830,
-     740,
-     580,
-     400,
-     260,
-     220
-    ]
+    "name": "longitude",
+    "ask": "longitude, degrees, east positive",
+    "example": 9.5
+   },
+   {
+    "name": "panels",
+    "ask": "power of the panels, W",
+    "example": 6000
+   },
+   {
+    "name": "tilt",
+    "ask": "tilt of the roof, degrees",
+    "example": 25
+   },
+   {
+    "name": "azimuth",
+    "ask": "direction of the roof: 0 south, 90 west, -90 east",
+    "example": 0
+   },
+   {
+    "name": "use",
+    "ask": "consumption in a year, kWh",
+    "example": 4000
+   },
+   {
+    "name": "battery",
+    "ask": "battery, kWh, 0 without",
+    "example": 10
    },
    {
     "name": "buy",
@@ -13561,16 +13573,6 @@
     "example": 15000
    },
    {
-    "name": "used",
-    "ask": "share of the solar energy used in the house without battery",
-    "example": 0.35
-   },
-   {
-    "name": "used_bat",
-    "ask": "share used with the battery",
-    "example": 0.65
-   },
-   {
     "name": "incentive",
     "ask": "share of the price given back by the state",
     "example": 0
@@ -13578,13 +13580,82 @@
   ],
   "steps": [
    {
+    "name": "bare",
+    "operation": "pv_simulation",
+    "params": {
+     "latitude": "$in.latitude",
+     "longitude": "$in.longitude",
+     "power": "$in.panels",
+     "tilt_deg": "$in.tilt",
+     "azimuth_deg": "$in.azimuth",
+     "consumption": "$in.use",
+     "battery": 0
+    },
+    "why": "production from the coordinates, without battery"
+   },
+   {
+    "name": "sun",
+    "operation": "pv_simulation",
+    "params": {
+     "latitude": "$in.latitude",
+     "longitude": "$in.longitude",
+     "power": "$in.panels",
+     "tilt_deg": "$in.tilt",
+     "azimuth_deg": "$in.azimuth",
+     "consumption": "$in.use",
+     "battery": "$in.battery"
+    },
+    "why": "the same with the battery"
+   },
+   {
+    "name": "used",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "(e-g)/e",
+     "variables": {
+      "e": "$bare.yearly_energy",
+      "g": "$bare.to_grid"
+     },
+     "exact_mode": "float"
+    },
+    "why": "share used in the house without battery"
+   },
+   {
+    "name": "used_bat",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "(e-g)/e",
+     "variables": {
+      "e": "$sun.yearly_energy",
+      "g": "$sun.to_grid"
+     },
+     "exact_mode": "float"
+    },
+    "why": "share used with the battery"
+   },
+   {
+    "name": "month",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "u/12",
+     "variables": {
+      "u": "$in.use"
+     },
+     "exact_mode": "float"
+    },
+    "why": "consumption of a month"
+   },
+   {
     "name": "year",
     "operation": "year_balance",
     "params": {
      "sources": {
-      "solar": "$in.solar"
+      "solar": "$sun.monthly_energy"
      },
-     "consumption": "$in.month_use",
+     "consumption": "$month.float",
      "electricity_price": "$in.buy"
     },
     "why": "months in which the sun is not enough"
@@ -13597,8 +13668,8 @@
       {
        "name": "solar",
        "cost": "$in.cost_pv",
-       "energy": "$year.produced",
-       "used_share": "$in.used",
+       "energy": "$bare.yearly_energy",
+       "used_share": "$used.float",
        "sell_price": "$in.sell",
        "upkeep": 100,
        "life": 25,
@@ -13608,8 +13679,8 @@
       {
        "name": "solar and battery",
        "cost": "$in.cost_bat",
-       "energy": "$year.produced",
-       "used_share": "$in.used_bat",
+       "energy": "$sun.yearly_energy",
+       "used_share": "$used_bat.float",
        "sell_price": "$in.sell",
        "upkeep": 100,
        "life": 20,

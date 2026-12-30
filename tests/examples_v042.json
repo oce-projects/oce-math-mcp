@@ -1,0 +1,14 @@
+{
+ "pv_simulation": [
+  {
+   "latitude": 45.5,
+   "longitude": 9.5,
+   "power": [
+    6,
+    "kW"
+   ],
+   "consumption": 4000,
+   "battery": 10
+  }
+ ]
+}

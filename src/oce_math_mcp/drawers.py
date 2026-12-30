@@ -1,7 +1,7 @@
 """Drawers (D122): the tools that a model sees, at most 12 operations each.
 
 The 10 computation tools of the contract (`tools.json`) stay as they are. The 4 largest ones
-(`eng_calc` 515 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
+(`eng_calc` 516 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
 drawers by subject: a drawer holds some operations of its parent tool and only the fields that
 these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 71 tools
 (28 in D122, plus one drawer for each level added since D124)
@@ -1860,7 +1860,9 @@ DRAWERS: tuple[Drawer, ...] = (
         "micro_hydro: Q, H, efficiency: power of a stream. biogas: feed [[name, kg a day, volatile share, m3 "
         "of methane for each kg], ...]: gas, electricity, digester. heat_to_power: type thermoelectric, "
         "stirling, orc or steam, heat, hot, cold: power from a stove or waste heat. year_balance: sources "
-        "{name: 12 kWh}, consumption, electricity_price: months without enough energy.",
+        "{name: 12 kWh}, consumption, electricity_price: months without enough energy. pv_simulation: "
+        "latitude, longitude, power, tilt_deg, azimuth_deg, consumption (kWh a year), profile (24 hours), battery (kWh): "
+        "photovoltaic production of any place on the Earth, month by month, best tilt, share of the consumption, panels needed.",
         (
             "fuel_generator",
             "energy_loop",
@@ -1871,6 +1873,7 @@ DRAWERS: tuple[Drawer, ...] = (
             "biogas",
             "heat_to_power",
             "year_balance",
+            "pv_simulation",
         ),
         fields=("params",),
     ),

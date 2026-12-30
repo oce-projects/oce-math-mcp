@@ -31,6 +31,11 @@ The table of the O-ring compounds (fluid and temperature, in eng_seals_flanges.p
 standard: the maker of the seal must confirm the choice. The text and the drawings of the standards are not included.
 The standards and the catalogue of the maker rule.
 
+solar_climate.bin.xz contains monthly means of solar irradiance, diffuse irradiance and air temperature from the NASA Prediction
+Of Worldwide Energy Resources (POWER) project, NASA Langley Research Center, funded through the NASA Applied Sciences Program,
+https://power.larc.nasa.gov/ , licence CC BY 4.0. Changes: rounded to whole numbers, temperature moved to a grid of one degree,
+packed. NASA does not endorse this project.
+
 src/oce_math_mcp/tools/if97_data.py contains the coefficients of the IAPWS Industrial
 Formulation 1997 for the Thermodynamic Properties of Water and Steam (IAPWS-IF97), extracted
 from the IAPWS release R7-97(2012), "Revised Release on the IAPWS Industrial Formulation 1997

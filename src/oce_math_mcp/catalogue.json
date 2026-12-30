@@ -7827,6 +7827,24 @@
    "electricity_price": 0.4
   }
  },
+ "pv_simulation": {
+  "tool": "eng_calc",
+  "subject": "home_energy",
+  "title": "energy for a house and hydrogen: costs, cogeneration, water, biogas; cell, tank, engine, fuel cell, microturbine",
+  "what": "photovoltaic simulator: solar panels production from latitude and longitude, coordinates, month by month, battery, self-sufficiency, how many panels",
+  "about": "latitude, longitude, power, tilt_deg, azimuth_deg, consumption (kWh a year), profile (24 hours), battery (kWh): photovoltaic production of any place on the Earth, month by month, best tilt, share of the consumption, panels needed",
+  "keys": "albedo, azimuth_deg, battery, battery_efficiency, buy_price, consumption, horizontal, latitude, longitude, losses, noct, power, profile, sell_price, temperature_coefficient, tilt_deg",
+  "example": {
+   "latitude": 45.5,
+   "longitude": 9.5,
+   "power": [
+    6,
+    "kW"
+   ],
+   "consumption": 4000,
+   "battery": 10
+  }
+ },
  "two_stroke_ports": {
   "tool": "eng_calc",
   "subject": "engine_design",

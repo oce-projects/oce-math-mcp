@@ -2,6 +2,13 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.42.0 - 2026-12-30
+
+- **`pv_simulation` (D176): photovoltaic production of any place on the Earth from latitude and longitude**, without network: light
+  and temperature of NASA POWER on a grid of one degree (578 KB in the package). Best tilt, production month by month, and with a
+  consumption: 365 clear and cloudy days, battery, share from the panels, power needed for the year and for the worst month.
+- The guided project `home_energy_plan` starts from the coordinates of the house.
+
 ## 0.41.0 - 2026-12-30
 
 - **Automatic mode, `OCE_MATH_TOOLSET=auto` (D175):** three tools instead of 71. `find_calculation` searches all the operations in

@@ -460,6 +460,7 @@
  "psychrometrics": "moist air: relative humidity, dew point, condensation, dehumidification",
  "pump_suction": "suction of a pump, cavitation, NPSH, inlet pressure",
  "pump_system": "pump: power, head, NPSH, similarity laws, hydraulic cylinder force",
+ "pv_simulation": "photovoltaic simulator: solar panels production from latitude and longitude, coordinates, month by month, battery, self-sufficiency, how many panels",
  "pv_string": "photovoltaic modules in series and strings, panels for each inverter, voltage limits",
  "python_sandbox": "run a short program in Python for a calculation that no operation covers",
  "quad": "numerical integral",

@@ -2722,23 +2722,31 @@ Energy plan of a house. Which source costs less for a house: solar, battery, cog
 
 Inputs:
 
-- `month_use`: consumption of the house in a month, kWh (example: `350`)
-- `solar`: energy of the panels month by month, kWh, 12 values from January (PVGIS gives them for the place) (example: `[260, 350, 560, 640, 730, 760, 830, 740, 580, 400, 260, 220]`)
+- `latitude`: latitude of the house, degrees, north positive (example: `45.5`)
+- `longitude`: longitude, degrees, east positive (example: `9.5`)
+- `panels`: power of the panels, W (example: `6000`)
+- `tilt`: tilt of the roof, degrees (example: `25`)
+- `azimuth`: direction of the roof: 0 south, 90 west, -90 east (example: `0`)
+- `use`: consumption in a year, kWh (example: `4000`)
+- `battery`: battery, kWh, 0 without (example: `10`)
 - `buy`: price paid for a kWh of electricity (example: `0.35`)
 - `sell`: price received for a kWh sold (example: `0.08`)
 - `gas`: price of a kWh of gas (example: `0.12`)
 - `cost_pv`: price of the panels, installed (example: `9000`)
 - `cost_bat`: price of panels and battery, installed (example: `15000`)
-- `used`: share of the solar energy used in the house without battery (example: `0.35`)
-- `used_bat`: share used with the battery (example: `0.65`)
 - `incentive`: share of the price given back by the state (example: `0`)
 
 Steps:
 
-1. `year`, with `year_balance`: months in which the sun is not enough
-2. `compare`, with `energy_cost`: cost of a kWh and years to pay back
-3. `winter`, with `cogeneration`: a small cogenerator in the hours in which heat is needed. Fixed: `power = 1000, electric_efficiency = 0.25, heat_efficiency = 0.65, hours = 1500, cost = 12000, maintenance = 300`
-4. `stream`, with `micro_hydro`: what a stream would give, if there is one. Fixed: `Q = [5, "L/s"], H = 20`
-5. `stove`, with `heat_to_power`: electricity from a stove in a winter. Fixed: `type = "thermoelectric", heat = 8000, hot = [250, "C"], cold = 50, hours = 1500`
+1. `bare`, with `pv_simulation`: production from the coordinates, without battery. Fixed: `battery = 0`
+2. `sun`, with `pv_simulation`: the same with the battery
+3. `used`, with `math_eval`: share used in the house without battery. Formula: `(e-g)/e`, e = `bare.yearly_energy`, g = `bare.to_grid`
+4. `used_bat`, with `math_eval`: share used with the battery. Formula: `(e-g)/e`, e = `sun.yearly_energy`, g = `sun.to_grid`
+5. `month`, with `math_eval`: consumption of a month. Formula: `u/12`, u = `use`
+6. `year`, with `year_balance`: months in which the sun is not enough
+7. `compare`, with `energy_cost`: cost of a kWh and years to pay back
+8. `winter`, with `cogeneration`: a small cogenerator in the hours in which heat is needed. Fixed: `power = 1000, electric_efficiency = 0.25, heat_efficiency = 0.65, hours = 1500, cost = 12000, maintenance = 300`
+9. `stream`, with `micro_hydro`: what a stream would give, if there is one. Fixed: `Q = [5, "L/s"], H = 20`
+10. `stove`, with `heat_to_power`: electricity from a stove in a winter. Fixed: `type = "thermoelectric", heat = 8000, hot = [250, "C"], cold = 50, hours = 1500`
 
 Not computed: real prices: three written offers; taxes and incentives of the year: ask an accountant; shadows, roof and grid connection; wind: measure it for a year first.

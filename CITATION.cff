@@ -9,7 +9,7 @@ abstract: >-
   chemistry operations, the mathematics of AI models (inference, hardware, quantization, architecture, tokenizers, sampling, training, retrieval, neural networks), measurement uncertainty and tolerances, 105 guided projects that chain the calculations, behind an AST sandbox.
 authors:
   - name: "oce-projects"
-version: "0.41.0"
+version: "0.42.0"
 date-released: "2026-12-30"
 license: Apache-2.0
 repository-code: "https://github.com/oce-projects/oce-math-mcp"
