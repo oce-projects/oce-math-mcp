@@ -3,7 +3,7 @@
 The 10 computation tools of the contract (`tools.json`) stay as they are. The 4 largest ones
 (`eng_calc` 530 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
 drawers by subject: a drawer holds some operations of its parent tool and only the fields that
-these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 72 tools
+these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 78 tools
 (28 in D122, plus one drawer for each level added since D124)
 instead of 10, but no tool has more than 12 operations: the
 rule comes from an earlier assistant of the maintainer, where 167 flat tools made the local model
@@ -375,7 +375,7 @@ DRAWERS: tuple[Drawer, ...] = (
         "toolpath_offset: points (closed polygon), offset, side outside or inside. "
         "thread_geometry: size (M1 to M64) or d and P; tool_diameter, kind internal or external, "
         "feed_edge. five_axis: vector (tool axis), kinematics AC or BC, previous [tilt, C]. Cutting "
-        "data (speeds, feeds, power) are in eng_machine_design.cnc_machining.",
+        "data (speeds, feeds, power) are in machine_tools.cnc_machining.",
         (
             "tool_life",
             "surface_finish",
@@ -430,21 +430,16 @@ DRAWERS: tuple[Drawer, ...] = (
     Drawer(
         "eng_machine_design",
         "eng_calc",
-        "Machine elements: shafts in torsion and bending, bolted joints, fillet welds, helical "
-        "compression springs, spur gears, planetary gear trains (Willis relation, planet speed, "
-        "differential), rolling bearings (L10 life), journal bearings (Sommerfeld number, "
-        "Petroff friction torque and power loss), belt drives, CNC cutting.",
+        "Machine elements. bolt_joint: size, grade, mu_thread, mu_head or K, P, Fv, Ft: preload, torque, tension,"
+        " shear, slip. weld_fillet: a or z, L, F, steel, fu: stress of a fillet weld. spring_helical: d, D, Na, "
+        "G, F, L0, ends: rate, stress, solid length. key_joint: kind key (d, T, b, h, l) or spline (teeth, "
+        "contact_height): pressure, shear, length needed. Shafts and bearings are in bearings_drives; gears, "
+        "belts and chains in gears_belts; cutting in machine_tools.",
         (
-            "shaft_torsion_bending",
             "bolt_joint",
             "weld_fillet",
             "spring_helical",
-            "gear_spur",
-            "planetary_gear",
-            "bearing_life",
-            "journal_bearing",
-            "belt_drive",
-            "cnc_machining",
+            "key_joint",
         ),
         fields=("params",),
     ),
@@ -859,23 +854,20 @@ DRAWERS: tuple[Drawer, ...] = (
     Drawer(
         "printer_motion",
         "eng_calc",
-        "Motion of 3D printers and CNC firmware, formulas of Marlin 2.1 (D134). Put the inputs in "
-        "params; mm, mm/s and mm/s^2 as in the firmware. steps_per_mm: drive belt (belt_pitch, "
-        "pulley_teeth), leadscrew (lead), extruder (drive_diameter, gear_ratio), calibrate "
-        "(current_steps, requested, measured); motor_steps 200, microsteps 16. trapezoid_move: "
-        "distance, feedrate, acceleration, v_start, v_end. junction_speed: angle_deg or "
-        "direction_in and direction_out, acceleration, junction_deviation or jerk. input_shaper: "
-        "shaper zv, zvd, mzv, ei; frequency (ringing), damping, test_frequency. linear_advance: "
-        "k, print_speed, line_width, layer_height, filament_diameter, acceleration, "
-        "e_steps_per_mm, e_jerk. delta_kinematics: radius, diagonal_rod, position or carriages. "
-        "corexy: x, y or a, b; feed_x, feed_y, steps_per_mm. extrusion_flow: print_speed, "
-        "line_width, layer_height, filament_diameter, max_flow, steps_per_mm, e_steps_per_mm, "
-        "max_step_rate, length. For the design of a small milling machine or printer (D178, SI units or [value, unit]): "
-        "milling_force: material, tool_d, teeth, n, feed, depth, width: force, power. gantry_stiffness: force, span, E, I, J, "
-        "offset of the tool, ends: deflection of the beam. rail_load: force_x, force_y, force_z, point, rail_spacing, "
-        "carriage_spacing, C, C0: load of four carriages, life. axis_drive: type screw or belt, mass, force, speed, "
-        "acceleration, "
-        "lead or pulley_d, holding_torque, motor_current, inductance, supply_voltage: torque of the stepper, lost steps.",
+        "Motion of 3D printers and CNC firmware, formulas of Marlin 2.1 (D134). Put the inputs in params; mm, "
+        "mm/s and mm/s^2 as in the firmware. steps_per_mm: drive belt (belt_pitch, pulley_teeth), leadscrew "
+        "(lead), extruder (drive_diameter, gear_ratio), calibrate (current_steps, requested, measured); "
+        "motor_steps 200, microsteps 16. trapezoid_move: distance, feedrate, acceleration, v_start, v_end. "
+        "junction_speed: angle_deg or direction_in and direction_out, acceleration, junction_deviation or jerk. "
+        "input_shaper: shaper zv, zvd, mzv, ei; frequency (ringing), damping, test_frequency. linear_advance: k, "
+        "print_speed, line_width, layer_height, filament_diameter, acceleration, e_steps_per_mm, e_jerk. "
+        "delta_kinematics: radius, diagonal_rod, position or carriages. corexy: x, y or a, b; feed_x, feed_y, "
+        "steps_per_mm. extrusion_flow: print_speed, line_width, layer_height, filament_diameter, max_flow, "
+        "steps_per_mm, e_steps_per_mm, max_step_rate, length. SI units or [value, unit] from here. axis_drive: "
+        "type screw or belt, mass, force, speed, acceleration, lead or pulley_d, holding_torque, motor_current, "
+        "inductance, supply_voltage: torque of the stepper, lost steps. hotend_power: material, flow or "
+        "print_speed with line_width and layer_height, melt_length: heater and largest flow. heated_bed: width, "
+        "length, T_bed, mass, power or time, voltage.",
         (
             "steps_per_mm",
             "trapezoid_move",
@@ -885,10 +877,9 @@ DRAWERS: tuple[Drawer, ...] = (
             "delta_kinematics",
             "corexy",
             "extrusion_flow",
-            "milling_force",
-            "gantry_stiffness",
-            "rail_load",
             "axis_drive",
+            "hotend_power",
+            "heated_bed",
         ),
         fields=("params",),
     ),
@@ -924,39 +915,45 @@ DRAWERS: tuple[Drawer, ...] = (
     Drawer(
         "electrical_installations",
         "eng_calc",
-        "Low-voltage electrical installations, IEC 60364 and IEC 60909 (D135). Put the inputs in "
-        'params, SI or [value, "unit"]; sections in mm^2. voltage_drop: system three_phase or '
-        "single_phase, voltage, current, length, section, material, cos_phi, limit_percent "
-        "(smallest section). short_circuit: voltage, network_power, transformer_power, "
-        "transformer_uk (%), transformer_losses, length, section, pe_section, fault_time, "
-        "insulation. power_factor_correction: power, cos_phi, target_cos_phi, voltage, frequency, "
-        "connection delta, star or single_phase, short_circuit_power. overload_protection: "
-        "design_current, rated_current, tabulated_iz (from the ampacity table, not included), "
-        "ambient, insulation, grouping_factor. earth_electrode: electrode rod, hemisphere or "
-        "plate, resistivity (ohm m), length, diameter, count, spacing, rcd_current. "
+        "Cables and protection of low-voltage installations, IEC 60364 and IEC 60909 (D135). Put the inputs in "
+        'params, SI or [value, "unit"]; sections in mm^2. voltage_drop: system three_phase or single_phase, '
+        "voltage, current, length, section, material, cos_phi, limit_percent (smallest section). short_circuit: "
+        "voltage, network_power, transformer_power, transformer_uk (%), transformer_losses, length, section, "
+        "pe_section, fault_time, insulation. overload_protection: design_current, rated_current, tabulated_iz "
+        "(from the ampacity table, not included), ambient, insulation, grouping_factor. earth_electrode: "
+        "electrode rod, hemisphere or plate, resistivity (ohm m), length, diameter, count, spacing, rcd_current. "
         "disconnection_tn: voltage, rated_current, curve B, C or D, length, section, pe_section, "
-        "source_impedance. cable_losses: current, length, section, temperature, hours, price. "
-        "lighting_lumen: illuminance, room_length, room_width, mounting_height, "
-        "lumens_per_luminaire, utilisation_factor, maintenance_factor."
-        " pv_string: Voc, Vmp, Isc, beta_voc, tolerance (of the data sheet, 0.03), T_min, T_max, V_max, "
-        "V_mppt_min, V_mppt_max, V_start, I_max, mppt_count, mppt_power, module_power: modules in series and in "
-        "parallel. motor_starting: power, voltage, current_ratio, method direct, "
-        "star_delta, autotransformer or soft_starter, source_impedance, inertia. lightning_risk: length, "
-        "width, height, ground_flash_density, location_factor, tolerable_frequency. demand_current: loads "
-        "[{name, power, number, cos_phi, use, efficiency}], voltage, phases, diversity: current and breaker.",
+        "source_impedance. cable_losses: current, length, section, temperature, hours, price.",
         (
             "voltage_drop",
             "short_circuit",
-            "power_factor_correction",
             "overload_protection",
             "earth_electrode",
             "disconnection_tn",
             "cable_losses",
-            "lighting_lumen",
-            "pv_string",
-            "motor_starting",
-            "lightning_risk",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "electrical_loads",
+        "eng_calc",
+        "Loads, light and generation of an electrical installation (D135, D182). Put the inputs in params, SI or "
+        '[value, "unit"]. demand_current: loads [{name, power, number, cos_phi, use, efficiency}], voltage, '
+        "phases, diversity: current and breaker. power_factor_correction: power, cos_phi, target_cos_phi, "
+        "voltage, frequency, connection delta, star or single_phase, short_circuit_power. motor_starting: power, "
+        "voltage, current_ratio, method direct, star_delta, autotransformer or soft_starter, source_impedance, "
+        "inertia. lighting_lumen: illuminance, room_length, room_width, mounting_height, lumens_per_luminaire, "
+        "utilisation_factor, maintenance_factor. lightning_risk: length, width, height, ground_flash_density, "
+        "location_factor, tolerable_frequency. pv_string: Voc, Vmp, Isc, beta_voc, tolerance (of the data sheet, "
+        "0.03), T_min, T_max, V_max, V_mppt_min, V_mppt_max, V_start, I_max, mppt_count, mppt_power, "
+        "module_power: modules in series and in parallel.",
+        (
             "demand_current",
+            "power_factor_correction",
+            "motor_starting",
+            "lighting_lumen",
+            "lightning_risk",
+            "pv_string",
         ),
         fields=("params",),
     ),
@@ -1450,67 +1447,92 @@ DRAWERS: tuple[Drawer, ...] = (
     Drawer(
         "bearings_drives",
         "eng_calc",
-        "Bearings, bushings, shafts and drives (D156). shaft_reactions: support_a, support_b, forces [{x, y, "
-        "z, moment_y, moment_z}]: load on each bearing and largest bending moment. critical_speed: d, L, "
-        "masses [[kg, position]], n: whirling speed of a shaft on two bearings. bushing_wear: F, d, L, n or "
-        "swing_deg with cycles_per_second; wear_rate in mm3/(N m), wear_allowed: life in hours; p_limit, "
-        "v_limit, pv_limit (MPa m/s). bearing_spectrum: segments [[load, speed, share of the time], ...], "
-        "type ball or roller, C, C0, life_required: equivalent load, life, static safety. linear_motion: kind"
-        " screw (F, lead, C, n, root_diameter, free_length, support) or guide (C, F, type, speed): life in "
-        "km, torque, buckling, critical speed. chain_drive: pitch, z1, z2, n1, P, center, breaking_load: "
-        "links, speed, pull, safety. worm_gear: m, z1, z2, d1, mu, T1 or P with n1: ratio, efficiency, self-"
-        "locking, forces, heat. bevel_gear: m, z1, z2, shaft_angle_deg, b, T1: cone angles and forces. "
-        "gear_contact: m, z1, z2, b, T1, sigma_allow: contact stress of the teeth (pitting). key_joint: kind "
-        "key (d, T, b, h, l) or spline (teeth, contact_height): pressure, shear, length needed. brake_clutch:"
-        " kind disc (r_o, r_i, faces, theory), band (wrap_deg, r) or block (r); mu, F or torque_needed; "
-        "inertia and omega: stop time and heat. rope_drum: load, parts (falls of rope), rope_diameter, "
-        "drum_diameter, breaking_load, speed, rope_length with drum_length.",
+        "Bearings, bushings, shafts and guides (D156, D182). shaft_reactions: support_a, support_b, forces [{x, "
+        "y, z, moment_y, moment_z}]: load on each bearing and largest bending moment. shaft_torsion_bending: T or"
+        " P with n, M, d (d_i) or sigma_allow, criterion: stress of a shaft or its diameter. critical_speed: d, "
+        "L, masses [[kg, position]], n: whirling speed of a shaft on two bearings. bearing_life: C, P or Fr with "
+        "Fa, type ball or roller, n, L10h_req: life of a rolling bearing. bearing_spectrum: segments [[load, "
+        "speed, share of the time], ...], type ball or roller, C, C0, life_required: equivalent load, life, "
+        "static safety. journal_bearing: mu, r, c, l, W, N or rpm: Sommerfeld number, friction torque, loss. "
+        "bushing_wear: F, d, L, n or swing_deg with cycles_per_second; wear_rate in mm3/(N m), wear_allowed: life"
+        " in hours; p_limit, v_limit, pv_limit (MPa m/s). linear_motion: kind screw (F, lead, C, n, "
+        "root_diameter, free_length, support) or guide (C, F, type, speed): life in km, torque, buckling, "
+        "critical speed.",
         (
             "shaft_reactions",
+            "shaft_torsion_bending",
             "critical_speed",
-            "bushing_wear",
+            "bearing_life",
             "bearing_spectrum",
+            "journal_bearing",
+            "bushing_wear",
             "linear_motion",
-            "chain_drive",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "gears_belts",
+        "eng_calc",
+        "Gears, belts, chains, ropes and brakes (D182). gear_spur: m, z1, z2, b, T1 or P with n1, alpha_deg, "
+        "beta_deg, Y: size, forces, bending stress of the teeth. gear_contact: m, z1, z2, b, T1, sigma_allow: "
+        "contact stress of the teeth (pitting). planetary_gear: N_s, N_r, two of omega_s, omega_r, omega_c: "
+        "speeds of the train; differential. worm_gear: m, z1, z2, d1, mu, T1 or P with n1: ratio, efficiency, "
+        "self-locking, forces, heat. bevel_gear: m, z1, z2, shaft_angle_deg, b, T1: cone angles and forces. "
+        "belt_drive: D, d, C, n, P, mu, groove_deg, m_l: length, wrap, tensions of flat and V belts. chain_drive:"
+        " pitch, z1, z2, n1, P, center, breaking_load: links, speed, pull, safety. rope_drum: load, parts (falls "
+        "of rope), rope_diameter, drum_diameter, breaking_load, speed, rope_length with drum_length. "
+        "brake_clutch: kind disc (r_o, r_i, faces, theory), band (wrap_deg, r) or block (r); mu, F or "
+        "torque_needed; inertia and omega: stop time and heat.",
+        (
+            "gear_spur",
+            "gear_contact",
+            "planetary_gear",
             "worm_gear",
             "bevel_gear",
-            "gear_contact",
-            "key_joint",
-            "brake_clutch",
+            "belt_drive",
+            "chain_drive",
             "rope_drum",
+            "brake_clutch",
         ),
         fields=("params",),
     ),
     Drawer(
         "constructions",
         "eng_calc",
-        "Constructions (D157), a calculation aid and not a code check. column_resistance: A, I, L, end or K, "
-        "fy, curve a0, a, b, c or d, gamma_M1, N: resistance of a real column or scaffold post. "
+        "Constructions above the ground (D157), a calculation aid and not a code check. column_resistance: A, I, "
+        "L, end or K, fy, curve a0, a, b, c or d, gamma_M1, N: resistance of a real column or scaffold post. "
         "snow_wind_load: mode snow (q_ground, roof_deg) or wind (v_ref, terrain I to V, z, cp, area). "
-        "footing_pressure: B, L, N, M_B, M_L: pressure under a footing, lift, effective area. "
-        "bearing_capacity: B, L, depth, gamma (N/m3), phi_deg with c or c_u, H and N, gamma_R: limit pressure"
-        " of the soil (EN 1997-1 annex D). soil_settlement: q, B with E_s, or L with layers [[thickness, "
-        "oedometric modulus], ...]. earth_pressure: H, gamma (N/m3), phi_deg, delta_deg, backfill_deg, "
-        "wall_deg, c, q, water_depth with gamma_sat, state active, at_rest or passive. retaining_wall: "
-        "weights [[N/m, distance from the toe], ...], thrust, thrust_arm, B, mu: overturning, sliding, "
-        "pressure. concrete_section: b, h, d, f_ck, f_yk, A_s, A_s2, M, V: bending resistance, steel needed, "
-        "shear without stirrups. timber_beam: b, h, L, q or F, f_mk, f_vk, k_mod, E, q_service, k_def: "
-        "bending, shear, deflection. stairs_ramp: height with rise and going (stairs) or run, max_slope "
-        "(ramp). facade_anchors: wind_pressure, anchor_capacity, spacing_x and spacing_y, area: anchors of a "
-        "scaffold or a facade. slope_stability: slope_deg, phi_deg, c, gamma, z, water_ratio: long uniform "
-        "slope.",
+        "concrete_section: b, h, d, f_ck, f_yk, A_s, A_s2, M, V: bending resistance, steel needed, shear without "
+        "stirrups. timber_beam: b, h, L, q or F, f_mk, f_vk, k_mod, E, q_service, k_def: bending, shear, "
+        "deflection. stairs_ramp: height with rise and going (stairs) or run, max_slope (ramp). facade_anchors: "
+        "wind_pressure, anchor_capacity, spacing_x and spacing_y, area: anchors of a scaffold or a facade.",
         (
             "column_resistance",
             "snow_wind_load",
+            "concrete_section",
+            "timber_beam",
+            "stairs_ramp",
+            "facade_anchors",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "soil_foundations",
+        "eng_calc",
+        "Soil, foundations and retaining walls (D157, D182), a calculation aid and not a code check. "
+        "footing_pressure: B, L, N, M_B, M_L: pressure under a footing, lift, effective area. bearing_capacity: "
+        "B, L, depth, gamma (N/m3), phi_deg with c or c_u, H and N, gamma_R: limit pressure of the soil (EN "
+        "1997-1 annex D). soil_settlement: q, B with E_s, or L with layers [[thickness, oedometric modulus], "
+        "...]. earth_pressure: H, gamma (N/m3), phi_deg, delta_deg, backfill_deg, wall_deg, c, q, water_depth "
+        "with gamma_sat, state active, at_rest or passive. retaining_wall: weights [[N/m, distance from the toe],"
+        " ...], thrust, thrust_arm, B, mu: overturning, sliding, pressure. slope_stability: slope_deg, phi_deg, "
+        "c, gamma, z, water_ratio: long uniform slope.",
+        (
             "footing_pressure",
             "bearing_capacity",
             "soil_settlement",
             "earth_pressure",
             "retaining_wall",
-            "concrete_section",
-            "timber_beam",
-            "stairs_ramp",
-            "facade_anchors",
             "slope_stability",
         ),
         fields=("params",),
@@ -1630,21 +1652,16 @@ DRAWERS: tuple[Drawer, ...] = (
     Drawer(
         "forming_molding",
         "eng_calc",
-        "Sheet metal, moulding, casting, welding and heat treatment (D162). sheet_bend: t, angle_deg (how "
-        "much the sheet turns), r, K, flanges [outer lengths], Rm with length (force), Re (springback): flat "
-        "length, force, overbend. sheet_blanking: perimeter or shapes [[perimeter, number], ...], t, Rm: "
-        "force, clearance. deep_drawing: d, h, t, first_ratio, next_ratio, Rm: blank, number of draws, force."
-        " injection_molding: projected_area, cavities, cavity_pressure; wall, melt_temperature, "
-        "mold_temperature, eject_temperature, diffusivity; shrinkage with part_size: clamp, cooling, cycle, "
-        "cavity size. casting: volume, surface, chvorinov (s/m2), shrinkage, head and gate_time: modulus, "
-        "riser, solidification, gates. welding_heat: U, I, speed, efficiency, composition {C, Mn, Cr, Mo, V, "
-        "Ni, Cu} in %, thickness, preheat, HD (hydrogen of the filler): heat input, carbon equivalent, t8/5, preheat needed. "
-        "hardness_convert: one of HV, HB, HRC, Rm; or carbon (%): other scales, strength, hardness after "
-        "quenching. tool_deflection: d, overhang, F or kc with mc, ap, fz, holder_stiffness, tolerance: how much a "
-        "cutter bends. milled_part: tool_d or corner_radius, pocket_depth, force, wall_t, wall_h: corner radii, bending of end "
-        "mill and wall. laser_spot: power, wavelength, beam_d with focal_length or spot_d, speed, absorption: spot, depth, "
-        "danger to the eye. Heat of a 3D printer: hotend_power: material, flow or print_speed with line_width and layer_height, "
-        "melt_length: heater and largest flow. heated_bed: width, length, T_bed, mass, power or time, voltage.",
+        "Sheet metal, moulding, casting, welding and heat treatment (D162). sheet_bend: t, angle_deg (how much "
+        "the sheet turns), r, K, flanges [outer lengths], Rm with length (force), Re (springback): flat length, "
+        "force, overbend. sheet_blanking: perimeter or shapes [[perimeter, number], ...], t, Rm: force, "
+        "clearance. deep_drawing: d, h, t, first_ratio, next_ratio, Rm: blank, number of draws, force. "
+        "injection_molding: projected_area, cavities, cavity_pressure; wall, melt_temperature, mold_temperature, "
+        "eject_temperature, diffusivity; shrinkage with part_size: clamp, cooling, cycle, cavity size. casting: "
+        "volume, surface, chvorinov (s/m2), shrinkage, head and gate_time: modulus, riser, solidification, gates."
+        " welding_heat: U, I, speed, efficiency, composition {C, Mn, Cr, Mo, V, Ni, Cu} in %, thickness, preheat,"
+        " HD (hydrogen of the filler): heat input, carbon equivalent, t8/5, preheat needed. hardness_convert: one"
+        " of HV, HB, HRC, Rm; or carbon (%): other scales, strength, hardness after quenching.",
         (
             "sheet_bend",
             "sheet_blanking",
@@ -1653,11 +1670,28 @@ DRAWERS: tuple[Drawer, ...] = (
             "casting",
             "welding_heat",
             "hardness_convert",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "machine_tools",
+        "eng_calc",
+        'Milling machines, cutting tools and lasers (D182), SI units or [value, "unit"]. cnc_machining: D, Vc or '
+        "n, fz, z, ap, ae, kc, f: speed, feed and power of milling, turning and drilling. milling_force: "
+        "material, tool_d, teeth, n, feed, depth, width: force, power. tool_deflection: d, overhang, F or kc with"
+        " mc, ap, fz, holder_stiffness, tolerance: how much a cutter bends. milled_part: tool_d or corner_radius,"
+        " pocket_depth, force, wall_t, wall_h: corner radii, bending of end mill and wall. gantry_stiffness: "
+        "force, span, E, I, J, offset of the tool, ends: deflection of the beam. rail_load: force_x, force_y, "
+        "force_z, point, rail_spacing, carriage_spacing, C, C0: load of four carriages, life. laser_spot: power, "
+        "wavelength, beam_d with focal_length or spot_d, speed, absorption: spot, depth, danger to the eye.",
+        (
+            "cnc_machining",
+            "milling_force",
             "tool_deflection",
             "milled_part",
+            "gantry_stiffness",
+            "rail_load",
             "laser_spot",
-            "hotend_power",
-            "heated_bed",
         ),
         fields=("params",),
     ),
@@ -1692,36 +1726,43 @@ DRAWERS: tuple[Drawer, ...] = (
     Drawer(
         "building_services",
         "eng_calc",
-        "Building services, water and energy balances (D164). Temperatures in C. heat_emitter: power, supply,"
-        " return, room, rated_dT, element_power, floor_area: radiators or heated floor. heat_pump: source, "
-        "sink, carnot_share or cop, heat; bins [[outside, kWh, water], ...]; electricity_price, fuel_price: "
-        "COP, seasonal, cost. air_duct: Q or heat with dT, D or friction (Pa/m) or speed, a and b, L, K: "
-        "size, speed, pressure, fan. cooling_load: surfaces [[A, U], ...], windows [[A, g, W/m2], ...], "
-        "people, equipment, air_flow, outside, inside: summer heat to remove. expansion_vessel: water_volume,"
-        " fill_temperature, max_temperature, static_height, safety_valve (gauge). chimney_draft: height, "
-        "gas_temperature, ambient, diameter with mass_flow, needed. simultaneous_demand: flows [[tap flow, "
-        "number], ...] with a, b, c; or powers [[W, number, share], ...]. solar_tilted: latitude, "
-        "day_of_year, tilt_deg, azimuth_deg (0 = towards the equator, west positive), global_horizontal "
-        "(Wh/m2 a day), obstacle_height, panel_length: sun on a panel, shadows, rows. energy_balance: "
-        "production and consumption (kWh in every hour), battery (kWh), power_limit, efficiency, buy_price, "
-        "sell_price: self-sufficiency, grid, saving. rain_runoff: surfaces [[m2, coefficient], ...], "
-        "intensity (mm/h) or idf_a, idf_n, duration; pipe_slope; yearly_rain (mm): flow, pipe, water to "
-        "collect. tank_balance: inflow and outflow in every step, capacity, start: size of a tank, overflow, "
-        "shortage. solar_collector: area, irradiance, eta0, a1, a2, fluid, ambient, energy_day, tank_volume: "
-        "efficiency and heat.",
+        "Heating, cooling and air of a building (D164). Temperatures in C. heat_emitter: power, supply, return, "
+        "room, rated_dT, element_power, floor_area: radiators or heated floor. heat_pump: source, sink, "
+        "carnot_share or cop, heat; bins [[outside, kWh, water], ...]; electricity_price, fuel_price: COP, "
+        "seasonal, cost. expansion_vessel: water_volume, fill_temperature, max_temperature, static_height, "
+        "safety_valve (gauge). chimney_draft: height, gas_temperature, ambient, diameter with mass_flow, needed. "
+        "air_duct: Q or heat with dT, D or friction (Pa/m) or speed, a and b, L, K: size, speed, pressure, fan. "
+        "cooling_load: surfaces [[A, U], ...], windows [[A, g, W/m2], ...], people, equipment, air_flow, outside,"
+        " inside: summer heat to remove.",
         (
             "heat_emitter",
             "heat_pump",
-            "air_duct",
-            "cooling_load",
             "expansion_vessel",
             "chimney_draft",
+            "air_duct",
+            "cooling_load",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "water_sun",
+        "eng_calc",
+        "Water, sun and hourly balances of a building (D164, D182). Temperatures in C. simultaneous_demand: flows"
+        " [[tap flow, number], ...] with a, b, c; or powers [[W, number, share], ...]. rain_runoff: surfaces "
+        "[[m2, coefficient], ...], intensity (mm/h) or idf_a, idf_n, duration; pipe_slope; yearly_rain (mm): "
+        "flow, pipe, water to collect. tank_balance: inflow and outflow in every step, capacity, start: size of a"
+        " tank, overflow, shortage. solar_tilted: latitude, day_of_year, tilt_deg, azimuth_deg (0 = towards the "
+        "equator, west positive), global_horizontal (Wh/m2 a day), obstacle_height, panel_length: sun on a panel,"
+        " shadows, rows. solar_collector: area, irradiance, eta0, a1, a2, fluid, ambient, energy_day, "
+        "tank_volume: efficiency and heat. energy_balance: production and consumption (kWh in every hour), "
+        "battery (kWh), power_limit, efficiency, buy_price, sell_price: self-sufficiency, grid, saving.",
+        (
             "simultaneous_demand",
-            "solar_tilted",
-            "energy_balance",
             "rain_runoff",
             "tank_balance",
+            "solar_tilted",
             "solar_collector",
+            "energy_balance",
         ),
         fields=("params",),
     ),

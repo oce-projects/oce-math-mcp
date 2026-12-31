@@ -2,6 +2,12 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.46.0 - unreleased
+
+- **Five full drawers are split inside their level** (D182): 78 tools instead of 73, still 55 levels and at most 12 operations each. New:
+  `gears_belts`, `soil_foundations`, `electrical_loads`, `machine_tools`, `water_sun`. Operations keep their names; shafts, bearings, gears
+  and belts moved from level 10 to level 42, cutting to level 48.
+
 ## 0.45.1 - 2026-12-31
 
 Corrections only (D181). Some answers were wrong or silent on the unsafe side: update if you use one of these operations.

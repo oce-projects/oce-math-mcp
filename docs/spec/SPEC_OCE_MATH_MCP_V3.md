@@ -126,7 +126,7 @@ A model sees **drawers**, not the 10 tools. The 4 largest tools are split by sub
 
 | Tool | Operations | Drawers |
 |---|---:|---:|
-| `eng_calc` | 557 | 54 |
+| `eng_calc` | 557 | 59 |
 | `math_solve` | 39 | 5 |
 | `number_theory` | 26 | 3 |
 | `geom3d_calc` | 36 | 5 |
@@ -140,8 +140,8 @@ than 12 operations; the split tools give drawers of 5 to 12.
 - `OCE_MATH_TOOLSET=auto` (D175) lists `find_calculation` (`query`, or `subject`; `count`), `calculate` (`operation`, `params`) and
   `math_eval`. `calculate` runs every operation of every tool; for the tools without `params` the fields go inside `params`.
   The query is in English. Their names can be called in every mode.
-- `OCE_MATH_TOOLSET=drawers` (default) lists the 73 drawers: 28 in D122, the others added one subject at a
-  time (D124, D125, D127-D138, D143-D153);
+- `OCE_MATH_TOOLSET=drawers` (default) lists the 78 drawers: 28 in D122, the others added one subject at a
+  time (D124, D125, D127-D138, D143-D153) or split when full (D182);
   `classic` lists the 10 tools.
 - Every name of both sets can always be called; the response carries the name that was called.
 - An operation asked of the wrong drawer is refused with the name of the drawer that has it:
@@ -172,10 +172,10 @@ than 12 operations; the split tools give drawers of 5 to 12.
 | `geom3d_sketch` | `geom3d_calc` | `pcd_holes`, `polygon_2d`, `circle_3pts`, `arc_fillet`, `triangle_solve`, `curve_points`, `feature_points`, `pattern` | 1342 |
 | `robotics` | `geom3d_calc` | `robot_fk`, `robot_jacobian`, `robot_ik`, `robot_dynamics`, `trajectory`, `mobile_robot` | 1295 |
 | `control_signals` | `eng_calc` | `tf_analysis`, `frequency_response`, `routh_hurwitz`, `root_locus`, `state_space`, `discretize`, `filter_design`, `sampling`, `plc_timing`, `kalman_filter`, `sensor_fusion`, `spectrum` | 2813 |
-| `cnc` | `geom3d_calc` | `tool_life`, `surface_finish`, `gcode_arc`, `toolpath_offset`, `thread_geometry`, `five_axis` | 1161 |
+| `cnc` | `geom3d_calc` | `tool_life`, `surface_finish`, `gcode_arc`, `toolpath_offset`, `thread_geometry`, `five_axis` | 1156 |
 | `eng_structures` | `eng_calc` | `hooke_elastic`, `beam_calc`, `continuous_beam`, `plate_bending`, `truss`, `frame`, `frame_vibration`, `cable_catenary`, `euler_buckling`, `torsion_section`, `pressure_vessel` | 2286 |
 | `eng_stress` | `eng_calc` | `stress_criterion`, `strain_analysis`, `stress_concentration`, `thermal_stress`, `fatigue_life`, `contact_hertz`, `interference_fit`, `material_lookup` | 1943 |
-| `eng_machine_design` | `eng_calc` | `shaft_torsion_bending`, `bolt_joint`, `weld_fillet`, `spring_helical`, `gear_spur`, `planetary_gear`, `bearing_life`, `journal_bearing`, `belt_drive`, `cnc_machining` | 1971 |
+| `eng_machine_design` | `eng_calc` | `bolt_joint`, `weld_fillet`, `spring_helical`, `key_joint` | 1597 |
 | `eng_dynamics` | `eng_calc` | `kinematics_dynamics`, `vibration_1dof`, `control_system`, `rolling`, `friction`, `linkage`, `rotor_balance`, `reference_frames`, `gravitation`, `orbit_position` | 3136 |
 | `eng_fluids` | `eng_calc` | `fluid_pipe`, `local_loss`, `aero_hydro_force`, `hydrostatics`, `pump_system`, `open_channel`, `flow_meter`, `compressible_flow`, `pneumatic_cylinder`, `valve_flow`, `water_hammer`, `pipe_network` | 2680 |
 | `eng_thermo` | `eng_calc` | `ideal_gas`, `thermo_cycle`, `calorimetry`, `water_steam`, `psychrometrics`, `kinetic_theory`, `statistical_mechanics`, `gas_accumulator`, `refrigeration_cycle` | 3100 |
@@ -190,9 +190,10 @@ than 12 operations; the split tools give drawers of 5 to 12.
 | `vehicle_energy` | `eng_calc` | `road_load`, `ev_range`, `battery_pack`, `solar_pv`, `wind_turbine`, `gear_motor`, `energy_storage`, `charging`, `drive_cycle`, `vehicle_braking`, `vehicle_cornering`, `motor_constants` | 3836 |
 | `information_codes` | `eng_calc` | `entropy`, `huffman`, `hamming_code`, `crc`, `checksum`, `channel_capacity`, `link_budget`, `modulation_ber`, `raid_storage`, `ip_subnet`, `network_delay`, `boolean_logic` | 3267 |
 | `cryptography_study` | `eng_calc` | `rsa_textbook`, `diffie_hellman`, `elgamal`, `elliptic_curve`, `classical_cipher`, `cryptanalysis`, `hash_digest`, `key_strength` | 2109 |
-| `printer_motion` | `eng_calc` | `steps_per_mm`, `trapezoid_move`, `junction_speed`, `input_shaper`, `linear_advance`, `delta_kinematics`, `corexy`, `extrusion_flow`, `milling_force`, `gantry_stiffness`, `rail_load`, `axis_drive` | 3811 |
+| `printer_motion` | `eng_calc` | `steps_per_mm`, `trapezoid_move`, `junction_speed`, `input_shaper`, `linear_advance`, `delta_kinematics`, `corexy`, `extrusion_flow`, `axis_drive`, `hotend_power`, `heated_bed` | 3536 |
 | `printed_parts` | `eng_calc` | `print_wall`, `print_hole`, `print_screw`, `print_thread`, `snap_arm`, `snap_ring`, `print_strength`, `print_orientation`, `print_press_fit`, `print_size`, `print_overhang`, `living_hinge` | 4204 |
-| `electrical_installations` | `eng_calc` | `voltage_drop`, `short_circuit`, `power_factor_correction`, `overload_protection`, `earth_electrode`, `disconnection_tn`, `cable_losses`, `lighting_lumen`, `pv_string`, `motor_starting`, `lightning_risk`, `demand_current` | 4342 |
+| `electrical_installations` | `eng_calc` | `voltage_drop`, `short_circuit`, `overload_protection`, `earth_electrode`, `disconnection_tn`, `cable_losses` | 2542 |
+| `electrical_loads` | `eng_calc` | `demand_current`, `power_factor_correction`, `motor_starting`, `lighting_lumen`, `lightning_risk`, `pv_string` | 2539 |
 | `acoustics_building` | `eng_calc` | `reverberation_time`, `sound_insulation`, `noise_levels`, `room_modes`, `resonant_absorber`, `u_value`, `glaser_condensation`, `building_heat_load` | 3044 |
 | `materials` | `eng_calc` | `composite_ply`, `laminate_clt`, `fracture_mechanics`, `crack_growth`, `creep`, `strain_life`, `rainflow_count`, `solid_diffusion` | 3694 |
 | `nuclear_radiation` | `eng_calc` | `reactor_criticality`, `reactor_kinetics`, `decay_heat`, `photon_shielding`, `gamma_dose`, `dose_weighting`, `neutron_moderation`, `counting_statistics` | 2951 |
@@ -209,15 +210,19 @@ than 12 operations; the split tools give drawers of 5 to 12.
 | `uncertainty_tolerances` | `eng_calc` | `standard_uncertainty`, `coverage_factor`, `uncertainty_budget`, `uncertainty_monte_carlo`, `round_uncertainty`, `compare_results`, `conformity`, `process_capability`, `tolerance_stack`, `fit_limits`, `iso_fit` | 2938 |
 | `projects` | `eng_calc` | `project_list`, `project_guide`, `project_run`, `chain_run` | 1567 |
 | `design_common` | `eng_calc` | `operating_point`, `duty_cycle`, `load_combinations`, `part_cost`, `thermal_rise`, `stiffness_chain`, `motor_selection`, `cost_estimate`, `shaft_guide`, `kinematic_coupling`, `gripper_force`, `stepper_heat` | 3740 |
-| `bearings_drives` | `eng_calc` | `shaft_reactions`, `critical_speed`, `bushing_wear`, `bearing_spectrum`, `linear_motion`, `chain_drive`, `worm_gear`, `bevel_gear`, `gear_contact`, `key_joint`, `brake_clutch`, `rope_drum` | 3400 |
-| `constructions` | `eng_calc` | `column_resistance`, `snow_wind_load`, `footing_pressure`, `bearing_capacity`, `soil_settlement`, `earth_pressure`, `retaining_wall`, `concrete_section`, `timber_beam`, `stairs_ramp`, `facade_anchors`, `slope_stability` | 3268 |
+| `bearings_drives` | `eng_calc` | `shaft_reactions`, `shaft_torsion_bending`, `critical_speed`, `bearing_life`, `bearing_spectrum`, `journal_bearing`, `bushing_wear`, `linear_motion` | 2488 |
+| `gears_belts` | `eng_calc` | `gear_spur`, `gear_contact`, `planetary_gear`, `worm_gear`, `bevel_gear`, `belt_drive`, `chain_drive`, `rope_drum`, `brake_clutch` | 2461 |
+| `constructions` | `eng_calc` | `column_resistance`, `snow_wind_load`, `concrete_section`, `timber_beam`, `stairs_ramp`, `facade_anchors` | 2025 |
+| `soil_foundations` | `eng_calc` | `footing_pressure`, `bearing_capacity`, `soil_settlement`, `earth_pressure`, `retaining_wall`, `slope_stability` | 1954 |
 | `surveying` | `eng_calc` | `geodesic`, `map_projection`, `traverse`, `earthwork`, `weighted_area`, `standard_atmosphere`, `tide_height` | 1972 |
 | `power_boards` | `eng_calc` | `switching_converter`, `mosfet_losses`, `pcb_track`, `track_impedance`, `preferred_value`, `circuit_solve`, `amplifier_noise`, `active_filter`, `digital_line`, `antenna`, `strain_bridge` | 3101 |
 | `piston_engines` | `eng_calc` | `engine_power`, `cylinder_pressure`, `crank_torque`, `engine_balance`, `valve_train`, `pipe_tuning`, `fuel_mixture`, `engine_layout`, `knock_margin`, `torsional_vibration`, `engine_oil` | 3797 |
 | `boats_aircraft` | `eng_calc` | `hull_stability`, `hull_resistance`, `propeller`, `anchor_chain`, `flight_performance`, `multirotor_hover`, `rocket_flight` | 2689 |
-| `forming_molding` | `eng_calc` | `sheet_bend`, `sheet_blanking`, `deep_drawing`, `injection_molding`, `casting`, `welding_heat`, `hardness_convert`, `tool_deflection`, `milled_part`, `laser_spot`, `hotend_power`, `heated_bed` | 3754 |
+| `forming_molding` | `eng_calc` | `sheet_bend`, `sheet_blanking`, `deep_drawing`, `injection_molding`, `casting`, `welding_heat`, `hardness_convert` | 2472 |
+| `machine_tools` | `eng_calc` | `cnc_machining`, `milling_force`, `tool_deflection`, `milled_part`, `gantry_stiffness`, `rail_load`, `laser_spot` | 2372 |
 | `reliability_production` | `eng_calc` | `component_reliability`, `system_reliability`, `availability`, `spare_parts`, `replacement_age`, `inventory_lot`, `line_cycle`, `safety_function`, `backup_plan` | 2718 |
-| `building_services` | `eng_calc` | `heat_emitter`, `heat_pump`, `air_duct`, `cooling_load`, `expansion_vessel`, `chimney_draft`, `simultaneous_demand`, `solar_tilted`, `energy_balance`, `rain_runoff`, `tank_balance`, `solar_collector` | 3662 |
+| `building_services` | `eng_calc` | `heat_emitter`, `heat_pump`, `expansion_vessel`, `chimney_draft`, `air_duct`, `cooling_load` | 2122 |
+| `water_sun` | `eng_calc` | `simultaneous_demand`, `rain_runoff`, `tank_balance`, `solar_tilted`, `solar_collector`, `energy_balance` | 2207 |
 | `oil_hydraulics` | `eng_calc` | `hydraulic_cylinders`, `hydraulic_cycle`, `tube_pressure`, `tube_select`, `hose_select`, `hydraulic_pump`, `oil_heating`, `oil_tank`, `pilot_flow`, `terminal_strip`, `oil_viscosity`, `orifice_flow` | 3567 |
 | `hydraulic_parts` | `eng_calc` | `pressure_intensifier`, `accumulator_damper`, `oil_cooler`, `port_select`, `blind_hole`, `thread_shear`, `lifting_lug`, `bend_thrust`, `wound_roll`, `power_unit`, `hydraulic_motor`, `hand_pump` | 3282 |
 | `seals_flanges` | `eng_calc` | `oring_size`, `oring_select`, `oring_gap`, `oring_groove`, `oring_material`, `sae_flange`, `square_flange`, `pn_flange`, `flange_bolts`, `threaded_sleeve`, `circlip`, `eye_bolt` | 2978 |
@@ -226,13 +231,13 @@ than 12 operations; the split tools give drawers of 5 to 12.
 | `home_energy` | `eng_calc` | `fuel_generator`, `energy_loop`, `hydrogen_source`, `cogeneration`, `energy_cost`, `micro_hydro`, `biogas`, `heat_to_power`, `year_balance`, `pv_simulation`, `battery_bank`, `dc_line` | 4067 |
 | `engine_design` | `eng_calc` | `two_stroke_ports`, `crankcase_pump`, `expansion_chamber`, `piston_design`, `piston_pin`, `piston_rings`, `connecting_rod`, `crankshaft`, `flywheel_size`, `cylinder_head`, `engine_cooling` | 3557 |
 | `shelter_water` | `eng_calc` | `shelter_air`, `overpressure_valve`, `carbon_filter`, `filter_train`, `fallout_decay`, `rain_tank`, `water_disinfection`, `pressure_tank`, `fan_duct` | 2880 |
-| **73 tools** | | | **200762** |
+| **78 tools** | | | **204874** |
 <!-- DRAWERS-END -->
 
 ### Levels (decision D123)
 
 The drawers are grouped into numbered **levels** by subject, so that an agent lists only what its
-work needs: an agent that writes web pages needs level 1 (3 tools), not the 73 drawers.
+work needs: an agent that writes web pages needs level 1 (3 tools), not the 78 drawers.
 
 - `OCE_MATH_LEVELS` chooses the listed levels: a list (`1,9`), a range with both ends included
   (`1-7`) or both (`1,3-5,9`). Spaces are ignored and a level written twice counts once.
@@ -251,7 +256,7 @@ The characters are those of each drawer schema in the table above, summed (MCP f
 <!-- LEVELS-START -->
 | Level | Subject | Tools | Characters of the schemas |
 |---|---|---|---|
-| 0 | every level | all 73 | 200616 |
+| 0 | every level | all 78 | 204718 |
 | 1 | basic arithmetic and checking | `math_eval`, `math_verify`, `projects` | 3890 |
 | 2 | dates and deadlines | `date_calc` | 2027 |
 | 3 | algebra: equations, systems, matrices, polynomials | `math_algebra` | 1685 |
@@ -261,14 +266,14 @@ The characters are those of each drawer schema in the table above, summed (MCP f
 | 7 | numerical methods and plots | `math_numeric` | 2926 |
 | 8 | number theory | `number_primes`, `number_modular`, `number_integers` | 3230 |
 | 9 | 3D geometry and CAD | `geom3d_transforms`, `geom3d_measure`, `geom3d_sketch` | 4849 |
-| 10 | mechanics: structures, stress, machine design, dynamics | `eng_structures`, `eng_stress`, `eng_machine_design`, `eng_dynamics` | 9336 |
+| 10 | mechanics: structures, stress, machine design, dynamics | `eng_structures`, `eng_stress`, `eng_machine_design`, `eng_dynamics` | 8962 |
 | 11 | fluids and heat | `eng_fluids`, `eng_thermo`, `eng_heat` | 8922 |
 | 12 | electrical engineering and optics | `eng_electrical`, `eng_optics_waves` | 6935 |
 | 13 | modern physics and chemistry | `eng_modern_physics`, `eng_chemistry` | 4872 |
 | 14 | theoretical physics | `math_physics` | 4905 |
 | 15 | code execution: Python and Lean | `python_sandbox`, `lean_check` | 1198 |
 | 16 | robotics: robot arms and wheeled robots | `robotics` | 1295 |
-| 17 | CNC: tool life, finish, arcs, offsets, threads, 5 axes | `cnc` | 1161 |
+| 17 | CNC: tool life, finish, arcs, offsets, threads, 5 axes | `cnc` | 1156 |
 | 18 | control systems, signals and PLC timing | `control_signals` | 2813 |
 | 19 | statistics: tests, intervals, regression, ANOVA, Bayes | `statistics` | 3242 |
 | 20 | optimization: networks, transport, knapsack, QP, CPM | `optimization` | 2005 |
@@ -276,8 +281,8 @@ The characters are those of each drawer schema in the table above, summed (MCP f
 | 22 | vehicle and energy: road load, EV range, batteries, PV, wind, gear motors, storage | `vehicle_energy` | 3836 |
 | 23 | information and codes: entropy, Huffman, Hamming, CRC, checksums, capacity, link budget, BER | `information_codes` | 3267 |
 | 24 | cryptography for study (not for real keys): RSA, DH, ElGamal, elliptic curves, classical ciphers, hashes | `cryptography_study` | 2109 |
-| 25 | 3D printing: design of printed parts (walls, fits, snaps, screws, strength), motion of printers and small mills | `printer_motion`, `printed_parts` | 8015 |
-| 26 | electrical installations: voltage drop, short circuit, power-factor correction, protection, earthing, lighting | `electrical_installations` | 4342 |
+| 25 | 3D printing: design of printed parts (walls, fits, snaps, screws, strength), motion of printers, hot end and bed | `printer_motion`, `printed_parts` | 7740 |
+| 26 | electrical installations: cables, short circuit, protection, earthing; loads, power factor, motors, light, PV strings | `electrical_installations`, `electrical_loads` | 5081 |
 | 27 | acoustics and building physics: reverberation, sound insulation, noise, room modes, U-value, Glaser | `acoustics_building` | 3044 |
 | 28 | materials: composites, fracture mechanics, crack growth, creep, strain life, rainflow, diffusion | `materials` | 3694 |
 | 29 | reactor physics and radiation protection: criticality, kinetics, decay heat, shielding, dose, counting | `nuclear_radiation` | 2951 |
@@ -293,15 +298,15 @@ The characters are those of each drawer schema in the table above, summed (MCP f
 | 39 | neural networks: activations, backpropagation, convolutions, LSTM, confusion and ROC, diffusion, VAE, audio | `neural_networks` | 3775 |
 | 40 | measurement uncertainty and tolerances: budget (GUM), Monte Carlo, conformity, Cpk, tolerance chains, fits | `uncertainty_tolerances` | 2938 |
 | 41 | shared by many projects: operating point, duty cycle, loads, heating, motor choice, costs; axes and heads of a machine | `design_common` | 3740 |
-| 42 | bearings, bushings, shafts and drives: wear, critical speed, chains, worm and bevel gears, keys, brakes | `bearings_drives` | 3400 |
-| 43 | constructions: columns and scaffolds, snow and wind, footings, soils, walls, concrete, timber, stairs | `constructions` | 3268 |
+| 42 | bearings, bushings, shafts, screws and guides; gears, belts, chains, ropes, brakes | `bearings_drives`, `gears_belts` | 4949 |
+| 43 | constructions: columns and scaffolds, snow and wind, concrete, timber, stairs; soils, footings, retaining walls | `constructions`, `soil_foundations` | 3979 |
 | 44 | surveying and maps: distances on the Earth, UTM, traverses, earthwork, weighted areas, altitude, tides | `surveying` | 1972 |
 | 45 | power electronics and circuit boards: converters, MOSFET, tracks, impedance, circuits, noise, filters, antennas | `power_boards` | 3101 |
 | 46 | piston engines: power, pressure, balance, valves; two-stroke ports, piston, rod, crankshaft, head, cooling | `piston_engines`, `engine_design` | 7354 |
 | 47 | boats, aircraft, drones and rockets: stability, resistance, propellers, anchoring, flight, hover, rocket flight | `boats_aircraft` | 2689 |
-| 48 | forming, moulding, casting, welding heat, hardness; milled parts, laser cutting, hot end and bed of a 3D printer | `forming_molding` | 3754 |
+| 48 | forming, moulding, casting, welding heat, hardness; milling machines, cutting tools, laser cutting | `forming_molding`, `machine_tools` | 4844 |
 | 49 | reliability, maintenance and production: MTBF, redundancy, availability, spares, replacement, lots, OEE, backups | `reliability_production` | 2718 |
-| 50 | building services: heating, heat pumps, ducts, cooling, flues, water, sun, rain; shelter air, filters, disinfection | `building_services`, `shelter_water` | 6542 |
+| 50 | building services: heating, heat pumps, ducts, cooling, flues, water, sun, rain; shelter air, filters, disinfection | `building_services`, `water_sun`, `shelter_water` | 7209 |
 | 51 | oil hydraulics: cylinders, cycle and accumulator, pump, tubes, hoses, tank, heating of the oil | `oil_hydraulics` | 3567 |
 | 52 | hydraulic parts and workshop: intensifiers, dampers, coolers, ports, blind holes, threads, lifting lugs | `hydraulic_parts` | 3282 |
 | 53 | seals, flanges and rings: O-rings with groove and pressure, SAE, square and PN flanges, sleeves, circlips, eye bolts | `seals_flanges` | 2978 |

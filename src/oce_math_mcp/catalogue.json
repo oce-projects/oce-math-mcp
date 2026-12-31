@@ -1257,7 +1257,7 @@
   "subject": "cnc",
   "title": "CNC: tool life, finish, arcs, offsets, threads, 5 axes",
   "what": "five axis machine angles from the tool direction",
-  "about": "vector (tool axis), kinematics AC or BC, previous [tilt, C]. Cutting data (speeds, feeds, power) are in eng_machine_design.cnc_machining",
+  "about": "vector (tool axis), kinematics AC or BC, previous [tilt, C]. Cutting data (speeds, feeds, power) are in machine_tools.cnc_machining",
   "keys": "params.vector (tool axis in the part frame), params.kinematics (AC: tilt about X; BC: tilt about Y), params.previous ([tilt, C], default [0, 0])"
  },
  "hooke_elastic": {
@@ -1562,20 +1562,12 @@
   "about": "",
   "keys": "material, t"
  },
- "shaft_torsion_bending": {
-  "tool": "eng_calc",
-  "subject": "eng_machine_design",
-  "title": "mechanics: structures, stress, machine design, dynamics",
-  "what": "shaft: diameter for torque and bending, shear stress, twist angle, power transmitted",
-  "about": "",
-  "keys": "G, L, M, P, T, criterion (von_mises|tresca), d, d_i, n, sigma_allow"
- },
  "bolt_joint": {
   "tool": "eng_calc",
   "subject": "eng_machine_design",
   "title": "mechanics: structures, stress, machine design, dynamics",
   "what": "bolt, screw: tightening torque, preload, stress of a bolted joint",
-  "about": "",
+  "about": "size, grade, mu_thread, mu_head or K, P, Fv, Ft: preload, torque, tension, shear, slip",
   "keys": "D_km, Ft, Fv, K, P, countersunk, d, gamma_M2, gamma_M3, grade, ks, mu_head, mu_slip, mu_thread, shear_planes, size, threads_in_shear"
  },
  "weld_fillet": {
@@ -1583,7 +1575,7 @@
   "subject": "eng_machine_design",
   "title": "mechanics: structures, stress, machine design, dynamics",
   "what": "fillet weld between plates: throat, stress, length",
-  "about": "",
+  "about": "a or z, L, F, steel, fu: stress of a fillet weld",
   "keys": "F, L, a, beta_w, fu, gamma_M2, sigma_perp, steel (S235|S275|S355|S420|S460), t, tau_par, tau_perp, z"
  },
  "spring_helical": {
@@ -1591,56 +1583,25 @@
   "subject": "eng_machine_design",
   "title": "mechanics: structures, stress, machine design, dynamics",
   "what": "helical compression spring: rate, wire diameter, coils, stress",
-  "about": "",
+  "about": "d, D, Na, G, F, L0, ends: rate, stress, solid length",
   "keys": "D, D_o, F, G, L0, Na, d, deflection, ends (plain|plain_ground|squared|squared_ground), rho"
  },
- "gear_spur": {
+ "key_joint": {
   "tool": "eng_calc",
   "subject": "eng_machine_design",
   "title": "mechanics: structures, stress, machine design, dynamics",
-  "what": "spur gear: module, teeth, centre distance, forces, tooth bending stress of Lewis",
-  "about": "",
-  "keys": "P, T1, Y, alpha_deg, b, beta_deg, m, n1, z1, z2"
- },
- "planetary_gear": {
-  "tool": "eng_calc",
-  "subject": "eng_machine_design",
-  "title": "mechanics: structures, stress, machine design, dynamics",
-  "what": "planetary epicyclic gear train: ratio, speeds",
-  "about": "",
-  "keys": "N_r, N_s, mode (planetary|differential), omega_L, omega_R, omega_c, omega_r, omega_s"
- },
- "bearing_life": {
-  "tool": "eng_calc",
-  "subject": "eng_machine_design",
-  "title": "mechanics: structures, stress, machine design, dynamics",
-  "what": "life of ball and roller bearings, L10 hours, dynamic load",
-  "about": "",
-  "keys": "C, Fa, Fr, L10h_req, P, X, Y, a1, n, p, type (ball|roller)"
- },
- "journal_bearing": {
-  "tool": "eng_calc",
-  "subject": "eng_machine_design",
-  "title": "mechanics: structures, stress, machine design, dynamics",
-  "what": "plain journal bearing with oil film: friction, Sommerfeld number",
-  "about": "",
-  "keys": "D, N, P, W, c, l, mu, r, rpm"
- },
- "belt_drive": {
-  "tool": "eng_calc",
-  "subject": "eng_machine_design",
-  "title": "mechanics: structures, stress, machine design, dynamics",
-  "what": "belt drive, pulley: tension, length, power",
-  "about": "",
-  "keys": "C, D, P, d, groove_deg, m_l, mu, n"
- },
- "cnc_machining": {
-  "tool": "eng_calc",
-  "subject": "eng_machine_design",
-  "title": "mechanics: structures, stress, machine design, dynamics",
-  "what": "cutting speed, spindle speed, feed, power for milling, turning and drilling",
-  "about": "",
-  "keys": "D, Vc, ae, ap, eta, f, fz, kc, mode (turning|milling|drilling), n, z"
+  "what": "key between shaft and hub, spline: length and pressure",
+  "about": "kind key (d, T, b, h, l) or spline (teeth, contact_height): pressure, shear, length needed. Shafts and bearings are in bearings_drives; gears, belts and chains in gears_belts; cutting in machine_tools",
+  "keys": "T, b, contact_height, d, h, kind (key|spline), l, load_share, p_allow, tau_allow, teeth",
+  "example": {
+   "d": 0.03,
+   "T": 120,
+   "b": 0.008,
+   "h": 0.007,
+   "l": 0.04,
+   "p_allow": 100000000.0,
+   "tau_allow": 60000000.0
+  }
  },
  "kinematics_dynamics": {
   "tool": "eng_calc",
@@ -3202,7 +3163,7 @@
  "steps_per_mm": {
   "tool": "eng_calc",
   "subject": "printer_motion",
-  "title": "3D printing: design of printed parts (walls, fits, snaps, screws, strength), motion of printers and small mills",
+  "title": "3D printing: design of printed parts (walls, fits, snaps, screws, strength), motion of printers, hot end and bed",
   "what": "3D printer steps per millimetre, stepper motor, belt or screw",
   "about": "drive belt (belt_pitch, pulley_teeth), leadscrew (lead), extruder (drive_diameter, gear_ratio), calibrate (current_steps, requested, measured); motor_steps 200, microsteps 16",
   "keys": "belt_pitch, current_steps, drive (belt|leadscrew|extruder|calibrate), drive_diameter, gear_ratio, lead, measured, microsteps, motor_steps, pulley_teeth, requested"
@@ -3210,7 +3171,7 @@
  "trapezoid_move": {
   "tool": "eng_calc",
   "subject": "printer_motion",
-  "title": "3D printing: design of printed parts (walls, fits, snaps, screws, strength), motion of printers and small mills",
+  "title": "3D printing: design of printed parts (walls, fits, snaps, screws, strength), motion of printers, hot end and bed",
   "what": "trapezoidal speed profile of an axis, acceleration, time",
   "about": "distance, feedrate, acceleration, v_start, v_end",
   "keys": "acceleration, distance, feedrate, v_end, v_start"
@@ -3218,7 +3179,7 @@
  "junction_speed": {
   "tool": "eng_calc",
   "subject": "printer_motion",
-  "title": "3D printing: design of printed parts (walls, fits, snaps, screws, strength), motion of printers and small mills",
+  "title": "3D printing: design of printed parts (walls, fits, snaps, screws, strength), motion of printers, hot end and bed",
   "what": "3D printer corner speed, junction deviation, jerk",
   "about": "angle_deg or direction_in and direction_out, acceleration, junction_deviation or jerk",
   "keys": "acceleration, angle_deg, direction_in, direction_out, jerk, junction_deviation"
@@ -3226,7 +3187,7 @@
  "input_shaper": {
   "tool": "eng_calc",
   "subject": "printer_motion",
-  "title": "3D printing: design of printed parts (walls, fits, snaps, screws, strength), motion of printers and small mills",
+  "title": "3D printing: design of printed parts (walls, fits, snaps, screws, strength), motion of printers, hot end and bed",
   "what": "3D printer input shaper against ringing",
   "about": "shaper zv, zvd, mzv, ei; frequency (ringing), damping, test_frequency",
   "keys": "damping, frequency, max_step_rate, min_frequency, shaper (zv|zvd|mzv|ei), test_frequency"
@@ -3234,7 +3195,7 @@
  "linear_advance": {
   "tool": "eng_calc",
   "subject": "printer_motion",
-  "title": "3D printing: design of printed parts (walls, fits, snaps, screws, strength), motion of printers and small mills",
+  "title": "3D printing: design of printed parts (walls, fits, snaps, screws, strength), motion of printers, hot end and bed",
   "what": "3D printer pressure advance",
   "about": "k, print_speed, line_width, layer_height, filament_diameter, acceleration, e_steps_per_mm, e_jerk",
   "keys": "acceleration, e_jerk, e_steps_per_mm, filament_diameter, k, layer_height, line_width, print_speed"
@@ -3242,7 +3203,7 @@
  "delta_kinematics": {
   "tool": "eng_calc",
   "subject": "printer_motion",
-  "title": "3D printing: design of printed parts (walls, fits, snaps, screws, strength), motion of printers and small mills",
+  "title": "3D printing: design of printed parts (walls, fits, snaps, screws, strength), motion of printers, hot end and bed",
   "what": "delta 3D printer kinematics, calibration",
   "about": "radius, diagonal_rod, position or carriages",
   "keys": "carriages, diagonal_rod, position, radius, tower_angle_trim (corrections added to 210, 330, 90 deg)"
@@ -3250,7 +3211,7 @@
  "corexy": {
   "tool": "eng_calc",
   "subject": "printer_motion",
-  "title": "3D printing: design of printed parts (walls, fits, snaps, screws, strength), motion of printers and small mills",
+  "title": "3D printing: design of printed parts (walls, fits, snaps, screws, strength), motion of printers, hot end and bed",
   "what": "CoreXY kinematics, belts",
   "about": "x, y or a, b; feed_x, feed_y, steps_per_mm",
   "keys": "a, b, feed_x, feed_y, steps_per_mm, x, y"
@@ -3258,102 +3219,15 @@
  "extrusion_flow": {
   "tool": "eng_calc",
   "subject": "printer_motion",
-  "title": "3D printing: design of printed parts (walls, fits, snaps, screws, strength), motion of printers and small mills",
+  "title": "3D printing: design of printed parts (walls, fits, snaps, screws, strength), motion of printers, hot end and bed",
   "what": "3D printer extrusion flow, filament, volumetric speed",
-  "about": "print_speed, line_width, layer_height, filament_diameter, max_flow, steps_per_mm, e_steps_per_mm, max_step_rate, length. For the design of a small milling machine or printer (D178, SI units or [value, unit]): milling_force: material, tool_d, teeth, n, feed, depth, width: force, power",
+  "about": "print_speed, line_width, layer_height, filament_diameter, max_flow, steps_per_mm, e_steps_per_mm, max_step_rate, length. SI units or [value, unit] from here",
   "keys": "e_steps_per_mm, filament_diameter, layer_height, length, line_width, max_flow, max_step_rate, print_speed, steps_per_mm"
- },
- "milling_force": {
-  "tool": "eng_calc",
-  "subject": "printer_motion",
-  "title": "3D printing: design of printed parts (walls, fits, snaps, screws, strength), motion of printers and small mills",
-  "what": "cutting force and spindle power of milling, end mill, chip load",
-  "about": "material, tool_d, teeth, n, feed, depth, width: force, power",
-  "keys": "depth, efficiency, feed, feed_per_tooth, kc11, material (aluminium|brass|steel|stainless|plastic|hardwood), mc, n, runout, teeth, tool_d, width",
-  "example": {
-   "material": "aluminium",
-   "tool_d": [
-    6,
-    "mm"
-   ],
-   "teeth": 2,
-   "n": [
-    18000,
-    "rpm"
-   ],
-   "feed": [
-    1200,
-    "mm/min"
-   ],
-   "depth": [
-    2,
-    "mm"
-   ],
-   "width": [
-    3,
-    "mm"
-   ]
-  }
- },
- "gantry_stiffness": {
-  "tool": "eng_calc",
-  "subject": "printer_motion",
-  "title": "3D printing: design of printed parts (walls, fits, snaps, screws, strength), motion of printers and small mills",
-  "what": "stiffness of the gantry of a CNC router, deflection of the beam at the tool",
-  "about": "force, span, E, I, J, offset of the tool, ends: deflection of the beam",
-  "keys": "E, G, I, J, column_stiffness, ends (fixed|hinged), force, limit, offset, rail_stiffness, span",
-  "example": {
-   "force": 100,
-   "span": 0.4,
-   "E": [
-    70,
-    "GPa"
-   ],
-   "I": [
-    60,
-    "cm4"
-   ],
-   "J": [
-    80,
-    "cm4"
-   ],
-   "offset": 0.1,
-   "limit": [
-    0.02,
-    "mm"
-   ]
-  }
- },
- "rail_load": {
-  "tool": "eng_calc",
-  "subject": "printer_motion",
-  "title": "3D printing: design of printed parts (walls, fits, snaps, screws, strength), motion of printers and small mills",
-  "what": "linear rails and carriages: load, static safety and life",
-  "about": "force_x, force_y, force_z, point, rail_spacing, carriage_spacing, C, C0: load of four carriages, life",
-  "keys": "C, C0, carriage_spacing, distance, force_x, force_y, force_z, point, rail_spacing, reference_km, shock, weight",
-  "example": {
-   "force_x": 100,
-   "force_y": 60,
-   "force_z": -80,
-   "point": [
-    0,
-    0,
-    -0.1
-   ],
-   "rail_spacing": 0.15,
-   "carriage_spacing": 0.12,
-   "C": 8000,
-   "C0": 12000,
-   "distance": [
-    2,
-    "m/min"
-   ]
-  }
  },
  "axis_drive": {
   "tool": "eng_calc",
   "subject": "printer_motion",
-  "title": "3D printing: design of printed parts (walls, fits, snaps, screws, strength), motion of printers and small mills",
+  "title": "3D printing: design of printed parts (walls, fits, snaps, screws, strength), motion of printers, hot end and bed",
   "what": "stepper motor for an axis with ball screw or belt: torque, speed, lost steps",
   "about": "type screw or belt, mass, force, speed, acceleration, lead or pulley_d, holding_torque, motor_current, inductance, supply_voltage: torque of the stepper, lost steps",
   "keys": "acceleration, efficiency, force, friction, holding_torque, inductance, lead, mass, microsteps, motor_current, motor_inertia, pulley_d, ratio, resistance, screw_d, screw_length, speed, steps, supply_voltage, type (screw|belt), vertical (yes|no)",
@@ -3385,10 +3259,53 @@
    "supply_voltage": 36
   }
  },
+ "hotend_power": {
+  "tool": "eng_calc",
+  "subject": "printer_motion",
+  "title": "3D printing: design of printed parts (walls, fits, snaps, screws, strength), motion of printers, hot end and bed",
+  "what": "3D printer hot end: heater power, melt zone, largest volumetric flow",
+  "about": "material, flow or print_speed with line_width and layer_height, melt_length: heater and largest flow",
+  "keys": "T_nozzle, T_room, core_share, cp, filament_d, flow, heater_power, k, layer_height, line_width, loss, material (PLA|PETG|ABS|ASA|PC|PA), melt_length, print_speed, rho",
+  "example": {
+   "material": "PLA",
+   "print_speed": [
+    60,
+    "mm/s"
+   ],
+   "line_width": [
+    0.45,
+    "mm"
+   ],
+   "layer_height": [
+    0.2,
+    "mm"
+   ],
+   "heater_power": 40
+  }
+ },
+ "heated_bed": {
+  "tool": "eng_calc",
+  "subject": "printer_motion",
+  "title": "3D printing: design of printed parts (walls, fits, snaps, screws, strength), motion of printers, hot end and bed",
+  "what": "heated bed of a 3D printer: power, heating time, heat losses, current",
+  "about": "width, length, T_bed, mass, power or time, voltage",
+  "keys": "T_bed, T_room, cp, emissivity, insulation, insulation_k, length, mass, power, time, voltage, width",
+  "example": {
+   "width": 0.35,
+   "length": 0.35,
+   "T_bed": [
+    100,
+    "C"
+   ],
+   "mass": 1.6,
+   "power": 500,
+   "voltage": 230
+  }
+ },
  "print_wall": {
   "tool": "eng_calc",
   "subject": "printed_parts",
-  "title": "3D printing: design of printed parts (walls, fits, snaps, screws, strength), motion of printers and small mills",
+  "title": "3D printing: design of printed parts (walls, fits, snaps, screws, strength), motion of printers, hot end and bed",
   "what": "3D-printed wall thickness: nozzle, perimeters, layers, smallest details",
   "about": "nozzle, layer_height, thickness, use: perimeters and wall",
   "keys": "layer_height, line_width, nozzle, thickness, use (visual|functional|structural|impact|watertight)",
@@ -3411,7 +3328,7 @@
  "print_hole": {
   "tool": "eng_calc",
   "subject": "printed_parts",
-  "title": "3D printing: design of printed parts (walls, fits, snaps, screws, strength), motion of printers and small mills",
+  "title": "3D printing: design of printed parts (walls, fits, snaps, screws, strength), motion of printers, hot end and bed",
   "what": "3D-printed hole or shaft: clearance, tolerance, fit, teardrop, test piece",
   "about": "d, fit press, snug, sliding, free, print_in_place, hole_error (measured), axis: hole to draw",
   "keys": "axis (vertical|horizontal), clearance, d, fit (press|snug|sliding|free|print_in_place), hole_error, layer_height, material (PLA|PETG|ABS|ASA|PC), scatter, shaft (bought|printed), shaft_error",
@@ -3432,7 +3349,7 @@
  "print_screw": {
   "tool": "eng_calc",
   "subject": "printed_parts",
-  "title": "3D printing: design of printed parts (walls, fits, snaps, screws, strength), motion of printers and small mills",
+  "title": "3D printing: design of printed parts (walls, fits, snaps, screws, strength), motion of printers, hot end and bed",
   "what": "screws in 3D-printed parts: self-tapping hole, heat-set insert, nut pocket, boss, pull-out",
   "about": "size, method self_tapping, insert, nut, through, force: hole, boss, pull-out, torque",
   "keys": "E, axis (vertical|horizontal), cycles, engagement, force, friction, hole_error, insert_diameter, insert_length, load_type (short|sustained|cyclic), material (PLA|PETG|ABS|ASA|PC|custom), method (self_tapping|insert|nut|through), safety, size, strength, strength_z, temperature",
@@ -3450,7 +3367,7 @@
  "print_thread": {
   "tool": "eng_calc",
   "subject": "printed_parts",
-  "title": "3D printing: design of printed parts (walls, fits, snaps, screws, strength), motion of printers and small mills",
+  "title": "3D printing: design of printed parts (walls, fits, snaps, screws, strength), motion of printers, hot end and bed",
   "what": "3D-printed thread, screw or bolt: clearance and strength",
   "about": "size, print: printed screw",
   "keys": "E, clearance, cycles, engagement, force, layer_height, load_type (short|sustained|cyclic), material (PLA|PETG|ABS|ASA|PC|custom), print (upright|lying), safety, size, strength, strength_z, temperature",
@@ -3464,7 +3381,7 @@
  "snap_arm": {
   "tool": "eng_calc",
   "subject": "printed_parts",
-  "title": "3D printing: design of printed parts (walls, fits, snaps, screws, strength), motion of printers and small mills",
+  "title": "3D printing: design of printed parts (walls, fits, snaps, screws, strength), motion of printers, hot end and bed",
   "what": "snap-fit hook, clip or latch: strain, length, undercut, closing and opening force",
   "about": "length, thickness, undercut (one may be missing), width, arms, use: snap hook, strain and forces",
   "keys": "E, arms, friction, lead_angle_deg, length, material (PLA|PETG|ABS|ASA|PC|custom), print (lying|upright), return_angle_deg, strain_limit, taper (none|half_thickness|quarter_width), thickness, undercut, use (once|often), width",
@@ -3489,7 +3406,7 @@
  "snap_ring": {
   "tool": "eng_calc",
   "subject": "printed_parts",
-  "title": "3D printing: design of printed parts (walls, fits, snaps, screws, strength), motion of printers and small mills",
+  "title": "3D printing: design of printed parts (walls, fits, snaps, screws, strength), motion of printers, hot end and bed",
   "what": "round snap-fit lid or cap, annular snap: undercut and force",
   "about": "d, wall, undercut: round lid",
   "keys": "E, d, distance_from_end, elastic (outer|inner), friction, lead_angle_deg, material (PLA|PETG|ABS|ASA|PC|custom), print (lying|upright), return_angle_deg, strain_limit, undercut, use (once|often), wall",
@@ -3512,7 +3429,7 @@
  "print_strength": {
   "tool": "eng_calc",
   "subject": "printed_parts",
-  "title": "3D printing: design of printed parts (walls, fits, snaps, screws, strength), motion of printers and small mills",
+  "title": "3D printing: design of printed parts (walls, fits, snaps, screws, strength), motion of printers, hot end and bed",
   "what": "strength of a 3D-printed part, bracket or hook: perimeters, infill, layers, creep, heat",
   "about": "force, arm, b, h or d, wall, infill, layers along or across, load_type short, sustained, cyclic, temperature: stress, largest force",
   "keys": "E, arm, b, cycles, d, force, h, infill, layers (along|across), load (bending|tension), load_type (short|sustained|cyclic), material (PLA|PETG|ABS|ASA|PC|custom), safety, strength, strength_z, stress_concentration, support (cantilever|two_ends), temperature, wall",
@@ -3543,7 +3460,7 @@
  "print_orientation": {
   "tool": "eng_calc",
   "subject": "printed_parts",
-  "title": "3D printing: design of printed parts (walls, fits, snaps, screws, strength), motion of printers and small mills",
+  "title": "3D printing: design of printed parts (walls, fits, snaps, screws, strength), motion of printers, hot end and bed",
   "what": "best orientation of the layers of a 3D print for its loads",
   "about": "sigma_x to tau_xz: which side up",
   "keys": "E, cycles, load_type (short|sustained|cyclic), material (PLA|PETG|ABS|ASA|PC|custom), safety, sigma_x, sigma_y, sigma_z, strength, strength_z, tau_xy, tau_xz, tau_yz, temperature",
@@ -3562,7 +3479,7 @@
  "print_press_fit": {
   "tool": "eng_calc",
   "subject": "printed_parts",
-  "title": "3D printing: design of printed parts (walls, fits, snaps, screws, strength), motion of printers and small mills",
+  "title": "3D printing: design of printed parts (walls, fits, snaps, screws, strength), motion of printers, hot end and bed",
   "what": "press fit of a metal shaft, pin or bearing in a 3D-printed hub",
   "about": "d, D_o, L, interference: shaft in a printed hub",
   "keys": "D_o, E, E_shaft, L, axis (vertical|horizontal), d, friction, interference, material (PLA|PETG|ABS|ASA|PC|custom), retained, safety, scatter, strength, strength_z, temperature",
@@ -3585,7 +3502,7 @@
  "print_size": {
   "tool": "eng_calc",
   "subject": "printed_parts",
-  "title": "3D printing: design of printed parts (walls, fits, snaps, screws, strength), motion of printers and small mills",
+  "title": "3D printing: design of printed parts (walls, fits, snaps, screws, strength), motion of printers, hot end and bed",
   "what": "shrinkage of a 3D print, scale factor, thermal expansion against metal, slots",
   "about": "size, shrinkage or drawn and measured, T_min, T_max: scale, slots",
   "keys": "T_assembly, T_max, T_min, alpha, alpha_other, drawn, material (PLA|PETG|ABS|ASA|PC), measured, shrinkage, size",
@@ -3611,7 +3528,7 @@
  "print_overhang": {
   "tool": "eng_calc",
   "subject": "printed_parts",
-  "title": "3D printing: design of printed parts (walls, fits, snaps, screws, strength), motion of printers and small mills",
+  "title": "3D printing: design of printed parts (walls, fits, snaps, screws, strength), motion of printers, hot end and bed",
   "what": "overhang, bridge and support limits of a 3D print",
   "about": "angle_deg, bridge: supports",
   "keys": "angle_deg, bridge, layer_height, limit_deg, line_width, material (PLA|PETG|ABS|ASA|PC), nozzle",
@@ -3631,7 +3548,7 @@
  "living_hinge": {
   "tool": "eng_calc",
   "subject": "printed_parts",
-  "title": "3D printing: design of printed parts (walls, fits, snaps, screws, strength), motion of printers and small mills",
+  "title": "3D printing: design of printed parts (walls, fits, snaps, screws, strength), motion of printers, hot end and bed",
   "what": "living hinge of plastic: thickness, length, strain",
   "about": "thickness, length, angle_deg",
   "keys": "E, angle_deg, layer_height, length, material (PLA|PETG|ABS|ASA|PC|custom), strain_limit, thickness, use (once|often), width",
@@ -3651,7 +3568,7 @@
  "voltage_drop": {
   "tool": "eng_calc",
   "subject": "electrical_installations",
-  "title": "electrical installations: voltage drop, short circuit, power-factor correction, protection, earthing, lighting",
+  "title": "electrical installations: cables, short circuit, protection, earthing; loads, power factor, motors, light, PV strings",
   "what": "voltage drop along an electric cable, cable section",
   "about": "system three_phase or single_phase, voltage, current, length, section, material, cos_phi, limit_percent (smallest section)",
   "keys": "cos_phi, current, length, limit_percent, material (copper|aluminium), reactance_per_m, section, system (three_phase|single_phase), voltage"
@@ -3659,23 +3576,15 @@
  "short_circuit": {
   "tool": "eng_calc",
   "subject": "electrical_installations",
-  "title": "electrical installations: voltage drop, short circuit, power-factor correction, protection, earthing, lighting",
+  "title": "electrical installations: cables, short circuit, protection, earthing; loads, power factor, motors, light, PV strings",
   "what": "short-circuit current of an electrical installation",
   "about": "voltage, network_power, transformer_power, transformer_uk (%), transformer_losses, length, section, pe_section, fault_time, insulation",
   "keys": "c_factor, fault_time, insulation (pvc|xlpe), length, material (copper|aluminium), network_power, pe_section, reactance_per_m, section, transformer_losses, transformer_power, transformer_uk, voltage"
  },
- "power_factor_correction": {
-  "tool": "eng_calc",
-  "subject": "electrical_installations",
-  "title": "electrical installations: voltage drop, short circuit, power-factor correction, protection, earthing, lighting",
-  "what": "capacitor bank to correct the power factor",
-  "about": "power, cos_phi, target_cos_phi, voltage, frequency, connection delta, star or single_phase, short_circuit_power",
-  "keys": "connection (delta|star|single_phase), cos_phi, frequency, power, short_circuit_power, target_cos_phi, voltage"
- },
  "overload_protection": {
   "tool": "eng_calc",
   "subject": "electrical_installations",
-  "title": "electrical installations: voltage drop, short circuit, power-factor correction, protection, earthing, lighting",
+  "title": "electrical installations: cables, short circuit, protection, earthing; loads, power factor, motors, light, PV strings",
   "what": "circuit breaker and cable protection from overload",
   "about": "design_current, rated_current, tabulated_iz (from the ampacity table, not included), ambient, insulation, grouping_factor",
   "keys": "ambient, design_current, grouping_factor, i2_ratio, insulation (pvc|xlpe), other_factor, rated_current, reference_ambient, tabulated_iz"
@@ -3683,7 +3592,7 @@
  "earth_electrode": {
   "tool": "eng_calc",
   "subject": "electrical_installations",
-  "title": "electrical installations: voltage drop, short circuit, power-factor correction, protection, earthing, lighting",
+  "title": "electrical installations: cables, short circuit, protection, earthing; loads, power factor, motors, light, PV strings",
   "what": "earth electrode resistance, grounding rod",
   "about": "electrode rod, hemisphere or plate, resistivity (ohm m), length, diameter, count, spacing, rcd_current",
   "keys": "area, count, diameter, electrode (rod|hemisphere|plate), length, radius, rcd_current, resistivity, spacing, touch_limit"
@@ -3691,7 +3600,7 @@
  "disconnection_tn": {
   "tool": "eng_calc",
   "subject": "electrical_installations",
-  "title": "electrical installations: voltage drop, short circuit, power-factor correction, protection, earthing, lighting",
+  "title": "electrical installations: cables, short circuit, protection, earthing; loads, power factor, motors, light, PV strings",
   "what": "disconnection time, earth fault loop, TN and TT",
   "about": "voltage, rated_current, curve B, C or D, length, section, pe_section, source_impedance",
   "keys": "c_factor, curve (B|C|D), length, material (copper|aluminium), pe_section, rated_current, section, source_impedance, voltage"
@@ -3699,23 +3608,90 @@
  "cable_losses": {
   "tool": "eng_calc",
   "subject": "electrical_installations",
-  "title": "electrical installations: voltage drop, short circuit, power-factor correction, protection, earthing, lighting",
+  "title": "electrical installations: cables, short circuit, protection, earthing; loads, power factor, motors, light, PV strings",
   "what": "energy lost in a cable, economic section",
   "about": "current, length, section, temperature, hours, price",
   "keys": "current, hours, length, material (copper|aluminium), price, section, system (three_phase|single_phase|dc), temperature"
  },
+ "demand_current": {
+  "tool": "eng_calc",
+  "subject": "electrical_loads",
+  "title": "electrical installations: cables, short circuit, protection, earthing; loads, power factor, motors, light, PV strings",
+  "what": "total current and power of the loads, simultaneity, meter",
+  "about": "loads [{name, power, number, cos_phi, use, efficiency}], voltage, phases, diversity: current and breaker",
+  "keys": "breakers, diversity, growth, loads, phases, voltage",
+  "example": {
+   "loads": [
+    {
+     "name": "lathe",
+     "power": 5500,
+     "cos_phi": 0.8,
+     "use": 0.75,
+     "number": 2
+    },
+    {
+     "name": "lights",
+     "power": 1200
+    }
+   ],
+   "diversity": 0.8
+  }
+ },
+ "power_factor_correction": {
+  "tool": "eng_calc",
+  "subject": "electrical_loads",
+  "title": "electrical installations: cables, short circuit, protection, earthing; loads, power factor, motors, light, PV strings",
+  "what": "capacitor bank to correct the power factor",
+  "about": "power, cos_phi, target_cos_phi, voltage, frequency, connection delta, star or single_phase, short_circuit_power",
+  "keys": "connection (delta|star|single_phase), cos_phi, frequency, power, short_circuit_power, target_cos_phi, voltage"
+ },
+ "motor_starting": {
+  "tool": "eng_calc",
+  "subject": "electrical_loads",
+  "title": "electrical installations: cables, short circuit, protection, earthing; loads, power factor, motors, light, PV strings",
+  "what": "starting current of an electric motor, star-delta, voltage dip",
+  "about": "power, voltage, current_ratio, method direct, star_delta, autotransformer or soft_starter, source_impedance, inertia",
+  "keys": "cos_phi, current_ratio, efficiency, inertia, load_torque_ratio, method (direct|star_delta|autotransformer|soft_starter), n, power, source_impedance, tap, torque_ratio, voltage",
+  "example": {
+   "power": 15000,
+   "method": "star_delta",
+   "source_impedance": 0.05,
+   "load_torque_ratio": 0.3,
+   "inertia": 0.8,
+   "n": [
+    1460,
+    "rpm"
+   ]
+  }
+ },
  "lighting_lumen": {
   "tool": "eng_calc",
-  "subject": "electrical_installations",
-  "title": "electrical installations: voltage drop, short circuit, power-factor correction, protection, earthing, lighting",
+  "subject": "electrical_loads",
+  "title": "electrical installations: cables, short circuit, protection, earthing; loads, power factor, motors, light, PV strings",
   "what": "lighting of a room, number of luminaires, lux",
   "about": "illuminance, room_length, room_width, mounting_height, lumens_per_luminaire, utilisation_factor, maintenance_factor",
   "keys": "illuminance, lumens_per_luminaire, luminaire_power, maintenance_factor, mounting_height, room_length, room_width, utilisation_factor"
  },
+ "lightning_risk": {
+  "tool": "eng_calc",
+  "subject": "electrical_loads",
+  "title": "electrical installations: cables, short circuit, protection, earthing; loads, power factor, motors, light, PV strings",
+  "what": "lightning risk of a building",
+  "about": "length, width, height, ground_flash_density, location_factor, tolerable_frequency",
+  "keys": "ground_flash_density, height, length, location_factor, tolerable_frequency, width",
+  "example": {
+   "length": 20,
+   "width": 12,
+   "height": 9,
+   "ground_flash_density": 4,
+   "location_factor": 0.5,
+   "tolerable_frequency": 0.005
+  }
+ },
  "pv_string": {
   "tool": "eng_calc",
-  "subject": "electrical_installations",
-  "title": "electrical installations: voltage drop, short circuit, power-factor correction, protection, earthing, lighting",
+  "subject": "electrical_loads",
+  "title": "electrical installations: cables, short circuit, protection, earthing; loads, power factor, motors, light, PV strings",
   "what": "photovoltaic strings: panels in series and in parallel for each inverter, voltage at cold, MPPT limits",
   "about": "Voc, Vmp, Isc, beta_voc, tolerance (of the data sheet, 0.03), T_min, T_max, V_max, V_mppt_min, V_mppt_max, V_start, I_max, mppt_count, mppt_power, module_power: modules in series and in parallel",
   "keys": "I_max, Isc, T_max, T_min, V_max, V_mppt_max, V_mppt_min, V_start, Vmp, Voc, alpha_isc, beta_vmp, beta_voc, inverter_power, module_power, mppt_count, mppt_power, power, pv_power_max, strings_per_mppt, tolerance",
@@ -3737,65 +3713,6 @@
    "mppt_power": 4000,
    "pv_power_max": 8000,
    "module_power": 475
-  }
- },
- "motor_starting": {
-  "tool": "eng_calc",
-  "subject": "electrical_installations",
-  "title": "electrical installations: voltage drop, short circuit, power-factor correction, protection, earthing, lighting",
-  "what": "starting current of an electric motor, star-delta, voltage dip",
-  "about": "power, voltage, current_ratio, method direct, star_delta, autotransformer or soft_starter, source_impedance, inertia",
-  "keys": "cos_phi, current_ratio, efficiency, inertia, load_torque_ratio, method (direct|star_delta|autotransformer|soft_starter), n, power, source_impedance, tap, torque_ratio, voltage",
-  "example": {
-   "power": 15000,
-   "method": "star_delta",
-   "source_impedance": 0.05,
-   "load_torque_ratio": 0.3,
-   "inertia": 0.8,
-   "n": [
-    1460,
-    "rpm"
-   ]
-  }
- },
- "lightning_risk": {
-  "tool": "eng_calc",
-  "subject": "electrical_installations",
-  "title": "electrical installations: voltage drop, short circuit, power-factor correction, protection, earthing, lighting",
-  "what": "lightning risk of a building",
-  "about": "length, width, height, ground_flash_density, location_factor, tolerable_frequency",
-  "keys": "ground_flash_density, height, length, location_factor, tolerable_frequency, width",
-  "example": {
-   "length": 20,
-   "width": 12,
-   "height": 9,
-   "ground_flash_density": 4,
-   "location_factor": 0.5,
-   "tolerable_frequency": 0.005
-  }
- },
- "demand_current": {
-  "tool": "eng_calc",
-  "subject": "electrical_installations",
-  "title": "electrical installations: voltage drop, short circuit, power-factor correction, protection, earthing, lighting",
-  "what": "total current and power of the loads, simultaneity, meter",
-  "about": "loads [{name, power, number, cos_phi, use, efficiency}], voltage, phases, diversity: current and breaker",
-  "keys": "breakers, diversity, growth, loads, phases, voltage",
-  "example": {
-   "loads": [
-    {
-     "name": "lathe",
-     "power": 5500,
-     "cos_phi": 0.8,
-     "use": 0.75,
-     "number": 2
-    },
-    {
-     "name": "lights",
-     "power": 1200
-    }
-   ],
-   "diversity": 0.8
   }
  },
  "reverberation_time": {
@@ -5274,7 +5191,7 @@
  "shaft_reactions": {
   "tool": "eng_calc",
   "subject": "bearings_drives",
-  "title": "bearings, bushings, shafts and drives: wear, critical speed, chains, worm and bevel gears, keys, brakes",
+  "title": "bearings, bushings, shafts, screws and guides; gears, belts, chains, ropes, brakes",
   "what": "loads on the two bearings of a shaft, reactions and bending moment",
   "about": "support_a, support_b, forces [{x, y, z, moment_y, moment_z}]: load on each bearing and largest bending moment",
   "keys": "forces, support_a, support_b",
@@ -5294,10 +5211,18 @@
    ]
   }
  },
+ "shaft_torsion_bending": {
+  "tool": "eng_calc",
+  "subject": "bearings_drives",
+  "title": "bearings, bushings, shafts, screws and guides; gears, belts, chains, ropes, brakes",
+  "what": "shaft: diameter for torque and bending, shear stress, twist angle, power transmitted",
+  "about": "T or P with n, M, d (d_i) or sigma_allow, criterion: stress of a shaft or its diameter",
+  "keys": "G, L, M, P, T, criterion (von_mises|tresca), d, d_i, n, sigma_allow"
+ },
  "critical_speed": {
   "tool": "eng_calc",
   "subject": "bearings_drives",
-  "title": "bearings, bushings, shafts and drives: wear, critical speed, chains, worm and bevel gears, keys, brakes",
+  "title": "bearings, bushings, shafts, screws and guides; gears, belts, chains, ropes, brakes",
   "what": "critical whirling speed of a shaft",
   "about": "d, L, masses [[kg, position]], n: whirling speed of a shaft on two bearings",
   "keys": "E, L, d, d_i, masses, n, rho",
@@ -5316,35 +5241,18 @@
    ]
   }
  },
- "bushing_wear": {
+ "bearing_life": {
   "tool": "eng_calc",
   "subject": "bearings_drives",
-  "title": "bearings, bushings, shafts and drives: wear, critical speed, chains, worm and bevel gears, keys, brakes",
-  "what": "wear and life of a plain bushing, pv",
-  "about": "F, d, L, n or swing_deg with cycles_per_second; wear_rate in mm3/(N m), wear_allowed: life in hours; p_limit, v_limit, pv_limit (MPa m/s)",
-  "keys": "F, L, cycles_per_second, d, life_required, mu, n, p_limit, pv_limit, swing_deg, v_limit, wear_allowed, wear_rate",
-  "example": {
-   "F": 400,
-   "d": 0.02,
-   "L": 0.02,
-   "n": [
-    60,
-    "rpm"
-   ],
-   "wear_rate": 2e-06,
-   "wear_allowed": 0.0002,
-   "life_required": [
-    2000,
-    "h"
-   ],
-   "mu": 0.15,
-   "pv_limit": 1.0
-  }
+  "title": "bearings, bushings, shafts, screws and guides; gears, belts, chains, ropes, brakes",
+  "what": "life of ball and roller bearings, L10 hours, dynamic load",
+  "about": "C, P or Fr with Fa, type ball or roller, n, L10h_req: life of a rolling bearing",
+  "keys": "C, Fa, Fr, L10h_req, P, X, Y, a1, n, p, type (ball|roller)"
  },
  "bearing_spectrum": {
   "tool": "eng_calc",
   "subject": "bearings_drives",
-  "title": "bearings, bushings, shafts and drives: wear, critical speed, chains, worm and bevel gears, keys, brakes",
+  "title": "bearings, bushings, shafts, screws and guides; gears, belts, chains, ropes, brakes",
   "what": "bearing life with loads that change, static safety",
   "about": "segments [[load, speed, share of the time], ...], type ball or roller, C, C0, life_required: equivalent load, life, static safety",
   "keys": "C, C0, a1, life_required, segments, static_load, type (ball|roller)",
@@ -5375,10 +5283,43 @@
    ]
   }
  },
+ "journal_bearing": {
+  "tool": "eng_calc",
+  "subject": "bearings_drives",
+  "title": "bearings, bushings, shafts, screws and guides; gears, belts, chains, ropes, brakes",
+  "what": "plain journal bearing with oil film: friction, Sommerfeld number",
+  "about": "mu, r, c, l, W, N or rpm: Sommerfeld number, friction torque, loss",
+  "keys": "D, N, P, W, c, l, mu, r, rpm"
+ },
+ "bushing_wear": {
+  "tool": "eng_calc",
+  "subject": "bearings_drives",
+  "title": "bearings, bushings, shafts, screws and guides; gears, belts, chains, ropes, brakes",
+  "what": "wear and life of a plain bushing, pv",
+  "about": "F, d, L, n or swing_deg with cycles_per_second; wear_rate in mm3/(N m), wear_allowed: life in hours; p_limit, v_limit, pv_limit (MPa m/s)",
+  "keys": "F, L, cycles_per_second, d, life_required, mu, n, p_limit, pv_limit, swing_deg, v_limit, wear_allowed, wear_rate",
+  "example": {
+   "F": 400,
+   "d": 0.02,
+   "L": 0.02,
+   "n": [
+    60,
+    "rpm"
+   ],
+   "wear_rate": 2e-06,
+   "wear_allowed": 0.0002,
+   "life_required": [
+    2000,
+    "h"
+   ],
+   "mu": 0.15,
+   "pv_limit": 1.0
+  }
+ },
  "linear_motion": {
   "tool": "eng_calc",
   "subject": "bearings_drives",
-  "title": "bearings, bushings, shafts and drives: wear, critical speed, chains, worm and bevel gears, keys, brakes",
+  "title": "bearings, bushings, shafts, screws and guides; gears, belts, chains, ropes, brakes",
   "what": "ball screw and linear guide: torque, life, speed",
   "about": "kind screw (F, lead, C, n, root_diameter, free_length, support) or guide (C, F, type, speed): life in km, torque, buckling, critical speed",
   "keys": "C, E, F, efficiency, free_length, kind (screw|guide), lead, n, rho, root_diameter, speed, support (fixed_free|supported_supported|fixed_supported|fixed_fixed), type (ball|roller)",
@@ -5395,30 +5336,42 @@
    "free_length": 0.8
   }
  },
- "chain_drive": {
+ "gear_spur": {
   "tool": "eng_calc",
-  "subject": "bearings_drives",
-  "title": "bearings, bushings, shafts and drives: wear, critical speed, chains, worm and bevel gears, keys, brakes",
-  "what": "roller chain and sprockets",
-  "about": "pitch, z1, z2, n1, P, center, breaking_load: links, speed, pull, safety",
-  "keys": "P, breaking_load, center, n1, pitch, service_factor, z1, z2",
+  "subject": "gears_belts",
+  "title": "bearings, bushings, shafts, screws and guides; gears, belts, chains, ropes, brakes",
+  "what": "spur gear: module, teeth, centre distance, forces, tooth bending stress of Lewis",
+  "about": "m, z1, z2, b, T1 or P with n1, alpha_deg, beta_deg, Y: size, forces, bending stress of the teeth",
+  "keys": "P, T1, Y, alpha_deg, b, beta_deg, m, n1, z1, z2"
+ },
+ "gear_contact": {
+  "tool": "eng_calc",
+  "subject": "gears_belts",
+  "title": "bearings, bushings, shafts, screws and guides; gears, belts, chains, ropes, brakes",
+  "what": "contact pressure of gear teeth, pitting, Hertz",
+  "about": "m, z1, z2, b, T1, sigma_allow: contact stress of the teeth (pitting)",
+  "keys": "E1, E2, T1, alpha_deg, b, load_factor, m, nu1, nu2, sigma_allow, z1, z2",
   "example": {
-   "pitch": 0.0127,
-   "z1": 17,
-   "z2": 38,
-   "n1": [
-    700,
-    "rpm"
-   ],
-   "P": 2000,
-   "center": 0.4,
-   "breaking_load": 18000
+   "m": 0.002,
+   "z1": 18,
+   "z2": 54,
+   "b": 0.02,
+   "T1": 10,
+   "sigma_allow": 1100000000.0
   }
+ },
+ "planetary_gear": {
+  "tool": "eng_calc",
+  "subject": "gears_belts",
+  "title": "bearings, bushings, shafts, screws and guides; gears, belts, chains, ropes, brakes",
+  "what": "planetary epicyclic gear train: ratio, speeds",
+  "about": "N_s, N_r, two of omega_s, omega_r, omega_c: speeds of the train; differential",
+  "keys": "N_r, N_s, mode (planetary|differential), omega_L, omega_R, omega_c, omega_r, omega_s"
  },
  "worm_gear": {
   "tool": "eng_calc",
-  "subject": "bearings_drives",
-  "title": "bearings, bushings, shafts and drives: wear, critical speed, chains, worm and bevel gears, keys, brakes",
+  "subject": "gears_belts",
+  "title": "bearings, bushings, shafts, screws and guides; gears, belts, chains, ropes, brakes",
   "what": "worm gear: efficiency, forces, self-locking",
   "about": "m, z1, z2, d1, mu, T1 or P with n1: ratio, efficiency, self-locking, forces, heat",
   "keys": "P, T1, alpha_deg, d1, m, mu, n1, z1, z2",
@@ -5437,8 +5390,8 @@
  },
  "bevel_gear": {
   "tool": "eng_calc",
-  "subject": "bearings_drives",
-  "title": "bearings, bushings, shafts and drives: wear, critical speed, chains, worm and bevel gears, keys, brakes",
+  "subject": "gears_belts",
+  "title": "bearings, bushings, shafts, screws and guides; gears, belts, chains, ropes, brakes",
   "what": "bevel gear forces and geometry",
   "about": "m, z1, z2, shaft_angle_deg, b, T1: cone angles and forces",
   "keys": "P, T1, alpha_deg, b, m, n1, shaft_angle_deg, z1, z2",
@@ -5450,43 +5403,56 @@
    "T1": 30
   }
  },
- "gear_contact": {
+ "belt_drive": {
   "tool": "eng_calc",
-  "subject": "bearings_drives",
-  "title": "bearings, bushings, shafts and drives: wear, critical speed, chains, worm and bevel gears, keys, brakes",
-  "what": "contact pressure of gear teeth, pitting, Hertz",
-  "about": "m, z1, z2, b, T1, sigma_allow: contact stress of the teeth (pitting)",
-  "keys": "E1, E2, T1, alpha_deg, b, load_factor, m, nu1, nu2, sigma_allow, z1, z2",
+  "subject": "gears_belts",
+  "title": "bearings, bushings, shafts, screws and guides; gears, belts, chains, ropes, brakes",
+  "what": "belt drive, pulley: tension, length, power",
+  "about": "D, d, C, n, P, mu, groove_deg, m_l: length, wrap, tensions of flat and V belts",
+  "keys": "C, D, P, d, groove_deg, m_l, mu, n"
+ },
+ "chain_drive": {
+  "tool": "eng_calc",
+  "subject": "gears_belts",
+  "title": "bearings, bushings, shafts, screws and guides; gears, belts, chains, ropes, brakes",
+  "what": "roller chain and sprockets",
+  "about": "pitch, z1, z2, n1, P, center, breaking_load: links, speed, pull, safety",
+  "keys": "P, breaking_load, center, n1, pitch, service_factor, z1, z2",
   "example": {
-   "m": 0.002,
-   "z1": 18,
-   "z2": 54,
-   "b": 0.02,
-   "T1": 10,
-   "sigma_allow": 1100000000.0
+   "pitch": 0.0127,
+   "z1": 17,
+   "z2": 38,
+   "n1": [
+    700,
+    "rpm"
+   ],
+   "P": 2000,
+   "center": 0.4,
+   "breaking_load": 18000
   }
  },
- "key_joint": {
+ "rope_drum": {
   "tool": "eng_calc",
-  "subject": "bearings_drives",
-  "title": "bearings, bushings, shafts and drives: wear, critical speed, chains, worm and bevel gears, keys, brakes",
-  "what": "key between shaft and hub, spline: length and pressure",
-  "about": "kind key (d, T, b, h, l) or spline (teeth, contact_height): pressure, shear, length needed",
-  "keys": "T, b, contact_height, d, h, kind (key|spline), l, load_share, p_allow, tau_allow, teeth",
+  "subject": "gears_belts",
+  "title": "bearings, bushings, shafts, screws and guides; gears, belts, chains, ropes, brakes",
+  "what": "winch: rope, drum, pulley, lifting force, hoist",
+  "about": "load, parts (falls of rope), rope_diameter, drum_diameter, breaking_load, speed, rope_length with drum_length",
+  "keys": "breaking_load, drum_diameter, drum_length, load, parts, rope_diameter, rope_length, sheave_efficiency, speed",
   "example": {
-   "d": 0.03,
-   "T": 120,
-   "b": 0.008,
-   "h": 0.007,
-   "l": 0.04,
-   "p_allow": 100000000.0,
-   "tau_allow": 60000000.0
+   "load": 10000,
+   "parts": 2,
+   "rope_diameter": 0.008,
+   "drum_diameter": 0.2,
+   "breaking_load": 40000,
+   "speed": 0.1,
+   "rope_length": 30,
+   "drum_length": 0.3
   }
  },
  "brake_clutch": {
   "tool": "eng_calc",
-  "subject": "bearings_drives",
-  "title": "bearings, bushings, shafts and drives: wear, critical speed, chains, worm and bevel gears, keys, brakes",
+  "subject": "gears_belts",
+  "title": "bearings, bushings, shafts, screws and guides; gears, belts, chains, ropes, brakes",
   "what": "disc brake and clutch torque, friction plates",
   "about": "kind disc (r_o, r_i, faces, theory), band (wrap_deg, r) or block (r); mu, F or torque_needed; inertia and omega: stop time and heat",
   "keys": "F, cp, faces, heated_mass, inertia, kind (disc|band|block), load_torque, mu, omega, r, r_i, r_o, theory (uniform_wear|uniform_pressure), torque_needed, wrap_deg",
@@ -5502,28 +5468,10 @@
    "heated_mass": 1.2
   }
  },
- "rope_drum": {
-  "tool": "eng_calc",
-  "subject": "bearings_drives",
-  "title": "bearings, bushings, shafts and drives: wear, critical speed, chains, worm and bevel gears, keys, brakes",
-  "what": "winch: rope, drum, pulley, lifting force, hoist",
-  "about": "load, parts (falls of rope), rope_diameter, drum_diameter, breaking_load, speed, rope_length with drum_length",
-  "keys": "breaking_load, drum_diameter, drum_length, load, parts, rope_diameter, rope_length, sheave_efficiency, speed",
-  "example": {
-   "load": 10000,
-   "parts": 2,
-   "rope_diameter": 0.008,
-   "drum_diameter": 0.2,
-   "breaking_load": 40000,
-   "speed": 0.1,
-   "rope_length": 30,
-   "drum_length": 0.3
-  }
- },
  "column_resistance": {
   "tool": "eng_calc",
   "subject": "constructions",
-  "title": "constructions: columns and scaffolds, snow and wind, footings, soils, walls, concrete, timber, stairs",
+  "title": "constructions: columns and scaffolds, snow and wind, concrete, timber, stairs; soils, footings, retaining walls",
   "what": "steel column or strut resistance to compression, Eurocode 3",
   "about": "A, I, L, end or K, fy, curve a0, a, b, c or d, gamma_M1, N: resistance of a real column or scaffold post",
   "keys": "A, E, I, K, L, N, curve (a0|a|b|c|d), end (pinned_pinned|fixed_free|fixed_pinned|fixed_fixed), fy, gamma_M1",
@@ -5540,7 +5488,7 @@
  "snow_wind_load": {
   "tool": "eng_calc",
   "subject": "constructions",
-  "title": "constructions: columns and scaffolds, snow and wind, footings, soils, walls, concrete, timber, stairs",
+  "title": "constructions: columns and scaffolds, snow and wind, concrete, timber, stairs; soils, footings, retaining walls",
   "what": "snow load on a roof and wind load on a building",
   "about": "mode snow (q_ground, roof_deg) or wind (v_ref, terrain I to V, z, cp, area)",
   "keys": "air_density, area, cd, cp, exposure, k_r, mode (snow|wind), q_ground, roof_deg, terrain (I|II|III|IV|V), thermal, topography, v_ref, z, z_0, z_min",
@@ -5550,10 +5498,74 @@
    "roof_deg": 35
   }
  },
- "footing_pressure": {
+ "concrete_section": {
   "tool": "eng_calc",
   "subject": "constructions",
-  "title": "constructions: columns and scaffolds, snow and wind, footings, soils, walls, concrete, timber, stairs",
+  "title": "constructions: columns and scaffolds, snow and wind, concrete, timber, stairs; soils, footings, retaining walls",
+  "what": "reinforced concrete section: steel bars, resisting moment",
+  "about": "b, h, d, f_ck, f_yk, A_s, A_s2, M, V: bending resistance, steel needed, shear without stirrups",
+  "keys": "A_s, A_s2, M, V, alpha_cc, b, d, d_2, f_ck, f_yk, gamma_c, gamma_s, h",
+  "example": {
+   "b": 0.3,
+   "h": 0.5,
+   "d": 0.45,
+   "A_s": 0.000942,
+   "f_ck": 25000000.0,
+   "f_yk": 450000000.0,
+   "M": 100000,
+   "V": 50000
+  }
+ },
+ "timber_beam": {
+  "tool": "eng_calc",
+  "subject": "constructions",
+  "title": "constructions: columns and scaffolds, snow and wind, concrete, timber, stairs; soils, footings, retaining walls",
+  "what": "timber wood beam or joist: strength and deflection, Eurocode 5",
+  "about": "b, h, L, q or F, f_mk, f_vk, k_mod, E, q_service, k_def: bending, shear, deflection",
+  "keys": "E, F, L, b, f_mk, f_vk, gamma_M, h, k_cr, k_crit, k_def, k_mod, q, q_service",
+  "example": {
+   "b": 0.12,
+   "h": 0.24,
+   "L": 4,
+   "q": 4000,
+   "f_mk": 24000000.0,
+   "f_vk": 4000000.0,
+   "k_mod": 0.8,
+   "E": 11000000000.0,
+   "q_service": 2800,
+   "k_def": 0.6
+  }
+ },
+ "stairs_ramp": {
+  "tool": "eng_calc",
+  "subject": "constructions",
+  "title": "constructions: columns and scaffolds, snow and wind, concrete, timber, stairs; soils, footings, retaining walls",
+  "what": "stairs and ramps: riser, tread, slope",
+  "about": "height with rise and going (stairs) or run, max_slope (ramp)",
+  "keys": "going, height, max_slope, rise, run",
+  "example": {
+   "height": 2.9
+  }
+ },
+ "facade_anchors": {
+  "tool": "eng_calc",
+  "subject": "constructions",
+  "title": "constructions: columns and scaffolds, snow and wind, concrete, timber, stairs; soils, footings, retaining walls",
+  "what": "scaffold and facade anchors, pull of the wind",
+  "about": "wind_pressure, anchor_capacity, spacing_x and spacing_y, area: anchors of a scaffold or a facade",
+  "keys": "anchor_capacity, area, height, safety, spacing_x, spacing_y, width, wind_pressure",
+  "example": {
+   "wind_pressure": 900,
+   "anchor_capacity": 12000,
+   "spacing_x": 3.6,
+   "spacing_y": 2,
+   "area": 150
+  }
+ },
+ "footing_pressure": {
+  "tool": "eng_calc",
+  "subject": "soil_foundations",
+  "title": "constructions: columns and scaffolds, snow and wind, concrete, timber, stairs; soils, footings, retaining walls",
   "what": "footing: soil pressure under a foundation plinth",
   "about": "B, L, N, M_B, M_L: pressure under a footing, lift, effective area",
   "keys": "B, L, M_B, M_L, N, q_allow",
@@ -5567,8 +5579,8 @@
  },
  "bearing_capacity": {
   "tool": "eng_calc",
-  "subject": "constructions",
-  "title": "constructions: columns and scaffolds, snow and wind, footings, soils, walls, concrete, timber, stairs",
+  "subject": "soil_foundations",
+  "title": "constructions: columns and scaffolds, snow and wind, concrete, timber, stairs; soils, footings, retaining walls",
   "what": "bearing capacity of the soil, foundation",
   "about": "B, L, depth, gamma (N/m3), phi_deg with c or c_u, H and N, gamma_R: limit pressure of the soil (EN 1997-1 annex D)",
   "keys": "B, H, L, N, c, c_u, depth, gamma, gamma_R, gamma_deep, phi_deg, q",
@@ -5586,8 +5598,8 @@
  },
  "soil_settlement": {
   "tool": "eng_calc",
-  "subject": "constructions",
-  "title": "constructions: columns and scaffolds, snow and wind, footings, soils, walls, concrete, timber, stairs",
+  "subject": "soil_foundations",
+  "title": "constructions: columns and scaffolds, snow and wind, concrete, timber, stairs; soils, footings, retaining walls",
   "what": "settlement of the soil under a building",
   "about": "q, B with E_s, or L with layers [[thickness, oedometric modulus], ...]",
   "keys": "B, E_s, L, layers, nu, q, shape_factor, step",
@@ -5599,8 +5611,8 @@
  },
  "earth_pressure": {
   "tool": "eng_calc",
-  "subject": "constructions",
-  "title": "constructions: columns and scaffolds, snow and wind, footings, soils, walls, concrete, timber, stairs",
+  "subject": "soil_foundations",
+  "title": "constructions: columns and scaffolds, snow and wind, concrete, timber, stairs; soils, footings, retaining walls",
   "what": "earth pressure on a wall, active and passive",
   "about": "H, gamma (N/m3), phi_deg, delta_deg, backfill_deg, wall_deg, c, q, water_depth with gamma_sat, state active, at_rest or passive",
   "keys": "H, backfill_deg, c, delta_deg, gamma, gamma_sat, phi_deg, q, state (active|at_rest|passive), wall_deg, water_depth",
@@ -5613,8 +5625,8 @@
  },
  "retaining_wall": {
   "tool": "eng_calc",
-  "subject": "constructions",
-  "title": "constructions: columns and scaffolds, snow and wind, footings, soils, walls, concrete, timber, stairs",
+  "subject": "soil_foundations",
+  "title": "constructions: columns and scaffolds, snow and wind, concrete, timber, stairs; soils, footings, retaining walls",
   "what": "retaining wall: overturning, sliding, stability",
   "about": "weights [[N/m, distance from the toe], ...], thrust, thrust_arm, B, mu: overturning, sliding, pressure",
   "keys": "B, mu, passive, q_allow, thrust, thrust_arm, vertical_arm, vertical_thrust, weights",
@@ -5636,74 +5648,10 @@
    "q_allow": 200000
   }
  },
- "concrete_section": {
-  "tool": "eng_calc",
-  "subject": "constructions",
-  "title": "constructions: columns and scaffolds, snow and wind, footings, soils, walls, concrete, timber, stairs",
-  "what": "reinforced concrete section: steel bars, resisting moment",
-  "about": "b, h, d, f_ck, f_yk, A_s, A_s2, M, V: bending resistance, steel needed, shear without stirrups",
-  "keys": "A_s, A_s2, M, V, alpha_cc, b, d, d_2, f_ck, f_yk, gamma_c, gamma_s, h",
-  "example": {
-   "b": 0.3,
-   "h": 0.5,
-   "d": 0.45,
-   "A_s": 0.000942,
-   "f_ck": 25000000.0,
-   "f_yk": 450000000.0,
-   "M": 100000,
-   "V": 50000
-  }
- },
- "timber_beam": {
-  "tool": "eng_calc",
-  "subject": "constructions",
-  "title": "constructions: columns and scaffolds, snow and wind, footings, soils, walls, concrete, timber, stairs",
-  "what": "timber wood beam or joist: strength and deflection, Eurocode 5",
-  "about": "b, h, L, q or F, f_mk, f_vk, k_mod, E, q_service, k_def: bending, shear, deflection",
-  "keys": "E, F, L, b, f_mk, f_vk, gamma_M, h, k_cr, k_crit, k_def, k_mod, q, q_service",
-  "example": {
-   "b": 0.12,
-   "h": 0.24,
-   "L": 4,
-   "q": 4000,
-   "f_mk": 24000000.0,
-   "f_vk": 4000000.0,
-   "k_mod": 0.8,
-   "E": 11000000000.0,
-   "q_service": 2800,
-   "k_def": 0.6
-  }
- },
- "stairs_ramp": {
-  "tool": "eng_calc",
-  "subject": "constructions",
-  "title": "constructions: columns and scaffolds, snow and wind, footings, soils, walls, concrete, timber, stairs",
-  "what": "stairs and ramps: riser, tread, slope",
-  "about": "height with rise and going (stairs) or run, max_slope (ramp)",
-  "keys": "going, height, max_slope, rise, run",
-  "example": {
-   "height": 2.9
-  }
- },
- "facade_anchors": {
-  "tool": "eng_calc",
-  "subject": "constructions",
-  "title": "constructions: columns and scaffolds, snow and wind, footings, soils, walls, concrete, timber, stairs",
-  "what": "scaffold and facade anchors, pull of the wind",
-  "about": "wind_pressure, anchor_capacity, spacing_x and spacing_y, area: anchors of a scaffold or a facade",
-  "keys": "anchor_capacity, area, height, safety, spacing_x, spacing_y, width, wind_pressure",
-  "example": {
-   "wind_pressure": 900,
-   "anchor_capacity": 12000,
-   "spacing_x": 3.6,
-   "spacing_y": 2,
-   "area": 150
-  }
- },
  "slope_stability": {
   "tool": "eng_calc",
-  "subject": "constructions",
-  "title": "constructions: columns and scaffolds, snow and wind, footings, soils, walls, concrete, timber, stairs",
+  "subject": "soil_foundations",
+  "title": "constructions: columns and scaffolds, snow and wind, concrete, timber, stairs; soils, footings, retaining walls",
   "what": "stability of a slope, landslide",
   "about": "slope_deg, phi_deg, c, gamma, z, water_ratio: long uniform slope",
   "keys": "c, gamma, phi_deg, slope_deg, water_ratio, z",
@@ -6700,7 +6648,7 @@
  "sheet_bend": {
   "tool": "eng_calc",
   "subject": "forming_molding",
-  "title": "forming, moulding, casting, welding heat, hardness; milled parts, laser cutting, hot end and bed of a 3D printer",
+  "title": "forming, moulding, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
   "what": "bending of sheet metal: bend allowance, flat length, press force",
   "about": "t, angle_deg (how much the sheet turns), r, K, flanges [outer lengths], Rm with length (force), Re (springback): flat length, force, overbend",
   "keys": "E, K, Re, Rm, angle_deg, die_width, flanges, legs_to (outer_corner|tangent), length, r, t",
@@ -6721,7 +6669,7 @@
  "sheet_blanking": {
   "tool": "eng_calc",
   "subject": "forming_molding",
-  "title": "forming, moulding, casting, welding heat, hardness; milled parts, laser cutting, hot end and bed of a 3D printer",
+  "title": "forming, moulding, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
   "what": "punching and blanking force of sheet metal, clearance",
   "about": "perimeter or shapes [[perimeter, number], ...], t, Rm: force, clearance",
   "keys": "Rm, clearance_ratio, perimeter, shapes, shear_factor, strip_factor, t",
@@ -6743,7 +6691,7 @@
  "deep_drawing": {
   "tool": "eng_calc",
   "subject": "forming_molding",
-  "title": "forming, moulding, casting, welding heat, hardness; milled parts, laser cutting, hot end and bed of a 3D printer",
+  "title": "forming, moulding, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
   "what": "deep drawing: blank diameter, force, number of draws",
   "about": "d, h, t, first_ratio, next_ratio, Rm: blank, number of draws, force",
   "keys": "D, Rm, d, first_ratio, flange_trim, h, next_ratio, t",
@@ -6757,7 +6705,7 @@
  "injection_molding": {
   "tool": "eng_calc",
   "subject": "forming_molding",
-  "title": "forming, moulding, casting, welding heat, hardness; milled parts, laser cutting, hot end and bed of a 3D printer",
+  "title": "forming, moulding, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
   "what": "plastic injection molding: clamping force, cooling time, shrinkage",
   "about": "projected_area, cavities, cavity_pressure; wall, melt_temperature, mold_temperature, eject_temperature, diffusivity; shrinkage with part_size: clamp, cooling, cycle, cavity size",
   "keys": "cavities, cavity_pressure, coolant_cp, coolant_flow, cp, criterion (centre|mean), diffusivity, eject_temperature, melt_temperature, mold_temperature, other_time, part_mass, part_size, projected_area, runner_mass, safety, shrinkage, wall",
@@ -6782,7 +6730,7 @@
  "casting": {
   "tool": "eng_calc",
   "subject": "forming_molding",
-  "title": "forming, moulding, casting, welding heat, hardness; milled parts, laser cutting, hot end and bed of a 3D printer",
+  "title": "forming, moulding, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
   "what": "metal casting: riser, solidification time, shrinkage",
   "about": "volume, surface, chvorinov (s/m2), shrinkage, head and gate_time: modulus, riser, solidification, gates",
   "keys": "chvorinov, density, discharge, exponent, gate_time, head, riser_ratio, shrinkage, surface, volume",
@@ -6798,7 +6746,7 @@
  "welding_heat": {
   "tool": "eng_calc",
   "subject": "forming_molding",
-  "title": "forming, moulding, casting, welding heat, hardness; milled parts, laser cutting, hot end and bed of a 3D printer",
+  "title": "forming, moulding, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
   "what": "welding heat input, preheat, carbon equivalent",
   "about": "U, I, speed, efficiency, composition {C, Mn, Cr, Mo, V, Ni, Cu} in %, thickness, preheat, HD (hydrogen of the filler): heat input, carbon equivalent, t8/5, preheat needed",
   "keys": "HD, I, U, composition, efficiency, joint_factor, preheat, speed, thickness",
@@ -6818,7 +6766,7 @@
  "hardness_convert": {
   "tool": "eng_calc",
   "subject": "forming_molding",
-  "title": "forming, moulding, casting, welding heat, hardness; milled parts, laser cutting, hot end and bed of a 3D printer",
+  "title": "forming, moulding, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
   "what": "hardness conversion HRC HB HV, tensile strength",
   "about": "one of HV, HB, HRC, Rm; or carbon (%): other scales, strength, hardness after quenching",
   "keys": "HB, HRC, HV, Rm, carbon",
@@ -6826,10 +6774,50 @@
    "HRC": 50
   }
  },
+ "cnc_machining": {
+  "tool": "eng_calc",
+  "subject": "machine_tools",
+  "title": "forming, moulding, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
+  "what": "cutting speed, spindle speed, feed, power for milling, turning and drilling",
+  "about": "D, Vc or n, fz, z, ap, ae, kc, f: speed, feed and power of milling, turning and drilling",
+  "keys": "D, Vc, ae, ap, eta, f, fz, kc, mode (turning|milling|drilling), n, z"
+ },
+ "milling_force": {
+  "tool": "eng_calc",
+  "subject": "machine_tools",
+  "title": "forming, moulding, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
+  "what": "cutting force and spindle power of milling, end mill, chip load",
+  "about": "material, tool_d, teeth, n, feed, depth, width: force, power",
+  "keys": "depth, efficiency, feed, feed_per_tooth, kc11, material (aluminium|brass|steel|stainless|plastic|hardwood), mc, n, runout, teeth, tool_d, width",
+  "example": {
+   "material": "aluminium",
+   "tool_d": [
+    6,
+    "mm"
+   ],
+   "teeth": 2,
+   "n": [
+    18000,
+    "rpm"
+   ],
+   "feed": [
+    1200,
+    "mm/min"
+   ],
+   "depth": [
+    2,
+    "mm"
+   ],
+   "width": [
+    3,
+    "mm"
+   ]
+  }
+ },
  "tool_deflection": {
   "tool": "eng_calc",
-  "subject": "forming_molding",
-  "title": "forming, moulding, casting, welding heat, hardness; milled parts, laser cutting, hot end and bed of a 3D printer",
+  "subject": "machine_tools",
+  "title": "forming, moulding, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
   "what": "deflection of an end mill or boring bar, chatter",
   "about": "d, overhang, F or kc with mc, ap, fz, holder_stiffness, tolerance: how much a cutter bends",
   "keys": "E, F, ap, core_ratio, d, fz, holder_stiffness, kc, mc, overhang, teeth_engaged, tolerance, width",
@@ -6844,8 +6832,8 @@
  },
  "milled_part": {
   "tool": "eng_calc",
-  "subject": "forming_molding",
-  "title": "forming, moulding, casting, welding heat, hardness; milled parts, laser cutting, hot end and bed of a 3D printer",
+  "subject": "machine_tools",
+  "title": "forming, moulding, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
   "what": "milled pocket and thin wall: corner radius, end mill bending, minimum wall",
   "about": "tool_d or corner_radius, pocket_depth, force, wall_t, wall_h: corner radii, bending of end mill and wall",
   "keys": "E_part, E_tool, corner_radius, force, limit, pocket_depth, tool_d, wall_h, wall_l, wall_t",
@@ -6865,12 +6853,67 @@
    ]
   }
  },
+ "gantry_stiffness": {
+  "tool": "eng_calc",
+  "subject": "machine_tools",
+  "title": "forming, moulding, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
+  "what": "stiffness of the gantry of a CNC router, deflection of the beam at the tool",
+  "about": "force, span, E, I, J, offset of the tool, ends: deflection of the beam",
+  "keys": "E, G, I, J, column_stiffness, ends (fixed|hinged), force, limit, offset, rail_stiffness, span",
+  "example": {
+   "force": 100,
+   "span": 0.4,
+   "E": [
+    70,
+    "GPa"
+   ],
+   "I": [
+    60,
+    "cm4"
+   ],
+   "J": [
+    80,
+    "cm4"
+   ],
+   "offset": 0.1,
+   "limit": [
+    0.02,
+    "mm"
+   ]
+  }
+ },
+ "rail_load": {
+  "tool": "eng_calc",
+  "subject": "machine_tools",
+  "title": "forming, moulding, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
+  "what": "linear rails and carriages: load, static safety and life",
+  "about": "force_x, force_y, force_z, point, rail_spacing, carriage_spacing, C, C0: load of four carriages, life",
+  "keys": "C, C0, carriage_spacing, distance, force_x, force_y, force_z, point, rail_spacing, reference_km, shock, weight",
+  "example": {
+   "force_x": 100,
+   "force_y": 60,
+   "force_z": -80,
+   "point": [
+    0,
+    0,
+    -0.1
+   ],
+   "rail_spacing": 0.15,
+   "carriage_spacing": 0.12,
+   "C": 8000,
+   "C0": 12000,
+   "distance": [
+    2,
+    "m/min"
+   ]
+  }
+ },
  "laser_spot": {
   "tool": "eng_calc",
-  "subject": "forming_molding",
-  "title": "forming, moulding, casting, welding heat, hardness; milled parts, laser cutting, hot end and bed of a 3D printer",
+  "subject": "machine_tools",
+  "title": "forming, moulding, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
   "what": "laser cutter or engraver: focus spot, power density, cutting depth, eye safety distance",
-  "about": "power, wavelength, beam_d with focal_length or spot_d, speed, absorption: spot, depth, danger to the eye. Heat of a 3D printer: hotend_power: material, flow or print_speed with line_width and layer_height, melt_length: heater and largest flow",
+  "about": "power, wavelength, beam_d with focal_length or spot_d, speed, absorption: spot, depth, danger to the eye",
   "keys": "M2, T_change, absorption, beam_d, cp, divergence_mrad, exposure_limit, focal_length, latent, power, rho, speed, spot_d, wavelength",
   "example": {
    "power": 10,
@@ -6891,49 +6934,6 @@
    "cp": 2000,
    "T_change": 300,
    "latent": 2000000
-  }
- },
- "hotend_power": {
-  "tool": "eng_calc",
-  "subject": "forming_molding",
-  "title": "forming, moulding, casting, welding heat, hardness; milled parts, laser cutting, hot end and bed of a 3D printer",
-  "what": "3D printer hot end: heater power, melt zone, largest volumetric flow",
-  "about": "material, flow or print_speed with line_width and layer_height, melt_length: heater and largest flow",
-  "keys": "T_nozzle, T_room, core_share, cp, filament_d, flow, heater_power, k, layer_height, line_width, loss, material (PLA|PETG|ABS|ASA|PC|PA), melt_length, print_speed, rho",
-  "example": {
-   "material": "PLA",
-   "print_speed": [
-    60,
-    "mm/s"
-   ],
-   "line_width": [
-    0.45,
-    "mm"
-   ],
-   "layer_height": [
-    0.2,
-    "mm"
-   ],
-   "heater_power": 40
-  }
- },
- "heated_bed": {
-  "tool": "eng_calc",
-  "subject": "forming_molding",
-  "title": "forming, moulding, casting, welding heat, hardness; milled parts, laser cutting, hot end and bed of a 3D printer",
-  "what": "heated bed of a 3D printer: power, heating time, heat losses, current",
-  "about": "width, length, T_bed, mass, power or time, voltage",
-  "keys": "T_bed, T_room, cp, emissivity, insulation, insulation_k, length, mass, power, time, voltage, width",
-  "example": {
-   "width": 0.35,
-   "length": 0.35,
-   "T_bed": [
-    100,
-    "C"
-   ],
-   "mass": 1.6,
-   "power": 500,
-   "voltage": 230
   }
  },
  "component_reliability": {
@@ -7133,6 +7133,36 @@
    "fuel_price": 0.11
   }
  },
+ "expansion_vessel": {
+  "tool": "eng_calc",
+  "subject": "building_services",
+  "title": "building services: heating, heat pumps, ducts, cooling, flues, water, sun, rain; shelter air, filters, disinfection",
+  "what": "expansion vessel of a heating system, volume",
+  "about": "water_volume, fill_temperature, max_temperature, static_height, safety_valve (gauge)",
+  "keys": "fill_temperature, max_temperature, safety_valve, static_height, water_volume",
+  "example": {
+   "water_volume": 0.2,
+   "max_temperature": 70,
+   "static_height": 8,
+   "safety_valve": 300000.0
+  }
+ },
+ "chimney_draft": {
+  "tool": "eng_calc",
+  "subject": "building_services",
+  "title": "building services: heating, heat pumps, ducts, cooling, flues, water, sun, rain; shelter air, filters, disinfection",
+  "what": "chimney draught, flue diameter",
+  "about": "height, gas_temperature, ambient, diameter with mass_flow, needed",
+  "keys": "K, ambient, diameter, gas_temperature, height, mass_flow, needed, roughness",
+  "example": {
+   "height": 7,
+   "gas_temperature": 150,
+   "ambient": 10,
+   "diameter": 0.15,
+   "mass_flow": 0.015,
+   "needed": 12
+  }
+ },
  "air_duct": {
   "tool": "eng_calc",
   "subject": "building_services",
@@ -7185,39 +7215,9 @@
    "inside": 26
   }
  },
- "expansion_vessel": {
-  "tool": "eng_calc",
-  "subject": "building_services",
-  "title": "building services: heating, heat pumps, ducts, cooling, flues, water, sun, rain; shelter air, filters, disinfection",
-  "what": "expansion vessel of a heating system, volume",
-  "about": "water_volume, fill_temperature, max_temperature, static_height, safety_valve (gauge)",
-  "keys": "fill_temperature, max_temperature, safety_valve, static_height, water_volume",
-  "example": {
-   "water_volume": 0.2,
-   "max_temperature": 70,
-   "static_height": 8,
-   "safety_valve": 300000.0
-  }
- },
- "chimney_draft": {
-  "tool": "eng_calc",
-  "subject": "building_services",
-  "title": "building services: heating, heat pumps, ducts, cooling, flues, water, sun, rain; shelter air, filters, disinfection",
-  "what": "chimney draught, flue diameter",
-  "about": "height, gas_temperature, ambient, diameter with mass_flow, needed",
-  "keys": "K, ambient, diameter, gas_temperature, height, mass_flow, needed, roughness",
-  "example": {
-   "height": 7,
-   "gas_temperature": 150,
-   "ambient": 10,
-   "diameter": 0.15,
-   "mass_flow": 0.015,
-   "needed": 12
-  }
- },
  "simultaneous_demand": {
   "tool": "eng_calc",
-  "subject": "building_services",
+  "subject": "water_sun",
   "title": "building services: heating, heat pumps, ducts, cooling, flues, water, sun, rain; shelter air, filters, disinfection",
   "what": "water demand of taps, simultaneity, pipe",
   "about": "flows [[tap flow, number], ...] with a, b, c; or powers [[W, number, share], ...]",
@@ -7241,9 +7241,55 @@
    ]
   }
  },
+ "rain_runoff": {
+  "tool": "eng_calc",
+  "subject": "water_sun",
+  "title": "building services: heating, heat pumps, ducts, cooling, flues, water, sun, rain; shelter air, filters, disinfection",
+  "what": "rain water from a roof, gutter, downpipe, tank",
+  "about": "surfaces [[m2, coefficient], ...], intensity (mm/h) or idf_a, idf_n, duration; pipe_slope; yearly_rain (mm): flow, pipe, water to collect",
+  "keys": "area, duration, filter_efficiency, idf_a, idf_n, intensity, n, pipe_slope, surfaces, yearly_rain",
+  "example": {
+   "surfaces": [
+    [
+     250,
+     0.95
+    ],
+    [
+     400,
+     0.3
+    ]
+   ],
+   "intensity": 120,
+   "pipe_slope": 0.01,
+   "yearly_rain": 950
+  }
+ },
+ "tank_balance": {
+  "tool": "eng_calc",
+  "subject": "water_sun",
+  "title": "building services: heating, heat pumps, ducts, cooling, flues, water, sun, rain; shelter air, filters, disinfection",
+  "what": "water tank balance between inflow and use",
+  "about": "inflow and outflow in every step, capacity, start: size of a tank, overflow, shortage",
+  "keys": "capacity, inflow, outflow, start",
+  "example": {
+   "inflow": [
+    5,
+    5,
+    5,
+    5
+   ],
+   "outflow": [
+    0,
+    12,
+    6,
+    2
+   ],
+   "capacity": 10
+  }
+ },
  "solar_tilted": {
   "tool": "eng_calc",
-  "subject": "building_services",
+  "subject": "water_sun",
   "title": "building services: heating, heat pumps, ducts, cooling, flues, water, sun, rain; shelter air, filters, disinfection",
   "what": "sunlight on a tilted panel, best tilt, energy of a day",
   "about": "latitude, day_of_year, tilt_deg, azimuth_deg (0 = towards the equator, west positive), global_horizontal (Wh/m2 a day), obstacle_height, panel_length: sun on a panel, shadows, rows",
@@ -7257,9 +7303,25 @@
    "panel_length": 1.7
   }
  },
+ "solar_collector": {
+  "tool": "eng_calc",
+  "subject": "water_sun",
+  "title": "building services: heating, heat pumps, ducts, cooling, flues, water, sun, rain; shelter air, filters, disinfection",
+  "what": "solar thermal collector, hot water from the sun",
+  "about": "area, irradiance, eta0, a1, a2, fluid, ambient, energy_day, tank_volume: efficiency and heat",
+  "keys": "a1, a2, ambient, area, energy_day, eta0, fluid, irradiance, start_temperature, tank_volume",
+  "example": {
+   "area": 4,
+   "irradiance": 800,
+   "fluid": 50,
+   "ambient": 15,
+   "energy_day": 4500,
+   "tank_volume": 0.3
+  }
+ },
  "energy_balance": {
   "tool": "eng_calc",
-  "subject": "building_services",
+  "subject": "water_sun",
   "title": "building services: heating, heat pumps, ducts, cooling, flues, water, sun, rain; shelter air, filters, disinfection",
   "what": "hourly energy balance of solar panels, battery and house, self-consumption",
   "about": "production and consumption (kWh in every hour), battery (kWh), power_limit, efficiency, buy_price, sell_price: self-sufficiency, grid, saving",
@@ -7321,68 +7383,6 @@
    "buy_price": 0.28,
    "sell_price": 0.08,
    "cyclic": "yes"
-  }
- },
- "rain_runoff": {
-  "tool": "eng_calc",
-  "subject": "building_services",
-  "title": "building services: heating, heat pumps, ducts, cooling, flues, water, sun, rain; shelter air, filters, disinfection",
-  "what": "rain water from a roof, gutter, downpipe, tank",
-  "about": "surfaces [[m2, coefficient], ...], intensity (mm/h) or idf_a, idf_n, duration; pipe_slope; yearly_rain (mm): flow, pipe, water to collect",
-  "keys": "area, duration, filter_efficiency, idf_a, idf_n, intensity, n, pipe_slope, surfaces, yearly_rain",
-  "example": {
-   "surfaces": [
-    [
-     250,
-     0.95
-    ],
-    [
-     400,
-     0.3
-    ]
-   ],
-   "intensity": 120,
-   "pipe_slope": 0.01,
-   "yearly_rain": 950
-  }
- },
- "tank_balance": {
-  "tool": "eng_calc",
-  "subject": "building_services",
-  "title": "building services: heating, heat pumps, ducts, cooling, flues, water, sun, rain; shelter air, filters, disinfection",
-  "what": "water tank balance between inflow and use",
-  "about": "inflow and outflow in every step, capacity, start: size of a tank, overflow, shortage",
-  "keys": "capacity, inflow, outflow, start",
-  "example": {
-   "inflow": [
-    5,
-    5,
-    5,
-    5
-   ],
-   "outflow": [
-    0,
-    12,
-    6,
-    2
-   ],
-   "capacity": 10
-  }
- },
- "solar_collector": {
-  "tool": "eng_calc",
-  "subject": "building_services",
-  "title": "building services: heating, heat pumps, ducts, cooling, flues, water, sun, rain; shelter air, filters, disinfection",
-  "what": "solar thermal collector, hot water from the sun",
-  "about": "area, irradiance, eta0, a1, a2, fluid, ambient, energy_day, tank_volume: efficiency and heat",
-  "keys": "a1, a2, ambient, area, energy_day, eta0, fluid, irradiance, start_temperature, tank_volume",
-  "example": {
-   "area": 4,
-   "irradiance": 800,
-   "fluid": 50,
-   "ambient": 15,
-   "energy_day": 4500,
-   "tank_volume": 0.3
   }
  },
  "hydraulic_cylinders": {

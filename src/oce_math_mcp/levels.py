@@ -68,13 +68,13 @@ LEVELS: tuple[Level, ...] = (
     ),
     Level(
         25,
-        "3D printing: design of printed parts (walls, fits, snaps, screws, strength), motion of printers and small mills",
+        "3D printing: design of printed parts (walls, fits, snaps, screws, strength), motion of printers, hot end and bed",
         ("printer_motion", "printed_parts"),
     ),
     Level(
         26,
-        "electrical installations: voltage drop, short circuit, power-factor correction, protection, earthing, lighting",
-        ("electrical_installations",),
+        "electrical installations: cables, short circuit, protection, earthing; loads, power factor, motors, light, PV strings",
+        ("electrical_installations", "electrical_loads"),
     ),
     Level(
         27,
@@ -153,13 +153,13 @@ LEVELS: tuple[Level, ...] = (
     ),
     Level(
         42,
-        "bearings, bushings, shafts and drives: wear, critical speed, chains, worm and bevel gears, keys, brakes",
-        ("bearings_drives",),
+        "bearings, bushings, shafts, screws and guides; gears, belts, chains, ropes, brakes",
+        ("bearings_drives", "gears_belts"),
     ),
     Level(
         43,
-        "constructions: columns and scaffolds, snow and wind, footings, soils, walls, concrete, timber, stairs",
-        ("constructions",),
+        "constructions: columns and scaffolds, snow and wind, concrete, timber, stairs; soils, footings, retaining walls",
+        ("constructions", "soil_foundations"),
     ),
     Level(
         44,
@@ -183,8 +183,8 @@ LEVELS: tuple[Level, ...] = (
     ),
     Level(
         48,
-        "forming, moulding, casting, welding heat, hardness; milled parts, laser cutting, hot end and bed of a 3D printer",
-        ("forming_molding",),
+        "forming, moulding, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
+        ("forming_molding", "machine_tools"),
     ),
     Level(
         49,
@@ -194,7 +194,7 @@ LEVELS: tuple[Level, ...] = (
     Level(
         50,
         "building services: heating, heat pumps, ducts, cooling, flues, water, sun, rain; shelter air, filters, disinfection",
-        ("building_services", "shelter_water"),
+        ("building_services", "water_sun", "shelter_water"),
     ),
     Level(
         51,

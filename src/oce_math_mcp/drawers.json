@@ -1297,7 +1297,7 @@
   },
   {
     "name": "cnc",
-    "description": "CNC machining geometry and tooling (D125). Put the inputs in params; lengths in the unit of the program (mm), angles in degrees. tool_life: mode (life: C, n, Vc; speed: C, n, T; economic: C, n, tool_change_time in min, tool_cost, machine_rate per minute). surface_finish: mode (turning: f, r_nose; scallop: R and stepover or h; chip_thinning: D, ae, fz or h_target). gcode_arc: start, end, direction G2 or G3, ij or R (negative over 180 deg), tolerance. toolpath_offset: points (closed polygon), offset, side outside or inside. thread_geometry: size (M1 to M64) or d and P; tool_diameter, kind internal or external, feed_edge. five_axis: vector (tool axis), kinematics AC or BC, previous [tilt, C]. Cutting data (speeds, feeds, power) are in eng_machine_design.cnc_machining.",
+    "description": "CNC machining geometry and tooling (D125). Put the inputs in params; lengths in the unit of the program (mm), angles in degrees. tool_life: mode (life: C, n, Vc; speed: C, n, T; economic: C, n, tool_change_time in min, tool_cost, machine_rate per minute). surface_finish: mode (turning: f, r_nose; scallop: R and stepover or h; chip_thinning: D, ae, fz or h_target). gcode_arc: start, end, direction G2 or G3, ij or R (negative over 180 deg), tolerance. toolpath_offset: points (closed polygon), offset, side outside or inside. thread_geometry: size (M1 to M64) or d and P; tool_diameter, kind internal or external, feed_edge. five_axis: vector (tool axis), kinematics AC or BC, previous [tilt, C]. Cutting data (speeds, feeds, power) are in machine_tools.cnc_machining.",
     "parameters": {
       "type": "object",
       "properties": {
@@ -1391,23 +1391,17 @@
   },
   {
     "name": "eng_machine_design",
-    "description": "Machine elements: shafts in torsion and bending, bolted joints, fillet welds, helical compression springs, spur gears, planetary gear trains (Willis relation, planet speed, differential), rolling bearings (L10 life), journal bearings (Sommerfeld number, Petroff friction torque and power loss), belt drives, CNC cutting. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: shaft_torsion_bending: G, L, M, P, T, criterion (von_mises|tresca), d, d_i, n, sigma_allow; bolt_joint: D_km, Ft, Fv, K, P, countersunk, d, gamma_M2, gamma_M3, grade, ks, mu_head, mu_slip, mu_thread, shear_planes, size, threads_in_shear; weld_fillet: F, L, a, beta_w, fu, gamma_M2, sigma_perp, steel (S235|S275|S355|S420|S460), t, tau_par, tau_perp, z; spring_helical: D, D_o, F, G, L0, Na, d, deflection, ends (plain|plain_ground|squared|squared_ground), rho; gear_spur: P, T1, Y, alpha_deg, b, beta_deg, m, n1, z1, z2; planetary_gear: N_r, N_s, mode (planetary|differential), omega_L, omega_R, omega_c, omega_r, omega_s; bearing_life: C, Fa, Fr, L10h_req, P, X, Y, a1, n, p, type (ball|roller); journal_bearing: D, N, P, W, c, l, mu, r, rpm; belt_drive: C, D, P, d, groove_deg, m_l, mu, n; cnc_machining: D, Vc, ae, ap, eta, f, fz, kc, mode (turning|milling|drilling), n, z.",
+    "description": "Machine elements. bolt_joint: size, grade, mu_thread, mu_head or K, P, Fv, Ft: preload, torque, tension, shear, slip. weld_fillet: a or z, L, F, steel, fu: stress of a fillet weld. spring_helical: d, D, Na, G, F, L0, ends: rate, stress, solid length. key_joint: kind key (d, T, b, h, l) or spline (teeth, contact_height): pressure, shear, length needed. Shafts and bearings are in bearings_drives; gears, belts and chains in gears_belts; cutting in machine_tools. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: bolt_joint: D_km, Ft, Fv, K, P, countersunk, d, gamma_M2, gamma_M3, grade, ks, mu_head, mu_slip, mu_thread, shear_planes, size, threads_in_shear; weld_fillet: F, L, a, beta_w, fu, gamma_M2, sigma_perp, steel (S235|S275|S355|S420|S460), t, tau_par, tau_perp, z; spring_helical: D, D_o, F, G, L0, Na, d, deflection, ends (plain|plain_ground|squared|squared_ground), rho; key_joint: T, b, contact_height, d, h, kind (key|spline), l, load_share, p_allow, tau_allow, teeth.",
     "parameters": {
       "type": "object",
       "properties": {
         "operation": {
           "type": "string",
           "enum": [
-            "shaft_torsion_bending",
             "bolt_joint",
             "weld_fillet",
             "spring_helical",
-            "gear_spur",
-            "planetary_gear",
-            "bearing_life",
-            "journal_bearing",
-            "belt_drive",
-            "cnc_machining"
+            "key_joint"
           ]
         },
         "params": {
@@ -1873,7 +1867,7 @@
   },
   {
     "name": "printer_motion",
-    "description": "Motion of 3D printers and CNC firmware, formulas of Marlin 2.1 (D134). Put the inputs in params; mm, mm/s and mm/s^2 as in the firmware. steps_per_mm: drive belt (belt_pitch, pulley_teeth), leadscrew (lead), extruder (drive_diameter, gear_ratio), calibrate (current_steps, requested, measured); motor_steps 200, microsteps 16. trapezoid_move: distance, feedrate, acceleration, v_start, v_end. junction_speed: angle_deg or direction_in and direction_out, acceleration, junction_deviation or jerk. input_shaper: shaper zv, zvd, mzv, ei; frequency (ringing), damping, test_frequency. linear_advance: k, print_speed, line_width, layer_height, filament_diameter, acceleration, e_steps_per_mm, e_jerk. delta_kinematics: radius, diagonal_rod, position or carriages. corexy: x, y or a, b; feed_x, feed_y, steps_per_mm. extrusion_flow: print_speed, line_width, layer_height, filament_diameter, max_flow, steps_per_mm, e_steps_per_mm, max_step_rate, length. For the design of a small milling machine or printer (D178, SI units or [value, unit]): milling_force: material, tool_d, teeth, n, feed, depth, width: force, power. gantry_stiffness: force, span, E, I, J, offset of the tool, ends: deflection of the beam. rail_load: force_x, force_y, force_z, point, rail_spacing, carriage_spacing, C, C0: load of four carriages, life. axis_drive: type screw or belt, mass, force, speed, acceleration, lead or pulley_d, holding_torque, motor_current, inductance, supply_voltage: torque of the stepper, lost steps. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: steps_per_mm: belt_pitch, current_steps, drive (belt|leadscrew|extruder|calibrate), drive_diameter, gear_ratio, lead, measured, microsteps, motor_steps, pulley_teeth, requested; trapezoid_move: acceleration, distance, feedrate, v_end, v_start; junction_speed: acceleration, angle_deg, direction_in, direction_out, jerk, junction_deviation; input_shaper: damping, frequency, max_step_rate, min_frequency, shaper (zv|zvd|mzv|ei), test_frequency; linear_advance: acceleration, e_jerk, e_steps_per_mm, filament_diameter, k, layer_height, line_width, print_speed; delta_kinematics: carriages, diagonal_rod, position, radius, tower_angle_trim (corrections added to 210, 330, 90 deg); corexy: a, b, feed_x, feed_y, steps_per_mm, x, y; extrusion_flow: e_steps_per_mm, filament_diameter, layer_height, length, line_width, max_flow, max_step_rate, print_speed, steps_per_mm; milling_force: depth, efficiency, feed, feed_per_tooth, kc11, material (aluminium|brass|steel|stainless|plastic|hardwood), mc, n, runout, teeth, tool_d, width; gantry_stiffness: E, G, I, J, column_stiffness, ends (fixed|hinged), force, limit, offset, rail_stiffness, span; rail_load: C, C0, carriage_spacing, distance, force_x, force_y, force_z, point, rail_spacing, reference_km, shock, weight; axis_drive: acceleration, efficiency, force, friction, holding_torque, inductance, lead, mass, microsteps, motor_current, motor_inertia, pulley_d, ratio, resistance, screw_d, screw_length, speed, steps, supply_voltage, type (screw|belt), vertical (yes|no).",
+    "description": "Motion of 3D printers and CNC firmware, formulas of Marlin 2.1 (D134). Put the inputs in params; mm, mm/s and mm/s^2 as in the firmware. steps_per_mm: drive belt (belt_pitch, pulley_teeth), leadscrew (lead), extruder (drive_diameter, gear_ratio), calibrate (current_steps, requested, measured); motor_steps 200, microsteps 16. trapezoid_move: distance, feedrate, acceleration, v_start, v_end. junction_speed: angle_deg or direction_in and direction_out, acceleration, junction_deviation or jerk. input_shaper: shaper zv, zvd, mzv, ei; frequency (ringing), damping, test_frequency. linear_advance: k, print_speed, line_width, layer_height, filament_diameter, acceleration, e_steps_per_mm, e_jerk. delta_kinematics: radius, diagonal_rod, position or carriages. corexy: x, y or a, b; feed_x, feed_y, steps_per_mm. extrusion_flow: print_speed, line_width, layer_height, filament_diameter, max_flow, steps_per_mm, e_steps_per_mm, max_step_rate, length. SI units or [value, unit] from here. axis_drive: type screw or belt, mass, force, speed, acceleration, lead or pulley_d, holding_torque, motor_current, inductance, supply_voltage: torque of the stepper, lost steps. hotend_power: material, flow or print_speed with line_width and layer_height, melt_length: heater and largest flow. heated_bed: width, length, T_bed, mass, power or time, voltage. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: steps_per_mm: belt_pitch, current_steps, drive (belt|leadscrew|extruder|calibrate), drive_diameter, gear_ratio, lead, measured, microsteps, motor_steps, pulley_teeth, requested; trapezoid_move: acceleration, distance, feedrate, v_end, v_start; junction_speed: acceleration, angle_deg, direction_in, direction_out, jerk, junction_deviation; input_shaper: damping, frequency, max_step_rate, min_frequency, shaper (zv|zvd|mzv|ei), test_frequency; linear_advance: acceleration, e_jerk, e_steps_per_mm, filament_diameter, k, layer_height, line_width, print_speed; delta_kinematics: carriages, diagonal_rod, position, radius, tower_angle_trim (corrections added to 210, 330, 90 deg); corexy: a, b, feed_x, feed_y, steps_per_mm, x, y; extrusion_flow: e_steps_per_mm, filament_diameter, layer_height, length, line_width, max_flow, max_step_rate, print_speed, steps_per_mm; axis_drive: acceleration, efficiency, force, friction, holding_torque, inductance, lead, mass, microsteps, motor_current, motor_inertia, pulley_d, ratio, resistance, screw_d, screw_length, speed, steps, supply_voltage, type (screw|belt), vertical (yes|no); hotend_power: T_nozzle, T_room, core_share, cp, filament_d, flow, heater_power, k, layer_height, line_width, loss, material (PLA|PETG|ABS|ASA|PC|PA), melt_length, print_speed, rho; heated_bed: T_bed, T_room, cp, emissivity, insulation, insulation_k, length, mass, power, time, voltage, width.",
     "parameters": {
       "type": "object",
       "properties": {
@@ -1888,10 +1882,9 @@
             "delta_kinematics",
             "corexy",
             "extrusion_flow",
-            "milling_force",
-            "gantry_stiffness",
-            "rail_load",
-            "axis_drive"
+            "axis_drive",
+            "hotend_power",
+            "heated_bed"
           ]
         },
         "params": {
@@ -1941,7 +1934,7 @@
   },
   {
     "name": "electrical_installations",
-    "description": "Low-voltage electrical installations, IEC 60364 and IEC 60909 (D135). Put the inputs in params, SI or [value, \"unit\"]; sections in mm^2. voltage_drop: system three_phase or single_phase, voltage, current, length, section, material, cos_phi, limit_percent (smallest section). short_circuit: voltage, network_power, transformer_power, transformer_uk (%), transformer_losses, length, section, pe_section, fault_time, insulation. power_factor_correction: power, cos_phi, target_cos_phi, voltage, frequency, connection delta, star or single_phase, short_circuit_power. overload_protection: design_current, rated_current, tabulated_iz (from the ampacity table, not included), ambient, insulation, grouping_factor. earth_electrode: electrode rod, hemisphere or plate, resistivity (ohm m), length, diameter, count, spacing, rcd_current. disconnection_tn: voltage, rated_current, curve B, C or D, length, section, pe_section, source_impedance. cable_losses: current, length, section, temperature, hours, price. lighting_lumen: illuminance, room_length, room_width, mounting_height, lumens_per_luminaire, utilisation_factor, maintenance_factor. pv_string: Voc, Vmp, Isc, beta_voc, tolerance (of the data sheet, 0.03), T_min, T_max, V_max, V_mppt_min, V_mppt_max, V_start, I_max, mppt_count, mppt_power, module_power: modules in series and in parallel. motor_starting: power, voltage, current_ratio, method direct, star_delta, autotransformer or soft_starter, source_impedance, inertia. lightning_risk: length, width, height, ground_flash_density, location_factor, tolerable_frequency. demand_current: loads [{name, power, number, cos_phi, use, efficiency}], voltage, phases, diversity: current and breaker. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: voltage_drop: cos_phi, current, length, limit_percent, material (copper|aluminium), reactance_per_m, section, system (three_phase|single_phase), voltage; short_circuit: c_factor, fault_time, insulation (pvc|xlpe), length, material (copper|aluminium), network_power, pe_section, reactance_per_m, section, transformer_losses, transformer_power, transformer_uk, voltage; power_factor_correction: connection (delta|star|single_phase), cos_phi, frequency, power, short_circuit_power, target_cos_phi, voltage; overload_protection: ambient, design_current, grouping_factor, i2_ratio, insulation (pvc|xlpe), other_factor, rated_current, reference_ambient, tabulated_iz; earth_electrode: area, count, diameter, electrode (rod|hemisphere|plate), length, radius, rcd_current, resistivity, spacing, touch_limit; disconnection_tn: c_factor, curve (B|C|D), length, material (copper|aluminium), pe_section, rated_current, section, source_impedance, voltage; cable_losses: current, hours, length, material (copper|aluminium), price, section, system (three_phase|single_phase|dc), temperature; lighting_lumen: illuminance, lumens_per_luminaire, luminaire_power, maintenance_factor, mounting_height, room_length, room_width, utilisation_factor; pv_string: I_max, Isc, T_max, T_min, V_max, V_mppt_max, V_mppt_min, V_start, Vmp, Voc, alpha_isc, beta_vmp, beta_voc, inverter_power, module_power, mppt_count, mppt_power, power, pv_power_max, strings_per_mppt, tolerance; motor_starting: cos_phi, current_ratio, efficiency, inertia, load_torque_ratio, method (direct|star_delta|autotransformer|soft_starter), n, power, source_impedance, tap, torque_ratio, voltage; lightning_risk: ground_flash_density, height, length, location_factor, tolerable_frequency, width; demand_current: breakers, diversity, growth, loads, phases, voltage.",
+    "description": "Cables and protection of low-voltage installations, IEC 60364 and IEC 60909 (D135). Put the inputs in params, SI or [value, \"unit\"]; sections in mm^2. voltage_drop: system three_phase or single_phase, voltage, current, length, section, material, cos_phi, limit_percent (smallest section). short_circuit: voltage, network_power, transformer_power, transformer_uk (%), transformer_losses, length, section, pe_section, fault_time, insulation. overload_protection: design_current, rated_current, tabulated_iz (from the ampacity table, not included), ambient, insulation, grouping_factor. earth_electrode: electrode rod, hemisphere or plate, resistivity (ohm m), length, diameter, count, spacing, rcd_current. disconnection_tn: voltage, rated_current, curve B, C or D, length, section, pe_section, source_impedance. cable_losses: current, length, section, temperature, hours, price. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: voltage_drop: cos_phi, current, length, limit_percent, material (copper|aluminium), reactance_per_m, section, system (three_phase|single_phase), voltage; short_circuit: c_factor, fault_time, insulation (pvc|xlpe), length, material (copper|aluminium), network_power, pe_section, reactance_per_m, section, transformer_losses, transformer_power, transformer_uk, voltage; overload_protection: ambient, design_current, grouping_factor, i2_ratio, insulation (pvc|xlpe), other_factor, rated_current, reference_ambient, tabulated_iz; earth_electrode: area, count, diameter, electrode (rod|hemisphere|plate), length, radius, rcd_current, resistivity, spacing, touch_limit; disconnection_tn: c_factor, curve (B|C|D), length, material (copper|aluminium), pe_section, rated_current, section, source_impedance, voltage; cable_losses: current, hours, length, material (copper|aluminium), price, section, system (three_phase|single_phase|dc), temperature.",
     "parameters": {
       "type": "object",
       "properties": {
@@ -1950,16 +1943,38 @@
           "enum": [
             "voltage_drop",
             "short_circuit",
-            "power_factor_correction",
             "overload_protection",
             "earth_electrode",
             "disconnection_tn",
-            "cable_losses",
-            "lighting_lumen",
-            "pv_string",
+            "cable_losses"
+          ]
+        },
+        "params": {
+          "type": "object",
+          "description": "Inputs of the operation: a number in the SI unit, or [value, \"unit\"]. The keys of every operation are in the tool description."
+        }
+      },
+      "required": [
+        "operation",
+        "params"
+      ]
+    }
+  },
+  {
+    "name": "electrical_loads",
+    "description": "Loads, light and generation of an electrical installation (D135, D182). Put the inputs in params, SI or [value, \"unit\"]. demand_current: loads [{name, power, number, cos_phi, use, efficiency}], voltage, phases, diversity: current and breaker. power_factor_correction: power, cos_phi, target_cos_phi, voltage, frequency, connection delta, star or single_phase, short_circuit_power. motor_starting: power, voltage, current_ratio, method direct, star_delta, autotransformer or soft_starter, source_impedance, inertia. lighting_lumen: illuminance, room_length, room_width, mounting_height, lumens_per_luminaire, utilisation_factor, maintenance_factor. lightning_risk: length, width, height, ground_flash_density, location_factor, tolerable_frequency. pv_string: Voc, Vmp, Isc, beta_voc, tolerance (of the data sheet, 0.03), T_min, T_max, V_max, V_mppt_min, V_mppt_max, V_start, I_max, mppt_count, mppt_power, module_power: modules in series and in parallel. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: demand_current: breakers, diversity, growth, loads, phases, voltage; power_factor_correction: connection (delta|star|single_phase), cos_phi, frequency, power, short_circuit_power, target_cos_phi, voltage; motor_starting: cos_phi, current_ratio, efficiency, inertia, load_torque_ratio, method (direct|star_delta|autotransformer|soft_starter), n, power, source_impedance, tap, torque_ratio, voltage; lighting_lumen: illuminance, lumens_per_luminaire, luminaire_power, maintenance_factor, mounting_height, room_length, room_width, utilisation_factor; lightning_risk: ground_flash_density, height, length, location_factor, tolerable_frequency, width; pv_string: I_max, Isc, T_max, T_min, V_max, V_mppt_max, V_mppt_min, V_start, Vmp, Voc, alpha_isc, beta_vmp, beta_voc, inverter_power, module_power, mppt_count, mppt_power, power, pv_power_max, strings_per_mppt, tolerance.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "demand_current",
+            "power_factor_correction",
             "motor_starting",
+            "lighting_lumen",
             "lightning_risk",
-            "demand_current"
+            "pv_string"
           ]
         },
         "params": {
@@ -2480,7 +2495,7 @@
   },
   {
     "name": "bearings_drives",
-    "description": "Bearings, bushings, shafts and drives (D156). shaft_reactions: support_a, support_b, forces [{x, y, z, moment_y, moment_z}]: load on each bearing and largest bending moment. critical_speed: d, L, masses [[kg, position]], n: whirling speed of a shaft on two bearings. bushing_wear: F, d, L, n or swing_deg with cycles_per_second; wear_rate in mm3/(N m), wear_allowed: life in hours; p_limit, v_limit, pv_limit (MPa m/s). bearing_spectrum: segments [[load, speed, share of the time], ...], type ball or roller, C, C0, life_required: equivalent load, life, static safety. linear_motion: kind screw (F, lead, C, n, root_diameter, free_length, support) or guide (C, F, type, speed): life in km, torque, buckling, critical speed. chain_drive: pitch, z1, z2, n1, P, center, breaking_load: links, speed, pull, safety. worm_gear: m, z1, z2, d1, mu, T1 or P with n1: ratio, efficiency, self-locking, forces, heat. bevel_gear: m, z1, z2, shaft_angle_deg, b, T1: cone angles and forces. gear_contact: m, z1, z2, b, T1, sigma_allow: contact stress of the teeth (pitting). key_joint: kind key (d, T, b, h, l) or spline (teeth, contact_height): pressure, shear, length needed. brake_clutch: kind disc (r_o, r_i, faces, theory), band (wrap_deg, r) or block (r); mu, F or torque_needed; inertia and omega: stop time and heat. rope_drum: load, parts (falls of rope), rope_diameter, drum_diameter, breaking_load, speed, rope_length with drum_length. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: shaft_reactions: forces, support_a, support_b; critical_speed: E, L, d, d_i, masses, n, rho; bushing_wear: F, L, cycles_per_second, d, life_required, mu, n, p_limit, pv_limit, swing_deg, v_limit, wear_allowed, wear_rate; bearing_spectrum: C, C0, a1, life_required, segments, static_load, type (ball|roller); linear_motion: C, E, F, efficiency, free_length, kind (screw|guide), lead, n, rho, root_diameter, speed, support (fixed_free|supported_supported|fixed_supported|fixed_fixed), type (ball|roller); chain_drive: P, breaking_load, center, n1, pitch, service_factor, z1, z2; worm_gear: P, T1, alpha_deg, d1, m, mu, n1, z1, z2; bevel_gear: P, T1, alpha_deg, b, m, n1, shaft_angle_deg, z1, z2; gear_contact: E1, E2, T1, alpha_deg, b, load_factor, m, nu1, nu2, sigma_allow, z1, z2; key_joint: T, b, contact_height, d, h, kind (key|spline), l, load_share, p_allow, tau_allow, teeth; brake_clutch: F, cp, faces, heated_mass, inertia, kind (disc|band|block), load_torque, mu, omega, r, r_i, r_o, theory (uniform_wear|uniform_pressure), torque_needed, wrap_deg; rope_drum: breaking_load, drum_diameter, drum_length, load, parts, rope_diameter, rope_length, sheave_efficiency, speed.",
+    "description": "Bearings, bushings, shafts and guides (D156, D182). shaft_reactions: support_a, support_b, forces [{x, y, z, moment_y, moment_z}]: load on each bearing and largest bending moment. shaft_torsion_bending: T or P with n, M, d (d_i) or sigma_allow, criterion: stress of a shaft or its diameter. critical_speed: d, L, masses [[kg, position]], n: whirling speed of a shaft on two bearings. bearing_life: C, P or Fr with Fa, type ball or roller, n, L10h_req: life of a rolling bearing. bearing_spectrum: segments [[load, speed, share of the time], ...], type ball or roller, C, C0, life_required: equivalent load, life, static safety. journal_bearing: mu, r, c, l, W, N or rpm: Sommerfeld number, friction torque, loss. bushing_wear: F, d, L, n or swing_deg with cycles_per_second; wear_rate in mm3/(N m), wear_allowed: life in hours; p_limit, v_limit, pv_limit (MPa m/s). linear_motion: kind screw (F, lead, C, n, root_diameter, free_length, support) or guide (C, F, type, speed): life in km, torque, buckling, critical speed. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: shaft_reactions: forces, support_a, support_b; shaft_torsion_bending: G, L, M, P, T, criterion (von_mises|tresca), d, d_i, n, sigma_allow; critical_speed: E, L, d, d_i, masses, n, rho; bearing_life: C, Fa, Fr, L10h_req, P, X, Y, a1, n, p, type (ball|roller); bearing_spectrum: C, C0, a1, life_required, segments, static_load, type (ball|roller); journal_bearing: D, N, P, W, c, l, mu, r, rpm; bushing_wear: F, L, cycles_per_second, d, life_required, mu, n, p_limit, pv_limit, swing_deg, v_limit, wear_allowed, wear_rate; linear_motion: C, E, F, efficiency, free_length, kind (screw|guide), lead, n, rho, root_diameter, speed, support (fixed_free|supported_supported|fixed_supported|fixed_fixed), type (ball|roller).",
     "parameters": {
       "type": "object",
       "properties": {
@@ -2488,17 +2503,44 @@
           "type": "string",
           "enum": [
             "shaft_reactions",
+            "shaft_torsion_bending",
             "critical_speed",
-            "bushing_wear",
+            "bearing_life",
             "bearing_spectrum",
-            "linear_motion",
-            "chain_drive",
+            "journal_bearing",
+            "bushing_wear",
+            "linear_motion"
+          ]
+        },
+        "params": {
+          "type": "object",
+          "description": "Inputs of the operation: a number in the SI unit, or [value, \"unit\"]. The keys of every operation are in the tool description."
+        }
+      },
+      "required": [
+        "operation",
+        "params"
+      ]
+    }
+  },
+  {
+    "name": "gears_belts",
+    "description": "Gears, belts, chains, ropes and brakes (D182). gear_spur: m, z1, z2, b, T1 or P with n1, alpha_deg, beta_deg, Y: size, forces, bending stress of the teeth. gear_contact: m, z1, z2, b, T1, sigma_allow: contact stress of the teeth (pitting). planetary_gear: N_s, N_r, two of omega_s, omega_r, omega_c: speeds of the train; differential. worm_gear: m, z1, z2, d1, mu, T1 or P with n1: ratio, efficiency, self-locking, forces, heat. bevel_gear: m, z1, z2, shaft_angle_deg, b, T1: cone angles and forces. belt_drive: D, d, C, n, P, mu, groove_deg, m_l: length, wrap, tensions of flat and V belts. chain_drive: pitch, z1, z2, n1, P, center, breaking_load: links, speed, pull, safety. rope_drum: load, parts (falls of rope), rope_diameter, drum_diameter, breaking_load, speed, rope_length with drum_length. brake_clutch: kind disc (r_o, r_i, faces, theory), band (wrap_deg, r) or block (r); mu, F or torque_needed; inertia and omega: stop time and heat. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: gear_spur: P, T1, Y, alpha_deg, b, beta_deg, m, n1, z1, z2; gear_contact: E1, E2, T1, alpha_deg, b, load_factor, m, nu1, nu2, sigma_allow, z1, z2; planetary_gear: N_r, N_s, mode (planetary|differential), omega_L, omega_R, omega_c, omega_r, omega_s; worm_gear: P, T1, alpha_deg, d1, m, mu, n1, z1, z2; bevel_gear: P, T1, alpha_deg, b, m, n1, shaft_angle_deg, z1, z2; belt_drive: C, D, P, d, groove_deg, m_l, mu, n; chain_drive: P, breaking_load, center, n1, pitch, service_factor, z1, z2; rope_drum: breaking_load, drum_diameter, drum_length, load, parts, rope_diameter, rope_length, sheave_efficiency, speed; brake_clutch: F, cp, faces, heated_mass, inertia, kind (disc|band|block), load_torque, mu, omega, r, r_i, r_o, theory (uniform_wear|uniform_pressure), torque_needed, wrap_deg.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "gear_spur",
+            "gear_contact",
+            "planetary_gear",
             "worm_gear",
             "bevel_gear",
-            "gear_contact",
-            "key_joint",
-            "brake_clutch",
-            "rope_drum"
+            "belt_drive",
+            "chain_drive",
+            "rope_drum",
+            "brake_clutch"
           ]
         },
         "params": {
@@ -2514,7 +2556,7 @@
   },
   {
     "name": "constructions",
-    "description": "Constructions (D157), a calculation aid and not a code check. column_resistance: A, I, L, end or K, fy, curve a0, a, b, c or d, gamma_M1, N: resistance of a real column or scaffold post. snow_wind_load: mode snow (q_ground, roof_deg) or wind (v_ref, terrain I to V, z, cp, area). footing_pressure: B, L, N, M_B, M_L: pressure under a footing, lift, effective area. bearing_capacity: B, L, depth, gamma (N/m3), phi_deg with c or c_u, H and N, gamma_R: limit pressure of the soil (EN 1997-1 annex D). soil_settlement: q, B with E_s, or L with layers [[thickness, oedometric modulus], ...]. earth_pressure: H, gamma (N/m3), phi_deg, delta_deg, backfill_deg, wall_deg, c, q, water_depth with gamma_sat, state active, at_rest or passive. retaining_wall: weights [[N/m, distance from the toe], ...], thrust, thrust_arm, B, mu: overturning, sliding, pressure. concrete_section: b, h, d, f_ck, f_yk, A_s, A_s2, M, V: bending resistance, steel needed, shear without stirrups. timber_beam: b, h, L, q or F, f_mk, f_vk, k_mod, E, q_service, k_def: bending, shear, deflection. stairs_ramp: height with rise and going (stairs) or run, max_slope (ramp). facade_anchors: wind_pressure, anchor_capacity, spacing_x and spacing_y, area: anchors of a scaffold or a facade. slope_stability: slope_deg, phi_deg, c, gamma, z, water_ratio: long uniform slope. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: column_resistance: A, E, I, K, L, N, curve (a0|a|b|c|d), end (pinned_pinned|fixed_free|fixed_pinned|fixed_fixed), fy, gamma_M1; snow_wind_load: air_density, area, cd, cp, exposure, k_r, mode (snow|wind), q_ground, roof_deg, terrain (I|II|III|IV|V), thermal, topography, v_ref, z, z_0, z_min; footing_pressure: B, L, M_B, M_L, N, q_allow; bearing_capacity: B, H, L, N, c, c_u, depth, gamma, gamma_R, gamma_deep, phi_deg, q; soil_settlement: B, E_s, L, layers, nu, q, shape_factor, step; earth_pressure: H, backfill_deg, c, delta_deg, gamma, gamma_sat, phi_deg, q, state (active|at_rest|passive), wall_deg, water_depth; retaining_wall: B, mu, passive, q_allow, thrust, thrust_arm, vertical_arm, vertical_thrust, weights; concrete_section: A_s, A_s2, M, V, alpha_cc, b, d, d_2, f_ck, f_yk, gamma_c, gamma_s, h; timber_beam: E, F, L, b, f_mk, f_vk, gamma_M, h, k_cr, k_crit, k_def, k_mod, q, q_service; stairs_ramp: going, height, max_slope, rise, run; facade_anchors: anchor_capacity, area, height, safety, spacing_x, spacing_y, width, wind_pressure; slope_stability: c, gamma, phi_deg, slope_deg, water_ratio, z.",
+    "description": "Constructions above the ground (D157), a calculation aid and not a code check. column_resistance: A, I, L, end or K, fy, curve a0, a, b, c or d, gamma_M1, N: resistance of a real column or scaffold post. snow_wind_load: mode snow (q_ground, roof_deg) or wind (v_ref, terrain I to V, z, cp, area). concrete_section: b, h, d, f_ck, f_yk, A_s, A_s2, M, V: bending resistance, steel needed, shear without stirrups. timber_beam: b, h, L, q or F, f_mk, f_vk, k_mod, E, q_service, k_def: bending, shear, deflection. stairs_ramp: height with rise and going (stairs) or run, max_slope (ramp). facade_anchors: wind_pressure, anchor_capacity, spacing_x and spacing_y, area: anchors of a scaffold or a facade. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: column_resistance: A, E, I, K, L, N, curve (a0|a|b|c|d), end (pinned_pinned|fixed_free|fixed_pinned|fixed_fixed), fy, gamma_M1; snow_wind_load: air_density, area, cd, cp, exposure, k_r, mode (snow|wind), q_ground, roof_deg, terrain (I|II|III|IV|V), thermal, topography, v_ref, z, z_0, z_min; concrete_section: A_s, A_s2, M, V, alpha_cc, b, d, d_2, f_ck, f_yk, gamma_c, gamma_s, h; timber_beam: E, F, L, b, f_mk, f_vk, gamma_M, h, k_cr, k_crit, k_def, k_mod, q, q_service; stairs_ramp: going, height, max_slope, rise, run; facade_anchors: anchor_capacity, area, height, safety, spacing_x, spacing_y, width, wind_pressure.",
     "parameters": {
       "type": "object",
       "properties": {
@@ -2523,15 +2565,37 @@
           "enum": [
             "column_resistance",
             "snow_wind_load",
+            "concrete_section",
+            "timber_beam",
+            "stairs_ramp",
+            "facade_anchors"
+          ]
+        },
+        "params": {
+          "type": "object",
+          "description": "Inputs of the operation: a number in the SI unit, or [value, \"unit\"]. The keys of every operation are in the tool description."
+        }
+      },
+      "required": [
+        "operation",
+        "params"
+      ]
+    }
+  },
+  {
+    "name": "soil_foundations",
+    "description": "Soil, foundations and retaining walls (D157, D182), a calculation aid and not a code check. footing_pressure: B, L, N, M_B, M_L: pressure under a footing, lift, effective area. bearing_capacity: B, L, depth, gamma (N/m3), phi_deg with c or c_u, H and N, gamma_R: limit pressure of the soil (EN 1997-1 annex D). soil_settlement: q, B with E_s, or L with layers [[thickness, oedometric modulus], ...]. earth_pressure: H, gamma (N/m3), phi_deg, delta_deg, backfill_deg, wall_deg, c, q, water_depth with gamma_sat, state active, at_rest or passive. retaining_wall: weights [[N/m, distance from the toe], ...], thrust, thrust_arm, B, mu: overturning, sliding, pressure. slope_stability: slope_deg, phi_deg, c, gamma, z, water_ratio: long uniform slope. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: footing_pressure: B, L, M_B, M_L, N, q_allow; bearing_capacity: B, H, L, N, c, c_u, depth, gamma, gamma_R, gamma_deep, phi_deg, q; soil_settlement: B, E_s, L, layers, nu, q, shape_factor, step; earth_pressure: H, backfill_deg, c, delta_deg, gamma, gamma_sat, phi_deg, q, state (active|at_rest|passive), wall_deg, water_depth; retaining_wall: B, mu, passive, q_allow, thrust, thrust_arm, vertical_arm, vertical_thrust, weights; slope_stability: c, gamma, phi_deg, slope_deg, water_ratio, z.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
             "footing_pressure",
             "bearing_capacity",
             "soil_settlement",
             "earth_pressure",
             "retaining_wall",
-            "concrete_section",
-            "timber_beam",
-            "stairs_ramp",
-            "facade_anchors",
             "slope_stability"
           ]
         },
@@ -2672,7 +2736,7 @@
   },
   {
     "name": "forming_molding",
-    "description": "Sheet metal, moulding, casting, welding and heat treatment (D162). sheet_bend: t, angle_deg (how much the sheet turns), r, K, flanges [outer lengths], Rm with length (force), Re (springback): flat length, force, overbend. sheet_blanking: perimeter or shapes [[perimeter, number], ...], t, Rm: force, clearance. deep_drawing: d, h, t, first_ratio, next_ratio, Rm: blank, number of draws, force. injection_molding: projected_area, cavities, cavity_pressure; wall, melt_temperature, mold_temperature, eject_temperature, diffusivity; shrinkage with part_size: clamp, cooling, cycle, cavity size. casting: volume, surface, chvorinov (s/m2), shrinkage, head and gate_time: modulus, riser, solidification, gates. welding_heat: U, I, speed, efficiency, composition {C, Mn, Cr, Mo, V, Ni, Cu} in %, thickness, preheat, HD (hydrogen of the filler): heat input, carbon equivalent, t8/5, preheat needed. hardness_convert: one of HV, HB, HRC, Rm; or carbon (%): other scales, strength, hardness after quenching. tool_deflection: d, overhang, F or kc with mc, ap, fz, holder_stiffness, tolerance: how much a cutter bends. milled_part: tool_d or corner_radius, pocket_depth, force, wall_t, wall_h: corner radii, bending of end mill and wall. laser_spot: power, wavelength, beam_d with focal_length or spot_d, speed, absorption: spot, depth, danger to the eye. Heat of a 3D printer: hotend_power: material, flow or print_speed with line_width and layer_height, melt_length: heater and largest flow. heated_bed: width, length, T_bed, mass, power or time, voltage. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: sheet_bend: E, K, Re, Rm, angle_deg, die_width, flanges, legs_to (outer_corner|tangent), length, r, t; sheet_blanking: Rm, clearance_ratio, perimeter, shapes, shear_factor, strip_factor, t; deep_drawing: D, Rm, d, first_ratio, flange_trim, h, next_ratio, t; injection_molding: cavities, cavity_pressure, coolant_cp, coolant_flow, cp, criterion (centre|mean), diffusivity, eject_temperature, melt_temperature, mold_temperature, other_time, part_mass, part_size, projected_area, runner_mass, safety, shrinkage, wall; casting: chvorinov, density, discharge, exponent, gate_time, head, riser_ratio, shrinkage, surface, volume; welding_heat: HD, I, U, composition, efficiency, joint_factor, preheat, speed, thickness; hardness_convert: HB, HRC, HV, Rm, carbon; tool_deflection: E, F, ap, core_ratio, d, fz, holder_stiffness, kc, mc, overhang, teeth_engaged, tolerance, width; milled_part: E_part, E_tool, corner_radius, force, limit, pocket_depth, tool_d, wall_h, wall_l, wall_t; laser_spot: M2, T_change, absorption, beam_d, cp, divergence_mrad, exposure_limit, focal_length, latent, power, rho, speed, spot_d, wavelength; hotend_power: T_nozzle, T_room, core_share, cp, filament_d, flow, heater_power, k, layer_height, line_width, loss, material (PLA|PETG|ABS|ASA|PC|PA), melt_length, print_speed, rho; heated_bed: T_bed, T_room, cp, emissivity, insulation, insulation_k, length, mass, power, time, voltage, width.",
+    "description": "Sheet metal, moulding, casting, welding and heat treatment (D162). sheet_bend: t, angle_deg (how much the sheet turns), r, K, flanges [outer lengths], Rm with length (force), Re (springback): flat length, force, overbend. sheet_blanking: perimeter or shapes [[perimeter, number], ...], t, Rm: force, clearance. deep_drawing: d, h, t, first_ratio, next_ratio, Rm: blank, number of draws, force. injection_molding: projected_area, cavities, cavity_pressure; wall, melt_temperature, mold_temperature, eject_temperature, diffusivity; shrinkage with part_size: clamp, cooling, cycle, cavity size. casting: volume, surface, chvorinov (s/m2), shrinkage, head and gate_time: modulus, riser, solidification, gates. welding_heat: U, I, speed, efficiency, composition {C, Mn, Cr, Mo, V, Ni, Cu} in %, thickness, preheat, HD (hydrogen of the filler): heat input, carbon equivalent, t8/5, preheat needed. hardness_convert: one of HV, HB, HRC, Rm; or carbon (%): other scales, strength, hardness after quenching. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: sheet_bend: E, K, Re, Rm, angle_deg, die_width, flanges, legs_to (outer_corner|tangent), length, r, t; sheet_blanking: Rm, clearance_ratio, perimeter, shapes, shear_factor, strip_factor, t; deep_drawing: D, Rm, d, first_ratio, flange_trim, h, next_ratio, t; injection_molding: cavities, cavity_pressure, coolant_cp, coolant_flow, cp, criterion (centre|mean), diffusivity, eject_temperature, melt_temperature, mold_temperature, other_time, part_mass, part_size, projected_area, runner_mass, safety, shrinkage, wall; casting: chvorinov, density, discharge, exponent, gate_time, head, riser_ratio, shrinkage, surface, volume; welding_heat: HD, I, U, composition, efficiency, joint_factor, preheat, speed, thickness; hardness_convert: HB, HRC, HV, Rm, carbon.",
     "parameters": {
       "type": "object",
       "properties": {
@@ -2685,12 +2749,36 @@
             "injection_molding",
             "casting",
             "welding_heat",
-            "hardness_convert",
+            "hardness_convert"
+          ]
+        },
+        "params": {
+          "type": "object",
+          "description": "Inputs of the operation: a number in the SI unit, or [value, \"unit\"]. The keys of every operation are in the tool description."
+        }
+      },
+      "required": [
+        "operation",
+        "params"
+      ]
+    }
+  },
+  {
+    "name": "machine_tools",
+    "description": "Milling machines, cutting tools and lasers (D182), SI units or [value, \"unit\"]. cnc_machining: D, Vc or n, fz, z, ap, ae, kc, f: speed, feed and power of milling, turning and drilling. milling_force: material, tool_d, teeth, n, feed, depth, width: force, power. tool_deflection: d, overhang, F or kc with mc, ap, fz, holder_stiffness, tolerance: how much a cutter bends. milled_part: tool_d or corner_radius, pocket_depth, force, wall_t, wall_h: corner radii, bending of end mill and wall. gantry_stiffness: force, span, E, I, J, offset of the tool, ends: deflection of the beam. rail_load: force_x, force_y, force_z, point, rail_spacing, carriage_spacing, C, C0: load of four carriages, life. laser_spot: power, wavelength, beam_d with focal_length or spot_d, speed, absorption: spot, depth, danger to the eye. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: cnc_machining: D, Vc, ae, ap, eta, f, fz, kc, mode (turning|milling|drilling), n, z; milling_force: depth, efficiency, feed, feed_per_tooth, kc11, material (aluminium|brass|steel|stainless|plastic|hardwood), mc, n, runout, teeth, tool_d, width; tool_deflection: E, F, ap, core_ratio, d, fz, holder_stiffness, kc, mc, overhang, teeth_engaged, tolerance, width; milled_part: E_part, E_tool, corner_radius, force, limit, pocket_depth, tool_d, wall_h, wall_l, wall_t; gantry_stiffness: E, G, I, J, column_stiffness, ends (fixed|hinged), force, limit, offset, rail_stiffness, span; rail_load: C, C0, carriage_spacing, distance, force_x, force_y, force_z, point, rail_spacing, reference_km, shock, weight; laser_spot: M2, T_change, absorption, beam_d, cp, divergence_mrad, exposure_limit, focal_length, latent, power, rho, speed, spot_d, wavelength.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "cnc_machining",
+            "milling_force",
             "tool_deflection",
             "milled_part",
-            "laser_spot",
-            "hotend_power",
-            "heated_bed"
+            "gantry_stiffness",
+            "rail_load",
+            "laser_spot"
           ]
         },
         "params": {
@@ -2737,7 +2825,7 @@
   },
   {
     "name": "building_services",
-    "description": "Building services, water and energy balances (D164). Temperatures in C. heat_emitter: power, supply, return, room, rated_dT, element_power, floor_area: radiators or heated floor. heat_pump: source, sink, carnot_share or cop, heat; bins [[outside, kWh, water], ...]; electricity_price, fuel_price: COP, seasonal, cost. air_duct: Q or heat with dT, D or friction (Pa/m) or speed, a and b, L, K: size, speed, pressure, fan. cooling_load: surfaces [[A, U], ...], windows [[A, g, W/m2], ...], people, equipment, air_flow, outside, inside: summer heat to remove. expansion_vessel: water_volume, fill_temperature, max_temperature, static_height, safety_valve (gauge). chimney_draft: height, gas_temperature, ambient, diameter with mass_flow, needed. simultaneous_demand: flows [[tap flow, number], ...] with a, b, c; or powers [[W, number, share], ...]. solar_tilted: latitude, day_of_year, tilt_deg, azimuth_deg (0 = towards the equator, west positive), global_horizontal (Wh/m2 a day), obstacle_height, panel_length: sun on a panel, shadows, rows. energy_balance: production and consumption (kWh in every hour), battery (kWh), power_limit, efficiency, buy_price, sell_price: self-sufficiency, grid, saving. rain_runoff: surfaces [[m2, coefficient], ...], intensity (mm/h) or idf_a, idf_n, duration; pipe_slope; yearly_rain (mm): flow, pipe, water to collect. tank_balance: inflow and outflow in every step, capacity, start: size of a tank, overflow, shortage. solar_collector: area, irradiance, eta0, a1, a2, fluid, ambient, energy_day, tank_volume: efficiency and heat. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: heat_emitter: element_power, exponent, floor_area, floor_limit, power, rated_dT, rated_power, return, room, supply; heat_pump: bins, carnot_share, cop, electricity_price, fuel_efficiency, fuel_price, heat, mode (heating|cooling), sink, source; air_duct: D, K, L, Q, a, b, dT, density, fan_efficiency, friction, heat, roughness, speed, viscosity; cooling_load: air_flow, equipment, inside, inside_humidity, margin, outside, outside_humidity, people, person_latent, person_sensible, surfaces, windows; expansion_vessel: fill_temperature, max_temperature, safety_valve, static_height, water_volume; chimney_draft: K, ambient, diameter, gas_temperature, height, mass_flow, needed, roughness; simultaneous_demand: a, b, c, flows, powers, speed; solar_tilted: albedo, azimuth_deg, day_of_year, diffuse_share, global_horizontal, latitude, obstacle_height, panel_length, tilt_deg; energy_balance: battery, buy_price, consumption, cyclic (yes|no), efficiency, min_share, power_limit, production, sell_price, start_share, step_hours; rain_runoff: area, duration, filter_efficiency, idf_a, idf_n, intensity, n, pipe_slope, surfaces, yearly_rain; tank_balance: capacity, inflow, outflow, start; solar_collector: a1, a2, ambient, area, energy_day, eta0, fluid, irradiance, start_temperature, tank_volume.",
+    "description": "Heating, cooling and air of a building (D164). Temperatures in C. heat_emitter: power, supply, return, room, rated_dT, element_power, floor_area: radiators or heated floor. heat_pump: source, sink, carnot_share or cop, heat; bins [[outside, kWh, water], ...]; electricity_price, fuel_price: COP, seasonal, cost. expansion_vessel: water_volume, fill_temperature, max_temperature, static_height, safety_valve (gauge). chimney_draft: height, gas_temperature, ambient, diameter with mass_flow, needed. air_duct: Q or heat with dT, D or friction (Pa/m) or speed, a and b, L, K: size, speed, pressure, fan. cooling_load: surfaces [[A, U], ...], windows [[A, g, W/m2], ...], people, equipment, air_flow, outside, inside: summer heat to remove. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: heat_emitter: element_power, exponent, floor_area, floor_limit, power, rated_dT, rated_power, return, room, supply; heat_pump: bins, carnot_share, cop, electricity_price, fuel_efficiency, fuel_price, heat, mode (heating|cooling), sink, source; expansion_vessel: fill_temperature, max_temperature, safety_valve, static_height, water_volume; chimney_draft: K, ambient, diameter, gas_temperature, height, mass_flow, needed, roughness; air_duct: D, K, L, Q, a, b, dT, density, fan_efficiency, friction, heat, roughness, speed, viscosity; cooling_load: air_flow, equipment, inside, inside_humidity, margin, outside, outside_humidity, people, person_latent, person_sensible, surfaces, windows.",
     "parameters": {
       "type": "object",
       "properties": {
@@ -2746,16 +2834,38 @@
           "enum": [
             "heat_emitter",
             "heat_pump",
-            "air_duct",
-            "cooling_load",
             "expansion_vessel",
             "chimney_draft",
+            "air_duct",
+            "cooling_load"
+          ]
+        },
+        "params": {
+          "type": "object",
+          "description": "Inputs of the operation: a number in the SI unit, or [value, \"unit\"]. The keys of every operation are in the tool description."
+        }
+      },
+      "required": [
+        "operation",
+        "params"
+      ]
+    }
+  },
+  {
+    "name": "water_sun",
+    "description": "Water, sun and hourly balances of a building (D164, D182). Temperatures in C. simultaneous_demand: flows [[tap flow, number], ...] with a, b, c; or powers [[W, number, share], ...]. rain_runoff: surfaces [[m2, coefficient], ...], intensity (mm/h) or idf_a, idf_n, duration; pipe_slope; yearly_rain (mm): flow, pipe, water to collect. tank_balance: inflow and outflow in every step, capacity, start: size of a tank, overflow, shortage. solar_tilted: latitude, day_of_year, tilt_deg, azimuth_deg (0 = towards the equator, west positive), global_horizontal (Wh/m2 a day), obstacle_height, panel_length: sun on a panel, shadows, rows. solar_collector: area, irradiance, eta0, a1, a2, fluid, ambient, energy_day, tank_volume: efficiency and heat. energy_balance: production and consumption (kWh in every hour), battery (kWh), power_limit, efficiency, buy_price, sell_price: self-sufficiency, grid, saving. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: simultaneous_demand: a, b, c, flows, powers, speed; rain_runoff: area, duration, filter_efficiency, idf_a, idf_n, intensity, n, pipe_slope, surfaces, yearly_rain; tank_balance: capacity, inflow, outflow, start; solar_tilted: albedo, azimuth_deg, day_of_year, diffuse_share, global_horizontal, latitude, obstacle_height, panel_length, tilt_deg; solar_collector: a1, a2, ambient, area, energy_day, eta0, fluid, irradiance, start_temperature, tank_volume; energy_balance: battery, buy_price, consumption, cyclic (yes|no), efficiency, min_share, power_limit, production, sell_price, start_share, step_hours.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
             "simultaneous_demand",
-            "solar_tilted",
-            "energy_balance",
             "rain_runoff",
             "tank_balance",
-            "solar_collector"
+            "solar_tilted",
+            "solar_collector",
+            "energy_balance"
           ]
         },
         "params": {
