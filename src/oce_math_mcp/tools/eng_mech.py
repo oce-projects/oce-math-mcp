@@ -366,6 +366,11 @@ def _bearing(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     n = qty(p, "n", "angular_velocity", need=False)
     rev_s = n / (2 * math.pi) if n is not None else None
     a1 = qty(p, "a1", None, default=1.0) or 1.0
+    if a1 > 1:
+        raise ToolError(
+            "INVALID_ARGUMENT",
+            "params.a1 is at most 1: 1 is a reliability of 90 %, 0.64 of 95 %, 0.25 of 99 % (ISO 281).",
+        )
     req = qty(p, "L10h_req", "time", need=False)
     if req is not None:
         if rev_s is None:

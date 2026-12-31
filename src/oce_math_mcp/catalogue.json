@@ -892,7 +892,7 @@
   "subject": "geom3d_measure",
   "title": "3D geometry and CAD",
   "what": "centre of gravity and inertia of several bodies together",
-  "about": "parts [{shape, sizes, position, op add or subtract}], density",
+  "about": "parts [{shape, sizes, position, op add or subtract}], density: inertia",
   "keys": "parts: list of {\"shape\", dimensions, \"position\", \"op\": \"add\"/\"subtract\"}, density optional"
  },
  "point_cloud": {
@@ -1846,7 +1846,7 @@
   "title": "fluids and heat",
   "what": "network of pipes with loops, flows and pressures, Hardy Cross",
   "about": "sources {node: head}, nodes {node: demand}, pipes [[from, to, length, diameter], ...]: heads and flows, closed loops too",
-  "keys": "density, nodes, pipes, roughness, sources, viscosity",
+  "keys": "nodes, pipes, roughness, sources, viscosity",
   "example": {
    "sources": {
     "tank": 30
@@ -2833,7 +2833,7 @@
   "title": "finance: loans, bonds, options, cost of capital, appraisal",
   "what": "value of a company, discounted cash flow",
   "about": "cash_flows, wacc, terminal_growth or exit_multiple with last_ebitda, net_debt, shares; or receipts, payments, cash_start",
-  "keys": "cash_flows, cash_start, exit_multiple, last_ebitda, months, net_debt, payments, receipts, shares, terminal_growth, wacc",
+  "keys": "cash_flows, cash_start, exit_multiple, last_ebitda, net_debt, payments, receipts, shares, terminal_growth, wacc",
   "example": {
    "cash_flows": [
     90000,
@@ -2966,7 +2966,7 @@
   "title": "vehicle and energy: road load, EV range, batteries, PV, wind, gear motors, storage",
   "what": "cornering speed of a vehicle, rollover, load transfer",
   "about": "radius, mu, speed, track, cg_height, bank_deg, wheelbase, stiffness_front, stiffness_rear, mass",
-  "keys": "bank_deg, cg_height, front_share, lean, mass, mu, radius, speed, stiffness_front, stiffness_rear, track, wheelbase",
+  "keys": "bank_deg, cg_height, front_share, mass, mu, radius, speed, stiffness_front, stiffness_rear, track, wheelbase",
   "example": {
    "radius": 50,
    "mu": 0.8,
@@ -3745,7 +3745,7 @@
   "title": "electrical installations: voltage drop, short circuit, power-factor correction, protection, earthing, lighting",
   "what": "starting current of an electric motor, star-delta, voltage dip",
   "about": "power, voltage, current_ratio, method direct, star_delta, autotransformer or soft_starter, source_impedance, inertia",
-  "keys": "cos_phi, current_ratio, efficiency, inertia, load_torque_ratio, method (direct|star_delta|autotransformer|soft_starter), n, power, source_impedance, starting_cos_phi, tap, torque_ratio, voltage",
+  "keys": "cos_phi, current_ratio, efficiency, inertia, load_torque_ratio, method (direct|star_delta|autotransformer|soft_starter), n, power, source_impedance, tap, torque_ratio, voltage",
   "example": {
    "power": 15000,
    "method": "star_delta",
@@ -5642,7 +5642,7 @@
   "title": "constructions: columns and scaffolds, snow and wind, footings, soils, walls, concrete, timber, stairs",
   "what": "reinforced concrete section: steel bars, resisting moment",
   "about": "b, h, d, f_ck, f_yk, A_s, A_s2, M, V: bending resistance, steel needed, shear without stirrups",
-  "keys": "A_s, A_s2, M, N, V, alpha_cc, b, d, d_2, f_ck, f_yk, gamma_c, gamma_s, h",
+  "keys": "A_s, A_s2, M, V, alpha_cc, b, d, d_2, f_ck, f_yk, gamma_c, gamma_s, h",
   "example": {
    "b": 0.3,
    "h": 0.5,
@@ -5955,7 +5955,7 @@
   "title": "power electronics and circuit boards: converters, MOSFET, tracks, impedance, circuits, noise, filters, antennas",
   "what": "nearest standard resistor or capacitor value, E12 E24 E96, divider",
   "about": "value or ratio, series E6, E12, E24, E48, E96",
-  "keys": "ratio, series (E6|E12|E24|E48|E96), tolerance, value",
+  "keys": "ratio, series (E6|E12|E24|E48|E96), value",
   "example": {
    "value": 4870,
    "series": "E24"
@@ -6270,7 +6270,7 @@
   "title": "piston engines: power, pressure, balance, valves; two-stroke ports, piston, rod, crankshaft, head, cooling",
   "what": "engine knock, detonation, octane number needed",
   "about": "curve, octane, n",
-  "keys": "T_intake, T_ref, curve, duration_deg, gamma, ignition_deg, n, octane",
+  "keys": "T_intake, curve, duration_deg, gamma, ignition_deg, n, octane",
   "example": {
    "curve": [
     [
@@ -6760,7 +6760,7 @@
   "title": "forming, moulding, casting, welding heat, hardness; milled parts, laser cutting, hot end and bed of a 3D printer",
   "what": "plastic injection molding: clamping force, cooling time, shrinkage",
   "about": "projected_area, cavities, cavity_pressure; wall, melt_temperature, mold_temperature, eject_temperature, diffusivity; shrinkage with part_size: clamp, cooling, cycle, cavity size",
-  "keys": "cavities, cavity_pressure, coolant_cp, coolant_flow, cp, criterion (centre|mean), diffusivity, eject_temperature, melt_temperature, mold_temperature, other_time, part_mass, part_size, projected_area, runner_mass, safety, shrinkage, tolerance, wall",
+  "keys": "cavities, cavity_pressure, coolant_cp, coolant_flow, cp, criterion (centre|mean), diffusivity, eject_temperature, melt_temperature, mold_temperature, other_time, part_mass, part_size, projected_area, runner_mass, safety, shrinkage, wall",
   "example": {
    "projected_area": 0.006,
    "cavities": 2,
@@ -6800,8 +6800,8 @@
   "subject": "forming_molding",
   "title": "forming, moulding, casting, welding heat, hardness; milled parts, laser cutting, hot end and bed of a 3D printer",
   "what": "welding heat input, preheat, carbon equivalent",
-  "about": "U, I, speed, efficiency, composition {C, Mn, Cr, Mo, V, Ni, Cu} in %, thickness, preheat: heat input, carbon equivalent, t8/5, preheat needed",
-  "keys": "I, U, composition, efficiency, joint_factor, max_hardness, preheat, speed, t85_target, thickness",
+  "about": "U, I, speed, efficiency, composition {C, Mn, Cr, Mo, V, Ni, Cu} in %, thickness, preheat, HD (hydrogen of the filler): heat input, carbon equivalent, t8/5, preheat needed",
+  "keys": "HD, I, U, composition, efficiency, joint_factor, preheat, speed, thickness",
   "example": {
    "U": 26,
    "I": 240,
@@ -6821,7 +6821,7 @@
   "title": "forming, moulding, casting, welding heat, hardness; milled parts, laser cutting, hot end and bed of a 3D printer",
   "what": "hardness conversion HRC HB HV, tensile strength",
   "about": "one of HV, HB, HRC, Rm; or carbon (%): other scales, strength, hardness after quenching",
-  "keys": "HB, HRC, HV, Rm, carbon, martensite",
+  "keys": "HB, HRC, HV, Rm, carbon",
   "example": {
    "HRC": 50
   }
@@ -6831,8 +6831,8 @@
   "subject": "forming_molding",
   "title": "forming, moulding, casting, welding heat, hardness; milled parts, laser cutting, hot end and bed of a 3D printer",
   "what": "deflection of an end mill or boring bar, chatter",
-  "about": "d, overhang, F or kc, ap, fz, holder_stiffness, tolerance: how much a cutter bends",
-  "keys": "E, F, ap, core_ratio, d, fz, holder_stiffness, kc, overhang, teeth_engaged, tolerance",
+  "about": "d, overhang, F or kc with mc, ap, fz, holder_stiffness, tolerance: how much a cutter bends",
+  "keys": "E, F, ap, core_ratio, d, fz, holder_stiffness, kc, mc, overhang, teeth_engaged, tolerance, width",
   "example": {
    "d": 0.008,
    "overhang": 0.03,
@@ -6871,7 +6871,7 @@
   "title": "forming, moulding, casting, welding heat, hardness; milled parts, laser cutting, hot end and bed of a 3D printer",
   "what": "laser cutter or engraver: focus spot, power density, cutting depth, eye safety distance",
   "about": "power, wavelength, beam_d with focal_length or spot_d, speed, absorption: spot, depth, danger to the eye. Heat of a 3D printer: hotend_power: material, flow or print_speed with line_width and layer_height, melt_length: heater and largest flow",
-  "keys": "M2, T_change, T_room, absorption, beam_d, cp, divergence_mrad, exposure_limit, focal_length, latent, power, rho, speed, spot_d, wavelength",
+  "keys": "M2, T_change, absorption, beam_d, cp, divergence_mrad, exposure_limit, focal_length, latent, power, rho, speed, spot_d, wavelength",
   "example": {
    "power": 10,
    "wavelength": [
@@ -7067,8 +7067,8 @@
   "subject": "reliability_production",
   "title": "reliability, maintenance and production: MTBF, redundancy, availability, spares, replacement, lots, OEE, backups",
   "what": "safety function SIL, performance level",
-  "about": "channels 1 or 2, mttf_d (years), dc, beta, test_interval (h), or pfh_parts; required a to e: range of performance level and SIL",
-  "keys": "beta, channels, dc, mission_time, mttf_d, mttf_d_2, pfh_parts, required (a|b|c|d|e), test_interval",
+  "about": "category B, 1, 2, 3 or 4, mttf_d (years, each channel), dc, ccf_score; or pfh_parts with pl_parts for the chain; required a to e: performance level (PL) and if it is reached",
+  "keys": "beta, category (B|1|2|3|4), ccf_score, channels, dc, mission_time, mttf_d, mttf_d_2, mttf_d_test, pfh_parts, pl_parts, required, test_interval",
   "example": {
    "channels": 2,
    "mttf_d": 40,
@@ -7083,7 +7083,7 @@
   "title": "reliability, maintenance and production: MTBF, redundancy, availability, spares, replacement, lots, OEE, backups",
   "what": "backup plan, copies, data loss",
   "about": "data, daily_change, keep_fulls, daily_kept, compression, rate, window, copies: space and time",
-  "keys": "compression, copies, daily_change, daily_kept, data, full_every_days, keep_fulls, rate, restore_rate, window",
+  "keys": "compression, copies, daily_change, daily_kept, data, keep_fulls, rate, restore_rate, window",
   "example": {
    "data": [
     4,
@@ -7191,7 +7191,7 @@
   "title": "building services: heating, heat pumps, ducts, cooling, flues, water, sun, rain; shelter air, filters, disinfection",
   "what": "expansion vessel of a heating system, volume",
   "about": "water_volume, fill_temperature, max_temperature, static_height, safety_valve (gauge)",
-  "keys": "fill_temperature, hot_water, max_temperature, safety_valve, static_height, water_volume",
+  "keys": "fill_temperature, max_temperature, safety_valve, static_height, water_volume",
   "example": {
    "water_volume": 0.2,
    "max_temperature": 70,
@@ -7329,7 +7329,7 @@
   "title": "building services: heating, heat pumps, ducts, cooling, flues, water, sun, rain; shelter air, filters, disinfection",
   "what": "rain water from a roof, gutter, downpipe, tank",
   "about": "surfaces [[m2, coefficient], ...], intensity (mm/h) or idf_a, idf_n, duration; pipe_slope; yearly_rain (mm): flow, pipe, water to collect",
-  "keys": "area, duration, filter_efficiency, idf_a, idf_n, intensity, n, pipe_slope, roof_area, surfaces, yearly_rain",
+  "keys": "area, duration, filter_efficiency, idf_a, idf_n, intensity, n, pipe_slope, surfaces, yearly_rain",
   "example": {
    "surfaces": [
     [
@@ -7352,7 +7352,7 @@
   "title": "building services: heating, heat pumps, ducts, cooling, flues, water, sun, rain; shelter air, filters, disinfection",
   "what": "water tank balance between inflow and use",
   "about": "inflow and outflow in every step, capacity, start: size of a tank, overflow, shortage",
-  "keys": "capacity, inflow, outflow, start, step_hours",
+  "keys": "capacity, inflow, outflow, start",
   "example": {
    "inflow": [
     5,

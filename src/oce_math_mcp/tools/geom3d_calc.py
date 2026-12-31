@@ -36,10 +36,27 @@ def handle(args: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     return clean(OPS[args["operation"]](args, ctx))
 
 
+# D181: small in SI units (a ball of 1 mm has 4e-13 kg m2), so rounded against their own size
+_BODY = {"volume", "area", "surface_area", "signed_area", "hull_area", "hull_volume"}
+_OWN_SIZE = _BODY | {"mass", "inertia", "mass_matrix", "Ix", "Iy", "Ixy", "Ip", "Wx", "Wy"}
+
+
+def _to_own_size(obj: Any) -> Any:
+    """12 decimals, or 12 digits of the largest entry when that is finer: noise goes, small values stay."""
+    a = np.asarray(obj, dtype=float)
+    top = float(np.abs(a).max()) if a.size else 0.0
+    if top == 0 or not math.isfinite(top):
+        return clean(a)
+    return (a.round(min(300, max(12, 11 - math.floor(math.log10(top))))) + 0.0).tolist()
+
+
 def clean(obj: Any) -> Any:
-    """Rounds to 12 decimals and removes -0.0 (float noise)."""
+    """Rounds to 12 decimals and removes -0.0 (float noise); properties of a body keep 12 digits."""
     if isinstance(obj, dict):
-        return {k: clean(v) for k, v in obj.items()}
+        return {
+            k: _to_own_size(v) if k in _OWN_SIZE and v is not None else clean(v)
+            for k, v in obj.items()
+        }
     if isinstance(obj, list | tuple):
         return [clean(v) for v in obj]
     if isinstance(obj, np.ndarray):
@@ -1415,6 +1432,7 @@ def _composite(args: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         )
     vol = 0.0
     moment = np.zeros(3)
+    about = np.zeros((3, 3))  # second moments about the origin
     adds: list[tuple[np.ndarray, np.ndarray]] = []
     subs: list[tuple[np.ndarray, np.ndarray]] = []
     for i, part in enumerate(parts):
@@ -1426,7 +1444,11 @@ def _composite(args: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         if sign is None:
             raise ToolError("INVALID_ARGUMENT", f"parts[{i}].op: add or subtract.")
         vol += sign * s["volume"]
-        moment += sign * s["volume"] * (np.array(s["centroid"]) + pos)
+        c = np.array(s["centroid"]) + pos
+        moment += sign * s["volume"] * c
+        about += sign * (
+            np.diag(s["I"]) + s["volume"] * (float(c @ c) * np.eye(3) - np.outer(c, c))
+        )
         box = (np.array(s["bbox"][0]) + pos, np.array(s["bbox"][1]) + pos)
         (adds if sign > 0 else subs).append(box)
     if vol <= 0:
@@ -1453,9 +1475,16 @@ def _composite(args: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         "bbox_max": hi.tolist(),
         "mass": None,
     }
+    g = moment / vol
+    inertia = about - vol * (float(g @ g) * np.eye(3) - np.outer(g, g))
     rho, f = _mass_scale(p, ctx)
     if rho is not None:
         out["mass"] = rho * vol * f**3
+        out["inertia"] = (inertia * rho * f**5).tolist()
+        out["inertia_units"] = "kg·m² about the centroid"
+    else:
+        out["inertia"] = inertia.tolist()
+        out["inertia_units"] = "∫r² dV about the centroid (density 1, user's unit^5)"
     ctx.formatted = f"Volume {vol:.6g}"
     return out
 

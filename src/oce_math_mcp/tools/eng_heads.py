@@ -587,7 +587,6 @@ def _bed(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         "cp",
         "T_change",
         "latent",
-        "T_room",
         "exposure_limit",
         "divergence_mrad",
     ),

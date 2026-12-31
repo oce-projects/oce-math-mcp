@@ -1871,19 +1871,23 @@ Inputs:
 
 - `sensor`: dangerous failures an hour of the light curtain (example: `3e-08`)
 - `logic`: dangerous failures an hour of the safety PLC (example: `1e-08`)
+- `sensor_level`: performance level of the light curtain, from its certificate (example: `"e"`)
+- `logic_level`: performance level of the safety PLC, from its certificate (example: `"e"`)
 - `mttf`: MTTFd of a contactor, years (example: `80`)
 - `dc`: diagnostic coverage (example: `0.9`)
+- `category`: category of the two contactors: 3 or 4 (example: `"3"`)
+- `ccf`: points against common causes (ISO 13849-1, annex F), at least 65 (example: `65`)
 - `level`: required performance level (example: `"d"`)
 - `stop`: stopping time of the machine with the delays, s (example: `0.25`)
 - `C`: added distance of the standard, m (example: `0.0`)
 
 Steps:
 
-1. `output`, with `safety_function`: two contactors. Fixed: `channels = 2`
+1. `output`, with `safety_function`: two contactors
 2. `chain`, with `safety_function`: the whole function
 3. `distance`, with `math_eval`: distance of the curtain, m, with a hand at 2 m/s (ISO 13855). Formula: `2.0*t+c`, t = `stop`, c = `C`
 
-Not computed: category, software and validation; risk assessment by qualified people.
+Not computed: proof of the category and of the points against common causes; software and validation; risk assessment by qualified people.
 
 ### `tank_level`
 

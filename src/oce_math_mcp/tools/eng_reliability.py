@@ -392,28 +392,112 @@ def _line(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     return out
 
 
+_YEAR = 8760.0  # hours
+_LEVELS = "abcde"
+
+
+def _pfh_range(pfh: float) -> tuple[str | None, str | None]:
+    for top, name, sil in (
+        (1e-7, "e", "SIL 3"),
+        (1e-6, "d", "SIL 2"),
+        (3e-6, "c", "SIL 1"),
+        (1e-5, "b", "SIL 1"),
+        (1e-4, "a", None),
+    ):
+        if pfh < top:
+            return name, sil
+    return None, None
+
+
+def _category_pfh(p: dict[str, Any], ctx: Ctx) -> tuple[float, float, str]:
+    """PFHd, MTTFd used (years) and best level of a category of ISO 13849-1.
+
+    Designated architectures with 2 % of common causes and 20 years. Checked against 22 examples of the
+    IFA Report 2/2017e (D181).
+    """
+    cat = choice({"category": str(p["category"])}, "category", ("B", "1", "2", "3", "4"))
+    for key in ("beta", "test_interval"):
+        if p.get(key) is not None:
+            raise _bad(
+                f"params.{key} belongs to the formula of IEC 62061: leave it out with a category."
+            )
+    want = 2 if cat in "34" else 1
+    if p.get("channels") is not None and integer(p, "channels") != want:
+        raise _bad(f"params.channels: category {cat} has {want}. Leave channels out.")
+    if want == 1 and p.get("mttf_d_2") is not None:
+        raise _bad(f"params.mttf_d_2: category {cat} has one channel.")
+    cap = {"B": 27.0, "4": 2500.0}.get(cat, 100.0)
+    years = min(need(p, "mttf_d", None), cap)
+    if p.get("mttf_d_2") is not None:
+        other = min(need(p, "mttf_d_2", None), cap)
+        years = 2 / 3 * (years + other - 1 / (1 / years + 1 / other))
+    if years < 3:
+        raise _bad("params.mttf_d: a channel below 3 years cannot be used for a safety function.")
+    if cat in "14" and years < 30:
+        raise _bad(f"params.mttf_d: category {cat} needs at least 30 years in each channel.")
+    late = max(0, math.ceil((_opt(p, "mission_time", None, 20.0) - 20) / 5 - 1e-9))
+    if cat in "B1":
+        if p.get("dc") is not None:
+            raise _bad(f"params.dc: category {cat} has no diagnosis. Leave dc out.")
+        return 1 / (years * _YEAR), years, "b" if cat == "B" else "c"
+    dc, least = need(p, "dc", None), 0.99 if cat == "4" else 0.60
+    if dc >= 1:
+        raise _bad("params.dc, the diagnostic coverage, is a share below 1.")
+    if dc < least - 0.05 - 1e-9:
+        raise _bad(f"params.dc: category {cat} needs a diagnostic coverage of at least {least}.")
+    if dc < least:
+        ctx.warn(
+            f"dc is below {least}: accepted only within the tolerance of 0.05 of the standard."
+        )
+    if cat == "2":
+        if p.get("mttf_d_test") is None:
+            ctx.warn(
+                "Category 2: assumed that the test channel has at least half the MTTFd of the function. "
+                "Give mttf_d_test."
+            )
+        else:
+            years = min(years, 2 * need(p, "mttf_d_test", None))
+            if years < 3:
+                raise _bad("params.mttf_d_test: too low, the channel counts less than 3 years.")
+        ctx.warn(
+            "Category 2: the test runs at least 100 times more often than the demand, or at once with it."
+        )
+        lam, dc = 1 / (years * _YEAR), min(dc, 0.90)
+        x = 20 / years  # the test equipment as unreliable as the function, itself not tested
+        blind = 1 + math.expm1(-x) / x
+        pfh = lam * (1 - dc + dc * (blind + 0.02))
+    else:
+        lam = 1 / (years * _YEAR)
+        single = 0.98 * lam
+        first = 2 * (1 - dc) * single
+        k = (first + single) * 20 * _YEAR
+        pfh = first / (first + single) * (1 + math.expm1(-k) / k) * single + 0.02 * lam
+    return pfh * (1 + 0.15 * late), years, "d" if cat == "2" else "e"
+
+
 @op(
     "safety_function",
     (
+        "category",
         "channels",
         "mttf_d",
         "mttf_d_2",
+        "mttf_d_test",
         "dc",
+        "ccf_score",
         "beta",
         "test_interval",
         "mission_time",
         "pfh_parts",
+        "pl_parts",
         "required",
     ),
 )
 def _safety(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
-    bands = (
-        ("e", 1e-8, 1e-7, "SIL 3"),
-        ("d", 1e-7, 1e-6, "SIL 2"),
-        ("c", 1e-6, 3e-6, "SIL 1"),
-        ("b", 3e-6, 1e-5, "SIL 1"),
-        ("a", 1e-5, 1e-4, "none"),
-    )
+    best: str | None = None
+    missing = "category (B, 1, 2, 3 or 4)"
+    refused = ""
+    out: dict[str, Any] = {}
     if p.get("pfh_parts") is not None:
         raw = p["pfh_parts"]
         if not isinstance(raw, list) or not raw:
@@ -421,19 +505,42 @@ def _safety(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
                 "params.pfh_parts: the probabilities of dangerous failure per hour of sensor, logic and actuator."
             )
         pfh = math.fsum(need({"pfh": v}, "pfh", None) for v in raw)
+        missing = "pl_parts, the performance level of each part"
+        if p.get("pl_parts") is not None:
+            parts = p["pl_parts"]
+            if not isinstance(parts, list) or len(parts) != len(raw):
+                raise _bad("params.pl_parts: one level for each of pfh_parts.")
+            if any(not isinstance(v, str) or v not in tuple(_LEVELS) for v in parts):
+                raise _bad("params.pl_parts: each is a, b, c, d or e.")
+            best, missing = min(parts), ""
+        ctx.formula = (
+            "PFHd = sum of the parts; the level is at most the lowest of the parts (ISO 13849-1)"
+        )
+    elif p.get("category") is not None:
+        pfh, out["mttf_d_used"], best = _category_pfh(p, ctx)
+        missing = ""
+        if best in "de":
+            if p.get("ccf_score") is None:
+                missing = "ccf_score (common causes, at least 65 points of annex F)"
+            elif need(p, "ccf_score", None, positive=False) < 65:
+                refused = "common causes below 65 points"
+        ctx.formula = (
+            "designated architectures of ISO 13849-1, 20 years, 2 % common causes; MTTFd of a channel at most "
+            "100 years (B 27, category 4 2500); two channels 2/3 (M1 + M2 - 1/(1/M1 + 1/M2)); best level: B b, "
+            "1 c, 2 d, 3 and 4 e"
+        )
     else:
-        y = 8760.0
-        l1 = 1 / (need(p, "mttf_d", None) * y)
+        l1 = 1 / (need(p, "mttf_d", None) * _YEAR)
         dc = _opt(p, "dc", None, 0.0)
         if dc >= 1:
             raise _bad("params.dc, the diagnostic coverage, is a share below 1.")
         if integer(p, "channels") == 1:
             pfh = l1 * (1 - dc)
         elif p["channels"] == 2:
-            l2 = 1 / (number(p, "mttf_d_2", None, need(p, "mttf_d", None)) * y)
+            l2 = 1 / (number(p, "mttf_d_2", None, need(p, "mttf_d", None)) * _YEAR)
             b, t1, t2 = (
                 _opt(p, "beta", None, 0.02),
-                number(p, "mission_time", None, 20.0) * y,
+                number(p, "mission_time", None, 20.0) * _YEAR,
                 number(p, "test_interval", None, 1.0),
             )
             # IEC 62061, architecture D: two channels with diagnosis
@@ -442,28 +549,34 @@ def _safety(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
             ) / 2
         else:
             raise _bad("params.channels is 1 or 2.")
-    found = next(
-        ((n, s) for n, lo, hi, s in bands if lo <= pfh < hi),
-        ("e", "SIL 3") if pfh < 1e-8 else ("none", "none"),
-    )
-    out: dict[str, Any] = {"pfh_d": pfh, "performance_level": found[0], "sil": found[1]}
-    text = (
-        f"Probability of dangerous failure {fmt_sig(pfh)} per hour: range of performance level "
-        f"{found[0]} ({found[1]})"
-    )
+        ctx.formula = (
+            "one channel l (1 - DC); two channels (1 - b)^2 (l1 l2 DC T2 + l1 l2 (1 - DC) T1) + b (l1 + "
+            "l2)/2 (IEC 62061, architecture D); MTTF_d in years, test_interval in hours, mission_time in years"
+        )
+    found, sil = _pfh_range(pfh)
+    level = None if found is None or best is None or missing or refused else min(found, best)
+    out = {"pfh_d": pfh, "pfh_range": found, "sil_range": sil, "performance_level": level, **out}
+    text = f"Probability of dangerous failure {fmt_sig(pfh)} per hour, in the range of level {found or 'none'}"
+    if level is not None:
+        text += f"; performance level {level}"
+    elif refused:
+        text += f"; no performance level: {refused}"
+    elif missing:
+        text += f"; the performance level is not decided: give {missing}"
     if p.get("required") is not None:
-        want = choice(p, "required", ("a", "b", "c", "d", "e"))
-        out["reached"] = found[0] != "none" and "abcde".index(found[0]) >= "abcde".index(want)
-        text += f"; required {want}: {'reached by the number alone' if out['reached'] else 'NOT reached'}"
-    ctx.formula = (
-        "one channel l (1 - DC); two channels (1 - b)^2 (l1 l2 DC T2 + l1 l2 (1 - DC) T1) + b (l1 + "
-        "l2)/2 (IEC 62061, architecture D); bands of ISO 13849-1; MTTF_d in years, test_interval in "
-        "hours, mission_time in years"
-    )
+        want = choice(p, "required", tuple(_LEVELS))
+        # a level that the number or the architecture cannot give is excluded even with data missing
+        top = None if found is None or refused else min(found, best or "e")
+        if top is None or top < want:
+            out["reached"] = False
+        else:
+            out["reached"] = None if missing else True
+        word = {True: "reached", False: "NOT reached", None: "not decided"}[out["reached"]]
+        text += f"; required {want}: {word}"
     ctx.formatted = text + "."
     ctx.warn(
-        "Only the probability: category, common causes, software and validation decide the level too. A "
-        "safety function is designed and validated by qualified people, never by this number alone."
+        "Software, systematic failures and validation decide the level too. A safety function is designed "
+        "and validated by qualified people, never by this number alone."
     )
     return out
 
@@ -473,7 +586,6 @@ def _safety(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     (
         "data",
         "daily_change",
-        "full_every_days",
         "keep_fulls",
         "daily_kept",
         "compression",

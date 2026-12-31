@@ -216,7 +216,6 @@ def _draw(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         "runner_mass",
         "shrinkage",
         "part_size",
-        "tolerance",
         "cp",
         "coolant_flow",
         "coolant_cp",
@@ -229,6 +228,10 @@ def _inject(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     out: dict[str, Any] = {}
     parts: list[str] = []
     if p.get("projected_area") is not None:
+        if p.get("cavity_pressure") is None:
+            ctx.warn(
+                "cavity_pressure is missing: 40 MPa assumed. Thin walls and long flow paths need more."
+            )
         out["clamp_force"] = (
             need(p, "projected_area", "area")
             * n
@@ -373,8 +376,7 @@ def _casting(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         "thickness",
         "preheat",
         "joint_factor",
-        "t85_target",
-        "max_hardness",
+        "HD",
     ),
 )
 def _weld(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
@@ -425,10 +427,27 @@ def _weld(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
                 "heat_flow": "three-dimensional" if thick >= thin else "two-dimensional",
             }
             parts.append(f"from 800 to 500 C in {fmt_sig(out['t8_5'], 3)} s ({out['heat_flow']})")
-        if out.get("CET") is not None and p.get("thickness") is not None and "HD" not in p:
+        if out.get("CET") is not None and p.get("thickness") is not None:
             d = need(p, "thickness", "length") * 1e3
             qk = q / 1e6
-            hd = 5.0
+            hd = number(p, "HD", None, 5.0)
+            if p.get("HD") is None:
+                ctx.warn(
+                    "HD, the diffusible hydrogen of the filler, is missing: 5 ml for 100 g assumed. Damp or "
+                    "cellulosic electrodes have much more and need more preheat."
+                )
+            out_of = [
+                name
+                for name, x, lo, hi in (
+                    ("CET 0.2 to 0.5 %", out["CET"], 0.2, 0.5),
+                    ("thickness 10 to 90 mm", d, 10, 90),
+                    ("hydrogen 1 to 20 ml for 100 g", hd, 1, 20),
+                    ("heat input 0.5 to 4 kJ/mm", qk, 0.5, 4),
+                )
+                if not lo * (1 - 1e-9) <= x <= hi * (1 + 1e-9)
+            ]
+            if out_of:
+                ctx.warn("The preheat formula holds for " + ", ".join(out_of) + ".")
             tp = (
                 697 * out["CET"]
                 + 160 * math.tanh(d / 35)
@@ -440,7 +459,7 @@ def _weld(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
             parts.append(
                 "no preheat needed"
                 if tp <= 20
-                else f"preheat about {fmt_sig(tp, 3)} C (5 ml of hydrogen for 100 g)"
+                else f"preheat about {fmt_sig(tp, 3)} C ({fmt_sig(hd, 3)} ml of hydrogen for 100 g)"
             )
     if not parts:
         raise _bad("Give U, I and speed (heat input) or composition (carbon equivalent).")
@@ -457,7 +476,16 @@ def _weld(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     return out
 
 
-@op("hardness_convert", ("HV", "HB", "HRC", "Rm", "carbon", "martensite"))
+@op(
+    "hardness_convert",
+    (
+        "HV",
+        "HB",
+        "HRC",
+        "Rm",
+        "carbon",
+    ),
+)
 def _hardness(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     # HRC to HV of steels: the table of ASTM E140, points every 5
     hrc = [
@@ -540,19 +568,39 @@ def _hardness(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         "fz",
         "teeth_engaged",
         "tolerance",
+        "mc",
+        "width",
     ),
 )
 def _tool(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     d, ell = need(p, "d", "length"), need(p, "overhang", "length")
     e = number(p, "E", "pressure", 600e9)
-    f = (
-        need(p, "F", "force")
-        if p.get("F") is not None
-        else need(p, "kc", "pressure")
-        * need(p, "ap", "length")
-        * need(p, "fz", "length")
-        * number(p, "teeth_engaged", None, 1.0)
-    )
+    if p.get("F") is not None:
+        f = need(p, "F", "force")
+    else:
+        chip = need(p, "fz", "length")
+        if p.get("width") is not None:
+            ae = need(p, "width", "length")
+            if ae > d:
+                raise _bad(
+                    "params.width, the width of the cut, is at most the diameter of the tool."
+                )
+            chip *= math.sin(min(math.acos(1 - 2 * ae / d), math.pi / 2))
+        m = qty(p, "mc", None, positive=False, default=0.0) or 0.0
+        if not 0 <= m < 1:
+            raise _bad("params.mc is from 0 to below 1: 0.25 for most metals.")
+        if p.get("mc") is None:
+            ctx.warn(
+                "kc taken as constant: a thin chip needs a higher one, so the force can be higher. Give mc (0.25 "
+                "for most metals) with kc for a chip of 1 mm, or F from milling_force."
+            )
+        f = (
+            need(p, "kc", "pressure")
+            * need(p, "ap", "length")
+            * chip ** (1 - m)
+            * 1e-3**m
+            * number(p, "teeth_engaged", None, 1.0)
+        )
     core = d * share(p, "core_ratio", 0.8)
     k = 3 * e * math.pi * core**4 / 64 / ell**3
     kh = qty(p, "holder_stiffness", "stiffness", need=False)
@@ -580,6 +628,9 @@ def _tool(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         "bending_stress": "Pa",
         "force_allowed": "N",
     }
-    ctx.formula = "cantilever: x = F L^3 / (3 E I), I with the core diameter (80 % of d for an end mill); F = kc ap fz"
+    ctx.formula = (
+        "cantilever: x = F L^3 / (3 E I), I with the core diameter (80 % of d for an end mill); "
+        "F = kc ap h (1 mm/h)^mc, h = largest chip"
+    )
     ctx.formatted = text + "."
     return out

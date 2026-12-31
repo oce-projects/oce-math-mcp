@@ -268,7 +268,7 @@ DRAWERS: tuple[Drawer, ...] = (
         "shape rectangle (b, h), circle (D), hollow_circle (D, d), rect_tube (b, h, t), i_beam, "
         "t_section (flange on top) or c_section (b, h, tf, tw); any other flat outline: polygon_2d "
         "of geom3d_sketch; mesh_properties: vertices, faces; composite_properties: parts [{shape, "
-        "sizes, position, op add or subtract}], density; point_cloud: points.",
+        "sizes, position, op add or subtract}], density: inertia; point_cloud: points.",
         (
             "point_plane_distance",
             "line_plane_intersect",
@@ -1638,9 +1638,9 @@ DRAWERS: tuple[Drawer, ...] = (
         "mold_temperature, eject_temperature, diffusivity; shrinkage with part_size: clamp, cooling, cycle, "
         "cavity size. casting: volume, surface, chvorinov (s/m2), shrinkage, head and gate_time: modulus, "
         "riser, solidification, gates. welding_heat: U, I, speed, efficiency, composition {C, Mn, Cr, Mo, V, "
-        "Ni, Cu} in %, thickness, preheat: heat input, carbon equivalent, t8/5, preheat needed. "
+        "Ni, Cu} in %, thickness, preheat, HD (hydrogen of the filler): heat input, carbon equivalent, t8/5, preheat needed. "
         "hardness_convert: one of HV, HB, HRC, Rm; or carbon (%): other scales, strength, hardness after "
-        "quenching. tool_deflection: d, overhang, F or kc, ap, fz, holder_stiffness, tolerance: how much a "
+        "quenching. tool_deflection: d, overhang, F or kc with mc, ap, fz, holder_stiffness, tolerance: how much a "
         "cutter bends. milled_part: tool_d or corner_radius, pocket_depth, force, wall_t, wall_h: corner radii, bending of end "
         "mill and wall. laser_spot: power, wavelength, beam_d with focal_length or spot_d, speed, absorption: spot, depth, "
         "danger to the eye. Heat of a 3D printer: hotend_power: material, flow or print_speed with line_width and layer_height, "
@@ -1672,8 +1672,9 @@ DRAWERS: tuple[Drawer, ...] = (
         "cost_planned, cost_failure: when to change a part before it breaks. inventory_lot: demand a year, "
         "order_cost, unit_cost, holding_rate, lead_time, demand_deviation, service_level: lot and reorder "
         "point. line_cycle: available_time, demand, task_times: takt and stations; planned_time, downtime, "
-        "ideal_cycle, pieces, good_pieces: OEE. safety_function: channels 1 or 2, mttf_d (years), dc, beta, "
-        "test_interval (h), or pfh_parts; required a to e: range of performance level and SIL. backup_plan: "
+        "ideal_cycle, pieces, good_pieces: OEE. safety_function: category B, 1, 2, 3 or 4, mttf_d (years, each "
+        "channel), dc, ccf_score; or pfh_parts with pl_parts for the chain; required a to e: performance level (PL) and "
+        "if it is reached. backup_plan: "
         "data, daily_change, keep_fulls, daily_kept, compression, rate, window, copies: space and time.",
         (
             "component_reliability",

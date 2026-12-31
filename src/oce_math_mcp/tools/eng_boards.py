@@ -379,7 +379,14 @@ def _impedance(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     return out
 
 
-@op("preferred_value", ("value", "series", "ratio", "tolerance"))
+@op(
+    "preferred_value",
+    (
+        "value",
+        "series",
+        "ratio",
+    ),
+)
 def _preferred(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     name = choice(p, "series", ("E6", "E12", "E24", "E48", "E96"), "E24")
     n = int(name[1:])

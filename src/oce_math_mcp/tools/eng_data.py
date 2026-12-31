@@ -1404,7 +1404,6 @@ def _property(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         "last_ebitda",
         "net_debt",
         "shares",
-        "months",
         "cash_start",
         "receipts",
         "payments",

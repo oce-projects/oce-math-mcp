@@ -163,7 +163,15 @@ def _layout(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
 
 @op(
     "knock_margin",
-    ("curve", "octane", "n", "T_intake", "gamma", "ignition_deg", "duration_deg", "T_ref"),
+    (
+        "curve",
+        "octane",
+        "n",
+        "T_intake",
+        "gamma",
+        "ignition_deg",
+        "duration_deg",
+    ),
 )
 def _knock(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     raw = p.get("curve")

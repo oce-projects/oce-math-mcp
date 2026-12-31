@@ -353,7 +353,6 @@ def _cooling(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         "max_temperature",
         "static_height",
         "safety_valve",
-        "hot_water",
     ),
 )
 def _vessel(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
@@ -696,7 +695,6 @@ def _balance(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         "idf_a",
         "idf_n",
         "duration",
-        "roof_area",
         "yearly_rain",
         "filter_efficiency",
         "pipe_slope",
@@ -759,7 +757,15 @@ def _rain(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     return out
 
 
-@op("tank_balance", ("inflow", "outflow", "capacity", "start", "step_hours"))
+@op(
+    "tank_balance",
+    (
+        "inflow",
+        "outflow",
+        "capacity",
+        "start",
+    ),
+)
 def _tank(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     raw_in, raw_out = p.get("inflow"), p.get("outflow")
     if (

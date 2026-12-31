@@ -2,6 +2,26 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.45.1 - 2026-12-31
+
+Corrections only (D181). Some answers were wrong or silent on the unsafe side: update if you use one of these operations.
+
+- **Fixed, unsafe side: `safety_function` said that performance level e was reached with one channel.** The level now comes from the
+  category of ISO 13849-1 (`category`, `ccf_score`, `mttf_d_test`), with its limits on MTTFd and on the best level; a chain needs the
+  level of each part (`pl_parts`). When a datum is missing `performance_level` and `reached` are null. `sil` is now `sil_range` and
+  `pfh_range` is the range of the number alone. Checked against 22 published examples of the IFA Report 2/2017e.
+- **Fixed, unsafe side: `welding_heat` always used 5 ml of hydrogen** and refused `HD`: with damp or cellulosic electrodes the preheat was
+  too low. It also says when the formula is outside its limits.
+- **Fixed: 16 keys were accepted and ignored** by 15 operations, for instance an axial load `N` in `concrete_section`. They are now refused, and
+  a test compares the declared keys with those that the code reads.
+- **Fixed: bodies of a few millimetres had an inertia of 0.0 kg m2** in `geom3d_calc`: rounded to 12 decimals.
+- `stairs_ramp` says when the ramp is steeper than `max_slope` (`slope_allowed`), and `ramp_length` is that of the given ramp.
+- `concrete_section` gives `x_over_d_needed` with the steel needed and warns above 0.45.
+- `tool_deflection` takes `mc` and `width`: same force as `milling_force`. With a constant `kc` it warns.
+- `injection_molding` says when it assumes 40 MPa; `bearing_life` refuses `a1` above 1.
+- `composite_properties` gives the inertia tensor.
+- The guided project `safety_stop` asks for the category, the points against common causes and the level of each part.
+
 ## 0.45.0 - 2026-12-31
 
 - **Machines with exchangeable heads** (D180), in the drawers that already existed, no new level: `shaft_guide`,

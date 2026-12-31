@@ -9115,6 +9115,16 @@
     "example": 1e-08
    },
    {
+    "name": "sensor_level",
+    "ask": "performance level of the light curtain, from its certificate",
+    "example": "e"
+   },
+   {
+    "name": "logic_level",
+    "ask": "performance level of the safety PLC, from its certificate",
+    "example": "e"
+   },
+   {
     "name": "mttf",
     "ask": "MTTFd of a contactor, years",
     "example": 80
@@ -9123,6 +9133,16 @@
     "name": "dc",
     "ask": "diagnostic coverage",
     "example": 0.9
+   },
+   {
+    "name": "category",
+    "ask": "category of the two contactors: 3 or 4",
+    "example": "3"
+   },
+   {
+    "name": "ccf",
+    "ask": "points against common causes (ISO 13849-1, annex F), at least 65",
+    "example": 65
    },
    {
     "name": "level",
@@ -9145,9 +9165,10 @@
     "name": "output",
     "operation": "safety_function",
     "params": {
-     "channels": 2,
+     "category": "$in.category",
      "mttf_d": "$in.mttf",
-     "dc": "$in.dc"
+     "dc": "$in.dc",
+     "ccf_score": "$in.ccf"
     },
     "why": "two contactors"
    },
@@ -9160,7 +9181,12 @@
       "$in.logic",
       "$output.pfh_d"
      ],
-     "required": "$in.level"
+     "required": "$in.level",
+     "pl_parts": [
+      "$in.sensor_level",
+      "$in.logic_level",
+      "$output.performance_level"
+     ]
     },
     "why": "the whole function"
    },
@@ -9180,7 +9206,8 @@
    }
   ],
   "not_covered": [
-   "category, software and validation",
+   "proof of the category and of the points against common causes",
+   "software and validation",
    "risk assessment by qualified people"
   ]
  },

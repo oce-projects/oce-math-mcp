@@ -216,3 +216,4 @@ quoted in the code and in the spec.
 
 Details: `docs/spec/SPEC_OCE_MATH_MCP_V3.md`. Background notes and measurements are kept in the
 project knowledge base.
+| D181 | 2026-12-31 | **Answers on the unsafe side come before new operations.** `safety_function` gave a performance level from the number alone: one channel with DC 0.99 "reached" level e. The level now needs the category; the average probability comes from two small Markov models (test channel as unreliable as the function in category 2, two channels in 3 and 4; 2 % common causes; 20 years) that reproduce 22 examples of the IFA Report 2/2017e between 0.98 and 1.08 times the printed value. The table of the standard was not copied. A datum that is missing gives null, never "reached". A key that is accepted and not used is refused: a test reads the code and compares. Properties of a body are rounded against their own size. |

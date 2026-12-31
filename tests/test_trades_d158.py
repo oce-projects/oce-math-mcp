@@ -647,8 +647,7 @@ def test_two_channels_against_a_simulation() -> None:
     )  # first order: a little above the exact value
     assert out["pfh_d"] > both
     assert [
-        run("safety_function", pfh_parts=[x])["performance_level"]
-        for x in (5e-5, 5e-6, 2e-6, 5e-7, 5e-8)
+        run("safety_function", pfh_parts=[x])["pfh_range"] for x in (5e-5, 5e-6, 2e-6, 5e-7, 5e-8)
     ] == list("abcde")
     assert "never by this number alone" in warned("safety_function", pfh_parts=[1e-7])
     k = run(

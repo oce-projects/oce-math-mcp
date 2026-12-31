@@ -553,7 +553,6 @@ def _wall(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         "alpha_cc",
         "M",
         "V",
-        "N",
     ),
 )
 def _concrete(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
@@ -574,10 +573,17 @@ def _concrete(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
             xi = max((1 - math.sqrt(1 - 2 * mu)) / 0.8, 1e-9)
             strain = ecu * (1 - xi) / xi
             if strain >= fyd / es and xi <= 1:
-                out["A_s_required"] = m / (fyd * d * (1 - 0.4 * xi))
-                parts.append(f"steel needed {fmt_sig(out['A_s_required'] * 1e6)} mm2")
+                out |= {"A_s_required": m / (fyd * d * (1 - 0.4 * xi)), "x_over_d_needed": xi}
+                parts.append(
+                    f"steel needed {fmt_sig(out['A_s_required'] * 1e6)} mm2 with x/d = {fmt_sig(xi, 4)}"
+                )
+                if xi > 0.45:
+                    ctx.warn(
+                        "With the steel needed x/d is above 0.45: little ductility. Deeper section or "
+                        "compression steel."
+                    )
         if "A_s_required" not in out:
-            out["A_s_required"] = None
+            out |= {"A_s_required": None, "x_over_d_needed": None}
             parts.append("tension steel alone is not enough: deeper section or compression steel")
     if p.get("A_s") is not None:
         a1, a2 = need(p, "A_s", "area"), _opt(p, "A_s2", "area", 0.0)
@@ -745,9 +751,14 @@ def _stairs(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         if p.get("max_slope") is not None:
             out["run_needed"] = h / need(p, "max_slope", None)
         out["ramp_length"] = math.hypot(
-            h, out.get("run_needed", h / out["slope"] if "slope" in out else h)
+            h, h / out["slope"] if "slope" in out else out["run_needed"]
         )
-        ctx.units = {"run_needed": "m", "ramp_length": "m"}
+        if "slope" in out and "run_needed" in out:
+            out["slope_allowed"] = out["slope"] <= need(p, "max_slope", None) * (1 + 1e-9)
+            out["ramp_length_needed"] = math.hypot(h, out["run_needed"])
+            if not out["slope_allowed"]:
+                ctx.warn("The ramp is steeper than max_slope: it needs run_needed.")
+        ctx.units = {"run_needed": "m", "ramp_length": "m", "ramp_length_needed": "m"}
         ctx.formula = "slope = height / run (0.08 is 8 %)"
         ctx.formatted = (
             (f"Slope {fmt_sig(100 * out['slope'], 4)} %. " if "slope" in out else "")

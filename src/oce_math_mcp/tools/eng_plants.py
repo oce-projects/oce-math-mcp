@@ -251,7 +251,7 @@ def _hammer(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     return out
 
 
-@op("pipe_network", ("pipes", "nodes", "sources", "density", "viscosity", "roughness"))
+@op("pipe_network", ("pipes", "nodes", "sources", "viscosity", "roughness"))
 def _network(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     example = (
         '{"sources": {"tank": 30}, "nodes": {"A": 0.002, "B": 0.003}, "pipes": [["tank", "A", 100, '
@@ -813,7 +813,6 @@ def _braking(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         "front_share",
         "stiffness_front",
         "stiffness_rear",
-        "lean",
     ),
 )
 def _cornering(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
@@ -1115,7 +1114,6 @@ def _string(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         "torque_ratio",
         "load_torque_ratio",
         "source_impedance",
-        "starting_cos_phi",
         "inertia",
         "n",
         "tap",
