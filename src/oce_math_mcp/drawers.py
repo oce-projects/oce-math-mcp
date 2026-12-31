@@ -3,7 +3,7 @@
 The 10 computation tools of the contract (`tools.json`) stay as they are. The 4 largest ones
 (`eng_calc` 530 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
 drawers by subject: a drawer holds some operations of its parent tool and only the fields that
-these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 78 tools
+these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 79 tools
 (28 in D122, plus one drawer for each level added since D124)
 instead of 10, but no tool has more than 12 operations: the
 rule comes from an earlier assistant of the maintainer, where 167 flat tools made the local model
@@ -519,17 +519,17 @@ DRAWERS: tuple[Drawer, ...] = (
     Drawer(
         "eng_thermo",
         "eng_calc",
-        "Thermodynamics: ideal gas states and processes, thermodynamic cycles (Carnot, Otto, "
-        "Diesel, Brayton), calorimetry, water and steam with IAPWS-IF97 (state from (p,T), "
-        "(p,x), (T,x), (p,h), (p,s), (p,v), (T,v); saturation tables; Rankine cycle with pump "
-        "and turbine efficiencies and reheat), psychrometrics of moist air (state, mixing of two "
-        "streams, heating and cooling coils with condensate, evaporative cooling), kinetic "
-        "theory of gases (molecular speeds, Maxwell-Boltzmann distribution, mean free path, "
-        "effusion, Graham's law, equipartition, Fick's first law), statistical mechanics (Gibbs "
-        "and Boltzmann entropy, partition functions, Fermi energy, Fermi-Dirac, Bose-Einstein "
-        "and Maxwell-Boltzmann occupation, Maxwell-Juttner gas)."
-        " gas_accumulator: volume between two gauge pressures p1 and p2. refrigeration_cycle: COP and "
-        "compressor from the enthalpies h1, h2 or h2s, h3.",
+        "Thermodynamics: ideal gas states and processes, thermodynamic cycles (Carnot, Otto, Diesel, Brayton), "
+        "calorimetry, water and steam with IAPWS-IF97 (state from two of p, T, x, h, s, v; saturation; Rankine "
+        "cycle with reheat), psychrometrics of moist air (state, mixing, coils with condensate, evaporative "
+        "cooling), kinetic theory of gases (molecular speeds, mean free path, effusion, Fick's first law), "
+        "statistical mechanics (entropy, partition functions, Fermi energy, occupations). gas_accumulator: volume"
+        " between two gauge pressures p1 and p2. refrigeration_cycle: fluid, T_evaporation, T_condensation, "
+        "superheat, subcooling (or h1, h2s, h3), cooling_power, isentropic_efficiency, n: COP, compressor, "
+        "exchangers. refrigerant_properties: fluid (R134a, R290, R600a, R32, R410A, R1234yf, R1234ze(E), R744, "
+        "R717), T or p, x, superheat or subcooling: pressure, enthalpy, density. relief_valve: kind gas, steam or"
+        " liquid, mass_flow or heat with latent, p_set, T, M, gamma, rho, bore: area and orifice of a safety "
+        "valve.",
         (
             "ideal_gas",
             "thermo_cycle",
@@ -539,23 +539,21 @@ DRAWERS: tuple[Drawer, ...] = (
             "kinetic_theory",
             "statistical_mechanics",
             "gas_accumulator",
-            "refrigeration_cycle",
+            "relief_valve",
         ),
         fields=("params",),
     ),
     Drawer(
         "eng_heat",
         "eng_calc",
-        "Heat transfer: conduction through walls and cylinders, convection, radiation and LMTD, "
-        "heatsinks, convection coefficients from Nusselt correlations (flat plate, cylinder, "
-        "sphere, pipe flow with Gnielinski, Dittus-Boelter, Sieder-Tate; natural convection), "
-        "heat exchangers with the effectiveness-NTU method (parallel, counter, crossflow, phase "
-        "change; rating and sizing), straight fins (four tip conditions, fin and array "
-        "efficiency), lumped-capacitance transient with the Biot number check, radiation "
-        "exchange between gray diffuse surfaces (view factors, enclosures, radiation shields, "
-        "radiosity method)."
-        " transient_slab: temperatures through a wall in time (C)."
-        " helical_coil: tube bent into a helix.",
+        "Heat transfer: conduction through walls and cylinders, convection, radiation and LMTD, heatsinks, "
+        "convection coefficients from Nusselt correlations (plate, cylinder, sphere, pipe, natural convection), "
+        "heat exchangers with the effectiveness-NTU method (parallel, counter, crossflow, phase change; rating "
+        "and sizing), straight fins, lumped-capacitance transient (Biot number), radiation exchange between gray "
+        "surfaces (view factors, enclosures, shields). transient_slab: temperatures through a wall in time (C). "
+        "helical_coil: tube bent into a helix. heatsink_design: power, width, length, fin_height, fins, T_air, "
+        "T_limit, R_junction; speed or flow with a fan: finned heat sink. enclosure_cooling: power, height, "
+        "width, depth, place, T_out, T_in: closed box, fan or cooling unit.",
         (
             "heat_transfer",
             "heatsink_thermal",
@@ -566,6 +564,7 @@ DRAWERS: tuple[Drawer, ...] = (
             "radiation_exchange",
             "transient_slab",
             "helical_coil",
+            "heatsink_design",
         ),
         fields=("params",),
     ),
@@ -967,7 +966,10 @@ DRAWERS: tuple[Drawer, ...] = (
         "location_factor, tolerable_frequency. pv_string: Voc, Vmp, Isc, beta_voc, tolerance (of the data sheet, "
         "0.03), T_min, T_max, V_max, V_mppt_min, V_mppt_max, V_start, I_max, mppt_count, mppt_power, "
         "module_power: modules in series and in parallel. power_budget: loads [{name, power or current, voltage, "
-        "duty, peak, length}], voltage, margin: power supply, fuses and wires of a machine.",
+        "duty, peak, length}], voltage, margin: power supply, fuses and wires of a machine. engine_starting: kind"
+        " ignition (L, R, voltage, dwell or I_max, gap, p, T, n) or starter (displacement, n, R_battery): coil, "
+        "spark, cranking current. enclosure_cooling: power, height, width, depth, place, T_out, T_in: closed box,"
+        " fan or cooling unit.",
         (
             "demand_current",
             "power_factor_correction",
@@ -976,6 +978,8 @@ DRAWERS: tuple[Drawer, ...] = (
             "lightning_risk",
             "pv_string",
             "power_budget",
+            "engine_starting",
+            "enclosure_cooling",
         ),
         fields=("params",),
     ),
@@ -1011,24 +1015,23 @@ DRAWERS: tuple[Drawer, ...] = (
     Drawer(
         "materials",
         "eng_calc",
-        'Materials (D137). Put the inputs in params, SI or [value, "unit"]; stress intensities in '
-        "Pa m^0.5 and temperatures in K as plain numbers. composite_ply: fibre_modulus, "
-        "matrix_modulus, fibre_poisson, matrix_poisson, fibre_fraction or weight_fraction with "
-        "densities; sigma_1, sigma_2, tau_12 with strength_xt, strength_xc, strength_yt, "
-        "strength_yc, strength_s for Tsai-Hill and Tsai-Wu. laminate_clt: e1, e2, g12, nu12, "
-        "plies [[angle deg, thickness m], ...] bottom to top, forces [Nx, Ny, Nxy], moments [Mx, "
-        "My, Mxy], strengths. fracture_mechanics: stress, crack_length, geometry infinite, "
-        "center_finite, edge_finite, edge_semi_infinite or penny, width, geometry_factor, "
-        "fracture_toughness, yield_strength, youngs_modulus. crack_growth: paris_c, paris_m (dK "
-        "in MPa m^0.5), stress_range, initial_crack, final_crack or fracture_toughness with "
-        "max_stress, geometry. creep: mode larson_miller (two of temperature, rupture_time in h, "
-        "lmp) or norton (coefficient, exponent, activation_energy, stress, temperature). "
-        "strain_life: youngs_modulus, fatigue_strength_coefficient and exponent, "
-        "fatigue_ductility_coefficient and exponent, strain_amplitude, mean_stress, correction "
-        "none, morrow or swt, cyclic_k, cyclic_n, stress_concentration with nominal_amplitude "
-        "(Neuber). rainflow_count: series, sn_exponent, sn_reference [S, N]. solid_diffusion: "
-        "diffusivity or d0 with activation_energy and temperature, surface_concentration, "
-        "initial_concentration, time, depth, target_concentration.",
+        'Materials (D137). Put the inputs in params, SI or [value, "unit"]; stress intensities in Pa m^0.5 and '
+        "temperatures in K as plain numbers. composite_ply: fibre_modulus, matrix_modulus, fibre_poisson, "
+        "matrix_poisson, fibre_fraction or weight_fraction with densities; sigma_1, sigma_2, tau_12 with "
+        "strength_xt, strength_xc, strength_yt, strength_yc, strength_s for Tsai-Hill and Tsai-Wu. laminate_clt: "
+        "e1, e2, g12, nu12, plies [[angle deg, thickness m], ...] bottom to top, forces [Nx, Ny, Nxy], moments "
+        "[Mx, My, Mxy], strengths. fracture_mechanics: stress, crack_length, geometry infinite, center_finite, "
+        "edge_finite, edge_semi_infinite or penny, width, geometry_factor, fracture_toughness, yield_strength, "
+        "youngs_modulus. crack_growth: paris_c, paris_m (dK in MPa m^0.5), stress_range, initial_crack, "
+        "final_crack or fracture_toughness with max_stress, geometry. creep: mode larson_miller (two of "
+        "temperature, rupture_time in h, lmp) or norton (coefficient, exponent, activation_energy, stress, "
+        "temperature). strain_life: youngs_modulus, fatigue_strength_coefficient and exponent, "
+        "fatigue_ductility_coefficient and exponent, strain_amplitude, mean_stress, correction none, morrow or "
+        "swt, cyclic_k, cyclic_n, stress_concentration with nominal_amplitude (Neuber). rainflow_count: series, "
+        "sn_exponent, sn_reference [S, N]. solid_diffusion: diffusivity or d0 with activation_energy and "
+        "temperature, surface_concentration, initial_concentration, time, depth, target_concentration. "
+        "hydrogen_service: p, T, thickness (300-series steel), Rm, HRC, cycles: permeation of hydrogen, choice of"
+        " the steel.",
         (
             "composite_ply",
             "laminate_clt",
@@ -1038,6 +1041,7 @@ DRAWERS: tuple[Drawer, ...] = (
             "strain_life",
             "rainflow_count",
             "solid_diffusion",
+            "hydrogen_service",
         ),
         fields=("params",),
     ),
@@ -1606,19 +1610,21 @@ DRAWERS: tuple[Drawer, ...] = (
     Drawer(
         "power_boards",
         "eng_calc",
-        "Power electronics and circuit boards (D159). switching_converter: type buck, boost, buck_boost; "
-        "V_in, V_out, I_out, f, ripple_ratio or L, ripple_voltage or C, esr: duty, inductor, capacitor, "
-        "peaks. mosfet_losses: V, I, R_ds_on, duty, f, t_rise, t_fall, Q_g, V_gate, R_th, ambient: losses and"
-        " junction temperature. pcb_track: I, dT, layer outer or inner, thickness, width, length, via_drill: "
-        "width, heating, drop, vias. track_impedance: type microstrip or stripline, height, eps_r, width or "
-        "Z0, rise_time. preferred_value: value or ratio, series E6, E12, E24, E48, E96. circuit_solve: "
-        'elements [{type R, C, L, V, I, opamp or vcvs, nodes, value, name}], ground "0", f: voltages and '
-        "currents of any linear circuit. amplifier_noise: R_source, R_feedback, R_ground, e_n (nV/sqrt(Hz)), "
-        "i_n (pA/sqrt(Hz)), bandwidth, signal. active_filter: f_cut, Q, C or C_1 and C_2: Sallen-Key low-"
-        "pass. digital_line: mode i2c_pullup (V, bus_capacitance, rise_time), crystal (load_capacitance, "
-        "stray_capacitance), uart (clock, baud). antenna: f, velocity_factor, R and X of the antenna, Z0, "
-        "power with distance: lengths, SWR, field. strain_bridge: V_ex, gauge_factor and strain with bridge, "
-        "or rated_output (mV/V); bits, V_ref, gain, capacity: counts of the converter.",
+        "Power electronics and circuit boards (D159). switching_converter: type buck, boost, buck_boost; V_in, "
+        "V_out, I_out, f, ripple_ratio or L, ripple_voltage or C, esr: duty, inductor, capacitor, peaks. "
+        "mosfet_losses: V, I, R_ds_on, duty, f, t_rise, t_fall, Q_g, V_gate, R_th, ambient: losses and junction "
+        "temperature. pcb_track: I, dT, layer outer or inner, thickness, width, length, via_drill: width, "
+        "heating, drop, vias. track_impedance: type microstrip or stripline, height, eps_r, width or Z0, "
+        "rise_time. preferred_value: value or ratio, series E6, E12, E24, E48, E96. circuit_solve: elements "
+        '[{type R, C, L, V, I, opamp or vcvs, nodes, value, name}], ground "0", f: voltages and currents of any '
+        "linear circuit. amplifier_noise: R_source, R_feedback, R_ground, e_n (nV/sqrt(Hz)), i_n (pA/sqrt(Hz)), "
+        "bandwidth, signal. active_filter: f_cut, Q, C or C_1 and C_2: Sallen-Key low-pass. digital_line: mode "
+        "i2c_pullup (V, bus_capacitance, rise_time), crystal (load_capacitance, stray_capacitance), uart (clock, "
+        "baud). antenna: f, velocity_factor, R and X of the antenna, Z0, power with distance: lengths, SWR, "
+        "field. strain_bridge: V_ex, gauge_factor and strain with bridge, or rated_output (mV/V); bits, V_ref, "
+        "gain, capacity: counts of the converter. stepper_driver: driver A4988, DRV8825, TMC2209 or other (R_on),"
+        " current (peak), voltage, R_th, T_room; holding_torque, load_torque, microsteps, T_motor: chip "
+        "temperature, overtemperature shutdown and lost steps, safe current, lag.",
         (
             "switching_converter",
             "mosfet_losses",
@@ -1631,27 +1637,28 @@ DRAWERS: tuple[Drawer, ...] = (
             "digital_line",
             "antenna",
             "strain_bridge",
+            "stepper_driver",
         ),
         fields=("params",),
     ),
     Drawer(
         "piston_engines",
         "eng_calc",
-        "Piston engines (D160), 2 and 4 strokes. engine_power: bore, stroke, cylinders, strokes, n and one of"
-        " bmep, power, torque or volumetric_efficiency with afr and brake_efficiency: power, torque, "
-        "consumption. cylinder_pressure: bore, stroke, rod, compression_ratio, n, ignition_deg (-20), "
-        "duration_deg (50), afr, heat_loss: pressure curve, peak, indicated mean pressure. crank_torque: "
-        "bore, stroke, rod, n, curve [[deg, Pa], ...] of cylinder_pressure, reciprocating_mass, cylinders, "
-        "speed_fluctuation: torque, rod force, flywheel. engine_balance: stroke, rod, n, reciprocating_mass, "
-        "crank_angles [0, 180, ...], cylinder_spacing, balance_share: shaking forces and couples. "
-        "valve_train: lift, duration_deg or open_btdc and close_abdc, n, valve_diameter, moving_mass, "
-        "spring_rate, bore, stroke: passage, acceleration, valve float. pipe_tuning: kind exhaust, "
-        "intake_wave or intake_helmholtz; n or length: tuned length or speed. fuel_mixture: atoms C, H, O of "
-        "the fuel, lambda or dry_o2, exhaust_temperature with lhv: air needed, exhaust gas, flue loss. "
-        "engine_layout: rod, compression_height, deck_height, skirt_below_pin, counterweight_radius, chamber_volume, "
-        "valve lifts and "
-        "timing: do the parts fit. knock_margin: curve, octane, n. torsional_vibration: inertias, stiffness or d and L, n_max: "
-        "critical speeds. engine_oil: power, n, bearings: oil pump.",
+        "Piston engines (D160), 2 and 4 strokes. engine_power: bore, stroke, cylinders, strokes, n and one of "
+        "bmep, power, torque or volumetric_efficiency with afr and brake_efficiency: power, torque, consumption. "
+        "cylinder_pressure: bore, stroke, rod, compression_ratio, n, ignition_deg (-20), duration_deg (50), afr, "
+        "heat_loss: pressure curve, peak, indicated mean pressure. crank_torque: bore, stroke, rod, n, curve "
+        "[[deg, Pa], ...] of cylinder_pressure, reciprocating_mass, cylinders, speed_fluctuation: torque, rod "
+        "force, flywheel. engine_balance: stroke, rod, n, reciprocating_mass, crank_angles [0, 180, ...], "
+        "cylinder_spacing, balance_share: shaking forces and couples. valve_train: lift, duration_deg or "
+        "open_btdc and close_abdc, n, valve_diameter, moving_mass, spring_rate, bore, stroke: passage, "
+        "acceleration, valve float. pipe_tuning: kind exhaust, intake_wave or intake_helmholtz; n or length: "
+        "tuned length or speed. fuel_mixture: atoms C, H, O of the fuel, lambda or dry_o2, exhaust_temperature "
+        "with lhv: air needed, exhaust gas, flue loss. engine_layout: rod, compression_height, deck_height, "
+        "skirt_below_pin, counterweight_radius, chamber_volume, valve lifts and timing: do the parts fit. "
+        "knock_margin: curve, octane, n. torsional_vibration: inertias, stiffness or d and L, n_max: critical "
+        "speeds. engine_oil: power, n, bearings: oil pump. turbocharger: power, displacement, n, ve, lambda, "
+        "T_in, eta_compressor, intercooler, T_exhaust: boost, air flow, turbine.",
         (
             "engine_power",
             "cylinder_pressure",
@@ -1664,6 +1671,7 @@ DRAWERS: tuple[Drawer, ...] = (
             "knock_margin",
             "torsional_vibration",
             "engine_oil",
+            "turbocharger",
         ),
         fields=("params",),
     ),
@@ -1802,7 +1810,14 @@ DRAWERS: tuple[Drawer, ...] = (
         "safety_valve (gauge). chimney_draft: height, gas_temperature, ambient, diameter with mass_flow, needed. "
         "air_duct: Q or heat with dT, D or friction (Pa/m) or speed, a and b, L, K: size, speed, pressure, fan. "
         "cooling_load: surfaces [[A, U], ...], windows [[A, g, W/m2], ...], people, equipment, air_flow, outside,"
-        " inside: summer heat to remove.",
+        " inside: summer heat to remove. compressed_air: p, users [[free air a cycle m3, cycles a minute]], "
+        "pipe_length: compressor, tank, pipe; kind vacuum: volume, pump_flow, vacuum: time. plate_exchanger: "
+        "power, T_hot_in, T_hot_out, T_cold_in, T_cold_out, plates, plate_width, plate_height, chevron: water to "
+        "water. pipe_insulation: shape pipe or flat, d, thickness or loss_max, T_surface or humidity, T_fluid, "
+        "T_air, k, wind, water: insulation, condensation, freezing. refrigerant_properties: fluid (R134a, R290, "
+        "R600a, R32, R410A, R1234yf, R1234ze(E), R744, R717), T or p, x, superheat or subcooling: pressure, "
+        "enthalpy, density. refrigeration_cycle: fluid, T_evaporation, T_condensation, superheat, subcooling (or "
+        "h1, h2s, h3), cooling_power, isentropic_efficiency, n: COP, compressor, exchangers.",
         (
             "heat_emitter",
             "heat_pump",
@@ -1810,6 +1825,11 @@ DRAWERS: tuple[Drawer, ...] = (
             "chimney_draft",
             "air_duct",
             "cooling_load",
+            "compressed_air",
+            "plate_exchanger",
+            "pipe_insulation",
+            "refrigerant_properties",
+            "refrigeration_cycle",
         ),
         fields=("params",),
     ),
@@ -1874,26 +1894,45 @@ DRAWERS: tuple[Drawer, ...] = (
         fields=("params",),
     ),
     Drawer(
+        "hydraulic_systems",
+        "eng_calc",
+        "Whole hydraulic systems (D185). Volumes and flows with their unit. hydraulic_motor: V displacement, Q or"
+        " n, p: speed, torque and power of a hydraulic motor. valve_cylinder: Q_nominal at dp_nominal of one "
+        "edge, p_supply, D, d, F, way, opening, ratio: speed with a proportional or servo valve. "
+        "cylinder_frequency: D, d, stroke, m, V_piston_side, V_rod_side, air, v: oil spring, natural frequency, "
+        "shortest ramp. load_sensing: users [{name, Q, p}], margin, p_max, efficiency: pump pressure, heat, "
+        "saving against a fixed pump. hydrostatic_drive: V_pump, V_motor, n_pump, p, p_charge, gear, wheel_r: "
+        "speed, torque, charge pump, heat of a closed loop. manifold_block: size, Re, channels [{name, line, "
+        "from, to, d, p, Q}]: walls between drilled channels, speeds.",
+        (
+            "hydraulic_motor",
+            "valve_cylinder",
+            "cylinder_frequency",
+            "load_sensing",
+            "hydrostatic_drive",
+            "manifold_block",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
         "hydraulic_parts",
         "eng_calc",
         "Parts of hydraulic machines and workshop checks. pressure_intensifier: D piston, d plunger, stroke, "
         "p_out, volume to press, air share, time: ratio, stroke needed to compress oil and air, flows. "
-        "accumulator_damper: Q, D bore, L of the pipe, p1 working, p2 allowed (gauge), source open or closed:"
-        " accumulator that stops the shock of a closing valve. oil_cooler: power or pump_power with "
-        "heat_share, oil_flow, oil_in, water_flow, water_in (C), U: heat, temperatures, UA and surface. "
-        "port_select: Q, v_max, kinds G, SAE, square250, square400: smallest threaded port or flange. "
-        "blind_hole: size (M10, M10x1 or G 1/2), length of thread, thickness: drill, depth of the hole and of"
-        " the point, metal left. thread_shear: size, length of thread, Rm_screw, Rm_hole, F: stripping of the"
-        " thread against the strength of the screw, length needed. lifting_lug: F on one lug, t, width, hole,"
-        " edge (centre to rim), pin, Rm, safety, height, angle_in, angle_out, weld throat: weakest section "
-        "and allowed load. bend_thrust: p, D bore, angle_deg, Q: force of the pressure on a bend or on a hose"
-        " joint. wound_roll: core, thickness and one of turns, outer, length: strip, hose or tape wound in a "
-        "spiral."
-        " power_unit: pumps [{name, flow, p, kind variable or fixed}], swing, tank, ambient, start, end, time,"
-        " element_diameter, element_length: a whole power unit from the flow sucked by the pumps: oil and "
-        "tank (5-6 times the flow of a minute), pipes, heat, cooler, heaters. hydraulic_motor: V "
-        "displacement, Q or n, p: speed, torque and power of a hydraulic motor. hand_pump: volume to move, "
-        "displacement of a stroke, strokes_per_minute, p: strokes and time.",
+        "accumulator_damper: Q, D bore, L of the pipe, p1 working, p2 allowed (gauge), source open or closed: "
+        "accumulator that stops the shock of a closing valve. oil_cooler: power or pump_power with heat_share, "
+        "oil_flow, oil_in, water_flow, water_in (C), U: heat, temperatures, UA and surface. port_select: Q, "
+        "v_max, kinds G, SAE, square250, square400: smallest threaded port or flange. blind_hole: size (M10, "
+        "M10x1 or G 1/2), length of thread, thickness: drill, depth of the hole and of the point, metal left. "
+        "thread_shear: size, length of thread, Rm_screw, Rm_hole, F: stripping of the thread against the strength"
+        " of the screw, length needed. lifting_lug: F on one lug, t, width, hole, edge (centre to rim), pin, Rm, "
+        "safety, height, angle_in, angle_out, weld throat: weakest section and allowed load. bend_thrust: p, D "
+        "bore, angle_deg, Q: force of the pressure on a bend or on a hose joint. wound_roll: core, thickness and "
+        "one of turns, outer, length: strip, hose or tape wound in a spiral. power_unit: pumps [{name, flow, p, "
+        "kind variable or fixed}], swing, tank, ambient, start, end, time, element_diameter, element_length: a "
+        "whole power unit from the flow sucked by the pumps: oil and tank (5-6 times the flow of a minute), "
+        "pipes, heat, cooler, heaters. hand_pump: volume to move, displacement of a stroke, strokes_per_minute, "
+        "p: strokes and time.",
         (
             "pressure_intensifier",
             "accumulator_damper",
@@ -1905,7 +1944,6 @@ DRAWERS: tuple[Drawer, ...] = (
             "bend_thrust",
             "wound_roll",
             "power_unit",
-            "hydraulic_motor",
             "hand_pump",
         ),
         fields=("params",),
@@ -1948,22 +1986,19 @@ DRAWERS: tuple[Drawer, ...] = (
         "hydraulic_limits",
         "eng_calc",
         "Limit situations of hydraulic systems, with oil or water. line_shock: fluid (mineral_oil, water, "
-        "water_glycol, oil_water_emulsion, synthetic), Q or v, D, t_wall, L, p, closing_time, p_limit, air: "
-        "water hammer of oil or water, peak, closing time needed, broken column. closed_oil: V, p0 with p1 "
-        "(oil needed to press it, energy, flow in time) or dT (pressure of closed oil that is heated), air. "
-        "pump_suction: Q, D, L, nu, fittings, lift of the pump above the level, filter_dp, p_tank, altitude, "
-        "temperature, p_min absolute: cavitation of the pump, air released, bore and largest lift. "
-        "valve_cavitation: p1, p2, fluid, temperature, sigma: cavitation of a valve or hole, back-pressure or"
-        " steps needed. cylinder_limits: D, d, p, pull, v, Q, p_limit: pressure multiplied on the closed rod "
-        "side, empty space behind a load that runs away. cylinder_cushion: m, v, length, area or D and d, "
-        "p_drive, angle_deg, p_limit: braking at the end of the stroke. cylinder_load: m, angle_deg, "
-        "friction, v with time or distance, F_extra, p: force to push, lift and accelerate, bore. "
-        "regenerative_circuit: D, d, Q, p, F: rod side joined to the piston side. valve_cylinder: Q_nominal "
-        "at dp_nominal of one edge, p_supply, D, d, F, way, opening, ratio: speed with a proportional or "
-        "servo valve. cylinder_frequency: D, d, stroke, m, V_piston_side, V_rod_side, air, v: oil spring, "
-        "natural frequency, shortest ramp. oil_cleanliness: counts or code (ISO 4406), components with p, "
-        "beta: class of the oil, target, filter. filter_select: Q, place suction, return or pressure, "
-        "area_ratio, nu, dp_housing, dp_element, care, surroundings: size of a filter and loss allowed.",
+        "water_glycol, oil_water_emulsion, synthetic), Q or v, D, t_wall, L, p, closing_time, p_limit, air: water"
+        " hammer of oil or water, peak, closing time needed, broken column. closed_oil: V, p0 with p1 (oil needed"
+        " to press it, energy, flow in time) or dT (pressure of closed oil that is heated), air. pump_suction: Q,"
+        " D, L, nu, fittings, lift of the pump above the level, filter_dp, p_tank, altitude, temperature, p_min "
+        "absolute: cavitation of the pump, air released, bore and largest lift. valve_cavitation: p1, p2, fluid, "
+        "temperature, sigma: cavitation of a valve or hole, back-pressure or steps needed. cylinder_limits: D, d,"
+        " p, pull, v, Q, p_limit: pressure multiplied on the closed rod side, empty space behind a load that runs"
+        " away. cylinder_cushion: m, v, length, area or D and d, p_drive, angle_deg, p_limit: braking at the end "
+        "of the stroke. cylinder_load: m, angle_deg, friction, v with time or distance, F_extra, p: force to "
+        "push, lift and accelerate, bore. regenerative_circuit: D, d, Q, p, F: rod side joined to the piston "
+        "side. oil_cleanliness: counts or code (ISO 4406), components with p, beta: class of the oil, target, "
+        "filter. filter_select: Q, place suction, return or pressure, area_ratio, nu, dp_housing, dp_element, "
+        "care, surroundings: size of a filter and loss allowed.",
         (
             "line_shock",
             "closed_oil",
@@ -1973,8 +2008,6 @@ DRAWERS: tuple[Drawer, ...] = (
             "cylinder_cushion",
             "cylinder_load",
             "regenerative_circuit",
-            "valve_cylinder",
-            "cylinder_frequency",
             "oil_cleanliness",
             "filter_select",
         ),
@@ -2058,18 +2091,19 @@ DRAWERS: tuple[Drawer, ...] = (
         "engine_design",
         "eng_calc",
         "Parts of a two-stroke or four-stroke piston engine, to design one from bore and stroke. "
-        "two_stroke_ports: bore, stroke, rod, n and for exhaust, transfer and intake the opening "
-        "(exhaust_deg, transfer_deg, intake_deg) or the height, and the width; intake_type, chamber_volume: "
-        "heights of the ports from the crank angles, time-area against the usual values, width needed, "
-        "blowdown, trapped compression. crankcase_pump: volume or ratio, n, transfer_area: primary "
-        "compression, reeds. expansion_chamber: exhaust_deg, n, inlet_diameter or port_area: every length and"
-        " diameter of the tuned exhaust. piston_design: bore, p, material, heat: crown, skirt, play when "
-        "cold. piston_pin: p with bore, or force; d: size, stress. piston_rings: bore: section, end gap. "
-        "connecting_rod: p with bore, stroke, rod, n, reciprocating_mass: I-section, buckling, fatigue, "
-        "bolts. crankshaft: p with bore, stroke, rod, span, p_torque at angle_deg: pin, webs, journals, "
-        "stresses. flywheel_size: inertia, or energy_swing with fluctuation; n, D: width, mass, burst speed. "
-        "cylinder_head: bore, p, studs: thickness, studs. engine_cooling: power, efficiency, type water or "
-        "air: coolant, radiator, fins. Power and pressure come from the drawer piston_engines.",
+        "two_stroke_ports: bore, stroke, rod, n and for exhaust, transfer and intake the opening (exhaust_deg, "
+        "transfer_deg, intake_deg) or the height, and the width; intake_type, chamber_volume: heights of the "
+        "ports from the crank angles, time-area against the usual values, width needed, blowdown, trapped "
+        "compression. crankcase_pump: volume or ratio, n, transfer_area: primary compression, reeds. "
+        "expansion_chamber: exhaust_deg, n, inlet_diameter or port_area: every length and diameter of the tuned "
+        "exhaust. piston_design: bore, p, material, heat: crown, skirt, play when cold. piston_pin: p with bore, "
+        "or force; d: size, stress. piston_rings: bore: section, end gap. connecting_rod: p with bore, stroke, "
+        "rod, n, reciprocating_mass: I-section, buckling, fatigue, bolts. crankshaft: p with bore, stroke, rod, "
+        "span, p_torque at angle_deg: pin, webs, journals, stresses. flywheel_size: inertia, or energy_swing with"
+        " fluctuation; n, D: width, mass, burst speed. cylinder_head: bore, p, studs: thickness, studs. "
+        "engine_cooling: power, efficiency, type water or air: coolant, radiator, fins. Power and pressure come "
+        "from the drawer piston_engines. fuel_injector: power, bsfc (g/kWh), injectors, n, duty, dp, flow_rated: "
+        "injector size, pulse, fuel pump.",
         (
             "two_stroke_ports",
             "crankcase_pump",
@@ -2082,6 +2116,7 @@ DRAWERS: tuple[Drawer, ...] = (
             "flywheel_size",
             "cylinder_head",
             "engine_cooling",
+            "fuel_injector",
         ),
         fields=("params",),
     ),

@@ -385,6 +385,12 @@ def _accumulator(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     return {"V0": v0, "usable_volume": dv, "precharge": p0 - atm}
 
 
+def _pick_name(p: dict[str, Any]) -> str:
+    from .eng_refrigerant import _pick  # pyright: ignore[reportPrivateUsage]
+
+    return _pick(p).name
+
+
 @op(
     "refrigeration_cycle",
     (
@@ -397,9 +403,29 @@ def _accumulator(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         "heating_power",
         "v1",
         "volumetric_efficiency",
+        "fluid",
+        "T_evaporation",
+        "T_condensation",
+        "superheat",
+        "subcooling",
+        "U_evaporator",
+        "U_condenser",
+        "dT_evaporator",
+        "dT_condenser",
+        "n",
     ),
 )
 def _refrigeration(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
+    real: dict[str, float] = {}
+    if p.get("fluid") is not None:  # D185: enthalpies from the equation of state
+        from .eng_refrigerant import cycle
+
+        if any(p.get(k) is not None for k in ("h1", "h2", "h2s", "h3", "v1")):
+            raise _bad(
+                "Give fluid with T_evaporation and T_condensation, or the enthalpies: not both."
+            )
+        real = cycle(p, ctx)
+        p = {**p, "h1": real["h1"], "h2s": real["h2s"], "h3": real["h3"], "v1": real["v1"]}
     h1, h3 = need(p, "h1", "specific_energy"), need(p, "h3", "specific_energy")
     if p.get("h2") is not None:
         h2 = need(p, "h2", "specific_energy")
@@ -415,6 +441,19 @@ def _refrigeration(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         "cop": (h2 - h3) / (h2 - h1),
     }
     text = f"EER {fmt_sig(out['eer'], 4)}, COP {fmt_sig(out['cop'], 4)}"
+    if real:
+        from .eng_refrigerant import discharge
+
+        out |= {k: real[k] for k in ("p_evaporation", "p_condensation", "pressure_ratio", "v1")}
+        out["T_discharge"] = discharge(str(_pick_name(p)), real["p_condensation"], h2)
+        text += (
+            f"; {fmt_sig(real['p_evaporation'] / 1e5, 4)} and {fmt_sig(real['p_condensation'] / 1e5, 4)} bar absolute, gas at "
+            f"{fmt_sig(out['T_discharge'], 4)} C after the compressor"
+        )
+        if out["T_discharge"] > 110:
+            ctx.warn(
+                "Discharge above 110 C: the oil breaks down. Less superheat, a smaller pressure ratio or another fluid."
+            )
     m = (
         need(p, "cooling_power", "power") / (h1 - h3)
         if p.get("cooling_power") is not None
@@ -435,19 +474,43 @@ def _refrigeration(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
                 m * need(p, "v1", "specific_volume") / share(p, "volumetric_efficiency", 0.8)
             )
             text += f", displacement {fmt_sig(out['displacement_flow'] * 3600)} m3/h"
+            if p.get("n") is not None:
+                out["displacement"] = out["displacement_flow"] / (
+                    need(p, "n", "angular_velocity") / (2 * math.pi)
+                )
+        for side, name in (("evaporator", "evaporator_power"), ("condenser", "condenser_power")):
+            if p.get("U_" + side) is not None:
+                gap = need(p, "dT_" + side, None)
+                out[side + "_area"] = out[name] / (
+                    need(p, "U_" + side, "heat_transfer_coefficient") * gap
+                )
+                text += f", {side} {fmt_sig(out[side + '_area'], 3)} m2"
     ctx.units = {k: "J/kg" for k in ("h2", "cooling_effect", "work")} | {
         "mass_flow": "kg/s",
         "compressor_power": "W",
         "evaporator_power": "W",
         "condenser_power": "W",
         "displacement_flow": "m3/s",
+        "displacement": "m3",
+        "p_evaporation": "Pa",
+        "p_condensation": "Pa",
+        "v1": "m3/kg",
+        "T_discharge": "C",
+        "evaporator_area": "m2",
+        "condenser_area": "m2",
     }
+    ctx.units = {k: u for k, u in ctx.units.items() if k in out}
     ctx.formula = "h4 = h3 (throttling); EER = (h1 - h3)/(h2 - h1); COP = EER + 1; h2 = h1 + (h2s - h1)/efficiency"
     ctx.formatted = text + "."
-    ctx.warn(
-        "The enthalpies come from the tables of the refrigerant: they are not in this server. All with "
-        "the same reference state."
-    )
+    if real:
+        ctx.warn(
+            "No losses of pressure in pipes and exchangers: a real machine gives 5 to 15 % less."
+        )
+    else:
+        ctx.warn(
+            "Enthalpies given by hand must share one reference state; fluid with T_evaporation and "
+            "T_condensation computes them."
+        )
     return out
 
 

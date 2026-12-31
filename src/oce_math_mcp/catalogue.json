@@ -2202,20 +2202,31 @@
    "volume_needed": 0.002
   }
  },
- "refrigeration_cycle": {
+ "relief_valve": {
   "tool": "eng_calc",
   "subject": "eng_thermo",
   "title": "fluids and heat",
-  "what": "refrigeration cycle, refrigerant, compressor, COP of a fridge",
-  "about": "COP and compressor from the enthalpies h1, h2 or h2s, h3",
-  "keys": "cooling_power, h1, h2, h2s, h3, heating_power, isentropic_efficiency, v1, volumetric_efficiency",
+  "what": "safety relief valve size, tank or boiler pressure relief, orifice area, capacity",
+  "about": "kind gas, steam or liquid, mass_flow or heat with latent, p_set, T, M, gamma, rho, bore: area and orifice of a safety valve",
+  "keys": "M, T, Z, area, bore, discharge, flow, gamma, heat, kind (gas|steam|liquid), latent, mass_flow, overpressure, p_back, p_set, rho",
   "example": {
-   "h1": 410000,
-   "h2s": 440000,
-   "h3": 250000,
-   "isentropic_efficiency": 0.7,
-   "cooling_power": 5000,
-   "v1": 0.05
+   "kind": "gas",
+   "mass_flow": [
+    500,
+    "kg/h"
+   ],
+   "p_set": [
+    10,
+    "bar"
+   ],
+   "T": [
+    60,
+    "C"
+   ],
+   "M": [
+    28.97,
+    "g/mol"
+   ]
   }
  },
  "heat_transfer": {
@@ -2330,6 +2341,34 @@
     20,
     "C"
    ]
+  }
+ },
+ "heatsink_design": {
+  "tool": "eng_calc",
+  "subject": "eng_heat",
+  "title": "fluids and heat",
+  "what": "heat sink design: number and spacing of fins, natural or forced air, thermal resistance",
+  "about": "power, width, length, fin_height, fins, T_air, T_limit, R_junction; speed or flow with a fan: finned heat sink",
+  "keys": "R_junction, T_air, T_limit, emissivity, fin_height, fin_thickness, fins, flow, k, length, power, speed, width",
+  "example": {
+   "power": 20,
+   "width": [
+    100,
+    "mm"
+   ],
+   "length": [
+    100,
+    "mm"
+   ],
+   "fin_height": [
+    30,
+    "mm"
+   ],
+   "T_air": [
+    40,
+    "C"
+   ],
+   "R_junction": 0.5
   }
  },
  "circuit_ac_dc": {
@@ -4102,6 +4141,58 @@
    ]
   }
  },
+ "engine_starting": {
+  "tool": "eng_calc",
+  "subject": "electrical_loads",
+  "title": "electrical installations: cables, short circuit, protection, earthing; loads, power factor, motors, light, PV strings",
+  "what": "ignition coil energy, dwell, spark voltage; starter motor and battery cranking current",
+  "about": "kind ignition (L, R, voltage, dwell or I_max, gap, p, T, n) or starter (displacement, n, R_battery): coil, spark, cranking current",
+  "keys": "I_max, L, R, R_battery, R_cable, T, cylinders, displacement, dwell, efficiency, fmep, gap, kind (ignition|starter), n, p, strokes, torque, voltage",
+  "example": {
+   "kind": "ignition",
+   "L": 0.004,
+   "R": 0.6,
+   "I_max": 8,
+   "gap": [
+    0.8,
+    "mm"
+   ],
+   "p": [
+    12,
+    "bar"
+   ],
+   "T": [
+    350,
+    "C"
+   ],
+   "n": [
+    7000,
+    "rpm"
+   ]
+  }
+ },
+ "enclosure_cooling": {
+  "tool": "eng_calc",
+  "subject": "electrical_loads",
+  "title": "electrical installations: cables, short circuit, protection, earthing; loads, power factor, motors, light, PV strings",
+  "what": "electrical cabinet or electronics box temperature, fan flow, cooling unit",
+  "about": "power, height, width, depth, place, T_out, T_in: closed box, fan or cooling unit",
+  "keys": "T_in, T_out, altitude, depth, filter_factor, height, k, place (free|wall|row_end|row_end_wall|row_middle|row_middle_wall), power, sun, width",
+  "example": {
+   "power": 300,
+   "height": 2,
+   "width": 0.8,
+   "depth": 0.4,
+   "T_out": [
+    30,
+    "C"
+   ],
+   "T_in": [
+    40,
+    "C"
+   ]
+  }
+ },
  "reverberation_time": {
   "tool": "eng_calc",
   "subject": "acoustics_building",
@@ -4229,6 +4320,30 @@
   "what": "diffusion in solids, carburizing depth, Fick",
   "about": "diffusivity or d0 with activation_energy and temperature, surface_concentration, initial_concentration, time, depth, target_concentration",
   "keys": "activation_energy, d0, depth, diffusivity, initial_concentration, surface_concentration, target_concentration, temperature, time"
+ },
+ "hydrogen_service": {
+  "tool": "eng_calc",
+  "subject": "materials",
+  "title": "materials: composites, fracture mechanics, crack growth, creep, strain life, rainflow, diffusion",
+  "what": "hydrogen embrittlement, permeation through steel, which steel for hydrogen",
+  "about": "p, T, thickness (300-series steel), Rm, HRC, cycles: permeation of hydrogen, choice of the steel",
+  "keys": "HRC, Rm, T, area, cycles, diffusivity, diffusivity_energy, material (austenitic|other), p, permeability, permeability_energy, thickness",
+  "example": {
+   "p": [
+    350,
+    "bar"
+   ],
+   "thickness": [
+    5,
+    "mm"
+   ],
+   "area": 1,
+   "Rm": [
+    600,
+    "MPa"
+   ],
+   "HRC": 18
+  }
  },
  "reactor_criticality": {
   "tool": "eng_calc",
@@ -6650,6 +6765,33 @@
    "bridge": "full_bending"
   }
  },
+ "stepper_driver": {
+  "tool": "eng_calc",
+  "subject": "power_boards",
+  "title": "power electronics and circuit boards: converters, MOSFET, tracks, impedance, circuits, noise, filters, antennas",
+  "what": "stepper motor driver overheating: TMC2209, A4988, DRV8825 overtemperature, lost steps, skipped microsteps, largest current, heat sink",
+  "about": "driver A4988, DRV8825, TMC2209 or other (R_on), current (peak), voltage, R_th, T_room; holding_torque, load_torque, microsteps, T_motor: chip temperature, overtemperature shutdown and lost steps, safe current, lag",
+  "keys": "R_on, R_th, T_motor, T_room, T_shutdown, chop_frequency, current, driver, hold_share, holding_torque, idle_current, load_torque, margin, microsteps, rated_current, steps, switch_time, travel, voltage",
+  "example": {
+   "driver": "TMC2209",
+   "current": 1.4,
+   "voltage": 24,
+   "R_th": 45,
+   "T_room": [
+    45,
+    "C"
+   ],
+   "holding_torque": 0.45,
+   "load_torque": 0.1,
+   "microsteps": 16,
+   "rated_current": 2.0,
+   "T_motor": [
+    70,
+    "C"
+   ],
+   "travel": 0.04
+  }
+ },
  "engine_power": {
   "tool": "eng_calc",
   "subject": "piston_engines",
@@ -6806,13 +6948,21 @@
   "tool": "eng_calc",
   "subject": "piston_engines",
   "title": "piston engines: power, pressure, balance, valves; two-stroke ports, piston, rod, crankshaft, head, cooling",
-  "what": "air fuel ratio, lambda, combustion, exhaust gas",
+  "what": "air fuel ratio, lambda, exhaust gas, efficiency of a boiler, condensing boiler dew point",
   "about": "atoms C, H, O of the fuel, lambda or dry_o2, exhaust_temperature with lhv: air needed, exhaust gas, flue loss",
-  "keys": "C, H, O, ambient, dry_co2, dry_o2, exhaust_temperature, lambda, lhv",
+  "keys": "C, H, O, ambient, dry_o2, exhaust_temperature, lambda, lhv, p",
   "example": {
-   "C": 8,
-   "H": 15,
-   "lambda": 1.1
+   "C": 1,
+   "H": 4,
+   "lambda": 1.25,
+   "lhv": [
+    50,
+    "MJ/kg"
+   ],
+   "exhaust_temperature": [
+    45,
+    "C"
+   ]
   }
  },
  "engine_layout": {
@@ -7153,6 +7303,28 @@
     "mm"
    ],
    "mu": 0.01
+  }
+ },
+ "turbocharger": {
+  "tool": "eng_calc",
+  "subject": "piston_engines",
+  "title": "piston engines: power, pressure, balance, valves; two-stroke ports, piston, rod, crankshaft, head, cooling",
+  "what": "turbocharger matching: boost pressure, compressor flow, intercooler, turbine",
+  "about": "power, displacement, n, ve, lambda, T_in, eta_compressor, intercooler, T_exhaust: boost, air flow, turbine",
+  "keys": "T_charge, T_exhaust, T_in, afr, bsfc, coolant, displacement, eta_compressor, eta_mechanical, eta_turbine, intercooler, intercooler_drop, lambda, n, p_exhaust_back, p_in, power, strokes, ve",
+  "example": {
+   "power": [
+    110,
+    "kW"
+   ],
+   "displacement": [
+    1400,
+    "cm3"
+   ],
+   "n": [
+    5500,
+    "rpm"
+   ]
   }
  },
  "hull_stability": {
@@ -8208,6 +8380,125 @@
    "inside": 26
   }
  },
+ "compressed_air": {
+  "tool": "eng_calc",
+  "subject": "building_services",
+  "title": "building services: heating, heat pumps, ducts, cooling, flues, water, sun, rain; shelter air, filters, disinfection",
+  "what": "compressed air system: compressor size, air tank, pipe; vacuum time of suction cups and ejectors",
+  "about": "p, users [[free air a cycle m3, cycles a minute]], pipe_length: compressor, tank, pipe; kind vacuum: volume, pump_flow, vacuum: time",
+  "keys": "duty, efficiency, kind (plant|vacuum), leak, leaks, p, p_start, pipe_d, pipe_length, pump_flow, pump_limit, starts_per_hour, tank, tank_drop, users, vacuum, volume",
+  "example": {
+   "p": [
+    6,
+    "bar"
+   ],
+   "users": [
+    [
+     0.0012,
+     20
+    ],
+    [
+     0.0004,
+     60
+    ]
+   ],
+   "pipe_length": 40,
+   "tank": 0.1
+  }
+ },
+ "plate_exchanger": {
+  "tool": "eng_calc",
+  "subject": "building_services",
+  "title": "building services: heating, heat pumps, ducts, cooling, flues, water, sun, rain; shelter air, filters, disinfection",
+  "what": "plate heat exchanger: number of plates, pressure drop, water to water",
+  "about": "power, T_hot_in, T_hot_out, T_cold_in, T_cold_out, plates, plate_width, plate_height, chevron: water to water",
+  "keys": "T_cold_in, T_cold_out, T_hot_in, T_hot_out, chevron, drop_max, enlargement, fouling, gap, k_plate, margin, plate_height, plate_width, plates, port_d, power, thickness",
+  "example": {
+   "power": [
+    35,
+    "kW"
+   ],
+   "T_hot_in": [
+    65,
+    "C"
+   ],
+   "T_hot_out": [
+    45,
+    "C"
+   ],
+   "T_cold_in": [
+    15,
+    "C"
+   ],
+   "T_cold_out": [
+    50,
+    "C"
+   ]
+  }
+ },
+ "pipe_insulation": {
+  "tool": "eng_calc",
+  "subject": "building_services",
+  "title": "building services: heating, heat pumps, ducts, cooling, flues, water, sun, rain; shelter air, filters, disinfection",
+  "what": "insulation thickness of a pipe, heat loss, condensation on cold pipes, freezing of water in a pipe",
+  "about": "shape pipe or flat, d, thickness or loss_max, T_surface or humidity, T_fluid, T_air, k, wind, water: insulation, condensation, freezing",
+  "keys": "T_air, T_fluid, T_surface, d, dew_point, emissivity, h_out, hours, humidity, k, length, loss_max, price_energy, shape (pipe|flat), thickness, water (yes|no), wind",
+  "example": {
+   "d": [
+    60,
+    "mm"
+   ],
+   "T_fluid": [
+    80,
+    "C"
+   ],
+   "loss_max": 15
+  }
+ },
+ "refrigerant_properties": {
+  "tool": "eng_calc",
+  "subject": "building_services",
+  "title": "building services: heating, heat pumps, ducts, cooling, flues, water, sun, rain; shelter air, filters, disinfection",
+  "what": "refrigerant properties: saturation pressure and temperature, enthalpy, density of R134a, R290, R32, CO2, ammonia",
+  "about": "fluid (R134a, R290, R600a, R32, R410A, R1234yf, R1234ze(E), R744, R717), T or p, x, superheat or subcooling: pressure, enthalpy, density",
+  "keys": "T, fluid (R134a|R290|R600a|R32|R410A|R1234yf|R1234ze(E)|R744|R717), p, subcooling, superheat, x",
+  "example": {
+   "fluid": "R134a",
+   "T": [
+    -10,
+    "C"
+   ],
+   "superheat": 5
+  }
+ },
+ "refrigeration_cycle": {
+  "tool": "eng_calc",
+  "subject": "building_services",
+  "title": "building services: heating, heat pumps, ducts, cooling, flues, water, sun, rain; shelter air, filters, disinfection",
+  "what": "refrigeration cycle, freezer, cold room: COP, compressor displacement with a real refrigerant",
+  "about": "fluid, T_evaporation, T_condensation, superheat, subcooling (or h1, h2s, h3), cooling_power, isentropic_efficiency, n: COP, compressor, exchangers",
+  "keys": "T_condensation, T_evaporation, U_condenser, U_evaporator, cooling_power, dT_condenser, dT_evaporator, fluid, h1, h2, h2s, h3, heating_power, isentropic_efficiency, n, subcooling, superheat, v1, volumetric_efficiency",
+  "example": {
+   "fluid": "R290",
+   "T_evaporation": [
+    -10,
+    "C"
+   ],
+   "T_condensation": [
+    40,
+    "C"
+   ],
+   "cooling_power": 3000,
+   "n": [
+    2900,
+    "rpm"
+   ],
+   "U_evaporator": 30,
+   "dT_evaporator": 8,
+   "U_condenser": 30,
+   "dT_condenser": 10
+  }
+ },
  "simultaneous_demand": {
   "tool": "eng_calc",
   "subject": "water_sun",
@@ -8738,6 +9029,213 @@
    ]
   }
  },
+ "hydraulic_motor": {
+  "tool": "eng_calc",
+  "subject": "hydraulic_systems",
+  "title": "oil hydraulics: cylinders, cycle and accumulator, pump, tubes, hoses, tank, heating of the oil",
+  "what": "hydraulic motor: torque, speed, displacement",
+  "about": "V displacement, Q or n, p: speed, torque and power of a hydraulic motor",
+  "keys": "Q, V, mechanical_efficiency, n, p, volumetric_efficiency",
+  "example": {
+   "V": [
+    103,
+    "cm3"
+   ],
+   "Q": [
+    100,
+    "L/min"
+   ],
+   "p": [
+    150,
+    "bar"
+   ]
+  }
+ },
+ "valve_cylinder": {
+  "tool": "eng_calc",
+  "subject": "hydraulic_systems",
+  "title": "oil hydraulics: cylinders, cycle and accumulator, pump, tubes, hoses, tank, heating of the oil",
+  "what": "speed of a cylinder with a proportional or servo valve",
+  "about": "Q_nominal at dp_nominal of one edge, p_supply, D, d, F, way, opening, ratio: speed with a proportional or servo valve",
+  "keys": "D, F, Q_nominal, d, dp_nominal, opening, p_return, p_supply, ratio, way (out|in)",
+  "example": {
+   "Q_nominal": [
+    60,
+    "L/min"
+   ],
+   "dp_nominal": [
+    5,
+    "bar"
+   ],
+   "p_supply": [
+    160,
+    "bar"
+   ],
+   "D": [
+    80,
+    "mm"
+   ],
+   "d": [
+    56,
+    "mm"
+   ],
+   "F": 30000
+  }
+ },
+ "cylinder_frequency": {
+  "tool": "eng_calc",
+  "subject": "hydraulic_systems",
+  "title": "oil hydraulics: cylinders, cycle and accumulator, pump, tubes, hoses, tank, heating of the oil",
+  "what": "natural frequency of a hydraulic cylinder, oil spring",
+  "about": "D, d, stroke, m, V_piston_side, V_rod_side, air, v: oil spring, natural frequency, shortest ramp",
+  "keys": "D, V_piston_side, V_rod_side, air, bulk_modulus, d, fluid (mineral_oil|water|water_glycol|oil_water_emulsion|synthetic), m, p, residual, rho, stroke, v",
+  "example": {
+   "D": [
+    80,
+    "mm"
+   ],
+   "d": [
+    56,
+    "mm"
+   ],
+   "stroke": 0.5,
+   "m": 1000,
+   "v": 0.5
+  }
+ },
+ "load_sensing": {
+  "tool": "eng_calc",
+  "subject": "hydraulic_systems",
+  "title": "oil hydraulics: cylinders, cycle and accumulator, pump, tubes, hoses, tank, heating of the oil",
+  "what": "load sensing hydraulics, variable pump, pressure compensated valves, power loss",
+  "about": "users [{name, Q, p}], margin, p_max, efficiency: pump pressure, heat, saving against a fixed pump",
+  "keys": "Q_pump, efficiency, hours, margin, p_max, price_energy, users",
+  "example": {
+   "users": [
+    {
+     "name": "boom",
+     "Q": [
+      40,
+      "L/min"
+     ],
+     "p": [
+      180,
+      "bar"
+     ]
+    },
+    {
+     "name": "swing",
+     "Q": [
+      25,
+      "L/min"
+     ],
+     "p": [
+      60,
+      "bar"
+     ]
+    }
+   ]
+  }
+ },
+ "hydrostatic_drive": {
+  "tool": "eng_calc",
+  "subject": "hydraulic_systems",
+  "title": "oil hydraulics: cylinders, cycle and accumulator, pump, tubes, hoses, tank, heating of the oil",
+  "what": "hydrostatic transmission: closed loop pump and motor, wheel speed, charge pump",
+  "about": "V_pump, V_motor, n_pump, p, p_charge, gear, wheel_r: speed, torque, charge pump, heat of a closed loop",
+  "keys": "V_motor, V_pump, em_motor, em_pump, ev_motor, ev_pump, flushing, gear, n_pump, p, p_charge, swash, torque_needed, wheel_r",
+  "example": {
+   "V_pump": [
+    45,
+    "cm3"
+   ],
+   "V_motor": [
+    90,
+    "cm3"
+   ],
+   "n_pump": [
+    2200,
+    "rpm"
+   ],
+   "p": [
+    280,
+    "bar"
+   ],
+   "gear": 20,
+   "wheel_r": 0.4
+  }
+ },
+ "manifold_block": {
+  "tool": "eng_calc",
+  "subject": "hydraulic_systems",
+  "title": "oil hydraulics: cylinders, cycle and accumulator, pump, tubes, hoses, tank, heating of the oil",
+  "what": "drilled hydraulic manifold block: wall between holes, crossing channels",
+  "about": "size, Re, channels [{name, line, from, to, d, p, Q}]: walls between drilled channels, speeds",
+  "keys": "Re, channels, rho, safety, size, speed_limit, wall_min",
+  "example": {
+   "size": [
+    0.12,
+    0.1,
+    0.08
+   ],
+   "Re": [
+    355,
+    "MPa"
+   ],
+   "channels": [
+    {
+     "name": "P",
+     "from": [
+      0,
+      0.05,
+      0.02
+     ],
+     "to": [
+      0.09,
+      0.05,
+      0.02
+     ],
+     "d": [
+      12,
+      "mm"
+     ],
+     "p": [
+      250,
+      "bar"
+     ],
+     "Q": [
+      35,
+      "L/min"
+     ]
+    },
+    {
+     "name": "A",
+     "from": [
+      0.05,
+      0,
+      0.05
+     ],
+     "to": [
+      0.05,
+      0.08,
+      0.05
+     ],
+     "d": [
+      12,
+      "mm"
+     ],
+     "p": [
+      250,
+      "bar"
+     ],
+     "Q": [
+      35,
+      "L/min"
+     ]
+    }
+   ]
+  }
+ },
  "pressure_intensifier": {
   "tool": "eng_calc",
   "subject": "hydraulic_parts",
@@ -9000,28 +9498,6 @@
    "element_length": [
     600,
     "mm"
-   ]
-  }
- },
- "hydraulic_motor": {
-  "tool": "eng_calc",
-  "subject": "hydraulic_parts",
-  "title": "hydraulic parts and workshop: intensifiers, dampers, coolers, ports, blind holes, threads, lifting lugs",
-  "what": "hydraulic motor: torque, speed, displacement",
-  "about": "V displacement, Q or n, p: speed, torque and power of a hydraulic motor",
-  "keys": "Q, V, mechanical_efficiency, n, p, volumetric_efficiency",
-  "example": {
-   "V": [
-    103,
-    "cm3"
-   ],
-   "Q": [
-    100,
-    "L/min"
-   ],
-   "p": [
-    150,
-    "bar"
    ]
   }
  },
@@ -9444,58 +9920,6 @@
     150,
     "bar"
    ]
-  }
- },
- "valve_cylinder": {
-  "tool": "eng_calc",
-  "subject": "hydraulic_limits",
-  "title": "limits of hydraulics: water and oil hammer, closed oil, pump cavitation, cushions, proportional valves, clean oil",
-  "what": "speed of a cylinder with a proportional or servo valve",
-  "about": "Q_nominal at dp_nominal of one edge, p_supply, D, d, F, way, opening, ratio: speed with a proportional or servo valve",
-  "keys": "D, F, Q_nominal, d, dp_nominal, opening, p_return, p_supply, ratio, way (out|in)",
-  "example": {
-   "Q_nominal": [
-    60,
-    "L/min"
-   ],
-   "dp_nominal": [
-    5,
-    "bar"
-   ],
-   "p_supply": [
-    160,
-    "bar"
-   ],
-   "D": [
-    80,
-    "mm"
-   ],
-   "d": [
-    56,
-    "mm"
-   ],
-   "F": 30000
-  }
- },
- "cylinder_frequency": {
-  "tool": "eng_calc",
-  "subject": "hydraulic_limits",
-  "title": "limits of hydraulics: water and oil hammer, closed oil, pump cavitation, cushions, proportional valves, clean oil",
-  "what": "natural frequency of a hydraulic cylinder, oil spring",
-  "about": "D, d, stroke, m, V_piston_side, V_rod_side, air, v: oil spring, natural frequency, shortest ramp",
-  "keys": "D, V_piston_side, V_rod_side, air, bulk_modulus, d, fluid (mineral_oil|water|water_glycol|oil_water_emulsion|synthetic), m, p, residual, rho, stroke, v",
-  "example": {
-   "D": [
-    80,
-    "mm"
-   ],
-   "d": [
-    56,
-    "mm"
-   ],
-   "stroke": 0.5,
-   "m": 1000,
-   "v": 0.5
   }
  },
  "oil_cleanliness": {
@@ -10244,19 +10668,43 @@
   "tool": "eng_calc",
   "subject": "engine_design",
   "title": "piston engines: power, pressure, balance, valves; two-stroke ports, piston, rod, crankshaft, head, cooling",
-  "what": "cylinder head thickness, studs, cylinder wall",
+  "what": "cylinder head: thickness, studs, gasket clamping force, warping when hot",
   "about": "bore, p, studs: thickness, studs",
-  "keys": "bore, gasket_d, head_stress, p, preload_share, stud_stress, studs, wall_stress, wear",
+  "keys": "T_block, T_difference, T_head, bore, expansion_block, expansion_head, gasket_d, gasket_m, gasket_width, gasket_y, head_height, head_length, head_stress, p, preload_share, stud_stress, studs, wall_stress, wear",
   "example": {
    "bore": [
-    54,
+    80,
     "mm"
    ],
    "p": [
-    60,
+    80,
     "bar"
    ],
-   "studs": 4
+   "studs": 6,
+   "stud_stress": [
+    250,
+    "MPa"
+   ],
+   "gasket_width": [
+    6,
+    "mm"
+   ],
+   "gasket_y": [
+    25,
+    "MPa"
+   ],
+   "gasket_m": 3,
+   "T_head": [
+    180,
+    "C"
+   ],
+   "T_block": [
+    95,
+    "C"
+   ],
+   "head_length": 0.12,
+   "head_height": 0.05,
+   "T_difference": 60
   }
  },
  "engine_cooling": {
@@ -10271,6 +10719,25 @@
    "efficiency": 0.25,
    "type": "air",
    "air_speed": 10
+  }
+ },
+ "fuel_injector": {
+  "tool": "eng_calc",
+  "subject": "engine_design",
+  "title": "piston engines: power, pressure, balance, valves; two-stroke ports, piston, rod, crankshaft, head, cooling",
+  "what": "petrol injector size, injection time, duty cycle, fuel pump flow",
+  "about": "power, bsfc (g/kWh), injectors, n, duty, dp, flow_rated: injector size, pulse, fuel pump",
+  "keys": "bsfc, dead_time, discharge, dp, dp_rated, duty, flow_rated, injectors, n, power, return_share, rho, strokes",
+  "example": {
+   "power": [
+    60,
+    "kW"
+   ],
+   "injectors": 4,
+   "n": [
+    6000,
+    "rpm"
+   ]
   }
  },
  "shelter_air": {

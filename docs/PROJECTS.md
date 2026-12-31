@@ -1,6 +1,6 @@
 # Guided projects
 
-134 chains of calculations, run by the tool `projects`. This page is written by
+143 chains of calculations, run by the tool `projects`. This page is written by
 `tools/docs/projects_page.py` from the data of the package: do not edit it by hand.
 
 The projects help and check a design. They do not replace the standards in force or a professional.
@@ -59,6 +59,9 @@ steps that it contains; it is named in their details. The others have no such co
 | [`helical_gear_pair`](#helical_gear_pair) | Pair of helical gears | Do these gears carry the torque, how are they measured, and what do they ask of the bearings? |
 | [`clamp_hub_drive`](#clamp_hub_drive) | Hub on a shaft without a key | Split hub, press fit or key: which one carries the torque? |
 | [`flywheel_inertia`](#flywheel_inertia) | Flywheel made of simple bodies | Mass, inertia and stored energy of a wheel with rim, disc and hub, and the time to start it. |
+| [`engine_hot_head`](#engine_hot_head) | Head machined from solid: hot gasket | Does the gasket hold when the head is hot? |
+| [`hydraulic_load_sensing_machine`](#hydraulic_load_sensing_machine) | Oil machine with load sensing | Pump, power, heat and drilled block of a machine with several users. |
+| [`hydrogen_storage_safety`](#hydrogen_storage_safety) | Hydrogen tank: steel, wall and safety valve | Which steel, how thick, and which safety valve for a small hydrogen tank? |
 | [`quench_temper_shaft`](#quench_temper_shaft) | Quenched and tempered shaft | Which tempering gives the strength wanted, and how strong is the shaft? |
 | [`plated_part_fit`](#plated_part_fit) | Plated shaft in its hole | Does a plated shaft still enter its hole, and how should it be turned? |
 | [`glued_joint`](#glued_joint) | Glued lap joint | Does a glued overlap hold the load, and is a longer one of any use? |
@@ -77,6 +80,8 @@ steps that it contains; it is named in their details. The others have no such co
 | [`led_blinker`](#led_blinker) | LED with a 555 timer | Resistor of the LED and times of the 555. |
 | [`load_cell_scale`](#load_cell_scale) | Load-cell scale | Signal, counts and noise of a scale. |
 | [`lithium_charger`](#lithium_charger) | Lithium battery charger | Pack, time, converter and fuse track. |
+| [`stepper_overheating`](#stepper_overheating) | Stepper motor and driver that do not overheat | Do motor and driver stay cool with this current, or do they shut down and lose steps? |
+| [`electronics_fan_cooling`](#electronics_fan_cooling) | Cooling a box of electronics | Heat sink, fan and temperature inside a box. |
 
 ## Electrical installations
 
@@ -110,6 +115,7 @@ steps that it contains; it is named in their details. The others have no such co
 | [`stove_flue`](#stove_flue) | Flue of a stove | Combustion, draught and loss. |
 | [`heat_recovery_ventilation`](#heat_recovery_ventilation) | Ventilation with heat recovery | Air, ducts, recovery and saving. |
 | [`rain_water_system`](#rain_water_system) | Rain water for a house | Tank, share of the use, pump tank and disinfection of rain water. |
+| [`refrigeration_cold_room`](#refrigeration_cold_room) | Cold room | Load, refrigerant, compressor, exchangers and insulation of a small cold room. |
 
 ## Workshop and manufacturing
 
@@ -152,6 +158,7 @@ steps that it contains; it is named in their details. The others have no such co
 | [`three_machine_cell`](#three_machine_cell) | Cell of three machines | Takt, OEE, availability and stock. |
 | [`safety_stop`](#safety_stop) | Safety stop | Probability of failure of sensor, logic and contactors, and distance. |
 | [`tank_level`](#tank_level) | Level of a tank | Pressure, scaling of the PLC, filling and buffer. |
+| [`pneumatic_line_vacuum`](#pneumatic_line_vacuum) | Compressed air and suction cups | Compressor, tank and pipes for some cylinders, and time to grip with suction cups. |
 
 ## Vehicles, boats and aircraft
 
@@ -168,6 +175,8 @@ steps that it contains; it is named in their details. The others have no such co
 | [`model_rocket`](#model_rocket) | Model rocket | Height, parachute and stability. |
 | [`camper_power`](#camper_power) | Power of a camper | Energy of a day, battery for the days without sun, and panels. |
 | [`engine_valvetrain`](#engine_valvetrain) | Valve train of an engine | Does the valve follow the cam and does the spring last at the highest speed? |
+| [`turbo_engine_boost`](#turbo_engine_boost) | Turbocharging an engine | Which boost gives the power wanted, and do injectors, head and cooling follow? |
+| [`engine_start_ignition`](#engine_start_ignition) | Cold start and spark | Does the engine turn fast enough when cold, and is the spark strong enough? |
 
 ## Computing and AI
 
@@ -3105,6 +3114,7 @@ Inputs:
 - `ohm`: resistance of a phase, ohm (example: `1.1`)
 - `henry`: inductance of a phase, H (example: `0.0036`)
 - `volt`: supply of the drivers, V (example: `36`)
+- `rth`: thermal resistance of the motor driver to the air, K/W (example: `25`)
 - `bed_w`: width of the heated bed, m (example: `0.35`)
 - `bed_l`: length of the heated bed, m (example: `0.35`)
 - `bed_t`: temperature of the bed, K or [value, "C"] (example: `[100, "C"]`)
@@ -3120,7 +3130,8 @@ Steps:
 5. `frame`, with `frame_vibration`: lowest natural frequency of the frame with the head at the top. Fixed: `members = [[1, 5], [2, 6], [3, 7], [4, 8], [5, 6], [6, 7], [7, 8], [8, 5]], supports = [[1, 1, 1, 1, 1, 1, 1], [2, 1, 1, 1, 1, 1, 1], [3, 1, 1, 1, 1, 1, 1], [4, 1, 1, 1, 1, 1, 1]], E = 70000000000.0, nu = 0.33, rho = 2700, divisions = 3`
 6. `drive`, with `axis_drive`: torque and lost steps of the belt axis. Fixed: `type = "belt"`
 7. `motor`, with `stepper_heat`: temperature of a NEMA 23 motor. Fixed: `size = "NEMA23", length = 0.076`
-8. `bed`, with `heated_bed`: power of the bed. Fixed: `voltage = 230`
+8. `driver`, with `stepper_driver`: heat of the driver: above its limit it shuts down and steps are lost. Fixed: `driver = "other", R_on = 0.05, T_room = [40, "C"]`
+9. `bed`, with `heated_bed`: power of the bed. Fixed: `voltage = 230`
 
 Rules for the shape:
 
@@ -3476,6 +3487,307 @@ Rules for the shape:
 
 Not computed: balancing: rotor_balance; stress at the joint of disc and rim; critical speed of the shaft.
 
+### `stepper_overheating`
+
+Stepper motor and driver that do not overheat. Do motor and driver stay cool with this current, or do they shut down and lose steps?
+
+Inputs:
+
+- `amps`: peak current of a phase, A (the rms value times 1.41) (example: `1.4`)
+- `rated`: rated current of the motor, A peak (example: `2.0`)
+- `ohm`: resistance of a phase, ohm (example: `1.5`)
+- `size`: size of the motor (example: `"NEMA17"`)
+- `length`: length of the motor, m (example: `0.048`)
+- `volts`: supply voltage, V (example: `24`)
+- `driver`: driver: A4988, DRV8825, TMC2209 or other (example: `"TMC2209"`)
+- `rth`: thermal resistance of the driver to the air, K/W: 40 to 60 bare module, 20 to 30 with heat sink and fan (example: `45`)
+- `box`: air around the drivers, K or [value, "C"] (example: `[45, "C"]`)
+- `room`: air around the motor, K or [value, "C"] (example: `[30, "C"]`)
+- `limit`: highest temperature of the motor case, K or [value, "C"]: 80 on metal, 55 on a PLA bracket (example: `[80, "C"]`)
+- `hold`: holding torque of the motor, N m (example: `0.45`)
+- `load`: largest torque of the load, N m (example: `0.12`)
+- `micro`: microsteps (example: `16`)
+
+Steps:
+
+1. `motor`, with `stepper_heat`: temperature of the case and largest current for it
+2. `driver`, with `stepper_driver`: temperature of the chip, shutdown, lag of the microsteps
+3. `best`, with `math_eval`: largest peak current that motor and driver both stand, A. Formula: `min(a,b,c)`, a = `motor.current_max`, b = `driver.current_safe`, c = `rated`
+4. `rms`, with `math_eval`: the same as rms value, the one many firmwares ask for. Formula: `x/sqrt(2)`, x = `best`
+5. `torque`, with `math_eval`: holding torque with that current, N m. Formula: `h*min(1,x/r)`, h = `hold`, x = `best`, r = `rated`
+6. `margin`, with `math_eval`: torque over load: more than 2, or steps are lost with the first jerk. Formula: `t/l`, t = `torque`, l = `load`
+
+Rules for the shape:
+
+- Set the current from the torque needed, not from the plate of the motor: heat grows with its square.
+- Lower the current when the motor stands still: half of it takes away three quarters of the heat.
+- A fan on the drivers is worth more than a larger heat sink.
+- Metal brackets cool the motor; a printed one insulates it and softens.
+- More microsteps make less noise, not more torque: each one adds a few thousandths.
+- Overtemperature leaves no error on simple boards: read the flags of the driver if it has them.
+
+Not computed: heat of the iron at high speed; resonance: axis_drive; cooling of a closed chamber: enclosure_cooling.
+
+### `turbo_engine_boost`
+
+Turbocharging an engine. Which boost gives the power wanted, and do injectors, head and cooling follow?
+
+Inputs:
+
+- `power`: power wanted, W (example: `110000`)
+- `cc`: displacement, m3 (example: `0.0014`)
+- `rpm`: speed at that power, rpm (example: `5500`)
+- `ve`: volumetric efficiency (example: `0.9`)
+- `bore`: bore, m (example: `0.076`)
+- `cylinders`: cylinders (example: `4`)
+- `peak`: peak pressure in the cylinder for each bar of absolute charge, bar (example: `48`)
+- `studs`: studs for each cylinder (example: `4`)
+- `stud`: size of the studs (example: `"M10"`)
+- `T_in`: air temperature, K or [value, "C"] (example: `[25, "C"]`)
+
+Steps:
+
+1. `turbo`, with `turbocharger`: boost, air flow, temperatures
+2. `fuel`, with `fuel_injector`: injectors and fuel pump. Fixed: `bsfc = 300`
+3. `peak`, with `math_eval`: peak pressure, Pa. Formula: `k*(b/1e5+1.013)*1e5`, k = `peak`, b = `turbo.boost`
+4. `head`, with `cylinder_head`: studs and gasket at the new pressure. Fixed: `stud_stress = 250000000.0, gasket_width = 0.006, gasket_y = 25000000.0`
+5. `stud`, with `bolted_joint`: preload and fatigue of a stud. Fixed: `grade = "10.9", clamp_length = 0.08, tapped = "yes"`
+6. `cooling`, with `engine_cooling`: heat for the radiator
+
+Rules for the shape:
+
+- Raise the boost in steps and measure the mixture at every step.
+- Put the wheel right of the surge line at half speed too.
+- Lower the compression ratio before asking more than 0.8 bar.
+
+Not computed: map of the compressor: from the maker; knock: knock_margin with the pressure curve; gearbox, clutch and approval for the road.
+
+### `engine_hot_head`
+
+Head machined from solid: hot gasket. Does the gasket hold when the head is hot?
+
+Inputs:
+
+- `bore`: bore, m (example: `0.08`)
+- `p`: peak pressure, Pa (example: `8000000.0`)
+- `studs`: studs around the cylinder (example: `6`)
+- `size`: size of the studs (example: `"M10"`)
+- `clamp`: height clamped by the studs, m (example: `0.07`)
+- `width`: width of the gasket ring, m (example: `0.006`)
+- `y`: seating pressure of the gasket, Pa (example: `25000000.0`)
+- `T_head`: mean temperature of the head, K or [value, "C"] (example: `[180, "C"]`)
+- `T_block`: mean temperature of the block, K or [value, "C"] (example: `[95, "C"]`)
+- `length`: length of the head, m (example: `0.12`)
+- `height`: height of the head, m (example: `0.05`)
+- `dT`: difference between flame side and top, K (example: `50`)
+
+Steps:
+
+1. `head`, with `cylinder_head`: gasket load, slide and bow. Fixed: `stud_stress = 250000000.0`
+2. `stud`, with `bolted_joint`: preload, torque, fatigue. Fixed: `grade = "10.9", E_parts = 70000000000.0, tapped = "yes"`
+3. `growth`, with `math_eval`: force added when the aluminium grows more than the steel studs, about 160 C. Formula: `(23e-6-11.5e-6)*(t-20)*l/(a+b)`, t = `160`, l = `clamp`, a = `stud.bolt_compliance`, b = `stud.parts_compliance`
+4. `total`, with `math_eval`: force of a stud when hot, N. Formula: `a+b`, a = `stud.preload`, b = `growth`
+
+Rules for the shape:
+
+- Tighten cold and in the order of a spiral from the middle.
+- Mill the sealing face last, after the holes and a stress relief.
+- Tighten again after the first hot run if the gasket is not of steel.
+
+Not computed: stress around the valve seats: a finite element model; flow of the coolant.
+
+### `refrigeration_cold_room`
+
+Cold room. Load, refrigerant, compressor, exchangers and insulation of a small cold room.
+
+Inputs:
+
+- `A`: surface of walls, floor and ceiling, m2 (example: `52`)
+- `U`: transmittance of the panels, W/(m2 K) (example: `0.25`)
+- `T_room`: temperature inside, C (example: `2`)
+- `T_out`: temperature outside, C (example: `30`)
+- `goods`: warm goods a day, kg (example: `300`)
+- `cp`: specific heat of the goods, J/(kg K) (example: `3600`)
+- `dT`: cooling of the goods, K (example: `15`)
+- `extra`: light, fan, people, door, W (example: `300`)
+- `fluid`: refrigerant (example: `"R290"`)
+- `rpm`: speed of the compressor, rpm (example: `2900`)
+- `pipe`: diameter of the suction pipe, m (example: `0.022`)
+- `damp`: humidity outside, share (example: `0.7`)
+
+Steps:
+
+1. `walls`, with `math_eval`: heat through the panels, W. Formula: `a*u*(o-i)`, a = `A`, u = `U`, o = `T_out`, i = `T_room`
+2. `food`, with `math_eval`: heat of the goods, W. Formula: `m*c*d/86400`, m = `goods`, c = `cp`, d = `dT`
+3. `load`, with `math_eval`: power of the machine that works 16 hours a day. Formula: `(a+b+c)*24/16`, a = `walls`, b = `food`, c = `extra`
+4. `evap`, with `math_eval`: evaporation 8 K below the room. Formula: `t-8`, t = `T_room`
+5. `cond`, with `math_eval`: condensation 12 K above the outside air. Formula: `t+12`, t = `T_out`
+6. `cycle`, with `refrigeration_cycle`: compressor, consumption, exchangers. Fixed: `U_evaporator = 25, dT_evaporator = 8, U_condenser = 30, dT_condenser = 10`
+7. `pipe`, with `pipe_insulation`: insulation of the suction pipe without condensation
+8. `energy`, with `math_eval`: electricity a day, kWh. Formula: `p*16/1000`, p = `cycle.compressor_power`
+
+Rules for the shape:
+
+- Defrost the evaporator: ice takes away a third of the power.
+- Seal every joint of the panels on the warm side.
+
+Not computed: charge of flammable refrigerant allowed in the room; expansion valve and oil return; work on refrigerants: a certified technician.
+
+### `hydraulic_load_sensing_machine`
+
+Oil machine with load sensing. Pump, power, heat and drilled block of a machine with several users.
+
+Inputs:
+
+- `Q1`: flow of the first user, m3/s (example: `0.00066`)
+- `p1`: pressure of the first user, Pa (example: `18000000.0`)
+- `Q2`: flow of the second user, m3/s (example: `0.0004`)
+- `p2`: pressure of the second user, Pa (example: `7000000.0`)
+- `rpm`: speed of the motor, rpm (example: `1450`)
+- `hours`: hours a year (example: `1500`)
+- `price`: price of a kWh (example: `0.25`)
+- `Re`: yield strength of the block, Pa (example: `355000000.0`)
+- `d`: diameter of the channels, m (example: `0.016`)
+
+Steps:
+
+1. `system`, with `load_sensing`: pressure, power, heat, saving
+2. `size`, with `math_eval`: displacement of the pump, cm3. Formula: `q/(n/60)/0.95*1e6`, q = `system.flow`, n = `rpm`
+3. `block`, with `manifold_block`: walls and speeds of the drilled block. Fixed: `size = [0.14, 0.1, 0.08]`
+4. `cooler`, with `oil_cooler`: cooler for the losses. Fixed: `oil_in = [55, "C"], water_flow = 0.00025, water_in = [20, "C"]`
+
+Rules for the shape:
+
+- Users that work together should have similar pressures.
+- Keep the sensing line short and clean.
+
+Not computed: stability of the pump controller; hoses and cylinders: the hydraulics projects.
+
+### `electronics_fan_cooling`
+
+Cooling a box of electronics. Heat sink, fan and temperature inside a box.
+
+Inputs:
+
+- `P`: power of the component on the heat sink, W (example: `40`)
+- `others`: power of the rest, W (example: `20`)
+- `H`: height of the box, m (example: `0.25`)
+- `W`: width, m (example: `0.3`)
+- `D`: depth, m (example: `0.15`)
+- `T_out`: air outside, C (example: `30`)
+- `T_in`: air allowed inside, C (example: `45`)
+- `T_chip`: highest temperature of the chip, C (example: `100`)
+- `R`: thermal resistance from chip to heat sink, K/W (example: `0.6`)
+- `w`: width of the heat sink, m (example: `0.1`)
+- `l`: length of the heat sink, m (example: `0.1`)
+- `h`: height of the fins, m (example: `0.03`)
+
+Steps:
+
+1. `all`, with `math_eval`: heat in the box. Formula: `a+b`, a = `P`, b = `others`
+2. `box`, with `enclosure_cooling`: temperature closed, or fan needed. Fixed: `place = "free"`
+3. `still`, with `heatsink_design`: heat sink in still air
+4. `blown`, with `heatsink_design`: the same with 2 m/s of air. Fixed: `speed = 2`
+
+Rules for the shape:
+
+- Air in at the bottom, out at the top, filter at the entrance.
+- Fins along the flow of the air.
+- Leave the electrolytic capacitors in the coolest corner.
+
+Not computed: paths of the air inside the box; noise of the fan.
+
+### `hydrogen_storage_safety`
+
+Hydrogen tank: steel, wall and safety valve. Which steel, how thick, and which safety valve for a small hydrogen tank?
+
+Inputs:
+
+- `p`: working pressure, gauge, Pa (example: `3000000.0`)
+- `D`: inner diameter, m (example: `0.3`)
+- `S`: allowed stress, Pa (example: `120000000.0`)
+- `Rm`: strength of the steel, Pa (example: `520000000.0`)
+- `HRC`: hardness, HRC (example: `15`)
+- `A`: surface, m2 (example: `1.2`)
+- `m`: largest flow that can enter, kg/s (example: `0.002`)
+
+Steps:
+
+1. `wall`, with `math_eval`: wall with 1 mm for corrosion, m. Formula: `p*d/(2*s-1.2*p)+0.001`, p = `p`, d = `D`, s = `S`
+2. `steel`, with `hydrogen_service`: choice of the steel and hydrogen lost through the wall
+3. `set`, with `math_eval`: opening pressure, 10 % above the working one. Formula: `1.1*p`, p = `p`
+4. `valve`, with `relief_valve`: safety valve. Fixed: `kind = "gas", T = [60, "C"], M = 0.00201588, gamma = 1.41`
+
+Rules for the shape:
+
+- Outside, high, away from windows and sparks.
+- No valve between tank and safety valve; its pipe goes up to the open air.
+
+Not computed: a pressure vessel is certified: directive 2014/68/EU; leaks and ventilation: hydrogen_leak; explosion vents: a specialist.
+
+### `engine_start_ignition`
+
+Cold start and spark. Does the engine turn fast enough when cold, and is the spark strong enough?
+
+Inputs:
+
+- `cc`: displacement, m3 (example: `0.0005`)
+- `rpm`: cranking speed, rpm (example: `300`)
+- `fmep`: drag with cold oil, Pa (example: `400000.0`)
+- `volts`: battery voltage, V (example: `12.4`)
+- `rb`: resistance of the battery, ohm (example: `0.012`)
+- `L`: inductance of the coil, H (example: `0.004`)
+- `R`: resistance of the coil, ohm (example: `0.6`)
+- `I`: current of the coil, A (example: `7`)
+- `gap`: gap of the plug, m (example: `0.0008`)
+- `p`: pressure at the spark, Pa (example: `1000000.0`)
+- `T`: gas temperature at the spark, K or [value, "C"] (example: `[300, "C"]`)
+- `top`: highest speed, rpm (example: `7000`)
+
+Steps:
+
+1. `crank`, with `engine_starting`: torque, current, voltage left. Fixed: `kind = "starter"`
+2. `spark`, with `engine_starting`: energy, dwell, voltage of the spark. Fixed: `kind = "ignition"`
+
+Rules for the shape:
+
+- The coil must charge also with the voltage that is left while cranking.
+- A decompressor halves the starter of a single cylinder.
+
+Not computed: mixture for the cold start; map of the ignition advance.
+
+### `pneumatic_line_vacuum`
+
+Compressed air and suction cups. Compressor, tank and pipes for some cylinders, and time to grip with suction cups.
+
+Inputs:
+
+- `p`: working pressure, gauge, Pa (example: `600000.0`)
+- `D`: bore of the cylinders, m (example: `0.05`)
+- `stroke`: stroke, m (example: `0.2`)
+- `n`: number of cylinders (example: `3`)
+- `rate`: cycles a minute (example: `15`)
+- `pipe`: length of the main pipe, m (example: `40`)
+- `mass`: mass to lift with the cups, kg (example: `3`)
+- `cups`: number of cups (example: `4`)
+- `volume`: volume of cups and hoses, m3 (example: `8e-05`)
+- `suck`: suction of the ejector, m3/s (example: `0.0005`)
+
+Steps:
+
+1. `cylinder`, with `pneumatic_cylinder`: force and air of a cylinder
+2. `air`, with `math_eval`: air of a cycle, m3. Formula: `q*n`, q = `cylinder.free_air_per_cycle`, n = `n`
+3. `plant`, with `compressed_air`: compressor, tank, pipe
+4. `grip`, with `gripper_force`: size of the cups. Fixed: `kind = "vacuum", vacuum = 60000, surface = "horizontal"`
+5. `time`, with `compressed_air`: time to reach 60 kPa of vacuum. Fixed: `kind = "vacuum", vacuum = 60000`
+
+Rules for the shape:
+
+- One bar less saves about 7 % of the energy.
+- Put the ejector near the cups.
+
+Not computed: air treatment: dryer and filters; safety of the machine when the air fails.
+
 ### `printer_300_cube`
 
 CoreXY printer from its print volume. From a print volume to a whole CoreXY printer: is it feasible, how large, which motors, belts, bed, hot end, supply, and what does it cost?
@@ -3500,8 +3812,9 @@ Inputs:
 - `belt_k`: stiffness of the belt for a strain of 1, N (example: `12000`)
 - `belt_m`: mass of the belt, kg/m (example: `0.009`)
 - `tension`: pretension of the belt, N (example: `35`)
-- `hold`: holding torque of an XY motor, N m (example: `0.45`)
-- `amps`: peak current of a phase, A (example: `2.0`)
+- `hold`: holding torque of an XY motor with this current, N m (example: `0.32`)
+- `amps`: peak current of a phase, A: it decides the heat of motor and driver (example: `1.4`)
+- `rth`: thermal resistance of the driver to the air, K/W: 40 to 60 bare module, 20 to 30 with heat sink and fan (example: `35`)
 - `ohm`: resistance of a phase, ohm (example: `1.4`)
 - `henry`: inductance of a phase, H (example: `0.003`)
 - `volts`: supply voltage, V (example: `24`)
@@ -3545,26 +3858,28 @@ Steps:
 17. `steps`, with `steps_per_mm`: firmware setting of x and y. Fixed: `drive = "belt", belt_pitch = 2, microsteps = 16`
 18. `motor`, with `axis_drive`: one motor moves everything on a diagonal: the worst case of CoreXY. Fixed: `type = "belt", motor_inertia = 5.4e-06`
 19. `heat`, with `stepper_heat`: temperature of the motors. Fixed: `size = "NEMA17", length = 0.048`
-20. `swing`, with `math_eval`: frequency of the moving mass on its belts. Formula: `sqrt(k/m)/(2*pi)`, k = `belt.stiffness`, m = `moving`
-21. `shaker`, with `input_shaper`: shaper for the ringing of head on belt. Fixed: `shaper = "mzv"`
-22. `sheet`, with `math_eval`: mass of the bed: plate 10 mm wider on each side, magnet and sheet. Formula: `(x+0.02)*(y+0.02)*t*2700+0.5`, x = `x`, y = `y`, t = `plate`
-23. `bed_x`, with `math_eval`: width of the plate. Formula: `x+0.02`, x = `x`
-24. `bed_y`, with `math_eval`: depth of the plate. Formula: `y+0.02`, y = `y`
-25. `span`, with `math_eval`: distance between the supports. Formula: `0.8*x`, x = `x`
-26. `bed`, with `heated_bed`: power, growth and sag of the bed. Fixed: `insulation = 0.005`
-27. `lift`, with `math_eval`: load of a z screw: bed, its frame 1 kg, a print of 2 kg. Formula: `(m+1.0+2.0)*9.80665/n`, m = `sheet`, n = `z_screws`
-28. `z_len`, with `math_eval`: free length of the screws. Formula: `z+0.05`, z = `z`
-29. `screw`, with `linear_motion`: each z screw: buckling and torque. Fixed: `kind = "screw", efficiency = 0.4, support = "fixed_free"`
-30. `z_margin`, with `math_eval`: usable torque of a z motor over the torque needed: more than 2. Formula: `0.7*h/t`, h = `z_hold`, t = `screw.torque`
-31. `flow`, with `math_eval`: melt needed at the print speed, m3/s. Formula: `v*w*h`, v = `speed`, w = `line`, h = `layer`
-32. `hot`, with `hotend_power`: heater and largest flow of the hot end. Fixed: `material = "PLA", melt_length = 0.02, heater_power = 50`
-33. `push`, with `extruder_push`: push of the extruder against the nozzle. Fixed: `melt_length = 0.02`
-34. `supply`, with `power_budget`: low-voltage supply, fuses and wires; the bed has its own circuit. Fixed: `length = 0.8, loads = [{"name": "hot end", "power": 50}, {"name": "motors", "power": 50}, {"name": "fans and board", "power": 25}]`
-35. `job`, with `print_job`: a usual part of 150 cm3: time and mass. Fixed: `volume = 0.00015, area = 0.045, height = 0.1, price = 22`
-36. `cost`, with `cost_estimate`: budget. Fixed: `contingency = 0.15`
+20. `driver`, with `stepper_driver`: temperature of the drivers: above the limit they shut down and steps are lost. Fixed: `driver = "TMC2209", T_room = [45, "C"], microsteps = 16`
+21. `swing`, with `math_eval`: frequency of the moving mass on its belts. Formula: `sqrt(k/m)/(2*pi)`, k = `belt.stiffness`, m = `moving`
+22. `shaker`, with `input_shaper`: shaper for the ringing of head on belt. Fixed: `shaper = "mzv"`
+23. `sheet`, with `math_eval`: mass of the bed: plate 10 mm wider on each side, magnet and sheet. Formula: `(x+0.02)*(y+0.02)*t*2700+0.5`, x = `x`, y = `y`, t = `plate`
+24. `bed_x`, with `math_eval`: width of the plate. Formula: `x+0.02`, x = `x`
+25. `bed_y`, with `math_eval`: depth of the plate. Formula: `y+0.02`, y = `y`
+26. `span`, with `math_eval`: distance between the supports. Formula: `0.8*x`, x = `x`
+27. `bed`, with `heated_bed`: power, growth and sag of the bed. Fixed: `insulation = 0.005`
+28. `lift`, with `math_eval`: load of a z screw: bed, its frame 1 kg, a print of 2 kg. Formula: `(m+1.0+2.0)*9.80665/n`, m = `sheet`, n = `z_screws`
+29. `z_len`, with `math_eval`: free length of the screws. Formula: `z+0.05`, z = `z`
+30. `screw`, with `linear_motion`: each z screw: buckling and torque. Fixed: `kind = "screw", efficiency = 0.4, support = "fixed_free"`
+31. `z_margin`, with `math_eval`: usable torque of a z motor over the torque needed: more than 2. Formula: `0.7*h/t`, h = `z_hold`, t = `screw.torque`
+32. `flow`, with `math_eval`: melt needed at the print speed, m3/s. Formula: `v*w*h`, v = `speed`, w = `line`, h = `layer`
+33. `hot`, with `hotend_power`: heater and largest flow of the hot end. Fixed: `material = "PLA", melt_length = 0.02, heater_power = 50`
+34. `push`, with `extruder_push`: push of the extruder against the nozzle. Fixed: `melt_length = 0.02`
+35. `supply`, with `power_budget`: low-voltage supply, fuses and wires; the bed has its own circuit. Fixed: `length = 0.8, loads = [{"name": "hot end", "power": 50}, {"name": "motors", "power": 50}, {"name": "fans and board", "power": 25}]`
+36. `job`, with `print_job`: a usual part of 150 cm3: time and mass. Fixed: `volume = 0.00015, area = 0.045, height = 0.1, price = 22`
+37. `cost`, with `cost_estimate`: budget. Fixed: `contingency = 0.15`
 
 Rules for the shape:
 
+- Set the motor current for the torque needed: heat grows with its square, and a hot driver loses steps without an error. Blow air on the drivers.
 - Put the motors and the supply outside a closed chamber: they do not like 50 C.
 - Fix the bed on three points: three screws can level it alone.
 - The two belts of a CoreXY must have the same length and the same note.

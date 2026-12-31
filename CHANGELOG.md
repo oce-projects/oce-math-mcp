@@ -2,6 +2,21 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.48.0 - 2026-12-31
+
+- **`stepper_driver` (D185): the chip that drives a stepper motor overheats, shuts down and steps are lost without an error.** Temperature of
+  the chip, safe current, current of the shutdown, thermal resistance needed, torque of one microstep, lag under load, magnets that weaken
+  with heat. A4988 and DRV8825 with the data of their makers; other drivers ask for theirs. Guided project `stepper_overheating`, and a
+  step in `printer_300_cube` and `multi_tool_base`.
+- **`refrigerant_properties`**: nine refrigerants from their equations of state (coefficients collected by CoolProp, MIT licence), and
+  `refrigeration_cycle` computes a whole cycle from the fluid and two temperatures.
+- New: `relief_valve`, `heatsink_design`, `enclosure_cooling`, `pipe_insulation`, `hydrogen_service`, `turbocharger`, `fuel_injector`,
+  `engine_starting`, `compressed_air`, `plate_exchanger`, `load_sensing`, `hydrostatic_drive`, `manifold_block`.
+- New drawer `hydraulic_systems` in level 51: 79 tools. `refrigeration_cycle` moves to level 50.
+- `fuel_mixture`: dew point and condensing boilers. `cylinder_head`: gasket, slide and bow of a hot head.
+- Nine guided projects: `stepper_overheating`, `turbo_engine_boost`, `engine_hot_head`, `refrigeration_cold_room`,
+  `hydraulic_load_sensing_machine`, `electronics_fan_cooling`, `hydrogen_storage_safety`, `engine_start_ignition`, `pneumatic_line_vacuum`.
+
 ## 0.47.0 - 2026-12-31
 
 - **Workshop and 3D printer (D184), 16 new operations**: `machining_time`, `workholding_force`, `drilling_tapping`, `chatter_lobes`,

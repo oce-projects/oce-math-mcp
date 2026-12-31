@@ -13,7 +13,7 @@ import math
 from typing import Any
 
 from ..envelope import Ctx
-from .eng_base import choice, fmt_sig, integer, need
+from .eng_base import choice, fmt_sig, integer, need, temperature
 from .eng_design import number, op, sentence, share
 from .eng_engines import _rev
 from .eng_llm import _bad, _opt
@@ -905,6 +905,16 @@ def _flywheel(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         "gasket_d",
         "preload_share",
         "wear",
+        "gasket_width",
+        "gasket_y",
+        "gasket_m",
+        "T_head",
+        "T_block",
+        "expansion_head",
+        "expansion_block",
+        "head_length",
+        "head_height",
+        "T_difference",
     ),
 )
 def _head(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
@@ -934,6 +944,47 @@ def _head(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         "pitch": pitch,
         "pitch_ok": bool(pitch <= 28.5 * math.sqrt(d * 1e3) / 1e3),
     }
+    text = ""
+    if p.get("gasket_width") is not None:  # D185: ASME m and y of the gasket
+        wide, y = need(p, "gasket_width", "length"), need(p, "gasket_y", "pressure")
+        ring = math.pi * (seal + wide) * wide
+        seat = ring * y
+        run = (
+            pr * math.pi / 4 * (seal + 2 * wide) ** 2
+            + 2 * ring * number(p, "gasket_m", None, 3.0) * pr / 2
+        )
+        out |= {"clamp_seating": seat, "clamp_running": run, "clamp_each": max(seat, run) / z}
+        text += f" The gasket needs {fmt_sig(max(seat, run) / z / 1e3, 4)} kN for each stud."
+    if p.get("T_head") is not None:
+        a1, a2 = (
+            number(p, "expansion_head", "thermal_expansion", 23e-6),
+            number(p, "expansion_block", "thermal_expansion", 11e-6),
+        )
+        far = need(p, "head_length", "length")
+        cold_t = 293.15
+        warm_1, warm_2 = (
+            temperature(p, "T_head") or cold_t,
+            temperature(p, "T_block", need=False) or 363.15,
+        )
+        out["slide"] = abs(a1 * (warm_1 - cold_t) - a2 * (warm_2 - cold_t)) * far / 2
+        text += f" Hot, its ends slide by {fmt_sig(out['slide'] * 1e3, 3)} mm on the block."
+        if out["slide"] > 0.1e-3:
+            ctx.warn(
+                "The head slides on the gasket at every warming: a multi-layer steel gasket, smooth faces (Ra "
+                "0.8 um), studs in clearance holes."
+            )
+        if p.get("T_difference") is not None:
+            # hotter on the side of the flame: a free plate bends into an arc
+            bow = (
+                a1 * need(p, "T_difference", None) * far**2 / (8 * need(p, "head_height", "length"))
+            )
+            out["bow_free"] = bow
+            text += f" Free, it would bow by {fmt_sig(bow * 1e3, 3)} mm: the studs hold it flat."
+            if bow > 0.05e-3:
+                ctx.warn(
+                    "The bow is more than the 0.05 mm that a gasket forgives: more studs near the hot spots, "
+                    "more water over the chamber, a stiffer head."
+                )
     ctx.units = (
         dict[str, str]()
         | dict.fromkeys(
@@ -947,7 +998,18 @@ def _head(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
             ),
             "m",
         )
-        | dict.fromkeys(("gas_force", "force_each", "preload_each"), "N")
+        | dict.fromkeys(
+            (
+                "gas_force",
+                "force_each",
+                "preload_each",
+                "clamp_seating",
+                "clamp_running",
+                "clamp_each",
+            ),
+            "N",
+        )
+        | dict.fromkeys(("slide", "bow_free"), "m")
     )
     ctx.formula = (
         "head = D sqrt(0.1 p / stress); wall = p D / (2 stress) + wear; "
@@ -957,8 +1019,9 @@ def _head(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         f"Head at least {fmt_sig(head * 1e3, 4)} mm thick, wall {fmt_sig(wall * 1e3, 4)} mm; gas force "
         f"{fmt_sig(force / 1e3, 4)} kN on {z} studs of "
         f"at least {fmt_sig(d * 1e3, 4)} mm, preload {fmt_sig(out['preload_each'] / 1e3, 4)} kN each, on a circle of "
-        f"{fmt_sig(circle * 1e3, 4)} mm."
+        f"{fmt_sig(circle * 1e3, 4)} mm.{text}"
     )
+    ctx.units = {k: u for k, u in ctx.units.items() if k in out}
     if not out["pitch_ok"]:
         ctx.warn("The studs are far apart: the gasket can leak between them. More studs.")
     ctx.warn(

@@ -31,6 +31,15 @@ The table of the O-ring compounds (fluid and temperature, in eng_seals_flanges.p
 standard: the maker of the seal must confirm the choice. The text and the drawings of the standards are not included.
 The standards and the catalogue of the maker rule.
 
+refrigerants.json contains the coefficients of published equations of state (papers named in the file) as collected by the project
+CoolProp, https://github.com/CoolProp/CoolProp , MIT License, Copyright (c) 2012-2018 Ian H. Bell and other CoolProp developers.
+Permission is hereby granted, free of charge, to any person obtaining a copy of that software and associated documentation files, to deal
+in the Software without restriction, subject to including the copyright notice and this permission notice in all copies or substantial
+portions. The Software is provided "as is", without warranty of any kind. The code that evaluates the equations was written here;
+tests/refrigerants_reference.json was computed with CoolProp 8.2.0.
+
+steel_profiles.json contains dimensions fixed by EN 10365, compared between two public tables. The text of the standard is not included.
+
 solar_climate.bin.xz contains monthly means of solar irradiance, diffuse irradiance and air temperature from the NASA Prediction
 Of Worldwide Energy Resources (POWER) project, NASA Langley Research Center, funded through the NASA Applied Sciences Program,
 https://power.larc.nasa.gov/ , licence CC BY 4.0. Changes: rounded to whole numbers, temperature moved to a grid of one degree,

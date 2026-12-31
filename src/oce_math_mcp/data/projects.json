@@ -15385,6 +15385,11 @@
     "example": 36
    },
    {
+    "name": "rth",
+    "ask": "thermal resistance of the motor driver to the air, K/W",
+    "example": 25
+   },
+   {
     "name": "bed_w",
     "ask": "width of the heated bed, m",
     "example": 0.35
@@ -15634,6 +15639,28 @@
      "length": 0.076
     },
     "why": "temperature of a NEMA 23 motor"
+   },
+   {
+    "name": "driver",
+    "operation": "stepper_driver",
+    "params": {
+     "driver": "other",
+     "R_on": 0.05,
+     "current": "$in.current",
+     "voltage": "$in.volt",
+     "R_th": "$in.rth",
+     "T_room": [
+      40,
+      "C"
+     ],
+     "holding_torque": "$in.holding",
+     "load_torque": "$drive.torque",
+     "T_motor": [
+      "$motor.case_temperature",
+      "C"
+     ]
+    },
+    "why": "heat of the driver: above its limit it shuts down and steps are lost"
    },
    {
     "name": "bed",
@@ -17280,6 +17307,1390 @@
   ]
  },
  {
+  "id": "stepper_overheating",
+  "title": "Stepper motor and driver that do not overheat",
+  "profession": "electronics",
+  "goal": "Do motor and driver stay cool with this current, or do they shut down and lose steps?",
+  "inputs": [
+   {
+    "name": "amps",
+    "ask": "peak current of a phase, A (the rms value times 1.41)",
+    "example": 1.4
+   },
+   {
+    "name": "rated",
+    "ask": "rated current of the motor, A peak",
+    "example": 2.0
+   },
+   {
+    "name": "ohm",
+    "ask": "resistance of a phase, ohm",
+    "example": 1.5
+   },
+   {
+    "name": "size",
+    "ask": "size of the motor",
+    "example": "NEMA17"
+   },
+   {
+    "name": "length",
+    "ask": "length of the motor, m",
+    "example": 0.048
+   },
+   {
+    "name": "volts",
+    "ask": "supply voltage, V",
+    "example": 24
+   },
+   {
+    "name": "driver",
+    "ask": "driver: A4988, DRV8825, TMC2209 or other",
+    "example": "TMC2209"
+   },
+   {
+    "name": "rth",
+    "ask": "thermal resistance of the driver to the air, K/W: 40 to 60 bare module, 20 to 30 with heat sink and fan",
+    "example": 45
+   },
+   {
+    "name": "box",
+    "ask": "air around the drivers, K or [value, \"C\"]",
+    "example": [
+     45,
+     "C"
+    ]
+   },
+   {
+    "name": "room",
+    "ask": "air around the motor, K or [value, \"C\"]",
+    "example": [
+     30,
+     "C"
+    ]
+   },
+   {
+    "name": "limit",
+    "ask": "highest temperature of the motor case, K or [value, \"C\"]: 80 on metal, 55 on a PLA bracket",
+    "example": [
+     80,
+     "C"
+    ]
+   },
+   {
+    "name": "hold",
+    "ask": "holding torque of the motor, N m",
+    "example": 0.45
+   },
+   {
+    "name": "load",
+    "ask": "largest torque of the load, N m",
+    "example": 0.12
+   },
+   {
+    "name": "micro",
+    "ask": "microsteps",
+    "example": 16
+   }
+  ],
+  "steps": [
+   {
+    "name": "motor",
+    "operation": "stepper_heat",
+    "params": {
+     "current": "$in.amps",
+     "resistance": "$in.ohm",
+     "size": "$in.size",
+     "length": "$in.length",
+     "T_room": "$in.room",
+     "T_limit": "$in.limit"
+    },
+    "why": "temperature of the case and largest current for it"
+   },
+   {
+    "name": "driver",
+    "operation": "stepper_driver",
+    "params": {
+     "driver": "$in.driver",
+     "current": "$in.amps",
+     "voltage": "$in.volts",
+     "R_th": "$in.rth",
+     "T_room": "$in.box",
+     "holding_torque": "$in.hold",
+     "load_torque": "$in.load",
+     "microsteps": "$in.micro",
+     "rated_current": "$in.rated",
+     "T_motor": [
+      "$motor.case_temperature",
+      "C"
+     ]
+    },
+    "why": "temperature of the chip, shutdown, lag of the microsteps"
+   },
+   {
+    "name": "best",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "min(a,b,c)",
+     "variables": {
+      "a": "$motor.current_max",
+      "b": "$driver.current_safe",
+      "c": "$in.rated"
+     },
+     "exact_mode": "float"
+    },
+    "why": "largest peak current that motor and driver both stand, A"
+   },
+   {
+    "name": "rms",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "x/sqrt(2)",
+     "variables": {
+      "x": "$best.float"
+     },
+     "exact_mode": "float"
+    },
+    "why": "the same as rms value, the one many firmwares ask for"
+   },
+   {
+    "name": "torque",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "h*min(1,x/r)",
+     "variables": {
+      "h": "$in.hold",
+      "x": "$best.float",
+      "r": "$in.rated"
+     },
+     "exact_mode": "float"
+    },
+    "why": "holding torque with that current, N m"
+   },
+   {
+    "name": "margin",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "t/l",
+     "variables": {
+      "t": "$torque.float",
+      "l": "$in.load"
+     },
+     "exact_mode": "float"
+    },
+    "why": "torque over load: more than 2, or steps are lost with the first jerk"
+   }
+  ],
+  "design_rules": [
+   "Set the current from the torque needed, not from the plate of the motor: heat grows with its square.",
+   "Lower the current when the motor stands still: half of it takes away three quarters of the heat.",
+   "A fan on the drivers is worth more than a larger heat sink.",
+   "Metal brackets cool the motor; a printed one insulates it and softens.",
+   "More microsteps make less noise, not more torque: each one adds a few thousandths.",
+   "Overtemperature leaves no error on simple boards: read the flags of the driver if it has them."
+  ],
+  "not_covered": [
+   "heat of the iron at high speed",
+   "resonance: axis_drive",
+   "cooling of a closed chamber: enclosure_cooling"
+  ]
+ },
+ {
+  "id": "turbo_engine_boost",
+  "title": "Turbocharging an engine",
+  "profession": "vehicles",
+  "goal": "Which boost gives the power wanted, and do injectors, head and cooling follow?",
+  "inputs": [
+   {
+    "name": "power",
+    "ask": "power wanted, W",
+    "example": 110000
+   },
+   {
+    "name": "cc",
+    "ask": "displacement, m3",
+    "example": 0.0014
+   },
+   {
+    "name": "rpm",
+    "ask": "speed at that power, rpm",
+    "example": 5500
+   },
+   {
+    "name": "ve",
+    "ask": "volumetric efficiency",
+    "example": 0.9
+   },
+   {
+    "name": "bore",
+    "ask": "bore, m",
+    "example": 0.076
+   },
+   {
+    "name": "cylinders",
+    "ask": "cylinders",
+    "example": 4
+   },
+   {
+    "name": "peak",
+    "ask": "peak pressure in the cylinder for each bar of absolute charge, bar",
+    "example": 48
+   },
+   {
+    "name": "studs",
+    "ask": "studs for each cylinder",
+    "example": 4
+   },
+   {
+    "name": "stud",
+    "ask": "size of the studs",
+    "example": "M10"
+   },
+   {
+    "name": "T_in",
+    "ask": "air temperature, K or [value, \"C\"]",
+    "example": [
+     25,
+     "C"
+    ]
+   }
+  ],
+  "steps": [
+   {
+    "name": "turbo",
+    "operation": "turbocharger",
+    "params": {
+     "power": "$in.power",
+     "displacement": "$in.cc",
+     "n": [
+      "$in.rpm",
+      "rpm"
+     ],
+     "ve": "$in.ve",
+     "T_in": "$in.T_in"
+    },
+    "why": "boost, air flow, temperatures"
+   },
+   {
+    "name": "fuel",
+    "operation": "fuel_injector",
+    "params": {
+     "power": "$in.power",
+     "injectors": "$in.cylinders",
+     "n": [
+      "$in.rpm",
+      "rpm"
+     ],
+     "bsfc": 300
+    },
+    "why": "injectors and fuel pump"
+   },
+   {
+    "name": "peak",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "k*(b/1e5+1.013)*1e5",
+     "variables": {
+      "k": "$in.peak",
+      "b": "$turbo.boost"
+     },
+     "exact_mode": "float"
+    },
+    "why": "peak pressure, Pa"
+   },
+   {
+    "name": "head",
+    "operation": "cylinder_head",
+    "params": {
+     "bore": "$in.bore",
+     "p": "$peak.float",
+     "studs": "$in.studs",
+     "stud_stress": 250000000.0,
+     "gasket_width": 0.006,
+     "gasket_y": 25000000.0
+    },
+    "why": "studs and gasket at the new pressure"
+   },
+   {
+    "name": "stud",
+    "operation": "bolted_joint",
+    "params": {
+     "size": "$in.stud",
+     "grade": "10.9",
+     "clamp_length": 0.08,
+     "load_max": "$head.force_each",
+     "tapped": "yes"
+    },
+    "why": "preload and fatigue of a stud"
+   },
+   {
+    "name": "cooling",
+    "operation": "engine_cooling",
+    "params": {
+     "power": "$in.power"
+    },
+    "why": "heat for the radiator"
+   }
+  ],
+  "design_rules": [
+   "Raise the boost in steps and measure the mixture at every step.",
+   "Put the wheel right of the surge line at half speed too.",
+   "Lower the compression ratio before asking more than 0.8 bar."
+  ],
+  "not_covered": [
+   "map of the compressor: from the maker",
+   "knock: knock_margin with the pressure curve",
+   "gearbox, clutch and approval for the road"
+  ]
+ },
+ {
+  "id": "engine_hot_head",
+  "title": "Head machined from solid: hot gasket",
+  "profession": "mechanical",
+  "goal": "Does the gasket hold when the head is hot?",
+  "inputs": [
+   {
+    "name": "bore",
+    "ask": "bore, m",
+    "example": 0.08
+   },
+   {
+    "name": "p",
+    "ask": "peak pressure, Pa",
+    "example": 8000000.0
+   },
+   {
+    "name": "studs",
+    "ask": "studs around the cylinder",
+    "example": 6
+   },
+   {
+    "name": "size",
+    "ask": "size of the studs",
+    "example": "M10"
+   },
+   {
+    "name": "clamp",
+    "ask": "height clamped by the studs, m",
+    "example": 0.07
+   },
+   {
+    "name": "width",
+    "ask": "width of the gasket ring, m",
+    "example": 0.006
+   },
+   {
+    "name": "y",
+    "ask": "seating pressure of the gasket, Pa",
+    "example": 25000000.0
+   },
+   {
+    "name": "T_head",
+    "ask": "mean temperature of the head, K or [value, \"C\"]",
+    "example": [
+     180,
+     "C"
+    ]
+   },
+   {
+    "name": "T_block",
+    "ask": "mean temperature of the block, K or [value, \"C\"]",
+    "example": [
+     95,
+     "C"
+    ]
+   },
+   {
+    "name": "length",
+    "ask": "length of the head, m",
+    "example": 0.12
+   },
+   {
+    "name": "height",
+    "ask": "height of the head, m",
+    "example": 0.05
+   },
+   {
+    "name": "dT",
+    "ask": "difference between flame side and top, K",
+    "example": 50
+   }
+  ],
+  "steps": [
+   {
+    "name": "head",
+    "operation": "cylinder_head",
+    "params": {
+     "bore": "$in.bore",
+     "p": "$in.p",
+     "studs": "$in.studs",
+     "stud_stress": 250000000.0,
+     "gasket_width": "$in.width",
+     "gasket_y": "$in.y",
+     "T_head": "$in.T_head",
+     "T_block": "$in.T_block",
+     "head_length": "$in.length",
+     "head_height": "$in.height",
+     "T_difference": "$in.dT"
+    },
+    "why": "gasket load, slide and bow"
+   },
+   {
+    "name": "stud",
+    "operation": "bolted_joint",
+    "params": {
+     "size": "$in.size",
+     "grade": "10.9",
+     "clamp_length": "$in.clamp",
+     "E_parts": 70000000000.0,
+     "load_max": "$head.force_each",
+     "clamp_force": "$head.clamp_each",
+     "tapped": "yes"
+    },
+    "why": "preload, torque, fatigue"
+   },
+   {
+    "name": "growth",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "(23e-6-11.5e-6)*(t-20)*l/(a+b)",
+     "variables": {
+      "t": 160,
+      "l": "$in.clamp",
+      "a": "$stud.bolt_compliance",
+      "b": "$stud.parts_compliance"
+     },
+     "exact_mode": "float"
+    },
+    "why": "force added when the aluminium grows more than the steel studs, about 160 C"
+   },
+   {
+    "name": "total",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "a+b",
+     "variables": {
+      "a": "$stud.preload",
+      "b": "$growth.float"
+     },
+     "exact_mode": "float"
+    },
+    "why": "force of a stud when hot, N"
+   }
+  ],
+  "design_rules": [
+   "Tighten cold and in the order of a spiral from the middle.",
+   "Mill the sealing face last, after the holes and a stress relief.",
+   "Tighten again after the first hot run if the gasket is not of steel."
+  ],
+  "not_covered": [
+   "stress around the valve seats: a finite element model",
+   "flow of the coolant"
+  ]
+ },
+ {
+  "id": "refrigeration_cold_room",
+  "title": "Cold room",
+  "profession": "plumbing_heating",
+  "goal": "Load, refrigerant, compressor, exchangers and insulation of a small cold room.",
+  "inputs": [
+   {
+    "name": "A",
+    "ask": "surface of walls, floor and ceiling, m2",
+    "example": 52
+   },
+   {
+    "name": "U",
+    "ask": "transmittance of the panels, W/(m2 K)",
+    "example": 0.25
+   },
+   {
+    "name": "T_room",
+    "ask": "temperature inside, C",
+    "example": 2
+   },
+   {
+    "name": "T_out",
+    "ask": "temperature outside, C",
+    "example": 30
+   },
+   {
+    "name": "goods",
+    "ask": "warm goods a day, kg",
+    "example": 300
+   },
+   {
+    "name": "cp",
+    "ask": "specific heat of the goods, J/(kg K)",
+    "example": 3600
+   },
+   {
+    "name": "dT",
+    "ask": "cooling of the goods, K",
+    "example": 15
+   },
+   {
+    "name": "extra",
+    "ask": "light, fan, people, door, W",
+    "example": 300
+   },
+   {
+    "name": "fluid",
+    "ask": "refrigerant",
+    "example": "R290"
+   },
+   {
+    "name": "rpm",
+    "ask": "speed of the compressor, rpm",
+    "example": 2900
+   },
+   {
+    "name": "pipe",
+    "ask": "diameter of the suction pipe, m",
+    "example": 0.022
+   },
+   {
+    "name": "damp",
+    "ask": "humidity outside, share",
+    "example": 0.7
+   }
+  ],
+  "steps": [
+   {
+    "name": "walls",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "a*u*(o-i)",
+     "variables": {
+      "a": "$in.A",
+      "u": "$in.U",
+      "o": "$in.T_out",
+      "i": "$in.T_room"
+     },
+     "exact_mode": "float"
+    },
+    "why": "heat through the panels, W"
+   },
+   {
+    "name": "food",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "m*c*d/86400",
+     "variables": {
+      "m": "$in.goods",
+      "c": "$in.cp",
+      "d": "$in.dT"
+     },
+     "exact_mode": "float"
+    },
+    "why": "heat of the goods, W"
+   },
+   {
+    "name": "load",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "(a+b+c)*24/16",
+     "variables": {
+      "a": "$walls.float",
+      "b": "$food.float",
+      "c": "$in.extra"
+     },
+     "exact_mode": "float"
+    },
+    "why": "power of the machine that works 16 hours a day"
+   },
+   {
+    "name": "evap",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "t-8",
+     "variables": {
+      "t": "$in.T_room"
+     },
+     "exact_mode": "float"
+    },
+    "why": "evaporation 8 K below the room"
+   },
+   {
+    "name": "cond",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "t+12",
+     "variables": {
+      "t": "$in.T_out"
+     },
+     "exact_mode": "float"
+    },
+    "why": "condensation 12 K above the outside air"
+   },
+   {
+    "name": "cycle",
+    "operation": "refrigeration_cycle",
+    "params": {
+     "fluid": "$in.fluid",
+     "T_evaporation": [
+      "$evap.float",
+      "C"
+     ],
+     "T_condensation": [
+      "$cond.float",
+      "C"
+     ],
+     "cooling_power": "$load.float",
+     "n": [
+      "$in.rpm",
+      "rpm"
+     ],
+     "U_evaporator": 25,
+     "dT_evaporator": 8,
+     "U_condenser": 30,
+     "dT_condenser": 10
+    },
+    "why": "compressor, consumption, exchangers"
+   },
+   {
+    "name": "pipe",
+    "operation": "pipe_insulation",
+    "params": {
+     "d": "$in.pipe",
+     "T_fluid": [
+      "$evap.float",
+      "C"
+     ],
+     "T_air": [
+      "$in.T_out",
+      "C"
+     ],
+     "humidity": "$in.damp"
+    },
+    "why": "insulation of the suction pipe without condensation"
+   },
+   {
+    "name": "energy",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "p*16/1000",
+     "variables": {
+      "p": "$cycle.compressor_power"
+     },
+     "exact_mode": "float"
+    },
+    "why": "electricity a day, kWh"
+   }
+  ],
+  "design_rules": [
+   "Defrost the evaporator: ice takes away a third of the power.",
+   "Seal every joint of the panels on the warm side."
+  ],
+  "not_covered": [
+   "charge of flammable refrigerant allowed in the room",
+   "expansion valve and oil return",
+   "work on refrigerants: a certified technician"
+  ]
+ },
+ {
+  "id": "hydraulic_load_sensing_machine",
+  "title": "Oil machine with load sensing",
+  "profession": "mechanical",
+  "goal": "Pump, power, heat and drilled block of a machine with several users.",
+  "inputs": [
+   {
+    "name": "Q1",
+    "ask": "flow of the first user, m3/s",
+    "example": 0.00066
+   },
+   {
+    "name": "p1",
+    "ask": "pressure of the first user, Pa",
+    "example": 18000000.0
+   },
+   {
+    "name": "Q2",
+    "ask": "flow of the second user, m3/s",
+    "example": 0.0004
+   },
+   {
+    "name": "p2",
+    "ask": "pressure of the second user, Pa",
+    "example": 7000000.0
+   },
+   {
+    "name": "rpm",
+    "ask": "speed of the motor, rpm",
+    "example": 1450
+   },
+   {
+    "name": "hours",
+    "ask": "hours a year",
+    "example": 1500
+   },
+   {
+    "name": "price",
+    "ask": "price of a kWh",
+    "example": 0.25
+   },
+   {
+    "name": "Re",
+    "ask": "yield strength of the block, Pa",
+    "example": 355000000.0
+   },
+   {
+    "name": "d",
+    "ask": "diameter of the channels, m",
+    "example": 0.016
+   }
+  ],
+  "steps": [
+   {
+    "name": "system",
+    "operation": "load_sensing",
+    "params": {
+     "users": [
+      {
+       "name": "first",
+       "Q": "$in.Q1",
+       "p": "$in.p1"
+      },
+      {
+       "name": "second",
+       "Q": "$in.Q2",
+       "p": "$in.p2"
+      }
+     ],
+     "hours": "$in.hours",
+     "price_energy": "$in.price"
+    },
+    "why": "pressure, power, heat, saving"
+   },
+   {
+    "name": "size",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "q/(n/60)/0.95*1e6",
+     "variables": {
+      "q": "$system.flow",
+      "n": "$in.rpm"
+     },
+     "exact_mode": "float"
+    },
+    "why": "displacement of the pump, cm3"
+   },
+   {
+    "name": "block",
+    "operation": "manifold_block",
+    "params": {
+     "size": [
+      0.14,
+      0.1,
+      0.08
+     ],
+     "Re": "$in.Re",
+     "channels": [
+      {
+       "name": "P",
+       "from": [
+        0,
+        0.05,
+        0.022
+       ],
+       "to": [
+        0.12,
+        0.05,
+        0.022
+       ],
+       "d": "$in.d",
+       "p": "$system.pump_pressure",
+       "Q": "$system.flow"
+      },
+      {
+       "name": "A",
+       "from": [
+        0.04,
+        0,
+        0.055
+       ],
+       "to": [
+        0.04,
+        0.08,
+        0.055
+       ],
+       "d": "$in.d",
+       "p": "$in.p1",
+       "Q": "$in.Q1"
+      },
+      {
+       "name": "B",
+       "from": [
+        0.1,
+        0,
+        0.055
+       ],
+       "to": [
+        0.1,
+        0.08,
+        0.055
+       ],
+       "d": "$in.d",
+       "p": "$in.p2",
+       "Q": "$in.Q2"
+      }
+     ]
+    },
+    "why": "walls and speeds of the drilled block"
+   },
+   {
+    "name": "cooler",
+    "operation": "oil_cooler",
+    "params": {
+     "power": "$system.heat",
+     "oil_flow": "$system.flow",
+     "oil_in": [
+      55,
+      "C"
+     ],
+     "water_flow": 0.00025,
+     "water_in": [
+      20,
+      "C"
+     ]
+    },
+    "why": "cooler for the losses"
+   }
+  ],
+  "design_rules": [
+   "Users that work together should have similar pressures.",
+   "Keep the sensing line short and clean."
+  ],
+  "not_covered": [
+   "stability of the pump controller",
+   "hoses and cylinders: the hydraulics projects"
+  ]
+ },
+ {
+  "id": "electronics_fan_cooling",
+  "title": "Cooling a box of electronics",
+  "profession": "electronics",
+  "goal": "Heat sink, fan and temperature inside a box.",
+  "inputs": [
+   {
+    "name": "P",
+    "ask": "power of the component on the heat sink, W",
+    "example": 40
+   },
+   {
+    "name": "others",
+    "ask": "power of the rest, W",
+    "example": 20
+   },
+   {
+    "name": "H",
+    "ask": "height of the box, m",
+    "example": 0.25
+   },
+   {
+    "name": "W",
+    "ask": "width, m",
+    "example": 0.3
+   },
+   {
+    "name": "D",
+    "ask": "depth, m",
+    "example": 0.15
+   },
+   {
+    "name": "T_out",
+    "ask": "air outside, C",
+    "example": 30
+   },
+   {
+    "name": "T_in",
+    "ask": "air allowed inside, C",
+    "example": 45
+   },
+   {
+    "name": "T_chip",
+    "ask": "highest temperature of the chip, C",
+    "example": 100
+   },
+   {
+    "name": "R",
+    "ask": "thermal resistance from chip to heat sink, K/W",
+    "example": 0.6
+   },
+   {
+    "name": "w",
+    "ask": "width of the heat sink, m",
+    "example": 0.1
+   },
+   {
+    "name": "l",
+    "ask": "length of the heat sink, m",
+    "example": 0.1
+   },
+   {
+    "name": "h",
+    "ask": "height of the fins, m",
+    "example": 0.03
+   }
+  ],
+  "steps": [
+   {
+    "name": "all",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "a+b",
+     "variables": {
+      "a": "$in.P",
+      "b": "$in.others"
+     },
+     "exact_mode": "float"
+    },
+    "why": "heat in the box"
+   },
+   {
+    "name": "box",
+    "operation": "enclosure_cooling",
+    "params": {
+     "power": "$all.float",
+     "height": "$in.H",
+     "width": "$in.W",
+     "depth": "$in.D",
+     "place": "free",
+     "T_out": [
+      "$in.T_out",
+      "C"
+     ],
+     "T_in": [
+      "$in.T_in",
+      "C"
+     ]
+    },
+    "why": "temperature closed, or fan needed"
+   },
+   {
+    "name": "still",
+    "operation": "heatsink_design",
+    "params": {
+     "power": "$in.P",
+     "width": "$in.w",
+     "length": "$in.l",
+     "fin_height": "$in.h",
+     "T_air": [
+      "$in.T_in",
+      "C"
+     ],
+     "T_limit": [
+      "$in.T_chip",
+      "C"
+     ],
+     "R_junction": "$in.R"
+    },
+    "why": "heat sink in still air"
+   },
+   {
+    "name": "blown",
+    "operation": "heatsink_design",
+    "params": {
+     "power": "$in.P",
+     "width": "$in.w",
+     "length": "$in.l",
+     "fin_height": "$in.h",
+     "T_air": [
+      "$in.T_in",
+      "C"
+     ],
+     "T_limit": [
+      "$in.T_chip",
+      "C"
+     ],
+     "R_junction": "$in.R",
+     "speed": 2
+    },
+    "why": "the same with 2 m/s of air"
+   }
+  ],
+  "design_rules": [
+   "Air in at the bottom, out at the top, filter at the entrance.",
+   "Fins along the flow of the air.",
+   "Leave the electrolytic capacitors in the coolest corner."
+  ],
+  "not_covered": [
+   "paths of the air inside the box",
+   "noise of the fan"
+  ]
+ },
+ {
+  "id": "hydrogen_storage_safety",
+  "title": "Hydrogen tank: steel, wall and safety valve",
+  "profession": "mechanical",
+  "goal": "Which steel, how thick, and which safety valve for a small hydrogen tank?",
+  "inputs": [
+   {
+    "name": "p",
+    "ask": "working pressure, gauge, Pa",
+    "example": 3000000.0
+   },
+   {
+    "name": "D",
+    "ask": "inner diameter, m",
+    "example": 0.3
+   },
+   {
+    "name": "S",
+    "ask": "allowed stress, Pa",
+    "example": 120000000.0
+   },
+   {
+    "name": "Rm",
+    "ask": "strength of the steel, Pa",
+    "example": 520000000.0
+   },
+   {
+    "name": "HRC",
+    "ask": "hardness, HRC",
+    "example": 15
+   },
+   {
+    "name": "A",
+    "ask": "surface, m2",
+    "example": 1.2
+   },
+   {
+    "name": "m",
+    "ask": "largest flow that can enter, kg/s",
+    "example": 0.002
+   }
+  ],
+  "steps": [
+   {
+    "name": "wall",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "p*d/(2*s-1.2*p)+0.001",
+     "variables": {
+      "p": "$in.p",
+      "d": "$in.D",
+      "s": "$in.S"
+     },
+     "exact_mode": "float"
+    },
+    "why": "wall with 1 mm for corrosion, m"
+   },
+   {
+    "name": "steel",
+    "operation": "hydrogen_service",
+    "params": {
+     "p": "$in.p",
+     "thickness": "$wall.float",
+     "area": "$in.A",
+     "Rm": "$in.Rm",
+     "HRC": "$in.HRC"
+    },
+    "why": "choice of the steel and hydrogen lost through the wall"
+   },
+   {
+    "name": "set",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "1.1*p",
+     "variables": {
+      "p": "$in.p"
+     },
+     "exact_mode": "float"
+    },
+    "why": "opening pressure, 10 % above the working one"
+   },
+   {
+    "name": "valve",
+    "operation": "relief_valve",
+    "params": {
+     "kind": "gas",
+     "mass_flow": "$in.m",
+     "p_set": "$set.float",
+     "T": [
+      60,
+      "C"
+     ],
+     "M": 0.00201588,
+     "gamma": 1.41
+    },
+    "why": "safety valve"
+   }
+  ],
+  "design_rules": [
+   "Outside, high, away from windows and sparks.",
+   "No valve between tank and safety valve; its pipe goes up to the open air."
+  ],
+  "not_covered": [
+   "a pressure vessel is certified: directive 2014/68/EU",
+   "leaks and ventilation: hydrogen_leak",
+   "explosion vents: a specialist"
+  ]
+ },
+ {
+  "id": "engine_start_ignition",
+  "title": "Cold start and spark",
+  "profession": "vehicles",
+  "goal": "Does the engine turn fast enough when cold, and is the spark strong enough?",
+  "inputs": [
+   {
+    "name": "cc",
+    "ask": "displacement, m3",
+    "example": 0.0005
+   },
+   {
+    "name": "rpm",
+    "ask": "cranking speed, rpm",
+    "example": 300
+   },
+   {
+    "name": "fmep",
+    "ask": "drag with cold oil, Pa",
+    "example": 400000.0
+   },
+   {
+    "name": "volts",
+    "ask": "battery voltage, V",
+    "example": 12.4
+   },
+   {
+    "name": "rb",
+    "ask": "resistance of the battery, ohm",
+    "example": 0.012
+   },
+   {
+    "name": "L",
+    "ask": "inductance of the coil, H",
+    "example": 0.004
+   },
+   {
+    "name": "R",
+    "ask": "resistance of the coil, ohm",
+    "example": 0.6
+   },
+   {
+    "name": "I",
+    "ask": "current of the coil, A",
+    "example": 7
+   },
+   {
+    "name": "gap",
+    "ask": "gap of the plug, m",
+    "example": 0.0008
+   },
+   {
+    "name": "p",
+    "ask": "pressure at the spark, Pa",
+    "example": 1000000.0
+   },
+   {
+    "name": "T",
+    "ask": "gas temperature at the spark, K or [value, \"C\"]",
+    "example": [
+     300,
+     "C"
+    ]
+   },
+   {
+    "name": "top",
+    "ask": "highest speed, rpm",
+    "example": 7000
+   }
+  ],
+  "steps": [
+   {
+    "name": "crank",
+    "operation": "engine_starting",
+    "params": {
+     "kind": "starter",
+     "displacement": "$in.cc",
+     "n": [
+      "$in.rpm",
+      "rpm"
+     ],
+     "fmep": "$in.fmep",
+     "voltage": "$in.volts",
+     "R_battery": "$in.rb"
+    },
+    "why": "torque, current, voltage left"
+   },
+   {
+    "name": "spark",
+    "operation": "engine_starting",
+    "params": {
+     "kind": "ignition",
+     "L": "$in.L",
+     "R": "$in.R",
+     "I_max": "$in.I",
+     "voltage": "$in.volts",
+     "gap": "$in.gap",
+     "p": "$in.p",
+     "T": "$in.T",
+     "n": [
+      "$in.top",
+      "rpm"
+     ]
+    },
+    "why": "energy, dwell, voltage of the spark"
+   }
+  ],
+  "design_rules": [
+   "The coil must charge also with the voltage that is left while cranking.",
+   "A decompressor halves the starter of a single cylinder."
+  ],
+  "not_covered": [
+   "mixture for the cold start",
+   "map of the ignition advance"
+  ]
+ },
+ {
+  "id": "pneumatic_line_vacuum",
+  "title": "Compressed air and suction cups",
+  "profession": "automation",
+  "goal": "Compressor, tank and pipes for some cylinders, and time to grip with suction cups.",
+  "inputs": [
+   {
+    "name": "p",
+    "ask": "working pressure, gauge, Pa",
+    "example": 600000.0
+   },
+   {
+    "name": "D",
+    "ask": "bore of the cylinders, m",
+    "example": 0.05
+   },
+   {
+    "name": "stroke",
+    "ask": "stroke, m",
+    "example": 0.2
+   },
+   {
+    "name": "n",
+    "ask": "number of cylinders",
+    "example": 3
+   },
+   {
+    "name": "rate",
+    "ask": "cycles a minute",
+    "example": 15
+   },
+   {
+    "name": "pipe",
+    "ask": "length of the main pipe, m",
+    "example": 40
+   },
+   {
+    "name": "mass",
+    "ask": "mass to lift with the cups, kg",
+    "example": 3
+   },
+   {
+    "name": "cups",
+    "ask": "number of cups",
+    "example": 4
+   },
+   {
+    "name": "volume",
+    "ask": "volume of cups and hoses, m3",
+    "example": 8e-05
+   },
+   {
+    "name": "suck",
+    "ask": "suction of the ejector, m3/s",
+    "example": 0.0005
+   }
+  ],
+  "steps": [
+   {
+    "name": "cylinder",
+    "operation": "pneumatic_cylinder",
+    "params": {
+     "D": "$in.D",
+     "stroke": "$in.stroke",
+     "p": "$in.p",
+     "cycles_per_minute": "$in.rate"
+    },
+    "why": "force and air of a cylinder"
+   },
+   {
+    "name": "air",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "q*n",
+     "variables": {
+      "q": "$cylinder.free_air_per_cycle",
+      "n": "$in.n"
+     },
+     "exact_mode": "float"
+    },
+    "why": "air of a cycle, m3"
+   },
+   {
+    "name": "plant",
+    "operation": "compressed_air",
+    "params": {
+     "p": "$in.p",
+     "users": [
+      [
+       "$air.float",
+       "$in.rate"
+      ]
+     ],
+     "pipe_length": "$in.pipe"
+    },
+    "why": "compressor, tank, pipe"
+   },
+   {
+    "name": "grip",
+    "operation": "gripper_force",
+    "params": {
+     "mass": "$in.mass",
+     "kind": "vacuum",
+     "cups": "$in.cups",
+     "vacuum": 60000,
+     "surface": "horizontal"
+    },
+    "why": "size of the cups"
+   },
+   {
+    "name": "time",
+    "operation": "compressed_air",
+    "params": {
+     "kind": "vacuum",
+     "volume": "$in.volume",
+     "pump_flow": "$in.suck",
+     "vacuum": 60000
+    },
+    "why": "time to reach 60 kPa of vacuum"
+   }
+  ],
+  "design_rules": [
+   "One bar less saves about 7 % of the energy.",
+   "Put the ejector near the cups."
+  ],
+  "not_covered": [
+   "air treatment: dryer and filters",
+   "safety of the machine when the air fails"
+  ]
+ },
+ {
   "id": "printer_300_cube",
   "title": "CoreXY printer from its print volume",
   "profession": "workshop",
@@ -17377,13 +18788,18 @@
    },
    {
     "name": "hold",
-    "ask": "holding torque of an XY motor, N m",
-    "example": 0.45
+    "ask": "holding torque of an XY motor with this current, N m",
+    "example": 0.32
    },
    {
     "name": "amps",
-    "ask": "peak current of a phase, A",
-    "example": 2.0
+    "ask": "peak current of a phase, A: it decides the heat of motor and driver",
+    "example": 1.4
+   },
+   {
+    "name": "rth",
+    "ask": "thermal resistance of the driver to the air, K/W: 40 to 60 bare module, 20 to 30 with heat sink and fan",
+    "example": 35
    },
    {
     "name": "ohm",
@@ -17912,6 +19328,28 @@
     "why": "temperature of the motors"
    },
    {
+    "name": "driver",
+    "operation": "stepper_driver",
+    "params": {
+     "driver": "TMC2209",
+     "current": "$in.amps",
+     "voltage": "$in.volts",
+     "R_th": "$in.rth",
+     "T_room": [
+      45,
+      "C"
+     ],
+     "holding_torque": "$in.hold",
+     "load_torque": "$motor.torque",
+     "microsteps": 16,
+     "T_motor": [
+      "$heat.case_temperature",
+      "C"
+     ]
+    },
+    "why": "temperature of the drivers: above the limit they shut down and steps are lost"
+   },
+   {
     "name": "swing",
     "tool": "math_eval",
     "operation": null,
@@ -18170,6 +19608,7 @@
    }
   ],
   "design_rules": [
+   "Set the motor current for the torque needed: heat grows with its square, and a hot driver loses steps without an error. Blow air on the drivers.",
    "Put the motors and the supply outside a closed chamber: they do not like 50 C.",
    "Fix the bed on three points: three screws can level it alone.",
    "The two belts of a CoreXY must have the same length and the same note.",

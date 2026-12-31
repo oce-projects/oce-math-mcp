@@ -625,7 +625,7 @@ def _tuning(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
 
 @op(
     "fuel_mixture",
-    ("C", "H", "O", "lambda", "lhv", "dry_co2", "dry_o2", "exhaust_temperature", "ambient"),
+    ("C", "H", "O", "lambda", "lhv", "dry_o2", "exhaust_temperature", "ambient", "p"),
 )
 def _mixture(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     c, h, o = _opt(p, "C", None, 0.0), _opt(p, "H", None, 0.0), _opt(p, "O", None, 0.0)
@@ -674,7 +674,29 @@ def _mixture(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
             loss = (1 + afr * lam) * 1080 * t / need(p, "lhv", "specific_energy")
             out |= {"flue_loss": loss, "combustion_efficiency": 1 - loss}
             text += f"; flue loss {fmt_sig(100 * loss, 4)} %"
-            ctx.units = {"flue_loss": "1"}
+            # D185: water that condenses when the gas leaves below its dew point
+            wet = (h / 2) / (dry + h / 2)
+            leave = (temperature(p, "exhaust_temperature") or 0.0) - 273.15
+            share_p = wet * number(p, "p", "pressure", 101325.0)
+            x = math.log(share_p / 611.2)
+            dew = 243.12 * x / (17.62 - x)
+            out["dew_point"] = dew
+            hhv = need(p, "lhv", "specific_energy") + out["water_per_kg_fuel"] * 2.442e6
+            taken = 0.0
+            if leave < dew:
+                press = 611.2 * math.exp(17.62 * leave / (243.12 + leave))
+                kept = dry * press / (number(p, "p", "pressure", 101325.0) - press) * 18.015 / mf
+                taken = max(0.0, out["water_per_kg_fuel"] - kept)
+                out["condensate_per_kg_fuel"] = taken
+                text += f"; {fmt_sig(taken, 3)} kg of water condense for 1 kg of fuel"
+                ctx.warn("The condensate is acid: stainless steel or plastic flue, and a drain.")
+            out["efficiency_lhv"] = 1 - loss + taken * 2.442e6 / need(p, "lhv", "specific_energy")
+            out["efficiency_hhv"] = out["efficiency_lhv"] * need(p, "lhv", "specific_energy") / hhv
+            text += (
+                f"; dew point {fmt_sig(dew, 3)} C, efficiency {fmt_sig(100 * out['efficiency_lhv'], 4)} % on the "
+                f"lower heating value"
+            )
+            ctx.units = {"flue_loss": "1", "dew_point": "C"}
     else:
         ctx.warn("Rich mixture: carbon monoxide forms; the exhaust gas is not computed.")
     ctx.formula = (

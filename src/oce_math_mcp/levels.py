@@ -199,7 +199,7 @@ LEVELS: tuple[Level, ...] = (
     Level(
         51,
         "oil hydraulics: cylinders, cycle and accumulator, pump, tubes, hoses, tank, heating of the oil",
-        ("oil_hydraulics",),
+        ("oil_hydraulics", "hydraulic_systems"),
     ),
     Level(
         52,
