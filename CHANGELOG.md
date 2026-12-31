@@ -2,6 +2,11 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.52.1 - 2026-12-31
+
+- **Published examples (D190)**: eleven operations used by the guided projects are compared with examples that anybody can read again
+  (tool makers, universities, encyclopedias). All agree; no code changed.
+
 ## 0.52.0 - 2026-12-31
 
 - **Vehicles, aircraft and boats (D189), 6 new operations**: `vehicle_suspension`, `gear_ratios` (speed in each gear, change points,
