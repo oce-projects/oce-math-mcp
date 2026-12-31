@@ -1002,20 +1002,23 @@ DRAWERS: tuple[Drawer, ...] = (
     Drawer(
         "acoustics_building",
         "eng_calc",
-        "Room and building acoustics and building physics (D136). Put the inputs in params, SI or "
-        '[value, "unit"]; levels in dB, temperatures in C. reverberation_time: volume, surfaces '
-        "[[area, alpha], ...], air_absorption, sound_power_level with distance and directivity. "
-        "sound_insulation: surface_mass with frequency (mass law) or mass_2 and cavity (double "
-        "wall), thickness, youngs_modulus, density (coincidence), elements [[area, R dB], ...] "
-        "with partition_area, receiving_volume, receiving_t. noise_levels: mode a_weighting "
-        "(band_levels, bands), leq (segments [[dB, hours], ...]), free_field (sound_power_level, "
-        "distance, source point, point_on_ground or line), barrier (path_difference, frequency). "
-        "room_modes: length, width, height, max_frequency, reverberation. resonant_absorber: kind "
-        "helmholtz (neck_radius, neck_length, cavity_volume), panel (panel_mass, air_gap) or "
-        "perforated. u_value: layers [[thickness m, lambda], ...], heat_flow, inside, outside, "
-        "area. glaser_condensation: layers [[thickness, lambda, mu], ...] inside to outside, "
-        "inside, outside, inside_rh, outside_rh. building_heat_load: elements [[area, U], ...], "
-        "bridges [[length, psi], ...], air_changes, volume, inside, outside, degree_days.",
+        "Room and building acoustics and building physics (D136). Put the inputs in params, SI or [value, "
+        '"unit"]; levels in dB, temperatures in C. reverberation_time: volume, surfaces [[area, alpha], ...], '
+        "air_absorption, sound_power_level with distance and directivity. sound_insulation: surface_mass with "
+        "frequency (mass law) or mass_2 and cavity (double wall), thickness, youngs_modulus, density "
+        "(coincidence), elements [[area, R dB], ...] with partition_area, receiving_volume, receiving_t. "
+        "noise_levels: mode a_weighting (band_levels, bands), leq (segments [[dB, hours], ...]), free_field "
+        "(sound_power_level, distance, source point, point_on_ground or line), barrier (path_difference, "
+        "frequency). room_modes: length, width, height, max_frequency, reverberation. resonant_absorber: kind "
+        "helmholtz (neck_radius, neck_length, cavity_volume), panel (panel_mass, air_gap) or perforated. u_value:"
+        " layers [[thickness m, lambda], ...], heat_flow, inside, outside, area. glaser_condensation: layers "
+        "[[thickness, lambda, mu], ...] inside to outside, inside, outside, inside_rh, outside_rh. "
+        "building_heat_load: elements [[area, U]], bridges [[length, psi]], air_changes, volume, inside, outside,"
+        " degree_days; ground {area, perimeter, R}, recovery. roof_geometry: kind gable, hip or shed, length, "
+        "width, pitch_deg, overhang, per_m2, gauge, rain, downpipes. floor_heating: area, heat, pitch, d, cover, "
+        "R_cover, dT: water temperature, loops, flow, pressure drop. greenhouse_heat: floor, cover_area, volume, "
+        "cover, inside, outside, solar, dT_max: heating and ventilation. duct_network: sections [{id, after, D, "
+        "L, K, Q, dp}], outlet: fan, dampers, throw.",
         (
             "reverberation_time",
             "sound_insulation",
@@ -1025,6 +1028,10 @@ DRAWERS: tuple[Drawer, ...] = (
             "u_value",
             "glaser_condensation",
             "building_heat_load",
+            "roof_geometry",
+            "floor_heating",
+            "greenhouse_heat",
+            "duct_network",
         ),
         fields=("params",),
     ),
@@ -1568,7 +1575,15 @@ DRAWERS: tuple[Drawer, ...] = (
         "concrete_section: b, h, d, f_ck, f_yk, A_s, A_s2, M, V: bending resistance, steel needed, shear without "
         "stirrups. timber_beam: b, h, L, q or F, f_mk, f_vk, k_mod, E, q_service, k_def: bending, shear, "
         "deflection. stairs_ramp: height with rise and going (stairs) or run, max_slope (ramp). facade_anchors: "
-        "wind_pressure, anchor_capacity, spacing_x and spacing_y, area: anchors of a scaffold or a facade.",
+        "wind_pressure, anchor_capacity, spacing_x and spacing_y, area: anchors of a scaffold or a facade. "
+        "steel_member: profile (IPE, HE), fy, L, L_LT, N, M_y, M_z, V, psi or C1, z_g: class, lateral buckling, "
+        "bending with compression. wind_pressure: q_p, shape walls, flat_roof, monopitch, duopitch, signboard or "
+        "scaffold, h, b, d, pitch_deg: wind on each zone, anchors of a scaffold. seismic_load: a_g (in g), soil A"
+        " to E, q, masses, heights, structure; code ec8 or ntc (F0, Tc_star): base shear, floor forces. "
+        "concrete_service: b, h, d, A_s, M in use, f_ck, bar_d, cover, L, f_yk, creep: cracks, deflection, "
+        "anchorage of the bars. timber_connection: fastener bolt, dowel, screw or nail, d, t1, t2, plate, shear, "
+        "angle1_deg, in_row, a1, k_mod, F: load of a joint in wood. timber_checks: b, h, k_mod with L_ef (side "
+        "buckling), N, L_y, L_z (column), R, support (bearing), notch_h, notch_x.",
         (
             "column_resistance",
             "snow_wind_load",
@@ -1576,6 +1591,12 @@ DRAWERS: tuple[Drawer, ...] = (
             "timber_beam",
             "stairs_ramp",
             "facade_anchors",
+            "steel_member",
+            "wind_pressure",
+            "seismic_load",
+            "concrete_service",
+            "timber_connection",
+            "timber_checks",
         ),
         fields=("params",),
     ),
@@ -1589,7 +1610,10 @@ DRAWERS: tuple[Drawer, ...] = (
         "...]. earth_pressure: H, gamma (N/m3), phi_deg, delta_deg, backfill_deg, wall_deg, c, q, water_depth "
         "with gamma_sat, state active, at_rest or passive. retaining_wall: weights [[N/m, distance from the toe],"
         " ...], thrust, thrust_arm, B, mu: overturning, sliding, pressure. slope_stability: slope_deg, phi_deg, "
-        "c, gamma, z, water_ratio: long uniform slope.",
+        "c, gamma, z, water_ratio: long uniform slope. punching_shear: V, c1, c2, d, rho, f_ck, position inside, "
+        "edge or corner, soil_pressure (footing): punching. masonry_wall: f_b, f_m or f_k, t, h, L, N, V, rho_n: "
+        "brick or block wall. pile_capacity: d, layers [{h, gamma, c_u or phi_deg}], water_depth, safety, rows, "
+        "columns, spacing: pile.",
         (
             "footing_pressure",
             "bearing_capacity",
@@ -1597,21 +1621,29 @@ DRAWERS: tuple[Drawer, ...] = (
             "earth_pressure",
             "retaining_wall",
             "slope_stability",
+            "punching_shear",
+            "masonry_wall",
+            "pile_capacity",
         ),
         fields=("params",),
     ),
     Drawer(
         "surveying",
         "eng_calc",
-        "Surveying and maps (D158). Points are [latitude, longitude] in decimal degrees, north and east "
-        "positive. geodesic: from, to or waypoints; speed: shortest distance, course, constant-course "
-        "distance. map_projection: point to UTM, or zone, easting, northing, hemisphere back. traverse: legs "
-        "[[length, azimuth from north], ...], start, end, angle_unit deg or gon: misclosure, adjusted points,"
-        " area. earthwork: sections [[distance, cut area, fill area], ...] or grid of heights with cell_x, "
-        "cell_y, level; swell, truck_volume. weighted_area: rooms [[name, area, weight], ...], "
-        "price_per_area: commercial area of a property. standard_atmosphere: altitude or pressure, "
-        "sea_level_pressure, temperature: pressure, density, height. tide_height: mean_level, constituents "
-        "[[amplitude, period, phase deg], ...], time, hours, chart_depth with depth_needed.",
+        "Surveying and maps (D158). Points are [latitude, longitude] in decimal degrees, north and east positive."
+        " geodesic: from, to or waypoints; speed: shortest distance, course, constant-course distance. "
+        "map_projection: point to UTM, or zone, easting, northing, hemisphere back. traverse: legs [[length, "
+        "azimuth from north], ...], start, end, angle_unit deg or gon: misclosure, adjusted points, area. "
+        "earthwork: sections [[distance, cut area, fill area], ...] or grid of heights with cell_x, cell_y, "
+        "level; swell, truck_volume. weighted_area: rooms [[name, area, weight], ...], price_per_area: commercial"
+        " area of a property. standard_atmosphere: altitude or pressure, sea_level_pressure, temperature: "
+        "pressure, density, height. tide_height: mean_level, constituents [[amplitude, period, phase deg], ...], "
+        "time, hours, chart_depth with depth_needed. well_drawdown: Q, T or test_times with test_drawdowns, S, "
+        "r_well, time or R, static_level, available: level of a pumped well. irrigation_design: T_min, T_max, "
+        "latitude_deg, day, Kc, rain, area; drip line: emitter_flow, spacing, line_length, line_d. "
+        "stormwater_storage: area, runoff, idf_a, idf_n, outflow or permeability, width, depth: tank, trench or "
+        "soakaway. levelling: readings [back, fore], start, end, length: heights and closing error. "
+        "curve_setting_out: kind circle (R, angle_deg, stake, speed, transition) or vertical (g1, g2, L).",
         (
             "geodesic",
             "map_projection",
@@ -1620,6 +1652,11 @@ DRAWERS: tuple[Drawer, ...] = (
             "weighted_area",
             "standard_atmosphere",
             "tide_height",
+            "well_drawdown",
+            "irrigation_design",
+            "stormwater_storage",
+            "levelling",
+            "curve_setting_out",
         ),
         fields=("params",),
     ),
@@ -1864,7 +1901,8 @@ DRAWERS: tuple[Drawer, ...] = (
         "T_air, k, wind, water: insulation, condensation, freezing. refrigerant_properties: fluid (R134a, R290, "
         "R600a, R32, R410A, R1234yf, R1234ze(E), R744, R717), T or p, x, superheat or subcooling: pressure, "
         "enthalpy, density. refrigeration_cycle: fluid, T_evaporation, T_condensation, superheat, subcooling (or "
-        "h1, h2s, h3), cooling_power, isentropic_efficiency, n: COP, compressor, exchangers.",
+        "h1, h2s, h3), cooling_power, isentropic_efficiency, n: COP, compressor, exchangers. wood_stove: power, "
+        "moisture, heat_need, efficiency: wood, air, flue.",
         (
             "heat_emitter",
             "heat_pump",
@@ -1877,6 +1915,7 @@ DRAWERS: tuple[Drawer, ...] = (
             "pipe_insulation",
             "refrigerant_properties",
             "refrigeration_cycle",
+            "wood_stove",
         ),
         fields=("params",),
     ),
@@ -2170,18 +2209,19 @@ DRAWERS: tuple[Drawer, ...] = (
     Drawer(
         "shelter_water",
         "eng_calc",
-        "Air of a closed shelter and rain water. shelter_air: people, volume, air_per_person (m3/h) or "
-        "air_flow, co2_limit (0.01 for 1 %), equipment (W of servers), outside, inside_limit, wall_loss: CO2 "
-        "reached, time without air, heat, temperature. overpressure_valve: flow with dp, or area of the "
-        "leaks: openings that keep the over-pressure. carbon_filter: flow, area, depth or residence_time; "
-        "concentration, capacity, rate_constant: activated carbon, contact time, life. filter_train: flow, "
-        "stages [[name, Pa, at this flow, exponent], ...], overpressure, duct_loss: pressure and power of the"
-        " fan. fallout_decay: rate at time, at, stay_from, stay_to, shelter_factor: rule of seven and ten. "
-        "rain_tank: roof_area, monthly_rain (12 values in mm), rainy_days, tank, daily_use, dry_days: water "
-        "collected, share covered, roof needed. water_disinfection: volume with residual, demand, "
-        "product_share: chlorine; or flow with uv_nominal_flow: ultraviolet. pressure_tank: flow, p_on, "
-        "p_off, starts_per_hour: tank of a water pump. fan_duct: curve [[m3/s, Pa], ...] or p_max and "
-        "Q_max, fans, outlet_area, loss_coefficient, target_speed: working point of a fan with its duct, air speed.",
+        "Air of a closed shelter and rain water. shelter_air: people, volume, air_per_person (m3/h) or air_flow, "
+        "co2_limit (0.01 for 1 %), equipment (W of servers), outside, inside_limit, wall_loss: CO2 reached, time "
+        "without air, heat, temperature. overpressure_valve: flow with dp, or area of the leaks: openings that "
+        "keep the over-pressure. carbon_filter: flow, area, depth or residence_time; concentration, capacity, "
+        "rate_constant: activated carbon, contact time, life. filter_train: flow, stages [[name, Pa, at this "
+        "flow, exponent], ...], overpressure, duct_loss: pressure and power of the fan. fallout_decay: rate at "
+        "time, at, stay_from, stay_to, shelter_factor: rule of seven and ten. rain_tank: roof_area, monthly_rain "
+        "(12 values in mm), rainy_days, tank, daily_use, dry_days: water collected, share covered, roof needed. "
+        "water_disinfection: volume with residual, demand, product_share: chlorine; or flow with uv_nominal_flow:"
+        " ultraviolet. pressure_tank: flow, p_on, p_off, starts_per_hour: tank of a water pump. fan_duct: curve "
+        "[[m3/s, Pa], ...] or p_max and Q_max, fans, outlet_area, loss_coefficient, target_speed: working point "
+        "of a fan with its duct, air speed. dhw_storage: people or draws, power, T_store, T_cold: hot water "
+        "store.",
         (
             "shelter_air",
             "overpressure_valve",
@@ -2192,6 +2232,7 @@ DRAWERS: tuple[Drawer, ...] = (
             "water_disinfection",
             "pressure_tank",
             "fan_duct",
+            "dhw_storage",
         ),
         fields=("params",),
     ),

@@ -15,6 +15,7 @@ from itertools import pairwise
 from typing import Any
 
 from ..envelope import Ctx
+from .common import yes_no
 from .eng_base import choice, fmt_sig, need, qty
 from .eng_design import number, op, sentence, share, table
 from .eng_llm import _bad, _opt
@@ -112,25 +113,45 @@ def _column(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         "cd",
         "air_density",
         "area",
+        "valley",
+        "drop",
+        "b_upper",
+        "b_lower",
     ),
 )
 def _climate(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     if choice(p, "mode", ("snow", "wind")) == "snow":
         a = _angle(p, "roof_deg", 90, 0.0)
         shape = 0.8 if a <= 30 else max(0.8 * (60 - a) / 30, 0.0)
+        drift: dict[str, Any] = {}
+        if yes_no(p, "valley"):  # between two slopes, EN 1991-1-3 5.3.4
+            shape = 0.8 + 0.8 * min(a, 30.0) / 30
+        elif p.get("drop") is not None:  # against a taller building, 5.3.6
+            h = need(p, "drop", "length")
+            pile = (need(p, "b_upper", "length") + need(p, "b_lower", "length")) / (2 * h)
+            pile = min(max(min(pile, 2000 * h / need(p, "q_ground", "pressure")), 0.8), 4.0)
+            drift = {"drift_coefficient": pile, "drift_length": min(max(2 * h, 5.0), 15.0)}
         q = (
             shape
             * need(p, "q_ground", "pressure")
             * number(p, "exposure", None, 1.0)
             * number(p, "thermal", None, 1.0)
         )
-        out: dict[str, Any] = {"shape_coefficient": shape, "load": q}
+        out: dict[str, Any] = {"shape_coefficient": shape, "load": q, **drift}
         text = f"Snow on the roof {fmt_sig(q)} N/m2 of plan area (mu = {fmt_sig(shape, 4)})"
+        if drift:
+            out["drift_load"] = q / shape * drift["drift_coefficient"]
+            text += (
+                f"; against the higher wall {fmt_sig(out['drift_load'])} N/m2, falling to the normal load in "
+                f"{fmt_sig(drift['drift_length'], 3)} m"
+            )
         ctx.formula = (
-            "q = mu1 q_ground C_E C_t; mu1 = 0.8 up to 30 deg, 0.8 (60 - a) / 30 to 60 deg, then 0"
+            "q = mu1 q_ground C_E C_t; mu1 = 0.8 up to 30 deg, 0.8 (60 - a) / 30 to 60 deg, then 0; valley 0.8 "
+            "+ 0.8 a / 30; drift (b1 + b2) / (2 h) <= 2000 h / q_ground, from 0.8 to 4, over 2 h (5 to 15 m)"
         )
         ctx.warn(
-            "Roof free to shed its snow; no drift against a higher wall or in a valley. q_ground comes from "
+            "Roof free to shed its snow. Give valley or drop, b_upper and b_lower where it piles up; snow sliding from a "
+            "steep higher roof is not added. q_ground comes from "
             "the map of the standard (zone and altitude)."
         )
     else:
@@ -161,7 +182,14 @@ def _climate(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
             "v_ref, terrain and c_p come from the standard for the place and the shape; suction has a "
             "negative c_p. A netted scaffold is loaded like a wall."
         )
-    ctx.units = {"load": "Pa", "reference_pressure": "Pa", "peak_pressure": "Pa", "force": "N"}
+    ctx.units = {
+        "load": "Pa",
+        "reference_pressure": "Pa",
+        "peak_pressure": "Pa",
+        "force": "N",
+        "drift_load": "Pa",
+        "drift_length": "m",
+    }
     ctx.formatted = text + "."
     ctx.warn(_LAW)
     return out

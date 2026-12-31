@@ -1,6 +1,6 @@
 # Guided projects
 
-151 chains of calculations, run by the tool `projects`. This page is written by
+161 chains of calculations, run by the tool `projects`. This page is written by
 `tools/docs/projects_page.py` from the data of the package: do not edit it by hand.
 
 The projects help and check a design. They do not replace the standards in force or a professional.
@@ -31,6 +31,11 @@ steps that it contains; it is named in their details. The others have no such co
 | [`stairs_and_ramp`](#stairs_and_ramp) | Stairs and access ramp | Steps, slope and length. |
 | [`shelter_ventilation`](#shelter_ventilation) | Ventilation of a closed shelter | Air for the people, heat, over-pressure, filters and fan of a room that is closed in an emergency. |
 | [`cut_list_job`](#cut_list_job) | Cut list for a frame | How many bars and boards to buy, how to cut them, and what it costs. |
+| [`steel_frame_building`](#steel_frame_building) | Small steel building | Snow, wind, beam and column of a shed with steel frames. |
+| [`seismic_house`](#seismic_house) | Earthquake on a masonry house | Forces on the floors, shear and compression of the walls, pressure on the ground. |
+| [`wood_stove_cabin`](#wood_stove_cabin) | Cabin with a wood stove | Heat needed, wood for the winter, flue and air. |
+| [`septic_drainage`](#septic_drainage) | Rain water into the ground | Peak flow, pipe, tank or trench that lets the water soak in. |
+| [`rc_slab_house`](#rc_slab_house) | Concrete slab of a house | Moment, bars, cracks, deflection and punching of a slab. |
 
 ## Mechanical design
 
@@ -4515,3 +4520,363 @@ Rules for the shape:
 - Never charge below 0 C.
 
 Not computed: welding of the cells and mechanical protection; transport rules UN 38.3; fire: charge in a safe place.
+
+### `steel_frame_building`
+
+Small steel building. Snow, wind, beam and column of a shed with steel frames.
+
+Inputs:
+
+- `span`: span of the beam, m (example: `6`)
+- `step`: distance between the frames, m (example: `4`)
+- `h`: height of the columns, m (example: `3.5`)
+- `length`: length of the building, m (example: `16`)
+- `g`: dead load of the roof, N/m2 (example: `500`)
+- `snow`: snow on the ground, N/m2 (example: `1500`)
+- `v`: reference wind speed, m/s (example: `25`)
+- `terrain`: terrain, I to V (example: `"III"`)
+- `beam`: profile of the beam (example: `"IPE 270"`)
+- `column`: profile of the column (example: `"HEA 160"`)
+- `fy`: yield strength, MPa (example: `235`)
+- `held`: distance between the purlins that hold the beam, m (example: `1.5`)
+- `deflection`: allowed span over deflection (example: `250`)
+
+Steps:
+
+1. `snow`, with `snow_wind_load`: snow on the roof. Fixed: `mode = "snow", roof_deg = 3`
+2. `wind`, with `snow_wind_load`: peak pressure of the wind. Fixed: `mode = "wind"`
+3. `zones`, with `wind_pressure`: wind on the walls. Fixed: `shape = "walls"`
+4. `q`, with `math_eval`: design load along the beam, N/m. Formula: `(1.35*g+1.5*s)*a`, g = `g`, s = `snow.load`, a = `step`
+5. `M`, with `math_eval`: moment in the middle, hinged ends. Formula: `q*l^2/8`, q = `q`, l = `span`
+6. `V`, with `math_eval`: shear at the ends, and load on the column. Formula: `q*l/2`, q = `q`, l = `span`
+7. `beam`, with `steel_member`: beam
+8. `shape`, with `steel_profile`: its inertia
+9. `sag`, with `math_eval`: deflection in use, m. Formula: `5*(g+s)*a*l^4/(384*210e9*i)`, g = `g`, s = `snow.load`, a = `step`, l = `span`, i = `shape.Iy`
+10. `enough`, with `math_eval`: at least 1: stiff enough. Formula: `l/(f*n)`, l = `span`, f = `sag`, n = `deflection`
+11. `Mw`, with `math_eval`: moment of the wind in the column, hinged ends. Formula: `1.5*w*a*h^2/8`, w = `zones.pressure_max`, a = `step`, h = `h`
+12. `column`, with `steel_member`: column
+
+Rules for the shape:
+
+- Bracing in the roof and in two walls: without it the frame lies down.
+- Purlins hold only the flange they touch: with wind from below the other flange is free.
+- Protect the steel from rust and, where the law asks, from fire.
+
+Not computed: joints: bolt_joint and weld_group; foundations: footing_pressure and facade_anchors; bracing forces, uplift, second-order effects.
+
+### `seismic_house`
+
+Earthquake on a masonry house. Forces on the floors, shear and compression of the walls, pressure on the ground.
+
+Inputs:
+
+- `ag`: ground acceleration in g, from the map (example: `0.12`)
+- `soil`: ground type A to E (example: `"C"`)
+- `q`: behaviour factor (example: `1.5`)
+- `m1`: mass of the first floor, kg (example: `90000`)
+- `m2`: mass of the roof, kg (example: `60000`)
+- `h1`: height of the first floor, m (example: `3`)
+- `h2`: height of the roof, m (example: `6`)
+- `A`: area of the walls along the earthquake, m2 (example: `7.5`)
+- `t`: thickness of the walls, m (example: `0.3`)
+- `fb`: strength of the bricks, MPa (example: `12`)
+- `fm`: strength of the mortar, MPa (example: `10`)
+- `N`: load on a metre of wall, design, N (example: `110000`)
+- `fv`: shear strength without load, MPa (example: `0.2`)
+- `B`: width of the foundation, m (example: `0.7`)
+- `qa`: pressure allowed on the ground, Pa (example: `150000`)
+
+Steps:
+
+1. `quake`, with `seismic_load`: force of the earthquake. Fixed: `structure = "walls"`
+2. `part`, with `math_eval`: shear on a metre of wall, spread on the area. Formula: `v*t/a`, v = `quake.base_shear`, t = `t`, a = `A`
+3. `wall`, with `masonry_wall`: wall: compression and shear
+4. `service`, with `math_eval`: load without partial factors, about. Formula: `n/1.4`, n = `N`
+5. `ground`, with `footing_pressure`: pressure under the foundation. Fixed: `L = 1`
+
+Rules for the shape:
+
+- Walls in both directions, tied at every floor by a ring beam.
+- Openings one above the other, away from the corners.
+- A light roof halves the force up there.
+
+Not computed: twisting of a house with walls on one side only; walls bent out of their plane; existing houses: a qualified engineer on the place.
+
+### `well_and_irrigation`
+
+Well and drip irrigation. Water needed by a field, level in the well, line of drippers, pump and pressure tank.
+
+Inputs:
+
+- `tmin`: lowest temperature of the hottest month, C (example: `17`)
+- `tmax`: highest temperature, C (example: `31`)
+- `lat`: latitude, degrees (example: `45`)
+- `day`: day of the year (example: `196`)
+- `kc`: crop coefficient (example: `1.05`)
+- `area`: area, m2 (example: `1500`)
+- `hours`: hours of irrigation a day (example: `4`)
+- `T`: transmissivity of the aquifer, m2/s (example: `0.0008`)
+- `S`: storage coefficient (example: `0.0002`)
+- `rw`: radius of the well, m (example: `0.1`)
+- `static`: level of the water at rest, m below ground (example: `10`)
+- `room`: water above the pump, m (example: `12`)
+- `drip`: flow of a dripper, L/h (example: `2`)
+- `gap`: distance between the drippers, m (example: `0.3`)
+- `line`: length of a line, m (example: `50`)
+- `d`: inner diameter of the line, m (example: `0.0136`)
+- `pipe`: length of the main pipe, m (example: `80`)
+- `dp`: inner diameter of the main pipe, m (example: `0.032`)
+- `p`: pressure at the lines, Pa (example: `150000`)
+- `eta`: efficiency of the pump and motor (example: `0.45`)
+
+Steps:
+
+1. `need`, with `irrigation_design`: water of a hot day without rain
+2. `line`, with `irrigation_design`: one line of drippers
+3. `lines`, with `math_eval`: lines open together. Formula: `ceil(q/l)`, q = `need.flow`, l = `line.line_flow`
+4. `well`, with `well_drawdown`: level while it pumps
+5. `pipe`, with `fluid_pipe`: loss in the main pipe. Fixed: `rho = 998, mu = 0.001, eps = 7e-06`
+6. `head`, with `math_eval`: head of the pump, m. Formula: `z+(p+d)/9790`, z = `well.dynamic_level`, p = `p`, d = `pipe.dp_total`
+7. `power`, with `math_eval`: electric power, W. Formula: `9790*q*h/n`, q = `need.flow`, h = `head`, n = `eta`
+8. `tank`, with `pressure_tank`: tank against too many starts. Fixed: `p_on = [2, "bar"], p_off = [3.5, "bar"]`
+
+Rules for the shape:
+
+- Filter before the drippers, and a valve to flush the ends.
+- Water early in the morning.
+- A protection against dry running on the pump.
+
+Not computed: permit for the well; quality of the water; rain already in the soil: give it in irrigation_design.
+
+### `hot_water_house`
+
+Hot water of a house. Store, expansion vessel, insulation of the pipe and cost with a heat pump.
+
+Inputs:
+
+- `people`: people (example: `4`)
+- `litres`: litres a day each at 40 C (example: `50`)
+- `P`: heating power, W (example: `2000`)
+- `store`: temperature of the store, C (example: `55`)
+- `cold`: cold water, C (example: `12`)
+- `pipe`: length of the recirculation pipe, m (example: `20`)
+- `d`: outer diameter of the pipe, mm (example: `22`)
+- `s`: thickness of the insulation, mm (example: `20`)
+- `source`: temperature of the outside air, C (example: `7`)
+- `mains`: pressure of the cold water, in metres (example: `30`)
+- `price`: price of electricity for a kWh (example: `0.28`)
+
+Steps:
+
+1. `tank`, with `dhw_storage`: volume of the store
+2. `pipe`, with `pipe_insulation`: heat lost by the recirculation
+3. `vessel`, with `expansion_vessel`: vessel for the store. Fixed: `max_temperature = 70, safety_valve = 600000`
+4. `pump`, with `heat_pump`: efficiency and cost of the heat
+
+Rules for the shape:
+
+- Above 60 C once a week, against legionella.
+- Mixing valve before the taps.
+- Recirculation with a timer.
+
+Not computed: solar heat: solar_collector; safety valve of the store.
+
+### `floor_heating_house`
+
+Heated floor of a room. Heat needed, loops, pump and heat pump.
+
+Inputs:
+
+- `walls`: [area, U] of walls, windows and roof (example: `[[30, 0.25], [6, 1.3], [25, 0.2]]`)
+- `volume`: volume, m3 (example: `68`)
+- `n`: air changes an hour (example: `0.5`)
+- `in_`: room temperature, C (example: `20`)
+- `out`: coldest outside temperature, C (example: `-5`)
+- `area`: free floor area, m2 (example: `22`)
+- `pitch`: distance between the pipes, m (example: `0.15`)
+- `cover`: resistance of the covering, m2K/W (example: `0.05`)
+- `extra`: pressure of manifold and valves, Pa (example: `15000`)
+- `price`: price of electricity for a kWh (example: `0.28`)
+
+Steps:
+
+1. `load`, with `building_heat_load`: heat needed
+2. `floor`, with `floor_heating`: water, loops, pressure
+3. `pump`, with `math_eval`: electric power of the pump, W. Formula: `q*n*(d+x)/0.4`, q = `floor.flow_each_loop`, n = `floor.loops`, d = `floor.pressure_drop`, x = `extra`
+4. `hp`, with `heat_pump`: heat pump on the coldest day
+
+Rules for the shape:
+
+- Insulation under the pipes and a strip along the walls.
+- One loop for each room, never under a joint of the screed.
+- Heat the new screed slowly, after its curing time.
+
+Not computed: summer cooling: the dew point comes first; control of each room.
+
+### `wood_stove_cabin`
+
+Cabin with a wood stove. Heat needed, wood for the winter, flue and air.
+
+Inputs:
+
+- `walls`: [area, U] of walls, roof, windows (example: `[[45, 0.4], [35, 0.3], [4, 1.8]]`)
+- `volume`: volume, m3 (example: `70`)
+- `n`: air changes an hour (example: `0.6`)
+- `in_`: inside temperature, C (example: `19`)
+- `out`: coldest temperature, C (example: `-10`)
+- `hdd`: degree days of the season (example: `2800`)
+- `u`: moisture of the wood (example: `0.18`)
+- `eff`: efficiency of the stove (example: `0.75`)
+- `H`: height of the flue, m (example: `5`)
+- `need`: draught wanted by the stove, Pa (example: `12`)
+- `gas`: temperature of the gas, C (example: `220`)
+
+Steps:
+
+1. `load`, with `building_heat_load`: power and energy
+2. `stove`, with `wood_stove`: wood, air, flue
+3. `D`, with `math_eval`: flue diameter: not below 130 mm. Formula: `max(0.13,d)`, d = `stove.flue_diameter`
+4. `draught`, with `chimney_draft`: draught of the flue. Fixed: `ambient = 10`
+
+Rules for the shape:
+
+- Air from outside straight to the stove.
+- A carbon monoxide alarm.
+- Insulated flue, swept every year, ending above the ridge.
+
+Not computed: distance of the flue from beams and roof: read the plate of the flue; people that sleep inside: shelter_air.
+
+### `greenhouse`
+
+Greenhouse. Heating in winter, air in summer, fan and water.
+
+Inputs:
+
+- `floor`: floor area, m2 (example: `50`)
+- `skin`: area of walls and roof, m2 (example: `110`)
+- `volume`: volume, m3 (example: `130`)
+- `cover`: cover: single_film, double_film, single_glass, double_glass, polycarbonate (example: `"polycarbonate"`)
+- `in_`: night temperature inside, C (example: `8`)
+- `out`: coldest night, C (example: `-5`)
+- `dh`: degree hours of the winter (example: `14000`)
+- `sun`: strongest sun, W/m2 (example: `850`)
+- `dT`: rise allowed in summer, C (example: `5`)
+- `shade`: share taken by the shade cloth (example: `0.4`)
+- `et`: evapotranspiration, mm a day (example: `5`)
+- `p`: pressure for the fan, Pa (example: `40`)
+
+Steps:
+
+1. `winter`, with `greenhouse_heat`: heating
+2. `summer`, with `greenhouse_heat`: air in the sun
+3. `fan`, with `math_eval`: power of the fans, W. Formula: `q*p/0.4`, q = `summer.ventilation`, p = `p`
+4. `vents`, with `math_eval`: openings if there are no fans, m2: a fifth of the floor. Formula: `0.2*a`, a = `floor`
+5. `water`, with `irrigation_design`: water a day. Fixed: `efficiency = 0.9`
+
+Rules for the shape:
+
+- Openings at the ridge and low on the sides.
+- Anchors against the wind: it is light and large.
+- A thermometer with an alarm.
+
+Not computed: wind and snow on the frame: snow_wind_load and wind_pressure; lamps.
+
+### `septic_drainage`
+
+Rain water into the ground. Peak flow, pipe, tank or trench that lets the water soak in.
+
+Inputs:
+
+- `area`: roof and paved area, m2 (example: `220`)
+- `c`: runoff coefficient (example: `0.9`)
+- `a`: rain curve: mm in one hour (example: `45`)
+- `n`: rain curve: exponent (example: `0.35`)
+- `slope`: slope of the pipe (example: `0.01`)
+- `k`: permeability of the ground, m/s (example: `4e-05`)
+- `w`: width of the trench, m (example: `1`)
+- `d`: depth of the trench, m (example: `1.5`)
+- `out`: flow allowed to the ditch, m3/s (example: `0.001`)
+
+Steps:
+
+1. `rain`, with `rain_runoff`: shower of 10 minutes and pipe. Fixed: `duration = 600`
+2. `trench`, with `stormwater_storage`: trench full of gravel
+3. `tank`, with `stormwater_storage`: or a tank with a slow outlet
+
+Rules for the shape:
+
+- Leaves and sand stopped before the trench.
+- Cloth around the gravel.
+- Overflow towards a place where water does no harm.
+
+Not computed: waste water of the house: other rules; permission of the owner of the ditch.
+
+### `road_or_path_setting_out`
+
+Country road: levels, curve, earthwork. Close a levelling, stake a curve and a hump, count the earth to move.
+
+Inputs:
+
+- `readings`: [back, fore] at every station, m (example: `[[1.52, 0.83], [1.61, 1.12], [1.4, 1.878]]`)
+- `start`: height of the first point, m (example: `100`)
+- `end`: known height of the last point, m (example: `100.7`)
+- `way`: length levelled, m (example: `300`)
+- `R`: radius of the curve, m (example: `40`)
+- `angle`: change of direction, degrees (example: `35`)
+- `v`: speed, km/h (example: `30`)
+- `g1`: slope before the hump (example: `0.06`)
+- `g2`: slope after (example: `-0.04`)
+- `L`: length of the vertical curve, m (example: `50`)
+- `sections`: [distance, cut m2, fill m2] (example: `[[0, 6, 0], [20, 4, 1], [40, 0, 5]]`)
+- `truck`: volume of a truck, m3 (example: `10`)
+
+Steps:
+
+1. `levels`, with `levelling`: heights
+2. `curve`, with `curve_setting_out`: stakes of the curve. Fixed: `stake = 5`
+3. `hump`, with `curve_setting_out`: heights along the hump. Fixed: `kind = "vertical", stake = 10`
+4. `earth`, with `earthwork`: cut and fill
+
+Rules for the shape:
+
+- Ditch on the uphill side and a cross slope of 3 %.
+- Compact the fill in layers of 20 to 30 cm.
+- Look for pipes and cables before digging.
+
+Not computed: thickness of the road bed; permits.
+
+### `rc_slab_house`
+
+Concrete slab of a house. Moment, bars, cracks, deflection and punching of a slab.
+
+Inputs:
+
+- `L`: span, m (example: `4.5`)
+- `h`: thickness, m (example: `0.2`)
+- `c`: cover of the bars, m (example: `0.03`)
+- `phi`: diameter of the bars, m (example: `0.012`)
+- `step`: distance between the bars, m (example: `0.15`)
+- `fck`: strength of the concrete, MPa (example: `25`)
+- `fyk`: yield of the bars, MPa (example: `450`)
+- `g`: finishes and partitions, N/m2 (example: `2500`)
+- `q`: live load, N/m2 (example: `2000`)
+- `psi2`: lasting share of the live load (example: `0.3`)
+
+Steps:
+
+1. `dead`, with `math_eval`: dead load, N/m2. Formula: `25000*h+g`, h = `h`, g = `g`
+2. `d`, with `math_eval`: depth of the bars, m. Formula: `h-c-p/2`, h = `h`, c = `c`, p = `phi`
+3. `As`, with `math_eval`: bars in a metre, m2. Formula: `pi*p^2/4/s`, p = `phi`, s = `step`
+4. `Mu`, with `math_eval`: design moment for a metre, one span. Formula: `(1.35*g+1.5*q)*l^2/8`, g = `dead`, q = `q`, l = `L`
+5. `Vu`, with `math_eval`: design shear. Formula: `(1.35*g+1.5*q)*l/2`, g = `dead`, q = `q`, l = `L`
+6. `strength`, with `concrete_section`: strength. Fixed: `b = 1`
+7. `Ms`, with `math_eval`: moment in use. Formula: `(g+p*q)*l^2/8`, g = `dead`, p = `psi2`, q = `q`, l = `L`
+8. `use`, with `concrete_service`: cracks, deflection, anchorage. Fixed: `b = 1`
+
+Rules for the shape:
+
+- Cross bars: at least a fifth of the main ones.
+- Top bars over the supports.
+- Keep the bars at their height with spacers: a centimetre lower on top costs a tenth of the strength.
+
+Not computed: slab on columns: punching_shear; openings, fire, earthquake; props and time before removing them.

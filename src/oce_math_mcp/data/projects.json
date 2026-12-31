@@ -22522,5 +22522,1703 @@
    "transport rules UN 38.3",
    "fire: charge in a safe place"
   ]
+ },
+ {
+  "id": "steel_frame_building",
+  "title": "Small steel building",
+  "profession": "construction",
+  "goal": "Snow, wind, beam and column of a shed with steel frames.",
+  "inputs": [
+   {
+    "name": "span",
+    "ask": "span of the beam, m",
+    "example": 6
+   },
+   {
+    "name": "step",
+    "ask": "distance between the frames, m",
+    "example": 4
+   },
+   {
+    "name": "h",
+    "ask": "height of the columns, m",
+    "example": 3.5
+   },
+   {
+    "name": "length",
+    "ask": "length of the building, m",
+    "example": 16
+   },
+   {
+    "name": "g",
+    "ask": "dead load of the roof, N/m2",
+    "example": 500
+   },
+   {
+    "name": "snow",
+    "ask": "snow on the ground, N/m2",
+    "example": 1500
+   },
+   {
+    "name": "v",
+    "ask": "reference wind speed, m/s",
+    "example": 25
+   },
+   {
+    "name": "terrain",
+    "ask": "terrain, I to V",
+    "example": "III"
+   },
+   {
+    "name": "beam",
+    "ask": "profile of the beam",
+    "example": "IPE 270"
+   },
+   {
+    "name": "column",
+    "ask": "profile of the column",
+    "example": "HEA 160"
+   },
+   {
+    "name": "fy",
+    "ask": "yield strength, MPa",
+    "example": 235
+   },
+   {
+    "name": "held",
+    "ask": "distance between the purlins that hold the beam, m",
+    "example": 1.5
+   },
+   {
+    "name": "deflection",
+    "ask": "allowed span over deflection",
+    "example": 250
+   }
+  ],
+  "steps": [
+   {
+    "name": "snow",
+    "operation": "snow_wind_load",
+    "params": {
+     "mode": "snow",
+     "q_ground": "$in.snow",
+     "roof_deg": 3
+    },
+    "why": "snow on the roof"
+   },
+   {
+    "name": "wind",
+    "operation": "snow_wind_load",
+    "params": {
+     "mode": "wind",
+     "v_ref": "$in.v",
+     "terrain": "$in.terrain",
+     "z": "$in.h"
+    },
+    "why": "peak pressure of the wind"
+   },
+   {
+    "name": "zones",
+    "operation": "wind_pressure",
+    "params": {
+     "q_p": "$wind.peak_pressure",
+     "shape": "walls",
+     "h": "$in.h",
+     "b": "$in.length",
+     "d": "$in.span"
+    },
+    "why": "wind on the walls"
+   },
+   {
+    "name": "q",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "(1.35*g+1.5*s)*a",
+     "variables": {
+      "g": "$in.g",
+      "s": "$snow.load",
+      "a": "$in.step"
+     },
+     "exact_mode": "float"
+    },
+    "why": "design load along the beam, N/m"
+   },
+   {
+    "name": "M",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "q*l^2/8",
+     "variables": {
+      "q": "$q.float",
+      "l": "$in.span"
+     },
+     "exact_mode": "float"
+    },
+    "why": "moment in the middle, hinged ends"
+   },
+   {
+    "name": "V",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "q*l/2",
+     "variables": {
+      "q": "$q.float",
+      "l": "$in.span"
+     },
+     "exact_mode": "float"
+    },
+    "why": "shear at the ends, and load on the column"
+   },
+   {
+    "name": "beam",
+    "operation": "steel_member",
+    "params": {
+     "profile": "$in.beam",
+     "fy": [
+      "$in.fy",
+      "MPa"
+     ],
+     "L": "$in.span",
+     "L_LT": "$in.held",
+     "M_y": "$M.float",
+     "V": "$V.float"
+    },
+    "why": "beam"
+   },
+   {
+    "name": "shape",
+    "operation": "steel_profile",
+    "params": {
+     "profile": "$in.beam"
+    },
+    "why": "its inertia"
+   },
+   {
+    "name": "sag",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "5*(g+s)*a*l^4/(384*210e9*i)",
+     "variables": {
+      "g": "$in.g",
+      "s": "$snow.load",
+      "a": "$in.step",
+      "l": "$in.span",
+      "i": "$shape.Iy"
+     },
+     "exact_mode": "float"
+    },
+    "why": "deflection in use, m"
+   },
+   {
+    "name": "enough",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "l/(f*n)",
+     "variables": {
+      "l": "$in.span",
+      "f": "$sag.float",
+      "n": "$in.deflection"
+     },
+     "exact_mode": "float"
+    },
+    "why": "at least 1: stiff enough"
+   },
+   {
+    "name": "Mw",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "1.5*w*a*h^2/8",
+     "variables": {
+      "w": "$zones.pressure_max",
+      "a": "$in.step",
+      "h": "$in.h"
+     },
+     "exact_mode": "float"
+    },
+    "why": "moment of the wind in the column, hinged ends"
+   },
+   {
+    "name": "column",
+    "operation": "steel_member",
+    "params": {
+     "profile": "$in.column",
+     "fy": [
+      "$in.fy",
+      "MPa"
+     ],
+     "L": "$in.h",
+     "N": "$V.float",
+     "M_y": "$Mw.float"
+    },
+    "why": "column"
+   }
+  ],
+  "design_rules": [
+   "Bracing in the roof and in two walls: without it the frame lies down.",
+   "Purlins hold only the flange they touch: with wind from below the other flange is free.",
+   "Protect the steel from rust and, where the law asks, from fire."
+  ],
+  "not_covered": [
+   "joints: bolt_joint and weld_group",
+   "foundations: footing_pressure and facade_anchors",
+   "bracing forces, uplift, second-order effects"
+  ]
+ },
+ {
+  "id": "seismic_house",
+  "title": "Earthquake on a masonry house",
+  "profession": "construction",
+  "goal": "Forces on the floors, shear and compression of the walls, pressure on the ground.",
+  "inputs": [
+   {
+    "name": "ag",
+    "ask": "ground acceleration in g, from the map",
+    "example": 0.12
+   },
+   {
+    "name": "soil",
+    "ask": "ground type A to E",
+    "example": "C"
+   },
+   {
+    "name": "q",
+    "ask": "behaviour factor",
+    "example": 1.5
+   },
+   {
+    "name": "m1",
+    "ask": "mass of the first floor, kg",
+    "example": 90000
+   },
+   {
+    "name": "m2",
+    "ask": "mass of the roof, kg",
+    "example": 60000
+   },
+   {
+    "name": "h1",
+    "ask": "height of the first floor, m",
+    "example": 3
+   },
+   {
+    "name": "h2",
+    "ask": "height of the roof, m",
+    "example": 6
+   },
+   {
+    "name": "A",
+    "ask": "area of the walls along the earthquake, m2",
+    "example": 7.5
+   },
+   {
+    "name": "t",
+    "ask": "thickness of the walls, m",
+    "example": 0.3
+   },
+   {
+    "name": "fb",
+    "ask": "strength of the bricks, MPa",
+    "example": 12
+   },
+   {
+    "name": "fm",
+    "ask": "strength of the mortar, MPa",
+    "example": 10
+   },
+   {
+    "name": "N",
+    "ask": "load on a metre of wall, design, N",
+    "example": 110000
+   },
+   {
+    "name": "fv",
+    "ask": "shear strength without load, MPa",
+    "example": 0.2
+   },
+   {
+    "name": "B",
+    "ask": "width of the foundation, m",
+    "example": 0.7
+   },
+   {
+    "name": "qa",
+    "ask": "pressure allowed on the ground, Pa",
+    "example": 150000
+   }
+  ],
+  "steps": [
+   {
+    "name": "quake",
+    "operation": "seismic_load",
+    "params": {
+     "a_g": "$in.ag",
+     "soil": "$in.soil",
+     "q": "$in.q",
+     "masses": [
+      "$in.m1",
+      "$in.m2"
+     ],
+     "heights": [
+      "$in.h1",
+      "$in.h2"
+     ],
+     "structure": "walls"
+    },
+    "why": "force of the earthquake"
+   },
+   {
+    "name": "part",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "v*t/a",
+     "variables": {
+      "v": "$quake.base_shear",
+      "t": "$in.t",
+      "a": "$in.A"
+     },
+     "exact_mode": "float"
+    },
+    "why": "shear on a metre of wall, spread on the area"
+   },
+   {
+    "name": "wall",
+    "operation": "masonry_wall",
+    "params": {
+     "f_b": [
+      "$in.fb",
+      "MPa"
+     ],
+     "f_m": [
+      "$in.fm",
+      "MPa"
+     ],
+     "t": "$in.t",
+     "h": "$in.h1",
+     "N": "$in.N",
+     "V": "$part.float",
+     "f_vk0": [
+      "$in.fv",
+      "MPa"
+     ]
+    },
+    "why": "wall: compression and shear"
+   },
+   {
+    "name": "service",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "n/1.4",
+     "variables": {
+      "n": "$in.N"
+     },
+     "exact_mode": "float"
+    },
+    "why": "load without partial factors, about"
+   },
+   {
+    "name": "ground",
+    "operation": "footing_pressure",
+    "params": {
+     "B": "$in.B",
+     "L": 1,
+     "N": "$service.float",
+     "q_allow": "$in.qa"
+    },
+    "why": "pressure under the foundation"
+   }
+  ],
+  "design_rules": [
+   "Walls in both directions, tied at every floor by a ring beam.",
+   "Openings one above the other, away from the corners.",
+   "A light roof halves the force up there."
+  ],
+  "not_covered": [
+   "twisting of a house with walls on one side only",
+   "walls bent out of their plane",
+   "existing houses: a qualified engineer on the place"
+  ]
+ },
+ {
+  "id": "well_and_irrigation",
+  "title": "Well and drip irrigation",
+  "profession": "agriculture",
+  "goal": "Water needed by a field, level in the well, line of drippers, pump and pressure tank.",
+  "inputs": [
+   {
+    "name": "tmin",
+    "ask": "lowest temperature of the hottest month, C",
+    "example": 17
+   },
+   {
+    "name": "tmax",
+    "ask": "highest temperature, C",
+    "example": 31
+   },
+   {
+    "name": "lat",
+    "ask": "latitude, degrees",
+    "example": 45
+   },
+   {
+    "name": "day",
+    "ask": "day of the year",
+    "example": 196
+   },
+   {
+    "name": "kc",
+    "ask": "crop coefficient",
+    "example": 1.05
+   },
+   {
+    "name": "area",
+    "ask": "area, m2",
+    "example": 1500
+   },
+   {
+    "name": "hours",
+    "ask": "hours of irrigation a day",
+    "example": 4
+   },
+   {
+    "name": "T",
+    "ask": "transmissivity of the aquifer, m2/s",
+    "example": 0.0008
+   },
+   {
+    "name": "S",
+    "ask": "storage coefficient",
+    "example": 0.0002
+   },
+   {
+    "name": "rw",
+    "ask": "radius of the well, m",
+    "example": 0.1
+   },
+   {
+    "name": "static",
+    "ask": "level of the water at rest, m below ground",
+    "example": 10
+   },
+   {
+    "name": "room",
+    "ask": "water above the pump, m",
+    "example": 12
+   },
+   {
+    "name": "drip",
+    "ask": "flow of a dripper, L/h",
+    "example": 2
+   },
+   {
+    "name": "gap",
+    "ask": "distance between the drippers, m",
+    "example": 0.3
+   },
+   {
+    "name": "line",
+    "ask": "length of a line, m",
+    "example": 50
+   },
+   {
+    "name": "d",
+    "ask": "inner diameter of the line, m",
+    "example": 0.0136
+   },
+   {
+    "name": "pipe",
+    "ask": "length of the main pipe, m",
+    "example": 80
+   },
+   {
+    "name": "dp",
+    "ask": "inner diameter of the main pipe, m",
+    "example": 0.032
+   },
+   {
+    "name": "p",
+    "ask": "pressure at the lines, Pa",
+    "example": 150000
+   },
+   {
+    "name": "eta",
+    "ask": "efficiency of the pump and motor",
+    "example": 0.45
+   }
+  ],
+  "steps": [
+   {
+    "name": "need",
+    "operation": "irrigation_design",
+    "params": {
+     "T_min": [
+      "$in.tmin",
+      "C"
+     ],
+     "T_max": [
+      "$in.tmax",
+      "C"
+     ],
+     "latitude_deg": "$in.lat",
+     "day": "$in.day",
+     "Kc": "$in.kc",
+     "area": "$in.area",
+     "hours": "$in.hours"
+    },
+    "why": "water of a hot day without rain"
+   },
+   {
+    "name": "line",
+    "operation": "irrigation_design",
+    "params": {
+     "emitter_flow": [
+      "$in.drip",
+      "L/h"
+     ],
+     "spacing": "$in.gap",
+     "line_length": "$in.line",
+     "line_d": "$in.d"
+    },
+    "why": "one line of drippers"
+   },
+   {
+    "name": "lines",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "ceil(q/l)",
+     "variables": {
+      "q": "$need.flow",
+      "l": "$line.line_flow"
+     },
+     "exact_mode": "float"
+    },
+    "why": "lines open together"
+   },
+   {
+    "name": "well",
+    "operation": "well_drawdown",
+    "params": {
+     "Q": "$need.flow",
+     "T": "$in.T",
+     "S": "$in.S",
+     "r_well": "$in.rw",
+     "time": [
+      "$in.hours",
+      "h"
+     ],
+     "static_level": "$in.static",
+     "available": "$in.room"
+    },
+    "why": "level while it pumps"
+   },
+   {
+    "name": "pipe",
+    "operation": "fluid_pipe",
+    "params": {
+     "D": "$in.dp",
+     "L": "$in.pipe",
+     "Q": "$need.flow",
+     "rho": 998,
+     "mu": 0.001,
+     "eps": 7e-06
+    },
+    "why": "loss in the main pipe"
+   },
+   {
+    "name": "head",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "z+(p+d)/9790",
+     "variables": {
+      "z": "$well.dynamic_level",
+      "p": "$in.p",
+      "d": "$pipe.dp_total"
+     },
+     "exact_mode": "float"
+    },
+    "why": "head of the pump, m"
+   },
+   {
+    "name": "power",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "9790*q*h/n",
+     "variables": {
+      "q": "$need.flow",
+      "h": "$head.float",
+      "n": "$in.eta"
+     },
+     "exact_mode": "float"
+    },
+    "why": "electric power, W"
+   },
+   {
+    "name": "tank",
+    "operation": "pressure_tank",
+    "params": {
+     "flow": "$need.flow",
+     "p_on": [
+      2,
+      "bar"
+     ],
+     "p_off": [
+      3.5,
+      "bar"
+     ]
+    },
+    "why": "tank against too many starts"
+   }
+  ],
+  "design_rules": [
+   "Filter before the drippers, and a valve to flush the ends.",
+   "Water early in the morning.",
+   "A protection against dry running on the pump."
+  ],
+  "not_covered": [
+   "permit for the well",
+   "quality of the water",
+   "rain already in the soil: give it in irrigation_design"
+  ]
+ },
+ {
+  "id": "hot_water_house",
+  "title": "Hot water of a house",
+  "profession": "plumbing",
+  "goal": "Store, expansion vessel, insulation of the pipe and cost with a heat pump.",
+  "inputs": [
+   {
+    "name": "people",
+    "ask": "people",
+    "example": 4
+   },
+   {
+    "name": "litres",
+    "ask": "litres a day each at 40 C",
+    "example": 50
+   },
+   {
+    "name": "P",
+    "ask": "heating power, W",
+    "example": 2000
+   },
+   {
+    "name": "store",
+    "ask": "temperature of the store, C",
+    "example": 55
+   },
+   {
+    "name": "cold",
+    "ask": "cold water, C",
+    "example": 12
+   },
+   {
+    "name": "pipe",
+    "ask": "length of the recirculation pipe, m",
+    "example": 20
+   },
+   {
+    "name": "d",
+    "ask": "outer diameter of the pipe, mm",
+    "example": 22
+   },
+   {
+    "name": "s",
+    "ask": "thickness of the insulation, mm",
+    "example": 20
+   },
+   {
+    "name": "source",
+    "ask": "temperature of the outside air, C",
+    "example": 7
+   },
+   {
+    "name": "mains",
+    "ask": "pressure of the cold water, in metres",
+    "example": 30
+   },
+   {
+    "name": "price",
+    "ask": "price of electricity for a kWh",
+    "example": 0.28
+   }
+  ],
+  "steps": [
+   {
+    "name": "tank",
+    "operation": "dhw_storage",
+    "params": {
+     "people": "$in.people",
+     "litres_each": "$in.litres",
+     "power": "$in.P",
+     "T_store": [
+      "$in.store",
+      "C"
+     ],
+     "T_cold": [
+      "$in.cold",
+      "C"
+     ]
+    },
+    "why": "volume of the store"
+   },
+   {
+    "name": "pipe",
+    "operation": "pipe_insulation",
+    "params": {
+     "d": [
+      "$in.d",
+      "mm"
+     ],
+     "T_fluid": [
+      "$in.store",
+      "C"
+     ],
+     "thickness": [
+      "$in.s",
+      "mm"
+     ],
+     "length": "$in.pipe"
+    },
+    "why": "heat lost by the recirculation"
+   },
+   {
+    "name": "vessel",
+    "operation": "expansion_vessel",
+    "params": {
+     "water_volume": "$tank.volume_needed",
+     "max_temperature": 70,
+     "static_height": "$in.mains",
+     "safety_valve": 600000
+    },
+    "why": "vessel for the store"
+   },
+   {
+    "name": "pump",
+    "operation": "heat_pump",
+    "params": {
+     "source": "$in.source",
+     "sink": "$in.store",
+     "heat": "$in.P",
+     "electricity_price": "$in.price"
+    },
+    "why": "efficiency and cost of the heat"
+   }
+  ],
+  "design_rules": [
+   "Above 60 C once a week, against legionella.",
+   "Mixing valve before the taps.",
+   "Recirculation with a timer."
+  ],
+  "not_covered": [
+   "solar heat: solar_collector",
+   "safety valve of the store"
+  ]
+ },
+ {
+  "id": "floor_heating_house",
+  "title": "Heated floor of a room",
+  "profession": "plumbing",
+  "goal": "Heat needed, loops, pump and heat pump.",
+  "inputs": [
+   {
+    "name": "walls",
+    "ask": "[area, U] of walls, windows and roof",
+    "example": [
+     [
+      30,
+      0.25
+     ],
+     [
+      6,
+      1.3
+     ],
+     [
+      25,
+      0.2
+     ]
+    ]
+   },
+   {
+    "name": "volume",
+    "ask": "volume, m3",
+    "example": 68
+   },
+   {
+    "name": "n",
+    "ask": "air changes an hour",
+    "example": 0.5
+   },
+   {
+    "name": "in_",
+    "ask": "room temperature, C",
+    "example": 20
+   },
+   {
+    "name": "out",
+    "ask": "coldest outside temperature, C",
+    "example": -5
+   },
+   {
+    "name": "area",
+    "ask": "free floor area, m2",
+    "example": 22
+   },
+   {
+    "name": "pitch",
+    "ask": "distance between the pipes, m",
+    "example": 0.15
+   },
+   {
+    "name": "cover",
+    "ask": "resistance of the covering, m2K/W",
+    "example": 0.05
+   },
+   {
+    "name": "extra",
+    "ask": "pressure of manifold and valves, Pa",
+    "example": 15000
+   },
+   {
+    "name": "price",
+    "ask": "price of electricity for a kWh",
+    "example": 0.28
+   }
+  ],
+  "steps": [
+   {
+    "name": "load",
+    "operation": "building_heat_load",
+    "params": {
+     "elements": "$in.walls",
+     "volume": "$in.volume",
+     "air_changes": "$in.n",
+     "inside": "$in.in_",
+     "outside": "$in.out"
+    },
+    "why": "heat needed"
+   },
+   {
+    "name": "floor",
+    "operation": "floor_heating",
+    "params": {
+     "area": "$in.area",
+     "heat": "$load.design_load",
+     "pitch": "$in.pitch",
+     "R_cover": "$in.cover",
+     "inside": [
+      "$in.in_",
+      "C"
+     ]
+    },
+    "why": "water, loops, pressure"
+   },
+   {
+    "name": "pump",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "q*n*(d+x)/0.4",
+     "variables": {
+      "q": "$floor.flow_each_loop",
+      "n": "$floor.loops",
+      "d": "$floor.pressure_drop",
+      "x": "$in.extra"
+     },
+     "exact_mode": "float"
+    },
+    "why": "electric power of the pump, W"
+   },
+   {
+    "name": "hp",
+    "operation": "heat_pump",
+    "params": {
+     "source": "$in.out",
+     "sink": "$floor.supply_temperature",
+     "heat": "$load.design_load",
+     "electricity_price": "$in.price"
+    },
+    "why": "heat pump on the coldest day"
+   }
+  ],
+  "design_rules": [
+   "Insulation under the pipes and a strip along the walls.",
+   "One loop for each room, never under a joint of the screed.",
+   "Heat the new screed slowly, after its curing time."
+  ],
+  "not_covered": [
+   "summer cooling: the dew point comes first",
+   "control of each room"
+  ]
+ },
+ {
+  "id": "wood_stove_cabin",
+  "title": "Cabin with a wood stove",
+  "profession": "construction",
+  "goal": "Heat needed, wood for the winter, flue and air.",
+  "inputs": [
+   {
+    "name": "walls",
+    "ask": "[area, U] of walls, roof, windows",
+    "example": [
+     [
+      45,
+      0.4
+     ],
+     [
+      35,
+      0.3
+     ],
+     [
+      4,
+      1.8
+     ]
+    ]
+   },
+   {
+    "name": "volume",
+    "ask": "volume, m3",
+    "example": 70
+   },
+   {
+    "name": "n",
+    "ask": "air changes an hour",
+    "example": 0.6
+   },
+   {
+    "name": "in_",
+    "ask": "inside temperature, C",
+    "example": 19
+   },
+   {
+    "name": "out",
+    "ask": "coldest temperature, C",
+    "example": -10
+   },
+   {
+    "name": "hdd",
+    "ask": "degree days of the season",
+    "example": 2800
+   },
+   {
+    "name": "u",
+    "ask": "moisture of the wood",
+    "example": 0.18
+   },
+   {
+    "name": "eff",
+    "ask": "efficiency of the stove",
+    "example": 0.75
+   },
+   {
+    "name": "H",
+    "ask": "height of the flue, m",
+    "example": 5
+   },
+   {
+    "name": "need",
+    "ask": "draught wanted by the stove, Pa",
+    "example": 12
+   },
+   {
+    "name": "gas",
+    "ask": "temperature of the gas, C",
+    "example": 220
+   }
+  ],
+  "steps": [
+   {
+    "name": "load",
+    "operation": "building_heat_load",
+    "params": {
+     "elements": "$in.walls",
+     "volume": "$in.volume",
+     "air_changes": "$in.n",
+     "inside": "$in.in_",
+     "outside": "$in.out",
+     "degree_days": "$in.hdd"
+    },
+    "why": "power and energy"
+   },
+   {
+    "name": "stove",
+    "operation": "wood_stove",
+    "params": {
+     "power": "$load.design_load",
+     "moisture": "$in.u",
+     "efficiency": "$in.eff",
+     "heat_need": [
+      "$load.annual_energy_kwh",
+      "kWh"
+     ],
+     "gas_temperature": [
+      "$in.gas",
+      "C"
+     ]
+    },
+    "why": "wood, air, flue"
+   },
+   {
+    "name": "D",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "max(0.13,d)",
+     "variables": {
+      "d": "$stove.flue_diameter"
+     },
+     "exact_mode": "float"
+    },
+    "why": "flue diameter: not below 130 mm"
+   },
+   {
+    "name": "draught",
+    "operation": "chimney_draft",
+    "params": {
+     "height": "$in.H",
+     "gas_temperature": [
+      "$in.gas",
+      "C"
+     ],
+     "ambient": 10,
+     "diameter": "$D.float",
+     "mass_flow": "$stove.flue_gas_flow",
+     "needed": "$in.need"
+    },
+    "why": "draught of the flue"
+   }
+  ],
+  "design_rules": [
+   "Air from outside straight to the stove.",
+   "A carbon monoxide alarm.",
+   "Insulated flue, swept every year, ending above the ridge."
+  ],
+  "not_covered": [
+   "distance of the flue from beams and roof: read the plate of the flue",
+   "people that sleep inside: shelter_air"
+  ]
+ },
+ {
+  "id": "greenhouse",
+  "title": "Greenhouse",
+  "profession": "agriculture",
+  "goal": "Heating in winter, air in summer, fan and water.",
+  "inputs": [
+   {
+    "name": "floor",
+    "ask": "floor area, m2",
+    "example": 50
+   },
+   {
+    "name": "skin",
+    "ask": "area of walls and roof, m2",
+    "example": 110
+   },
+   {
+    "name": "volume",
+    "ask": "volume, m3",
+    "example": 130
+   },
+   {
+    "name": "cover",
+    "ask": "cover: single_film, double_film, single_glass, double_glass, polycarbonate",
+    "example": "polycarbonate"
+   },
+   {
+    "name": "in_",
+    "ask": "night temperature inside, C",
+    "example": 8
+   },
+   {
+    "name": "out",
+    "ask": "coldest night, C",
+    "example": -5
+   },
+   {
+    "name": "dh",
+    "ask": "degree hours of the winter",
+    "example": 14000
+   },
+   {
+    "name": "sun",
+    "ask": "strongest sun, W/m2",
+    "example": 850
+   },
+   {
+    "name": "dT",
+    "ask": "rise allowed in summer, C",
+    "example": 5
+   },
+   {
+    "name": "shade",
+    "ask": "share taken by the shade cloth",
+    "example": 0.4
+   },
+   {
+    "name": "et",
+    "ask": "evapotranspiration, mm a day",
+    "example": 5
+   },
+   {
+    "name": "p",
+    "ask": "pressure for the fan, Pa",
+    "example": 40
+   }
+  ],
+  "steps": [
+   {
+    "name": "winter",
+    "operation": "greenhouse_heat",
+    "params": {
+     "floor": "$in.floor",
+     "cover_area": "$in.skin",
+     "volume": "$in.volume",
+     "cover": "$in.cover",
+     "inside": [
+      "$in.in_",
+      "C"
+     ],
+     "outside": [
+      "$in.out",
+      "C"
+     ],
+     "degree_hours": "$in.dh"
+    },
+    "why": "heating"
+   },
+   {
+    "name": "summer",
+    "operation": "greenhouse_heat",
+    "params": {
+     "floor": "$in.floor",
+     "cover_area": "$in.skin",
+     "volume": "$in.volume",
+     "cover": "$in.cover",
+     "solar": "$in.sun",
+     "dT_max": "$in.dT",
+     "shade": "$in.shade"
+    },
+    "why": "air in the sun"
+   },
+   {
+    "name": "fan",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "q*p/0.4",
+     "variables": {
+      "q": "$summer.ventilation",
+      "p": "$in.p"
+     },
+     "exact_mode": "float"
+    },
+    "why": "power of the fans, W"
+   },
+   {
+    "name": "vents",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "0.2*a",
+     "variables": {
+      "a": "$in.floor"
+     },
+     "exact_mode": "float"
+    },
+    "why": "openings if there are no fans, m2: a fifth of the floor"
+   },
+   {
+    "name": "water",
+    "operation": "irrigation_design",
+    "params": {
+     "ET0": "$in.et",
+     "area": "$in.floor",
+     "efficiency": 0.9
+    },
+    "why": "water a day"
+   }
+  ],
+  "design_rules": [
+   "Openings at the ridge and low on the sides.",
+   "Anchors against the wind: it is light and large.",
+   "A thermometer with an alarm."
+  ],
+  "not_covered": [
+   "wind and snow on the frame: snow_wind_load and wind_pressure",
+   "lamps"
+  ]
+ },
+ {
+  "id": "septic_drainage",
+  "title": "Rain water into the ground",
+  "profession": "construction",
+  "goal": "Peak flow, pipe, tank or trench that lets the water soak in.",
+  "inputs": [
+   {
+    "name": "area",
+    "ask": "roof and paved area, m2",
+    "example": 220
+   },
+   {
+    "name": "c",
+    "ask": "runoff coefficient",
+    "example": 0.9
+   },
+   {
+    "name": "a",
+    "ask": "rain curve: mm in one hour",
+    "example": 45
+   },
+   {
+    "name": "n",
+    "ask": "rain curve: exponent",
+    "example": 0.35
+   },
+   {
+    "name": "slope",
+    "ask": "slope of the pipe",
+    "example": 0.01
+   },
+   {
+    "name": "k",
+    "ask": "permeability of the ground, m/s",
+    "example": 4e-05
+   },
+   {
+    "name": "w",
+    "ask": "width of the trench, m",
+    "example": 1
+   },
+   {
+    "name": "d",
+    "ask": "depth of the trench, m",
+    "example": 1.5
+   },
+   {
+    "name": "out",
+    "ask": "flow allowed to the ditch, m3/s",
+    "example": 0.001
+   }
+  ],
+  "steps": [
+   {
+    "name": "rain",
+    "operation": "rain_runoff",
+    "params": {
+     "surfaces": [
+      [
+       "$in.area",
+       "$in.c"
+      ]
+     ],
+     "idf_a": "$in.a",
+     "idf_n": "$in.n",
+     "duration": 600,
+     "pipe_slope": "$in.slope"
+    },
+    "why": "shower of 10 minutes and pipe"
+   },
+   {
+    "name": "trench",
+    "operation": "stormwater_storage",
+    "params": {
+     "area": "$in.area",
+     "runoff": "$in.c",
+     "idf_a": "$in.a",
+     "idf_n": "$in.n",
+     "permeability": "$in.k",
+     "width": "$in.w",
+     "depth": "$in.d"
+    },
+    "why": "trench full of gravel"
+   },
+   {
+    "name": "tank",
+    "operation": "stormwater_storage",
+    "params": {
+     "area": "$in.area",
+     "runoff": "$in.c",
+     "idf_a": "$in.a",
+     "idf_n": "$in.n",
+     "outflow": "$in.out"
+    },
+    "why": "or a tank with a slow outlet"
+   }
+  ],
+  "design_rules": [
+   "Leaves and sand stopped before the trench.",
+   "Cloth around the gravel.",
+   "Overflow towards a place where water does no harm."
+  ],
+  "not_covered": [
+   "waste water of the house: other rules",
+   "permission of the owner of the ditch"
+  ]
+ },
+ {
+  "id": "road_or_path_setting_out",
+  "title": "Country road: levels, curve, earthwork",
+  "profession": "surveying",
+  "goal": "Close a levelling, stake a curve and a hump, count the earth to move.",
+  "inputs": [
+   {
+    "name": "readings",
+    "ask": "[back, fore] at every station, m",
+    "example": [
+     [
+      1.52,
+      0.83
+     ],
+     [
+      1.61,
+      1.12
+     ],
+     [
+      1.4,
+      1.878
+     ]
+    ]
+   },
+   {
+    "name": "start",
+    "ask": "height of the first point, m",
+    "example": 100
+   },
+   {
+    "name": "end",
+    "ask": "known height of the last point, m",
+    "example": 100.7
+   },
+   {
+    "name": "way",
+    "ask": "length levelled, m",
+    "example": 300
+   },
+   {
+    "name": "R",
+    "ask": "radius of the curve, m",
+    "example": 40
+   },
+   {
+    "name": "angle",
+    "ask": "change of direction, degrees",
+    "example": 35
+   },
+   {
+    "name": "v",
+    "ask": "speed, km/h",
+    "example": 30
+   },
+   {
+    "name": "g1",
+    "ask": "slope before the hump",
+    "example": 0.06
+   },
+   {
+    "name": "g2",
+    "ask": "slope after",
+    "example": -0.04
+   },
+   {
+    "name": "L",
+    "ask": "length of the vertical curve, m",
+    "example": 50
+   },
+   {
+    "name": "sections",
+    "ask": "[distance, cut m2, fill m2]",
+    "example": [
+     [
+      0,
+      6,
+      0
+     ],
+     [
+      20,
+      4,
+      1
+     ],
+     [
+      40,
+      0,
+      5
+     ]
+    ]
+   },
+   {
+    "name": "truck",
+    "ask": "volume of a truck, m3",
+    "example": 10
+   }
+  ],
+  "steps": [
+   {
+    "name": "levels",
+    "operation": "levelling",
+    "params": {
+     "readings": "$in.readings",
+     "start": "$in.start",
+     "end": "$in.end",
+     "length": "$in.way"
+    },
+    "why": "heights"
+   },
+   {
+    "name": "curve",
+    "operation": "curve_setting_out",
+    "params": {
+     "R": "$in.R",
+     "angle_deg": "$in.angle",
+     "speed": [
+      "$in.v",
+      "km/h"
+     ],
+     "stake": 5
+    },
+    "why": "stakes of the curve"
+   },
+   {
+    "name": "hump",
+    "operation": "curve_setting_out",
+    "params": {
+     "kind": "vertical",
+     "g1": "$in.g1",
+     "g2": "$in.g2",
+     "L": "$in.L",
+     "stake": 10
+    },
+    "why": "heights along the hump"
+   },
+   {
+    "name": "earth",
+    "operation": "earthwork",
+    "params": {
+     "sections": "$in.sections",
+     "truck_volume": "$in.truck"
+    },
+    "why": "cut and fill"
+   }
+  ],
+  "design_rules": [
+   "Ditch on the uphill side and a cross slope of 3 %.",
+   "Compact the fill in layers of 20 to 30 cm.",
+   "Look for pipes and cables before digging."
+  ],
+  "not_covered": [
+   "thickness of the road bed",
+   "permits"
+  ]
+ },
+ {
+  "id": "rc_slab_house",
+  "title": "Concrete slab of a house",
+  "profession": "construction",
+  "goal": "Moment, bars, cracks, deflection and punching of a slab.",
+  "inputs": [
+   {
+    "name": "L",
+    "ask": "span, m",
+    "example": 4.5
+   },
+   {
+    "name": "h",
+    "ask": "thickness, m",
+    "example": 0.2
+   },
+   {
+    "name": "c",
+    "ask": "cover of the bars, m",
+    "example": 0.03
+   },
+   {
+    "name": "phi",
+    "ask": "diameter of the bars, m",
+    "example": 0.012
+   },
+   {
+    "name": "step",
+    "ask": "distance between the bars, m",
+    "example": 0.15
+   },
+   {
+    "name": "fck",
+    "ask": "strength of the concrete, MPa",
+    "example": 25
+   },
+   {
+    "name": "fyk",
+    "ask": "yield of the bars, MPa",
+    "example": 450
+   },
+   {
+    "name": "g",
+    "ask": "finishes and partitions, N/m2",
+    "example": 2500
+   },
+   {
+    "name": "q",
+    "ask": "live load, N/m2",
+    "example": 2000
+   },
+   {
+    "name": "psi2",
+    "ask": "lasting share of the live load",
+    "example": 0.3
+   }
+  ],
+  "steps": [
+   {
+    "name": "dead",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "25000*h+g",
+     "variables": {
+      "h": "$in.h",
+      "g": "$in.g"
+     },
+     "exact_mode": "float"
+    },
+    "why": "dead load, N/m2"
+   },
+   {
+    "name": "d",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "h-c-p/2",
+     "variables": {
+      "h": "$in.h",
+      "c": "$in.c",
+      "p": "$in.phi"
+     },
+     "exact_mode": "float"
+    },
+    "why": "depth of the bars, m"
+   },
+   {
+    "name": "As",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "pi*p^2/4/s",
+     "variables": {
+      "p": "$in.phi",
+      "s": "$in.step"
+     },
+     "exact_mode": "float"
+    },
+    "why": "bars in a metre, m2"
+   },
+   {
+    "name": "Mu",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "(1.35*g+1.5*q)*l^2/8",
+     "variables": {
+      "g": "$dead.float",
+      "q": "$in.q",
+      "l": "$in.L"
+     },
+     "exact_mode": "float"
+    },
+    "why": "design moment for a metre, one span"
+   },
+   {
+    "name": "Vu",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "(1.35*g+1.5*q)*l/2",
+     "variables": {
+      "g": "$dead.float",
+      "q": "$in.q",
+      "l": "$in.L"
+     },
+     "exact_mode": "float"
+    },
+    "why": "design shear"
+   },
+   {
+    "name": "strength",
+    "operation": "concrete_section",
+    "params": {
+     "b": 1,
+     "h": "$in.h",
+     "d": "$d.float",
+     "A_s": "$As.float",
+     "f_ck": [
+      "$in.fck",
+      "MPa"
+     ],
+     "f_yk": [
+      "$in.fyk",
+      "MPa"
+     ],
+     "M": "$Mu.float",
+     "V": "$Vu.float"
+    },
+    "why": "strength"
+   },
+   {
+    "name": "Ms",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "(g+p*q)*l^2/8",
+     "variables": {
+      "g": "$dead.float",
+      "p": "$in.psi2",
+      "q": "$in.q",
+      "l": "$in.L"
+     },
+     "exact_mode": "float"
+    },
+    "why": "moment in use"
+   },
+   {
+    "name": "use",
+    "operation": "concrete_service",
+    "params": {
+     "b": 1,
+     "h": "$in.h",
+     "d": "$d.float",
+     "A_s": "$As.float",
+     "M": "$Ms.float",
+     "f_ck": [
+      "$in.fck",
+      "MPa"
+     ],
+     "bar_d": "$in.phi",
+     "cover": "$in.c",
+     "L": "$in.L",
+     "f_yk": [
+      "$in.fyk",
+      "MPa"
+     ]
+    },
+    "why": "cracks, deflection, anchorage"
+   }
+  ],
+  "design_rules": [
+   "Cross bars: at least a fifth of the main ones.",
+   "Top bars over the supports.",
+   "Keep the bars at their height with spacers: a centimetre lower on top costs a tenth of the strength."
+  ],
+  "not_covered": [
+   "slab on columns: punching_shear",
+   "openings, fire, earthquake",
+   "props and time before removing them"
+  ]
  }
 ]

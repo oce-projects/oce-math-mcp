@@ -2,6 +2,17 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.50.0 - 2026-12-31
+
+- **Building, house and land (D187), 20 new operations**: `steel_member` (lateral buckling, bending with compression),
+  `wind_pressure` (every zone of walls and roofs, scaffolds, signs), `seismic_load`, `concrete_service` (cracks, deflection,
+  anchorage), `punching_shear`, `timber_connection`, `timber_checks`, `masonry_wall`, `pile_capacity`, `roof_geometry`,
+  `floor_heating`, `greenhouse_heat`, `dhw_storage`, `wood_stove`, `duct_network`, `well_drawdown`, `irrigation_design`,
+  `stormwater_storage`, `levelling`, `curve_setting_out`.
+- `building_heat_load`: slab on the ground and heat recovery. `snow_wind_load`: valleys and drifts.
+- Ten guided projects: `steel_frame_building`, `seismic_house`, `well_and_irrigation`, `hot_water_house`, `floor_heating_house`,
+  `wood_stove_cabin`, `greenhouse`, `septic_drainage`, `road_or_path_setting_out`, `rc_slab_house`.
+
 ## 0.49.0 - 2026-12-31
 
 - **Electrical work and electronics (D186), 18 new operations**: `cable_ampacity` (the current that a copper cable carries, by laying

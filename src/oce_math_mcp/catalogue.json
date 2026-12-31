@@ -4398,8 +4398,119 @@
   "subject": "acoustics_building",
   "title": "acoustics and building physics: reverberation, sound insulation, noise, room modes, U-value, Glaser",
   "what": "heat load of a building in winter, power of the boiler, heat losses of a house",
-  "about": "elements [[area, U], ...], bridges [[length, psi], ...], air_changes, volume, inside, outside, degree_days",
-  "keys": "air_changes, bridges, degree_days, elements, inside, outside, volume"
+  "about": "elements [[area, U]], bridges [[length, psi]], air_changes, volume, inside, outside, degree_days; ground {area, perimeter, R}, recovery",
+  "keys": "air_changes, bridges, degree_days, elements, ground, inside, outside, recovery, volume",
+  "example": {
+   "elements": [
+    [
+     120,
+     0.25
+    ],
+    [
+     20,
+     1.3
+    ]
+   ],
+   "volume": 300,
+   "inside": 20,
+   "outside": -5,
+   "ground": {
+    "area": 80,
+    "perimeter": 36,
+    "R": 2.5
+   },
+   "recovery": 0.8
+  }
+ },
+ "roof_geometry": {
+  "tool": "eng_calc",
+  "subject": "acoustics_building",
+  "title": "acoustics and building physics: reverberation, sound insulation, noise, room modes, U-value, Glaser",
+  "what": "roof area, rafters, ridge, number of tiles, battens, gutter and downpipe size",
+  "about": "kind gable, hip or shed, length, width, pitch_deg, overhang, per_m2, gauge, rain, downpipes",
+  "keys": "downpipes, gauge, gutter_d, kind (gable|hip|shed), length, overhang, per_m2, pitch_deg, rain, waste, width",
+  "example": {
+   "length": 12,
+   "width": 8,
+   "pitch_deg": 22,
+   "overhang": 0.6,
+   "per_m2": 14,
+   "gauge": 0.34,
+   "rain": 150,
+   "downpipes": 2
+  }
+ },
+ "floor_heating": {
+  "tool": "eng_calc",
+  "subject": "acoustics_building",
+  "title": "acoustics and building physics: reverberation, sound insulation, noise, room modes, U-value, Glaser",
+  "what": "radiant floor heating: pipe spacing, loops, supply temperature",
+  "about": "area, heat, pitch, d, cover, R_cover, dT: water temperature, loops, flow, pressure drop",
+  "keys": "R_cover, R_down, area, bathroom (yes|no), cover, d, dT, heat, inside, k_pipe, k_screed, loop_max, pitch, supply_line, wall",
+  "example": {
+   "area": 24,
+   "heat": 1300,
+   "pitch": 0.15,
+   "R_cover": 0.02
+  }
+ },
+ "greenhouse_heat": {
+  "tool": "eng_calc",
+  "subject": "acoustics_building",
+  "title": "acoustics and building physics: reverberation, sound insulation, noise, room modes, U-value, Glaser",
+  "what": "greenhouse heating power and ventilation in the sun",
+  "about": "floor, cover_area, volume, cover, inside, outside, solar, dT_max: heating and ventilation",
+  "keys": "U, cover, cover_area, dT_max, degree_hours, efficiency, evaporation, floor, inside, outside, shade, solar, transmittance, volume, wind_leak",
+  "example": {
+   "floor": 50,
+   "cover_area": 110,
+   "volume": 130,
+   "cover": "polycarbonate",
+   "inside": [
+    8,
+    "C"
+   ],
+   "outside": [
+    -5,
+    "C"
+   ],
+   "solar": 800
+  }
+ },
+ "duct_network": {
+  "tool": "eng_calc",
+  "subject": "acoustics_building",
+  "title": "acoustics and building physics: reverberation, sound insulation, noise, room modes, U-value, Glaser",
+  "what": "network of air ducts with branches, balancing dampers, fan pressure, throw of a grille",
+  "about": "sections [{id, after, D, L, K, Q, dp}], outlet: fan, dampers, throw",
+  "keys": "K_throw, density, fan_efficiency, outlet, roughness, sections, v_terminal, wall_distance",
+  "example": {
+   "sections": [
+    {
+     "id": "main",
+     "D": 0.25,
+     "L": 6
+    },
+    {
+     "id": "room1",
+     "after": "main",
+     "D": 0.16,
+     "L": 4,
+     "K": 1.5,
+     "Q": 0.05,
+     "dp": 20
+    },
+    {
+     "id": "room2",
+     "after": "main",
+     "D": 0.16,
+     "L": 9,
+     "K": 2,
+     "Q": 0.06,
+     "dp": 20
+    }
+   ]
+  }
  },
  "composite_ply": {
   "tool": "eng_calc",
@@ -6382,7 +6493,7 @@
   "title": "constructions: columns and scaffolds, snow and wind, concrete, timber, stairs; soils, footings, retaining walls",
   "what": "snow load on a roof and wind load on a building",
   "about": "mode snow (q_ground, roof_deg) or wind (v_ref, terrain I to V, z, cp, area)",
-  "keys": "air_density, area, cd, cp, exposure, k_r, mode (snow|wind), q_ground, roof_deg, terrain (I|II|III|IV|V), thermal, topography, v_ref, z, z_0, z_min",
+  "keys": "air_density, area, b_lower, b_upper, cd, cp, drop, exposure, k_r, mode (snow|wind), q_ground, roof_deg, terrain (I|II|III|IV|V), thermal, topography, v_ref, valley, z, z_0, z_min",
   "example": {
    "mode": "snow",
    "q_ground": 1500,
@@ -6451,6 +6562,178 @@
    "spacing_x": 3.6,
    "spacing_y": 2,
    "area": 150
+  }
+ },
+ "steel_member": {
+  "tool": "eng_calc",
+  "subject": "constructions",
+  "title": "constructions: columns and scaffolds, snow and wind, concrete, timber, stairs; soils, footings, retaining walls",
+  "what": "steel beam or column check, lateral torsional buckling, bending and axial force, IPE HEA EN 1993",
+  "about": "profile (IPE, HE), fy, L, L_LT, N, M_y, M_z, V, psi or C1, z_g: class, lateral buckling, bending with compression",
+  "keys": "C1, C2, C_m, E, L, L_LT, L_y, L_z, M_y, M_z, N, V, fy, gamma_M0, gamma_M1, profile, psi, z_g",
+  "example": {
+   "profile": "IPE 300",
+   "fy": [
+    235,
+    "MPa"
+   ],
+   "L": 5,
+   "M_y": [
+    60,
+    "kNm"
+   ],
+   "V": [
+    50,
+    "kN"
+   ],
+   "psi": 0
+  }
+ },
+ "wind_pressure": {
+  "tool": "eng_calc",
+  "subject": "constructions",
+  "title": "constructions: columns and scaffolds, snow and wind, concrete, timber, stairs; soils, footings, retaining walls",
+  "what": "wind pressure coefficients of walls and roofs, suction at the edges, scaffold with net, sign",
+  "about": "q_p, shape walls, flat_roof, monopitch, duopitch, signboard or scaffold, h, b, d, pitch_deg: wind on each zone, anchors of a scaffold",
+  "keys": "anchor_area, anchor_resistance, area, b, d, h, inside, pitch_deg, q_p, shape (walls|flat_roof|monopitch|duopitch|signboard|scaffold), site_factor, solidity, wind_from (low|high)",
+  "example": {
+   "q_p": 800,
+   "shape": "duopitch",
+   "h": 7,
+   "b": 12,
+   "d": 9,
+   "pitch_deg": 20
+  }
+ },
+ "seismic_load": {
+  "tool": "eng_calc",
+  "subject": "constructions",
+  "title": "constructions: columns and scaffolds, snow and wind, concrete, timber, stairs; soils, footings, retaining walls",
+  "what": "earthquake: design spectrum, base shear, forces on the floors",
+  "about": "a_g (in g), soil A to E, q, masses, heights, structure; code ec8 or ntc (F0, Tc_star): base shear, floor forces",
+  "keys": "F0, T1, Tc_star, a_g, code (ec8|ntc), heights, importance, masses, q, soil (A|B|C|D|E), spectrum (type1|type2), structure (steel_frame|concrete_frame|walls), topography",
+  "example": {
+   "a_g": 0.15,
+   "soil": "C",
+   "q": 2,
+   "masses": [
+    120000,
+    110000,
+    70000
+   ],
+   "heights": [
+    3,
+    6,
+    9
+   ]
+  }
+ },
+ "concrete_service": {
+  "tool": "eng_calc",
+  "subject": "constructions",
+  "title": "constructions: columns and scaffolds, snow and wind, concrete, timber, stairs; soils, footings, retaining walls",
+  "what": "reinforced concrete slab or beam: crack width, deflection, anchorage and lap length",
+  "about": "b, h, d, A_s, M in use, f_ck, bar_d, cover, L, f_yk, creep: cracks, deflection, anchorage of the bars",
+  "keys": "A_s, A_s2, L, M, b, b_w, bar_d, cover, creep, d, d_2, f_ck, f_yk, good_bond (yes|no), h, h_f, shape_k, short_term (yes|no), stress, w_max",
+  "example": {
+   "b": 1,
+   "h": 0.2,
+   "d": 0.165,
+   "A_s": [
+    785,
+    "mm2"
+   ],
+   "M": [
+    28,
+    "kNm"
+   ],
+   "f_ck": [
+    25,
+    "MPa"
+   ],
+   "bar_d": [
+    10,
+    "mm"
+   ],
+   "cover": [
+    30,
+    "mm"
+   ],
+   "L": 4.5,
+   "f_yk": [
+    450,
+    "MPa"
+   ]
+  }
+ },
+ "timber_connection": {
+  "tool": "eng_calc",
+  "subject": "constructions",
+  "title": "constructions: columns and scaffolds, snow and wind, concrete, timber, stairs; soils, footings, retaining walls",
+  "what": "wood joint with bolts, screws or nails, Johansen, steel plate in timber",
+  "about": "fastener bolt, dowel, screw or nail, d, t1, t2, plate, shear, angle1_deg, in_row, a1, k_mod, F: load of a joint in wood",
+  "keys": "F, F_ax, a1, angle1_deg, angle2_deg, d, density, f_u, fastener (bolt|dowel|screw|nail), gamma_M, in_row, k_mod, plate (none|thin|thick|centre), predrilled (yes|no), rows, shear (single|double), t1, t2",
+  "example": {
+   "fastener": "bolt",
+   "d": [
+    12,
+    "mm"
+   ],
+   "t1": [
+    60,
+    "mm"
+   ],
+   "t2": [
+    100,
+    "mm"
+   ],
+   "shear": "double",
+   "in_row": 3,
+   "a1": [
+    84,
+    "mm"
+   ],
+   "rows": 2,
+   "k_mod": 0.8,
+   "F": [
+    20,
+    "kN"
+   ]
+  }
+ },
+ "timber_checks": {
+  "tool": "eng_calc",
+  "subject": "constructions",
+  "title": "constructions: columns and scaffolds, snow and wind, concrete, timber, stairs; soils, footings, retaining walls",
+  "what": "timber column buckling, notch at a support, compression across the grain, k_crit",
+  "about": "b, h, k_mod with L_ef (side buckling), N, L_y, L_z (column), R, support (bearing), notch_h, notch_x",
+  "keys": "E_05, L_ef, L_y, L_z, M, N, R, b, f_c0k, f_c90k, f_mk, f_vk, gamma_M, h, k_c90, k_cr, k_mod, notch_h, notch_slope, notch_x, support, wood (solid|glulam)",
+  "example": {
+   "b": 0.12,
+   "h": 0.24,
+   "k_mod": 0.8,
+   "L_ef": 3.6,
+   "f_mk": [
+    24,
+    "MPa"
+   ],
+   "E_05": [
+    7.4,
+    "GPa"
+   ],
+   "M": [
+    9,
+    "kNm"
+   ],
+   "R": [
+    12,
+    "kN"
+   ],
+   "support": 0.1,
+   "f_c90k": [
+    2.5,
+    "MPa"
+   ]
   }
  },
  "footing_pressure": {
@@ -6553,6 +6836,86 @@
    "gamma": 19000,
    "z": 2,
    "water_ratio": 0.3
+  }
+ },
+ "punching_shear": {
+  "tool": "eng_calc",
+  "subject": "soil_foundations",
+  "title": "constructions: columns and scaffolds, snow and wind, concrete, timber, stairs; soils, footings, retaining walls",
+  "what": "punching of a slab or footing around a column",
+  "about": "V, c1, c2, d, rho, f_ck, position inside, edge or corner, soil_pressure (footing): punching",
+  "keys": "V, beta, c1, c2, d, f_ck, gamma_c, position (inside|edge|corner), rho, soil_pressure",
+  "example": {
+   "V": [
+    400,
+    "kN"
+   ],
+   "c1": 0.3,
+   "d": 0.2,
+   "rho": 0.008,
+   "f_ck": [
+    25,
+    "MPa"
+   ]
+  }
+ },
+ "masonry_wall": {
+  "tool": "eng_calc",
+  "subject": "soil_foundations",
+  "title": "constructions: columns and scaffolds, snow and wind, concrete, timber, stairs; soils, footings, retaining walls",
+  "what": "load bearing masonry wall, brick or block, slenderness, shear",
+  "about": "f_b, f_m or f_k, t, h, L, N, V, rho_n: brick or block wall",
+  "keys": "F_c, K, L, M_middle, M_top, N, V, area_load, f_b, f_k, f_m, f_vk0, gamma_M, h, rho_n, t",
+  "example": {
+   "f_b": [
+    10,
+    "MPa"
+   ],
+   "f_m": [
+    5,
+    "MPa"
+   ],
+   "t": 0.3,
+   "h": 2.8,
+   "N": [
+    150,
+    "kN"
+   ],
+   "V": [
+    15,
+    "kN"
+   ]
+  }
+ },
+ "pile_capacity": {
+  "tool": "eng_calc",
+  "subject": "soil_foundations",
+  "title": "constructions: columns and scaffolds, snow and wind, concrete, timber, stairs; soils, footings, retaining walls",
+  "what": "pile foundation: side friction, tip, group efficiency",
+  "about": "d, layers [{h, gamma, c_u or phi_deg}], water_depth, safety, rows, columns, spacing: pile",
+  "keys": "N, N_q, alpha, columns, d, layers, rows, safety, spacing, tip_limit, water_depth",
+  "example": {
+   "d": 0.6,
+   "layers": [
+    {
+     "h": 6,
+     "gamma": 18000,
+     "c_u": 40000
+    },
+    {
+     "h": 8,
+     "gamma": 19000,
+     "phi_deg": 32
+    }
+   ],
+   "water_depth": 4,
+   "rows": 2,
+   "columns": 2,
+   "spacing": 1.8,
+   "N": [
+    1500,
+    "kN"
+   ]
   }
  },
  "geodesic": {
@@ -6719,6 +7082,125 @@
    ],
    "depth_needed": 2,
    "chart_depth": 0.5
+  }
+ },
+ "well_drawdown": {
+  "tool": "eng_calc",
+  "subject": "surveying",
+  "title": "surveying and maps: distances on the Earth, UTM, traverses, earthwork, weighted areas, altitude, tides",
+  "what": "water well: drawdown, pumping test, transmissivity, Theis, dynamic level",
+  "about": "Q, T or test_times with test_drawdowns, S, r_well, time or R, static_level, available: level of a pumped well",
+  "keys": "Q, R, S, T, aquifer, available, k, loss_C, r, r_well, static_level, test_drawdowns, test_times, time",
+  "example": {
+   "Q": [
+    1.5,
+    "L/s"
+   ],
+   "T": 0.0008,
+   "S": 0.0002,
+   "r_well": 0.08,
+   "time": [
+    8,
+    "h"
+   ],
+   "static_level": 12,
+   "available": 10
+  }
+ },
+ "irrigation_design": {
+  "tool": "eng_calc",
+  "subject": "surveying",
+  "title": "surveying and maps: distances on the Earth, UTM, traverses, earthwork, weighted areas, altitude, tides",
+  "what": "irrigation: water needed by a field or vegetable garden, evapotranspiration, drip line uniformity, watering interval",
+  "about": "T_min, T_max, latitude_deg, day, Kc, rain, area; drip line: emitter_flow, spacing, line_length, line_d",
+  "keys": "C, ET0, Kc, T_max, T_min, area, day, depletion, efficiency, emitter_flow, emitter_pressure, emitter_x, hours, latitude_deg, line_d, line_length, rain, roots, slope, spacing, water_capacity",
+  "example": {
+   "T_min": [
+    16,
+    "C"
+   ],
+   "T_max": [
+    31,
+    "C"
+   ],
+   "latitude_deg": 45,
+   "day": 196,
+   "Kc": 1.05,
+   "area": 200,
+   "hours": 2,
+   "water_capacity": 150,
+   "roots": 0.4,
+   "emitter_flow": [
+    2,
+    "L/h"
+   ],
+   "spacing": 0.3,
+   "line_length": 60,
+   "line_d": [
+    13.6,
+    "mm"
+   ]
+  }
+ },
+ "stormwater_storage": {
+  "tool": "eng_calc",
+  "subject": "surveying",
+  "title": "surveying and maps: distances on the Earth, UTM, traverses, earthwork, weighted areas, altitude, tides",
+  "what": "rainwater detention tank, soakaway, infiltration trench or well",
+  "about": "area, runoff, idf_a, idf_n, outflow or permeability, width, depth: tank, trench or soakaway",
+  "keys": "area, depth, duration_max, idf_a, idf_n, kind (trench|well), length, outflow, permeability, runoff, safety, void, width",
+  "example": {
+   "area": 300,
+   "idf_a": 45,
+   "idf_n": 0.35,
+   "outflow": [
+    1,
+    "L/s"
+   ]
+  }
+ },
+ "levelling": {
+  "tool": "eng_calc",
+  "subject": "surveying",
+  "title": "surveying and maps: distances on the Earth, UTM, traverses, earthwork, weighted areas, altitude, tides",
+  "what": "levelling with a level and staff, closing error, heights",
+  "about": "readings [back, fore], start, end, length: heights and closing error",
+  "keys": "end, length, readings, start, tolerance",
+  "example": {
+   "readings": [
+    [
+     1.52,
+     0.83
+    ],
+    [
+     1.61,
+     1.12
+    ],
+    [
+     1.4,
+     1.37
+    ]
+   ],
+   "start": 100,
+   "end": 101.2,
+   "length": 400
+  }
+ },
+ "curve_setting_out": {
+  "tool": "eng_calc",
+  "subject": "surveying",
+  "title": "surveying and maps: distances on the Earth, UTM, traverses, earthwork, weighted areas, altitude, tides",
+  "what": "road or path curve: tangent, stakes, deflection angles, vertical curve, clothoid",
+  "about": "kind circle (R, angle_deg, stake, speed, transition) or vertical (g1, g2, L)",
+  "keys": "K, L, R, angle_deg, bank, friction, g1, g2, kind (circle|vertical), speed, stake, transition",
+  "example": {
+   "R": 50,
+   "angle_deg": 40,
+   "stake": 5,
+   "speed": [
+    30,
+    "km/h"
+   ]
   }
  },
  "switching_converter": {
@@ -8842,6 +9324,23 @@
    "dT_evaporator": 8,
    "U_condenser": 30,
    "dT_condenser": 10
+  }
+ },
+ "wood_stove": {
+  "tool": "eng_calc",
+  "subject": "building_services",
+  "title": "building services: heating, heat pumps, ducts, cooling, flues, water, sun, rain; shelter air, filters, disinfection",
+  "what": "firewood for the winter, wood stove power, moisture of wood, flue diameter",
+  "about": "power, moisture, heat_need, efficiency: wood, air, flue",
+  "keys": "air_ratio, density, efficiency, gas_speed, gas_temperature, heat_need, hours, moisture, power, price, species (beech_oak|birch|spruce_fir|poplar), stack",
+  "example": {
+   "power": 8000,
+   "moisture": 0.2,
+   "heat_need": [
+    9000,
+    "kWh"
+   ],
+   "price": 0.18
   }
  },
  "simultaneous_demand": {
@@ -11304,6 +11803,19 @@
    ],
    "loss_coefficient": 0.5,
    "target_speed": 10
+  }
+ },
+ "dhw_storage": {
+  "tool": "eng_calc",
+  "subject": "shelter_water",
+  "title": "building services: heating, heat pumps, ducts, cooling, flues, water, sun, rain; shelter air, filters, disinfection",
+  "what": "domestic hot water tank size, boiler volume for a family, reheat time",
+  "about": "people or draws, power, T_store, T_cold: hot water store",
+  "keys": "T_cold, T_store, T_use, draws, litres_each, loop_length, loop_loss, loss, peak_share, peak_time, people, power, usable, volume",
+  "example": {
+   "people": 4,
+   "power": 2000,
+   "loop_length": 20
   }
  }
 }

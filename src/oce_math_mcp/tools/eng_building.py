@@ -479,7 +479,17 @@ def _glaser(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
 
 @op(
     "building_heat_load",
-    ("elements", "bridges", "air_changes", "volume", "inside", "outside", "degree_days"),
+    (
+        "elements",
+        "bridges",
+        "air_changes",
+        "volume",
+        "inside",
+        "outside",
+        "degree_days",
+        "ground",
+        "recovery",
+    ),
 )
 def _heat_load(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     els = _pairs(p, "elements", '{"elements": [[120, 0.25], [20, 1.3]]}')  # [area m^2, U]
@@ -490,8 +500,34 @@ def _heat_load(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         )  # [length m, psi]
     n = _opt(p, "air_changes", None, 0.5, positive=False)
     v = need(p, "volume", "volume")
-    hv = 0.34 * n * v
-    out: dict[str, Any] = {"h_transmission": ht, "h_ventilation": hv, "h_total": ht + hv}
+    saved = _opt(p, "recovery", None, 0.0, positive=False)
+    if not 0 <= saved < 1:
+        raise ToolError(
+            "INVALID_ARGUMENT",
+            "params.recovery is the share of heat saved by the exchanger: 0.8 for 80 %.",
+        )
+    hv = 0.34 * n * v * (1 - saved)
+    slab: dict[str, Any] = {}
+    if p.get("ground") is not None:  # slab on the ground, EN ISO 13370
+        g = p["ground"]
+        if not isinstance(g, dict) or set(g) - {"area", "perimeter", "R", "wall"}:
+            raise ToolError(
+                "INVALID_ARGUMENT",
+                'params.ground: {"area": 80, "perimeter": 36, "R": 2.5, "wall": 0.3}.',
+            )
+        a = need(g, "area", "area")
+        ratio = 2 * a / need(g, "perimeter", "length")
+        thick = _opt(g, "wall", "length", 0.3) + 2.0 * (
+            0.17 + _opt(g, "R", None, 0.0, positive=False) + 0.04
+        )
+        u = (
+            4 / (math.pi * ratio + thick) * math.log(math.pi * ratio / thick + 1)
+            if thick < ratio
+            else 2 / (0.457 * ratio + thick)
+        )
+        slab = {"U_ground": u}
+        ht += u * a
+    out: dict[str, Any] = {"h_transmission": ht, "h_ventilation": hv, "h_total": ht + hv, **slab}
     if p.get("inside") is not None:
         dt = celsius(p, "inside") - celsius(p, "outside")
         out["design_load"] = (ht + hv) * dt
@@ -499,7 +535,7 @@ def _heat_load(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         out["annual_energy_kwh"] = 24 * need(p, "degree_days", None) * (ht + hv) / 1000
     ctx.formula = (
         "EN 12831 simplified: H_T = sum U A + sum psi l; H_V = 0.34 n V W/K; "
-        "load (H_T + H_V)(theta_i - theta_e); energy 24 HDD H / 1000 kWh"
+        "load (H_T + H_V)(theta_i - theta_e); energy 24 HDD H / 1000 kWh; slab on the ground by EN ISO 13370, soil 2 W/mK"
     )
     ctx.formatted = "; ".join(f"{k} = {fmt_sig(v, 5)}" for k, v in out.items()) + "."
     return out
