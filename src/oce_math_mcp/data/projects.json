@@ -21236,5 +21236,1291 @@
    "calibration of the instrument",
    "sampling of a lot"
   ]
+ },
+ {
+  "id": "control_cabinet",
+  "title": "Control cabinet of a machine",
+  "profession": "automation",
+  "goal": "Breaker and cable for the loads, selectivity with the supply, and temperature inside the cabinet.",
+  "inputs": [
+   {
+    "name": "motor",
+    "ask": "power of the largest motor, W",
+    "example": 4000
+   },
+   {
+    "name": "others",
+    "ask": "power of the other loads, W",
+    "example": 2500
+   },
+   {
+    "name": "ambient",
+    "ask": "temperature around the cables, C",
+    "example": 35
+   },
+   {
+    "name": "circuits",
+    "ask": "circuits in the same conduit",
+    "example": 4
+   },
+   {
+    "name": "length",
+    "ask": "length of the supply cable, m",
+    "example": 35
+   },
+   {
+    "name": "main",
+    "ask": "rated current of the breaker upstream, A",
+    "example": 63
+   },
+   {
+    "name": "icc",
+    "ask": "short-circuit current at the cabinet, A",
+    "example": 3500
+   },
+   {
+    "name": "H",
+    "ask": "height of the cabinet, m",
+    "example": 1.2
+   },
+   {
+    "name": "W",
+    "ask": "width, m",
+    "example": 0.8
+   },
+   {
+    "name": "D",
+    "ask": "depth, m",
+    "example": 0.3
+   },
+   {
+    "name": "heat",
+    "ask": "heat of the components inside, W",
+    "example": 220
+   },
+   {
+    "name": "T_in",
+    "ask": "highest temperature inside, C",
+    "example": 45
+   }
+  ],
+  "steps": [
+   {
+    "name": "load",
+    "operation": "demand_current",
+    "params": {
+     "loads": [
+      {
+       "name": "motor",
+       "power": "$in.motor",
+       "cos_phi": 0.8,
+       "efficiency": 0.87
+      },
+      {
+       "name": "others",
+       "power": "$in.others",
+       "cos_phi": 0.9
+      }
+     ],
+     "diversity": 0.9
+    },
+    "why": "current of the cabinet and its breaker"
+   },
+   {
+    "name": "cable",
+    "operation": "cable_ampacity",
+    "params": {
+     "current": "$load.current",
+     "breaker": "$load.breaker",
+     "method": "B2",
+     "ambient": [
+      "$in.ambient",
+      "C"
+     ],
+     "circuits": "$in.circuits"
+    },
+    "why": "section of the supply cable"
+   },
+   {
+    "name": "drop",
+    "operation": "voltage_drop",
+    "params": {
+     "current": "$load.current",
+     "length": "$in.length",
+     "section": "$cable.section_mm2",
+     "cos_phi": 0.85
+    },
+    "why": "loss of voltage along the cable"
+   },
+   {
+    "name": "pair",
+    "operation": "breaker_selectivity",
+    "params": {
+     "upstream": {
+      "In": "$in.main",
+      "curve": "D"
+     },
+     "downstream": {
+      "In": "$load.breaker",
+      "curve": "C",
+      "Icu": 6000
+     },
+     "fault_current": "$in.icc"
+    },
+    "why": "which breaker opens in a fault"
+   },
+   {
+    "name": "box",
+    "operation": "enclosure_cooling",
+    "params": {
+     "power": "$in.heat",
+     "height": "$in.H",
+     "width": "$in.W",
+     "depth": "$in.D",
+     "T_out": [
+      "$in.ambient",
+      "C"
+     ],
+     "T_in": [
+      "$in.T_in",
+      "C"
+     ]
+    },
+    "why": "fan or closed cabinet"
+   }
+  ],
+  "design_rules": [
+   "Hot parts at the top, electronics at the bottom.",
+   "Leave a fifth of the rail free.",
+   "Separate the power cables from the signal cables."
+  ],
+  "not_covered": [
+   "protection against electric shock: disconnection_tn and residual current devices",
+   "emergency stop: safety_stop",
+   "EN 60204-1 as a whole: a qualified designer"
+  ]
+ },
+ {
+  "id": "vfd_motor_drive",
+  "title": "Motor with a frequency converter",
+  "profession": "electrical",
+  "goal": "Drive, braking resistor, cable and harmonics for a motor.",
+  "inputs": [
+   {
+    "name": "P",
+    "ask": "power of the motor, W",
+    "example": 7500
+   },
+   {
+    "name": "V",
+    "ask": "network voltage, V",
+    "example": 400
+   },
+   {
+    "name": "J",
+    "ask": "inertia on the shaft of the motor, kg m2",
+    "example": 0.4
+   },
+   {
+    "name": "n",
+    "ask": "speed, rpm",
+    "example": 1450
+   },
+   {
+    "name": "stop",
+    "ask": "stopping time, s",
+    "example": 3
+   },
+   {
+    "name": "cycle",
+    "ask": "time between two stops, s",
+    "example": 60
+   },
+   {
+    "name": "chopper",
+    "ask": "largest current of the brake transistor, A",
+    "example": 20
+   },
+   {
+    "name": "length",
+    "ask": "length of the motor cable, m",
+    "example": 30
+   },
+   {
+    "name": "ambient",
+    "ask": "temperature in the cabinet, C",
+    "example": 45
+   },
+   {
+    "name": "others",
+    "ask": "other current on the same line, A",
+    "example": 20
+   }
+  ],
+  "steps": [
+   {
+    "name": "direct",
+    "operation": "motor_starting",
+    "params": {
+     "power": "$in.P",
+     "voltage": "$in.V"
+    },
+    "why": "for comparison: current of a direct start"
+   },
+   {
+    "name": "drive",
+    "operation": "inverter_drive",
+    "params": {
+     "power": "$in.P",
+     "voltage": "$in.V",
+     "inertia": "$in.J",
+     "n1": [
+      "$in.n",
+      "rpm"
+     ],
+     "stop_time": "$in.stop",
+     "cycle_time": "$in.cycle",
+     "I_chopper": "$in.chopper",
+     "ambient": [
+      "$in.ambient",
+      "C"
+     ],
+     "cable_length": "$in.length"
+    },
+    "why": "size of the drive and of the resistor"
+   },
+   {
+    "name": "cable",
+    "operation": "cable_ampacity",
+    "params": {
+     "current": "$drive.motor_current",
+     "method": "E",
+     "ambient": [
+      "$in.ambient",
+      "C"
+     ]
+    },
+    "why": "motor cable"
+   },
+   {
+    "name": "harm",
+    "operation": "harmonic_currents",
+    "params": {
+     "current": "$drive.motor_current",
+     "load": "six_pulse_with_choke"
+    },
+    "why": "harmonics towards the network"
+   },
+   {
+    "name": "line",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "100*d*a/(a+b)",
+     "variables": {
+      "d": "$harm.thd",
+      "a": "$drive.motor_current",
+      "b": "$in.others"
+     },
+     "exact_mode": "float"
+    },
+    "why": "distortion of the current of the whole line, %: the other loads dilute it"
+   }
+  ],
+  "design_rules": [
+   "Shielded motor cable, earthed at both ends with a clamp.",
+   "A line choke halves the harmonics.",
+   "Below 20 Hz the fan of the motor does not cool it: a separate fan or less torque."
+  ],
+  "not_covered": [
+   "electromagnetic compatibility",
+   "bearing currents of large motors"
+  ]
+ },
+ {
+  "id": "servo_axis_sizing",
+  "title": "Servo axis with a screw",
+  "profession": "automation",
+  "goal": "Motor, reduction, resolution and tuning of an axis with a ball screw.",
+  "inputs": [
+   {
+    "name": "mass",
+    "ask": "moving mass, kg",
+    "example": 40
+   },
+   {
+    "name": "force",
+    "ask": "working force, N",
+    "example": 300
+   },
+   {
+    "name": "lead",
+    "ask": "lead of the screw, m",
+    "example": 0.01
+   },
+   {
+    "name": "J_screw",
+    "ask": "inertia of screw and coupling, kg m2",
+    "example": 8e-05
+   },
+   {
+    "name": "J_motor",
+    "ask": "inertia of the motor, kg m2",
+    "example": 4e-05
+   },
+   {
+    "name": "v",
+    "ask": "speed, m/s",
+    "example": 0.4
+   },
+   {
+    "name": "a",
+    "ask": "acceleration, m/s2",
+    "example": 4
+   },
+   {
+    "name": "move",
+    "ask": "time at constant speed, s",
+    "example": 0.5
+   },
+   {
+    "name": "rest",
+    "ask": "rest, s",
+    "example": 0.6
+   },
+   {
+    "name": "rated",
+    "ask": "rated torque of the motor, N m",
+    "example": 1.3
+   },
+   {
+    "name": "peak",
+    "ask": "peak torque of the motor, N m",
+    "example": 3.8
+   },
+   {
+    "name": "nmax",
+    "ask": "highest speed of the motor, rpm",
+    "example": 4500
+   },
+   {
+    "name": "counts",
+    "ask": "counts of the encoder in a turn",
+    "example": 131072
+   },
+   {
+    "name": "tol",
+    "ask": "error allowed, m",
+    "example": 2e-05
+   },
+   {
+    "name": "band",
+    "ask": "bandwidth of the speed loop, Hz",
+    "example": 60
+   }
+  ],
+  "steps": [
+   {
+    "name": "w",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "2*pi*v/l",
+     "variables": {
+      "v": "$in.v",
+      "l": "$in.lead"
+     },
+     "exact_mode": "float"
+    },
+    "why": "speed of the motor, rad/s"
+   },
+   {
+    "name": "J",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "m*(l/(2*pi))^2+j",
+     "variables": {
+      "m": "$in.mass",
+      "l": "$in.lead",
+      "j": "$in.J_screw"
+     },
+     "exact_mode": "float"
+    },
+    "why": "inertia seen by the motor"
+   },
+   {
+    "name": "t",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "v/a",
+     "variables": {
+      "v": "$in.v",
+      "a": "$in.a"
+     },
+     "exact_mode": "float"
+    },
+    "why": "time to reach the speed"
+   },
+   {
+    "name": "T",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "f*l/(2*pi*0.9)",
+     "variables": {
+      "f": "$in.force",
+      "l": "$in.lead"
+     },
+     "exact_mode": "float"
+    },
+    "why": "torque of the work"
+   },
+   {
+    "name": "top",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "n*pi/30",
+     "variables": {
+      "n": "$in.nmax"
+     },
+     "exact_mode": "float"
+    },
+    "why": "highest speed in rad/s"
+   },
+   {
+    "name": "motor",
+    "operation": "motor_selection",
+    "params": {
+     "segments": [
+      {
+       "time": "$t.float",
+       "speed_start": 0,
+       "speed_end": "$w.float",
+       "torque": "$T.float"
+      },
+      {
+       "time": "$in.move",
+       "speed_start": "$w.float",
+       "speed_end": "$w.float",
+       "torque": "$T.float"
+      },
+      {
+       "time": "$t.float",
+       "speed_start": "$w.float",
+       "speed_end": 0,
+       "torque": "$T.float"
+      },
+      {
+       "time": "$in.rest",
+       "speed_start": 0,
+       "speed_end": 0,
+       "torque": 0
+      }
+     ],
+     "load_inertia": "$J.float",
+     "motor_inertia": "$in.J_motor",
+     "rated_torque": "$in.rated",
+     "peak_torque": "$in.peak",
+     "max_speed": "$top.float"
+    },
+    "why": "root mean square and peak torque"
+   },
+   {
+    "name": "ratio",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "a/b",
+     "variables": {
+      "a": "$J.float",
+      "b": "$in.J_motor"
+     },
+     "exact_mode": "float"
+    },
+    "why": "inertia of the load over the motor: up to 5 easy, up to 10 with care"
+   },
+   {
+    "name": "step",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "l/n",
+     "variables": {
+      "l": "$in.lead",
+      "n": "$in.counts"
+     },
+     "exact_mode": "float"
+    },
+    "why": "travel of one count, m: a tenth of the tolerance or less"
+   },
+   {
+    "name": "Kv",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "2*pi*f/4",
+     "variables": {
+      "f": "$in.band"
+     },
+     "exact_mode": "float"
+    },
+    "why": "gain of the position loop, 1/s: a quarter of the speed loop"
+   },
+   {
+    "name": "lag",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "v/k",
+     "variables": {
+      "v": "$in.v",
+      "k": "$Kv.float"
+     },
+     "exact_mode": "float"
+    },
+    "why": "following error at full speed without feed-forward, m"
+   },
+   {
+    "name": "enough",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "10*s/t",
+     "variables": {
+      "s": "$step.float",
+      "t": "$in.tol"
+     },
+     "exact_mode": "float"
+    },
+    "why": "ten counts over the tolerance: below 1 the encoder is fine enough"
+   }
+  ],
+  "design_rules": [
+   "Tune the current loop, then speed, then position.",
+   "Play in a coupling or a gearbox cannot be tuned away."
+  ],
+  "not_covered": [
+   "stiffness and life of the screw: ball_screw_axis",
+   "resonances of the machine"
+  ]
+ },
+ {
+  "id": "pid_loop_tuning",
+  "title": "PID from a step test",
+  "profession": "automation",
+  "goal": "From a step test to the numbers of the controller, and the sampling time.",
+  "inputs": [
+   {
+    "name": "times",
+    "ask": "times of the readings, s",
+    "example": [
+     0,
+     5,
+     10,
+     15,
+     20,
+     30,
+     40,
+     60,
+     80,
+     100,
+     150,
+     200
+    ]
+   },
+   {
+    "name": "values",
+    "ask": "readings",
+    "example": [
+     20,
+     20,
+     20.4,
+     23,
+     26.2,
+     31.5,
+     35,
+     38.6,
+     39.5,
+     39.8,
+     40,
+     40
+    ]
+   },
+   {
+    "name": "step",
+    "ask": "step of the output of the controller",
+    "example": 10
+   },
+   {
+    "name": "kind",
+    "ask": "PI or PID",
+    "example": "PI"
+   }
+  ],
+  "steps": [
+   {
+    "name": "fit",
+    "operation": "pid_tuning",
+    "params": {
+     "times": "$in.times",
+     "values": "$in.values",
+     "step": "$in.step",
+     "controller": "$in.kind"
+    },
+    "why": "process and controller, SIMC rule"
+   },
+   {
+    "name": "slow",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "max(3*l,t)",
+     "variables": {
+      "l": "$fit.L",
+      "t": "$fit.T"
+     },
+     "exact_mode": "float"
+    },
+    "why": "lambda three times the dead time, at least the lag"
+   },
+   {
+    "name": "soft",
+    "operation": "pid_tuning",
+    "params": {
+     "K": "$fit.K",
+     "T": "$fit.T",
+     "L": "$fit.L",
+     "lambda": "$slow.float",
+     "controller": "$in.kind"
+    },
+    "why": "a calmer choice, to start with"
+   },
+   {
+    "name": "sample",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "min(t/20,l/5+t/50)",
+     "variables": {
+      "t": "$fit.T",
+      "l": "$fit.L"
+     },
+     "exact_mode": "float"
+    },
+    "why": "longest sampling time, s"
+   }
+  ],
+  "design_rules": [
+   "Start with the calm values and go up.",
+   "Limit the output and switch the anti-windup on.",
+   "Valves that stick make every tuning swing: look at the mechanics first."
+  ],
+  "not_covered": [
+   "interlocks and alarms",
+   "processes that integrate or answer the wrong way"
+  ]
+ },
+ {
+  "id": "safety_function_machine",
+  "title": "Light curtain on a machine",
+  "profession": "automation",
+  "goal": "Performance level of the stop, and the distance of the curtain.",
+  "inputs": [
+   {
+    "name": "sensor",
+    "ask": "dangerous failures an hour of the curtain",
+    "example": 1.1e-08
+   },
+   {
+    "name": "sensor_level",
+    "ask": "performance level of the curtain",
+    "example": "e"
+   },
+   {
+    "name": "logic",
+    "ask": "dangerous failures an hour of the safety PLC",
+    "example": 2e-09
+   },
+   {
+    "name": "logic_level",
+    "ask": "performance level of the safety PLC",
+    "example": "e"
+   },
+   {
+    "name": "b10d",
+    "ask": "B10d of a contactor, switching cycles",
+    "example": 1300000
+   },
+   {
+    "name": "cycles",
+    "ask": "stops an hour",
+    "example": 12
+   },
+   {
+    "name": "hours",
+    "ask": "hours a day",
+    "example": 16
+   },
+   {
+    "name": "days",
+    "ask": "days a year",
+    "example": 240
+   },
+   {
+    "name": "dc",
+    "ask": "diagnostic coverage of the contactors",
+    "example": 0.99
+   },
+   {
+    "name": "category",
+    "ask": "category of the contactors",
+    "example": "4"
+   },
+   {
+    "name": "ccf",
+    "ask": "points against common causes",
+    "example": 70
+   },
+   {
+    "name": "level",
+    "ask": "required level",
+    "example": "d"
+   },
+   {
+    "name": "t_curtain",
+    "ask": "response of the curtain, s",
+    "example": 0.014
+   },
+   {
+    "name": "t_logic",
+    "ask": "response of the logic and contactors, s",
+    "example": 0.045
+   },
+   {
+    "name": "t_stop",
+    "ask": "stopping time of the machine, measured, s",
+    "example": 0.18
+   },
+   {
+    "name": "d",
+    "ask": "resolution of the curtain, m",
+    "example": 0.014
+   },
+   {
+    "name": "have",
+    "ask": "distance on the machine, m",
+    "example": 0.55
+   }
+  ],
+  "steps": [
+   {
+    "name": "nop",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "c*h*d",
+     "variables": {
+      "c": "$in.cycles",
+      "h": "$in.hours",
+      "d": "$in.days"
+     },
+     "exact_mode": "float"
+    },
+    "why": "operations a year"
+   },
+   {
+    "name": "mttf",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "b/(0.1*n)",
+     "variables": {
+      "b": "$in.b10d",
+      "n": "$nop.float"
+     },
+     "exact_mode": "float"
+    },
+    "why": "MTTFd of a contactor, years"
+   },
+   {
+    "name": "output",
+    "operation": "safety_function",
+    "params": {
+     "category": "$in.category",
+     "mttf_d": "$mttf.float",
+     "dc": "$in.dc",
+     "ccf_score": "$in.ccf"
+    },
+    "why": "the two contactors"
+   },
+   {
+    "name": "chain",
+    "operation": "safety_function",
+    "params": {
+     "pfh_parts": [
+      "$in.sensor",
+      "$in.logic",
+      "$output.pfh_d"
+     ],
+     "pl_parts": [
+      "$in.sensor_level",
+      "$in.logic_level",
+      "$output.performance_level"
+     ],
+     "required": "$in.level"
+    },
+    "why": "the whole function"
+   },
+   {
+    "name": "change",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "b/(10*n)",
+     "variables": {
+      "b": "$in.b10d",
+      "n": "$nop.float"
+     },
+     "exact_mode": "float"
+    },
+    "why": "change the contactors after these years at the latest"
+   },
+   {
+    "name": "away",
+    "operation": "safety_distance",
+    "params": {
+     "t_device": "$in.t_curtain",
+     "t_logic": "$in.t_logic",
+     "t_machine": "$in.t_stop",
+     "resolution": "$in.d",
+     "distance": "$in.have"
+    },
+    "why": "distance of the curtain"
+   }
+  ],
+  "design_rules": [
+   "Measure the stopping time with an instrument, hot and with the largest load.",
+   "Nobody may stand between curtain and danger.",
+   "Two contactors of a proven type, with mirror contacts read by the logic."
+  ],
+  "not_covered": [
+   "proof of the category and of the points",
+   "reaching over and around the curtain",
+   "validation by qualified people"
+  ]
+ },
+ {
+  "id": "pv_dc_side",
+  "title": "Direct-current side of a solar plant",
+  "profession": "electrical",
+  "goal": "Strings, fuses, cables and switch between panels and inverter.",
+  "inputs": [
+   {
+    "name": "Voc",
+    "ask": "open-circuit voltage of a module, V",
+    "example": 49.5
+   },
+   {
+    "name": "Vmp",
+    "ask": "voltage at the best point, V",
+    "example": 41.5
+   },
+   {
+    "name": "Isc",
+    "ask": "short-circuit current, A",
+    "example": 13.9
+   },
+   {
+    "name": "Imp",
+    "ask": "current at the best point, A",
+    "example": 13.0
+   },
+   {
+    "name": "P",
+    "ask": "power of a module, W",
+    "example": 440
+   },
+   {
+    "name": "fuse",
+    "ask": "largest fuse allowed by the module, A",
+    "example": 25
+   },
+   {
+    "name": "strings",
+    "ask": "strings on one input",
+    "example": 3
+   },
+   {
+    "name": "Vmax",
+    "ask": "highest voltage of the inverter, V",
+    "example": 1000
+   },
+   {
+    "name": "Vlow",
+    "ask": "lowest voltage of the tracker, V",
+    "example": 200
+   },
+   {
+    "name": "Vhigh",
+    "ask": "highest voltage of the tracker, V",
+    "example": 800
+   },
+   {
+    "name": "Iinv",
+    "ask": "largest current of the input, A",
+    "example": 45
+   },
+   {
+    "name": "length",
+    "ask": "length of the string cable, m",
+    "example": 40
+   }
+  ],
+  "steps": [
+   {
+    "name": "string",
+    "operation": "pv_string",
+    "params": {
+     "Voc": "$in.Voc",
+     "Vmp": "$in.Vmp",
+     "Isc": "$in.Isc",
+     "V_max": "$in.Vmax",
+     "V_mppt_min": "$in.Vlow",
+     "V_mppt_max": "$in.Vhigh",
+     "I_max": "$in.Iinv",
+     "module_power": "$in.P"
+    },
+    "why": "modules in series, hot and cold"
+   },
+   {
+    "name": "volts",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "n*v",
+     "variables": {
+      "n": "$string.max_modules",
+      "v": "$in.Vmp"
+     },
+     "exact_mode": "float"
+    },
+    "why": "working voltage"
+   },
+   {
+    "name": "cold",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "n*v",
+     "variables": {
+      "n": "$string.max_modules",
+      "v": "$string.Voc_worst"
+     },
+     "exact_mode": "float"
+    },
+    "why": "voltage of the longest string in the cold"
+   },
+   {
+    "name": "side",
+    "operation": "pv_dc_side",
+    "params": {
+     "Isc": "$in.Isc",
+     "strings": "$in.strings",
+     "fuse_max": "$in.fuse",
+     "V_oc_cold": "$cold.float",
+     "length": "$in.length",
+     "V_mp": "$volts.float",
+     "I_mp": "$in.Imp"
+    },
+    "why": "fuses, cable, switch"
+   }
+  ],
+  "design_rules": [
+   "Plus and minus side by side: no loops that catch lightning.",
+   "Connectors of the same make, crimped with their tool.",
+   "A switch for direct current near the inverter."
+  ],
+  "not_covered": [
+   "earthing and lightning protection",
+   "fire rules for roofs",
+   "work under voltage: a qualified installer"
+  ]
+ },
+ {
+  "id": "sensor_front_end",
+  "title": "From the sensor to the number",
+  "profession": "electronics",
+  "goal": "Pt100 and shunt read by a converter: resolution and errors.",
+  "inputs": [
+   {
+    "name": "T",
+    "ask": "temperature to measure, C",
+    "example": 150
+   },
+   {
+    "name": "exc",
+    "ask": "current in the sensor, A",
+    "example": 0.001
+   },
+   {
+    "name": "wire",
+    "ask": "resistance of each wire, ohm",
+    "example": 0.4
+   },
+   {
+    "name": "wires",
+    "ask": "wires: 2, 3 or 4",
+    "example": 2
+   },
+   {
+    "name": "gain",
+    "ask": "gain of the amplifier",
+    "example": 12
+   },
+   {
+    "name": "Vref",
+    "ask": "reference of the converter, V",
+    "example": 2.5
+   },
+   {
+    "name": "bits",
+    "ask": "bits",
+    "example": 16
+   },
+   {
+    "name": "Imax",
+    "ask": "current to measure with the shunt, A",
+    "example": 30
+   },
+   {
+    "name": "offset",
+    "ask": "offset of the amplifier, V",
+    "example": 5e-05
+   },
+   {
+    "name": "u",
+    "ask": "other uncertainty of the chain, C",
+    "example": 0.2
+   }
+  ],
+  "steps": [
+   {
+    "name": "probe",
+    "operation": "temperature_probe",
+    "params": {
+     "sensor": "Pt100",
+     "T": [
+      "$in.T",
+      "C"
+     ],
+     "wires": "$in.wires",
+     "wire_resistance": "$in.wire",
+     "excitation": "$in.exc",
+     "gain": "$in.gain",
+     "V_ref": "$in.Vref",
+     "bits": "$in.bits"
+    },
+    "why": "resistance, wire error, counts"
+   },
+   {
+    "name": "total",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "sqrt((a/sqrt(3))^2+(b/sqrt(12))^2+u^2)",
+     "variables": {
+      "a": "$probe.tolerance",
+      "b": "$probe.resolution",
+      "u": "$in.u"
+     },
+     "exact_mode": "float"
+    },
+    "why": "standard uncertainty without the wires, C"
+   },
+   {
+    "name": "shunt",
+    "operation": "current_shunt",
+    "params": {
+     "I_max": "$in.Imax",
+     "V_max": 0.05,
+     "V_adc": "$in.Vref",
+     "bits": "$in.bits",
+     "offset": "$in.offset"
+    },
+    "why": "shunt, gain, error"
+   }
+  ],
+  "design_rules": [
+   "Three or four wires for a Pt100 farther than a metre.",
+   "A filter below half of the sampling rate."
+  ],
+  "not_covered": [
+   "noise of the amplifier: amplifier_noise",
+   "filter: active_filter"
+  ]
+ },
+ {
+  "id": "lithium_battery_pack",
+  "title": "Lithium battery for a robot",
+  "profession": "electronics",
+  "goal": "Cells, voltage under load, running time, shunt and regulator.",
+  "inputs": [
+   {
+    "name": "series",
+    "ask": "cells in series",
+    "example": 7
+   },
+   {
+    "name": "parallel",
+    "ask": "cells in parallel",
+    "example": 4
+   },
+   {
+    "name": "cell",
+    "ask": "capacity of a cell, Ah",
+    "example": 3.0
+   },
+   {
+    "name": "R",
+    "ask": "resistance of a cell, ohm",
+    "example": 0.025
+   },
+   {
+    "name": "P",
+    "ask": "mean power, W",
+    "example": 90
+   },
+   {
+    "name": "Ipeak",
+    "ask": "peak current, A",
+    "example": 30
+   },
+   {
+    "name": "T",
+    "ask": "lowest temperature, C",
+    "example": 5
+   },
+   {
+    "name": "want",
+    "ask": "running time wanted, s",
+    "example": 7200
+   },
+   {
+    "name": "logic",
+    "ask": "current of the 5 V electronics, A",
+    "example": 0.4
+   }
+  ],
+  "steps": [
+   {
+    "name": "pack",
+    "operation": "battery_pack",
+    "params": {
+     "cell_voltage": 3.6,
+     "cell_capacity": "$in.cell",
+     "cell_resistance": "$in.R",
+     "series": "$in.series",
+     "parallel": "$in.parallel",
+     "current": "$in.Ipeak"
+    },
+    "why": "voltage, energy, sag at the peak"
+   },
+   {
+    "name": "volts",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "3.6*s",
+     "variables": {
+      "s": "$in.series"
+     },
+     "exact_mode": "float"
+    },
+    "why": "nominal voltage"
+   },
+   {
+    "name": "ohm",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "r*s/p",
+     "variables": {
+      "r": "$in.R",
+      "s": "$in.series",
+      "p": "$in.parallel"
+     },
+     "exact_mode": "float"
+    },
+    "why": "resistance of the pack"
+   },
+   {
+    "name": "ah",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "c*p",
+     "variables": {
+      "c": "$in.cell",
+      "p": "$in.parallel"
+     },
+     "exact_mode": "float"
+    },
+    "why": "capacity, Ah"
+   },
+   {
+    "name": "time",
+    "operation": "battery_runtime",
+    "params": {
+     "capacity": [
+      "$ah.float",
+      "Ah"
+     ],
+     "voltage": "$volts.float",
+     "load": "$in.P",
+     "resistance": "$ohm.float",
+     "temperature": [
+      "$in.T",
+      "C"
+     ],
+     "time_needed": "$in.want"
+    },
+    "why": "running time, old and cold"
+   },
+   {
+    "name": "shunt",
+    "operation": "current_shunt",
+    "params": {
+     "I_max": "$in.Ipeak",
+     "V_max": 0.05,
+     "V_adc": 3.3,
+     "offset": 0.0001
+    },
+    "why": "measure of the current"
+   },
+   {
+    "name": "five",
+    "operation": "linear_regulator",
+    "params": {
+     "V_in": "$volts.float",
+     "V_out": 5,
+     "I": "$in.logic",
+     "R_junction": 3
+    },
+    "why": "why a linear regulator is a bad idea here"
+   }
+  ],
+  "design_rules": [
+   "A management board with balancing, limits of voltage, current and temperature.",
+   "A fuse at the first centimetre of the positive wire.",
+   "Never charge below 0 C."
+  ],
+  "not_covered": [
+   "welding of the cells and mechanical protection",
+   "transport rules UN 38.3",
+   "fire: charge in a safe place"
+  ]
  }
 ]

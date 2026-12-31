@@ -69,7 +69,7 @@ FROZEN = {
     42: ("bearings_drives", "gears_belts"),
     43: ("constructions", "soil_foundations"),
     44: ("surveying",),
-    45: ("power_boards",),
+    45: ("power_boards", "electronic_parts"),
     46: ("piston_engines", "engine_design"),
     47: ("boats_aircraft",),
     48: ("forming_molding", "machine_tools"),

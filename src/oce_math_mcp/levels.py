@@ -169,7 +169,7 @@ LEVELS: tuple[Level, ...] = (
     Level(
         45,
         "power electronics and circuit boards: converters, MOSFET, tracks, impedance, circuits, noise, filters, antennas",
-        ("power_boards",),
+        ("power_boards", "electronic_parts"),
     ),
     Level(
         46,

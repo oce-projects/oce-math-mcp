@@ -1,6 +1,6 @@
 # Guided projects
 
-143 chains of calculations, run by the tool `projects`. This page is written by
+151 chains of calculations, run by the tool `projects`. This page is written by
 `tools/docs/projects_page.py` from the data of the package: do not edit it by hand.
 
 The projects help and check a design. They do not replace the standards in force or a professional.
@@ -82,6 +82,8 @@ steps that it contains; it is named in their details. The others have no such co
 | [`lithium_charger`](#lithium_charger) | Lithium battery charger | Pack, time, converter and fuse track. |
 | [`stepper_overheating`](#stepper_overheating) | Stepper motor and driver that do not overheat | Do motor and driver stay cool with this current, or do they shut down and lose steps? |
 | [`electronics_fan_cooling`](#electronics_fan_cooling) | Cooling a box of electronics | Heat sink, fan and temperature inside a box. |
+| [`sensor_front_end`](#sensor_front_end) | From the sensor to the number | Pt100 and shunt read by a converter: resolution and errors. |
+| [`lithium_battery_pack`](#lithium_battery_pack) | Lithium battery for a robot | Cells, voltage under load, running time, shunt and regulator. |
 
 ## Electrical installations
 
@@ -99,6 +101,8 @@ steps that it contains; it is named in their details. The others have no such co
 | [`lightning_protection`](#lightning_protection) | Lightning protection | Risk, level and earthing. |
 | [`home_energy_plan`](#home_energy_plan) | Energy plan of a house | Which source costs less for a house: solar, battery, cogeneration, stream, and the months without enough energy. |
 | [`offgrid_solar`](#offgrid_solar) | Off-grid photovoltaic system with batteries | From the coordinates and the data sheets to strings, production, battery bank, cables and fuses. |
+| [`vfd_motor_drive`](#vfd_motor_drive) | Motor with a frequency converter | Drive, braking resistor, cable and harmonics for a motor. |
+| [`pv_dc_side`](#pv_dc_side) | Direct-current side of a solar plant | Strings, fuses, cables and switch between panels and inverter. |
 
 ## Heating, cooling and water
 
@@ -159,6 +163,10 @@ steps that it contains; it is named in their details. The others have no such co
 | [`safety_stop`](#safety_stop) | Safety stop | Probability of failure of sensor, logic and contactors, and distance. |
 | [`tank_level`](#tank_level) | Level of a tank | Pressure, scaling of the PLC, filling and buffer. |
 | [`pneumatic_line_vacuum`](#pneumatic_line_vacuum) | Compressed air and suction cups | Compressor, tank and pipes for some cylinders, and time to grip with suction cups. |
+| [`control_cabinet`](#control_cabinet) | Control cabinet of a machine | Breaker and cable for the loads, selectivity with the supply, and temperature inside the cabinet. |
+| [`servo_axis_sizing`](#servo_axis_sizing) | Servo axis with a screw | Motor, reduction, resolution and tuning of an axis with a ball screw. |
+| [`pid_loop_tuning`](#pid_loop_tuning) | PID from a step test | From a step test to the numbers of the controller, and the sampling time. |
+| [`safety_function_machine`](#safety_function_machine) | Light curtain on a machine | Performance level of the stop, and the distance of the curtain. |
 
 ## Vehicles, boats and aircraft
 
@@ -4231,3 +4239,279 @@ Rules for the shape:
 - A gauge should take less than a tenth of the tolerance.
 
 Not computed: calibration of the instrument; sampling of a lot.
+
+### `control_cabinet`
+
+Control cabinet of a machine. Breaker and cable for the loads, selectivity with the supply, and temperature inside the cabinet.
+
+Inputs:
+
+- `motor`: power of the largest motor, W (example: `4000`)
+- `others`: power of the other loads, W (example: `2500`)
+- `ambient`: temperature around the cables, C (example: `35`)
+- `circuits`: circuits in the same conduit (example: `4`)
+- `length`: length of the supply cable, m (example: `35`)
+- `main`: rated current of the breaker upstream, A (example: `63`)
+- `icc`: short-circuit current at the cabinet, A (example: `3500`)
+- `H`: height of the cabinet, m (example: `1.2`)
+- `W`: width, m (example: `0.8`)
+- `D`: depth, m (example: `0.3`)
+- `heat`: heat of the components inside, W (example: `220`)
+- `T_in`: highest temperature inside, C (example: `45`)
+
+Steps:
+
+1. `load`, with `demand_current`: current of the cabinet and its breaker. Fixed: `diversity = 0.9`
+2. `cable`, with `cable_ampacity`: section of the supply cable. Fixed: `method = "B2"`
+3. `drop`, with `voltage_drop`: loss of voltage along the cable. Fixed: `cos_phi = 0.85`
+4. `pair`, with `breaker_selectivity`: which breaker opens in a fault
+5. `box`, with `enclosure_cooling`: fan or closed cabinet
+
+Rules for the shape:
+
+- Hot parts at the top, electronics at the bottom.
+- Leave a fifth of the rail free.
+- Separate the power cables from the signal cables.
+
+Not computed: protection against electric shock: disconnection_tn and residual current devices; emergency stop: safety_stop; EN 60204-1 as a whole: a qualified designer.
+
+### `vfd_motor_drive`
+
+Motor with a frequency converter. Drive, braking resistor, cable and harmonics for a motor.
+
+Inputs:
+
+- `P`: power of the motor, W (example: `7500`)
+- `V`: network voltage, V (example: `400`)
+- `J`: inertia on the shaft of the motor, kg m2 (example: `0.4`)
+- `n`: speed, rpm (example: `1450`)
+- `stop`: stopping time, s (example: `3`)
+- `cycle`: time between two stops, s (example: `60`)
+- `chopper`: largest current of the brake transistor, A (example: `20`)
+- `length`: length of the motor cable, m (example: `30`)
+- `ambient`: temperature in the cabinet, C (example: `45`)
+- `others`: other current on the same line, A (example: `20`)
+
+Steps:
+
+1. `direct`, with `motor_starting`: for comparison: current of a direct start
+2. `drive`, with `inverter_drive`: size of the drive and of the resistor
+3. `cable`, with `cable_ampacity`: motor cable. Fixed: `method = "E"`
+4. `harm`, with `harmonic_currents`: harmonics towards the network. Fixed: `load = "six_pulse_with_choke"`
+5. `line`, with `math_eval`: distortion of the current of the whole line, %: the other loads dilute it. Formula: `100*d*a/(a+b)`, d = `harm.thd`, a = `drive.motor_current`, b = `others`
+
+Rules for the shape:
+
+- Shielded motor cable, earthed at both ends with a clamp.
+- A line choke halves the harmonics.
+- Below 20 Hz the fan of the motor does not cool it: a separate fan or less torque.
+
+Not computed: electromagnetic compatibility; bearing currents of large motors.
+
+### `servo_axis_sizing`
+
+Servo axis with a screw. Motor, reduction, resolution and tuning of an axis with a ball screw.
+
+Inputs:
+
+- `mass`: moving mass, kg (example: `40`)
+- `force`: working force, N (example: `300`)
+- `lead`: lead of the screw, m (example: `0.01`)
+- `J_screw`: inertia of screw and coupling, kg m2 (example: `8e-05`)
+- `J_motor`: inertia of the motor, kg m2 (example: `4e-05`)
+- `v`: speed, m/s (example: `0.4`)
+- `a`: acceleration, m/s2 (example: `4`)
+- `move`: time at constant speed, s (example: `0.5`)
+- `rest`: rest, s (example: `0.6`)
+- `rated`: rated torque of the motor, N m (example: `1.3`)
+- `peak`: peak torque of the motor, N m (example: `3.8`)
+- `nmax`: highest speed of the motor, rpm (example: `4500`)
+- `counts`: counts of the encoder in a turn (example: `131072`)
+- `tol`: error allowed, m (example: `2e-05`)
+- `band`: bandwidth of the speed loop, Hz (example: `60`)
+
+Steps:
+
+1. `w`, with `math_eval`: speed of the motor, rad/s. Formula: `2*pi*v/l`, v = `v`, l = `lead`
+2. `J`, with `math_eval`: inertia seen by the motor. Formula: `m*(l/(2*pi))^2+j`, m = `mass`, l = `lead`, j = `J_screw`
+3. `t`, with `math_eval`: time to reach the speed. Formula: `v/a`, v = `v`, a = `a`
+4. `T`, with `math_eval`: torque of the work. Formula: `f*l/(2*pi*0.9)`, f = `force`, l = `lead`
+5. `top`, with `math_eval`: highest speed in rad/s. Formula: `n*pi/30`, n = `nmax`
+6. `motor`, with `motor_selection`: root mean square and peak torque
+7. `ratio`, with `math_eval`: inertia of the load over the motor: up to 5 easy, up to 10 with care. Formula: `a/b`, a = `J`, b = `J_motor`
+8. `step`, with `math_eval`: travel of one count, m: a tenth of the tolerance or less. Formula: `l/n`, l = `lead`, n = `counts`
+9. `Kv`, with `math_eval`: gain of the position loop, 1/s: a quarter of the speed loop. Formula: `2*pi*f/4`, f = `band`
+10. `lag`, with `math_eval`: following error at full speed without feed-forward, m. Formula: `v/k`, v = `v`, k = `Kv`
+11. `enough`, with `math_eval`: ten counts over the tolerance: below 1 the encoder is fine enough. Formula: `10*s/t`, s = `step`, t = `tol`
+
+Rules for the shape:
+
+- Tune the current loop, then speed, then position.
+- Play in a coupling or a gearbox cannot be tuned away.
+
+Not computed: stiffness and life of the screw: ball_screw_axis; resonances of the machine.
+
+### `pid_loop_tuning`
+
+PID from a step test. From a step test to the numbers of the controller, and the sampling time.
+
+Inputs:
+
+- `times`: times of the readings, s (example: `[0, 5, 10, 15, 20, 30, 40, 60, 80, 100, 150, 200]`)
+- `values`: readings (example: `[20, 20, 20.4, 23, 26.2, 31.5, 35, 38.6, 39.5, 39.8, 40, 40]`)
+- `step`: step of the output of the controller (example: `10`)
+- `kind`: PI or PID (example: `"PI"`)
+
+Steps:
+
+1. `fit`, with `pid_tuning`: process and controller, SIMC rule
+2. `slow`, with `math_eval`: lambda three times the dead time, at least the lag. Formula: `max(3*l,t)`, l = `fit.L`, t = `fit.T`
+3. `soft`, with `pid_tuning`: a calmer choice, to start with
+4. `sample`, with `math_eval`: longest sampling time, s. Formula: `min(t/20,l/5+t/50)`, t = `fit.T`, l = `fit.L`
+
+Rules for the shape:
+
+- Start with the calm values and go up.
+- Limit the output and switch the anti-windup on.
+- Valves that stick make every tuning swing: look at the mechanics first.
+
+Not computed: interlocks and alarms; processes that integrate or answer the wrong way.
+
+### `safety_function_machine`
+
+Light curtain on a machine. Performance level of the stop, and the distance of the curtain.
+
+Inputs:
+
+- `sensor`: dangerous failures an hour of the curtain (example: `1.1e-08`)
+- `sensor_level`: performance level of the curtain (example: `"e"`)
+- `logic`: dangerous failures an hour of the safety PLC (example: `2e-09`)
+- `logic_level`: performance level of the safety PLC (example: `"e"`)
+- `b10d`: B10d of a contactor, switching cycles (example: `1300000`)
+- `cycles`: stops an hour (example: `12`)
+- `hours`: hours a day (example: `16`)
+- `days`: days a year (example: `240`)
+- `dc`: diagnostic coverage of the contactors (example: `0.99`)
+- `category`: category of the contactors (example: `"4"`)
+- `ccf`: points against common causes (example: `70`)
+- `level`: required level (example: `"d"`)
+- `t_curtain`: response of the curtain, s (example: `0.014`)
+- `t_logic`: response of the logic and contactors, s (example: `0.045`)
+- `t_stop`: stopping time of the machine, measured, s (example: `0.18`)
+- `d`: resolution of the curtain, m (example: `0.014`)
+- `have`: distance on the machine, m (example: `0.55`)
+
+Steps:
+
+1. `nop`, with `math_eval`: operations a year. Formula: `c*h*d`, c = `cycles`, h = `hours`, d = `days`
+2. `mttf`, with `math_eval`: MTTFd of a contactor, years. Formula: `b/(0.1*n)`, b = `b10d`, n = `nop`
+3. `output`, with `safety_function`: the two contactors
+4. `chain`, with `safety_function`: the whole function
+5. `change`, with `math_eval`: change the contactors after these years at the latest. Formula: `b/(10*n)`, b = `b10d`, n = `nop`
+6. `away`, with `safety_distance`: distance of the curtain
+
+Rules for the shape:
+
+- Measure the stopping time with an instrument, hot and with the largest load.
+- Nobody may stand between curtain and danger.
+- Two contactors of a proven type, with mirror contacts read by the logic.
+
+Not computed: proof of the category and of the points; reaching over and around the curtain; validation by qualified people.
+
+### `pv_dc_side`
+
+Direct-current side of a solar plant. Strings, fuses, cables and switch between panels and inverter.
+
+Inputs:
+
+- `Voc`: open-circuit voltage of a module, V (example: `49.5`)
+- `Vmp`: voltage at the best point, V (example: `41.5`)
+- `Isc`: short-circuit current, A (example: `13.9`)
+- `Imp`: current at the best point, A (example: `13.0`)
+- `P`: power of a module, W (example: `440`)
+- `fuse`: largest fuse allowed by the module, A (example: `25`)
+- `strings`: strings on one input (example: `3`)
+- `Vmax`: highest voltage of the inverter, V (example: `1000`)
+- `Vlow`: lowest voltage of the tracker, V (example: `200`)
+- `Vhigh`: highest voltage of the tracker, V (example: `800`)
+- `Iinv`: largest current of the input, A (example: `45`)
+- `length`: length of the string cable, m (example: `40`)
+
+Steps:
+
+1. `string`, with `pv_string`: modules in series, hot and cold
+2. `volts`, with `math_eval`: working voltage. Formula: `n*v`, n = `string.max_modules`, v = `Vmp`
+3. `cold`, with `math_eval`: voltage of the longest string in the cold. Formula: `n*v`, n = `string.max_modules`, v = `string.Voc_worst`
+4. `side`, with `pv_dc_side`: fuses, cable, switch
+
+Rules for the shape:
+
+- Plus and minus side by side: no loops that catch lightning.
+- Connectors of the same make, crimped with their tool.
+- A switch for direct current near the inverter.
+
+Not computed: earthing and lightning protection; fire rules for roofs; work under voltage: a qualified installer.
+
+### `sensor_front_end`
+
+From the sensor to the number. Pt100 and shunt read by a converter: resolution and errors.
+
+Inputs:
+
+- `T`: temperature to measure, C (example: `150`)
+- `exc`: current in the sensor, A (example: `0.001`)
+- `wire`: resistance of each wire, ohm (example: `0.4`)
+- `wires`: wires: 2, 3 or 4 (example: `2`)
+- `gain`: gain of the amplifier (example: `12`)
+- `Vref`: reference of the converter, V (example: `2.5`)
+- `bits`: bits (example: `16`)
+- `Imax`: current to measure with the shunt, A (example: `30`)
+- `offset`: offset of the amplifier, V (example: `5e-05`)
+- `u`: other uncertainty of the chain, C (example: `0.2`)
+
+Steps:
+
+1. `probe`, with `temperature_probe`: resistance, wire error, counts. Fixed: `sensor = "Pt100"`
+2. `total`, with `math_eval`: standard uncertainty without the wires, C. Formula: `sqrt((a/sqrt(3))^2+(b/sqrt(12))^2+u^2)`, a = `probe.tolerance`, b = `probe.resolution`, u = `u`
+3. `shunt`, with `current_shunt`: shunt, gain, error. Fixed: `V_max = 0.05`
+
+Rules for the shape:
+
+- Three or four wires for a Pt100 farther than a metre.
+- A filter below half of the sampling rate.
+
+Not computed: noise of the amplifier: amplifier_noise; filter: active_filter.
+
+### `lithium_battery_pack`
+
+Lithium battery for a robot. Cells, voltage under load, running time, shunt and regulator.
+
+Inputs:
+
+- `series`: cells in series (example: `7`)
+- `parallel`: cells in parallel (example: `4`)
+- `cell`: capacity of a cell, Ah (example: `3.0`)
+- `R`: resistance of a cell, ohm (example: `0.025`)
+- `P`: mean power, W (example: `90`)
+- `Ipeak`: peak current, A (example: `30`)
+- `T`: lowest temperature, C (example: `5`)
+- `want`: running time wanted, s (example: `7200`)
+- `logic`: current of the 5 V electronics, A (example: `0.4`)
+
+Steps:
+
+1. `pack`, with `battery_pack`: voltage, energy, sag at the peak. Fixed: `cell_voltage = 3.6`
+2. `volts`, with `math_eval`: nominal voltage. Formula: `3.6*s`, s = `series`
+3. `ohm`, with `math_eval`: resistance of the pack. Formula: `r*s/p`, r = `R`, s = `series`, p = `parallel`
+4. `ah`, with `math_eval`: capacity, Ah. Formula: `c*p`, c = `cell`, p = `parallel`
+5. `time`, with `battery_runtime`: running time, old and cold
+6. `shunt`, with `current_shunt`: measure of the current. Fixed: `V_max = 0.05, V_adc = 3.3, offset = 0.0001`
+7. `five`, with `linear_regulator`: why a linear regulator is a bad idea here. Fixed: `V_out = 5, R_junction = 3`
+
+Rules for the shape:
+
+- A management board with balancing, limits of voltage, current and temperature.
+- A fuse at the first centimetre of the positive wire.
+- Never charge below 0 C.
+
+Not computed: welding of the cells and mechanical protection; transport rules UN 38.3; fire: charge in a safe place.

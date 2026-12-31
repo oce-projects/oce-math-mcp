@@ -38,6 +38,12 @@ in the Software without restriction, subject to including the copyright notice a
 portions. The Software is provided "as is", without warranty of any kind. The code that evaluates the equations was written here;
 tests/refrigerants_reference.json was computed with CoolProp 8.2.0.
 
+thermocouples.json contains the reference functions of the NIST ITS-90 Thermocouple Database, Standard Reference Database 60, a work of
+the United States Government.
+
+cable_ampacity.json contains current-carrying capacities fixed by IEC 60364-5-52, read from a public brochure. The text of the
+standard is not included; the standard and the national rules prevail.
+
 steel_profiles.json contains dimensions fixed by EN 10365, compared between two public tables. The text of the standard is not included.
 
 solar_climate.bin.xz contains monthly means of solar irradiance, diffuse irradiance and air temperature from the NASA Prediction

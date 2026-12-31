@@ -2,6 +2,17 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.49.0 - 2026-12-31
+
+- **Electrical work and electronics (D186), 18 new operations**: `cable_ampacity` (the current that a copper cable carries, by laying
+  method, IEC 60364-5-52), `breaker_selectivity`, `transformer_sizing`, `pv_dc_side`, `inverter_drive` (with the braking resistor),
+  `harmonic_currents`, `genset_sizing`, `linear_regulator`, `temperature_probe` (Pt100 and eight thermocouples), `current_shunt`,
+  `rectifier_filter`, `flyback_converter`, `magnetic_core`, `inductive_clamp`, `battery_runtime`, `field_bus`, `safety_distance`
+  (ISO 13855), `pid_tuning` (from a step test).
+- New drawer `electronic_parts` in level 45: 80 tools.
+- Eight guided projects: `control_cabinet`, `vfd_motor_drive`, `servo_axis_sizing`, `pid_loop_tuning`, `safety_function_machine`,
+  `pv_dc_side`, `sensor_front_end`, `lithium_battery_pack`.
+
 ## 0.48.0 - 2026-12-31
 
 - **`stepper_driver` (D185): the chip that drives a stepper motor overheats, shuts down and steps are lost without an error.** Temperature of

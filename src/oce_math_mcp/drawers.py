@@ -3,7 +3,7 @@
 The 10 computation tools of the contract (`tools.json`) stay as they are. The 4 largest ones
 (`eng_calc` 530 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
 drawers by subject: a drawer holds some operations of its parent tool and only the fields that
-these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 79 tools
+these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 80 tools
 (28 in D122, plus one drawer for each level added since D124)
 instead of 10, but no tool has more than 12 operations: the
 rule comes from an earlier assistant of the maintainer, where 167 flat tools made the local model
@@ -334,20 +334,19 @@ DRAWERS: tuple[Drawer, ...] = (
     Drawer(
         "control_signals",
         "eng_calc",
-        "Control systems, signals and PLC timing (D127). Put the inputs in params; polynomials in s "
-        "are lists of coefficients from the highest power. tf_analysis: num, den, K, feedback none "
-        "or unity (poles, zeros, step figures, error constants). frequency_response: num, den, w "
-        "(rad/s) or f (Hz). routh_hurwitz: coefficients. root_locus: num, den, K (list). "
-        "state_space: num and den, or A, B, C, D; poles, observer_poles. discretize: num, den, Ts, "
-        "method zoh, tustin, tustin_prewarp (w_prewarp), forward_euler, backward_euler. "
-        "filter_design: family butterworth or chebyshev1, band lowpass or highpass, order and "
-        "f_cut, or f_pass, f_stop, rp_dB, rs_dB; fs (Hz) for a digital filter. sampling: fs, f, "
-        "bits, full_scale, bandwidth, f_pass, attenuation_dB. plc_timing: mode response "
-        "(scan_time, input_filter, output_delay), analog_scaling (raw or value, raw_min, raw_max, "
-        "eng_min, eng_max) or pid (scan_time, Kp, Ti, Td). Results in SI units."
-        " kalman_filter: F, H, Q, R, x0, P0, measurements (null when missing), B, u. sensor_fusion: mode "
-        "weighted (values, deviations) or complementary (rates, references, dt, tau). spectrum: samples, fs, "
-        "window hann, rectangular or flattop, peaks.",
+        "Control systems, signals and PLC timing (D127). Put the inputs in params; polynomials in s are lists of "
+        "coefficients from the highest power. tf_analysis: num, den, K, feedback none or unity (poles, zeros, "
+        "step figures, error constants). frequency_response: num, den, w (rad/s) or f (Hz). routh_hurwitz: "
+        "coefficients. root_locus: num, den, K (list). state_space: num and den, or A, B, C, D; poles, "
+        "observer_poles. discretize: num, den, Ts, method zoh, tustin, tustin_prewarp (w_prewarp), forward_euler,"
+        " backward_euler. filter_design: family butterworth or chebyshev1, band lowpass or highpass, order and "
+        "f_cut, or f_pass, f_stop, rp_dB, rs_dB; fs (Hz) for a digital filter. plc_timing: mode response "
+        "(scan_time, input_filter, output_delay), analog_scaling (raw or value, raw_min, raw_max, eng_min, "
+        "eng_max) or pid (scan_time, Kp, Ti, Td). Results in SI units. kalman_filter: F, H, Q, R, x0, P0, "
+        "measurements (null when missing), B, u. sensor_fusion: mode weighted (values, deviations) or "
+        "complementary (rates, references, dt, tau). spectrum: samples, fs, window hann, rectangular or flattop, "
+        "peaks. pid_tuning: K, T, L or times, values, step (test), method simc, imc, cohen_coon or "
+        "ziegler_nichols, lambda, controller: PID and margins.",
         (
             "tf_analysis",
             "frequency_response",
@@ -356,11 +355,11 @@ DRAWERS: tuple[Drawer, ...] = (
             "state_space",
             "discretize",
             "filter_design",
-            "sampling",
             "plc_timing",
             "kalman_filter",
             "sensor_fusion",
             "spectrum",
+            "pid_tuning",
         ),
         fields=("params",),
     ),
@@ -942,7 +941,13 @@ DRAWERS: tuple[Drawer, ...] = (
         "(from the ampacity table, not included), ambient, insulation, grouping_factor. earth_electrode: "
         "electrode rod, hemisphere or plate, resistivity (ohm m), length, diameter, count, spacing, rcd_current. "
         "disconnection_tn: voltage, rated_current, curve B, C or D, length, section, pe_section, "
-        "source_impedance. cable_losses: current, length, section, temperature, hours, price.",
+        "source_impedance. cable_losses: current, length, section, temperature, hours, price. cable_ampacity: "
+        "section (mm2) or current with breaker, method A1 to E, insulation pvc or xlpe, conductors 2 or 3, "
+        "ambient, circuits: current a copper cable carries, smallest section. breaker_selectivity: upstream and "
+        "downstream {In, curve or Im, delay, I2t, Icu, Is}, fault_current: which breaker opens. "
+        "transformer_sizing: S or load, V1, V2, uk, P_cu, P_0, cos_phi: losses, voltage drop, inrush, short "
+        "circuit of a real transformer. pv_dc_side: Isc, strings, fuse_max, V_oc_cold, length, I_mp, V_mp: string"
+        " fuses, cable, switch of solar panels.",
         (
             "voltage_drop",
             "short_circuit",
@@ -950,6 +955,10 @@ DRAWERS: tuple[Drawer, ...] = (
             "earth_electrode",
             "disconnection_tn",
             "cable_losses",
+            "cable_ampacity",
+            "breaker_selectivity",
+            "transformer_sizing",
+            "pv_dc_side",
         ),
         fields=("params",),
     ),
@@ -969,7 +978,11 @@ DRAWERS: tuple[Drawer, ...] = (
         "duty, peak, length}], voltage, margin: power supply, fuses and wires of a machine. engine_starting: kind"
         " ignition (L, R, voltage, dwell or I_max, gap, p, T, n) or starter (displacement, n, R_battery): coil, "
         "spark, cranking current. enclosure_cooling: power, height, width, depth, place, T_out, T_in: closed box,"
-        " fan or cooling unit.",
+        " fan or cooling unit. inverter_drive: power, voltage, altitude, ambient, inertia, n1, stop_time, "
+        "cycle_time, I_chopper, cable_length: drive size, braking resistor. harmonic_currents: current, spectrum "
+        "{order: percent} or load, S_short_circuit, Q_capacitor: distortion, neutral, cable and transformer "
+        "derating. genset_sizing: loads (VA), motor_power, motor_method, altitude, ambient, dip_limit, S: "
+        "generator for loads and a starting motor.",
         (
             "demand_current",
             "power_factor_correction",
@@ -980,6 +993,9 @@ DRAWERS: tuple[Drawer, ...] = (
             "power_budget",
             "engine_starting",
             "enclosure_cooling",
+            "inverter_drive",
+            "harmonic_currents",
+            "genset_sizing",
         ),
         fields=("params",),
     ),
@@ -1642,6 +1658,35 @@ DRAWERS: tuple[Drawer, ...] = (
         fields=("params",),
     ),
     Drawer(
+        "electronic_parts",
+        "eng_calc",
+        "Sensors, small power supplies, protection and buses (D186). Put the inputs in params, SI or [value, "
+        "unit]. sampling: fs, f, bits, full_scale, bandwidth, f_pass, attenuation_dB. linear_regulator: V_in, "
+        "V_out, I, R_th or R_junction, ambient, dropout: heat, chip temperature. temperature_probe: sensor Pt100,"
+        " Pt1000, K, J, T, N, E, R, S or B; R, emf_mV or T; T_cold, wires, wire_resistance, excitation, gain, "
+        "V_ref: temperature and errors. current_shunt: I_max, V_max or R, V_adc, bits, offset, tolerance, "
+        "I_check: shunt, heat, gain, error. rectifier_filter: V_ac, I, C or ripple, f, life_rated: bridge "
+        "rectifier with capacitor, peaks, life. flyback_converter: V_in_min, V_in_max, V_out, I_out, f: turns, "
+        "inductance, voltages of an isolated converter. magnetic_core: L, I_peak, I_rms, A_e, A_w, l_e, B_max, f,"
+        " steinmetz: turns, gap, losses. inductive_clamp: kind coil (L, R, V, V_clamp, rate) or fuse (I_load, C, "
+        "V, R_inrush): diode or clamp of a relay, fuse against inrush. battery_runtime: capacity or energy, "
+        "voltage, load, chemistry, temperature, ageing, resistance, time_needed: running time. field_bus: bus "
+        "modbus_rtu, rs485 or can, baud, length, nodes, registers, messages: length, cycle time, load.",
+        (
+            "sampling",
+            "linear_regulator",
+            "temperature_probe",
+            "current_shunt",
+            "rectifier_filter",
+            "flyback_converter",
+            "magnetic_core",
+            "inductive_clamp",
+            "battery_runtime",
+            "field_bus",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
         "piston_engines",
         "eng_calc",
         "Piston engines (D160), 2 and 4 strokes. engine_power: bore, stroke, cylinders, strokes, n and one of "
@@ -1784,7 +1829,8 @@ DRAWERS: tuple[Drawer, ...] = (
         "is reached. backup_plan: data, daily_change, keep_fulls, daily_kept, compression, rate, window, copies: "
         "space and time. gauge_rr: data [operator][part][reading], tolerance: repeatability and reproducibility "
         "of a gauge. length_measurement: length, T_part, T_scale (to 20 C); thread_d, P (three wires); sine_bar, "
-        "angle_deg: corrected measures.",
+        "angle_deg: corrected measures. safety_distance: device light_curtain, beams, mat, two_hand or guard, "
+        "t_device, t_logic, t_machine, resolution, distance: ISO 13855.",
         (
             "component_reliability",
             "system_reliability",
@@ -1797,6 +1843,7 @@ DRAWERS: tuple[Drawer, ...] = (
             "backup_plan",
             "gauge_rr",
             "length_measurement",
+            "safety_distance",
         ),
         fields=("params",),
     ),

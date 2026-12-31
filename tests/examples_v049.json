@@ -1,0 +1,20 @@
+{
+ "cable_ampacity": [{"current": 28, "breaker": 32, "method": "B1", "ambient": [35, "C"], "circuits": 3}, {"section": 16, "method": "D1", "insulation": "xlpe"}],
+ "breaker_selectivity": [{"upstream": {"In": 63, "curve": "C"}, "downstream": {"In": 16, "curve": "C", "Icu": 6000}, "fault_current": 2500}],
+ "transformer_sizing": [{"S": [250, "kVA"], "V1": 20000, "V2": 400, "uk": 4, "P_cu": 3250, "P_0": 425, "load": [180, "kVA"], "cos_phi": 0.9, "hours": 4000}],
+ "pv_dc_side": [{"Isc": 13.9, "strings": 3, "fuse_max": 25, "V_oc_cold": 620, "length": 25, "V_mp": 500, "I_mp": 13}],
+ "inverter_drive": [{"power": [7.5, "kW"], "inertia": 0.6, "n1": [1450, "rpm"], "stop_time": 2, "cycle_time": 30, "I_chopper": 20, "cable_length": 30}],
+ "harmonic_currents": [{"current": 100, "load": "led_and_computers"}, {"current": 200, "spectrum": {"5": 35, "7": 12, "11": 8}, "S_short_circuit": [8, "MVA"], "Q_capacitor": [150, "kvar"]}],
+ "genset_sizing": [{"loads": [6, "kVA"], "motor_power": 4000, "altitude": 600, "ambient": [35, "C"], "S": [40, "kVA"]}],
+ "linear_regulator": [{"V_in": 12, "V_out": 5, "I": 0.3, "R_th": 60}],
+ "temperature_probe": [{"sensor": "Pt100", "R": 119.4, "wires": 2, "wire_resistance": 0.3, "excitation": 0.001}, {"sensor": "K", "emf_mV": 8.2, "T_cold": [23, "C"], "gain": 100, "V_ref": 3.3}],
+ "current_shunt": [{"I_max": 20, "V_max": 0.05, "V_adc": 3.3, "offset": 0.0001, "I_check": 1}],
+ "rectifier_filter": [{"V_ac": 18, "I": 2, "ripple": 3, "life_rated": [5000, "h"]}],
+ "flyback_converter": [{"V_in_min": 120, "V_in_max": 375, "V_out": 12, "I_out": 2, "f": 65000, "V_reflected": 100, "leakage": [8, "uH"]}],
+ "magnetic_core": [{"L": [500, "uH"], "I_peak": 1.2, "I_rms": 0.5, "A_e": [52, "mm2"], "A_w": [80, "mm2"], "l_e": [58, "mm"], "f": 65000, "dI": 0.8, "steinmetz": [1.6, 1.4, 2.5], "V_e": [3000, "mm3"]}],
+ "inductive_clamp": [{"L": 0.1, "R": 48, "V": 24, "V_clamp": 36, "rate": 2}, {"kind": "fuse", "I_load": 1.5, "C": [470, "uF"], "V": 24, "R_inrush": 0.5}],
+ "battery_runtime": [{"capacity": [20, "Ah"], "voltage": 25.6, "chemistry": "lifepo4", "load": 120, "temperature": [5, "C"], "resistance": 0.02, "time_needed": [2, "h"]}],
+ "field_bus": [{"baud": 19200, "nodes": 8, "registers": 10, "length": 300}, {"bus": "can", "baud": 500000, "length": 40, "messages": [[8, 400], [4, 200]]}],
+ "safety_distance": [{"t_device": 0.015, "t_logic": 0.02, "t_machine": 0.2, "resolution": [14, "mm"], "distance": 0.6}],
+ "pid_tuning": [{"K": 2, "T": 50, "L": 8}, {"times": [0, 5, 10, 15, 20, 30, 40, 60, 80, 100, 150, 200], "values": [20, 20, 20.4, 23, 26.2, 31.5, 35, 38.6, 39.5, 39.8, 40, 40], "step": 10, "controller": "PID"}]
+}

@@ -48,7 +48,12 @@ def bad(op: str, **params: object) -> str:
 
 def test_drawer_and_level_18() -> None:
     d = next(x for x in drawers.DRAWERS if x.name == "control_signals")
-    assert d.parent == "eng_calc" and d.ops[: len(OPS)] == OPS
+    kept = tuple(o for o in OPS if o != "sampling")
+    assert d.parent == "eng_calc" and d.ops[: len(kept)] == kept
+    parts = next(
+        x for x in drawers.DRAWERS if x.name == "electronic_parts"
+    )  # D186: the drawer was full
+    assert "sampling" in parts.ops
     lv = next(x for x in levels.LEVELS if x.number == 18)
     assert lv.tools == ("control_signals",)
 

@@ -1071,14 +1071,6 @@
   "about": "family butterworth or chebyshev1, band lowpass or highpass, order and f_cut, or f_pass, f_stop, rp_dB, rs_dB; fs (Hz) for a digital filter",
   "keys": "band (lowpass|highpass), f_cut, f_pass, f_stop, family (butterworth|chebyshev1), fs, order, rp_dB, rs_dB"
  },
- "sampling": {
-  "tool": "eng_calc",
-  "subject": "control_signals",
-  "title": "control systems, signals and PLC timing",
-  "what": "sampling frequency, aliasing, resolution of a converter",
-  "about": "fs, f, bits, full_scale, bandwidth, f_pass, attenuation_dB",
-  "keys": "attenuation_dB, bandwidth, bits, f, f_pass, fs, full_scale"
- },
  "plc_timing": {
   "tool": "eng_calc",
   "subject": "control_signals",
@@ -1210,6 +1202,19 @@
     -1
    ],
    "fs": 100
+  }
+ },
+ "pid_tuning": {
+  "tool": "eng_calc",
+  "subject": "control_signals",
+  "title": "control systems, signals and PLC timing",
+  "what": "PID tuning from a step response, lambda tuning, SIMC, Cohen-Coon, anti-windup",
+  "about": "K, T, L or times, values, step (test), method simc, imc, cohen_coon or ziegler_nichols, lambda, controller: PID and margins",
+  "keys": "K, L, T, controller (PI|PID), lambda, method (simc|imc|cohen_coon|ziegler_nichols), step, times, values, y0",
+  "example": {
+   "K": 2,
+   "T": 50,
+   "L": 8
   }
  },
  "tool_life": {
@@ -1638,7 +1643,7 @@
   "tool": "eng_calc",
   "subject": "eng_machine_design",
   "title": "shared by many projects: operating point, duty cycle, heating, motor choice, costs; bolts, welds, pins, springs, slings",
-  "what": "helical spring: stiffness, stress, solid length, fatigue, tension spring with hooks",
+  "what": "compression spring, helical spring: stiffness, stress, solid length, fatigue, tension spring with hooks",
   "about": "d, D, Na, G, F, L0, ends: rate, stress, solid length; F_min, F_max, R_m (fatigue), F_initial (tension spring), rho, excitation",
   "keys": "D, D_o, F, F_initial, F_max, F_min, G, L0, Na, R_m, d, deflection, ends (plain|plain_ground|squared|squared_ground), excitation, peened, rho",
   "example": {
@@ -4007,6 +4012,86 @@
   "about": "current, length, section, temperature, hours, price",
   "keys": "current, hours, length, material (copper|aluminium), price, section, system (three_phase|single_phase|dc), temperature"
  },
+ "cable_ampacity": {
+  "tool": "eng_calc",
+  "subject": "electrical_installations",
+  "title": "electrical installations: cables, short circuit, protection, earthing; loads, power factor, motors, light, PV strings",
+  "what": "ampacity of a cable, cable section for a current, laying method, wires in conduit, grouping of cables",
+  "about": "section (mm2) or current with breaker, method A1 to E, insulation pvc or xlpe, conductors 2 or 3, ambient, circuits: current a copper cable carries, smallest section",
+  "keys": "ambient, arrangement, breaker, circuits, conductors, current, insulation (pvc|xlpe|epr), method (A1|A2|B1|B2|C|D1|D2|E), section, soil_resistivity",
+  "example": {
+   "current": 28,
+   "breaker": 32,
+   "method": "B1",
+   "ambient": [
+    35,
+    "C"
+   ],
+   "circuits": 3
+  }
+ },
+ "breaker_selectivity": {
+  "tool": "eng_calc",
+  "subject": "electrical_installations",
+  "title": "electrical installations: cables, short circuit, protection, earthing; loads, power factor, motors, light, PV strings",
+  "what": "selectivity between two circuit breakers, coordination, breaking capacity",
+  "about": "upstream and downstream {In, curve or Im, delay, I2t, Icu, Is}, fault_current: which breaker opens",
+  "keys": "downstream, fault_current, upstream",
+  "example": {
+   "upstream": {
+    "In": 63,
+    "curve": "C"
+   },
+   "downstream": {
+    "In": 16,
+    "curve": "C",
+    "Icu": 6000
+   },
+   "fault_current": 2500
+  }
+ },
+ "transformer_sizing": {
+  "tool": "eng_calc",
+  "subject": "electrical_installations",
+  "title": "electrical installations: cables, short circuit, protection, earthing; loads, power factor, motors, light, PV strings",
+  "what": "power transformer: size in kVA, losses, efficiency, voltage regulation, inrush current",
+  "about": "S or load, V1, V2, uk, P_cu, P_0, cos_phi: losses, voltage drop, inrush, short circuit of a real transformer",
+  "keys": "P_0, P_cu, S, V1, V2, cos_phi, growth, hours, inrush, lagging (yes|no), load, phases, uk",
+  "example": {
+   "S": [
+    250,
+    "kVA"
+   ],
+   "V1": 20000,
+   "V2": 400,
+   "uk": 4,
+   "P_cu": 3250,
+   "P_0": 425,
+   "load": [
+    180,
+    "kVA"
+   ],
+   "cos_phi": 0.9,
+   "hours": 4000
+  }
+ },
+ "pv_dc_side": {
+  "tool": "eng_calc",
+  "subject": "electrical_installations",
+  "title": "electrical installations: cables, short circuit, protection, earthing; loads, power factor, motors, light, PV strings",
+  "what": "solar panel string fuses, dc cable, reverse current, dc switch",
+  "about": "Isc, strings, fuse_max, V_oc_cold, length, I_mp, V_mp: string fuses, cable, switch of solar panels",
+  "keys": "I_mp, Isc, V_mp, V_oc_cold, drop_limit, fuse_max, length, section, strings",
+  "example": {
+   "Isc": 13.9,
+   "strings": 3,
+   "fuse_max": 25,
+   "V_oc_cold": 620,
+   "length": 25,
+   "V_mp": 500,
+   "I_mp": 13
+  }
+ },
  "demand_current": {
   "tool": "eng_calc",
   "subject": "electrical_loads",
@@ -4086,7 +4171,7 @@
   "tool": "eng_calc",
   "subject": "electrical_loads",
   "title": "electrical installations: cables, short circuit, protection, earthing; loads, power factor, motors, light, PV strings",
-  "what": "photovoltaic strings: panels in series and in parallel for each inverter, voltage at cold, MPPT limits",
+  "what": "how many solar panels in a string: photovoltaic strings, panels in series and in parallel for each inverter, voltage at cold, MPPT limits",
   "about": "Voc, Vmp, Isc, beta_voc, tolerance (of the data sheet, 0.03), T_min, T_max, V_max, V_mppt_min, V_mppt_max, V_start, I_max, mppt_count, mppt_power, module_power: modules in series and in parallel",
   "keys": "I_max, Isc, T_max, T_min, V_max, V_mppt_max, V_mppt_min, V_start, Vmp, Voc, alpha_isc, beta_vmp, beta_voc, inverter_power, module_power, mppt_count, mppt_power, power, pv_power_max, strings_per_mppt, tolerance",
   "example": {
@@ -4113,7 +4198,7 @@
   "tool": "eng_calc",
   "subject": "electrical_loads",
   "title": "electrical installations: cables, short circuit, protection, earthing; loads, power factor, motors, light, PV strings",
-  "what": "power supply of a machine: sum of loads, fuses, wire size at low voltage",
+  "what": "power supply of a machine: sum of loads, fuses, wire size at low voltage, power supply size for a 3D printer",
   "about": "loads [{name, power or current, voltage, duty, peak, length}], voltage, margin: power supply, fuses and wires of a machine",
   "keys": "drop_limit, length, loads, margin, simultaneity, voltage",
   "example": {
@@ -4190,6 +4275,65 @@
    "T_in": [
     40,
     "C"
+   ]
+  }
+ },
+ "inverter_drive": {
+  "tool": "eng_calc",
+  "subject": "electrical_loads",
+  "title": "electrical installations: cables, short circuit, protection, earthing; loads, power factor, motors, light, PV strings",
+  "what": "variable frequency drive, inverter for a motor, braking resistor, motor cable length",
+  "about": "power, voltage, altitude, ambient, inertia, n1, stop_time, cycle_time, I_chopper, cable_length: drive size, braking resistor",
+  "keys": "I_chopper, V_chopper, altitude, ambient, cable_length, cos_phi, cycle_time, efficiency, friction_torque, inertia, motor_current, motor_efficiency, n1, n2, overload, power, stop_time, voltage",
+  "example": {
+   "power": [
+    7.5,
+    "kW"
+   ],
+   "inertia": 0.6,
+   "n1": [
+    1450,
+    "rpm"
+   ],
+   "stop_time": 2,
+   "cycle_time": 30,
+   "I_chopper": 20,
+   "cable_length": 30
+  }
+ },
+ "harmonic_currents": {
+  "tool": "eng_calc",
+  "subject": "electrical_loads",
+  "title": "electrical installations: cables, short circuit, protection, earthing; loads, power factor, motors, light, PV strings",
+  "what": "harmonics, total harmonic distortion, neutral current, K factor, resonance with capacitors",
+  "about": "current, spectrum {order: percent} or load, S_short_circuit, Q_capacitor: distortion, neutral, cable and transformer derating",
+  "keys": "Q_capacitor, S_short_circuit, ampacity, current, e, load, phases, q, spectrum",
+  "example": {
+   "current": 100,
+   "load": "led_and_computers"
+  }
+ },
+ "genset_sizing": {
+  "tool": "eng_calc",
+  "subject": "electrical_loads",
+  "title": "electrical installations: cables, short circuit, protection, earthing; loads, power factor, motors, light, PV strings",
+  "what": "size of a generator to start a motor, voltage dip, altitude derating",
+  "about": "loads (VA), motor_power, motor_method, altitude, ambient, dip_limit, S: generator for loads and a starting motor",
+  "keys": "S, altitude, ambient, aspiration (natural|turbo), dip_limit, loads, margin, motor_cos_phi, motor_efficiency, motor_method (direct|star_delta|soft_starter|inverter), motor_power, motor_ratio, nonlinear, xd",
+  "example": {
+   "loads": [
+    6,
+    "kVA"
+   ],
+   "motor_power": 4000,
+   "altitude": 600,
+   "ambient": [
+    35,
+    "C"
+   ],
+   "S": [
+    40,
+    "kVA"
    ]
   }
  },
@@ -6792,6 +6936,189 @@
    "travel": 0.04
   }
  },
+ "sampling": {
+  "tool": "eng_calc",
+  "subject": "electronic_parts",
+  "title": "power electronics and circuit boards: converters, MOSFET, tracks, impedance, circuits, noise, filters, antennas",
+  "what": "sampling frequency, aliasing, resolution of a converter",
+  "about": "fs, f, bits, full_scale, bandwidth, f_pass, attenuation_dB",
+  "keys": "attenuation_dB, bandwidth, bits, f, f_pass, fs, full_scale"
+ },
+ "linear_regulator": {
+  "tool": "eng_calc",
+  "subject": "electronic_parts",
+  "title": "power electronics and circuit boards: converters, MOSFET, tracks, impedance, circuits, noise, filters, antennas",
+  "what": "linear voltage regulator, LDO: heat, junction temperature, dropout",
+  "about": "V_in, V_out, I, R_th or R_junction, ambient, dropout: heat, chip temperature",
+  "keys": "I, I_q, R_junction, R_th, T_max, V_in, V_in_min, V_out, ambient, dropout, psrr_db, ripple",
+  "example": {
+   "V_in": 12,
+   "V_out": 5,
+   "I": 0.3,
+   "R_th": 60
+  }
+ },
+ "temperature_probe": {
+  "tool": "eng_calc",
+  "subject": "electronic_parts",
+  "title": "power electronics and circuit boards: converters, MOSFET, tracks, impedance, circuits, noise, filters, antennas",
+  "what": "Pt100 and thermocouple: resistance or voltage to temperature, cold junction, wire error",
+  "about": "sensor Pt100, Pt1000, K, J, T, N, E, R, S or B; R, emf_mV or T; T_cold, wires, wire_resistance, excitation, gain, V_ref: temperature and errors",
+  "keys": "R, T, T_cold, V_ref, bits, emf_mV, excitation, gain, self_heating, sensor, tolerance_class (AA|A|B|C), wire_resistance, wires",
+  "example": {
+   "sensor": "Pt100",
+   "R": 119.4,
+   "wires": 2,
+   "wire_resistance": 0.3,
+   "excitation": 0.001
+  }
+ },
+ "current_shunt": {
+  "tool": "eng_calc",
+  "subject": "electronic_parts",
+  "title": "power electronics and circuit boards: converters, MOSFET, tracks, impedance, circuits, noise, filters, antennas",
+  "what": "current sensing with a shunt resistor: value, power, amplifier gain, error",
+  "about": "I_max, V_max or R, V_adc, bits, offset, tolerance, I_check: shunt, heat, gain, error",
+  "keys": "I_check, I_max, R, V_adc, V_max, bidirectional (yes|no), bits, dT, drift, gain_error, offset, power_rating, tolerance",
+  "example": {
+   "I_max": 20,
+   "V_max": 0.05,
+   "V_adc": 3.3,
+   "offset": 0.0001,
+   "I_check": 1
+  }
+ },
+ "rectifier_filter": {
+  "tool": "eng_calc",
+  "subject": "electronic_parts",
+  "title": "power electronics and circuit boards: converters, MOSFET, tracks, impedance, circuits, noise, filters, antennas",
+  "what": "rectifier bridge with smoothing capacitor: ripple, capacitance, peak current, capacitor life",
+  "about": "V_ac, I, C or ripple, f, life_rated: bridge rectifier with capacitor, peaks, life",
+  "keys": "C, I, R_source, T_ambient, T_rated, V_ac, V_diode, bridge (yes|no), f, life_rated, mains_tolerance, ripple, ripple_rated",
+  "example": {
+   "V_ac": 18,
+   "I": 2,
+   "ripple": 3,
+   "life_rated": [
+    5000,
+    "h"
+   ]
+  }
+ },
+ "flyback_converter": {
+  "tool": "eng_calc",
+  "subject": "electronic_parts",
+  "title": "power electronics and circuit boards: converters, MOSFET, tracks, impedance, circuits, noise, filters, antennas",
+  "what": "flyback converter: turns ratio, primary inductance, transistor voltage",
+  "about": "V_in_min, V_in_max, V_out, I_out, f: turns, inductance, voltages of an isolated converter",
+  "keys": "I_out, V_diode, V_in_max, V_in_min, V_out, V_reflected, V_spike, duty_max, efficiency, f, leakage, ripple_ratio, turns_ratio",
+  "example": {
+   "V_in_min": 120,
+   "V_in_max": 375,
+   "V_out": 12,
+   "I_out": 2,
+   "f": 65000,
+   "V_reflected": 100,
+   "leakage": [
+    8,
+    "uH"
+   ]
+  }
+ },
+ "magnetic_core": {
+  "tool": "eng_calc",
+  "subject": "electronic_parts",
+  "title": "power electronics and circuit boards: converters, MOSFET, tracks, impedance, circuits, noise, filters, antennas",
+  "what": "inductor or transformer core: turns, air gap, saturation, core losses, skin depth",
+  "about": "L, I_peak, I_rms, A_e, A_w, l_e, B_max, f, steinmetz: turns, gap, losses",
+  "keys": "A_e, A_w, B_max, I_peak, I_rms, J, L, V_e, dI, f, fill, l_e, mu_r, steinmetz, turn_length, turns",
+  "example": {
+   "L": [
+    500,
+    "uH"
+   ],
+   "I_peak": 1.2,
+   "I_rms": 0.5,
+   "A_e": [
+    52,
+    "mm2"
+   ],
+   "A_w": [
+    80,
+    "mm2"
+   ],
+   "l_e": [
+    58,
+    "mm"
+   ],
+   "f": 65000,
+   "dI": 0.8,
+   "steinmetz": [
+    1.6,
+    1.4,
+    2.5
+   ],
+   "V_e": [
+    3000,
+    "mm3"
+   ]
+  }
+ },
+ "inductive_clamp": {
+  "tool": "eng_calc",
+  "subject": "electronic_parts",
+  "title": "power electronics and circuit boards: converters, MOSFET, tracks, impedance, circuits, noise, filters, antennas",
+  "what": "flyback diode or TVS of a relay or solenoid, release time; choice of a fuse, inrush I2t",
+  "about": "kind coil (L, R, V, V_clamp, rate) or fuse (I_load, C, V, R_inrush): diode or clamp of a relay, fuse against inrush",
+  "keys": "C, I, I2t_fuse, I_load, L, R, R_inrush, V, V_clamp, ambient, clamp, kind (coil|fuse), rate",
+  "example": {
+   "L": 0.1,
+   "R": 48,
+   "V": 24,
+   "V_clamp": 36,
+   "rate": 2
+  }
+ },
+ "battery_runtime": {
+  "tool": "eng_calc",
+  "subject": "electronic_parts",
+  "title": "power electronics and circuit boards: converters, MOSFET, tracks, impedance, circuits, noise, filters, antennas",
+  "what": "battery autonomy, UPS run time, lithium or lead battery with a load",
+  "about": "capacity or energy, voltage, load, chemistry, temperature, ageing, resistance, time_needed: running time",
+  "keys": "V_cutoff, ageing, capacity, chemistry (lithium|lifepo4|lead), efficiency, energy, load, peukert, rated_hours, resistance, temperature, time_needed, usable, voltage",
+  "example": {
+   "capacity": [
+    20,
+    "Ah"
+   ],
+   "voltage": 25.6,
+   "chemistry": "lifepo4",
+   "load": 120,
+   "temperature": [
+    5,
+    "C"
+   ],
+   "resistance": 0.02,
+   "time_needed": [
+    2,
+    "h"
+   ]
+  }
+ },
+ "field_bus": {
+  "tool": "eng_calc",
+  "subject": "electronic_parts",
+  "title": "power electronics and circuit boards: converters, MOSFET, tracks, impedance, circuits, noise, filters, antennas",
+  "what": "industrial bus Modbus RS-485 CAN: cable length, cycle time, bus load",
+  "about": "bus modbus_rtu, rs485 or can, baud, length, nodes, registers, messages: length, cycle time, load",
+  "keys": "baud, bus (modbus_rtu|rs485|can), extended (yes|no), length, messages, node_delay, nodes, polls, registers, sample_point, turnaround",
+  "example": {
+   "baud": 19200,
+   "nodes": 8,
+   "registers": 10,
+   "length": 300
+  }
+ },
  "engine_power": {
   "tool": "eng_calc",
   "subject": "piston_engines",
@@ -8265,6 +8592,24 @@
     "mm"
    ],
    "tilt_deg": 0.01
+  }
+ },
+ "safety_distance": {
+  "tool": "eng_calc",
+  "subject": "reliability_production",
+  "title": "reliability, maintenance and production: MTBF, redundancy, availability, spares, replacement, lots, OEE, backups",
+  "what": "safety distance of a light curtain or two-hand control, ISO 13855, stopping time",
+  "about": "device light_curtain, beams, mat, two_hand or guard, t_device, t_logic, t_machine, resolution, distance: ISO 13855",
+  "keys": "device (light_curtain|beams|mat|two_hand|guard), distance, guard_opening, height, margin, resolution, t_device, t_logic, t_machine",
+  "example": {
+   "t_device": 0.015,
+   "t_logic": 0.02,
+   "t_machine": 0.2,
+   "resolution": [
+    14,
+    "mm"
+   ],
+   "distance": 0.6
   }
  },
  "heat_emitter": {
