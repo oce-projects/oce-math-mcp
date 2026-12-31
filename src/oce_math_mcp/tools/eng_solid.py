@@ -236,7 +236,27 @@ _ENDS = {  # coils beyond the active ones, coils in the solid length
 }
 
 
-@op("spring_helical", ("d", "D", "D_o", "Na", "G", "F", "deflection", "ends", "L0", "rho"))
+@op(
+    "spring_helical",
+    (
+        "d",
+        "D",
+        "D_o",
+        "Na",
+        "G",
+        "F",
+        "deflection",
+        "ends",
+        "L0",
+        "rho",
+        "F_min",
+        "F_max",
+        "R_m",
+        "peened",
+        "F_initial",
+        "excitation",
+    ),
+)
 def _spring(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     d = need(p, "d", "length")
     key = one_of(p, ("D", "D_o"), "the mean diameter D or the outer diameter D_o")
@@ -272,6 +292,49 @@ def _spring(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
             F = k * y
         out |= {"F": F, "deflection": y, "tau": KB * F * tk, "tau_wahl": KW * F * tk}
         formulas += ["deflection = F / k", "tau = K_B 8 F D / (pi d^3); tau_wahl with K_W"]
+    if p.get("F_initial") is not None:  # D183: tension spring wound with an initial pull
+        first = need(p, "F_initial", "force")
+        if "F" not in out:
+            raise ToolError("INVALID_ARGUMENT", "params.F_initial, of a tension spring, needs F.")
+        if out["F"] < first:
+            raise ToolError("INVALID_ARGUMENT", "The spring does not open below F_initial.")
+        out["deflection"] = (out["F"] - first) / k
+        bend = (4 * C * C - C - 1) / (4 * C * (C - 1))
+        out["sigma_hook"] = out["F"] * (bend * 16 * D / (math.pi * d**3) + 4 / (math.pi * d * d))
+        formulas.append(
+            "tension spring: deflection = (F - F_initial)/k; hook sigma = F (K 16 D/(pi d^3) + 4/(pi d^2))"
+        )
+    if p.get("F_max") is not None:
+        low, high = (
+            qty(p, "F_min", "force", positive=False, default=0.0) or 0.0,
+            need(p, "F_max", "force"),
+        )
+        if not 0 <= low < high:
+            raise ToolError("INVALID_ARGUMENT", "0 <= F_min < F_max is needed.")
+        rm = need(p, "R_m", "pressure")
+        peened = str(p.get("peened", "no")).lower() in ("yes", "true")
+        alt, mean = KB * (high - low) / 2 * tk, KB * (high + low) / 2 * tk
+        # Zimmerli: strength for endless life, the same for all spring steels below 10 mm of wire
+        sa, sm = (398e6, 534e6) if peened else (241e6, 379e6)
+        su = 0.67 * rm
+        if su <= sm:
+            raise ToolError(
+                "INVALID_ARGUMENT",
+                "params.R_m is the tensile strength of the wire: about 1500 to 2200 MPa.",
+            )
+        endless = sa / (1 - sm / su)
+        out |= {
+            "tau_alternating": alt,
+            "tau_mean": mean,
+            "fatigue_safety": 1 / (alt / endless + mean / su),
+        }
+        formulas.append(
+            "endless life: Zimmerli 241/379 MPa (peened 398/534), Goodman 1/n = tau_a/S_se + tau_m/(0.67 Rm)"
+        )
+        if out["fatigue_safety"] < 1:
+            ctx.warn("The spring breaks by fatigue: thicker wire, more coils or less stroke.")
+        if d > 0.010:
+            ctx.warn("Fatigue data hold for wire up to 10 mm.")
     if p.get("ends") is not None:
         ends = choice(p, "ends", tuple(_ENDS))
         extra, solid = _ENDS[ends]
@@ -298,10 +361,22 @@ def _spring(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         formulas.append(
             "f_n = (1/2) sqrt(k / m_active), ends on parallel plates, m_active = rho (pi d^2 / 4) pi D Na"
         )
+    if p.get("excitation") is not None:
+        if "f_n" not in out:
+            raise ToolError(
+                "INVALID_ARGUMENT", "params.excitation needs rho, for the frequency of the spring."
+            )
+        out["frequency_ratio"] = out["f_n"] / need(p, "excitation", "frequency")
+        if out["frequency_ratio"] < 13:
+            ctx.warn(
+                "The coils can surge: the frequency of the spring should be 13 times that of the motion, or more."
+            )
     ctx.formula = "; ".join(formulas)
     ctx.formatted = f"Stiffness {fmt_float(k / 1e3, 4)} N/mm, index C = {fmt_float(C, 3)}" + (
         f", tau {mpa(out['tau'])}." if "tau" in out else "."
     )
+    if "fatigue_safety" in out:
+        ctx.formatted += f" Fatigue safety {fmt_float(out['fatigue_safety'], 2)}."
     ctx.units = units_for(
         out,
         {
@@ -320,6 +395,11 @@ def _spring(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
             "tau_solid": "Pa",
             "m_active": "kg",
             "f_n": "Hz",
+            "sigma_hook": "Pa",
+            "tau_alternating": "Pa",
+            "tau_mean": "Pa",
+            "fatigue_safety": "1",
+            "frequency_ratio": "1",
         },
     )
     return out
@@ -343,6 +423,11 @@ def _spring(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         "L",
         "alpha_hub",
         "clearance",
+        "Rz_hub",
+        "Rz_shaft",
+        "n",
+        "rho",
+        "Re_hub",
     ),
 )
 def _fit(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
@@ -365,7 +450,23 @@ def _fit(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     assert ns is not None
     kh = (Do**2 + d**2) / sq_diff(Do, d)
     ks = (d**2 + di**2) / sq_diff(d, di)
-    pc = delta / (d * ((kh + nh) / Eh + (ks - ns) / Es))
+    lost, spin = 0.0, 0.0
+    if (
+        p.get("Rz_hub") is not None or p.get("Rz_shaft") is not None
+    ):  # D183: the peaks are flattened
+        lost = 0.8 * (need(p, "Rz_hub", "length") + need(p, "Rz_shaft", "length"))
+    w = qty(p, "n", "angular_velocity", need=False)
+    if w is not None:  # the hub opens more than the shaft grows
+        rho = need(p, "rho", "density")
+        hub = rho * w * w * d / (4 * Eh) * ((3 + nh) * Do**2 + (1 - nh) * d**2) / 4
+        core = rho * w * w * d / (4 * Es) * ((3 + ns) * di**2 + (1 - ns) * d**2) / 4
+        spin = hub - core
+    if lost + spin >= delta:
+        raise ToolError(
+            "INVALID_ARGUMENT",
+            "Nothing is left of the interference: roughness and speed take it all.",
+        )
+    pc = (delta - lost - spin) / (d * ((kh + nh) / Eh + (ks - ns) / Es))
     st_h = pc * kh
     out: dict[str, Any] = {
         "p": pc,
@@ -382,6 +483,21 @@ def _fit(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         "sigma_t_shaft = -p (d^2 + d_i^2)/(d^2 - d_i^2) at the contact",
         "sigma_vm_hub = sqrt(sigma_t^2 - sigma_t sigma_r + sigma_r^2) at the hub bore",
     ]
+    if lost:
+        out["delta_effective"] = delta - lost
+        formulas.append("delta_effective = delta - 0.8 (Rz_hub + Rz_shaft) (DIN 7190-1)")
+    if w is not None:
+        out["n_release"] = w * math.sqrt((delta - lost) / spin) if spin > 0 else None
+        formulas.append(
+            "speed: the interference drops by rho w^2 d ((3 + nu) D_o^2 + (1 - nu) d^2)/(16 E) of the hub less that of the shaft"
+        )
+        ctx.warn(
+            "The stresses are those of the pressure only: the spinning adds its own, see the hub at high speed."
+        )
+    if p.get("Re_hub") is not None:
+        out["yield_safety_hub"] = need(p, "Re_hub", "pressure") / out["sigma_vm_hub"]
+        if out["yield_safety_hub"] < 1:
+            ctx.warn("The hub yields at the bore: less interference or a thicker hub.")
     if di > 0:
         out["sigma_t_shaft_inner"] = -2 * pc * d**2 / sq_diff(d, di)
         formulas.append("sigma_t at the bore of the hollow shaft = -2 p d^2 / (d^2 - d_i^2)")
@@ -408,7 +524,14 @@ def _fit(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         f" Transmissible torque {fmt_float(out['T'], 3)} Nm." if "T" in out else ""
     )
     ctx.units = {
-        k: ("N" if k == "F_axial" else "Nm" if k == "T" else "K" if k == "dT_assembly" else "Pa")
+        k: {
+            "F_axial": "N",
+            "T": "Nm",
+            "dT_assembly": "K",
+            "delta_effective": "m",
+            "n_release": "rad/s",
+            "yield_safety_hub": "1",
+        }.get(k, "Pa")
         for k in out
     }
     return out

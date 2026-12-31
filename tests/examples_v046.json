@@ -1,0 +1,21 @@
+{
+ "steel_profile": [{"profile": "IPE 200", "fy": [235, "MPa"]}, {"series": "HEA", "W_needed": [200, "cm3"]}, {"profile": "RHS 100x50x4", "forming": "cold", "length": 3}],
+ "cam_profile": [{"lift": [10, "mm"], "rise_deg": 90, "dwell_deg": 30, "n": [300, "rpm"], "base_radius": [30, "mm"], "roller_radius": [10, "mm"], "mass": 1, "stiffness": 5000, "preload": 100, "width": [10, "mm"]}, {"lift": [8, "mm"], "rise_deg": 75, "law": "poly_345", "n": [3000, "rpm"], "base_radius": [20, "mm"], "follower": "flat", "points": 5}],
+ "bolted_joint": [{"size": "M12", "grade": "10.9", "clamp_length": [40, "mm"], "load_max": 15000, "load_min": 0, "clamp_force": 5000}],
+ "bolt_group": [{"bolts": [[0, 0], [0.08, 0], [0, 0.1], [0.08, 0.1]], "Fy": -10000, "x": 0.3, "shear_resistance": 38000}],
+ "weld_group": [{"welds": [[0, 0, 0, 0.1], [0.08, 0, 0.08, 0.1]], "a": 0.004, "Fy": -5000, "x": 0.2, "steel": "S235"}],
+ "pin_joint": [{"F": 50000, "t_middle": [20, "mm"], "t_outer": [12, "mm"], "gap": [1, "mm"], "d": [24, "mm"], "fy_pin": [640, "MPa"], "fu_pin": [800, "MPa"], "fy_plate": [235, "MPa"]}],
+ "disc_spring": [{"D_o": [50, "mm"], "D_i": [25.4, "mm"], "t": [3, "mm"], "h0": [1.1, "mm"], "deflection": [0.825, "mm"]}, {"D_o": [50, "mm"], "D_i": [25.4, "mm"], "t": [3, "mm"], "h0": [1.1, "mm"], "F": 15000, "parallel": 2, "series": 4}],
+ "torsion_spring": [{"d": [3, "mm"], "D": [25, "mm"], "N": 6, "torque": 2}, {"kind": "leaf", "L": 0.4, "b": [50, "mm"], "t": [6, "mm"], "leaves": 4, "F": 1500}],
+ "sling_load": [{"mass": 2000, "legs": 4, "angle_deg": 45, "wll": 2000}],
+ "shaft_coupling": [{"torque": 5, "stiffness": 500, "J_motor": 0.0002, "J_load": 0.0005, "rated_torque": 10}, {"kind": "clamp", "torque": 5, "d": [12, "mm"], "screws": 2, "size": "M4"}],
+ "bearing_pair": [{"Fr_A": 5200, "Fr_B": 6800, "Fa": 1600, "Y_A": 1.6, "Y_B": 1.48, "C_A": 68800, "C_B": 83900, "n": [1000, "rpm"]}],
+ "oil_film": [{"kind": "line", "F": 20000, "length": [20, "mm"], "R_x": [10, "mm"], "speed": 10, "viscosity": 0.02, "roughness_1": [0.4, "um"]}],
+ "gear_tooth": [{"m": [3, "mm"], "z1": 12, "z2": 24, "x1": 0.6, "x2": 0.36}, {"m": [2, "mm"], "z1": 20, "z2": 41, "beta_deg": 15, "thinning": [0.05, "mm"]}],
+ "gear_strength": [{"m": [3, "mm"], "z1": 20, "z2": 60, "b": [30, "mm"], "T1": 100, "sigma_F_lim": [430, "MPa"], "sigma_H_lim": [1500, "MPa"]}],
+ "position_tolerance": [{"hole_min": [6.6, "mm"], "pin_max": [6, "mm"], "tolerance": [0.4, "mm"], "modifier": "maximum_material", "hole_actual": [6.7, "mm"], "dx": [0.2, "mm"], "dy": [0.1, "mm"]}],
+ "bearing_life": [{"C": 50900, "Fr": 3500, "Fa": 1000, "C0": 24000, "f0": 13.2, "type": "ball", "n": [800, "rpm"], "reliability": 96, "C_u": 1850, "e_C": 0.5, "viscosity": [20, "cSt"], "d_m": [65, "mm"]}],
+ "linear_motion": [{"kind": "screw", "F": 2000, "lead": [5, "mm"], "C": 15000, "root_diameter": [17, "mm"], "free_length": [500, "mm"], "n": [1000, "rpm"], "nut_stiffness": [300, "N/um"], "support_stiffness": [150, "N/um"], "preload": 1000, "temperature_rise": 10}],
+ "spring_helical": [{"d": [4, "mm"], "D": [30, "mm"], "Na": 8, "G": [81.5, "GPa"], "F_min": 100, "F_max": 400, "R_m": [1700, "MPa"], "rho": 7850, "excitation": 25}, {"d": [2, "mm"], "D": [16, "mm"], "Na": 20, "G": [81.5, "GPa"], "F": 60, "F_initial": 15}],
+ "interference_fit": [{"d": [50, "mm"], "D_o": [100, "mm"], "delta": [60, "um"], "E_hub": [205, "GPa"], "nu_hub": 0.3, "mu": 0.12, "L": [60, "mm"], "Rz_hub": [6, "um"], "Rz_shaft": [4, "um"], "n": [6000, "rpm"], "rho": 7850, "Re_hub": [355, "MPa"]}]
+}

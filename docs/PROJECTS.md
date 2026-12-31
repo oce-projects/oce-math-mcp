@@ -1,6 +1,6 @@
 # Guided projects
 
-116 chains of calculations, run by the tool `projects`. This page is written by
+123 chains of calculations, run by the tool `projects`. This page is written by
 `tools/docs/projects_page.py` from the data of the package: do not edit it by hand.
 
 The projects help and check a design. They do not replace the standards in force or a professional.
@@ -53,6 +53,11 @@ steps that it contains; it is named in their details. The others have no such co
 | [`printed_shaft_joint`](#printed_shaft_joint) | Printed knob, wheel or pulley on a metal shaft | Hold a shaft and a bearing in a printed part: press fit, screw on a flat, and holes to draw. |
 | [`printed_water_vessel`](#printed_water_vessel) | 3D-printed container for water, outdoors | Wall and bottom of a round container, leaks, sun and movement with the temperature. |
 | [`engine_first_start_check`](#engine_first_start_check) | Four-stroke engine: checks before the first start | Do the parts of the engine fit together, will it knock, does the shaft resonate, is there enough oil? |
+| [`ball_screw_axis`](#ball_screw_axis) | Axis with a ball screw | Which ball screw, supports and coupling move a load along an axis, and how much does it give? |
+| [`bolted_joint_vdi`](#bolted_joint_vdi) | Preloaded bolts of a flange under a changing force | Which bolts and which torque hold a flange pulled by a force that changes? |
+| [`helical_gear_pair`](#helical_gear_pair) | Pair of helical gears | Do these gears carry the torque, how are they measured, and what do they ask of the bearings? |
+| [`clamp_hub_drive`](#clamp_hub_drive) | Hub on a shaft without a key | Split hub, press fit or key: which one carries the torque? |
+| [`flywheel_inertia`](#flywheel_inertia) | Flywheel made of simple bodies | Mass, inertia and stored energy of a wheel with rim, disc and hub, and the time to start it. |
 
 ## Electronics
 
@@ -120,6 +125,7 @@ steps that it contains; it is named in their details. The others have no such co
 | [`printed_load_bracket`](#printed_load_bracket) | 3D-printed bracket for a constant load | Is a printed bracket strong enough for years, how to orient it, and which screws? |
 | [`multi_tool_base`](#multi_tool_base) | Base of a machine with exchangeable heads | One frame and three axes that print, cut with a laser and mill lightly: are the shafts, the frame, the motors and the bed enough? |
 | [`exchangeable_print_head`](#exchangeable_print_head) | Exchangeable print head: mount, hot end, air, motor | A head that goes on and off a machine in the same place: size the mount, the heater, the cooling air and the motor. |
+| [`crane_beam`](#crane_beam) | Lifting beam with slings | Which profile, welds and slings lift a load hung under a beam? |
 
 ## Automation and robotics
 
@@ -150,6 +156,7 @@ steps that it contains; it is named in their details. The others have no such co
 | [`motorcycle_suspension`](#motorcycle_suspension) | Motorcycle suspension | Spring, sag, damping and bends. |
 | [`model_rocket`](#model_rocket) | Model rocket | Height, parachute and stability. |
 | [`camper_power`](#camper_power) | Power of a camper | Energy of a day, battery for the days without sun, and panels. |
+| [`engine_valvetrain`](#engine_valvetrain) | Valve train of an engine | Does the valve follow the cam and does the spring last at the highest speed? |
 
 ## Computing and AI
 
@@ -3215,3 +3222,245 @@ Rules for the shape:
 - Give every inner corner of a milled part a radius larger than the end mill (milled_part).
 
 Not computed: casting, heat treatment and grinding of the parts; deformation of head and cylinder when hot: finite elements and measurements; emissions and approval; first start: protected test bench, remote stop, extinguisher, nobody beside the engine.
+
+### `ball_screw_axis`
+
+Axis with a ball screw. Which ball screw, supports and coupling move a load along an axis, and how much does it give?
+
+Inputs:
+
+- `mass`: moving mass, kg (example: `30`)
+- `force`: working force along the axis, N (example: `500`)
+- `mu`: friction of the guides (example: `0.01`)
+- `lead`: lead of the screw, m (example: `0.005`)
+- `root`: root diameter of the screw, m (example: `0.0169`)
+- `length`: free length between the supports, m (example: `0.5`)
+- `C`: dynamic rating of the nut, N (example: `13100`)
+- `nut`: stiffness of the nut, N/m (example: `300000000.0`)
+- `support`: stiffness of the fixed bearing, N/m (example: `150000000.0`)
+- `preload`: preload of the nut, N (example: `600`)
+- `rpm`: highest speed, rpm (example: `2000`)
+- `acc`: acceleration, m/s2 (example: `3`)
+- `warm`: warming of the screw, K (example: `8`)
+- `torque`: rated torque of the motor, N m (example: `1.3`)
+- `J_motor`: inertia of the motor, kg m2 (example: `3e-05`)
+- `J_load`: inertia of the screw with the load seen from it, kg m2 (example: `6e-05`)
+- `coupling`: torsional stiffness of the coupling, N m/rad (example: `1500`)
+- `rated`: rated torque of the coupling, N m (example: `5`)
+
+Steps:
+
+1. `push`, with `math_eval`: largest force on the nut: work, acceleration, friction. Formula: `f+m*a+m*9.80665*u`, f = `force`, m = `mass`, a = `acc`, u = `mu`
+2. `screw`, with `linear_motion`: life, buckling, critical speed, stiffness and growth with heat. Fixed: `kind = "screw", support = "fixed_supported"`
+3. `turn`, with `math_eval`: torque at the screw with the drag of the preload. Formula: `a+b`, a = `screw.torque`, b = `screw.preload_torque`
+4. `joint`, with `shaft_coupling`: size of the coupling and torsional resonance
+5. `margin`, with `math_eval`: rated torque of the motor over the torque needed: 1.3 or more. Formula: `t/n`, t = `torque`, n = `turn`
+
+Rules for the shape:
+
+- Fix one end with two angular bearings and let the other slide: the heat needs room.
+- A shorter lead gives force and resolution, a longer one speed: the critical speed decides on long axes.
+- Measure the position on the slide, not on the motor, when a few hundredths matter.
+
+Not computed: life of the guides: rail_load; tuning of the drive; lead error of the screw: from its class.
+
+### `bolted_joint_vdi`
+
+Preloaded bolts of a flange under a changing force. Which bolts and which torque hold a flange pulled by a force that changes?
+
+Inputs:
+
+- `force`: largest pull on the whole flange, N (example: `60000`)
+- `low`: smallest pull on the whole flange, N (example: `0`)
+- `bolts`: number of bolts (example: `6`)
+- `size`: thread (example: `"M12"`)
+- `grade`: class of the bolts (example: `"10.9"`)
+- `clamp`: thickness clamped by a bolt, m (example: `0.04`)
+- `seal`: clamping force that must stay under each bolt, N (example: `4000`)
+- `engaged`: depth of thread in the part, m (example: `0.018`)
+- `strength`: tensile strength of the threaded part, Pa (example: `360000000.0`)
+- `mu`: friction of thread and head (example: `0.12`)
+
+Steps:
+
+1. `each`, with `math_eval`: largest pull of a bolt. Formula: `f/n`, f = `force`, n = `bolts`
+2. `least`, with `math_eval`: smallest pull of a bolt. Formula: `f/n`, f = `low`, n = `bolts`
+3. `joint`, with `bolted_joint`: preload, torque, force left, fatigue of the bolt. Fixed: `tapped = "yes"`
+4. `thread`, with `thread_shear`: the thread in the part must not strip. Fixed: `Rm_screw = 1040000000.0`
+
+Rules for the shape:
+
+- A long thin bolt feels less of the changing force than a short thick one: use sleeves.
+- Tighten crosswise in three rounds. Tighten again after the first warm run if there is a gasket.
+
+Not computed: eccentric load and prying of a thin flange; gasket: flange_bolts; relaxation at high temperature.
+
+### `helical_gear_pair`
+
+Pair of helical gears. Do these gears carry the torque, how are they measured, and what do they ask of the bearings?
+
+Inputs:
+
+- `m`: normal module, m (example: `0.0025`)
+- `z1`: teeth of the pinion (example: `21`)
+- `z2`: teeth of the wheel (example: `63`)
+- `beta`: helix angle, degrees (example: `12`)
+- `x1`: profile shift of the pinion (example: `0.3`)
+- `x2`: profile shift of the wheel (example: `0.0`)
+- `b`: face width, m (example: `0.03`)
+- `T`: torque of the pinion, N m (example: `90`)
+- `rpm`: speed of the pinion, rpm (example: `1450`)
+- `KA`: application factor: 1 even, 1.25 light shocks, 1.75 heavy (example: `1.25`)
+- `root`: bending limit of the steel sigma_F_lim, Pa (example: `430000000.0`)
+- `flank`: contact limit of the steel sigma_H_lim, Pa (example: `1500000000.0`)
+- `play`: thinning of each tooth for the play, m (example: `5e-05`)
+- `side`: distance of the gear from each bearing, m (example: `0.03`)
+- `C`: dynamic rating of the bearing, N (example: `29600`)
+- `C0`: static rating of the bearing, N (example: `16600`)
+
+Steps:
+
+1. `shape`, with `gear_tooth`: centre distance, play and the measures for the workshop
+2. `strength`, with `gear_strength`: safety of root and flank
+3. `forces`, with `gear_spur`: forces between the teeth
+4. `radial`, with `math_eval`: radial load of the worse bearing, gear in the middle, tilting of the axial force added. Formula: `sqrt(t^2+r^2)/2+a*d/2/(2*s)`, t = `forces.Ft`, r = `forces.Fr`, a = `forces.Fa`, d = `forces.d1`, s = `side`
+5. `bearing`, with `bearing_life`: life of the bearing that takes the thrust. Fixed: `type = "ball"`
+
+Rules for the shape:
+
+- Shift the pinion by 0.2 to 0.5: stronger root and no undercut below 17 teeth.
+- Make the pinion 5 mm wider than the wheel.
+- Use a coprime number of teeth: each tooth meets all the others.
+
+Not computed: heat and oil of the gearbox; stiffness of the shafts, that spreads the load on the width; certification to ISO 6336 or AGMA.
+
+### `engine_valvetrain`
+
+Valve train of an engine. Does the valve follow the cam and does the spring last at the highest speed?
+
+Inputs:
+
+- `rpm`: highest speed of the crankshaft, rpm (example: `7500`)
+- `lift`: valve lift, m (example: `0.005`)
+- `duration`: opening, degrees of the crankshaft with the ramps (example: `250`)
+- `mass`: moving mass: valve, retainer, bucket, a third of the spring, kg (example: `0.04`)
+- `base`: base radius of the cam, m (example: `0.014`)
+- `width`: width of the cam, m (example: `0.009`)
+- `wire`: wire of the spring, m (example: `0.0026`)
+- `D`: mean diameter of the spring, m (example: `0.0185`)
+- `coils`: active coils (example: `5.5`)
+- `G`: shear modulus, Pa (example: `81500000000.0`)
+- `preload`: spring force with the valve closed, N (example: `90`)
+- `Rm`: strength of the wire, Pa (example: `1950000000.0`)
+
+Steps:
+
+1. `half`, with `math_eval`: rise of the cam: half of the opening, and the camshaft turns at half speed. Formula: `d/4`, d = `duration`
+2. `camshaft`, with `math_eval`: speed of the camshaft, rpm. Formula: `n/2`, n = `rpm`
+3. `beat`, with `math_eval`: valve openings a second. Formula: `n/60`, n = `camshaft`
+4. `spring`, with `spring_helical`: stiffness and natural frequency of the spring. Fixed: `rho = 7850`
+5. `cam`, with `cam_profile`: acceleration, contact, smallest radius with a flat bucket. Fixed: `law = "valve", follower = "flat"`
+6. `open`, with `math_eval`: spring force with the valve open. Formula: `p+k*h`, p = `preload`, k = `spring.k`, h = `lift`
+7. `fatigue`, with `spring_helical`: fatigue and surge of the spring. Fixed: `peened = "yes", rho = 7850`
+
+Rules for the shape:
+
+- Leave 1 mm between the coils at full lift.
+- If the valve leaves the cam, lighten the parts before stiffening the spring.
+
+Not computed: stiffness of rockers and rods; oil and hardness of the cam; clearance and its ramps; contact between valves and piston: engine_layout.
+
+### `crane_beam`
+
+Lifting beam with slings. Which profile, welds and slings lift a load hung under a beam?
+
+Inputs:
+
+- `load`: mass to lift, kg (example: `1500`)
+- `span`: distance between the two lifting points of the beam, m (example: `2.5`)
+- `kick`: dynamic factor: 1.3 for a workshop hoist (example: `1.3`)
+- `fy`: yield strength of the steel, Pa (example: `235000000.0`)
+- `safe`: safety on the yield strength (example: `2.5`)
+- `angle`: angle of the upper slings from the vertical, degrees (example: `30`)
+- `a`: throat of the lug welds, m (example: `0.005`)
+- `lug`: length of the lug along the beam, m (example: `0.08`)
+
+Steps:
+
+1. `force`, with `math_eval`: force of the load with its shock. Formula: `m*9.80665*k`, m = `load`, k = `kick`
+2. `modulus`, with `math_eval`: section modulus needed, load in the middle. Formula: `f*l/4/(s/n)`, f = `force`, l = `span`, s = `fy`, n = `safe`
+3. `beam`, with `steel_profile`: lightest profile. Fixed: `series = "HEA"`
+4. `bend`, with `beam_calc`: deflection. Fixed: `support = "simply_supported", load = "point", E = 210000000000.0`
+5. `slings`, with `sling_load`: force in the upper slings, and push along the beam. Fixed: `legs = 2`
+6. `weld`, with `weld_group`: welds of the middle lug, 12 mm thick. Fixed: `x = 0.006, y = 0.04, steel = "S235"`
+
+Rules for the shape:
+
+- Hang the load in the middle and mark the largest mass on the beam.
+- Weld the lug along the web, never across a flange alone.
+
+Not computed: lateral buckling of a long beam; fatigue of a beam used many times a day; the load test and the marking that the law asks for.
+
+### `clamp_hub_drive`
+
+Hub on a shaft without a key. Split hub, press fit or key: which one carries the torque?
+
+Inputs:
+
+- `T`: torque, N m (example: `25`)
+- `d`: shaft diameter, m (example: `0.02`)
+- `D`: outer diameter of the hub, m (example: `0.04`)
+- `L`: length of the hub, m (example: `0.03`)
+- `screws`: screws across the slit (example: `2`)
+- `size`: size of the screws (example: `"M6"`)
+- `mu`: friction between hub and shaft (example: `0.12`)
+- `delta`: interference of the press fit, m (example: `2.5e-05`)
+- `Rz`: roughness of hub and shaft Rz, m (example: `4e-06`)
+- `fy`: yield strength of the hub, Pa (example: `355000000.0`)
+
+Steps:
+
+1. `clamp`, with `shaft_coupling`: split hub closed by screws. Fixed: `kind = "clamp"`
+2. `press`, with `interference_fit`: press fit, and heating to mount it. Fixed: `E_hub = 205000000000.0, nu_hub = 0.3, alpha_hub = 1.15e-05, clearance = 2e-05`
+3. `reserve`, with `math_eval`: torque of the press fit over the torque needed. Formula: `t/n`, t = `press.T`, n = `T`
+4. `key`, with `key_joint`: the same torque with a key 6 x 6. Fixed: `kind = "key", b = 0.006, h = 0.006`
+
+Rules for the shape:
+
+- A clamped hub can be moved and has no play: good for motors that reverse.
+- Degrease the shaft: oil halves the torque.
+- A key loosens when the torque changes sign at every turn.
+
+Not computed: fatigue of the shaft at the edge of the hub; conical locking rings: from the catalogue.
+
+### `flywheel_inertia`
+
+Flywheel made of simple bodies. Mass, inertia and stored energy of a wheel with rim, disc and hub, and the time to start it.
+
+Inputs:
+
+- `R`: outer radius, m (example: `0.15`)
+- `rim`: inner radius of the rim, m (example: `0.12`)
+- `width`: width of the rim, m (example: `0.05`)
+- `web`: thickness of the disc, m (example: `0.01`)
+- `hub`: radius of the hub, m (example: `0.03`)
+- `bore`: radius of the bore, m (example: `0.0125`)
+- `rho`: density, kg/m3 (example: `7200`)
+- `rpm`: speed, rpm (example: `1500`)
+- `T`: torque of the motor, N m (example: `10`)
+- `strength`: tensile strength of the material, Pa (example: `250000000.0`)
+
+Steps:
+
+1. `body`, with `composite_properties`: mass and inertia of rim, disc and hub. Fixed: `length_unit = "m"`
+2. `energy`, with `math_eval`: stored energy, J. Formula: `j*(n*pi/30)^2/2`, j = `body.inertia.2.2`, n = `rpm`
+3. `start`, with `math_eval`: time to reach the speed, s. Formula: `j*n*pi/30/t`, j = `body.inertia.2.2`, n = `rpm`, t = `T`
+4. `stress`, with `math_eval`: hoop stress of the rim, Pa. Formula: `r*(n*pi/30*x)^2`, r = `rho`, n = `rpm`, x = `R`
+5. `margin`, with `math_eval`: strength over stress: at least 8 for cast iron. Formula: `s/t`, s = `strength`, t = `stress`
+
+Rules for the shape:
+
+- Most of the inertia is in the rim: mass near the axis only loads the bearings.
+- Guard it: a rim that breaks is a bullet.
+
+Not computed: balancing: rotor_balance; stress at the joint of disc and rim; critical speed of the shaft.

@@ -389,10 +389,12 @@ DRAWERS: tuple[Drawer, ...] = (
     Drawer(
         "eng_structures",
         "eng_calc",
-        "Structures: Hooke's law, beams, continuous beams (three moments), thin circular and "
-        "rectangular plates, pin-jointed 2D and 3D trusses (member forces, reactions, displacements), 2D and 3D rigid-jointed "
-        "frames (frame: axial force, shear, moment and torsion of every member; frame_vibration: natural frequencies), catenary "
-        "cables (from span, length, sag or tension), Euler buckling, torsion of non-circular sections, pressure vessels.",
+        "Structures: Hooke's law, beams, continuous beams (three moments), thin circular and rectangular plates, "
+        "pin-jointed 2D and 3D trusses (member forces, reactions, displacements), 2D and 3D rigid-jointed frames "
+        "(frame: axial force, shear, moment and torsion of every member; frame_vibration: natural frequencies), "
+        "catenary cables (from span, length, sag or tension), Euler buckling, torsion of non-circular sections, "
+        "pressure vessels. steel_profile: profile (IPE 200, HEA 160, UPN 100, SHS 60x4, RHS 100x50x4, CHS "
+        "60.3x3.2, L 50x5) or series with W_needed, I_needed; fy: A, I, W, mass, class.",
         (
             "hooke_elastic",
             "beam_calc",
@@ -405,6 +407,7 @@ DRAWERS: tuple[Drawer, ...] = (
             "euler_buckling",
             "torsion_section",
             "pressure_vessel",
+            "steel_profile",
         ),
         fields=("params",),
     ),
@@ -432,32 +435,45 @@ DRAWERS: tuple[Drawer, ...] = (
         "eng_calc",
         "Machine elements. bolt_joint: size, grade, mu_thread, mu_head or K, P, Fv, Ft: preload, torque, tension,"
         " shear, slip. weld_fillet: a or z, L, F, steel, fu: stress of a fillet weld. spring_helical: d, D, Na, "
-        "G, F, L0, ends: rate, stress, solid length. key_joint: kind key (d, T, b, h, l) or spline (teeth, "
-        "contact_height): pressure, shear, length needed. Shafts and bearings are in bearings_drives; gears, "
-        "belts and chains in gears_belts; cutting in machine_tools.",
+        "G, F, L0, ends: rate, stress, solid length; F_min, F_max, R_m (fatigue), F_initial (tension spring), "
+        "rho, excitation. key_joint: kind key (d, T, b, h, l) or spline (teeth, contact_height): pressure, shear,"
+        " length needed. Shafts and bearings are in bearings_drives; gears, belts and chains in gears_belts; "
+        "cutting in machine_tools. bolted_joint: size, grade, clamp_length, load_max, load_min, clamp_force or "
+        "shear_force with mu_slip, tightening_factor, embedding: preload, torque, fatigue (VDI 2230). bolt_group:"
+        " bolts [[x, y], ...], Fx, Fy, Fz, point x, y, z, Mx, My, Mz: force on every bolt. weld_group: welds "
+        "[[x1, y1, x2, y2], ...], a, load as bolt_group, steel: worst stress, throat needed. pin_joint: F, "
+        "t_middle, t_outer, gap, d, fy_pin, fu_pin, fy_plate, planes: shear, bearing, bending of a pin. "
+        "disc_spring: D_o, D_i, t, h0, deflection or F, parallel, series: force, stiffness, stress. "
+        "torsion_spring: kind helical (d, D, N, torque or angle_deg, arms) or leaf (L, b, t, leaves, F): rate, "
+        "stress. sling_load: mass, legs, angle_deg from the vertical or leg_length with spread, hitch, wll: force"
+        " in a sling.",
         (
             "bolt_joint",
             "weld_fillet",
             "spring_helical",
             "key_joint",
+            "bolted_joint",
+            "bolt_group",
+            "weld_group",
+            "pin_joint",
+            "disc_spring",
+            "torsion_spring",
+            "sling_load",
         ),
         fields=("params",),
     ),
     Drawer(
         "eng_dynamics",
         "eng_calc",
-        "Dynamics, mechanisms and control: kinematics and dynamics (projectile, uniform "
-        "acceleration, energy, rotation, Steiner), 1-DOF vibrations, control systems "
-        "(second-order systems, gain and phase margins, PID tuning), rolling without slipping, "
-        "friction in simple machines (inclined plane, leadscrew, rolling resistance), linkages "
-        "(Grashof condition and the eight-case classification of four-bar linkages, four-bar "
-        "position and velocity, slider-crank piston motion, quick-return time ratio), rotor "
-        "balancing (one and two planes, ISO grades), reference frames (Galilean frames, rotating "
-        "frames with Coriolis, centrifugal and Euler accelerations, Euler's equations of a rigid "
-        "body), Newtonian gravitation (two bodies, spheres, shells and rings, effective gravity, "
-        "Gauss's law, gravitomagnetism and Lense-Thirring precession, gravitational waves of a "
-        "circular binary)."
-        " orbit_position: a body on its orbit (Kepler).",
+        "Dynamics, mechanisms and control: kinematics and dynamics (projectile, acceleration, energy, rotation, "
+        "Steiner), 1-DOF vibrations, control systems (second order, gain and phase margins, PID tuning), rolling "
+        "without slipping, friction in simple machines (inclined plane, leadscrew, rolling resistance), linkages "
+        "(Grashof, four-bar, slider-crank, quick return), rotor balancing (one and two planes, ISO grades), "
+        "reference frames (rotating frames, Coriolis, Euler's equations of a rigid body), Newtonian gravitation "
+        "(two bodies, shells, effective gravity, Gauss's law, gravitomagnetism, gravitational waves). "
+        "orbit_position: a body on its orbit (Kepler). cam_profile: lift, rise_deg, dwell_deg, return_deg, law "
+        "(cycloidal, poly_345, valve), n, base_radius, follower roller or flat, roller_radius, mass, stiffness, "
+        "preload: acceleration, pressure angle, smallest radius, contact.",
         (
             "kinematics_dynamics",
             "vibration_1dof",
@@ -469,6 +485,7 @@ DRAWERS: tuple[Drawer, ...] = (
             "reference_frames",
             "gravitation",
             "orbit_position",
+            "cam_profile",
         ),
         fields=("params",),
     ),
@@ -1361,19 +1378,22 @@ DRAWERS: tuple[Drawer, ...] = (
     Drawer(
         "uncertainty_tolerances",
         "eng_calc",
-        "Measurement uncertainty and tolerances (D153). Put the inputs in params; all the lengths of a call in the "
-        "same unit. standard_uncertainty: readings (list), half_width with distribution rectangular, triangular or "
-        "u_shaped, resolution, expanded with k (from a certificate), confidence (0.95). coverage_factor: dof with u, "
-        'or components [[u, dof], ...] (null: infinite), confidence. uncertainty_budget: expression ("V/I*cos(phi)"),'
-        ' inputs {"V": [value, u], "I": {"value": 5, "half_width": 0.1, "distribution": "rectangular", "dof": 9}}, '
-        'correlations [["V", "I", -0.36]], confidence, second_order yes or no. uncertainty_monte_carlo: the same, '
-        "with trials (20000) and seed. round_uncertainty: value, u, digits (2), rounding nearest or up. "
-        "compare_results: values, uncertainties (standard), k (2), reference, reference_uncertainty. conformity: "
-        "value, u, lower, upper, k, risk (0.05). process_capability: data, or mean and sigma; lower, upper, target. "
-        'tolerance_stack: parts [{"nominal": 50, "plus": 0.1, "minus": 0.05, "direction": 1, "count": 1}, {"nominal":'
-        ' 20, "tolerance": 0.1, "direction": -1}], lower, upper, sigma_level (3). fit_limits: nominal, hole_upper, '
-        "hole_lower, shaft_upper, shaft_lower (deviations, from the ISO 286 table), sigma_level."
-        " iso_fit: size in mm, hole (H7), shaft (g6): limits of ISO 286 and clearance.",
+        "Measurement uncertainty and tolerances (D153). Put the inputs in params; all the lengths of a call in "
+        "the same unit. standard_uncertainty: readings (list), half_width with distribution rectangular, "
+        "triangular or u_shaped, resolution, expanded with k (from a certificate), confidence (0.95). "
+        "coverage_factor: dof with u, or components [[u, dof], ...] (null: infinite), confidence. "
+        'uncertainty_budget: expression ("V/I*cos(phi)"), inputs {"V": [value, u], "I": {"value": 5, '
+        '"half_width": 0.1, "distribution": "rectangular", "dof": 9}}, correlations [["V", "I", -0.36]], '
+        "confidence, second_order yes or no. uncertainty_monte_carlo: the same, with trials (20000) and seed. "
+        "round_uncertainty: value, u, digits (2), rounding nearest or up. compare_results: values, uncertainties "
+        "(standard), k (2), reference, reference_uncertainty. conformity: value, u, lower, upper, k, risk (0.05)."
+        ' process_capability: data, or mean and sigma; lower, upper, target. tolerance_stack: parts [{"nominal": '
+        '50, "plus": 0.1, "minus": 0.05, "direction": 1, "count": 1}, {"nominal": 20, "tolerance": 0.1, '
+        '"direction": -1}], lower, upper, sigma_level (3). fit_limits: nominal, hole_upper, hole_lower, '
+        "shaft_upper, shaft_lower (deviations, from the ISO 286 table), sigma_level. iso_fit: size in mm, hole "
+        "(H7), shaft (g6): limits of ISO 286 and clearance. position_tolerance: hole_min, pin_max, fastener "
+        "floating or fixed, tolerance, modifier maximum_material, hole_actual, dx, dy: position tolerance of "
+        "holes.",
         (
             "standard_uncertainty",
             "coverage_factor",
@@ -1386,6 +1406,7 @@ DRAWERS: tuple[Drawer, ...] = (
             "tolerance_stack",
             "fit_limits",
             "iso_fit",
+            "position_tolerance",
         ),
         fields=("params",),
     ),
@@ -1451,13 +1472,18 @@ DRAWERS: tuple[Drawer, ...] = (
         "y, z, moment_y, moment_z}]: load on each bearing and largest bending moment. shaft_torsion_bending: T or"
         " P with n, M, d (d_i) or sigma_allow, criterion: stress of a shaft or its diameter. critical_speed: d, "
         "L, masses [[kg, position]], n: whirling speed of a shaft on two bearings. bearing_life: C, P or Fr with "
-        "Fa, type ball or roller, n, L10h_req: life of a rolling bearing. bearing_spectrum: segments [[load, "
-        "speed, share of the time], ...], type ball or roller, C, C0, life_required: equivalent load, life, "
-        "static safety. journal_bearing: mu, r, c, l, W, N or rpm: Sommerfeld number, friction torque, loss. "
-        "bushing_wear: F, d, L, n or swing_deg with cycles_per_second; wear_rate in mm3/(N m), wear_allowed: life"
-        " in hours; p_limit, v_limit, pv_limit (MPa m/s). linear_motion: kind screw (F, lead, C, n, "
-        "root_diameter, free_length, support) or guide (C, F, type, speed): life in km, torque, buckling, "
-        "critical speed.",
+        "Fa, type ball or roller, n, L10h_req; C0 and f0 (deep groove); reliability; C_u, e_C, viscosity, d_m "
+        "(oil and dirt, ISO 281): life of a rolling bearing. bearing_spectrum: segments [[load, speed, share of "
+        "the time], ...], type ball or roller, C, C0, life_required: equivalent load, life, static safety. "
+        "journal_bearing: mu, r, c, l, W, N or rpm: Sommerfeld number, friction torque, loss. bushing_wear: F, d,"
+        " L, n or swing_deg with cycles_per_second; wear_rate in mm3/(N m), wear_allowed: life in hours; p_limit,"
+        " v_limit, pv_limit (MPa m/s). linear_motion: kind screw (F, lead, C, n, root_diameter, free_length, "
+        "support; nut_stiffness, support_stiffness, preload, temperature_rise) or guide (C, F, type, speed): life"
+        " in km, torque, buckling, critical speed, stiffness. shaft_coupling: kind elastic (torque, "
+        "service_factor, stiffness, J_motor, J_load) or clamp (d, screws, size, grade): size, natural frequency, "
+        "torque of a split hub. bearing_pair: Fr_A, Fr_B, Fa, Y_A, Y_B, C_A, C_B, n, type: thrust that tapered or"
+        " angular bearings give each other, life. oil_film: kind line or point, F, length, R_x, speed, viscosity,"
+        " roughness_1: oil film between rolling surfaces.",
         (
             "shaft_reactions",
             "shaft_torsion_bending",
@@ -1467,6 +1493,9 @@ DRAWERS: tuple[Drawer, ...] = (
             "journal_bearing",
             "bushing_wear",
             "linear_motion",
+            "shaft_coupling",
+            "bearing_pair",
+            "oil_film",
         ),
         fields=("params",),
     ),
@@ -1482,7 +1511,9 @@ DRAWERS: tuple[Drawer, ...] = (
         " pitch, z1, z2, n1, P, center, breaking_load: links, speed, pull, safety. rope_drum: load, parts (falls "
         "of rope), rope_diameter, drum_diameter, breaking_load, speed, rope_length with drum_length. "
         "brake_clutch: kind disc (r_o, r_i, faces, theory), band (wrap_deg, r) or block (r); mu, F or "
-        "torque_needed; inertia and omega: stop time and heat.",
+        "torque_needed; inertia and omega: stop time and heat. gear_tooth: m, z1, z2, x1, x2, beta_deg, a, "
+        "thinning, pin_d: profile shift, span over teeth, over pins, backlash. gear_strength: m, z1, z2, x1, x2, "
+        "b, T1 or P with n1, K_A, K_V, K_beta, sigma_F_lim, sigma_H_lim: ISO 6336 safety of root and flank.",
         (
             "gear_spur",
             "gear_contact",
@@ -1493,6 +1524,8 @@ DRAWERS: tuple[Drawer, ...] = (
             "chain_drive",
             "rope_drum",
             "brake_clutch",
+            "gear_tooth",
+            "gear_strength",
         ),
         fields=("params",),
     ),

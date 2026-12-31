@@ -1263,7 +1263,7 @@
  "hooke_elastic": {
   "tool": "eng_calc",
   "subject": "eng_structures",
-  "title": "mechanics: structures, stress, machine design, dynamics",
+  "title": "mechanics: structures, stress, dynamics, cams",
   "what": "elongation, stress and strain of a bar pulled or pressed, Hooke law",
   "about": "",
   "keys": "A, E, F, G, L, epsilon, gamma, nu, sigma, tau"
@@ -1271,7 +1271,7 @@
  "beam_calc": {
   "tool": "eng_calc",
   "subject": "eng_structures",
-  "title": "mechanics: structures, stress, machine design, dynamics",
+  "title": "mechanics: structures, stress, dynamics, cams",
   "what": "beam: deflection, bending moment, shear force, reactions, bending stress; simply supported, cantilever, fixed",
   "about": "",
   "keys": "E, F, I, L, W, a, c, load (point|uniform), q, support (simply_supported|cantilever|fixed_fixed)"
@@ -1279,7 +1279,7 @@
  "continuous_beam": {
   "tool": "eng_calc",
   "subject": "eng_structures",
-  "title": "mechanics: structures, stress, machine design, dynamics",
+  "title": "mechanics: structures, stress, dynamics, cams",
   "what": "continuous beam on several supports, moments on the supports, reactions",
   "about": "",
   "keys": "EI, left (pinned|fixed), right (pinned|fixed), settlements, spans ([{L, w, P: [[force, position]], EI}])"
@@ -1287,7 +1287,7 @@
  "plate_bending": {
   "tool": "eng_calc",
   "subject": "eng_structures",
-  "title": "mechanics: structures, stress, machine design, dynamics",
+  "title": "mechanics: structures, stress, dynamics, cams",
   "what": "flat plate under pressure, circular or rectangular: deflection and stress",
   "about": "",
   "keys": "E, a, b, h, nu, q, shape (circle|rectangle), support (clamped|simply_supported)"
@@ -1295,7 +1295,7 @@
  "truss": {
   "tool": "eng_calc",
   "subject": "eng_structures",
-  "title": "mechanics: structures, stress, machine design, dynamics",
+  "title": "mechanics: structures, stress, dynamics, cams",
   "what": "truss with pinned bars: axial forces, reactions, displacements",
   "about": "",
   "keys": "A, E, loads, members, nodes, supports"
@@ -1303,7 +1303,7 @@
  "frame": {
   "tool": "eng_calc",
   "subject": "eng_structures",
-  "title": "mechanics: structures, stress, machine design, dynamics",
+  "title": "mechanics: structures, stress, dynamics, cams",
   "what": "frame with rigid joints, 2D or 3D: moments, forces, displacements, portal",
   "about": "axial force, shear, moment and torsion of every member",
   "keys": "A, E, G, I, Iy, Iz, J, loads, member_loads, members, nodes, nu, orientation, supports"
@@ -1311,7 +1311,7 @@
  "frame_vibration": {
   "tool": "eng_calc",
   "subject": "eng_structures",
-  "title": "mechanics: structures, stress, machine design, dynamics",
+  "title": "mechanics: structures, stress, dynamics, cams",
   "what": "natural frequencies of a frame, machine or structure, modal analysis, resonance",
   "about": "natural frequencies), catenary cables (from span, length, sag or tension), Euler buckling, torsion of non-circular sections, pressure vessels",
   "keys": "A, E, G, I, Iy, Iz, J, divisions, excitation, masses, members, modes, nodes, nu, rho, supports",
@@ -1469,7 +1469,7 @@
  "cable_catenary": {
   "tool": "eng_calc",
   "subject": "eng_structures",
-  "title": "mechanics: structures, stress, machine design, dynamics",
+  "title": "mechanics: structures, stress, dynamics, cams",
   "what": "hanging cable, catenary: sag, tension, length",
   "about": "",
   "keys": "H, L, T0, mode (span_length|span_sag|span_tension), sag, v, w"
@@ -1477,7 +1477,7 @@
  "euler_buckling": {
   "tool": "eng_calc",
   "subject": "eng_structures",
-  "title": "mechanics: structures, stress, machine design, dynamics",
+  "title": "mechanics: structures, stress, dynamics, cams",
   "what": "buckling of a slender column, critical load of Euler",
   "about": "",
   "keys": "A, E, F, I, K, L, Sy, end (pinned_pinned|fixed_free|fixed_pinned|fixed_fixed)"
@@ -1485,7 +1485,7 @@
  "torsion_section": {
   "tool": "eng_calc",
   "subject": "eng_structures",
-  "title": "mechanics: structures, stress, machine design, dynamics",
+  "title": "mechanics: structures, stress, dynamics, cams",
   "what": "torsion of open and closed sections, thin wall tube, profile",
   "about": "",
   "keys": "A_m, D, D_e, D_i, G, L, R, R_e, R_i, T, a, b, p, q, shape (circle|annulus|ellipse|equilateral_triangle|rectangle|thin_open|thin_closed), t, walls"
@@ -1493,15 +1493,30 @@
  "pressure_vessel": {
   "tool": "eng_calc",
   "subject": "eng_structures",
-  "title": "mechanics: structures, stress, machine design, dynamics",
+  "title": "mechanics: structures, stress, dynamics, cams",
   "what": "pressure vessel, pipe or cylinder under pressure: hoop stress, wall thickness",
   "about": "",
   "keys": "Sy, d_i, d_o, ends (closed|open), p, p_o, r_i, r_o, shape (cylinder|sphere), t"
  },
+ "steel_profile": {
+  "tool": "eng_calc",
+  "subject": "eng_structures",
+  "title": "mechanics: structures, stress, dynamics, cams",
+  "what": "steel profile IPE HEA HEB UPN, square and round tube, angle: area, moment of inertia, section modulus, weight",
+  "about": "profile (IPE 200, HEA 160, UPN 100, SHS 60x4, RHS 100x50x4, CHS 60.3x3.2, L 50x5) or series with W_needed, I_needed",
+  "keys": "A_needed, I_needed, W_needed, forming (hot|cold), fy, length, plastic (yes|no), profile, rho, series",
+  "example": {
+   "profile": "IPE 200",
+   "fy": [
+    235,
+    "MPa"
+   ]
+  }
+ },
  "stress_criterion": {
   "tool": "eng_calc",
   "subject": "eng_stress",
-  "title": "mechanics: structures, stress, machine design, dynamics",
+  "title": "mechanics: structures, stress, dynamics, cams",
   "what": "equivalent stress, Von Mises, Tresca, safety factor, yield",
   "about": "",
   "keys": "Sy, sx, sy, sz, txy, tyz, tzx"
@@ -1509,7 +1524,7 @@
  "strain_analysis": {
   "tool": "eng_calc",
   "subject": "eng_stress",
-  "title": "mechanics: structures, stress, machine design, dynamics",
+  "title": "mechanics: structures, stress, dynamics, cams",
   "what": "strain gauge rosette, principal strains, transformation",
   "about": "",
   "keys": "E, angles_deg, ea, eb, ec, ex, ey, gxy, mode (transform|rosette), nu, rosette (rectangular|delta), theta_deg"
@@ -1517,7 +1532,7 @@
  "stress_concentration": {
   "tool": "eng_calc",
   "subject": "eng_stress",
-  "title": "mechanics: structures, stress, machine design, dynamics",
+  "title": "mechanics: structures, stress, dynamics, cams",
   "what": "stress concentration at a hole or notch",
   "about": "",
   "keys": "a, b, mode (circular_hole|elliptical_hole), r, rho, sigma, sigma_x, sigma_y, theta_deg"
@@ -1525,7 +1540,7 @@
  "thermal_stress": {
   "tool": "eng_calc",
   "subject": "eng_stress",
-  "title": "mechanics: structures, stress, machine design, dynamics",
+  "title": "mechanics: structures, stress, dynamics, cams",
   "what": "stress of a part that is heated and cannot expand, thermal expansion",
   "about": "",
   "keys": "A, E, L, T1, T2, alpha, dT, gap, mode (free|bar|plate), nu"
@@ -1533,7 +1548,7 @@
  "fatigue_life": {
   "tool": "eng_calc",
   "subject": "eng_stress",
-  "title": "mechanics: structures, stress, machine design, dynamics",
+  "title": "mechanics: structures, stress, dynamics, cams",
   "what": "fatigue: endurance, cycles to failure, Goodman, S-N curve",
   "about": "",
   "keys": "Se, Se_prime, Sut, Sy, blocks, d, delta_sigma, delta_sigma_C, delta_tau, delta_tau_C, f, gamma_Ff, gamma_Mf, kb, kd, kf, load (bending|axial|torsion), mode (endurance|mean_stress|sn_life|ec3|miner), reliability, sigma_a, sigma_m, surface (ground|machined|hot_rolled|as_forged)"
@@ -1541,7 +1556,7 @@
  "contact_hertz": {
   "tool": "eng_calc",
   "subject": "eng_stress",
-  "title": "mechanics: structures, stress, machine design, dynamics",
+  "title": "mechanics: structures, stress, dynamics, cams",
   "what": "contact pressure between balls, cylinders and planes, Hertz",
   "about": "",
   "keys": "E1, E2, F, L, R1, R2, geometry (sphere|cylinder), nu1, nu2"
@@ -1549,15 +1564,56 @@
  "interference_fit": {
   "tool": "eng_calc",
   "subject": "eng_stress",
-  "title": "mechanics: structures, stress, machine design, dynamics",
+  "title": "mechanics: structures, stress, dynamics, cams",
   "what": "press fit, shrink fit, interference between shaft and hub: pressure, torque, heating to assemble",
   "about": "",
-  "keys": "D_o, E_hub, E_shaft, L, alpha_hub, clearance, d, d_i, delta, mu, nu_hub, nu_shaft"
+  "keys": "D_o, E_hub, E_shaft, L, Re_hub, Rz_hub, Rz_shaft, alpha_hub, clearance, d, d_i, delta, mu, n, nu_hub, nu_shaft, rho",
+  "example": {
+   "d": [
+    50,
+    "mm"
+   ],
+   "D_o": [
+    100,
+    "mm"
+   ],
+   "delta": [
+    60,
+    "um"
+   ],
+   "E_hub": [
+    205,
+    "GPa"
+   ],
+   "nu_hub": 0.3,
+   "mu": 0.12,
+   "L": [
+    60,
+    "mm"
+   ],
+   "Rz_hub": [
+    6,
+    "um"
+   ],
+   "Rz_shaft": [
+    4,
+    "um"
+   ],
+   "n": [
+    6000,
+    "rpm"
+   ],
+   "rho": 7850,
+   "Re_hub": [
+    355,
+    "MPa"
+   ]
+  }
  },
  "material_lookup": {
   "tool": "eng_calc",
   "subject": "eng_stress",
-  "title": "mechanics: structures, stress, machine design, dynamics",
+  "title": "mechanics: structures, stress, dynamics, cams",
   "what": "properties of a material: density, elastic modulus, yield strength of steel, aluminium, copper, plastics",
   "about": "",
   "keys": "material, t"
@@ -1565,7 +1621,7 @@
  "bolt_joint": {
   "tool": "eng_calc",
   "subject": "eng_machine_design",
-  "title": "mechanics: structures, stress, machine design, dynamics",
+  "title": "shared by many projects: operating point, duty cycle, heating, motor choice, costs; bolts, welds, pins, springs, slings",
   "what": "bolt, screw: tightening torque, preload, stress of a bolted joint",
   "about": "size, grade, mu_thread, mu_head or K, P, Fv, Ft: preload, torque, tension, shear, slip",
   "keys": "D_km, Ft, Fv, K, P, countersunk, d, gamma_M2, gamma_M3, grade, ks, mu_head, mu_slip, mu_thread, shear_planes, size, threads_in_shear"
@@ -1573,7 +1629,7 @@
  "weld_fillet": {
   "tool": "eng_calc",
   "subject": "eng_machine_design",
-  "title": "mechanics: structures, stress, machine design, dynamics",
+  "title": "shared by many projects: operating point, duty cycle, heating, motor choice, costs; bolts, welds, pins, springs, slings",
   "what": "fillet weld between plates: throat, stress, length",
   "about": "a or z, L, F, steel, fu: stress of a fillet weld",
   "keys": "F, L, a, beta_w, fu, gamma_M2, sigma_perp, steel (S235|S275|S355|S420|S460), t, tau_par, tau_perp, z"
@@ -1581,15 +1637,38 @@
  "spring_helical": {
   "tool": "eng_calc",
   "subject": "eng_machine_design",
-  "title": "mechanics: structures, stress, machine design, dynamics",
-  "what": "helical compression spring: rate, wire diameter, coils, stress",
-  "about": "d, D, Na, G, F, L0, ends: rate, stress, solid length",
-  "keys": "D, D_o, F, G, L0, Na, d, deflection, ends (plain|plain_ground|squared|squared_ground), rho"
+  "title": "shared by many projects: operating point, duty cycle, heating, motor choice, costs; bolts, welds, pins, springs, slings",
+  "what": "helical spring: stiffness, stress, solid length, fatigue, tension spring with hooks",
+  "about": "d, D, Na, G, F, L0, ends: rate, stress, solid length; F_min, F_max, R_m (fatigue), F_initial (tension spring), rho, excitation",
+  "keys": "D, D_o, F, F_initial, F_max, F_min, G, L0, Na, R_m, d, deflection, ends (plain|plain_ground|squared|squared_ground), excitation, peened, rho",
+  "example": {
+   "d": [
+    4,
+    "mm"
+   ],
+   "D": [
+    30,
+    "mm"
+   ],
+   "Na": 8,
+   "G": [
+    81.5,
+    "GPa"
+   ],
+   "F_min": 100,
+   "F_max": 400,
+   "R_m": [
+    1700,
+    "MPa"
+   ],
+   "rho": 7850,
+   "excitation": 25
+  }
  },
  "key_joint": {
   "tool": "eng_calc",
   "subject": "eng_machine_design",
-  "title": "mechanics: structures, stress, machine design, dynamics",
+  "title": "shared by many projects: operating point, duty cycle, heating, motor choice, costs; bolts, welds, pins, springs, slings",
   "what": "key between shaft and hub, spline: length and pressure",
   "about": "kind key (d, T, b, h, l) or spline (teeth, contact_height): pressure, shear, length needed. Shafts and bearings are in bearings_drives; gears, belts and chains in gears_belts; cutting in machine_tools",
   "keys": "T, b, contact_height, d, h, kind (key|spline), l, load_share, p_allow, tau_allow, teeth",
@@ -1603,10 +1682,191 @@
    "tau_allow": 60000000.0
   }
  },
+ "bolted_joint": {
+  "tool": "eng_calc",
+  "subject": "eng_machine_design",
+  "title": "shared by many projects: operating point, duty cycle, heating, motor choice, costs; bolts, welds, pins, springs, slings",
+  "what": "bolted joint preload VDI 2230: load factor, embedding, clamping force left, fatigue of the bolt",
+  "about": "size, grade, clamp_length, load_max, load_min, clamp_force or shear_force with mu_slip, tightening_factor, embedding: preload, torque, fatigue (VDI 2230)",
+  "keys": "E_bolt, E_parts, P, clamp_force, clamp_length, d, embedding, grade (4.6|4.8|5.6|5.8|6.8|8.8|10.9|12.9), head_d, hole_d, load_introduction, load_max, load_min, mu_head, mu_slip, mu_thread, outer_d, preload, pressure_limit, shank_length, shear_force, size, tapped (yes|no), tightening_factor, use",
+  "example": {
+   "size": "M12",
+   "grade": "10.9",
+   "clamp_length": [
+    40,
+    "mm"
+   ],
+   "load_max": 15000,
+   "load_min": 0,
+   "clamp_force": 5000
+  }
+ },
+ "bolt_group": {
+  "tool": "eng_calc",
+  "subject": "eng_machine_design",
+  "title": "shared by many projects: operating point, duty cycle, heating, motor choice, costs; bolts, welds, pins, springs, slings",
+  "what": "group of bolts with eccentric load, bracket, plate, force on each bolt",
+  "about": "bolts [[x, y], ...], Fx, Fy, Fz, point x, y, z, Mx, My, Mz: force on every bolt",
+  "keys": "Fx, Fy, Fz, Mx, My, Mz, bolts, shear_resistance, tension_resistance, x, y, z",
+  "example": {
+   "bolts": [
+    [
+     0,
+     0
+    ],
+    [
+     0.08,
+     0
+    ],
+    [
+     0,
+     0.1
+    ],
+    [
+     0.08,
+     0.1
+    ]
+   ],
+   "Fy": -10000,
+   "x": 0.3,
+   "shear_resistance": 38000
+  }
+ },
+ "weld_group": {
+  "tool": "eng_calc",
+  "subject": "eng_machine_design",
+  "title": "shared by many projects: operating point, duty cycle, heating, motor choice, costs; bolts, welds, pins, springs, slings",
+  "what": "group of fillet welds with eccentric load, bending and twisting moment, throat",
+  "about": "welds [[x1, y1, x2, y2], ...], a, load as bolt_group, steel: worst stress, throat needed",
+  "keys": "Fx, Fy, Fz, Mx, My, Mz, a, beta_w, fu, gamma_M2, steel (S235|S275|S355|S420|S460), welds, x, y, z",
+  "example": {
+   "welds": [
+    [
+     0,
+     0,
+     0,
+     0.1
+    ],
+    [
+     0.08,
+     0,
+     0.08,
+     0.1
+    ]
+   ],
+   "a": 0.004,
+   "Fy": -5000,
+   "x": 0.2,
+   "steel": "S235"
+  }
+ },
+ "pin_joint": {
+  "tool": "eng_calc",
+  "subject": "eng_machine_design",
+  "title": "shared by many projects: operating point, duty cycle, heating, motor choice, costs; bolts, welds, pins, springs, slings",
+  "what": "clevis pin, hinge pin: shear, bearing pressure, bending, diameter",
+  "about": "F, t_middle, t_outer, gap, d, fy_pin, fu_pin, fy_plate, planes: shear, bearing, bending of a pin",
+  "keys": "F, d, fu_pin, fy_pin, fy_plate, gamma_M0, gamma_M2, gap, hole_d, planes, replaceable (yes|no), t_middle, t_outer",
+  "example": {
+   "F": 50000,
+   "t_middle": [
+    20,
+    "mm"
+   ],
+   "t_outer": [
+    12,
+    "mm"
+   ],
+   "gap": [
+    1,
+    "mm"
+   ],
+   "d": [
+    24,
+    "mm"
+   ],
+   "fy_pin": [
+    640,
+    "MPa"
+   ],
+   "fu_pin": [
+    800,
+    "MPa"
+   ],
+   "fy_plate": [
+    235,
+    "MPa"
+   ]
+  }
+ },
+ "disc_spring": {
+  "tool": "eng_calc",
+  "subject": "eng_machine_design",
+  "title": "shared by many projects: operating point, duty cycle, heating, motor choice, costs; bolts, welds, pins, springs, slings",
+  "what": "disc spring, Belleville washer, cone spring stack",
+  "about": "D_o, D_i, t, h0, deflection or F, parallel, series: force, stiffness, stress",
+  "keys": "D_i, D_o, E, F, deflection, friction, h0, nu, parallel, series, stress_limit, t",
+  "example": {
+   "D_o": [
+    50,
+    "mm"
+   ],
+   "D_i": [
+    25.4,
+    "mm"
+   ],
+   "t": [
+    3,
+    "mm"
+   ],
+   "h0": [
+    1.1,
+    "mm"
+   ],
+   "deflection": [
+    0.825,
+    "mm"
+   ]
+  }
+ },
+ "torsion_spring": {
+  "tool": "eng_calc",
+  "subject": "eng_machine_design",
+  "title": "shared by many projects: operating point, duty cycle, heating, motor choice, costs; bolts, welds, pins, springs, slings",
+  "what": "torsion spring of wire, leaf spring: stiffness, angle, stress",
+  "about": "kind helical (d, D, N, torque or angle_deg, arms) or leaf (L, b, t, leaves, F): rate, stress",
+  "keys": "D, E, F, L, N, angle_deg, arm_1, arm_2, b, d, full_leaves, kind (helical|leaf), leaves, stress_limit, t, torque",
+  "example": {
+   "d": [
+    3,
+    "mm"
+   ],
+   "D": [
+    25,
+    "mm"
+   ],
+   "N": 6,
+   "torque": 2
+  }
+ },
+ "sling_load": {
+  "tool": "eng_calc",
+  "subject": "eng_machine_design",
+  "title": "shared by many projects: operating point, duty cycle, heating, motor choice, costs; bolts, welds, pins, springs, slings",
+  "what": "lifting sling, chain or rope with legs at an angle, shackle, working load limit",
+  "about": "mass, legs, angle_deg from the vertical or leg_length with spread, hitch, wll: force in a sling",
+  "keys": "angle_deg, dynamic, hitch (straight|choke|basket), leg_length, legs, mass, offset, spread, wll",
+  "example": {
+   "mass": 2000,
+   "legs": 4,
+   "angle_deg": 45,
+   "wll": 2000
+  }
+ },
  "kinematics_dynamics": {
   "tool": "eng_calc",
   "subject": "eng_dynamics",
-  "title": "mechanics: structures, stress, machine design, dynamics",
+  "title": "mechanics: structures, stress, dynamics, cams",
   "what": "motion, acceleration, projectile, force, work, energy, momentum, collision, circular motion",
   "about": "",
   "keys": "Cs, I_m, M, Omega_p, P, R, T, a, angle_deg, d, dE, e, g, h, h0, k, m, m1, m2, mode (projectile|uniform_acceleration|energy|rotation|steiner|circular|collision|orbit|gyroscope|flywheel), mu, omega, omega_max, omega_mean, omega_min, r, r_a, r_p, r_target, s, shape, t, v, v0, v1, v2, x"
@@ -1614,7 +1874,7 @@
  "vibration_1dof": {
   "tool": "eng_calc",
   "subject": "eng_dynamics",
-  "title": "mechanics: structures, stress, machine design, dynamics",
+  "title": "mechanics: structures, stress, dynamics, cams",
   "what": "natural frequency and vibration of a mass on a spring, damping, resonance, isolation",
   "about": "",
   "keys": "F0, c, f, k, m, omega, zeta"
@@ -1622,7 +1882,7 @@
  "control_system": {
   "tool": "eng_calc",
   "subject": "eng_dynamics",
-  "title": "mechanics: structures, stress, machine design, dynamics",
+  "title": "mechanics: structures, stress, dynamics, cams",
   "what": "step response of first and second order systems, damping ratio, PID",
   "about": "",
   "keys": "K, Ku, L, T, Tu, controller (P|PI|PID), den, method (ultimate|step), mode (second_order|margins|pid_zn), num, wn, zeta"
@@ -1630,7 +1890,7 @@
  "rolling": {
   "tool": "eng_calc",
   "subject": "eng_dynamics",
-  "title": "mechanics: structures, stress, machine design, dynamics",
+  "title": "mechanics: structures, stress, dynamics, cams",
   "what": "rolling without slipping, wheel or ball on a slope",
   "about": "",
   "keys": "F, I, g, m, mode (incline|force), mu_s, r, r_g, theta_deg, v"
@@ -1638,7 +1898,7 @@
  "friction": {
   "tool": "eng_calc",
   "subject": "eng_dynamics",
-  "title": "mechanics: structures, stress, machine design, dynamics",
+  "title": "mechanics: structures, stress, dynamics, cams",
   "what": "friction on a slope, wedge, screw thread, belt around a drum, brake",
   "about": "",
   "keys": "C_rr, F, F_w, N, alpha_deg, b, d_c, d_m, l, mode (inclined_plane|leadscrew|rolling_resistance), mu, mu_c, push (parallel|horizontal), r, theta_deg"
@@ -1646,7 +1906,7 @@
  "linkage": {
   "tool": "eng_calc",
   "subject": "eng_dynamics",
-  "title": "mechanics: structures, stress, machine design, dynamics",
+  "title": "mechanics: structures, stress, dynamics, cams",
   "what": "four-bar linkage and slider-crank mechanism: positions, speeds",
   "about": "",
   "keys": "Q, a, angle_deg, assembly, b, beta_deg, g, h, l, mode (grashof|four_bar|slider_crank|quick_return), omega, omega2, r, rpm, theta2_deg"
@@ -1654,7 +1914,7 @@
  "rotor_balance": {
   "tool": "eng_calc",
   "subject": "eng_dynamics",
-  "title": "mechanics: structures, stress, machine design, dynamics",
+  "title": "mechanics: structures, stress, dynamics, cams",
   "what": "balancing of a rotating wheel or rotor, correction masses",
   "about": "",
   "keys": "G, M, masses, mode (unbalance|iso_grade), n_rpm, omega, planes, r_correction"
@@ -1662,7 +1922,7 @@
  "reference_frames": {
   "tool": "eng_calc",
   "subject": "eng_dynamics",
-  "title": "mechanics: structures, stress, machine design, dynamics",
+  "title": "mechanics: structures, stress, dynamics, cams",
   "what": "rotating frames, Coriolis and centrifugal acceleration, Foucault",
   "about": "",
   "keys": "A, I, Lambda, Omega, Omega_dot, T, V, a, alpha, dT_dt, m, mode (galilean|rotation|rotating|euler_rigid_body), omega, r, t, theta, torque, v"
@@ -1670,7 +1930,7 @@
  "gravitation": {
   "tool": "eng_calc",
   "subject": "eng_dynamics",
-  "title": "mechanics: structures, stress, machine design, dynamics",
+  "title": "mechanics: structures, stress, dynamics, cams",
   "what": "gravity, orbit, satellite, escape velocity, Kepler",
   "about": "",
   "keys": "A, L, M, Phi_G, R, T_rot, center, latitude_deg, m, m1, m2, m_test, masses, mode (two_bodies|point_masses|sphere|ring|rotating_body|gauss|potential_difference|gravitomagnetism|gw_inspiral), mu, normal, omega, point, r, r1, r2, rho, shell, v, z"
@@ -1678,7 +1938,7 @@
  "orbit_position": {
   "tool": "eng_calc",
   "subject": "eng_dynamics",
-  "title": "mechanics: structures, stress, machine design, dynamics",
+  "title": "mechanics: structures, stress, dynamics, cams",
   "what": "position of a satellite or planet along its orbit",
   "about": "a body on its orbit (Kepler)",
   "keys": "a, e, i_deg, mean_anomaly_deg, mu, node_deg, periapsis_deg, time_since_periapsis",
@@ -1687,6 +1947,41 @@
    "e": 0.74,
    "time_since_periapsis": 7200,
    "i_deg": 63.4
+  }
+ },
+ "cam_profile": {
+  "tool": "eng_calc",
+  "subject": "eng_dynamics",
+  "title": "mechanics: structures, stress, dynamics, cams",
+  "what": "cam and follower: motion law, lift, acceleration, pressure angle, undercut, spring needed",
+  "about": "lift, rise_deg, dwell_deg, return_deg, law (cycloidal, poly_345, valve), n, base_radius, follower roller or flat, roller_radius, mass, stiffness, preload: acceleration, pressure angle, smallest radius, contact",
+  "keys": "E, base_radius, dwell_deg, follower (roller|flat), force, law, lift, mass, n, nu, offset, points, preload, return_deg, return_law, rise_deg, roller_radius, stiffness, width",
+  "example": {
+   "lift": [
+    10,
+    "mm"
+   ],
+   "rise_deg": 90,
+   "dwell_deg": 30,
+   "n": [
+    300,
+    "rpm"
+   ],
+   "base_radius": [
+    30,
+    "mm"
+   ],
+   "roller_radius": [
+    10,
+    "mm"
+   ],
+   "mass": 1,
+   "stiffness": 5000,
+   "preload": 100,
+   "width": [
+    10,
+    "mm"
+   ]
   }
  },
  "fluid_pipe": {
@@ -4816,6 +5111,41 @@
    "shaft": "g6"
   }
  },
+ "position_tolerance": {
+  "tool": "eng_calc",
+  "subject": "uncertainty_tolerances",
+  "title": "measurement uncertainty and tolerances: budget (GUM), Monte Carlo, conformity, Cpk, tolerance chains, fits",
+  "what": "true position tolerance of holes, maximum material, bonus, fixed and floating screws",
+  "about": "hole_min, pin_max, fastener floating or fixed, tolerance, modifier maximum_material, hole_actual, dx, dy: position tolerance of holes",
+  "keys": "clearance, dx, dy, fastener (floating|fixed), hole_actual, hole_min, modifier (none|maximum_material), pin_max, tolerance",
+  "example": {
+   "hole_min": [
+    6.6,
+    "mm"
+   ],
+   "pin_max": [
+    6,
+    "mm"
+   ],
+   "tolerance": [
+    0.4,
+    "mm"
+   ],
+   "modifier": "maximum_material",
+   "hole_actual": [
+    6.7,
+    "mm"
+   ],
+   "dx": [
+    0.2,
+    "mm"
+   ],
+   "dy": [
+    0.1,
+    "mm"
+   ]
+  }
+ },
  "project_list": {
   "tool": "eng_calc",
   "subject": "projects",
@@ -4886,7 +5216,7 @@
  "operating_point": {
   "tool": "eng_calc",
   "subject": "design_common",
-  "title": "shared by many projects: operating point, duty cycle, loads, heating, motor choice, costs; axes and heads of a machine",
+  "title": "shared by many projects: operating point, duty cycle, heating, motor choice, costs; bolts, welds, pins, springs, slings",
   "what": "working point where two curves cross, pump and pipe, motor and load",
   "about": "where curve_1 and curve_2 meet (pump and pipes, motor and load): points [[x, y], ...] or coefficients [a0, a1, a2]; x_min, x_max",
   "keys": "curve_1, curve_2, x_max, x_min",
@@ -4919,7 +5249,7 @@
  "duty_cycle": {
   "tool": "eng_calc",
   "subject": "design_common",
-  "title": "shared by many projects: operating point, duty cycle, loads, heating, motor choice, costs; axes and heads of a machine",
+  "title": "shared by many projects: operating point, duty cycle, heating, motor choice, costs; bolts, welds, pins, springs, slings",
   "what": "mean and rms value of a load that changes with time, average current",
   "about": "segments [[value, time], ...]: mean, rms, equivalent of order exponent (3), peak; capacity (Ah with currents in A) gives the hours, life_target the capacity needed",
   "keys": "capacity, exponent, life_target, segments, usable_fraction",
@@ -4942,7 +5272,7 @@
  "load_combinations": {
   "tool": "eng_calc",
   "subject": "design_common",
-  "title": "shared by many projects: operating point, duty cycle, loads, heating, motor choice, costs; axes and heads of a machine",
+  "title": "shared by many projects: operating point, duty cycle, heating, motor choice, costs; bolts, welds, pins, springs, slings",
   "what": "combination of loads with safety factors, Eurocode",
   "about": "permanent and variable [{value, psi0, psi1, psi2}]: ultimate, characteristic, frequent, quasi-permanent; gamma_g 1.35, gamma_q 1.5",
   "keys": "accidental, gamma_g, gamma_g_favourable, gamma_q, permanent, variable",
@@ -4968,7 +5298,7 @@
  "part_cost": {
   "tool": "eng_calc",
   "subject": "design_common",
-  "title": "shared by many projects: operating point, duty cycle, loads, heating, motor choice, costs; axes and heads of a machine",
+  "title": "shared by many projects: operating point, duty cycle, heating, motor choice, costs; bolts, welds, pins, springs, slings",
   "what": "cost of a machined or printed part, price",
   "about": "cost and price of a part: cycle_time, setup_time, lot, machine_rate and operator_rate per hour, material_mass, material_price, scrap_rate, margin",
   "keys": "cycle_time, extra_cost, lot, machine_rate, margin, material_mass, material_price, operator_rate, operator_share, scrap_rate, setup_time, tool_cost",
@@ -4994,7 +5324,7 @@
  "thermal_rise": {
   "tool": "eng_calc",
   "subject": "design_common",
-  "title": "shared by many projects: operating point, duty cycle, loads, heating, motor choice, costs; axes and heads of a machine",
+  "title": "shared by many projects: operating point, duty cycle, heating, motor choice, costs; bolts, welds, pins, springs, slings",
   "what": "temperature rise of a machine with time, duty S1 S2 S3",
   "about": "heating of a motor or an oil bath: power lost, resistance (K/W), capacity (J/K), time, ambient (C), on_time and off_time, limit (C)",
   "keys": "ambient, capacity, limit, off_time, on_time, power, resistance, time",
@@ -5014,7 +5344,7 @@
  "stiffness_chain": {
   "tool": "eng_calc",
   "subject": "design_common",
-  "title": "shared by many projects: operating point, duty cycle, loads, heating, motor choice, costs; axes and heads of a machine",
+  "title": "shared by many projects: operating point, duty cycle, heating, motor choice, costs; bolts, welds, pins, springs, slings",
   "what": "stiffness of parts in series, total deflection",
   "about": "stiffnesses {name: N/m} in series, springs_parallel; force, mass: which part gives way",
   "keys": "force, mass, springs_parallel, stiffnesses",
@@ -5044,7 +5374,7 @@
  "motor_selection": {
   "tool": "eng_calc",
   "subject": "design_common",
-  "title": "shared by many projects: operating point, duty cycle, loads, heating, motor choice, costs; axes and heads of a machine",
+  "title": "shared by many projects: operating point, duty cycle, heating, motor choice, costs; bolts, welds, pins, springs, slings",
   "what": "choose an electric motor for a hoist, axis or cycle: rms torque, inertia, peak",
   "about": "segments [{time, speed_start, speed_end (rad/s), torque}] at the load, load_inertia, motor_inertia, ratio, efficiency; rated_torque, peak_torque, max_speed to check",
   "keys": "efficiency, load_inertia, max_speed, motor_inertia, peak_torque, rated_torque, ratio, segments",
@@ -5081,7 +5411,7 @@
  "cost_estimate": {
   "tool": "eng_calc",
   "subject": "design_common",
-  "title": "shared by many projects: operating point, duty cycle, loads, heating, motor choice, costs; axes and heads of a machine",
+  "title": "shared by many projects: operating point, duty cycle, heating, motor choice, costs; bolts, welds, pins, springs, slings",
   "what": "estimate of a job: items, contingency, VAT",
   "about": "items [[description, quantity, unit price], ...], contingency, overhead and vat as shares. For machines with exchangeable heads (D180): shaft_guide: force, span, d, bushing_spacing, C, ends: bending, tilt and life of round shafts with ball bushings",
   "keys": "contingency, items, overhead, vat",
@@ -5106,7 +5436,7 @@
  "shaft_guide": {
   "tool": "eng_calc",
   "subject": "design_common",
-  "title": "shared by many projects: operating point, duty cycle, loads, heating, motor choice, costs; axes and heads of a machine",
+  "title": "shared by many projects: operating point, duty cycle, heating, motor choice, costs; bolts, welds, pins, springs, slings",
   "what": "round shafts with linear ball bushings: deflection, misalignment, load and life of an axis",
   "about": "force, span, d, bushing_spacing, C, ends: bending, tilt and life of round shafts with ball bushings",
   "keys": "C, E, bushing_spacing, bushings_per_shaft, d, distance, ends (supported|clamped), force, limit, load_factor, offset, reference_km, rho, shaft_spacing, shafts, span, tilt_limit_deg",
@@ -5134,7 +5464,7 @@
  "kinematic_coupling": {
   "tool": "eng_calc",
   "subject": "design_common",
-  "title": "shared by many projects: operating point, duty cycle, loads, heating, motor choice, costs; axes and heads of a machine",
+  "title": "shared by many projects: operating point, duty cycle, heating, motor choice, costs; bolts, welds, pins, springs, slings",
   "what": "exchangeable tool head, quick change plate: kinematic coupling with three balls, preload, contact pressure",
   "about": "ball_d, radius, force, arm, pull, preload: head mounted on three balls and grooves",
   "keys": "E, arm, ball_d, force, nu, preload, pull, radius, safety, torque, yield_stress",
@@ -5157,7 +5487,7 @@
  "gripper_force": {
   "tool": "eng_calc",
   "subject": "design_common",
-  "title": "shared by many projects: operating point, duty cycle, loads, heating, motor choice, costs; axes and heads of a machine",
+  "title": "shared by many projects: operating point, duty cycle, heating, motor choice, costs; bolts, welds, pins, springs, slings",
   "what": "gripper or suction cup of a robot: clamping force to hold a part",
   "about": "mass, acceleration, friction, jaws, or kind vacuum with cups",
   "keys": "acceleration, cups, friction, jaws, kind (friction|vacuum), mass, offset, pad_area, pad_length, safety, surface (horizontal|vertical), vacuum",
@@ -5174,7 +5504,7 @@
  "stepper_heat": {
   "tool": "eng_calc",
   "subject": "design_common",
-  "title": "shared by many projects: operating point, duty cycle, loads, heating, motor choice, costs; axes and heads of a machine",
+  "title": "shared by many projects: operating point, duty cycle, heating, motor choice, costs; bolts, welds, pins, springs, slings",
   "what": "temperature of a stepper motor, copper losses, largest current",
   "about": "current (peak), resistance, size NEMA17 or NEMA23 with length, or R_th: temperature",
   "keys": "R_th, T_limit, T_room, area, current, h, hold_share, length, phases, resistance, size (NEMA14|NEMA17|NEMA23|NEMA34)",
@@ -5245,9 +5575,32 @@
   "tool": "eng_calc",
   "subject": "bearings_drives",
   "title": "bearings, bushings, shafts, screws and guides; gears, belts, chains, ropes, brakes",
-  "what": "life of ball and roller bearings, L10 hours, dynamic load",
-  "about": "C, P or Fr with Fa, type ball or roller, n, L10h_req: life of a rolling bearing",
-  "keys": "C, Fa, Fr, L10h_req, P, X, Y, a1, n, p, type (ball|roller)"
+  "what": "rolling bearing life L10, dynamic load, reliability, modified life ISO 281, contamination, lubrication",
+  "about": "C, P or Fr with Fa, type ball or roller, n, L10h_req; C0 and f0 (deep groove); reliability; C_u, e_C, viscosity, d_m (oil and dirt, ISO 281): life of a rolling bearing",
+  "keys": "C, C0, C_u, Fa, Fr, L10h_req, P, X, Y, a1, d_m, e_C, f0, n, p, reliability, type (ball|roller), viscosity",
+  "example": {
+   "C": 50900,
+   "Fr": 3500,
+   "Fa": 1000,
+   "C0": 24000,
+   "f0": 13.2,
+   "type": "ball",
+   "n": [
+    800,
+    "rpm"
+   ],
+   "reliability": 96,
+   "C_u": 1850,
+   "e_C": 0.5,
+   "viscosity": [
+    20,
+    "cSt"
+   ],
+   "d_m": [
+    65,
+    "mm"
+   ]
+  }
  },
  "bearing_spectrum": {
   "tool": "eng_calc",
@@ -5321,19 +5674,100 @@
   "subject": "bearings_drives",
   "title": "bearings, bushings, shafts, screws and guides; gears, belts, chains, ropes, brakes",
   "what": "ball screw and linear guide: torque, life, speed",
-  "about": "kind screw (F, lead, C, n, root_diameter, free_length, support) or guide (C, F, type, speed): life in km, torque, buckling, critical speed",
-  "keys": "C, E, F, efficiency, free_length, kind (screw|guide), lead, n, rho, root_diameter, speed, support (fixed_free|supported_supported|fixed_supported|fixed_fixed), type (ball|roller)",
+  "about": "kind screw (F, lead, C, n, root_diameter, free_length, support; nut_stiffness, support_stiffness, preload, temperature_rise) or guide (C, F, type, speed): life in km, torque, buckling, critical speed, stiffness",
+  "keys": "C, E, F, efficiency, expansion, free_length, kind (screw|guide), lead, n, nut_stiffness, preload, rho, root_diameter, speed, support (fixed_free|supported_supported|fixed_supported|fixed_fixed), support_stiffness, temperature_rise, type (ball|roller)",
   "example": {
    "kind": "screw",
-   "C": 12000,
-   "F": 1500,
-   "lead": 0.005,
+   "F": 2000,
+   "lead": [
+    5,
+    "mm"
+   ],
+   "C": 15000,
+   "root_diameter": [
+    17,
+    "mm"
+   ],
+   "free_length": [
+    500,
+    "mm"
+   ],
    "n": [
-    1500,
+    1000,
     "rpm"
    ],
-   "root_diameter": 0.017,
-   "free_length": 0.8
+   "nut_stiffness": [
+    300,
+    "N/um"
+   ],
+   "support_stiffness": [
+    150,
+    "N/um"
+   ],
+   "preload": 1000,
+   "temperature_rise": 10
+  }
+ },
+ "shaft_coupling": {
+  "tool": "eng_calc",
+  "subject": "bearings_drives",
+  "title": "bearings, bushings, shafts, screws and guides; gears, belts, chains, ropes, brakes",
+  "what": "shaft coupling, jaw or bellows coupling, split hub, clamping collar, torsional resonance",
+  "about": "kind elastic (torque, service_factor, stiffness, J_motor, J_load) or clamp (d, screws, size, grade): size, natural frequency, torque of a split hub",
+  "keys": "J_load, J_motor, d, excitation, grade (4.6|4.8|5.6|5.8|6.8|8.8|10.9|12.9), kind (elastic|clamp), length, mu, peak_torque, rated_torque, ratio, safety, screw_force, screw_use, screws, service_factor, size, stiffness, torque",
+  "example": {
+   "torque": 5,
+   "stiffness": 500,
+   "J_motor": 0.0002,
+   "J_load": 0.0005,
+   "rated_torque": 10
+  }
+ },
+ "bearing_pair": {
+  "tool": "eng_calc",
+  "subject": "bearings_drives",
+  "title": "bearings, bushings, shafts, screws and guides; gears, belts, chains, ropes, brakes",
+  "what": "pair of tapered roller or angular contact bearings, axial load, face to face, back to back",
+  "about": "Fr_A, Fr_B, Fa, Y_A, Y_B, C_A, C_B, n, type: thrust that tapered or angular bearings give each other, life",
+  "keys": "C_A, C_B, Fa, Fr_A, Fr_B, X, Y_A, Y_B, e_A, e_B, life_required, n, type (roller|ball)",
+  "example": {
+   "Fr_A": 5200,
+   "Fr_B": 6800,
+   "Fa": 1600,
+   "Y_A": 1.6,
+   "Y_B": 1.48,
+   "C_A": 68800,
+   "C_B": 83900,
+   "n": [
+    1000,
+    "rpm"
+   ]
+  }
+ },
+ "oil_film": {
+  "tool": "eng_calc",
+  "subject": "bearings_drives",
+  "title": "bearings, bushings, shafts, screws and guides; gears, belts, chains, ropes, brakes",
+  "what": "elastohydrodynamic lubrication, oil film thickness of gears and rollers, lambda ratio",
+  "about": "kind line or point, F, length, R_x, speed, viscosity, roughness_1: oil film between rolling surfaces",
+  "keys": "E1, E2, F, R_x, R_y, kind (line|point), length, nu1, nu2, pressure_viscosity, roughness_1, roughness_2, speed, viscosity",
+  "example": {
+   "kind": "line",
+   "F": 20000,
+   "length": [
+    20,
+    "mm"
+   ],
+   "R_x": [
+    10,
+    "mm"
+   ],
+   "speed": 10,
+   "viscosity": 0.02,
+   "roughness_1": [
+    0.4,
+    "um"
+   ]
   }
  },
  "gear_spur": {
@@ -5466,6 +5900,53 @@
    "inertia": 0.5,
    "omega": 150,
    "heated_mass": 1.2
+  }
+ },
+ "gear_tooth": {
+  "tool": "eng_calc",
+  "subject": "gears_belts",
+  "title": "bearings, bushings, shafts, screws and guides; gears, belts, chains, ropes, brakes",
+  "what": "gear tooth thickness, profile shift, span measurement, measurement over pins, backlash, undercut",
+  "about": "m, z1, z2, x1, x2, beta_deg, a, thinning, pin_d: profile shift, span over teeth, over pins, backlash",
+  "keys": "a, addendum, alpha_deg, b, beta_deg, dedendum, k1, k2, m, pin_d, thinning, x1, x2, z1, z2",
+  "example": {
+   "m": [
+    3,
+    "mm"
+   ],
+   "z1": 12,
+   "z2": 24,
+   "x1": 0.6,
+   "x2": 0.36
+  }
+ },
+ "gear_strength": {
+  "tool": "eng_calc",
+  "subject": "gears_belts",
+  "title": "bearings, bushings, shafts, screws and guides; gears, belts, chains, ropes, brakes",
+  "what": "gear strength ISO 6336: tooth root bending, pitting, safety factor",
+  "about": "m, z1, z2, x1, x2, b, T1 or P with n1, K_A, K_V, K_beta, sigma_F_lim, sigma_H_lim: ISO 6336 safety of root and flank",
+  "keys": "E, K_A, K_V, K_alpha, K_beta, P, S_F_min, S_H_min, T1, a, addendum, alpha_deg, b, beta_deg, dedendum, m, n1, nu, rack_radius, sigma_F_lim, sigma_H_lim, x1, x2, z1, z2",
+  "example": {
+   "m": [
+    3,
+    "mm"
+   ],
+   "z1": 20,
+   "z2": 60,
+   "b": [
+    30,
+    "mm"
+   ],
+   "T1": 100,
+   "sigma_F_lim": [
+    430,
+    "MPa"
+   ],
+   "sigma_H_lim": [
+    1500,
+    "MPa"
+   ]
   }
  },
  "column_resistance": {

@@ -2,11 +2,20 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
-## 0.46.0 - unreleased
+## 0.46.0 - 2026-12-31
 
 - **Five full drawers are split inside their level** (D182): 78 tools instead of 73, still 55 levels and at most 12 operations each. New:
   `gears_belts`, `soil_foundations`, `electrical_loads`, `machine_tools`, `water_sun`. Operations keep their names; shafts, bearings, gears
-  and belts moved from level 10 to level 42, cutting to level 48.
+  and belts moved from level 10 to level 42, cutting to level 48, joints and springs to level 41.
+- **Mechanics (D183), 15 new operations**: `steel_profile` (IPE, HEA, HEB, HEM, UPN, tubes and angles by name, or the lightest that is
+  enough), `bolted_joint` (VDI 2230), `bolt_group`, `weld_group`, `pin_joint`, `disc_spring`, `torsion_spring` (also leaf springs),
+  `sling_load`, `shaft_coupling` (also split hubs), `bearing_pair`, `oil_film`, `gear_tooth` (profile shift, span, pins, backlash),
+  `gear_strength` (ISO 6336 method B), `cam_profile`, `position_tolerance`.
+- `bearing_life`: X and Y of deep groove bearings from C0, reliability, modified life of ISO 281 with oil and dirt. `linear_motion`: stiffness,
+  drag of the preload and growth with heat of a ball screw. `spring_helical`: fatigue, tension springs with hooks, surge.
+  `interference_fit`: roughness, speed that loosens the hub, yield. `section_properties`: any outline with holes.
+- Seven guided projects: `ball_screw_axis`, `bolted_joint_vdi`, `helical_gear_pair`, `engine_valvetrain`, `crane_beam`, `clamp_hub_drive`,
+  `flywheel_inertia`.
 
 ## 0.45.1 - 2026-12-31
 

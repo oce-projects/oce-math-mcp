@@ -320,10 +320,10 @@ def test_small_solids_keep_their_inertia() -> None:
 def _keys_never_read() -> list[str]:
     """Keys that an operation declares and that neither its function nor what it calls reads."""
     trees = [ast.parse(f.read_text(encoding="utf-8")) for f in (ROOT / "src").rglob("eng_*.py")]
-    functions: dict[str, list[ast.FunctionDef]] = {}
+    functions: dict[str, list[ast.FunctionDef | ast.ClassDef]] = {}
     for tree in trees:
         for node in ast.walk(tree):
-            if isinstance(node, ast.FunctionDef):
+            if isinstance(node, ast.FunctionDef | ast.ClassDef):
                 functions.setdefault(node.name, []).append(node)
     constants = {
         target.id: node.value
@@ -334,7 +334,7 @@ def _keys_never_read() -> list[str]:
         if isinstance(target, ast.Name)
     }
 
-    def patterns(start: ast.FunctionDef) -> tuple[set[str], list[str]]:
+    def patterns(start: ast.FunctionDef | ast.ClassDef) -> tuple[set[str], list[str]]:
         seen: set[str] = set()
         words: set[str] = set()
         shapes: list[str] = []
@@ -350,6 +350,13 @@ def _keys_never_read() -> list[str]:
                     )
                     if len(shape) > 2 and len(shape) < 30:
                         shapes.append(shape)
+                elif (
+                    isinstance(node, ast.BinOp)
+                    and isinstance(node.op, ast.Add)
+                    and isinstance(node.left, ast.Constant)
+                    and isinstance(node.left.value, str)
+                ):  # "C_" + name
+                    shapes.append(re.escape(node.left.value) + ".+")
                 elif isinstance(node, ast.Name) and node.id not in seen:
                     seen.add(node.id)
                     todo += functions.get(node.id, [])

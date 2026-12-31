@@ -5,7 +5,7 @@
 
 ## Badges
 
-![Version](https://img.shields.io/badge/version-0.45.1-blue)
+![Version](https://img.shields.io/badge/version-0.46.0-blue)
 ![Python](https://img.shields.io/badge/python-3.12%2B-blue)
 ![Platform](https://img.shields.io/badge/platform-windows%20%7C%20linux-lightgrey)
 ![License](https://img.shields.io/badge/license-Apache--2.0-green)
@@ -13,7 +13,7 @@
 A mathematics MCP (Model Context Protocol) server for any language model that can call tools, local
 or hosted, through any MCP client. It lets the model work on calculations that it cannot do in its
 head: exact arithmetic, symbolic algebra, calculus, number theory, numerical methods, answer checking,
-the Italian calendar, 3D geometry for CAD/CNC, formal proofs in Lean 4 and 557 engineering, physics,
+the Italian calendar, 3D geometry for CAD/CNC, formal proofs in Lean 4 and 572 engineering, physics,
 chemistry and AI-model operations (memory and speed, hardware, quantization, architecture, training, search).
 It also holds 116 [guided projects](docs/PROJECTS.md), from a scaffold to a circuit board: it says what to ask, runs
 every calculation in order and passes each result to the next one.
@@ -22,11 +22,11 @@ Any AI with MCP access can use it, local or in the cloud: assistants such as Cla
 OpenAI Codex and Gemini CLI, and local models run through an MCP client. A model without an MCP client
 can use the same tools as function definitions (step 4).
 
-**Status: version 0.45.1.** All 78 tools answer: the 10 computation tools, the 4 largest split into
+**Status: version 0.46.0.** All 78 tools answer: the 10 computation tools, the 4 largest split into
 drawers of at most 12 operations (decision D122), grouped into 55 numbered levels that a client can
 list one by one (decision D123, table in "Levels" below). Levels 16-55 were added one subject at a
-time (decisions D124-D181); level 10 has 2D and 3D frames (decision D126). The contract defines 688
-operations and all 688 are implemented (for `eng_calc` a test compares the contract with the code).
+time (decisions D124-D183); level 10 has 2D and 3D frames (decision D126). The contract defines 703
+operations and all 703 are implemented (for `eng_calc` a test compares the contract with the code).
 
 ## Contents
 
@@ -73,10 +73,10 @@ computation tools instead; every name of both sets can always be called.
 | `geom3d_sketch` | bolt circles, 2D profiles, fillets, triangles, curves, CAD pick points, patterns | 8 |
 | `robotics` | robot arms (forward and inverse kinematics, Jacobian, Newton-Euler dynamics), trajectories, differential-drive wheeled robots | 6 |
 | `cnc` | tool life, surface finish, arcs, tool offsets, threads, 5-axis kinematics | 6 |
-| `eng_structures` | Hooke's law, beams, continuous beams, plates, trusses, 2D and 3D frames, cables, buckling, torsion, pressure vessels; natural frequencies of frames | 11 |
+| `eng_structures` | Hooke's law, beams, continuous beams, plates, trusses, 2D and 3D frames, cables, buckling, torsion, pressure vessels; natural frequencies of frames; rolled profiles by name (IPE, HEA, UPN, tubes, angles) | 12 |
 | `eng_stress` | failure criteria, strain rosettes, stress concentration, thermal stress, fatigue, Hertz contact, fits, a material database with cited sources | 8 |
-| `eng_machine_design` | bolted joints, fillet welds, helical springs, keys and splines | 4 |
-| `eng_dynamics` | kinematics, vibrations, control, rolling, friction, linkages, rotor balancing, reference frames, gravitation, position on an orbit | 10 |
+| `eng_machine_design` | bolted joints and their preload (VDI 2230), groups of bolts and of welds, fillet welds, pins, helical, disc, torsion and leaf springs, keys and splines, lifting slings | 11 |
+| `eng_dynamics` | kinematics, vibrations, control, rolling, friction, linkages, rotor balancing, reference frames, gravitation, position on an orbit; cams and followers | 11 |
 | `eng_fluids` | pipes, local losses, drag and lift, hydrostatics, pumps, open channels, flow meters, compressible flow, pneumatic cylinders, valves, water hammer, pipe networks | 12 |
 | `eng_thermo` | ideal gases, cycles, calorimetry, water and steam (IAPWS-IF97), psychrometrics, kinetic theory, statistical mechanics, accumulators, refrigeration cycles | 9 |
 | `eng_heat` | conduction, heatsinks, Nusselt correlations, e-NTU heat exchangers, fins, transients, radiation between surfaces, heating of a slab in time; tubes bent into a helix | 9 |
@@ -108,11 +108,11 @@ computation tools instead; every name of both sets can always be called.
 | `model_training` | training of neural networks: SGD, Adam, AdamW and Lion step by step, learning rates, memory, time and cost, scaling laws, LoRA, distillation, DPO, GAE, PPO and GRPO, model merging, checkpoints | 12 |
 | `retrieval` | embeddings and search (RAG): cosine and distances, BM25 and TF-IDF, rank fusion, recall, MRR and nDCG, size and cost of flat, IVF, HNSW and PQ indexes, MaxSim, contrastive loss | 10 |
 | `neural_networks` | basic and generative neural networks: activations, backpropagation, initial weights, convolutions and receptive field, LSTM and GRU, confusion table and ROC, diffusion and flow steps, VAE, audio frames and mel bands | 12 |
-| `uncertainty_tolerances` | measurement uncertainty and tolerances: budget of a formula (GUM), Monte Carlo, coverage factor, rounding, comparison of results, conformity to limits, Cp and Cpk, tolerance chains, hole and shaft fits, limits of ISO 286 | 11 |
+| `uncertainty_tolerances` | measurement uncertainty and tolerances: budget of a formula (GUM), Monte Carlo, coverage factor, rounding, comparison of results, conformity to limits, Cp and Cpk, tolerance chains, hole and shaft fits, limits of ISO 286, position tolerance of holes | 12 |
 | `projects` | guided projects of ten trades (list, guide, run) and chains of calculations where a result enters the next step | 4 |
 | `design_common` | operating point of two curves, duty cycle and battery life, load combinations, heating of a machine, stiffness of a chain of parts, motor selection, cost of a part and of works; round shafts with ball bushings, kinematic mount of a head, grippers, heat of a stepper motor | 12 |
-| `bearings_drives` | loads on the bearings of a shaft, shaft stress, critical speed, life of rolling bearings with constant or changing loads, plain bearings, wear of bushings, screws and linear guides | 8 |
-| `gears_belts` | spur, planetary, worm and bevel gears, tooth contact, belts, chains, ropes, brakes and clutches | 9 |
+| `bearings_drives` | loads on the bearings of a shaft, shaft stress, critical speed, life of rolling bearings with constant or changing loads, plain bearings, wear of bushings, screws and linear guides; pairs of tapered bearings, oil film, couplings and split hubs | 11 |
+| `gears_belts` | spur, planetary, worm and bevel gears, tooth contact, belts, chains, ropes, brakes and clutches; teeth with profile shift and their measures, ISO 6336 strength | 11 |
 | `constructions` | buckling resistance with imperfections, snow and wind, concrete and timber sections, stairs and ramps, facade anchors | 6 |
 | `soil_foundations` | footings, bearing capacity, settlement, earth pressure, retaining walls, slopes | 6 |
 | `surveying` | distances and courses on the Earth, UTM coordinates, traverses, earthwork, weighted areas, standard atmosphere, tides | 7 |
@@ -262,7 +262,7 @@ and `OCE_MATH_LEVELS` lists only the chosen ones:
 | 7 | numerical methods and plots | `math_numeric` |
 | 8 | number theory | `number_primes`, `number_modular`, `number_integers` |
 | 9 | 3D geometry and CAD | `geom3d_transforms`, `geom3d_measure`, `geom3d_sketch` |
-| 10 | mechanics: structures, stress, machine design, dynamics | `eng_structures`, `eng_stress`, `eng_machine_design`, `eng_dynamics` |
+| 10 | mechanics: structures, stress, dynamics, cams | `eng_structures`, `eng_stress`, `eng_dynamics` |
 | 11 | fluids and heat | `eng_fluids`, `eng_thermo`, `eng_heat` |
 | 12 | electrical engineering and optics | `eng_electrical`, `eng_optics_waves` |
 | 13 | modern physics and chemistry | `eng_modern_physics`, `eng_chemistry` |
@@ -293,7 +293,7 @@ and `OCE_MATH_LEVELS` lists only the chosen ones:
 | 38 | embeddings and search: similarity, BM25, rank fusion, recall and nDCG, vector indexes, product quantization, MaxSim | `retrieval` |
 | 39 | neural networks: activations, backpropagation, convolutions, LSTM, confusion and ROC, diffusion, VAE, audio | `neural_networks` |
 | 40 | measurement uncertainty and tolerances: budget (GUM), Monte Carlo, conformity, Cpk, tolerance chains, fits | `uncertainty_tolerances` |
-| 41 | shared by many projects: operating point, duty cycle, loads, heating, motor choice, costs; axes and heads of a machine | `design_common` |
+| 41 | shared by many projects: operating point, duty cycle, heating, motor choice, costs; bolts, welds, pins, springs, slings | `design_common`, `eng_machine_design` |
 | 42 | bearings, bushings, shafts, screws and guides; gears, belts, chains, ropes, brakes | `bearings_drives`, `gears_belts` |
 | 43 | constructions: columns and scaffolds, snow and wind, concrete, timber, stairs; soils, footings, retaining walls | `constructions`, `soil_foundations` |
 | 44 | surveying and maps: distances on the Earth, UTM, traverses, earthwork, weighted areas, altitude, tides | `surveying` |
@@ -314,7 +314,7 @@ and `OCE_MATH_LEVELS` lists only the chosen ones:
 - A wrong value stops the server at start with a message that gives the valid levels.
 - The numbers never change once released: new levels are added at the end.
 
-Level 1 lists 3 tools in 3,890 characters of schema; all 78 drawers take 204,718. The size of every
+Level 1 lists 3 tools in 3,890 characters of schema; all 78 drawers take 209,273. The size of every
 level is in the spec (`docs/spec/SPEC_OCE_MATH_MCP_V3.md`, section "Levels").
 
 Levels 1-17 stay below 64,434 characters (OpenAI functions, compact JSON): the size of the tools of
@@ -384,14 +384,14 @@ calls with known answers. It prints a JSON report and exits with code 0 only if 
 ```json
 {
   "ok": true,
-  "server_version": "0.45.1",
+  "server_version": "0.46.0",
   "python": "3.12.13",
   "tools": 78,
   "checks": [
     {
       "name": "initialize",
       "ok": true,
-      "detail": "oce-math-mcp 0.45.1"
+      "detail": "oce-math-mcp 0.46.0"
     },
     {
       "name": "tools/list",
@@ -484,8 +484,8 @@ Only `lean_check` needs it. See [Lean 4 and Mathlib](#lean-4-and-mathlib).
 
 ### Platform
 
-Version 0.45.1 was tested on Ubuntu 22.04 (x86_64) with Python 3.12.13 (2026-12-31): `--self-check`
-passes and the test suite gives 4,176 passed and 9 skipped (Lean and `pyarrow` not installed). Earlier
+Version 0.46.0 was tested on Ubuntu 22.04 (x86_64) with Python 3.12.13 (2026-12-31): `--self-check`
+passes and the test suite gives 4,275 passed and 9 skipped (Lean and `pyarrow` not installed). Earlier
 versions were also tested on Windows 10 with Python 3.12.13 and 3.13.13; this one was not. On Linux the memory
 limit of the computing process is `RLIMIT_AS`: `/proc/<pid>/limits` of a worker shows 1,073,741,824
 bytes for `memory_mb = 1024`, and a 12.8 GB array is refused. Not tested: Lean on Linux, and macOS.

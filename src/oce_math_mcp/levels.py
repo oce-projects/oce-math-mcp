@@ -37,8 +37,8 @@ LEVELS: tuple[Level, ...] = (
     Level(9, "3D geometry and CAD", ("geom3d_transforms", "geom3d_measure", "geom3d_sketch")),
     Level(
         10,
-        "mechanics: structures, stress, machine design, dynamics",
-        ("eng_structures", "eng_stress", "eng_machine_design", "eng_dynamics"),
+        "mechanics: structures, stress, dynamics, cams",
+        ("eng_structures", "eng_stress", "eng_dynamics"),
     ),
     Level(11, "fluids and heat", ("eng_fluids", "eng_thermo", "eng_heat")),
     Level(12, "electrical engineering and optics", ("eng_electrical", "eng_optics_waves")),
@@ -148,8 +148,8 @@ LEVELS: tuple[Level, ...] = (
     ),
     Level(
         41,
-        "shared by many projects: operating point, duty cycle, loads, heating, motor choice, costs; axes and heads of a machine",
-        ("design_common",),
+        "shared by many projects: operating point, duty cycle, heating, motor choice, costs; bolts, welds, pins, springs, slings",
+        ("design_common", "eng_machine_design"),
     ),
     Level(
         42,

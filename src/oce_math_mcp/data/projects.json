@@ -16165,5 +16165,1118 @@
    "emissions and approval",
    "first start: protected test bench, remote stop, extinguisher, nobody beside the engine"
   ]
+ },
+ {
+  "id": "ball_screw_axis",
+  "title": "Axis with a ball screw",
+  "profession": "mechanical",
+  "goal": "Which ball screw, supports and coupling move a load along an axis, and how much does it give?",
+  "inputs": [
+   {
+    "name": "mass",
+    "ask": "moving mass, kg",
+    "example": 30
+   },
+   {
+    "name": "force",
+    "ask": "working force along the axis, N",
+    "example": 500
+   },
+   {
+    "name": "mu",
+    "ask": "friction of the guides",
+    "example": 0.01
+   },
+   {
+    "name": "lead",
+    "ask": "lead of the screw, m",
+    "example": 0.005
+   },
+   {
+    "name": "root",
+    "ask": "root diameter of the screw, m",
+    "example": 0.0169
+   },
+   {
+    "name": "length",
+    "ask": "free length between the supports, m",
+    "example": 0.5
+   },
+   {
+    "name": "C",
+    "ask": "dynamic rating of the nut, N",
+    "example": 13100
+   },
+   {
+    "name": "nut",
+    "ask": "stiffness of the nut, N/m",
+    "example": 300000000.0
+   },
+   {
+    "name": "support",
+    "ask": "stiffness of the fixed bearing, N/m",
+    "example": 150000000.0
+   },
+   {
+    "name": "preload",
+    "ask": "preload of the nut, N",
+    "example": 600
+   },
+   {
+    "name": "rpm",
+    "ask": "highest speed, rpm",
+    "example": 2000
+   },
+   {
+    "name": "acc",
+    "ask": "acceleration, m/s2",
+    "example": 3
+   },
+   {
+    "name": "warm",
+    "ask": "warming of the screw, K",
+    "example": 8
+   },
+   {
+    "name": "torque",
+    "ask": "rated torque of the motor, N m",
+    "example": 1.3
+   },
+   {
+    "name": "J_motor",
+    "ask": "inertia of the motor, kg m2",
+    "example": 3e-05
+   },
+   {
+    "name": "J_load",
+    "ask": "inertia of the screw with the load seen from it, kg m2",
+    "example": 6e-05
+   },
+   {
+    "name": "coupling",
+    "ask": "torsional stiffness of the coupling, N m/rad",
+    "example": 1500
+   },
+   {
+    "name": "rated",
+    "ask": "rated torque of the coupling, N m",
+    "example": 5
+   }
+  ],
+  "steps": [
+   {
+    "name": "push",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "f+m*a+m*9.80665*u",
+     "variables": {
+      "f": "$in.force",
+      "m": "$in.mass",
+      "a": "$in.acc",
+      "u": "$in.mu"
+     },
+     "exact_mode": "float"
+    },
+    "why": "largest force on the nut: work, acceleration, friction"
+   },
+   {
+    "name": "screw",
+    "operation": "linear_motion",
+    "params": {
+     "kind": "screw",
+     "F": "$push.float",
+     "lead": "$in.lead",
+     "C": "$in.C",
+     "root_diameter": "$in.root",
+     "free_length": "$in.length",
+     "support": "fixed_supported",
+     "n": [
+      "$in.rpm",
+      "rpm"
+     ],
+     "nut_stiffness": "$in.nut",
+     "support_stiffness": "$in.support",
+     "preload": "$in.preload",
+     "temperature_rise": "$in.warm"
+    },
+    "why": "life, buckling, critical speed, stiffness and growth with heat"
+   },
+   {
+    "name": "turn",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "a+b",
+     "variables": {
+      "a": "$screw.torque",
+      "b": "$screw.preload_torque"
+     },
+     "exact_mode": "float"
+    },
+    "why": "torque at the screw with the drag of the preload"
+   },
+   {
+    "name": "joint",
+    "operation": "shaft_coupling",
+    "params": {
+     "torque": "$turn.float",
+     "rated_torque": "$in.rated",
+     "stiffness": "$in.coupling",
+     "J_motor": "$in.J_motor",
+     "J_load": "$in.J_load"
+    },
+    "why": "size of the coupling and torsional resonance"
+   },
+   {
+    "name": "margin",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "t/n",
+     "variables": {
+      "t": "$in.torque",
+      "n": "$turn.float"
+     },
+     "exact_mode": "float"
+    },
+    "why": "rated torque of the motor over the torque needed: 1.3 or more"
+   }
+  ],
+  "design_rules": [
+   "Fix one end with two angular bearings and let the other slide: the heat needs room.",
+   "A shorter lead gives force and resolution, a longer one speed: the critical speed decides on long axes.",
+   "Measure the position on the slide, not on the motor, when a few hundredths matter."
+  ],
+  "not_covered": [
+   "life of the guides: rail_load",
+   "tuning of the drive",
+   "lead error of the screw: from its class"
+  ]
+ },
+ {
+  "id": "bolted_joint_vdi",
+  "title": "Preloaded bolts of a flange under a changing force",
+  "profession": "mechanical",
+  "goal": "Which bolts and which torque hold a flange pulled by a force that changes?",
+  "inputs": [
+   {
+    "name": "force",
+    "ask": "largest pull on the whole flange, N",
+    "example": 60000
+   },
+   {
+    "name": "low",
+    "ask": "smallest pull on the whole flange, N",
+    "example": 0
+   },
+   {
+    "name": "bolts",
+    "ask": "number of bolts",
+    "example": 6
+   },
+   {
+    "name": "size",
+    "ask": "thread",
+    "example": "M12"
+   },
+   {
+    "name": "grade",
+    "ask": "class of the bolts",
+    "example": "10.9"
+   },
+   {
+    "name": "clamp",
+    "ask": "thickness clamped by a bolt, m",
+    "example": 0.04
+   },
+   {
+    "name": "seal",
+    "ask": "clamping force that must stay under each bolt, N",
+    "example": 4000
+   },
+   {
+    "name": "engaged",
+    "ask": "depth of thread in the part, m",
+    "example": 0.018
+   },
+   {
+    "name": "strength",
+    "ask": "tensile strength of the threaded part, Pa",
+    "example": 360000000.0
+   },
+   {
+    "name": "mu",
+    "ask": "friction of thread and head",
+    "example": 0.12
+   }
+  ],
+  "steps": [
+   {
+    "name": "each",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "f/n",
+     "variables": {
+      "f": "$in.force",
+      "n": "$in.bolts"
+     },
+     "exact_mode": "float"
+    },
+    "why": "largest pull of a bolt"
+   },
+   {
+    "name": "least",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "f/n",
+     "variables": {
+      "f": "$in.low",
+      "n": "$in.bolts"
+     },
+     "exact_mode": "float"
+    },
+    "why": "smallest pull of a bolt"
+   },
+   {
+    "name": "joint",
+    "operation": "bolted_joint",
+    "params": {
+     "size": "$in.size",
+     "grade": "$in.grade",
+     "clamp_length": "$in.clamp",
+     "load_max": "$each.float",
+     "load_min": "$least.float",
+     "clamp_force": "$in.seal",
+     "mu_thread": "$in.mu",
+     "mu_head": "$in.mu",
+     "tapped": "yes"
+    },
+    "why": "preload, torque, force left, fatigue of the bolt"
+   },
+   {
+    "name": "thread",
+    "operation": "thread_shear",
+    "params": {
+     "size": "$in.size",
+     "length": "$in.engaged",
+     "Rm_screw": 1040000000.0,
+     "F": "$joint.bolt_force_max",
+     "Rm_hole": "$in.strength"
+    },
+    "why": "the thread in the part must not strip"
+   }
+  ],
+  "design_rules": [
+   "A long thin bolt feels less of the changing force than a short thick one: use sleeves.",
+   "Tighten crosswise in three rounds. Tighten again after the first warm run if there is a gasket."
+  ],
+  "not_covered": [
+   "eccentric load and prying of a thin flange",
+   "gasket: flange_bolts",
+   "relaxation at high temperature"
+  ]
+ },
+ {
+  "id": "helical_gear_pair",
+  "title": "Pair of helical gears",
+  "profession": "mechanical",
+  "goal": "Do these gears carry the torque, how are they measured, and what do they ask of the bearings?",
+  "inputs": [
+   {
+    "name": "m",
+    "ask": "normal module, m",
+    "example": 0.0025
+   },
+   {
+    "name": "z1",
+    "ask": "teeth of the pinion",
+    "example": 21
+   },
+   {
+    "name": "z2",
+    "ask": "teeth of the wheel",
+    "example": 63
+   },
+   {
+    "name": "beta",
+    "ask": "helix angle, degrees",
+    "example": 12
+   },
+   {
+    "name": "x1",
+    "ask": "profile shift of the pinion",
+    "example": 0.3
+   },
+   {
+    "name": "x2",
+    "ask": "profile shift of the wheel",
+    "example": 0.0
+   },
+   {
+    "name": "b",
+    "ask": "face width, m",
+    "example": 0.03
+   },
+   {
+    "name": "T",
+    "ask": "torque of the pinion, N m",
+    "example": 90
+   },
+   {
+    "name": "rpm",
+    "ask": "speed of the pinion, rpm",
+    "example": 1450
+   },
+   {
+    "name": "KA",
+    "ask": "application factor: 1 even, 1.25 light shocks, 1.75 heavy",
+    "example": 1.25
+   },
+   {
+    "name": "root",
+    "ask": "bending limit of the steel sigma_F_lim, Pa",
+    "example": 430000000.0
+   },
+   {
+    "name": "flank",
+    "ask": "contact limit of the steel sigma_H_lim, Pa",
+    "example": 1500000000.0
+   },
+   {
+    "name": "play",
+    "ask": "thinning of each tooth for the play, m",
+    "example": 5e-05
+   },
+   {
+    "name": "side",
+    "ask": "distance of the gear from each bearing, m",
+    "example": 0.03
+   },
+   {
+    "name": "C",
+    "ask": "dynamic rating of the bearing, N",
+    "example": 29600
+   },
+   {
+    "name": "C0",
+    "ask": "static rating of the bearing, N",
+    "example": 16600
+   }
+  ],
+  "steps": [
+   {
+    "name": "shape",
+    "operation": "gear_tooth",
+    "params": {
+     "m": "$in.m",
+     "z1": "$in.z1",
+     "z2": "$in.z2",
+     "beta_deg": "$in.beta",
+     "x1": "$in.x1",
+     "x2": "$in.x2",
+     "thinning": "$in.play",
+     "b": "$in.b"
+    },
+    "why": "centre distance, play and the measures for the workshop"
+   },
+   {
+    "name": "strength",
+    "operation": "gear_strength",
+    "params": {
+     "m": "$in.m",
+     "z1": "$in.z1",
+     "z2": "$in.z2",
+     "beta_deg": "$in.beta",
+     "x1": "$in.x1",
+     "x2": "$in.x2",
+     "b": "$in.b",
+     "T1": "$in.T",
+     "K_A": "$in.KA",
+     "sigma_F_lim": "$in.root",
+     "sigma_H_lim": "$in.flank"
+    },
+    "why": "safety of root and flank"
+   },
+   {
+    "name": "forces",
+    "operation": "gear_spur",
+    "params": {
+     "m": "$in.m",
+     "z1": "$in.z1",
+     "z2": "$in.z2",
+     "beta_deg": "$in.beta",
+     "T1": "$in.T"
+    },
+    "why": "forces between the teeth"
+   },
+   {
+    "name": "radial",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "sqrt(t^2+r^2)/2+a*d/2/(2*s)",
+     "variables": {
+      "t": "$forces.Ft",
+      "r": "$forces.Fr",
+      "a": "$forces.Fa",
+      "d": "$forces.d1",
+      "s": "$in.side"
+     },
+     "exact_mode": "float"
+    },
+    "why": "radial load of the worse bearing, gear in the middle, tilting of the axial force added"
+   },
+   {
+    "name": "bearing",
+    "operation": "bearing_life",
+    "params": {
+     "type": "ball",
+     "C": "$in.C",
+     "C0": "$in.C0",
+     "Fr": "$radial.float",
+     "Fa": "$forces.Fa",
+     "n": [
+      "$in.rpm",
+      "rpm"
+     ]
+    },
+    "why": "life of the bearing that takes the thrust"
+   }
+  ],
+  "design_rules": [
+   "Shift the pinion by 0.2 to 0.5: stronger root and no undercut below 17 teeth.",
+   "Make the pinion 5 mm wider than the wheel.",
+   "Use a coprime number of teeth: each tooth meets all the others."
+  ],
+  "not_covered": [
+   "heat and oil of the gearbox",
+   "stiffness of the shafts, that spreads the load on the width",
+   "certification to ISO 6336 or AGMA"
+  ]
+ },
+ {
+  "id": "engine_valvetrain",
+  "title": "Valve train of an engine",
+  "profession": "vehicles",
+  "goal": "Does the valve follow the cam and does the spring last at the highest speed?",
+  "inputs": [
+   {
+    "name": "rpm",
+    "ask": "highest speed of the crankshaft, rpm",
+    "example": 7500
+   },
+   {
+    "name": "lift",
+    "ask": "valve lift, m",
+    "example": 0.005
+   },
+   {
+    "name": "duration",
+    "ask": "opening, degrees of the crankshaft with the ramps",
+    "example": 250
+   },
+   {
+    "name": "mass",
+    "ask": "moving mass: valve, retainer, bucket, a third of the spring, kg",
+    "example": 0.04
+   },
+   {
+    "name": "base",
+    "ask": "base radius of the cam, m",
+    "example": 0.014
+   },
+   {
+    "name": "width",
+    "ask": "width of the cam, m",
+    "example": 0.009
+   },
+   {
+    "name": "wire",
+    "ask": "wire of the spring, m",
+    "example": 0.0026
+   },
+   {
+    "name": "D",
+    "ask": "mean diameter of the spring, m",
+    "example": 0.0185
+   },
+   {
+    "name": "coils",
+    "ask": "active coils",
+    "example": 5.5
+   },
+   {
+    "name": "G",
+    "ask": "shear modulus, Pa",
+    "example": 81500000000.0
+   },
+   {
+    "name": "preload",
+    "ask": "spring force with the valve closed, N",
+    "example": 90
+   },
+   {
+    "name": "Rm",
+    "ask": "strength of the wire, Pa",
+    "example": 1950000000.0
+   }
+  ],
+  "steps": [
+   {
+    "name": "half",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "d/4",
+     "variables": {
+      "d": "$in.duration"
+     },
+     "exact_mode": "float"
+    },
+    "why": "rise of the cam: half of the opening, and the camshaft turns at half speed"
+   },
+   {
+    "name": "camshaft",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "n/2",
+     "variables": {
+      "n": "$in.rpm"
+     },
+     "exact_mode": "float"
+    },
+    "why": "speed of the camshaft, rpm"
+   },
+   {
+    "name": "beat",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "n/60",
+     "variables": {
+      "n": "$camshaft.float"
+     },
+     "exact_mode": "float"
+    },
+    "why": "valve openings a second"
+   },
+   {
+    "name": "spring",
+    "operation": "spring_helical",
+    "params": {
+     "d": "$in.wire",
+     "D": "$in.D",
+     "Na": "$in.coils",
+     "G": "$in.G",
+     "rho": 7850
+    },
+    "why": "stiffness and natural frequency of the spring"
+   },
+   {
+    "name": "cam",
+    "operation": "cam_profile",
+    "params": {
+     "lift": "$in.lift",
+     "rise_deg": "$half.float",
+     "law": "valve",
+     "n": [
+      "$camshaft.float",
+      "rpm"
+     ],
+     "base_radius": "$in.base",
+     "follower": "flat",
+     "mass": "$in.mass",
+     "stiffness": "$spring.k",
+     "preload": "$in.preload",
+     "width": "$in.width"
+    },
+    "why": "acceleration, contact, smallest radius with a flat bucket"
+   },
+   {
+    "name": "open",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "p+k*h",
+     "variables": {
+      "p": "$in.preload",
+      "k": "$spring.k",
+      "h": "$in.lift"
+     },
+     "exact_mode": "float"
+    },
+    "why": "spring force with the valve open"
+   },
+   {
+    "name": "fatigue",
+    "operation": "spring_helical",
+    "params": {
+     "d": "$in.wire",
+     "D": "$in.D",
+     "Na": "$in.coils",
+     "G": "$in.G",
+     "F_min": "$in.preload",
+     "F_max": "$open.float",
+     "R_m": "$in.Rm",
+     "peened": "yes",
+     "rho": 7850,
+     "excitation": [
+      "$beat.float",
+      "Hz"
+     ]
+    },
+    "why": "fatigue and surge of the spring"
+   }
+  ],
+  "design_rules": [
+   "Leave 1 mm between the coils at full lift.",
+   "If the valve leaves the cam, lighten the parts before stiffening the spring."
+  ],
+  "not_covered": [
+   "stiffness of rockers and rods",
+   "oil and hardness of the cam",
+   "clearance and its ramps",
+   "contact between valves and piston: engine_layout"
+  ]
+ },
+ {
+  "id": "crane_beam",
+  "title": "Lifting beam with slings",
+  "profession": "workshop",
+  "goal": "Which profile, welds and slings lift a load hung under a beam?",
+  "inputs": [
+   {
+    "name": "load",
+    "ask": "mass to lift, kg",
+    "example": 1500
+   },
+   {
+    "name": "span",
+    "ask": "distance between the two lifting points of the beam, m",
+    "example": 2.5
+   },
+   {
+    "name": "kick",
+    "ask": "dynamic factor: 1.3 for a workshop hoist",
+    "example": 1.3
+   },
+   {
+    "name": "fy",
+    "ask": "yield strength of the steel, Pa",
+    "example": 235000000.0
+   },
+   {
+    "name": "safe",
+    "ask": "safety on the yield strength",
+    "example": 2.5
+   },
+   {
+    "name": "angle",
+    "ask": "angle of the upper slings from the vertical, degrees",
+    "example": 30
+   },
+   {
+    "name": "a",
+    "ask": "throat of the lug welds, m",
+    "example": 0.005
+   },
+   {
+    "name": "lug",
+    "ask": "length of the lug along the beam, m",
+    "example": 0.08
+   }
+  ],
+  "steps": [
+   {
+    "name": "force",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "m*9.80665*k",
+     "variables": {
+      "m": "$in.load",
+      "k": "$in.kick"
+     },
+     "exact_mode": "float"
+    },
+    "why": "force of the load with its shock"
+   },
+   {
+    "name": "modulus",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "f*l/4/(s/n)",
+     "variables": {
+      "f": "$force.float",
+      "l": "$in.span",
+      "s": "$in.fy",
+      "n": "$in.safe"
+     },
+     "exact_mode": "float"
+    },
+    "why": "section modulus needed, load in the middle"
+   },
+   {
+    "name": "beam",
+    "operation": "steel_profile",
+    "params": {
+     "series": "HEA",
+     "W_needed": "$modulus.float",
+     "fy": "$in.fy",
+     "length": "$in.span"
+    },
+    "why": "lightest profile"
+   },
+   {
+    "name": "bend",
+    "operation": "beam_calc",
+    "params": {
+     "support": "simply_supported",
+     "load": "point",
+     "F": "$force.float",
+     "L": "$in.span",
+     "E": 210000000000.0,
+     "I": "$beam.Iy"
+    },
+    "why": "deflection"
+   },
+   {
+    "name": "slings",
+    "operation": "sling_load",
+    "params": {
+     "mass": "$in.load",
+     "legs": 2,
+     "angle_deg": "$in.angle",
+     "dynamic": "$in.kick"
+    },
+    "why": "force in the upper slings, and push along the beam"
+   },
+   {
+    "name": "weld",
+    "operation": "weld_group",
+    "params": {
+     "welds": [
+      [
+       0,
+       0,
+       0,
+       "$in.lug"
+      ],
+      [
+       0.012,
+       0,
+       0.012,
+       "$in.lug"
+      ]
+     ],
+     "a": "$in.a",
+     "Fz": "$force.float",
+     "x": 0.006,
+     "y": 0.04,
+     "steel": "S235"
+    },
+    "why": "welds of the middle lug, 12 mm thick"
+   }
+  ],
+  "design_rules": [
+   "Hang the load in the middle and mark the largest mass on the beam.",
+   "Weld the lug along the web, never across a flange alone."
+  ],
+  "not_covered": [
+   "lateral buckling of a long beam",
+   "fatigue of a beam used many times a day",
+   "the load test and the marking that the law asks for"
+  ]
+ },
+ {
+  "id": "clamp_hub_drive",
+  "title": "Hub on a shaft without a key",
+  "profession": "mechanical",
+  "goal": "Split hub, press fit or key: which one carries the torque?",
+  "inputs": [
+   {
+    "name": "T",
+    "ask": "torque, N m",
+    "example": 25
+   },
+   {
+    "name": "d",
+    "ask": "shaft diameter, m",
+    "example": 0.02
+   },
+   {
+    "name": "D",
+    "ask": "outer diameter of the hub, m",
+    "example": 0.04
+   },
+   {
+    "name": "L",
+    "ask": "length of the hub, m",
+    "example": 0.03
+   },
+   {
+    "name": "screws",
+    "ask": "screws across the slit",
+    "example": 2
+   },
+   {
+    "name": "size",
+    "ask": "size of the screws",
+    "example": "M6"
+   },
+   {
+    "name": "mu",
+    "ask": "friction between hub and shaft",
+    "example": 0.12
+   },
+   {
+    "name": "delta",
+    "ask": "interference of the press fit, m",
+    "example": 2.5e-05
+   },
+   {
+    "name": "Rz",
+    "ask": "roughness of hub and shaft Rz, m",
+    "example": 4e-06
+   },
+   {
+    "name": "fy",
+    "ask": "yield strength of the hub, Pa",
+    "example": 355000000.0
+   }
+  ],
+  "steps": [
+   {
+    "name": "clamp",
+    "operation": "shaft_coupling",
+    "params": {
+     "kind": "clamp",
+     "torque": "$in.T",
+     "d": "$in.d",
+     "screws": "$in.screws",
+     "size": "$in.size",
+     "mu": "$in.mu",
+     "length": "$in.L"
+    },
+    "why": "split hub closed by screws"
+   },
+   {
+    "name": "press",
+    "operation": "interference_fit",
+    "params": {
+     "d": "$in.d",
+     "D_o": "$in.D",
+     "delta": "$in.delta",
+     "E_hub": 205000000000.0,
+     "nu_hub": 0.3,
+     "mu": "$in.mu",
+     "L": "$in.L",
+     "Rz_hub": "$in.Rz",
+     "Rz_shaft": "$in.Rz",
+     "Re_hub": "$in.fy",
+     "alpha_hub": 1.15e-05,
+     "clearance": 2e-05
+    },
+    "why": "press fit, and heating to mount it"
+   },
+   {
+    "name": "reserve",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "t/n",
+     "variables": {
+      "t": "$press.T",
+      "n": "$in.T"
+     },
+     "exact_mode": "float"
+    },
+    "why": "torque of the press fit over the torque needed"
+   },
+   {
+    "name": "key",
+    "operation": "key_joint",
+    "params": {
+     "kind": "key",
+     "d": "$in.d",
+     "T": "$in.T",
+     "b": 0.006,
+     "h": 0.006,
+     "l": "$in.L"
+    },
+    "why": "the same torque with a key 6 x 6"
+   }
+  ],
+  "design_rules": [
+   "A clamped hub can be moved and has no play: good for motors that reverse.",
+   "Degrease the shaft: oil halves the torque.",
+   "A key loosens when the torque changes sign at every turn."
+  ],
+  "not_covered": [
+   "fatigue of the shaft at the edge of the hub",
+   "conical locking rings: from the catalogue"
+  ]
+ },
+ {
+  "id": "flywheel_inertia",
+  "title": "Flywheel made of simple bodies",
+  "profession": "mechanical",
+  "goal": "Mass, inertia and stored energy of a wheel with rim, disc and hub, and the time to start it.",
+  "inputs": [
+   {
+    "name": "R",
+    "ask": "outer radius, m",
+    "example": 0.15
+   },
+   {
+    "name": "rim",
+    "ask": "inner radius of the rim, m",
+    "example": 0.12
+   },
+   {
+    "name": "width",
+    "ask": "width of the rim, m",
+    "example": 0.05
+   },
+   {
+    "name": "web",
+    "ask": "thickness of the disc, m",
+    "example": 0.01
+   },
+   {
+    "name": "hub",
+    "ask": "radius of the hub, m",
+    "example": 0.03
+   },
+   {
+    "name": "bore",
+    "ask": "radius of the bore, m",
+    "example": 0.0125
+   },
+   {
+    "name": "rho",
+    "ask": "density, kg/m3",
+    "example": 7200
+   },
+   {
+    "name": "rpm",
+    "ask": "speed, rpm",
+    "example": 1500
+   },
+   {
+    "name": "T",
+    "ask": "torque of the motor, N m",
+    "example": 10
+   },
+   {
+    "name": "strength",
+    "ask": "tensile strength of the material, Pa",
+    "example": 250000000.0
+   }
+  ],
+  "steps": [
+   {
+    "name": "body",
+    "tool": "geom3d_calc",
+    "operation": "composite_properties",
+    "params": {
+     "parts": [
+      {
+       "shape": "tube",
+       "outer_radius": "$in.R",
+       "inner_radius": "$in.rim",
+       "height": "$in.width"
+      },
+      {
+       "shape": "tube",
+       "outer_radius": "$in.rim",
+       "inner_radius": "$in.hub",
+       "height": "$in.web"
+      },
+      {
+       "shape": "tube",
+       "outer_radius": "$in.hub",
+       "inner_radius": "$in.bore",
+       "height": "$in.width"
+      }
+     ],
+     "density": "$in.rho",
+     "length_unit": "m"
+    },
+    "why": "mass and inertia of rim, disc and hub"
+   },
+   {
+    "name": "energy",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "j*(n*pi/30)^2/2",
+     "variables": {
+      "j": "$body.inertia.2.2",
+      "n": "$in.rpm"
+     },
+     "exact_mode": "float"
+    },
+    "why": "stored energy, J"
+   },
+   {
+    "name": "start",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "j*n*pi/30/t",
+     "variables": {
+      "j": "$body.inertia.2.2",
+      "n": "$in.rpm",
+      "t": "$in.T"
+     },
+     "exact_mode": "float"
+    },
+    "why": "time to reach the speed, s"
+   },
+   {
+    "name": "stress",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "r*(n*pi/30*x)^2",
+     "variables": {
+      "r": "$in.rho",
+      "n": "$in.rpm",
+      "x": "$in.R"
+     },
+     "exact_mode": "float"
+    },
+    "why": "hoop stress of the rim, Pa"
+   },
+   {
+    "name": "margin",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "s/t",
+     "variables": {
+      "s": "$in.strength",
+      "t": "$stress.float"
+     },
+     "exact_mode": "float"
+    },
+    "why": "strength over stress: at least 8 for cast iron"
+   }
+  ],
+  "design_rules": [
+   "Most of the inertia is in the rim: mass near the axis only loads the bearings.",
+   "Guard it: a rim that breaks is a bullet."
+  ],
+  "not_covered": [
+   "balancing: rotor_balance",
+   "stress at the joint of disc and rim",
+   "critical speed of the shaft"
+  ]
  }
 ]

@@ -38,7 +38,11 @@ def handle(args: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
 
 # D181: small in SI units (a ball of 1 mm has 4e-13 kg m2), so rounded against their own size
 _BODY = {"volume", "area", "surface_area", "signed_area", "hull_area", "hull_volume"}
-_OWN_SIZE = _BODY | {"mass", "inertia", "mass_matrix", "Ix", "Iy", "Ixy", "Ip", "Wx", "Wy"}
+_OWN_SIZE = (
+    _BODY
+    | {"I_max", "I_min", "Wpl_x", "Wpl_y"}
+    | {"mass", "inertia", "mass_matrix", "Ix", "Iy", "Ixy", "Ip", "Wx", "Wy"}
+)
 
 
 def _to_own_size(obj: Any) -> Any:
@@ -633,15 +637,70 @@ def _rects(p: dict[str, Any]) -> tuple[list[tuple[float, float, float, float, in
         return [(0, 0, tw, h, 1), (tw, 0, b - tw, tf, 1), (tw, h - tf, b - tw, tf, 1)], b, h
     raise ToolError(
         "INVALID_ARGUMENT",
-        "params.shape: rectangle, circle, hollow_circle, rect_tube, i_beam, t_section, c_section.",
+        "params.shape: rectangle, circle, hollow_circle, rect_tube, i_beam, t_section, c_section, polygon (points, holes).",
         '{"shape": "rectangle", "b": 100, "h": 200}',
     )
+
+
+def _any_section(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
+    """D183: any outline with holes: principal axes, elastic and plastic moduli."""
+    from .eng_profiles import half_moment, polygon
+
+    outline = points(p.get("points"), "params.points", 2, 3)
+    raw = p.get("holes") or []
+    if not isinstance(raw, list):
+        raise ToolError(
+            "INVALID_ARGUMENT", "params.holes: a list of outlines, each a list of points."
+        )
+    holes = [points(h, "params.holes", 2, 3) for h in raw]
+    loops = [(1.0, outline), *((-1.0, h) for h in holes)]
+    rows = [(s, *polygon(q)) for s, q in loops]
+    area = sum(s * r[0] for s, *r in rows)
+    if area <= EPS * abs(rows[0][1]) or rows[0][1] == 0:
+        raise ToolError("MATH_ERROR", "No area left: check the outline and the holes.")
+    xc = sum(s * r[0] * r[1] for s, *r in rows) / area
+    yc = sum(s * r[0] * r[2] for s, *r in rows) / area
+    ix = sum(s * (r[3] + r[0] * (r[2] - yc) ** 2) for s, *r in rows)
+    iy = sum(s * (r[4] + r[0] * (r[1] - xc) ** 2) for s, *r in rows)
+    ixy = sum(s * (r[5] + r[0] * (r[1] - xc) * (r[2] - yc)) for s, *r in rows)
+    mean, half = (ix + iy) / 2, math.hypot((ix - iy) / 2, ixy)
+    lo, hi = outline.min(axis=0), outline.max(axis=0)
+    out = {
+        "area": area,
+        "centroid": [xc, yc],
+        "Ix": ix,
+        "Iy": iy,
+        "Ixy": ixy,
+        "I_max": mean + half,
+        "I_min": mean - half,
+        "principal_angle_deg": math.degrees(0.5 * math.atan2(-2 * ixy, ix - iy))
+        if half > EPS * mean
+        else 0.0,
+        "Wx": ix / max(hi[1] - yc, yc - lo[1]),
+        "Wy": iy / max(hi[0] - xc, xc - lo[0]),
+        "Wpl_x": half_moment(loops, 1),
+        "Wpl_y": half_moment(loops, 0),
+        "Ip": ix + iy,
+        "rx": math.sqrt(ix / area),
+        "ry": math.sqrt(iy / area),
+        "r_min": math.sqrt(max(mean - half, 0.0) / area),
+    }
+    ctx.warn(
+        "Holes must lie inside the outline and apart from each other. Ip is not the torsion constant of this shape."
+    )
+    ctx.formatted = (
+        f"A = {area:.6g}, Ix = {ix:.6g}, Iy = {iy:.6g}, I max {mean + half:.6g} at "
+        f"{out['principal_angle_deg']:.4g} deg"
+    )
+    return out
 
 
 @op("section_properties")
 def _section(args: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     p = P(args)
     shape = p.get("shape")
+    if shape == "polygon" or (shape is None and "points" in p):
+        return _any_section(p, ctx)
     if shape in {"circle", "hollow_circle"}:
         D = num(p, "D")
         d = num(p, "d") if shape == "hollow_circle" else 0.0

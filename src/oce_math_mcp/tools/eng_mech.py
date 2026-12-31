@@ -9,6 +9,7 @@ from __future__ import annotations
 import math
 from typing import Any, cast
 
+import numpy as np
 import sympy as sp
 
 from ..envelope import Ctx
@@ -344,7 +345,95 @@ def _vibration(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
 # ------------------------------------------------------------------ bearing_life
 
 
-@op("bearing_life", ("C", "P", "Fr", "Fa", "X", "Y", "type", "p", "n", "a1", "L10h_req"))
+# ISO 281, deep groove ball bearings: f0 Fa/C0, e, Y (X = 0.56)
+_DEEP = (
+    (0.172, 0.345, 0.689, 1.03, 1.38, 2.07, 3.45, 5.17, 6.89),
+    (0.19, 0.22, 0.26, 0.28, 0.30, 0.34, 0.38, 0.42, 0.44),
+    (2.30, 1.99, 1.71, 1.55, 1.45, 1.31, 1.15, 1.04, 1.00),
+)
+# ISO 281:2007: life factor for a reliability in %
+_A1 = (
+    (90, 1.0),
+    (95, 0.64),
+    (96, 0.55),
+    (97, 0.47),
+    (98, 0.37),
+    (99, 0.25),
+    (99.5, 0.175),
+    (99.9, 0.093),
+    (99.95, 0.077),
+)
+
+
+def _deep_groove(p: dict[str, Any], ctx: Ctx) -> float:
+    """Equivalent load of a deep groove ball bearing from C0 and f0 (D183)."""
+    fr, fa = need(p, "Fr", "force"), abs(need(p, "Fa", "force", positive=False))
+    f0 = qty(p, "f0", None, default=14.0) or 14.0
+    x = f0 * fa / need(p, "C0", "force")
+    grid, es, ys = _DEEP
+    if x > grid[-1]:
+        ctx.warn("The axial load is above the table of ISO 281: too much for this bearing.")
+    if p.get("f0") is None:
+        ctx.warn("f0 taken as 14: it is in the bearing table (12 to 16).")
+    e, y = float(np.interp(x, grid, es)), float(np.interp(x, grid, ys))
+    return 0.56 * fr + y * fa if fa > e * fr else fr
+
+
+def _life_factor(
+    p: dict[str, Any], load: float, rpm: float, ball: bool, ctx: Ctx
+) -> dict[str, float]:
+    """a_ISO of ISO 281:2007 for radial bearings, from the oil film and the dirt (D183)."""
+    mean = need(p, "d_m", "length") * 1000
+    nu = need(p, "viscosity", "kinematic_viscosity") * 1e6
+    nu1 = (45000 * rpm**-0.83 if rpm < 1000 else 4500 * rpm**-0.5) * mean**-0.5
+    kappa = min(nu / nu1, 4.0)
+    if kappa < 0.1:
+        raise ToolError(
+            "INVALID_ARGUMENT", "The oil is far too thin (kappa below 0.1): a thicker oil."
+        )
+    dirt = need(p, "e_C", None)
+    if dirt > 1:
+        raise ToolError(
+            "INVALID_ARGUMENT",
+            "params.e_C, the contamination factor, is at most 1: 0.5 for a fine filter.",
+        )
+    x = dirt * need(p, "C_u", "force") / load
+    if ball:
+        c, d, q, r, s = (2.5671, 2.2649, 0.83, 1 / 3, -9.3)
+        top = {0: d / kappa**0.054381, 1: 1.9987 / kappa**0.19087, 2: 1.9987 / kappa**0.071739}
+    else:
+        c, d, q, r, s = (1.5859, 1.3993, 1.0, 0.4, -9.185)
+        top = {0: d / kappa**0.054381, 1: 1.2348 / kappa**0.19087, 2: 1.2348 / kappa**0.071739}
+    inside = 1 - (c - top[0 if kappa < 0.4 else 1 if kappa < 1 else 2]) ** q * x**r
+    factor = 50.0 if inside <= 0 else min(50.0, 0.1 * inside**s)
+    if kappa < 1:
+        ctx.warn("The oil film is thin (kappa below 1): a thicker oil or additives.")
+    return {"viscosity_needed": nu1 * 1e-6, "kappa": kappa, "a_ISO": factor}
+
+
+@op(
+    "bearing_life",
+    (
+        "C",
+        "P",
+        "Fr",
+        "Fa",
+        "X",
+        "Y",
+        "type",
+        "p",
+        "n",
+        "a1",
+        "L10h_req",
+        "C0",
+        "f0",
+        "reliability",
+        "C_u",
+        "e_C",
+        "viscosity",
+        "d_m",
+    ),
+)
 def _bearing(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     if one_of(p, ("type", "p"), "the exponent (balls 3, rollers 10/3)") == "type":
         expo = 3.0 if choice(p, "type", ("ball", "roller")) == "ball" else 10 / 3
@@ -353,7 +442,21 @@ def _bearing(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     formulas = ["L10 = (C / P)^p million revolutions (p = 3 balls, 10/3 rollers)"]
     if p.get("P") is not None and p.get("Fr") is not None:
         raise ToolError("INVALID_ARGUMENT", "Give P or Fr (with Fa, X, Y), not both.")
-    if p.get("Fr") is not None:
+    if p.get("C0") is not None or p.get("f0") is not None:
+        if (
+            p.get("Fr") is None
+            or any(p.get(k) is not None for k in ("X", "Y"))
+            or p.get("type") != "ball"
+        ):
+            raise ToolError(
+                "INVALID_ARGUMENT",
+                "C0 and f0 give X and Y of a deep groove bearing: type ball, with Fr and Fa.",
+            )
+        P = _deep_groove(p, ctx)
+        formulas.insert(
+            0, "P = 0.56 Fr + Y Fa if Fa/Fr > e, else Fr; e and Y of ISO 281 from f0 Fa/C0"
+        )
+    elif p.get("Fr") is not None:
         P = (qty(p, "X", None, default=1.0) or 1.0) * need(p, "Fr", "force", positive=False) + (
             qty(p, "Y", None, positive=False, default=0.0) or 0.0
         ) * (qty(p, "Fa", "force", positive=False, default=0.0) or 0.0)
@@ -371,6 +474,33 @@ def _bearing(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
             "INVALID_ARGUMENT",
             "params.a1 is at most 1: 1 is a reliability of 90 %, 0.64 of 95 %, 0.25 of 99 % (ISO 281).",
         )
+    if p.get("reliability") is not None:
+        if p.get("a1") is not None:
+            raise ToolError("INVALID_ARGUMENT", "Give reliability or a1, not both.")
+        sure = need(p, "reliability", None)
+        sure = sure * 100 if sure <= 1 else sure
+        if not 90 <= sure <= 99.95:
+            raise ToolError("INVALID_ARGUMENT", "params.reliability is from 90 to 99.95 %.")
+        a1 = math.exp(
+            float(
+                np.interp(
+                    -math.log(100 - sure),
+                    [-math.log(100 - r) for r, _ in _A1],
+                    [math.log(a) for _, a in _A1],
+                )
+            )
+        )
+        out["a1"] = a1
+    oil = [k for k in ("C_u", "e_C", "viscosity", "d_m") if p.get(k) is not None]
+    if oil:
+        if len(oil) < 4 or rev_s is None or expo not in (3.0, 10 / 3):
+            raise ToolError(
+                "INVALID_ARGUMENT",
+                "The modified life needs C_u, e_C, viscosity (at work), d_m and n, "
+                "with type ball or roller.",
+            )
+        out |= _life_factor(p, P, rev_s * 60, expo == 3.0, ctx)
+        formulas.append("L_nm = a1 a_ISO L10 (ISO 281:2007), kappa = nu/nu1")
     req = qty(p, "L10h_req", "time", need=False)
     if req is not None:
         if rev_s is None:
@@ -388,6 +518,8 @@ def _bearing(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
             out["L10h"] = L10 / (rev_s * 3600)
             if a1 != 1.0:
                 out["L_nah"] = out["L_na"] / (rev_s * 3600)
+            if "a_ISO" in out:
+                out["L_nmh"] = a1 * out["a_ISO"] * out["L10h"]
             formulas.append("L10h = L10 / (60 n_rpm)")
     ctx.units = units_for(
         out,
@@ -400,6 +532,8 @@ def _bearing(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
             "L_na": "rev",
             "L10h": "h",
             "L_nah": "h",
+            "L_nmh": "h",
+            "viscosity_needed": "m2/s",
         },
     )
     ctx.formula = "; ".join(formulas)
@@ -408,6 +542,10 @@ def _bearing(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         parts.append(f"L10 life {fmt_float(out['L10h'], 1)} hours")
     elif "L10" in out:
         parts.append(f"L10 life {fmt_float(out['L10_mrev'], 3)} million revolutions")
+    if "L_nmh" in out:
+        parts.append(
+            f"modified life {fmt_float(out['L_nmh'], 0)} hours with a_ISO {fmt_float(out['a_ISO'], 2)}"
+        )
     if "C_required" in out:
         parts.append(f"required dynamic load rating {fmt_float(out['C_required'] / 1000, 3)} kN")
     ctx.formatted = "; ".join(parts).capitalize() + "."

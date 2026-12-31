@@ -294,6 +294,11 @@ def _spectrum(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         "n",
         "E",
         "rho",
+        "nut_stiffness",
+        "support_stiffness",
+        "preload",
+        "temperature_rise",
+        "expansion",
     ),
 )
 def _linear(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
@@ -312,6 +317,13 @@ def _linear(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         eta = share(p, "efficiency", 0.9)
         out["torque"] = f * lead / (2 * math.pi * eta)
         parts.append(f"torque {fmt_sig(out['torque'])} N m")
+        if p.get("preload") is not None:
+            pre = need(p, "preload", "force")
+            out["preload_torque"] = pre * lead / (2 * math.pi) * (1 / eta - eta)
+            if f > 2.83 * pre:
+                ctx.warn(
+                    "The load is above 2.83 times the preload: one half of the nut lets go and the play comes back."
+                )
         n = _speed(p)
         v = qty(p, "speed", "velocity", need=False) if n is None else n * lead
         if v is not None:
@@ -341,6 +353,26 @@ def _linear(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
             parts.append(
                 f"buckling load {fmt_sig(out['buckling_load'])} N, critical speed {fmt_sig(out['critical_rpm'])} rpm"
             )
+            if p.get("nut_stiffness") is not None:
+                # held at both ends the screw is softest in the middle, at one end when the nut is far
+                rod = e * math.pi * d * d / 4 / length * (4 if ends == "fixed_fixed" else 1)
+                chain = [rod, need(p, "nut_stiffness", "stiffness")]
+                if p.get("support_stiffness") is not None:
+                    chain.append(need(p, "support_stiffness", "stiffness"))
+                out["screw_stiffness"] = rod
+                out["stiffness"] = 1 / math.fsum(1 / x for x in chain)
+                out["deflection"] = f / out["stiffness"]
+                parts.append(f"it gives by {fmt_sig(out['deflection'] * 1e6, 4)} um under the load")
+                if p.get("support_stiffness") is None:
+                    ctx.warn("Stiffness without that of the end bearings: give support_stiffness.")
+            if p.get("temperature_rise") is not None:
+                grow = (
+                    number(p, "expansion", "thermal_expansion", 11.5e-6)
+                    * need(p, "temperature_rise", None)
+                    * length
+                )
+                out["thermal_growth"] = grow
+                parts.append(f"warm, it grows by {fmt_sig(grow * 1e6, 4)} um")
             if out.get("screw_rpm", 0) > 0.8 * out["critical_rpm"]:
                 ctx.warn("The screw turns above 80 % of its critical speed.")
             if out["buckling_safety"] < 2:
@@ -356,6 +388,11 @@ def _linear(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         "torque": "N*m",
         "power": "W",
         "buckling_load": "N",
+        "preload_torque": "N*m",
+        "screw_stiffness": "N/m",
+        "stiffness": "N/m",
+        "deflection": "m",
+        "thermal_growth": "m",
     }
     ctx.formula = (
         "guide: (C/F)^3 50 km (balls), (C/F)^(10/3) 100 km (rollers); screw: (C/F)^3 10^6 turns x lead, "

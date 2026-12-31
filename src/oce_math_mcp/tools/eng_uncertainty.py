@@ -620,3 +620,71 @@ def _fit(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         "fit_tolerance": most - least,
         "interference_probability": tight,
     }
+
+
+@op(
+    "position_tolerance",
+    (
+        "hole_min",
+        "hole_actual",
+        "pin_max",
+        "fastener",
+        "tolerance",
+        "modifier",
+        "dx",
+        "dy",
+        "clearance",
+    ),
+)
+def _position(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
+    """True position of ISO 5458 and ISO 2692: allowed tolerance, bonus, measured deviation (D183)."""
+    hole = need(p, "hole_min", "length")
+    out: dict[str, Any] = {}
+    parts = []
+    if p.get("pin_max") is not None:
+        room = (
+            hole
+            - need(p, "pin_max", "length")
+            - (qty(p, "clearance", "length", positive=False, default=0.0) or 0.0)
+        )
+        if room <= 0:
+            raise _bad("The pin does not enter the smallest hole.")
+        fixed = choice(p, "fastener", ("floating", "fixed"), "floating") == "fixed"
+        out["tolerance_allowed"] = room / 2 if fixed else room
+        parts.append(
+            f"position tolerance of at most {fmt_sig(out['tolerance_allowed'] * 1e3, 4)} mm of diameter for each part"
+        )
+    if p.get("tolerance") is not None:
+        zone = need(p, "tolerance", "length")
+        out["virtual_size"] = hole - zone
+        parts.append(f"a gauge pin of {fmt_sig(out['virtual_size'] * 1e3, 6)} mm must enter")
+        if choice(p, "modifier", ("none", "maximum_material"), "none") == "maximum_material":
+            real = need(p, "hole_actual", "length")
+            if real < hole:
+                raise _bad(
+                    "The real hole is below hole_min: it is out of size, whatever its position."
+                )
+            out["bonus"] = real - hole
+            zone += real - hole
+        out["tolerance_total"] = zone
+        if p.get("dx") is not None or p.get("dy") is not None:
+            dx, dy = (qty(p, k, "length", positive=False, default=0.0) or 0.0 for k in ("dx", "dy"))
+            out["position_error"] = 2 * math.hypot(dx, dy)
+            out["ok"] = out["position_error"] <= zone * (1 + 1e-9)
+            parts.append(
+                f"position error {fmt_sig(out['position_error'] * 1e3, 4)} mm of {fmt_sig(zone * 1e3, 4)} mm: "
+                f"{'good' if out['ok'] else 'NOT good'}"
+            )
+    if not parts:
+        raise _bad("Give pin_max (to choose the tolerance) or tolerance (to check a hole).")
+    ctx.units = {k: "m" for k in out if k != "ok"}
+    ctx.formula = (
+        "floating screw T = H - F, fixed screw T = (H - F)/2 for each part; error = 2 sqrt(dx^2 + dy^2); "
+        "bonus = hole - hole_min (maximum material)"
+    )
+    text = "; ".join(parts) + "."
+    ctx.formatted = text[0].upper() + text[1:]
+    ctx.warn(
+        "Tolerances of position are diameters: an error of 0.1 mm in one direction uses 0.2 mm."
+    )
+    return out
