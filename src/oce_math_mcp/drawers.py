@@ -390,14 +390,9 @@ DRAWERS: tuple[Drawer, ...] = (
         "eng_structures",
         "eng_calc",
         "Structures: Hooke's law, beams, continuous beams (three moments), thin circular and "
-        "rectangular plates, pin-jointed 2D and 3D trusses with the direct stiffness method (member"
-        " forces and stresses, reactions, nodal displacements, strain energy, degree of static "
-        "indeterminacy), 2D and 3D rigid-jointed frames (frame: axial force, shear, bending moment "
-        "and torsion of every member, nodal loads and uniform member loads), catenary cables (from "
-        "span and length with level or unequal supports, from sag, from horizontal tension), Euler "
-        "buckling, torsion of non-circular sections (circle, annulus, ellipse, equilateral "
-        "triangle, rectangle, thin-walled open and closed sections by Bredt), thin and thick "
-        "pressure vessels.",
+        "rectangular plates, pin-jointed 2D and 3D trusses (member forces, reactions, displacements), 2D and 3D rigid-jointed "
+        "frames (frame: axial force, shear, moment and torsion of every member; frame_vibration: natural frequencies), catenary "
+        "cables (from span, length, sag or tension), Euler buckling, torsion of non-circular sections, pressure vessels.",
         (
             "hooke_elastic",
             "beam_calc",
@@ -405,6 +400,7 @@ DRAWERS: tuple[Drawer, ...] = (
             "plate_bending",
             "truss",
             "frame",
+            "frame_vibration",
             "cable_catenary",
             "euler_buckling",
             "torsion_section",
@@ -546,7 +542,8 @@ DRAWERS: tuple[Drawer, ...] = (
         "efficiency), lumped-capacitance transient with the Biot number check, radiation "
         "exchange between gray diffuse surfaces (view factors, enclosures, radiation shields, "
         "radiosity method)."
-        " transient_slab: temperatures through a wall in time (C).",
+        " transient_slab: temperatures through a wall in time (C)."
+        " helical_coil: tube bent into a helix.",
         (
             "heat_transfer",
             "heatsink_thermal",
@@ -556,6 +553,7 @@ DRAWERS: tuple[Drawer, ...] = (
             "lumped_transient",
             "radiation_exchange",
             "transient_slab",
+            "helical_coil",
         ),
         fields=("params",),
     ),
@@ -1428,7 +1426,11 @@ DRAWERS: tuple[Drawer, ...] = (
         "{name: N/m} in series, springs_parallel; force, mass: which part gives way. motor_selection: "
         "segments [{time, speed_start, speed_end (rad/s), torque}] at the load, load_inertia, motor_inertia, "
         "ratio, efficiency; rated_torque, peak_torque, max_speed to check. cost_estimate: items "
-        "[[description, quantity, unit price], ...], contingency, overhead and vat as shares.",
+        "[[description, quantity, unit price], ...], contingency, overhead and vat as shares. For machines with "
+        "exchangeable heads (D180): shaft_guide: force, span, d, bushing_spacing, C, ends: bending, tilt and life of round "
+        "shafts with ball bushings. kinematic_coupling: ball_d, radius, force, arm, pull, preload: head mounted on three balls "
+        "and grooves. gripper_force: mass, acceleration, friction, jaws, or kind vacuum with cups. stepper_heat: current (peak), "
+        "resistance, size NEMA17 or NEMA23 with length, or R_th: temperature.",
         (
             "operating_point",
             "duty_cycle",
@@ -1438,6 +1440,10 @@ DRAWERS: tuple[Drawer, ...] = (
             "stiffness_chain",
             "motor_selection",
             "cost_estimate",
+            "shaft_guide",
+            "kinematic_coupling",
+            "gripper_force",
+            "stepper_heat",
         ),
         fields=("params",),
     ),
@@ -1576,7 +1582,11 @@ DRAWERS: tuple[Drawer, ...] = (
         "valve_train: lift, duration_deg or open_btdc and close_abdc, n, valve_diameter, moving_mass, "
         "spring_rate, bore, stroke: passage, acceleration, valve float. pipe_tuning: kind exhaust, "
         "intake_wave or intake_helmholtz; n or length: tuned length or speed. fuel_mixture: atoms C, H, O of "
-        "the fuel, lambda or dry_o2, exhaust_temperature with lhv: air needed, exhaust gas, flue loss.",
+        "the fuel, lambda or dry_o2, exhaust_temperature with lhv: air needed, exhaust gas, flue loss. "
+        "engine_layout: rod, compression_height, deck_height, skirt_below_pin, counterweight_radius, chamber_volume, "
+        "valve lifts and "
+        "timing: do the parts fit. knock_margin: curve, octane, n. torsional_vibration: inertias, stiffness or d and L, n_max: "
+        "critical speeds. engine_oil: power, n, bearings: oil pump.",
         (
             "engine_power",
             "cylinder_pressure",
@@ -1585,6 +1595,10 @@ DRAWERS: tuple[Drawer, ...] = (
             "valve_train",
             "pipe_tuning",
             "fuel_mixture",
+            "engine_layout",
+            "knock_margin",
+            "torsional_vibration",
+            "engine_oil",
         ),
         fields=("params",),
     ),
@@ -1627,7 +1641,10 @@ DRAWERS: tuple[Drawer, ...] = (
         "Ni, Cu} in %, thickness, preheat: heat input, carbon equivalent, t8/5, preheat needed. "
         "hardness_convert: one of HV, HB, HRC, Rm; or carbon (%): other scales, strength, hardness after "
         "quenching. tool_deflection: d, overhang, F or kc, ap, fz, holder_stiffness, tolerance: how much a "
-        "cutter bends.",
+        "cutter bends. milled_part: tool_d or corner_radius, pocket_depth, force, wall_t, wall_h: corner radii, bending of end "
+        "mill and wall. laser_spot: power, wavelength, beam_d with focal_length or spot_d, speed, absorption: spot, depth, "
+        "danger to the eye. Heat of a 3D printer: hotend_power: material, flow or print_speed with line_width and layer_height, "
+        "melt_length: heater and largest flow. heated_bed: width, length, T_bed, mass, power or time, voltage.",
         (
             "sheet_bend",
             "sheet_blanking",
@@ -1637,6 +1654,10 @@ DRAWERS: tuple[Drawer, ...] = (
             "welding_heat",
             "hardness_convert",
             "tool_deflection",
+            "milled_part",
+            "laser_spot",
+            "hotend_power",
+            "heated_bed",
         ),
         fields=("params",),
     ),
@@ -1966,7 +1987,8 @@ DRAWERS: tuple[Drawer, ...] = (
         "rain_tank: roof_area, monthly_rain (12 values in mm), rainy_days, tank, daily_use, dry_days: water "
         "collected, share covered, roof needed. water_disinfection: volume with residual, demand, "
         "product_share: chlorine; or flow with uv_nominal_flow: ultraviolet. pressure_tank: flow, p_on, "
-        "p_off, starts_per_hour: tank of a water pump.",
+        "p_off, starts_per_hour: tank of a water pump. fan_duct: curve [[m3/s, Pa], ...] or p_max and "
+        "Q_max, fans, outlet_area, loss_coefficient, target_speed: working point of a fan with its duct, air speed.",
         (
             "shelter_air",
             "overpressure_valve",
@@ -1976,6 +1998,7 @@ DRAWERS: tuple[Drawer, ...] = (
             "rain_tank",
             "water_disinfection",
             "pressure_tank",
+            "fan_duct",
         ),
         fields=("params",),
     ),

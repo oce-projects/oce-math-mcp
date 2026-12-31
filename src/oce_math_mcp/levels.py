@@ -148,7 +148,7 @@ LEVELS: tuple[Level, ...] = (
     ),
     Level(
         41,
-        "shared by many projects: operating point, duty cycle, load combinations, heating, motor choice, costs",
+        "shared by many projects: operating point, duty cycle, loads, heating, motor choice, costs; axes and heads of a machine",
         ("design_common",),
     ),
     Level(
@@ -183,7 +183,7 @@ LEVELS: tuple[Level, ...] = (
     ),
     Level(
         48,
-        "forming: sheet metal, deep drawing, injection moulding, casting, welding heat, hardness, tool deflection",
+        "forming, moulding, casting, welding heat, hardness; milled parts, laser cutting, hot end and bed of a 3D printer",
         ("forming_molding",),
     ),
     Level(

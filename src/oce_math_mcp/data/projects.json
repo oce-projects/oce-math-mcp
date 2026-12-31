@@ -15220,5 +15220,923 @@
    "wind and impact",
    "pressure from a pump: do not use a printed vessel"
   ]
+ },
+ {
+  "id": "multi_tool_base",
+  "title": "Base of a machine with exchangeable heads",
+  "profession": "workshop",
+  "goal": "One frame and three axes that print, cut with a laser and mill lightly: are the shafts, the frame, the motors and the bed enough?",
+  "inputs": [
+   {
+    "name": "width",
+    "ask": "distance between the posts, x, m",
+    "example": 0.5
+   },
+   {
+    "name": "depth",
+    "ask": "distance between the posts, y, m",
+    "example": 0.5
+   },
+   {
+    "name": "height",
+    "ask": "height of the frame, m",
+    "example": 0.6
+   },
+   {
+    "name": "area",
+    "ask": "area of the section of the profile, m2",
+    "example": 0.00064
+   },
+   {
+    "name": "inertia",
+    "ask": "second moment of area of the profile, m4",
+    "example": 9e-08
+   },
+   {
+    "name": "torsion",
+    "ask": "torsion constant of the profile, m4",
+    "example": 1.4e-08
+   },
+   {
+    "name": "span",
+    "ask": "free length of the round shafts, m",
+    "example": 0.39
+   },
+   {
+    "name": "d",
+    "ask": "diameter of the round shafts, m",
+    "example": 0.02
+   },
+   {
+    "name": "bushing",
+    "ask": "distance between the two bushings of a shaft, m",
+    "example": 0.06
+   },
+   {
+    "name": "C",
+    "ask": "dynamic rating of a bushing, N",
+    "example": 1370
+   },
+   {
+    "name": "head",
+    "ask": "mass of the heaviest head with its carriage, kg",
+    "example": 2.5
+   },
+   {
+    "name": "tool",
+    "ask": "diameter of the end mill, m",
+    "example": 0.006
+   },
+   {
+    "name": "teeth",
+    "ask": "teeth of the end mill",
+    "example": 2
+   },
+   {
+    "name": "rpm",
+    "ask": "speed of the spindle, rpm",
+    "example": 12000
+   },
+   {
+    "name": "feed",
+    "ask": "feed, mm/min",
+    "example": 600
+   },
+   {
+    "name": "cut",
+    "ask": "depth of cut, m",
+    "example": 0.001
+   },
+   {
+    "name": "cut_w",
+    "ask": "width of cut, m",
+    "example": 0.003
+   },
+   {
+    "name": "limit",
+    "ask": "bending allowed at the tool, m",
+    "example": 5e-05
+   },
+   {
+    "name": "speed",
+    "ask": "fastest move, m/s",
+    "example": 0.15
+   },
+   {
+    "name": "acc",
+    "ask": "acceleration, m/s2",
+    "example": 2
+   },
+   {
+    "name": "pulley",
+    "ask": "pitch diameter of the pulley, m",
+    "example": 0.01273
+   },
+   {
+    "name": "holding",
+    "ask": "holding torque of the motor, N m",
+    "example": 1.9
+   },
+   {
+    "name": "current",
+    "ask": "peak current of the motor, A",
+    "example": 2.8
+   },
+   {
+    "name": "ohm",
+    "ask": "resistance of a phase, ohm",
+    "example": 1.1
+   },
+   {
+    "name": "henry",
+    "ask": "inductance of a phase, H",
+    "example": 0.0036
+   },
+   {
+    "name": "volt",
+    "ask": "supply of the drivers, V",
+    "example": 36
+   },
+   {
+    "name": "bed_w",
+    "ask": "width of the heated bed, m",
+    "example": 0.35
+   },
+   {
+    "name": "bed_l",
+    "ask": "length of the heated bed, m",
+    "example": 0.35
+   },
+   {
+    "name": "bed_t",
+    "ask": "temperature of the bed, K or [value, \"C\"]",
+    "example": [
+     100,
+     "C"
+    ]
+   },
+   {
+    "name": "bed_m",
+    "ask": "mass of the bed with the glass, kg",
+    "example": 1.6
+   },
+   {
+    "name": "warm",
+    "ask": "heating time wanted, s",
+    "example": 420
+   }
+  ],
+  "steps": [
+   {
+    "name": "cut",
+    "operation": "milling_force",
+    "params": {
+     "material": "aluminium",
+     "tool_d": "$in.tool",
+     "teeth": "$in.teeth",
+     "n": [
+      "$in.rpm",
+      "rpm"
+     ],
+     "feed": [
+      "$in.feed",
+      "mm/min"
+     ],
+     "depth": "$in.cut",
+     "width": "$in.cut_w"
+    },
+    "why": "force of the hardest job: it sizes the machine"
+   },
+   {
+    "name": "milling",
+    "operation": "shaft_guide",
+    "params": {
+     "force": "$cut.force_peak",
+     "span": "$in.span",
+     "d": "$in.d",
+     "bushing_spacing": "$in.bushing",
+     "limit": "$in.limit"
+    },
+    "why": "bending of the shafts at the peak of the cut"
+   },
+   {
+    "name": "weight",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "m*9.80665",
+     "variables": {
+      "m": "$in.head"
+     },
+     "exact_mode": "float"
+    },
+    "why": "weight of the head"
+   },
+   {
+    "name": "carry",
+    "operation": "shaft_guide",
+    "params": {
+     "force": "$weight.float",
+     "span": "$in.span",
+     "d": "$in.d",
+     "bushing_spacing": "$in.bushing",
+     "C": "$in.C"
+    },
+    "why": "bending under the weight of the head, and life of the bushings"
+   },
+   {
+    "name": "frame",
+    "operation": "frame_vibration",
+    "params": {
+     "nodes": [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       "$in.width",
+       0,
+       0
+      ],
+      [
+       "$in.width",
+       "$in.depth",
+       0
+      ],
+      [
+       0,
+       "$in.depth",
+       0
+      ],
+      [
+       0,
+       0,
+       "$in.height"
+      ],
+      [
+       "$in.width",
+       0,
+       "$in.height"
+      ],
+      [
+       "$in.width",
+       "$in.depth",
+       "$in.height"
+      ],
+      [
+       0,
+       "$in.depth",
+       "$in.height"
+      ]
+     ],
+     "members": [
+      [
+       1,
+       5
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       4,
+       8
+      ],
+      [
+       5,
+       6
+      ],
+      [
+       6,
+       7
+      ],
+      [
+       7,
+       8
+      ],
+      [
+       8,
+       5
+      ]
+     ],
+     "supports": [
+      [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       2,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       3,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       4,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     ],
+     "masses": [
+      [
+       5,
+       "$in.head"
+      ]
+     ],
+     "E": 70000000000.0,
+     "nu": 0.33,
+     "A": "$in.area",
+     "Iy": "$in.inertia",
+     "Iz": "$in.inertia",
+     "J": "$in.torsion",
+     "rho": 2700,
+     "divisions": 3
+    },
+    "why": "lowest natural frequency of the frame with the head at the top"
+   },
+   {
+    "name": "drive",
+    "operation": "axis_drive",
+    "params": {
+     "type": "belt",
+     "mass": "$in.head",
+     "force": "$cut.force_peak",
+     "speed": "$in.speed",
+     "acceleration": "$in.acc",
+     "pulley_d": "$in.pulley",
+     "holding_torque": "$in.holding",
+     "motor_current": "$in.current",
+     "inductance": "$in.henry",
+     "resistance": "$in.ohm",
+     "supply_voltage": "$in.volt"
+    },
+    "why": "torque and lost steps of the belt axis"
+   },
+   {
+    "name": "motor",
+    "operation": "stepper_heat",
+    "params": {
+     "current": "$in.current",
+     "resistance": "$in.ohm",
+     "size": "NEMA23",
+     "length": 0.076
+    },
+    "why": "temperature of a NEMA 23 motor"
+   },
+   {
+    "name": "bed",
+    "operation": "heated_bed",
+    "params": {
+     "width": "$in.bed_w",
+     "length": "$in.bed_l",
+     "T_bed": "$in.bed_t",
+     "mass": "$in.bed_m",
+     "time": "$in.warm",
+     "voltage": 230
+    },
+    "why": "power of the bed"
+   }
+  ],
+  "design_rules": [
+   "Drill the frame from the start for round shafts and for linear rails: the second version then keeps the base.",
+   "The hardest head sizes the base: if milling metal is not needed, say so and the machine becomes light and cheap.",
+   "Shafts in the middle of their travel bend with the cube of the length: shorten the free span before thickening them.",
+   "Close the frame with panels or diagonals: they raise the natural frequency more than thicker profiles.",
+   "Choose the controller for the largest number of axes wanted, the fourth and fifth included."
+  ],
+  "not_covered": [
+   "clearance of the bushings and stiffness of the corners: measured",
+   "kinematics and firmware of the fourth and fifth axis: five_axis gives the positions",
+   "dust, chips and coolant on belts and shafts",
+   "electrical safety of the bed on mains voltage: a qualified electrician"
+  ]
+ },
+ {
+  "id": "exchangeable_print_head",
+  "title": "Exchangeable print head: mount, hot end, air, motor",
+  "profession": "workshop",
+  "goal": "A head that goes on and off a machine in the same place: size the mount, the heater, the cooling air and the motor.",
+  "inputs": [
+   {
+    "name": "mass",
+    "ask": "mass of the head, kg",
+    "example": 0.9
+   },
+   {
+    "name": "acc",
+    "ask": "acceleration of the machine, m/s2",
+    "example": 5
+   },
+   {
+    "name": "push",
+    "ask": "force on the nozzle sideways, N",
+    "example": 10
+   },
+   {
+    "name": "arm",
+    "ask": "distance of the nozzle from the plane of the balls, m",
+    "example": 0.07
+   },
+   {
+    "name": "ball",
+    "ask": "diameter of the balls of the mount, m",
+    "example": 0.01
+   },
+   {
+    "name": "radius",
+    "ask": "radius of the circle of the balls, m",
+    "example": 0.035
+   },
+   {
+    "name": "material",
+    "ask": "plastic: PLA, PETG, ABS, ASA, PC or PA",
+    "example": "PETG"
+   },
+   {
+    "name": "speed",
+    "ask": "printing speed, m/s",
+    "example": 0.06
+   },
+   {
+    "name": "line",
+    "ask": "width of the line, m",
+    "example": 0.00045
+   },
+   {
+    "name": "layer",
+    "ask": "layer height, m",
+    "example": 0.0002
+   },
+   {
+    "name": "melt",
+    "ask": "length of the heated channel, m",
+    "example": 0.02
+   },
+   {
+    "name": "heater",
+    "ask": "power of the heater, W",
+    "example": 40
+   },
+   {
+    "name": "curve",
+    "ask": "curve of the fan, rows [m3/s, Pa] from zero flow to zero pressure",
+    "example": [
+     [
+      0,
+      55
+     ],
+     [
+      0.004,
+      38
+     ],
+     [
+      0.008,
+      24
+     ],
+     [
+      0.0118,
+      0
+     ]
+    ]
+   },
+   {
+    "name": "fans",
+    "ask": "number of fans side by side",
+    "example": 2
+   },
+   {
+    "name": "outlet",
+    "ask": "area of the outlet of the duct, m2",
+    "example": 0.0012
+   },
+   {
+    "name": "losses",
+    "ask": "losses of the duct: 0.2 smooth, 0.5 usual, 1.5 with bends",
+    "example": 0.5
+   },
+   {
+    "name": "air",
+    "ask": "air speed wanted on the part, m/s",
+    "example": 5
+   },
+   {
+    "name": "current",
+    "ask": "peak current of the extruder motor, A",
+    "example": 1.0
+   },
+   {
+    "name": "ohm",
+    "ask": "resistance of a phase, ohm",
+    "example": 2.4
+   },
+   {
+    "name": "length",
+    "ask": "length of the motor, m",
+    "example": 0.034
+   }
+  ],
+  "steps": [
+   {
+    "name": "side",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "m*a + F",
+     "variables": {
+      "m": "$in.mass",
+      "a": "$in.acc",
+      "F": "$in.push"
+     },
+     "exact_mode": "float"
+    },
+    "why": "side force on the mount, N"
+   },
+   {
+    "name": "weight",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "m*9.80665",
+     "variables": {
+      "m": "$in.mass"
+     },
+     "exact_mode": "float"
+    },
+    "why": "weight that pulls the head off, N"
+   },
+   {
+    "name": "mount",
+    "operation": "kinematic_coupling",
+    "params": {
+     "ball_d": "$in.ball",
+     "radius": "$in.radius",
+     "force": "$side.float",
+     "arm": "$in.arm",
+     "pull": "$weight.float"
+    },
+    "why": "preload that keeps the head seated"
+   },
+   {
+    "name": "melt",
+    "operation": "hotend_power",
+    "params": {
+     "material": "$in.material",
+     "print_speed": "$in.speed",
+     "line_width": "$in.line",
+     "layer_height": "$in.layer",
+     "melt_length": "$in.melt",
+     "heater_power": "$in.heater"
+    },
+    "why": "heater and melt zone"
+   },
+   {
+    "name": "air",
+    "operation": "fan_duct",
+    "params": {
+     "curve": "$in.curve",
+     "fans": "$in.fans",
+     "outlet_area": "$in.outlet",
+     "loss_coefficient": "$in.losses",
+     "target_speed": "$in.air"
+    },
+    "why": "air speed on the part"
+   },
+   {
+    "name": "motor",
+    "operation": "stepper_heat",
+    "params": {
+     "current": "$in.current",
+     "resistance": "$in.ohm",
+     "size": "NEMA17",
+     "length": "$in.length"
+    },
+    "why": "temperature of the extruder motor"
+   }
+  ],
+  "design_rules": [
+   "The same three balls and grooves on every head: printing, laser, gripper and probe go back to the same place.",
+   "Keep the nozzle close to the plane of the balls: the arm multiplies the side force.",
+   "A duct tapers smoothly to the outlet, with a radius of at least one duct width in the bends; two outlets facing each other cool better than one.",
+   "The outlet points just below the nozzle, never at the heated block.",
+   "Test the duct with a flow simulation, then put the measured drop in known_flow and known_drop.",
+   "Leave room for the electrical connector and give each head a code that the controller reads."
+  ],
+  "not_covered": [
+   "shape of the duct and of the mount: a drawing and a flow simulation",
+   "dripping between two nozzles and their height difference: a wiper and a calibration",
+   "repeatability of the mount: measured with a dial gauge"
+  ]
+ },
+ {
+  "id": "engine_first_start_check",
+  "title": "Four-stroke engine: checks before the first start",
+  "profession": "mechanical",
+  "goal": "Do the parts of the engine fit together, will it knock, does the shaft resonate, is there enough oil?",
+  "inputs": [
+   {
+    "name": "bore",
+    "ask": "bore, m",
+    "example": 0.07
+   },
+   {
+    "name": "stroke",
+    "ask": "stroke, m",
+    "example": 0.055
+   },
+   {
+    "name": "rod",
+    "ask": "length of the rod between the centres, m",
+    "example": 0.095
+   },
+   {
+    "name": "rpm",
+    "ask": "highest speed, rpm",
+    "example": 3600
+   },
+   {
+    "name": "height",
+    "ask": "height of the piston above the centre of the pin, m",
+    "example": 0.03
+   },
+   {
+    "name": "deck",
+    "ask": "distance from the axis of the shaft to the deck, m",
+    "example": 0.1527
+   },
+   {
+    "name": "gasket",
+    "ask": "thickness of the pressed gasket, m",
+    "example": 0.001
+   },
+   {
+    "name": "skirt",
+    "ask": "length of the piston below the centre of the pin, m",
+    "example": 0.02
+   },
+   {
+    "name": "web",
+    "ask": "outer radius of the counterweights, m",
+    "example": 0.038
+   },
+   {
+    "name": "chamber",
+    "ask": "volume of the chamber in the head, m3",
+    "example": 2.2e-05
+   },
+   {
+    "name": "lift_in",
+    "ask": "lift of the intake valve, m",
+    "example": 0.007
+   },
+   {
+    "name": "lift_ex",
+    "ask": "lift of the exhaust valve, m",
+    "example": 0.0065
+   },
+   {
+    "name": "io",
+    "ask": "intake opens, deg before the top",
+    "example": 10
+   },
+   {
+    "name": "ic",
+    "ask": "intake closes, deg after the bottom",
+    "example": 40
+   },
+   {
+    "name": "eo",
+    "ask": "exhaust opens, deg before the bottom",
+    "example": 45
+   },
+   {
+    "name": "ec",
+    "ask": "exhaust closes, deg after the top",
+    "example": 10
+   },
+   {
+    "name": "pocket",
+    "ask": "depth of the pockets in the piston, m",
+    "example": 0.0015
+   },
+   {
+    "name": "octane",
+    "ask": "octane number of the fuel",
+    "example": 95
+   },
+   {
+    "name": "spark",
+    "ask": "ignition at 1200 rpm, deg from the top dead centre, negative before",
+    "example": -5
+   },
+   {
+    "name": "wheel",
+    "ask": "inertia of the flywheel, kg m2",
+    "example": 0.0886
+   },
+   {
+    "name": "crank",
+    "ask": "inertia of the crank with part of the rod, kg m2",
+    "example": 0.004
+   },
+   {
+    "name": "load",
+    "ask": "inertia of the driven side, kg m2",
+    "example": 0.002
+   },
+   {
+    "name": "journal",
+    "ask": "diameter of the main journals, m",
+    "example": 0.0255
+   },
+   {
+    "name": "l1",
+    "ask": "shaft between flywheel and crank, m",
+    "example": 0.06
+   },
+   {
+    "name": "l2",
+    "ask": "shaft between crank and load, m",
+    "example": 0.12
+   },
+   {
+    "name": "power",
+    "ask": "power, W",
+    "example": 4760
+   },
+   {
+    "name": "land",
+    "ask": "length of one half of a main bearing, m",
+    "example": 0.009
+   },
+   {
+    "name": "play",
+    "ask": "clearance of the main bearings on the diameter, m",
+    "example": 3e-05
+   }
+  ],
+  "steps": [
+   {
+    "name": "fit",
+    "operation": "engine_layout",
+    "params": {
+     "bore": "$in.bore",
+     "stroke": "$in.stroke",
+     "rod": "$in.rod",
+     "compression_height": "$in.height",
+     "deck_height": "$in.deck",
+     "gasket": "$in.gasket",
+     "skirt_below_pin": "$in.skirt",
+     "counterweight_radius": "$in.web",
+     "chamber_volume": "$in.chamber",
+     "intake_lift": "$in.lift_in",
+     "exhaust_lift": "$in.lift_ex",
+     "open_btdc": "$in.io",
+     "close_abdc": "$in.ic",
+     "exhaust_open_bbdc": "$in.eo",
+     "exhaust_close_atdc": "$in.ec",
+     "pocket": "$in.pocket"
+    },
+    "why": "clearances and compression ratio"
+   },
+   {
+    "name": "gas",
+    "operation": "cylinder_pressure",
+    "params": {
+     "bore": "$in.bore",
+     "stroke": "$in.stroke",
+     "rod": "$in.rod",
+     "n": [
+      "$in.rpm",
+      "rpm"
+     ],
+     "compression_ratio": "$fit.compression_ratio",
+     "points": 120
+    },
+    "why": "pressure with the real compression ratio"
+   },
+   {
+    "name": "knock",
+    "operation": "knock_margin",
+    "params": {
+     "curve": "$gas.curve",
+     "octane": "$in.octane",
+     "n": [
+      "$in.rpm",
+      "rpm"
+     ]
+    },
+    "why": "knock at the highest speed"
+   },
+   {
+    "name": "slow_gas",
+    "operation": "cylinder_pressure",
+    "params": {
+     "bore": "$in.bore",
+     "stroke": "$in.stroke",
+     "rod": "$in.rod",
+     "n": [
+      1200,
+      "rpm"
+     ],
+     "compression_ratio": "$fit.compression_ratio",
+     "ignition_deg": "$in.spark",
+     "points": 120
+    },
+    "why": "pressure at a third of the speed"
+   },
+   {
+    "name": "slow_knock",
+    "operation": "knock_margin",
+    "params": {
+     "curve": "$slow_gas.curve",
+     "octane": "$in.octane",
+     "n": [
+      1200,
+      "rpm"
+     ],
+     "ignition_deg": "$in.spark"
+    },
+    "why": "knock at 1200 rpm: at low speed the gas has more time, so the spark comes later"
+   },
+   {
+    "name": "twist",
+    "operation": "torsional_vibration",
+    "params": {
+     "inertias": [
+      "$in.wheel",
+      "$in.crank",
+      "$in.load"
+     ],
+     "d": [
+      "$in.journal",
+      "$in.journal"
+     ],
+     "L": [
+      "$in.l1",
+      "$in.l2"
+     ],
+     "n_max": [
+      "$in.rpm",
+      "rpm"
+     ]
+    },
+    "why": "critical speeds of the shaft"
+   },
+   {
+    "name": "oil",
+    "operation": "engine_oil",
+    "params": {
+     "power": "$in.power",
+     "n": [
+      "$in.rpm",
+      "rpm"
+     ],
+     "bearings": 2,
+     "d": "$in.journal",
+     "land": "$in.land",
+     "clearance": "$in.play",
+     "mu": 0.01
+    },
+    "why": "pump and oil"
+   }
+  ],
+  "design_rules": [
+   "Size the parts with engine_four_stroke_parts, then come back here with the drawn dimensions.",
+   "Turn the first engine by hand with clay on the piston before any fuel.",
+   "Screws of the rod: take a real size with tested preload, never the bare minimum of the formula.",
+   "The spark must come later at low speed: an engine that does not knock at full speed can knock when it is pulled down.",
+   "Give every inner corner of a milled part a radius larger than the end mill (milled_part)."
+  ],
+  "not_covered": [
+   "casting, heat treatment and grinding of the parts",
+   "deformation of head and cylinder when hot: finite elements and measurements",
+   "emissions and approval",
+   "first start: protected test bench, remote stop, extinguisher, nobody beside the engine"
+  ]
  }
 ]

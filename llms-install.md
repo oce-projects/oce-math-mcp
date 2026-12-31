@@ -151,7 +151,7 @@ ones take less than 0.1 s (decision D103). If the first one answers `TIMEOUT` on
 
 ## After the installation
 
-Tell the user what they can ask. For a whole design the tool `projects` has 113 guided projects
+Tell the user what they can ask. For a whole design the tool `projects` has 116 guided projects
 (`docs/PROJECTS.md`): `project_list`, then `project_guide`, then `project_run` with the values given by the user.
 Never fill a missing input with the example: ask for it.
 

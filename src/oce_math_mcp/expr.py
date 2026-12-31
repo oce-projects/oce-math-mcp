@@ -39,6 +39,7 @@ _QUOTED = re.compile(r"('[^']*'|\"[^\"]*\")")
 _DEGREES = re.compile(r"(\d+(?:\.\d+)?)\s*(?:°|deg\b|degrees?\b)")
 _ITALIAN_NUMBER = re.compile(r"(?<![\w.,])\d{1,3}(?:\.\d{3})+,\d+(?![\w.,])")
 _COMMA_DEC = re.compile(r"(?<![\w.])(\d+),(\d+)")
+_STATEMENTS = re.compile(r"[\n;]|^\s*[^\W\d]\w*\s*=(?!=)")
 _IDENT = re.compile(r"^[^\W\d]\w*$")
 _FLOAT_EXP = re.compile(r"[eE]([+-]?\d+)")
 
@@ -401,6 +402,14 @@ def parse(text: Any, grammar: Grammar) -> Any:
                 "PARSE_ERROR",
                 "Angles in degrees have no unit sign here: use sind, cosd, tand or rad(x).",
                 f"tand({m.group(1)})",
+            ) from None
+        if _STATEMENTS.search(src):
+            raise ToolError(
+                "PARSE_ERROR",
+                "One expression at a time, without assignments or several lines: put the values in variables, or use "
+                "python_sandbox "
+                "for a calculation in steps.",
+                "a*b + 2",
             ) from None
         col = f" (column {exc.offset})" if exc.offset else ""
         raise ToolError(

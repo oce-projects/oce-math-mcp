@@ -673,5 +673,20 @@
  "print_press_fit": "press fit of a metal shaft, pin or bearing in a 3D-printed hub",
  "print_size": "shrinkage of a 3D print, scale factor, thermal expansion against metal, slots",
  "print_overhang": "overhang, bridge and support limits of a 3D print",
- "living_hinge": "living hinge of plastic: thickness, length, strain"
+ "living_hinge": "living hinge of plastic: thickness, length, strain",
+ "shaft_guide": "round shafts with linear ball bushings: deflection, misalignment, load and life of an axis",
+ "kinematic_coupling": "exchangeable tool head, quick change plate: kinematic coupling with three balls, preload, contact pressure",
+ "fan_duct": "fan with a duct or nozzle: working point, flow and air speed, part cooling",
+ "hotend_power": "3D printer hot end: heater power, melt zone, largest volumetric flow",
+ "heated_bed": "heated bed of a 3D printer: power, heating time, heat losses, current",
+ "laser_spot": "laser cutter or engraver: focus spot, power density, cutting depth, eye safety distance",
+ "gripper_force": "gripper or suction cup of a robot: clamping force to hold a part",
+ "milled_part": "milled pocket and thin wall: corner radius, end mill bending, minimum wall",
+ "stepper_heat": "temperature of a stepper motor, copper losses, largest current",
+ "helical_coil": "helical coil tube, spiral heat exchanger: heat transfer and pressure drop",
+ "frame_vibration": "natural frequencies of a frame, machine or structure, modal analysis, resonance",
+ "engine_layout": "do the parts of an engine fit: deck height, squish, piston to valve and counterweight clearance, compression ratio",
+ "knock_margin": "engine knock, detonation, octane number needed",
+ "torsional_vibration": "torsional vibration of a crankshaft or shaft with discs, critical speeds",
+ "engine_oil": "oil pump and lubrication circuit of an engine: flow, displacement, heat"
 }

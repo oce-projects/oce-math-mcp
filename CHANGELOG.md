@@ -2,6 +2,18 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.45.0 - 2026-12-31
+
+- **Machines with exchangeable heads** (D180), in the drawers that already existed, no new level: `shaft_guide`,
+  `kinematic_coupling`, `gripper_force`, `stepper_heat` in `design_common`; `milled_part`, `laser_spot`, `hotend_power`, `heated_bed` in
+  `forming_molding`; `fan_duct` in `shelter_water`.
+- **Checks of a whole engine** in `piston_engines`: `engine_layout` (do the parts fit), `knock_margin`, `torsional_vibration`,
+  `engine_oil`.
+- `helical_coil` in `eng_heat`: heat and pressure drop of a tube bent into a helix. `frame_vibration` in `eng_structures`: natural
+  frequencies of 2D and 3D frames with their masses.
+- Three guided projects: `multi_tool_base`, `exchangeable_print_head`, `engine_first_start_check`.
+- `math_eval` explains assignments and several lines, and names `python_sandbox`. Flow rates in `mm3/s` and `cm3/s`.
+
 ## 0.44.0 - 2026-12-30
 
 - **Design of 3D-printed parts**: new drawer `printed_parts` in level 25 (D179), 12 operations for any CAD program and any slicer:

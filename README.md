@@ -5,7 +5,7 @@
 
 ## Badges
 
-![Version](https://img.shields.io/badge/version-0.44.0-blue)
+![Version](https://img.shields.io/badge/version-0.45.0-blue)
 ![Python](https://img.shields.io/badge/python-3.12%2B-blue)
 ![Platform](https://img.shields.io/badge/platform-windows%20%7C%20linux-lightgrey)
 ![License](https://img.shields.io/badge/license-Apache--2.0-green)
@@ -13,20 +13,20 @@
 A mathematics MCP (Model Context Protocol) server for any language model that can call tools, local
 or hosted, through any MCP client. It lets the model work on calculations that it cannot do in its
 head: exact arithmetic, symbolic algebra, calculus, number theory, numerical methods, answer checking,
-the Italian calendar, 3D geometry for CAD/CNC, formal proofs in Lean 4 and 542 engineering, physics,
+the Italian calendar, 3D geometry for CAD/CNC, formal proofs in Lean 4 and 557 engineering, physics,
 chemistry and AI-model operations (memory and speed, hardware, quantization, architecture, training, search).
-It also holds 113 [guided projects](docs/PROJECTS.md), from a scaffold to a circuit board: it says what to ask, runs
+It also holds 116 [guided projects](docs/PROJECTS.md), from a scaffold to a circuit board: it says what to ask, runs
 every calculation in order and passes each result to the next one.
 
 Any AI with MCP access can use it, local or in the cloud: assistants such as Claude Code, Claude Desktop,
 OpenAI Codex and Gemini CLI, and local models run through an MCP client. A model without an MCP client
 can use the same tools as function definitions (step 4).
 
-**Status: version 0.44.0.** All 73 tools answer: the 10 computation tools, the 4 largest split into
+**Status: version 0.45.0.** All 73 tools answer: the 10 computation tools, the 4 largest split into
 drawers of at most 12 operations (decision D122), grouped into 55 numbered levels that a client can
 list one by one (decision D123, table in "Levels" below). Levels 16-55 were added one subject at a
-time (decisions D124-D179); level 10 has 2D and 3D frames (decision D126). The contract defines 673
-operations and all 673 are implemented (for `eng_calc` a test compares the contract with the code).
+time (decisions D124-D180); level 10 has 2D and 3D frames (decision D126). The contract defines 688
+operations and all 688 are implemented (for `eng_calc` a test compares the contract with the code).
 
 ## Contents
 
@@ -73,13 +73,13 @@ computation tools instead; every name of both sets can always be called.
 | `geom3d_sketch` | bolt circles, 2D profiles, fillets, triangles, curves, CAD pick points, patterns | 8 |
 | `robotics` | robot arms (forward and inverse kinematics, Jacobian, Newton-Euler dynamics), trajectories, differential-drive wheeled robots | 6 |
 | `cnc` | tool life, surface finish, arcs, tool offsets, threads, 5-axis kinematics | 6 |
-| `eng_structures` | Hooke's law, beams, continuous beams, plates, trusses, 2D and 3D frames, cables, buckling, torsion, pressure vessels | 10 |
+| `eng_structures` | Hooke's law, beams, continuous beams, plates, trusses, 2D and 3D frames, cables, buckling, torsion, pressure vessels; natural frequencies of frames | 11 |
 | `eng_stress` | failure criteria, strain rosettes, stress concentration, thermal stress, fatigue, Hertz contact, fits, a material database with cited sources | 8 |
 | `eng_machine_design` | shafts, bolts, welds, springs, spur and planetary gears, bearings, belts, CNC cutting | 10 |
 | `eng_dynamics` | kinematics, vibrations, control, rolling, friction, linkages, rotor balancing, reference frames, gravitation, position on an orbit | 10 |
 | `eng_fluids` | pipes, local losses, drag and lift, hydrostatics, pumps, open channels, flow meters, compressible flow, pneumatic cylinders, valves, water hammer, pipe networks | 12 |
 | `eng_thermo` | ideal gases, cycles, calorimetry, water and steam (IAPWS-IF97), psychrometrics, kinetic theory, statistical mechanics, accumulators, refrigeration cycles | 9 |
-| `eng_heat` | conduction, heatsinks, Nusselt correlations, e-NTU heat exchangers, fins, transients, radiation between surfaces, heating of a slab in time | 8 |
+| `eng_heat` | conduction, heatsinks, Nusselt correlations, e-NTU heat exchangers, fins, transients, radiation between surfaces, heating of a slab in time; tubes bent into a helix | 9 |
 | `eng_electrical` | circuits, RLC filters, electronics, electric machines, Clarke/Park, electrostatics, magnetism, inductance, induction | 11 |
 | `eng_optics_waves` | optics and acoustics, geometric and wave optics, waves and modulation, electromagnetic radiation, photometry, cameras, stereo depth, colours | 10 |
 | `eng_modern_physics` | CODATA 2022 constants, modern physics, special relativity, nuclide data (AME2020, NUBASE2020), decay, nuclear reactions and scattering | 7 |
@@ -109,14 +109,14 @@ computation tools instead; every name of both sets can always be called.
 | `neural_networks` | basic and generative neural networks: activations, backpropagation, initial weights, convolutions and receptive field, LSTM and GRU, confusion table and ROC, diffusion and flow steps, VAE, audio frames and mel bands | 12 |
 | `uncertainty_tolerances` | measurement uncertainty and tolerances: budget of a formula (GUM), Monte Carlo, coverage factor, rounding, comparison of results, conformity to limits, Cp and Cpk, tolerance chains, hole and shaft fits, limits of ISO 286 | 11 |
 | `projects` | guided projects of ten trades (list, guide, run) and chains of calculations where a result enters the next step | 4 |
-| `design_common` | operating point of two curves, duty cycle and battery life, load combinations, heating of a machine, stiffness of a chain of parts, motor selection, cost of a part and of works | 8 |
+| `design_common` | operating point of two curves, duty cycle and battery life, load combinations, heating of a machine, stiffness of a chain of parts, motor selection, cost of a part and of works; round shafts with ball bushings, kinematic mount of a head, grippers, heat of a stepper motor | 12 |
 | `bearings_drives` | loads on the bearings of a shaft, life with changing loads, wear of bushings, critical speed, screws and linear guides, chains, worm and bevel gears, tooth contact, keys, brakes and clutches, ropes | 12 |
 | `constructions` | buckling resistance with imperfections, snow and wind, footings, bearing capacity, settlement, earth pressure, retaining walls, concrete and timber sections, stairs, facade anchors, slopes | 12 |
 | `surveying` | distances and courses on the Earth, UTM coordinates, traverses, earthwork, weighted areas, standard atmosphere, tides | 7 |
 | `power_boards` | switching converters, MOSFET losses, tracks and vias, controlled impedance, preferred values, any linear circuit, noise, active filters, digital lines, antennas, strain bridges | 11 |
-| `piston_engines` | power and consumption of a piston engine, pressure degree by degree, crank torque and flywheel, balance, valves and cams, tuned pipes, mixture and exhaust gas | 7 |
+| `piston_engines` | power and consumption of a piston engine, pressure degree by degree, crank torque and flywheel, balance, valves and cams, tuned pipes, mixture and exhaust gas; do the parts fit, knock, torsional vibration, oil pump | 11 |
 | `boats_aircraft` | stability and resistance of a hull, propellers, anchoring, performance of an aircraft, hover of a drone, flight of a rocket | 7 |
-| `forming_molding` | bending of sheet with flat length and springback, blanking, deep drawing, injection moulding, casting, heat of welding and preheat, hardness, deflection of a tool | 8 |
+| `forming_molding` | bending of sheet with flat length and springback, blanking, deep drawing, injection moulding, casting, heat of welding and preheat, hardness, deflection of a tool, milled pockets and walls, laser cutting, hot end and bed of a 3D printer | 12 |
 | `reliability_production` | reliability of a part and of a system, availability, spare parts, replacement age, order quantity, takt and OEE, safety functions, backups | 9 |
 | `building_services` | radiators and heated floors, heat pumps, air ducts, cooling load, expansion vessels, flues, water demand, sun on a tilted plane, solar collectors, hourly energy balance, rain, tanks | 12 |
 | `oil_hydraulics` | power units and hydraulic lines: flows of the cylinders, cycle with accumulator, pump, steel tubes and hoses for flow and pressure, tank levels, heating of the oil, pilot oil, terminals of the board, viscosity of the oil, calibrated holes | 12 |
@@ -126,7 +126,7 @@ computation tools instead; every name of both sets can always be called.
 | `hydrogen` | electrolyser, drying, compression, tank, four-stroke engine on 100 % hydrogen, injector, generator set, fuel cell, leaks and ventilation, energy that comes back, microturbine with five fuels | 12 |
 | `home_energy` | consumption and cost of a generator, energy that comes back in a closed loop, hydrogen from water or methane, cogeneration, cost of a kWh and payback, small water power, biogas, electricity from heat, months without enough energy, **photovoltaic simulator from latitude and longitude**, battery bank, direct-current cables | 12 |
 | `engine_design` | two-stroke ports and time-area, crankcase, expansion chamber, piston, pin, rings, connecting rod, crankshaft, flywheel, head and studs, cooling | 11 |
-| `shelter_water` | air, CO2 and heat of a closed shelter, over-pressure, activated carbon, filters and fan, fallout decay; rain water tank, disinfection, pressure tank | 8 |
+| `shelter_water` | air, CO2 and heat of a closed shelter, over-pressure, activated carbon, filters and fan, fallout decay; rain water tank, disinfection, pressure tank; fan with its duct | 9 |
 
 The 54 drawers from `eng_structures` to `shelter_water` are computed by `eng_calc`: inputs in SI units (or `[value, "unit"]`),
 results with units and the formula used. The description of each of these drawers lists the
@@ -227,7 +227,7 @@ reading all their schemas. With `OCE_MATH_TOOLSET=auto` the server lists three t
 | Tool | What it does |
 |---|---|
 | `find_calculation` | the model says in a few words, in plain English, what it needs (it translates the words of its user); it gets the best operations with their keys and an example, and the guided projects for a whole machine |
-| `calculate` | runs any of the 673 operations |
+| `calculate` | runs any of the 688 operations |
 | `math_eval` | plain arithmetic |
 
 ```text
@@ -235,7 +235,7 @@ reading all their schemas. With `OCE_MATH_TOOLSET=auto` the server lists three t
 {"name": "calculate", "arguments": {"operation": "connecting_rod", "params": {"bore": [54, "mm"], "p": [60, "bar"], "stroke": [54.5, "mm"], "rod": [105, "mm"], "n": [9000, "rpm"], "reciprocating_mass": 0.18}}}
 ```
 
-The schemas take 2,333 characters instead of 197,173, and an answer of the search about 2,000. On 40 questions never used to
+The schemas take 2,333 characters instead of 200,635, and an answer of the search about 2,000. On 40 questions never used to
 tune it, the search gave the right operation among the first four 38 times (33 times in the first place). It has not been tested yet
 with a model in the loop. The levels below do the same job by hand, when the subject is known before.
 
@@ -288,14 +288,14 @@ and `OCE_MATH_LEVELS` lists only the chosen ones:
 | 38 | embeddings and search: similarity, BM25, rank fusion, recall and nDCG, vector indexes, product quantization, MaxSim | `retrieval` |
 | 39 | neural networks: activations, backpropagation, convolutions, LSTM, confusion and ROC, diffusion, VAE, audio | `neural_networks` |
 | 40 | measurement uncertainty and tolerances: budget (GUM), Monte Carlo, conformity, Cpk, tolerance chains, fits | `uncertainty_tolerances` |
-| 41 | shared by many projects: operating point, duty cycle, load combinations, heating, motor choice, costs | `design_common` |
+| 41 | shared by many projects: operating point, duty cycle, loads, heating, motor choice, costs; axes and heads of a machine | `design_common` |
 | 42 | bearings, bushings, shafts and drives: wear, critical speed, chains, worm and bevel gears, keys, brakes | `bearings_drives` |
 | 43 | constructions: columns and scaffolds, snow and wind, footings, soils, walls, concrete, timber, stairs | `constructions` |
 | 44 | surveying and maps: distances on the Earth, UTM, traverses, earthwork, weighted areas, altitude, tides | `surveying` |
 | 45 | power electronics and circuit boards: converters, MOSFET, tracks, impedance, circuits, noise, filters, antennas | `power_boards` |
 | 46 | piston engines: power, pressure, balance, valves; two-stroke ports, piston, rod, crankshaft, head, cooling | `piston_engines`, `engine_design` |
 | 47 | boats, aircraft, drones and rockets: stability, resistance, propellers, anchoring, flight, hover, rocket flight | `boats_aircraft` |
-| 48 | forming: sheet metal, deep drawing, injection moulding, casting, welding heat, hardness, tool deflection | `forming_molding` |
+| 48 | forming, moulding, casting, welding heat, hardness; milled parts, laser cutting, hot end and bed of a 3D printer | `forming_molding` |
 | 49 | reliability, maintenance and production: MTBF, redundancy, availability, spares, replacement, lots, OEE, backups | `reliability_production` |
 | 50 | building services: heating, heat pumps, ducts, cooling, flues, water, sun, rain; shelter air, filters, disinfection | `building_services`, `shelter_water` |
 | 51 | oil hydraulics: cylinders, cycle and accumulator, pump, tubes, hoses, tank, heating of the oil | `oil_hydraulics` |
@@ -309,7 +309,7 @@ and `OCE_MATH_LEVELS` lists only the chosen ones:
 - A wrong value stops the server at start with a message that gives the valid levels.
 - The numbers never change once released: new levels are added at the end.
 
-Level 1 lists 3 tools in 3,890 characters of schema; all 73 drawers take 197,173. The size of every
+Level 1 lists 3 tools in 3,890 characters of schema; all 73 drawers take 200,635. The size of every
 level is in the spec (`docs/spec/SPEC_OCE_MATH_MCP_V3.md`, section "Levels").
 
 Levels 1-17 stay below 64,434 characters (OpenAI functions, compact JSON): the size of the tools of
@@ -379,14 +379,14 @@ calls with known answers. It prints a JSON report and exits with code 0 only if 
 ```json
 {
   "ok": true,
-  "server_version": "0.44.0",
+  "server_version": "0.45.0",
   "python": "3.12.13",
   "tools": 73,
   "checks": [
     {
       "name": "initialize",
       "ok": true,
-      "detail": "oce-math-mcp 0.44.0"
+      "detail": "oce-math-mcp 0.45.0"
     },
     {
       "name": "tools/list",
@@ -479,8 +479,8 @@ Only `lean_check` needs it. See [Lean 4 and Mathlib](#lean-4-and-mathlib).
 
 ### Platform
 
-Version 0.44.0 was tested on Ubuntu 22.04 (x86_64) with Python 3.12.13 (2026-12-30): `--self-check`
-passes and the test suite gives 4,052 passed and 9 skipped (Lean and `pyarrow` not installed). Earlier
+Version 0.45.0 was tested on Ubuntu 22.04 (x86_64) with Python 3.12.13 (2026-12-31): `--self-check`
+passes and the test suite gives 4,132 passed and 9 skipped (Lean and `pyarrow` not installed). Earlier
 versions were also tested on Windows 10 with Python 3.12.13 and 3.13.13; this one was not. On Linux the memory
 limit of the computing process is `RLIMIT_AS`: `/proc/<pid>/limits` of a worker shows 1,073,741,824
 bytes for `memory_mb = 1024`, and a 12.8 GB array is refused. Not tested: Lean on Linux, and macOS.
@@ -628,7 +628,7 @@ one scans the repo for personal data before publication.
 
 ## Documents
 
-- `docs/PROJECTS.md`: the 113 guided projects, with inputs, steps and what is not computed
+- `docs/PROJECTS.md`: the 116 guided projects, with inputs, steps and what is not computed
 - `docs/spec/SPEC_OCE_MATH_MCP_V3.md`: contract of the 10 tools and table of the 73 drawers
 - `docs/DECISIONS.md`: decision log (the D numbers quoted in the code)
 - `docs/BENCHMARK.md`: measured times

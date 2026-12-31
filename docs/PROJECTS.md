@@ -1,6 +1,6 @@
 # Guided projects
 
-113 chains of calculations, run by the tool `projects`. This page is written by
+116 chains of calculations, run by the tool `projects`. This page is written by
 `tools/docs/projects_page.py` from the data of the package: do not edit it by hand.
 
 The projects help and check a design. They do not replace the standards in force or a professional.
@@ -52,6 +52,7 @@ steps that it contains; it is named in their details. The others have no such co
 | [`small_router`](#small_router) | Small milling machine for aluminium | Cutting force, stiffness of the gantry, rails, screw and motor of a small CNC machine. |
 | [`printed_shaft_joint`](#printed_shaft_joint) | Printed knob, wheel or pulley on a metal shaft | Hold a shaft and a bearing in a printed part: press fit, screw on a flat, and holes to draw. |
 | [`printed_water_vessel`](#printed_water_vessel) | 3D-printed container for water, outdoors | Wall and bottom of a round container, leaks, sun and movement with the temperature. |
+| [`engine_first_start_check`](#engine_first_start_check) | Four-stroke engine: checks before the first start | Do the parts of the engine fit together, will it knock, does the shaft resonate, is there enough oil? |
 
 ## Electronics
 
@@ -117,6 +118,8 @@ steps that it contains; it is named in their details. The others have no such co
 | [`hardened_pin`](#hardened_pin) | Hardened pin | Hardness from carbon, strength and depth of case. |
 | [`printed_snap_box`](#printed_snap_box) | 3D-printed box with a snap lid | Walls, snap hooks, play of the lid and screws of a printed box that opens and closes. |
 | [`printed_load_bracket`](#printed_load_bracket) | 3D-printed bracket for a constant load | Is a printed bracket strong enough for years, how to orient it, and which screws? |
+| [`multi_tool_base`](#multi_tool_base) | Base of a machine with exchangeable heads | One frame and three axes that print, cut with a laser and mill lightly: are the shafts, the frame, the motors and the bed enough? |
+| [`exchangeable_print_head`](#exchangeable_print_head) | Exchangeable print head: mount, hot end, air, motor | A head that goes on and off a machine in the same place: size the mount, the heater, the cooling air and the motor. |
 
 ## Automation and robotics
 
@@ -3047,3 +3050,164 @@ Rules for the shape:
 - Not for drinking water: layer lines hold dirt and the plastic may not be certified.
 
 Not computed: ageing in the sun: published losses go from 0 to 40 % of the strength; wind and impact; pressure from a pump: do not use a printed vessel.
+
+### `multi_tool_base`
+
+Base of a machine with exchangeable heads. One frame and three axes that print, cut with a laser and mill lightly: are the shafts, the frame, the motors and the bed enough?
+
+Inputs:
+
+- `width`: distance between the posts, x, m (example: `0.5`)
+- `depth`: distance between the posts, y, m (example: `0.5`)
+- `height`: height of the frame, m (example: `0.6`)
+- `area`: area of the section of the profile, m2 (example: `0.00064`)
+- `inertia`: second moment of area of the profile, m4 (example: `9e-08`)
+- `torsion`: torsion constant of the profile, m4 (example: `1.4e-08`)
+- `span`: free length of the round shafts, m (example: `0.39`)
+- `d`: diameter of the round shafts, m (example: `0.02`)
+- `bushing`: distance between the two bushings of a shaft, m (example: `0.06`)
+- `C`: dynamic rating of a bushing, N (example: `1370`)
+- `head`: mass of the heaviest head with its carriage, kg (example: `2.5`)
+- `tool`: diameter of the end mill, m (example: `0.006`)
+- `teeth`: teeth of the end mill (example: `2`)
+- `rpm`: speed of the spindle, rpm (example: `12000`)
+- `feed`: feed, mm/min (example: `600`)
+- `cut`: depth of cut, m (example: `0.001`)
+- `cut_w`: width of cut, m (example: `0.003`)
+- `limit`: bending allowed at the tool, m (example: `5e-05`)
+- `speed`: fastest move, m/s (example: `0.15`)
+- `acc`: acceleration, m/s2 (example: `2`)
+- `pulley`: pitch diameter of the pulley, m (example: `0.01273`)
+- `holding`: holding torque of the motor, N m (example: `1.9`)
+- `current`: peak current of the motor, A (example: `2.8`)
+- `ohm`: resistance of a phase, ohm (example: `1.1`)
+- `henry`: inductance of a phase, H (example: `0.0036`)
+- `volt`: supply of the drivers, V (example: `36`)
+- `bed_w`: width of the heated bed, m (example: `0.35`)
+- `bed_l`: length of the heated bed, m (example: `0.35`)
+- `bed_t`: temperature of the bed, K or [value, "C"] (example: `[100, "C"]`)
+- `bed_m`: mass of the bed with the glass, kg (example: `1.6`)
+- `warm`: heating time wanted, s (example: `420`)
+
+Steps:
+
+1. `cut`, with `milling_force`: force of the hardest job: it sizes the machine. Fixed: `material = "aluminium"`
+2. `milling`, with `shaft_guide`: bending of the shafts at the peak of the cut
+3. `weight`, with `math_eval`: weight of the head. Formula: `m*9.80665`, m = `head`
+4. `carry`, with `shaft_guide`: bending under the weight of the head, and life of the bushings
+5. `frame`, with `frame_vibration`: lowest natural frequency of the frame with the head at the top. Fixed: `members = [[1, 5], [2, 6], [3, 7], [4, 8], [5, 6], [6, 7], [7, 8], [8, 5]], supports = [[1, 1, 1, 1, 1, 1, 1], [2, 1, 1, 1, 1, 1, 1], [3, 1, 1, 1, 1, 1, 1], [4, 1, 1, 1, 1, 1, 1]], E = 70000000000.0, nu = 0.33, rho = 2700, divisions = 3`
+6. `drive`, with `axis_drive`: torque and lost steps of the belt axis. Fixed: `type = "belt"`
+7. `motor`, with `stepper_heat`: temperature of a NEMA 23 motor. Fixed: `size = "NEMA23", length = 0.076`
+8. `bed`, with `heated_bed`: power of the bed. Fixed: `voltage = 230`
+
+Rules for the shape:
+
+- Drill the frame from the start for round shafts and for linear rails: the second version then keeps the base.
+- The hardest head sizes the base: if milling metal is not needed, say so and the machine becomes light and cheap.
+- Shafts in the middle of their travel bend with the cube of the length: shorten the free span before thickening them.
+- Close the frame with panels or diagonals: they raise the natural frequency more than thicker profiles.
+- Choose the controller for the largest number of axes wanted, the fourth and fifth included.
+
+Not computed: clearance of the bushings and stiffness of the corners: measured; kinematics and firmware of the fourth and fifth axis: five_axis gives the positions; dust, chips and coolant on belts and shafts; electrical safety of the bed on mains voltage: a qualified electrician.
+
+### `exchangeable_print_head`
+
+Exchangeable print head: mount, hot end, air, motor. A head that goes on and off a machine in the same place: size the mount, the heater, the cooling air and the motor.
+
+Inputs:
+
+- `mass`: mass of the head, kg (example: `0.9`)
+- `acc`: acceleration of the machine, m/s2 (example: `5`)
+- `push`: force on the nozzle sideways, N (example: `10`)
+- `arm`: distance of the nozzle from the plane of the balls, m (example: `0.07`)
+- `ball`: diameter of the balls of the mount, m (example: `0.01`)
+- `radius`: radius of the circle of the balls, m (example: `0.035`)
+- `material`: plastic: PLA, PETG, ABS, ASA, PC or PA (example: `"PETG"`)
+- `speed`: printing speed, m/s (example: `0.06`)
+- `line`: width of the line, m (example: `0.00045`)
+- `layer`: layer height, m (example: `0.0002`)
+- `melt`: length of the heated channel, m (example: `0.02`)
+- `heater`: power of the heater, W (example: `40`)
+- `curve`: curve of the fan, rows [m3/s, Pa] from zero flow to zero pressure (example: `[[0, 55], [0.004, 38], [0.008, 24], [0.0118, 0]]`)
+- `fans`: number of fans side by side (example: `2`)
+- `outlet`: area of the outlet of the duct, m2 (example: `0.0012`)
+- `losses`: losses of the duct: 0.2 smooth, 0.5 usual, 1.5 with bends (example: `0.5`)
+- `air`: air speed wanted on the part, m/s (example: `5`)
+- `current`: peak current of the extruder motor, A (example: `1.0`)
+- `ohm`: resistance of a phase, ohm (example: `2.4`)
+- `length`: length of the motor, m (example: `0.034`)
+
+Steps:
+
+1. `side`, with `math_eval`: side force on the mount, N. Formula: `m*a + F`, m = `mass`, a = `acc`, F = `push`
+2. `weight`, with `math_eval`: weight that pulls the head off, N. Formula: `m*9.80665`, m = `mass`
+3. `mount`, with `kinematic_coupling`: preload that keeps the head seated
+4. `melt`, with `hotend_power`: heater and melt zone
+5. `air`, with `fan_duct`: air speed on the part
+6. `motor`, with `stepper_heat`: temperature of the extruder motor. Fixed: `size = "NEMA17"`
+
+Rules for the shape:
+
+- The same three balls and grooves on every head: printing, laser, gripper and probe go back to the same place.
+- Keep the nozzle close to the plane of the balls: the arm multiplies the side force.
+- A duct tapers smoothly to the outlet, with a radius of at least one duct width in the bends; two outlets facing each other cool better than one.
+- The outlet points just below the nozzle, never at the heated block.
+- Test the duct with a flow simulation, then put the measured drop in known_flow and known_drop.
+- Leave room for the electrical connector and give each head a code that the controller reads.
+
+Not computed: shape of the duct and of the mount: a drawing and a flow simulation; dripping between two nozzles and their height difference: a wiper and a calibration; repeatability of the mount: measured with a dial gauge.
+
+### `engine_first_start_check`
+
+Four-stroke engine: checks before the first start. Do the parts of the engine fit together, will it knock, does the shaft resonate, is there enough oil?
+
+Inputs:
+
+- `bore`: bore, m (example: `0.07`)
+- `stroke`: stroke, m (example: `0.055`)
+- `rod`: length of the rod between the centres, m (example: `0.095`)
+- `rpm`: highest speed, rpm (example: `3600`)
+- `height`: height of the piston above the centre of the pin, m (example: `0.03`)
+- `deck`: distance from the axis of the shaft to the deck, m (example: `0.1527`)
+- `gasket`: thickness of the pressed gasket, m (example: `0.001`)
+- `skirt`: length of the piston below the centre of the pin, m (example: `0.02`)
+- `web`: outer radius of the counterweights, m (example: `0.038`)
+- `chamber`: volume of the chamber in the head, m3 (example: `2.2e-05`)
+- `lift_in`: lift of the intake valve, m (example: `0.007`)
+- `lift_ex`: lift of the exhaust valve, m (example: `0.0065`)
+- `io`: intake opens, deg before the top (example: `10`)
+- `ic`: intake closes, deg after the bottom (example: `40`)
+- `eo`: exhaust opens, deg before the bottom (example: `45`)
+- `ec`: exhaust closes, deg after the top (example: `10`)
+- `pocket`: depth of the pockets in the piston, m (example: `0.0015`)
+- `octane`: octane number of the fuel (example: `95`)
+- `spark`: ignition at 1200 rpm, deg from the top dead centre, negative before (example: `-5`)
+- `wheel`: inertia of the flywheel, kg m2 (example: `0.0886`)
+- `crank`: inertia of the crank with part of the rod, kg m2 (example: `0.004`)
+- `load`: inertia of the driven side, kg m2 (example: `0.002`)
+- `journal`: diameter of the main journals, m (example: `0.0255`)
+- `l1`: shaft between flywheel and crank, m (example: `0.06`)
+- `l2`: shaft between crank and load, m (example: `0.12`)
+- `power`: power, W (example: `4760`)
+- `land`: length of one half of a main bearing, m (example: `0.009`)
+- `play`: clearance of the main bearings on the diameter, m (example: `3e-05`)
+
+Steps:
+
+1. `fit`, with `engine_layout`: clearances and compression ratio
+2. `gas`, with `cylinder_pressure`: pressure with the real compression ratio. Fixed: `points = 120`
+3. `knock`, with `knock_margin`: knock at the highest speed
+4. `slow_gas`, with `cylinder_pressure`: pressure at a third of the speed. Fixed: `n = [1200, "rpm"], points = 120`
+5. `slow_knock`, with `knock_margin`: knock at 1200 rpm: at low speed the gas has more time, so the spark comes later. Fixed: `n = [1200, "rpm"]`
+6. `twist`, with `torsional_vibration`: critical speeds of the shaft
+7. `oil`, with `engine_oil`: pump and oil. Fixed: `bearings = 2, mu = 0.01`
+
+Rules for the shape:
+
+- Size the parts with engine_four_stroke_parts, then come back here with the drawn dimensions.
+- Turn the first engine by hand with clay on the piston before any fuel.
+- Screws of the rod: take a real size with tested preload, never the bare minimum of the formula.
+- The spark must come later at low speed: an engine that does not knock at full speed can knock when it is pulled down.
+- Give every inner corner of a milled part a radius larger than the end mill (milled_part).
+
+Not computed: casting, heat treatment and grinding of the parts; deformation of head and cylinder when hot: finite elements and measurements; emissions and approval; first start: protected test bench, remote stop, extinguisher, nobody beside the engine.

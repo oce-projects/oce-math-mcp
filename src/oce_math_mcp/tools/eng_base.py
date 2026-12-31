@@ -50,7 +50,7 @@ _EXTRA: dict[str, dict[str, float]] = {
         "t/h": 1000 / 3600,
         "kg/min": 1 / 60,
     },
-    "flow_rate": {"L/h": 1e-3 / 3600, "mL/min": 1e-6 / 60},
+    "flow_rate": {"L/h": 1e-3 / 3600, "mL/min": 1e-6 / 60, "cm3/s": 1e-6, "mm3/s": 1e-9},
     "dynamic_viscosity": {"Pa*s": 1.0, "Pas": 1.0, "mPa*s": 1e-3, "cP": 1e-3, "P": 0.1},
     "kinematic_viscosity": {"m2/s": 1.0, "mm2/s": 1e-6, "cSt": 1e-6, "St": 1e-4},
     "diffusivity": {"m2/s": 1.0, "cm2/s": 1e-4, "mm2/s": 1e-6},  # D116, Fick's law

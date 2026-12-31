@@ -75,7 +75,22 @@
   ["shrinkage of ABS prints", "print_size"],
   ["do I need supports for this overhang", "print_overhang"],
   ["living hinge", "living_hinge"],
-  ["3D printed bolt", "print_thread"]
+  ["3D printed bolt", "print_thread"],
+  ["deflection of round guide shafts with linear bearings", "shaft_guide"],
+  ["quick change tool head mount", "kinematic_coupling"],
+  ["air speed of a part cooling duct", "fan_duct"],
+  ["power of a 3D printer hot end", "hotend_power"],
+  ["heating time of a heated bed", "heated_bed"],
+  ["laser engraver spot size", "laser_spot"],
+  ["clamping force of a robot gripper", "gripper_force"],
+  ["corner radius of a milled pocket", "milled_part"],
+  ["temperature of a stepper motor", "stepper_heat"],
+  ["heat transfer in a helical coil", "helical_coil"],
+  ["natural frequency of a machine frame", "frame_vibration"],
+  ["piston to valve clearance", "engine_layout"],
+  ["octane number needed to avoid knock", "knock_margin"],
+  ["torsional vibration of a crankshaft", "torsional_vibration"],
+  ["oil pump of an engine", "engine_oil"]
  ],
  "held_out": [
   ["how thick must the wall of a gas cylinder be", "pressure_vessel"],

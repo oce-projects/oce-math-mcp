@@ -1305,8 +1305,166 @@
   "subject": "eng_structures",
   "title": "mechanics: structures, stress, machine design, dynamics",
   "what": "frame with rigid joints, 2D or 3D: moments, forces, displacements, portal",
-  "about": "axial force, shear, bending moment and torsion of every member, nodal loads and uniform member loads), catenary cables (from span and length with level or unequal supports, from sag, from horizontal tension), Euler buckling, torsion of non-circular sections (circle, annulus, ellipse, equilateral triangle, rectangle, thin-walled open and closed sections by Bredt), thin and thick pressure vessels",
+  "about": "axial force, shear, moment and torsion of every member",
   "keys": "A, E, G, I, Iy, Iz, J, loads, member_loads, members, nodes, nu, orientation, supports"
+ },
+ "frame_vibration": {
+  "tool": "eng_calc",
+  "subject": "eng_structures",
+  "title": "mechanics: structures, stress, machine design, dynamics",
+  "what": "natural frequencies of a frame, machine or structure, modal analysis, resonance",
+  "about": "natural frequencies), catenary cables (from span, length, sag or tension), Euler buckling, torsion of non-circular sections, pressure vessels",
+  "keys": "A, E, G, I, Iy, Iz, J, divisions, excitation, masses, members, modes, nodes, nu, rho, supports",
+  "example": {
+   "nodes": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0.5,
+     0,
+     0
+    ],
+    [
+     0.5,
+     0.5,
+     0
+    ],
+    [
+     0,
+     0.5,
+     0
+    ],
+    [
+     0,
+     0,
+     0.6
+    ],
+    [
+     0.5,
+     0,
+     0.6
+    ],
+    [
+     0.5,
+     0.5,
+     0.6
+    ],
+    [
+     0,
+     0.5,
+     0.6
+    ]
+   ],
+   "members": [
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     3,
+     7
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     5,
+     6
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     7,
+     8
+    ],
+    [
+     8,
+     5
+    ]
+   ],
+   "supports": [
+    [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     2,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     3,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     4,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   ],
+   "masses": [
+    [
+     5,
+     1.0
+    ],
+    [
+     6,
+     1.0
+    ]
+   ],
+   "E": [
+    70,
+    "GPa"
+   ],
+   "nu": 0.33,
+   "A": [
+    640,
+    "mm2"
+   ],
+   "Iy": [
+    9,
+    "cm4"
+   ],
+   "Iz": [
+    9,
+    "cm4"
+   ],
+   "J": [
+    1.4,
+    "cm4"
+   ],
+   "rho": 2700,
+   "divisions": 3,
+   "excitation": 40
+  }
  },
  "cable_catenary": {
   "tool": "eng_calc",
@@ -1877,6 +2035,45 @@
    "right_temperature": 20,
    "right_h": 10,
    "time": 3600
+  }
+ },
+ "helical_coil": {
+  "tool": "eng_calc",
+  "subject": "eng_heat",
+  "title": "fluids and heat",
+  "what": "helical coil tube, spiral heat exchanger: heat transfer and pressure drop",
+  "about": "tube bent into a helix",
+  "keys": "D, T_in, T_out, T_wall, cp, d, flow, k, length, m_dot, mu, pitch, rho, turns, velocity",
+  "example": {
+   "d": [
+    4,
+    "mm"
+   ],
+   "D": [
+    60,
+    "mm"
+   ],
+   "pitch": [
+    8,
+    "mm"
+   ],
+   "turns": 6,
+   "rho": 992,
+   "mu": 0.000655,
+   "cp": 4180,
+   "k": 0.63,
+   "flow": [
+    0.5,
+    "L/min"
+   ],
+   "T_in": [
+    60,
+    "C"
+   ],
+   "T_wall": [
+    20,
+    "C"
+   ]
   }
  },
  "circuit_ac_dc": {
@@ -4772,7 +4969,7 @@
  "operating_point": {
   "tool": "eng_calc",
   "subject": "design_common",
-  "title": "shared by many projects: operating point, duty cycle, load combinations, heating, motor choice, costs",
+  "title": "shared by many projects: operating point, duty cycle, loads, heating, motor choice, costs; axes and heads of a machine",
   "what": "working point where two curves cross, pump and pipe, motor and load",
   "about": "where curve_1 and curve_2 meet (pump and pipes, motor and load): points [[x, y], ...] or coefficients [a0, a1, a2]; x_min, x_max",
   "keys": "curve_1, curve_2, x_max, x_min",
@@ -4805,7 +5002,7 @@
  "duty_cycle": {
   "tool": "eng_calc",
   "subject": "design_common",
-  "title": "shared by many projects: operating point, duty cycle, load combinations, heating, motor choice, costs",
+  "title": "shared by many projects: operating point, duty cycle, loads, heating, motor choice, costs; axes and heads of a machine",
   "what": "mean and rms value of a load that changes with time, average current",
   "about": "segments [[value, time], ...]: mean, rms, equivalent of order exponent (3), peak; capacity (Ah with currents in A) gives the hours, life_target the capacity needed",
   "keys": "capacity, exponent, life_target, segments, usable_fraction",
@@ -4828,7 +5025,7 @@
  "load_combinations": {
   "tool": "eng_calc",
   "subject": "design_common",
-  "title": "shared by many projects: operating point, duty cycle, load combinations, heating, motor choice, costs",
+  "title": "shared by many projects: operating point, duty cycle, loads, heating, motor choice, costs; axes and heads of a machine",
   "what": "combination of loads with safety factors, Eurocode",
   "about": "permanent and variable [{value, psi0, psi1, psi2}]: ultimate, characteristic, frequent, quasi-permanent; gamma_g 1.35, gamma_q 1.5",
   "keys": "accidental, gamma_g, gamma_g_favourable, gamma_q, permanent, variable",
@@ -4854,7 +5051,7 @@
  "part_cost": {
   "tool": "eng_calc",
   "subject": "design_common",
-  "title": "shared by many projects: operating point, duty cycle, load combinations, heating, motor choice, costs",
+  "title": "shared by many projects: operating point, duty cycle, loads, heating, motor choice, costs; axes and heads of a machine",
   "what": "cost of a machined or printed part, price",
   "about": "cost and price of a part: cycle_time, setup_time, lot, machine_rate and operator_rate per hour, material_mass, material_price, scrap_rate, margin",
   "keys": "cycle_time, extra_cost, lot, machine_rate, margin, material_mass, material_price, operator_rate, operator_share, scrap_rate, setup_time, tool_cost",
@@ -4880,7 +5077,7 @@
  "thermal_rise": {
   "tool": "eng_calc",
   "subject": "design_common",
-  "title": "shared by many projects: operating point, duty cycle, load combinations, heating, motor choice, costs",
+  "title": "shared by many projects: operating point, duty cycle, loads, heating, motor choice, costs; axes and heads of a machine",
   "what": "temperature rise of a machine with time, duty S1 S2 S3",
   "about": "heating of a motor or an oil bath: power lost, resistance (K/W), capacity (J/K), time, ambient (C), on_time and off_time, limit (C)",
   "keys": "ambient, capacity, limit, off_time, on_time, power, resistance, time",
@@ -4900,7 +5097,7 @@
  "stiffness_chain": {
   "tool": "eng_calc",
   "subject": "design_common",
-  "title": "shared by many projects: operating point, duty cycle, load combinations, heating, motor choice, costs",
+  "title": "shared by many projects: operating point, duty cycle, loads, heating, motor choice, costs; axes and heads of a machine",
   "what": "stiffness of parts in series, total deflection",
   "about": "stiffnesses {name: N/m} in series, springs_parallel; force, mass: which part gives way",
   "keys": "force, mass, springs_parallel, stiffnesses",
@@ -4930,7 +5127,7 @@
  "motor_selection": {
   "tool": "eng_calc",
   "subject": "design_common",
-  "title": "shared by many projects: operating point, duty cycle, load combinations, heating, motor choice, costs",
+  "title": "shared by many projects: operating point, duty cycle, loads, heating, motor choice, costs; axes and heads of a machine",
   "what": "choose an electric motor for a hoist, axis or cycle: rms torque, inertia, peak",
   "about": "segments [{time, speed_start, speed_end (rad/s), torque}] at the load, load_inertia, motor_inertia, ratio, efficiency; rated_torque, peak_torque, max_speed to check",
   "keys": "efficiency, load_inertia, max_speed, motor_inertia, peak_torque, rated_torque, ratio, segments",
@@ -4967,9 +5164,9 @@
  "cost_estimate": {
   "tool": "eng_calc",
   "subject": "design_common",
-  "title": "shared by many projects: operating point, duty cycle, load combinations, heating, motor choice, costs",
+  "title": "shared by many projects: operating point, duty cycle, loads, heating, motor choice, costs; axes and heads of a machine",
   "what": "estimate of a job: items, contingency, VAT",
-  "about": "items [[description, quantity, unit price], ...], contingency, overhead and vat as shares",
+  "about": "items [[description, quantity, unit price], ...], contingency, overhead and vat as shares. For machines with exchangeable heads (D180): shaft_guide: force, span, d, bushing_spacing, C, ends: bending, tilt and life of round shafts with ball bushings",
   "keys": "contingency, items, overhead, vat",
   "example": {
    "items": [
@@ -4987,6 +5184,91 @@
    "contingency": 0.1,
    "overhead": 0.05,
    "vat": 0.1
+  }
+ },
+ "shaft_guide": {
+  "tool": "eng_calc",
+  "subject": "design_common",
+  "title": "shared by many projects: operating point, duty cycle, loads, heating, motor choice, costs; axes and heads of a machine",
+  "what": "round shafts with linear ball bushings: deflection, misalignment, load and life of an axis",
+  "about": "force, span, d, bushing_spacing, C, ends: bending, tilt and life of round shafts with ball bushings",
+  "keys": "C, E, bushing_spacing, bushings_per_shaft, d, distance, ends (supported|clamped), force, limit, load_factor, offset, reference_km, rho, shaft_spacing, shafts, span, tilt_limit_deg",
+  "example": {
+   "force": 40,
+   "span": [
+    390,
+    "mm"
+   ],
+   "d": [
+    14,
+    "mm"
+   ],
+   "bushing_spacing": [
+    60,
+    "mm"
+   ],
+   "C": 780,
+   "limit": [
+    0.05,
+    "mm"
+   ]
+  }
+ },
+ "kinematic_coupling": {
+  "tool": "eng_calc",
+  "subject": "design_common",
+  "title": "shared by many projects: operating point, duty cycle, loads, heating, motor choice, costs; axes and heads of a machine",
+  "what": "exchangeable tool head, quick change plate: kinematic coupling with three balls, preload, contact pressure",
+  "about": "ball_d, radius, force, arm, pull, preload: head mounted on three balls and grooves",
+  "keys": "E, arm, ball_d, force, nu, preload, pull, radius, safety, torque, yield_stress",
+  "example": {
+   "ball_d": [
+    12,
+    "mm"
+   ],
+   "radius": [
+    35,
+    "mm"
+   ],
+   "force": 30,
+   "arm": [
+    60,
+    "mm"
+   ]
+  }
+ },
+ "gripper_force": {
+  "tool": "eng_calc",
+  "subject": "design_common",
+  "title": "shared by many projects: operating point, duty cycle, loads, heating, motor choice, costs; axes and heads of a machine",
+  "what": "gripper or suction cup of a robot: clamping force to hold a part",
+  "about": "mass, acceleration, friction, jaws, or kind vacuum with cups",
+  "keys": "acceleration, cups, friction, jaws, kind (friction|vacuum), mass, offset, pad_area, pad_length, safety, surface (horizontal|vertical), vacuum",
+  "example": {
+   "mass": 0.5,
+   "acceleration": 5,
+   "friction": 0.3,
+   "pad_area": [
+    200,
+    "mm2"
+   ]
+  }
+ },
+ "stepper_heat": {
+  "tool": "eng_calc",
+  "subject": "design_common",
+  "title": "shared by many projects: operating point, duty cycle, loads, heating, motor choice, costs; axes and heads of a machine",
+  "what": "temperature of a stepper motor, copper losses, largest current",
+  "about": "current (peak), resistance, size NEMA17 or NEMA23 with length, or R_th: temperature",
+  "keys": "R_th, T_limit, T_room, area, current, h, hold_share, length, phases, resistance, size (NEMA14|NEMA17|NEMA23|NEMA34)",
+  "example": {
+   "current": 2.8,
+   "resistance": 1.1,
+   "size": "NEMA23",
+   "length": [
+    76,
+    "mm"
+   ]
   }
  },
  "shaft_reactions": {
@@ -5953,6 +6235,346 @@
    "lambda": 1.1
   }
  },
+ "engine_layout": {
+  "tool": "eng_calc",
+  "subject": "piston_engines",
+  "title": "piston engines: power, pressure, balance, valves; two-stroke ports, piston, rod, crankshaft, head, cooling",
+  "what": "do the parts of an engine fit: deck height, squish, piston to valve and counterweight clearance, compression ratio",
+  "about": "rod, compression_height, deck_height, skirt_below_pin, counterweight_radius, chamber_volume, valve lifts and timing: do the parts fit",
+  "keys": "bore, chamber_volume, clearance_min, close_abdc, compression_height, counterweight_radius, deck_height, exhaust_close_atdc, exhaust_lift, exhaust_open_bbdc, gasket, gasket_bore, intake_lift, open_btdc, piston_volume, pocket, rod, skirt_below_pin, stroke, valve_angle_deg, valve_recess",
+  "example": {
+   "bore": 0.07,
+   "stroke": 0.055,
+   "rod": 0.095,
+   "compression_height": 0.03,
+   "deck_height": 0.1527,
+   "gasket": 0.001,
+   "skirt_below_pin": 0.02,
+   "counterweight_radius": 0.038,
+   "chamber_volume": [
+    22,
+    "cm3"
+   ],
+   "intake_lift": 0.007,
+   "open_btdc": 10,
+   "close_abdc": 40,
+   "exhaust_lift": 0.0065,
+   "exhaust_open_bbdc": 45,
+   "exhaust_close_atdc": 10,
+   "pocket": 0.0015
+  }
+ },
+ "knock_margin": {
+  "tool": "eng_calc",
+  "subject": "piston_engines",
+  "title": "piston engines: power, pressure, balance, valves; two-stroke ports, piston, rod, crankshaft, head, cooling",
+  "what": "engine knock, detonation, octane number needed",
+  "about": "curve, octane, n",
+  "keys": "T_intake, T_ref, curve, duration_deg, gamma, ignition_deg, n, octane",
+  "example": {
+   "curve": [
+    [
+     -180,
+     95000.0
+    ],
+    [
+     -174,
+     95000.0
+    ],
+    [
+     -168,
+     95000.0
+    ],
+    [
+     -162,
+     95000.0
+    ],
+    [
+     -156,
+     95000.0
+    ],
+    [
+     -150,
+     95000.0
+    ],
+    [
+     -144,
+     95000.0
+    ],
+    [
+     -138,
+     95000.0
+    ],
+    [
+     -132,
+     95000.0
+    ],
+    [
+     -126,
+     95000.0
+    ],
+    [
+     -120,
+     95000.0
+    ],
+    [
+     -114,
+     95010.0
+    ],
+    [
+     -108,
+     95030.0
+    ],
+    [
+     -102,
+     95080.0
+    ],
+    [
+     -96,
+     95200.0
+    ],
+    [
+     -90,
+     95450.0
+    ],
+    [
+     -84,
+     96000.0
+    ],
+    [
+     -78,
+     97110.0
+    ],
+    [
+     -72,
+     99250.0
+    ],
+    [
+     -66,
+     103200.0
+    ],
+    [
+     -60,
+     110400.0
+    ],
+    [
+     -54,
+     122900.0
+    ],
+    [
+     -48,
+     144600.0
+    ],
+    [
+     -42,
+     182400.0
+    ],
+    [
+     -36,
+     249100.0
+    ],
+    [
+     -30,
+     368400.0
+    ],
+    [
+     -24,
+     582100.0
+    ],
+    [
+     -18,
+     954100.0
+    ],
+    [
+     -12,
+     1551000.0
+    ],
+    [
+     -6,
+     2369000.0
+    ],
+    [
+     0,
+     3224000.0
+    ],
+    [
+     6,
+     3744000.0
+    ],
+    [
+     12,
+     3632000.0
+    ],
+    [
+     18,
+     2956000.0
+    ],
+    [
+     24,
+     2079000.0
+    ],
+    [
+     30,
+     1325000.0
+    ],
+    [
+     36,
+     808000.0
+    ],
+    [
+     42,
+     496900.0
+    ],
+    [
+     48,
+     320700.0
+    ],
+    [
+     54,
+     222500.0
+    ],
+    [
+     60,
+     167400.0
+    ],
+    [
+     66,
+     136000.0
+    ],
+    [
+     72,
+     117900.0
+    ],
+    [
+     78,
+     107500.0
+    ],
+    [
+     84,
+     101600.0
+    ],
+    [
+     90,
+     98380.0
+    ],
+    [
+     96,
+     96650.0
+    ],
+    [
+     102,
+     95770.0
+    ],
+    [
+     108,
+     95340.0
+    ],
+    [
+     114,
+     95150.0
+    ],
+    [
+     120,
+     95060.0
+    ],
+    [
+     126,
+     95020.0
+    ],
+    [
+     132,
+     95010.0
+    ],
+    [
+     138,
+     95000.0
+    ],
+    [
+     144,
+     95000.0
+    ],
+    [
+     150,
+     95000.0
+    ],
+    [
+     156,
+     95000.0
+    ],
+    [
+     162,
+     95000.0
+    ],
+    [
+     168,
+     95000.0
+    ],
+    [
+     174,
+     95000.0
+    ],
+    [
+     180,
+     95000.0
+    ]
+   ],
+   "octane": 95,
+   "n": [
+    3600,
+    "rpm"
+   ]
+  }
+ },
+ "torsional_vibration": {
+  "tool": "eng_calc",
+  "subject": "piston_engines",
+  "title": "piston engines: power, pressure, balance, valves; two-stroke ports, piston, rod, crankshaft, head, cooling",
+  "what": "torsional vibration of a crankshaft or shaft with discs, critical speeds",
+  "about": "inertias, stiffness or d and L, n_max: critical speeds",
+  "keys": "G, L, d, inertias, margin, n_max, n_min, orders, stiffness, strokes (4|2)",
+  "example": {
+   "inertias": [
+    0.09,
+    0.004,
+    0.002
+   ],
+   "d": [
+    0.0255,
+    0.0255
+   ],
+   "L": [
+    0.06,
+    0.12
+   ],
+   "n_max": [
+    4000,
+    "rpm"
+   ]
+  }
+ },
+ "engine_oil": {
+  "tool": "eng_calc",
+  "subject": "piston_engines",
+  "title": "piston engines: power, pressure, balance, valves; two-stroke ports, piston, rod, crankshaft, head, cooling",
+  "what": "oil pump and lubrication circuit of an engine: flow, displacement, heat",
+  "about": "power, n, bearings: oil pump",
+  "keys": "T_rise, bearings, clearance, cp, d, eccentricity, efficiency, land, margin, mu, n, oil_share, power, pressure, pump_efficiency, pump_ratio, rho",
+  "example": {
+   "power": 4760,
+   "n": [
+    3600,
+    "rpm"
+   ],
+   "bearings": 3,
+   "d": 0.0255,
+   "land": 0.009,
+   "clearance": [
+    0.03,
+    "mm"
+   ],
+   "mu": 0.01
+  }
+ },
  "hull_stability": {
   "tool": "eng_calc",
   "subject": "boats_aircraft",
@@ -6078,7 +6700,7 @@
  "sheet_bend": {
   "tool": "eng_calc",
   "subject": "forming_molding",
-  "title": "forming: sheet metal, deep drawing, injection moulding, casting, welding heat, hardness, tool deflection",
+  "title": "forming, moulding, casting, welding heat, hardness; milled parts, laser cutting, hot end and bed of a 3D printer",
   "what": "bending of sheet metal: bend allowance, flat length, press force",
   "about": "t, angle_deg (how much the sheet turns), r, K, flanges [outer lengths], Rm with length (force), Re (springback): flat length, force, overbend",
   "keys": "E, K, Re, Rm, angle_deg, die_width, flanges, legs_to (outer_corner|tangent), length, r, t",
@@ -6099,7 +6721,7 @@
  "sheet_blanking": {
   "tool": "eng_calc",
   "subject": "forming_molding",
-  "title": "forming: sheet metal, deep drawing, injection moulding, casting, welding heat, hardness, tool deflection",
+  "title": "forming, moulding, casting, welding heat, hardness; milled parts, laser cutting, hot end and bed of a 3D printer",
   "what": "punching and blanking force of sheet metal, clearance",
   "about": "perimeter or shapes [[perimeter, number], ...], t, Rm: force, clearance",
   "keys": "Rm, clearance_ratio, perimeter, shapes, shear_factor, strip_factor, t",
@@ -6121,7 +6743,7 @@
  "deep_drawing": {
   "tool": "eng_calc",
   "subject": "forming_molding",
-  "title": "forming: sheet metal, deep drawing, injection moulding, casting, welding heat, hardness, tool deflection",
+  "title": "forming, moulding, casting, welding heat, hardness; milled parts, laser cutting, hot end and bed of a 3D printer",
   "what": "deep drawing: blank diameter, force, number of draws",
   "about": "d, h, t, first_ratio, next_ratio, Rm: blank, number of draws, force",
   "keys": "D, Rm, d, first_ratio, flange_trim, h, next_ratio, t",
@@ -6135,7 +6757,7 @@
  "injection_molding": {
   "tool": "eng_calc",
   "subject": "forming_molding",
-  "title": "forming: sheet metal, deep drawing, injection moulding, casting, welding heat, hardness, tool deflection",
+  "title": "forming, moulding, casting, welding heat, hardness; milled parts, laser cutting, hot end and bed of a 3D printer",
   "what": "plastic injection molding: clamping force, cooling time, shrinkage",
   "about": "projected_area, cavities, cavity_pressure; wall, melt_temperature, mold_temperature, eject_temperature, diffusivity; shrinkage with part_size: clamp, cooling, cycle, cavity size",
   "keys": "cavities, cavity_pressure, coolant_cp, coolant_flow, cp, criterion (centre|mean), diffusivity, eject_temperature, melt_temperature, mold_temperature, other_time, part_mass, part_size, projected_area, runner_mass, safety, shrinkage, tolerance, wall",
@@ -6160,7 +6782,7 @@
  "casting": {
   "tool": "eng_calc",
   "subject": "forming_molding",
-  "title": "forming: sheet metal, deep drawing, injection moulding, casting, welding heat, hardness, tool deflection",
+  "title": "forming, moulding, casting, welding heat, hardness; milled parts, laser cutting, hot end and bed of a 3D printer",
   "what": "metal casting: riser, solidification time, shrinkage",
   "about": "volume, surface, chvorinov (s/m2), shrinkage, head and gate_time: modulus, riser, solidification, gates",
   "keys": "chvorinov, density, discharge, exponent, gate_time, head, riser_ratio, shrinkage, surface, volume",
@@ -6176,7 +6798,7 @@
  "welding_heat": {
   "tool": "eng_calc",
   "subject": "forming_molding",
-  "title": "forming: sheet metal, deep drawing, injection moulding, casting, welding heat, hardness, tool deflection",
+  "title": "forming, moulding, casting, welding heat, hardness; milled parts, laser cutting, hot end and bed of a 3D printer",
   "what": "welding heat input, preheat, carbon equivalent",
   "about": "U, I, speed, efficiency, composition {C, Mn, Cr, Mo, V, Ni, Cu} in %, thickness, preheat: heat input, carbon equivalent, t8/5, preheat needed",
   "keys": "I, U, composition, efficiency, joint_factor, max_hardness, preheat, speed, t85_target, thickness",
@@ -6196,7 +6818,7 @@
  "hardness_convert": {
   "tool": "eng_calc",
   "subject": "forming_molding",
-  "title": "forming: sheet metal, deep drawing, injection moulding, casting, welding heat, hardness, tool deflection",
+  "title": "forming, moulding, casting, welding heat, hardness; milled parts, laser cutting, hot end and bed of a 3D printer",
   "what": "hardness conversion HRC HB HV, tensile strength",
   "about": "one of HV, HB, HRC, Rm; or carbon (%): other scales, strength, hardness after quenching",
   "keys": "HB, HRC, HV, Rm, carbon, martensite",
@@ -6207,7 +6829,7 @@
  "tool_deflection": {
   "tool": "eng_calc",
   "subject": "forming_molding",
-  "title": "forming: sheet metal, deep drawing, injection moulding, casting, welding heat, hardness, tool deflection",
+  "title": "forming, moulding, casting, welding heat, hardness; milled parts, laser cutting, hot end and bed of a 3D printer",
   "what": "deflection of an end mill or boring bar, chatter",
   "about": "d, overhang, F or kc, ap, fz, holder_stiffness, tolerance: how much a cutter bends",
   "keys": "E, F, ap, core_ratio, d, fz, holder_stiffness, kc, overhang, teeth_engaged, tolerance",
@@ -6218,6 +6840,100 @@
    "ap": 0.002,
    "fz": 4e-05,
    "tolerance": 2e-05
+  }
+ },
+ "milled_part": {
+  "tool": "eng_calc",
+  "subject": "forming_molding",
+  "title": "forming, moulding, casting, welding heat, hardness; milled parts, laser cutting, hot end and bed of a 3D printer",
+  "what": "milled pocket and thin wall: corner radius, end mill bending, minimum wall",
+  "about": "tool_d or corner_radius, pocket_depth, force, wall_t, wall_h: corner radii, bending of end mill and wall",
+  "keys": "E_part, E_tool, corner_radius, force, limit, pocket_depth, tool_d, wall_h, wall_l, wall_t",
+  "example": {
+   "pocket_depth": [
+    20,
+    "mm"
+   ],
+   "corner_radius": [
+    4,
+    "mm"
+   ],
+   "force": 44,
+   "wall_t": [
+    3,
+    "mm"
+   ]
+  }
+ },
+ "laser_spot": {
+  "tool": "eng_calc",
+  "subject": "forming_molding",
+  "title": "forming, moulding, casting, welding heat, hardness; milled parts, laser cutting, hot end and bed of a 3D printer",
+  "what": "laser cutter or engraver: focus spot, power density, cutting depth, eye safety distance",
+  "about": "power, wavelength, beam_d with focal_length or spot_d, speed, absorption: spot, depth, danger to the eye. Heat of a 3D printer: hotend_power: material, flow or print_speed with line_width and layer_height, melt_length: heater and largest flow",
+  "keys": "M2, T_change, T_room, absorption, beam_d, cp, divergence_mrad, exposure_limit, focal_length, latent, power, rho, speed, spot_d, wavelength",
+  "example": {
+   "power": 10,
+   "wavelength": [
+    450,
+    "nm"
+   ],
+   "spot_d": [
+    0.1,
+    "mm"
+   ],
+   "speed": [
+    10,
+    "mm/s"
+   ],
+   "absorption": 0.8,
+   "rho": 600,
+   "cp": 2000,
+   "T_change": 300,
+   "latent": 2000000
+  }
+ },
+ "hotend_power": {
+  "tool": "eng_calc",
+  "subject": "forming_molding",
+  "title": "forming, moulding, casting, welding heat, hardness; milled parts, laser cutting, hot end and bed of a 3D printer",
+  "what": "3D printer hot end: heater power, melt zone, largest volumetric flow",
+  "about": "material, flow or print_speed with line_width and layer_height, melt_length: heater and largest flow",
+  "keys": "T_nozzle, T_room, core_share, cp, filament_d, flow, heater_power, k, layer_height, line_width, loss, material (PLA|PETG|ABS|ASA|PC|PA), melt_length, print_speed, rho",
+  "example": {
+   "material": "PLA",
+   "print_speed": [
+    60,
+    "mm/s"
+   ],
+   "line_width": [
+    0.45,
+    "mm"
+   ],
+   "layer_height": [
+    0.2,
+    "mm"
+   ],
+   "heater_power": 40
+  }
+ },
+ "heated_bed": {
+  "tool": "eng_calc",
+  "subject": "forming_molding",
+  "title": "forming, moulding, casting, welding heat, hardness; milled parts, laser cutting, hot end and bed of a 3D printer",
+  "what": "heated bed of a 3D printer: power, heating time, heat losses, current",
+  "about": "width, length, T_bed, mass, power or time, voltage",
+  "keys": "T_bed, T_room, cp, emissivity, insulation, insulation_k, length, mass, power, time, voltage, width",
+  "example": {
+   "width": 0.35,
+   "length": 0.35,
+   "T_bed": [
+    100,
+    "C"
+   ],
+   "mass": 1.6,
+   "power": 500,
+   "voltage": 230
   }
  },
  "component_reliability": {
@@ -8748,6 +9464,41 @@
     3.5,
     "bar"
    ]
+  }
+ },
+ "fan_duct": {
+  "tool": "eng_calc",
+  "subject": "shelter_water",
+  "title": "building services: heating, heat pumps, ducts, cooling, flues, water, sun, rain; shelter air, filters, disinfection",
+  "what": "fan with a duct or nozzle: working point, flow and air speed, part cooling",
+  "about": "curve [[m3/s, Pa], ...] or p_max and Q_max, fans, outlet_area, loss_coefficient, target_speed: working point of a fan with its duct, air speed",
+  "keys": "Q_max, arrangement (parallel|series), curve, fans, known_drop, known_flow, loss_coefficient, outlet_area, p_max, rho, target_speed",
+  "example": {
+   "curve": [
+    [
+     0,
+     55
+    ],
+    [
+     0.004,
+     38
+    ],
+    [
+     0.008,
+     24
+    ],
+    [
+     0.0118,
+     0
+    ]
+   ],
+   "fans": 2,
+   "outlet_area": [
+    300,
+    "mm2"
+   ],
+   "loss_coefficient": 0.5,
+   "target_speed": 10
   }
  }
 }
