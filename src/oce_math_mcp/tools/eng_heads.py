@@ -482,6 +482,11 @@ def _hotend(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         "insulation",
         "insulation_k",
         "voltage",
+        "thickness",
+        "E",
+        "expansion",
+        "supports_span",
+        "load",
     ),
 )
 def _bed(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
@@ -539,6 +544,16 @@ def _bed(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         if math.isinf(seconds)
         else f"it is hot in {fmt_sig(seconds / 60, 3)} min",
     ]
+    grow = number(p, "expansion", "thermal_expansion", 23e-6) * (hot - room) * max(w, le)
+    if p.get("thickness") is not None:
+        out["growth"] = grow
+        text.append(f"it grows by {fmt_sig(grow * 1e3, 3)} mm: slots or springs at the supports")
+        if p.get("supports_span") is not None:
+            t, far = need(p, "thickness", "length"), need(p, "supports_span", "length")
+            stiff = number(p, "E", "pressure", 70e9) * t**3 / (12 * (1 - 0.33**2))
+            weight = (need(p, "mass", "mass") * 9.80665 + _opt(p, "load", "force", 0.0)) / area
+            out["sag"] = 0.0256 * weight * far**4 / stiff
+            text.append(f"it sags by {fmt_sig(out['sag'] * 1e6, 3)} um between the supports")
     volts = qty(p, "voltage", "voltage", need=False)
     if volts is not None:
         out["current"] = power / volts
@@ -556,6 +571,7 @@ def _bed(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         s="heating_time",
         Wm2="power_density",
         A="current",
+        m="growth sag",
     )
     ctx.formula = (
         "m cp dT/dt = P - (h_above + h_below) A (T - T_room); h = 1.32 or 0.59 (dT / L)^0.25 + radiation, L = area / perimeter; "
@@ -589,6 +605,8 @@ def _bed(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         "latent",
         "exposure_limit",
         "divergence_mrad",
+        "thickness",
+        "contour",
     ),
 )
 def _laser(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
@@ -637,6 +655,20 @@ def _laser(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
                 "depth_max is an upper limit: all the absorbed heat stays in the cut. Metals conduct it away and thin "
                 "deep cuts close."
             )
+    if p.get("thickness") is not None:
+        thick = need(p, "thickness", "length")
+        volume = need(p, "rho", "density") * (
+            need(p, "cp", "specific_heat") * need(p, "T_change", None) + _opt(p, "latent", "specific_energy", 0.0)
+        )  # fmt: skip
+        out["speed_max"] = share(p, "absorption") * power / (thick * spot * volume)
+        text.append(f"through {_mm(thick)} at most {fmt_sig(out['speed_max'] * 60, 3)} m/min")
+        if p.get("contour") is not None:
+            out["cut_time"] = need(p, "contour", "length") / out["speed_max"]
+        if thick > out["focus_depth"]:
+            ctx.warn("Thicker than the depth of focus: the cut widens, a longer focal length.")
+        ctx.warn(
+            "speed_max is an upper limit: metals lead away half of the heat or more, so expect 30 to 60 % of it."
+        )
     safe = qty(p, "exposure_limit", "irradiance", need=False)
     if safe is None and 400e-9 <= lam <= 700e-9:
         safe = 25.4
@@ -647,7 +679,14 @@ def _laser(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         ctx.warn(
             "Invisible beam: the eye does not close. Give exposure_limit from IEC 60825-1 for the wavelength."
         )
-    _units(ctx, out, m="spot_d focus_depth depth_max eye_hazard_distance", Wm2="irradiance")
+    _units(
+        ctx,
+        out,
+        m="spot_d focus_depth depth_max eye_hazard_distance",
+        Wm2="irradiance",
+        ms="speed_max",
+        s="cut_time",
+    )
     if "energy_per_length" in out:
         ctx.units = {**(ctx.units or {}), "energy_per_length": "J/m", "fluence": "J/m2"}
     if "divergence_after_focus_mrad" in out:

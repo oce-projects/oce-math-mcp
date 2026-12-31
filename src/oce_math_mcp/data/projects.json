@@ -17278,5 +17278,2524 @@
    "stress at the joint of disc and rim",
    "critical speed of the shaft"
   ]
+ },
+ {
+  "id": "printer_300_cube",
+  "title": "CoreXY printer from its print volume",
+  "profession": "workshop",
+  "goal": "From a print volume to a whole CoreXY printer: is it feasible, how large, which motors, belts, bed, hot end, supply, and what does it cost?",
+  "inputs": [
+   {
+    "name": "x",
+    "ask": "print volume along x, m",
+    "example": 0.3
+   },
+   {
+    "name": "y",
+    "ask": "print volume along y, m",
+    "example": 0.3
+   },
+   {
+    "name": "z",
+    "ask": "print volume along z, m",
+    "example": 0.3
+   },
+   {
+    "name": "head_w",
+    "ask": "width of the print head, m",
+    "example": 0.07
+   },
+   {
+    "name": "head_h",
+    "ask": "height of the head with its beam above the nozzle, m",
+    "example": 0.09
+   },
+   {
+    "name": "profile",
+    "ask": "side of the aluminium profile, m",
+    "example": 0.02
+   },
+   {
+    "name": "area",
+    "ask": "area of the section of the profile, m2",
+    "example": 0.000161
+   },
+   {
+    "name": "inertia",
+    "ask": "second moment of area of the profile, m4",
+    "example": 7e-09
+   },
+   {
+    "name": "torsion",
+    "ask": "torsion constant of the profile, m4",
+    "example": 2e-09
+   },
+   {
+    "name": "head",
+    "ask": "moving mass of the head, kg",
+    "example": 0.45
+   },
+   {
+    "name": "beam",
+    "ask": "moving mass of the x beam with its carriages, kg",
+    "example": 0.55
+   },
+   {
+    "name": "speed",
+    "ask": "print speed, m/s",
+    "example": 0.15
+   },
+   {
+    "name": "fast",
+    "ask": "travel speed, m/s",
+    "example": 0.3
+   },
+   {
+    "name": "acc",
+    "ask": "acceleration, m/s2",
+    "example": 5
+   },
+   {
+    "name": "teeth",
+    "ask": "teeth of the motor pulleys",
+    "example": 20
+   },
+   {
+    "name": "belt_k",
+    "ask": "stiffness of the belt for a strain of 1, N",
+    "example": 12000
+   },
+   {
+    "name": "belt_m",
+    "ask": "mass of the belt, kg/m",
+    "example": 0.009
+   },
+   {
+    "name": "tension",
+    "ask": "pretension of the belt, N",
+    "example": 35
+   },
+   {
+    "name": "hold",
+    "ask": "holding torque of an XY motor, N m",
+    "example": 0.45
+   },
+   {
+    "name": "amps",
+    "ask": "peak current of a phase, A",
+    "example": 2.0
+   },
+   {
+    "name": "ohm",
+    "ask": "resistance of a phase, ohm",
+    "example": 1.4
+   },
+   {
+    "name": "henry",
+    "ask": "inductance of a phase, H",
+    "example": 0.003
+   },
+   {
+    "name": "volts",
+    "ask": "supply voltage, V",
+    "example": 24
+   },
+   {
+    "name": "rail_C",
+    "ask": "dynamic rating of a rail carriage, N",
+    "example": 1470
+   },
+   {
+    "name": "rail_C0",
+    "ask": "static rating of a rail carriage, N",
+    "example": 2210
+   },
+   {
+    "name": "plate",
+    "ask": "thickness of the aluminium bed, m",
+    "example": 0.005
+   },
+   {
+    "name": "T_bed",
+    "ask": "temperature of the bed, K or [value, \"C\"]",
+    "example": [
+     100,
+     "C"
+    ]
+   },
+   {
+    "name": "warm",
+    "ask": "heating time wanted for the bed, s",
+    "example": 480
+   },
+   {
+    "name": "z_lead",
+    "ask": "lead of the z screws, m",
+    "example": 0.004
+   },
+   {
+    "name": "z_screws",
+    "ask": "number of z screws",
+    "example": 3
+   },
+   {
+    "name": "z_root",
+    "ask": "root diameter of the z screws, m",
+    "example": 0.006
+   },
+   {
+    "name": "z_hold",
+    "ask": "holding torque of a z motor, N m",
+    "example": 0.4
+   },
+   {
+    "name": "nozzle",
+    "ask": "nozzle diameter, m",
+    "example": 0.0004
+   },
+   {
+    "name": "line",
+    "ask": "line width, m",
+    "example": 0.00045
+   },
+   {
+    "name": "layer",
+    "ask": "layer height, m",
+    "example": 0.0002
+   },
+   {
+    "name": "K",
+    "ask": "consistency of the melt, Pa s^n",
+    "example": 4000
+   },
+   {
+    "name": "n",
+    "ask": "exponent of the melt",
+    "example": 0.5
+   },
+   {
+    "name": "E_torque",
+    "ask": "torque of the extruder motor, N m",
+    "example": 0.09
+   },
+   {
+    "name": "E_ratio",
+    "ask": "ratio of the extruder",
+    "example": 3
+   },
+   {
+    "name": "E_gear",
+    "ask": "diameter of the drive gear, m",
+    "example": 0.011
+   },
+   {
+    "name": "price",
+    "ask": "cost of the parts besides profiles, bed and electronics, currency",
+    "example": 420
+   }
+  ],
+  "steps": [
+   {
+    "name": "travel",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "x+w",
+     "variables": {
+      "x": "$in.x",
+      "w": "$in.head_w"
+     },
+     "exact_mode": "float"
+    },
+    "why": "stroke of x with room to park the nozzle beside the bed: half a head on each side"
+   },
+   {
+    "name": "rail_x",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "t+0.06",
+     "variables": {
+      "t": "$travel.float"
+     },
+     "exact_mode": "float"
+    },
+    "why": "length of the x rail: stroke and carriage"
+   },
+   {
+    "name": "outer_x",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "r+4*p+0.04",
+     "variables": {
+      "r": "$rail_x.float",
+      "p": "$in.profile"
+     },
+     "exact_mode": "float"
+    },
+    "why": "outer width: rail, two profiles, belts and motors beside them"
+   },
+   {
+    "name": "rail_y",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "y+0.05+0.06",
+     "variables": {
+      "y": "$in.y"
+     },
+     "exact_mode": "float"
+    },
+    "why": "length of the y rails"
+   },
+   {
+    "name": "outer_y",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "r+4*p+0.03",
+     "variables": {
+      "r": "$rail_y.float",
+      "p": "$in.profile"
+     },
+     "exact_mode": "float"
+    },
+    "why": "outer depth: rail, profiles, motors at the back"
+   },
+   {
+    "name": "outer_z",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "z+h+0.16",
+     "variables": {
+      "z": "$in.z",
+      "h": "$in.head_h"
+     },
+     "exact_mode": "float"
+    },
+    "why": "outer height: stroke, head, bed with its frame, supply below"
+   },
+   {
+    "name": "cuts",
+    "tool": "eng_calc",
+    "operation": "cutting_stock",
+    "params": {
+     "pieces": [
+      [
+       "$outer_x.float",
+       5
+      ],
+      [
+       "$outer_y.float",
+       6
+      ],
+      [
+       "$outer_z.float",
+       4
+      ]
+     ],
+     "stock": 2.0,
+     "kerf": 0.003
+    },
+    "why": "profiles to cut from bars of 2 m"
+   },
+   {
+    "name": "frame",
+    "operation": "frame_vibration",
+    "params": {
+     "nodes": [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       "$outer_x.float",
+       0,
+       0
+      ],
+      [
+       "$outer_x.float",
+       "$outer_y.float",
+       0
+      ],
+      [
+       0,
+       "$outer_y.float",
+       0
+      ],
+      [
+       0,
+       0,
+       "$outer_z.float"
+      ],
+      [
+       "$outer_x.float",
+       0,
+       "$outer_z.float"
+      ],
+      [
+       "$outer_x.float",
+       "$outer_y.float",
+       "$outer_z.float"
+      ],
+      [
+       0,
+       "$outer_y.float",
+       "$outer_z.float"
+      ]
+     ],
+     "members": [
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       4
+      ],
+      [
+       4,
+       1
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       2,
+       6
+      ],
+      [
+       3,
+       7
+      ],
+      [
+       4,
+       8
+      ],
+      [
+       5,
+       6
+      ],
+      [
+       6,
+       7
+      ],
+      [
+       7,
+       8
+      ],
+      [
+       8,
+       5
+      ]
+     ],
+     "supports": [
+      [
+       1,
+       1,
+       1,
+       1,
+       0,
+       0,
+       0
+      ],
+      [
+       2,
+       1,
+       1,
+       1,
+       0,
+       0,
+       0
+      ],
+      [
+       3,
+       1,
+       1,
+       1,
+       0,
+       0,
+       0
+      ],
+      [
+       4,
+       1,
+       1,
+       1,
+       0,
+       0,
+       0
+      ]
+     ],
+     "masses": [
+      [
+       5,
+       "$in.head"
+      ],
+      [
+       6,
+       "$in.beam"
+      ]
+     ],
+     "E": 70000000000.0,
+     "nu": 0.33,
+     "A": "$in.area",
+     "Iy": "$in.inertia",
+     "Iz": "$in.inertia",
+     "J": "$in.torsion",
+     "rho": 2700,
+     "divisions": 2
+    },
+    "why": "lowest natural frequency of the bare frame: panels raise it a lot"
+   },
+   {
+    "name": "inertia",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "m*a",
+     "variables": {
+      "m": "$in.head",
+      "a": "$in.acc"
+     },
+     "exact_mode": "float"
+    },
+    "why": "force of the head when it accelerates"
+   },
+   {
+    "name": "weight",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "-9.80665*m",
+     "variables": {
+      "m": "$in.head"
+     },
+     "exact_mode": "float"
+    },
+    "why": "weight of the head"
+   },
+   {
+    "name": "beam",
+    "operation": "gantry_stiffness",
+    "params": {
+     "force": "$inertia.float",
+     "span": "$rail_x.float",
+     "E": 70000000000.0,
+     "I": "$in.inertia",
+     "J": "$in.torsion",
+     "offset": 0.03
+    },
+    "why": "bending of the x beam when the head accelerates"
+   },
+   {
+    "name": "rail",
+    "operation": "rail_load",
+    "params": {
+     "force_x": 0,
+     "force_y": "$inertia.float",
+     "force_z": "$weight.float",
+     "point": [
+      0,
+      0.03,
+      -0.04
+     ],
+     "rail_spacing": 0.02,
+     "carriage_spacing": 0.03,
+     "C": "$in.rail_C",
+     "C0": "$in.rail_C0"
+    },
+    "why": "load of the carriage of x"
+   },
+   {
+    "name": "moving",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "a+b",
+     "variables": {
+      "a": "$in.head",
+      "b": "$in.beam"
+     },
+     "exact_mode": "float"
+    },
+    "why": "mass that y moves"
+   },
+   {
+    "name": "pull",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "m*a",
+     "variables": {
+      "m": "$moving.float",
+      "a": "$in.acc"
+     },
+     "exact_mode": "float"
+    },
+    "why": "pull of the belts"
+   },
+   {
+    "name": "belt_c",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "x+y",
+     "variables": {
+      "x": "$outer_x.float",
+      "y": "$outer_y.float"
+     },
+     "exact_mode": "float"
+    },
+    "why": "half of the closed path of one belt"
+   },
+   {
+    "name": "belt",
+    "operation": "timing_belt",
+    "params": {
+     "pitch": 0.002,
+     "z1": "$in.teeth",
+     "center": "$belt_c.float",
+     "force": "$pull.float",
+     "strand_stiffness": "$in.belt_k",
+     "mass_per_length": "$in.belt_m",
+     "pretension": "$in.tension"
+    },
+    "why": "closed length, stretch and the note to tune each belt"
+   },
+   {
+    "name": "steps",
+    "operation": "steps_per_mm",
+    "params": {
+     "drive": "belt",
+     "belt_pitch": 2,
+     "pulley_teeth": "$in.teeth",
+     "microsteps": 16
+    },
+    "why": "firmware setting of x and y"
+   },
+   {
+    "name": "motor",
+    "operation": "axis_drive",
+    "params": {
+     "type": "belt",
+     "mass": "$moving.float",
+     "speed": "$in.fast",
+     "acceleration": "$in.acc",
+     "pulley_d": "$belt.pitch_d1",
+     "holding_torque": "$in.hold",
+     "motor_current": "$in.amps",
+     "inductance": "$in.henry",
+     "resistance": "$in.ohm",
+     "supply_voltage": "$in.volts",
+     "motor_inertia": 5.4e-06
+    },
+    "why": "one motor moves everything on a diagonal: the worst case of CoreXY"
+   },
+   {
+    "name": "heat",
+    "operation": "stepper_heat",
+    "params": {
+     "current": "$in.amps",
+     "resistance": "$in.ohm",
+     "size": "NEMA17",
+     "length": 0.048
+    },
+    "why": "temperature of the motors"
+   },
+   {
+    "name": "swing",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "sqrt(k/m)/(2*pi)",
+     "variables": {
+      "k": "$belt.stiffness",
+      "m": "$moving.float"
+     },
+     "exact_mode": "float"
+    },
+    "why": "frequency of the moving mass on its belts"
+   },
+   {
+    "name": "shaker",
+    "operation": "input_shaper",
+    "params": {
+     "shaper": "mzv",
+     "frequency": "$swing.float"
+    },
+    "why": "shaper for the ringing of head on belt"
+   },
+   {
+    "name": "sheet",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "(x+0.02)*(y+0.02)*t*2700+0.5",
+     "variables": {
+      "x": "$in.x",
+      "y": "$in.y",
+      "t": "$in.plate"
+     },
+     "exact_mode": "float"
+    },
+    "why": "mass of the bed: plate 10 mm wider on each side, magnet and sheet"
+   },
+   {
+    "name": "bed_x",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "x+0.02",
+     "variables": {
+      "x": "$in.x"
+     },
+     "exact_mode": "float"
+    },
+    "why": "width of the plate"
+   },
+   {
+    "name": "bed_y",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "y+0.02",
+     "variables": {
+      "y": "$in.y"
+     },
+     "exact_mode": "float"
+    },
+    "why": "depth of the plate"
+   },
+   {
+    "name": "span",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "0.8*x",
+     "variables": {
+      "x": "$in.x"
+     },
+     "exact_mode": "float"
+    },
+    "why": "distance between the supports"
+   },
+   {
+    "name": "bed",
+    "operation": "heated_bed",
+    "params": {
+     "width": "$bed_x.float",
+     "length": "$bed_y.float",
+     "T_bed": "$in.T_bed",
+     "mass": "$sheet.float",
+     "time": "$in.warm",
+     "insulation": 0.005,
+     "thickness": "$in.plate",
+     "supports_span": "$span.float"
+    },
+    "why": "power, growth and sag of the bed"
+   },
+   {
+    "name": "lift",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "(m+1.0+2.0)*9.80665/n",
+     "variables": {
+      "m": "$sheet.float",
+      "n": "$in.z_screws"
+     },
+     "exact_mode": "float"
+    },
+    "why": "load of a z screw: bed, its frame 1 kg, a print of 2 kg"
+   },
+   {
+    "name": "z_len",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "z+0.05",
+     "variables": {
+      "z": "$in.z"
+     },
+     "exact_mode": "float"
+    },
+    "why": "free length of the screws"
+   },
+   {
+    "name": "screw",
+    "operation": "linear_motion",
+    "params": {
+     "kind": "screw",
+     "F": "$lift.float",
+     "lead": "$in.z_lead",
+     "efficiency": 0.4,
+     "root_diameter": "$in.z_root",
+     "free_length": "$z_len.float",
+     "support": "fixed_free"
+    },
+    "why": "each z screw: buckling and torque"
+   },
+   {
+    "name": "z_margin",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "0.7*h/t",
+     "variables": {
+      "h": "$in.z_hold",
+      "t": "$screw.torque"
+     },
+     "exact_mode": "float"
+    },
+    "why": "usable torque of a z motor over the torque needed: more than 2"
+   },
+   {
+    "name": "flow",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "v*w*h",
+     "variables": {
+      "v": "$in.speed",
+      "w": "$in.line",
+      "h": "$in.layer"
+     },
+     "exact_mode": "float"
+    },
+    "why": "melt needed at the print speed, m3/s"
+   },
+   {
+    "name": "hot",
+    "operation": "hotend_power",
+    "params": {
+     "material": "PLA",
+     "flow": "$flow.float",
+     "melt_length": 0.02,
+     "heater_power": 50
+    },
+    "why": "heater and largest flow of the hot end"
+   },
+   {
+    "name": "push",
+    "operation": "extruder_push",
+    "params": {
+     "flow": "$flow.float",
+     "nozzle_d": "$in.nozzle",
+     "K": "$in.K",
+     "n": "$in.n",
+     "melt_length": 0.02,
+     "motor_torque": "$in.E_torque",
+     "ratio": "$in.E_ratio",
+     "gear_d": "$in.E_gear"
+    },
+    "why": "push of the extruder against the nozzle"
+   },
+   {
+    "name": "supply",
+    "operation": "power_budget",
+    "params": {
+     "voltage": "$in.volts",
+     "length": 0.8,
+     "loads": [
+      {
+       "name": "hot end",
+       "power": 50
+      },
+      {
+       "name": "motors",
+       "power": 50
+      },
+      {
+       "name": "fans and board",
+       "power": 25
+      }
+     ]
+    },
+    "why": "low-voltage supply, fuses and wires; the bed has its own circuit"
+   },
+   {
+    "name": "job",
+    "operation": "print_job",
+    "params": {
+     "volume": 0.00015,
+     "area": 0.045,
+     "height": 0.1,
+     "speed": "$in.speed",
+     "acceleration": "$in.acc",
+     "line_width": "$in.line",
+     "layer_height": "$in.layer",
+     "max_flow": "$hot.flow_max",
+     "price": 22
+    },
+    "why": "a usual part of 150 cm3: time and mass"
+   },
+   {
+    "name": "cost",
+    "operation": "cost_estimate",
+    "params": {
+     "items": [
+      [
+       "profiles, bars of 2 m",
+       "$cuts.stock_needed",
+       14
+      ],
+      [
+       "bed plate and heater, kg",
+       "$sheet.float",
+       30
+      ],
+      [
+       "electronics and supply",
+       1,
+       150
+      ],
+      [
+       "rails, belts, screws, head, printed parts",
+       1,
+       "$in.price"
+      ]
+     ],
+     "contingency": 0.15
+    },
+    "why": "budget"
+   }
+  ],
+  "design_rules": [
+   "Put the motors and the supply outside a closed chamber: they do not like 50 C.",
+   "Fix the bed on three points: three screws can level it alone.",
+   "The two belts of a CoreXY must have the same length and the same note.",
+   "Close the back and the sides with panels screwed on every side: the frame becomes several times stiffer.",
+   "Square the frame before the belts: measure the diagonals."
+  ],
+  "not_covered": [
+   "shape of the head, ducts and cable chains",
+   "firmware and its thermal protections",
+   "mains wiring of a bed at 230 V: a qualified electrician",
+   "noise and fumes"
+  ]
+ },
+ {
+  "id": "chatter_free_milling",
+  "title": "Milling without chatter",
+  "profession": "workshop",
+  "goal": "At which speed and depth does this end mill cut without vibrating?",
+  "inputs": [
+   {
+    "name": "d",
+    "ask": "diameter of the end mill, m",
+    "example": 0.01
+   },
+   {
+    "name": "teeth",
+    "ask": "teeth",
+    "example": 3
+   },
+   {
+    "name": "overhang",
+    "ask": "length out of the holder, m",
+    "example": 0.035
+   },
+   {
+    "name": "E",
+    "ask": "modulus of the tool, Pa",
+    "example": 600000000000.0
+   },
+   {
+    "name": "mass",
+    "ask": "moving mass at the tip, kg",
+    "example": 0.035
+   },
+   {
+    "name": "damping",
+    "ask": "damping ratio measured with a hammer",
+    "example": 0.03
+   },
+   {
+    "name": "kt",
+    "ask": "cutting force of the material, Pa",
+    "example": 800000000.0
+   },
+   {
+    "name": "ae",
+    "ask": "width of cut, m",
+    "example": 0.004
+   },
+   {
+    "name": "fz",
+    "ask": "feed per tooth, m",
+    "example": 4e-05
+   },
+   {
+    "name": "rpm",
+    "ask": "speed you would like, rpm",
+    "example": 14000
+   },
+   {
+    "name": "top",
+    "ask": "highest speed of the spindle, rpm",
+    "example": 24000
+   },
+   {
+    "name": "ap",
+    "ask": "depth you would like, m",
+    "example": 0.0015
+   }
+  ],
+  "steps": [
+   {
+    "name": "bend",
+    "operation": "tool_deflection",
+    "params": {
+     "d": "$in.d",
+     "overhang": "$in.overhang",
+     "E": "$in.E",
+     "kc": "$in.kt",
+     "mc": 0.25,
+     "ap": "$in.ap",
+     "fz": "$in.fz",
+     "width": "$in.ae"
+    },
+    "why": "stiffness and bending of the tool"
+   },
+   {
+    "name": "own",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "sqrt(k/m)/(2*pi)",
+     "variables": {
+      "k": "$bend.stiffness",
+      "m": "$in.mass"
+     },
+     "exact_mode": "float"
+    },
+    "why": "natural frequency of tool and holder; a measured one is better"
+   },
+   {
+    "name": "lobes",
+    "operation": "chatter_lobes",
+    "params": {
+     "frequency": "$own.float",
+     "stiffness": "$bend.stiffness",
+     "damping": "$in.damping",
+     "kt": "$in.kt",
+     "teeth": "$in.teeth",
+     "d": "$in.d",
+     "width": "$in.ae",
+     "n": [
+      "$in.rpm",
+      "rpm"
+     ],
+     "n_max": [
+      "$in.top",
+      "rpm"
+     ],
+     "depth": "$in.ap"
+    },
+    "why": "stable depth at this speed and the best speed near it"
+   },
+   {
+    "name": "safe",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "0.7*a",
+     "variables": {
+      "a": "$lobes.depth_at_best"
+     },
+     "exact_mode": "float"
+    },
+    "why": "depth to use at the best speed, with 30 % of margin"
+   },
+   {
+    "name": "power",
+    "operation": "milling_force",
+    "params": {
+     "material": "aluminium",
+     "tool_d": "$in.d",
+     "teeth": "$in.teeth",
+     "n": [
+      "$lobes.best_rpm",
+      "rpm"
+     ],
+     "feed_per_tooth": "$in.fz",
+     "depth": "$safe.float",
+     "width": "$in.ae"
+    },
+    "why": "force and power at the best speed"
+   }
+  ],
+  "design_rules": [
+   "Shorten the tool first: its stiffness grows with the cube.",
+   "If it screams, change the speed by 10 %, not only the feed.",
+   "Tools with uneven teeth break the rhythm."
+  ],
+  "not_covered": [
+   "modes of the part and of the machine",
+   "process damping at low speed: real cuts there bear more"
+  ]
+ },
+ {
+  "id": "vise_fixturing",
+  "title": "Holding a part in a vise",
+  "profession": "workshop",
+  "goal": "Does the vise hold the part while it is milled and drilled, without crushing it?",
+  "inputs": [
+   {
+    "name": "tool",
+    "ask": "end mill, m",
+    "example": 0.016
+   },
+   {
+    "name": "teeth",
+    "ask": "teeth",
+    "example": 4
+   },
+   {
+    "name": "rpm",
+    "ask": "speed, rpm",
+    "example": 3000
+   },
+   {
+    "name": "fz",
+    "ask": "feed per tooth, m",
+    "example": 8e-05
+   },
+   {
+    "name": "ap",
+    "ask": "depth of cut, m",
+    "example": 0.004
+   },
+   {
+    "name": "ae",
+    "ask": "width of cut, m",
+    "example": 0.008
+   },
+   {
+    "name": "drill",
+    "ask": "drill, m",
+    "example": 0.012
+   },
+   {
+    "name": "f",
+    "ask": "feed of the drill a turn, m",
+    "example": 0.0002
+   },
+   {
+    "name": "kc",
+    "ask": "cutting force kc1.1 of the material, Pa",
+    "example": 1700000000.0
+   },
+   {
+    "name": "mu",
+    "ask": "friction between jaws and part",
+    "example": 0.15
+   },
+   {
+    "name": "safety",
+    "ask": "safety factor",
+    "example": 2.5
+   },
+   {
+    "name": "wide",
+    "ask": "width of the part in the jaws, m",
+    "example": 0.08
+   },
+   {
+    "name": "high",
+    "ask": "height of the part in the jaws, m",
+    "example": 0.015
+   },
+   {
+    "name": "limit",
+    "ask": "pressure that marks the part, Pa",
+    "example": 120000000.0
+   },
+   {
+    "name": "screw",
+    "ask": "screw of the vise, m",
+    "example": 0.02
+   },
+   {
+    "name": "pitch",
+    "ask": "pitch of the screw, m",
+    "example": 0.005
+   }
+  ],
+  "steps": [
+   {
+    "name": "cut",
+    "operation": "milling_force",
+    "params": {
+     "material": "steel",
+     "tool_d": "$in.tool",
+     "teeth": "$in.teeth",
+     "n": [
+      "$in.rpm",
+      "rpm"
+     ],
+     "feed_per_tooth": "$in.fz",
+     "depth": "$in.ap",
+     "width": "$in.ae"
+    },
+    "why": "largest side force"
+   },
+   {
+    "name": "lift",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "0.4*f",
+     "variables": {
+      "f": "$cut.force_peak"
+     },
+     "exact_mode": "float"
+    },
+    "why": "pull upwards of a helical end mill, about 0.4 of the side force"
+   },
+   {
+    "name": "hole",
+    "operation": "drilling_tapping",
+    "params": {
+     "d": "$in.drill",
+     "f": "$in.f",
+     "kc11": "$in.kc"
+    },
+    "why": "thrust and torque of the drill"
+   },
+   {
+    "name": "spin",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "t/(w/4)",
+     "variables": {
+      "t": "$hole.torque",
+      "w": "$in.wide"
+     },
+     "exact_mode": "float"
+    },
+    "why": "force on the jaws when the drill grabs"
+   },
+   {
+    "name": "worst",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "max(a,b)",
+     "variables": {
+      "a": "$cut.force_peak",
+      "b": "$spin.float"
+     },
+     "exact_mode": "float"
+    },
+    "why": "worse of the two"
+   },
+   {
+    "name": "face",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "w*h",
+     "variables": {
+      "w": "$in.wide",
+      "h": "$in.high"
+     },
+     "exact_mode": "float"
+    },
+    "why": "area in the jaws"
+   },
+   {
+    "name": "grip",
+    "operation": "workholding_force",
+    "params": {
+     "kind": "vise",
+     "force": "$worst.float",
+     "lift": "$lift.float",
+     "mu": "$in.mu",
+     "safety": "$in.safety",
+     "screw_d": "$in.screw",
+     "pitch": "$in.pitch",
+     "contact_area": "$face.float",
+     "pressure_limit": "$in.limit"
+    },
+    "why": "clamping force, torque on the handle, pressure on the part"
+   }
+  ],
+  "design_rules": [
+   "Push the cut towards the fixed jaw.",
+   "Put a stop at the end of the part: friction then only helps.",
+   "Deburr the faces: a chip under the part takes away the grip."
+  ],
+  "not_covered": [
+   "bending of thin parts",
+   "vibration of parts that stick out of the jaws"
+  ]
+ },
+ {
+  "id": "cut_list_job",
+  "title": "Cut list for a frame",
+  "profession": "construction",
+  "goal": "How many bars and boards to buy, how to cut them, and what it costs.",
+  "inputs": [
+   {
+    "name": "bar",
+    "ask": "length of the bars, m",
+    "example": 4.0
+   },
+   {
+    "name": "price",
+    "ask": "price of a bar",
+    "example": 18.0
+   },
+   {
+    "name": "a",
+    "ask": "first length, m",
+    "example": 2.4
+   },
+   {
+    "name": "na",
+    "ask": "number of first length",
+    "example": 6
+   },
+   {
+    "name": "b",
+    "ask": "second length, m",
+    "example": 1.15
+   },
+   {
+    "name": "nb",
+    "ask": "number of second length",
+    "example": 10
+   },
+   {
+    "name": "c",
+    "ask": "third length, m",
+    "example": 0.6
+   },
+   {
+    "name": "nc",
+    "ask": "number of third length",
+    "example": 12
+   },
+   {
+    "name": "sheet_w",
+    "ask": "width of a board, m",
+    "example": 2.5
+   },
+   {
+    "name": "sheet_h",
+    "ask": "height of a board, m",
+    "example": 1.25
+   },
+   {
+    "name": "sheet_price",
+    "ask": "price of a board",
+    "example": 42.0
+   },
+   {
+    "name": "w",
+    "ask": "width of the panels, m",
+    "example": 1.15
+   },
+   {
+    "name": "h",
+    "ask": "height of the panels, m",
+    "example": 0.6
+   },
+   {
+    "name": "n",
+    "ask": "number of panels",
+    "example": 8
+   },
+   {
+    "name": "kerf",
+    "ask": "width of the saw cut, m",
+    "example": 0.003
+   }
+  ],
+  "steps": [
+   {
+    "name": "bars",
+    "operation": "cutting_stock",
+    "params": {
+     "pieces": [
+      [
+       "$in.a",
+       "$in.na"
+      ],
+      [
+       "$in.b",
+       "$in.nb"
+      ],
+      [
+       "$in.c",
+       "$in.nc"
+      ]
+     ],
+     "stock": "$in.bar",
+     "kerf": "$in.kerf",
+     "price": "$in.price"
+    },
+    "why": "bars and how to cut each"
+   },
+   {
+    "name": "boards",
+    "operation": "cutting_stock",
+    "params": {
+     "pieces": [
+      [
+       "$in.w",
+       "$in.h",
+       "$in.n"
+      ]
+     ],
+     "stock": [
+      "$in.sheet_w",
+      "$in.sheet_h"
+     ],
+     "kerf": "$in.kerf",
+     "price": "$in.sheet_price"
+    },
+    "why": "boards and where each panel goes"
+   },
+   {
+    "name": "total",
+    "operation": "cost_estimate",
+    "params": {
+     "items": [
+      [
+       "bars",
+       "$bars.stock_needed",
+       "$in.price"
+      ],
+      [
+       "boards",
+       "$boards.stock_needed",
+       "$in.sheet_price"
+      ]
+     ],
+     "contingency": 0.05
+    },
+    "why": "cost with a reserve"
+   }
+  ],
+  "design_rules": [
+   "Cut the longest pieces first.",
+   "Look at the grain: for visible panels set the rotation off."
+  ],
+  "not_covered": [
+   "defects of the wood: choose the bars in the shop",
+   "screws and glue"
+  ]
+ },
+ {
+  "id": "machined_batch_cost",
+  "title": "Cost of a batch of machined parts",
+  "profession": "workshop",
+  "goal": "How long and how much for a batch of turned parts, tools and set-up included?",
+  "inputs": [
+   {
+    "name": "L",
+    "ask": "length of the part, m",
+    "example": 0.08
+   },
+   {
+    "name": "D",
+    "ask": "diameter of the bar, m",
+    "example": 0.04
+   },
+   {
+    "name": "finish",
+    "ask": "finished diameter, m",
+    "example": 0.032
+   },
+   {
+    "name": "speed",
+    "ask": "cutting speed, m/min",
+    "example": 180
+   },
+   {
+    "name": "f",
+    "ask": "feed a turn, m",
+    "example": 0.0002
+   },
+   {
+    "name": "ap",
+    "ask": "depth of a pass, m",
+    "example": 0.002
+   },
+   {
+    "name": "holes",
+    "ask": "number of holes",
+    "example": 4
+   },
+   {
+    "name": "hd",
+    "ask": "diameter of the holes, m",
+    "example": 0.0068
+   },
+   {
+    "name": "hl",
+    "ask": "depth of the holes, m",
+    "example": 0.02
+   },
+   {
+    "name": "lot",
+    "ask": "parts",
+    "example": 50
+   },
+   {
+    "name": "setup",
+    "ask": "set-up time, s",
+    "example": 2700
+   },
+   {
+    "name": "load",
+    "ask": "loading time of a part, s",
+    "example": 45
+   },
+   {
+    "name": "rate",
+    "ask": "machine rate, currency an hour",
+    "example": 45
+   },
+   {
+    "name": "labour",
+    "ask": "operator rate, currency an hour",
+    "example": 28
+   },
+   {
+    "name": "mat",
+    "ask": "price of the material, currency a kg",
+    "example": 2.8
+   },
+   {
+    "name": "rho",
+    "ask": "density, kg/m3",
+    "example": 7850
+   },
+   {
+    "name": "tools",
+    "ask": "tools for the batch, currency",
+    "example": 60
+   }
+  ],
+  "steps": [
+   {
+    "name": "stock",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "(a-b)/2",
+     "variables": {
+      "a": "$in.D",
+      "b": "$in.finish"
+     },
+     "exact_mode": "float"
+    },
+    "why": "material to take off on the radius"
+   },
+   {
+    "name": "time",
+    "operation": "machining_time",
+    "params": {
+     "cuts": [
+      {
+       "kind": "face",
+       "D": "$in.D",
+       "speed": "$in.speed",
+       "f": "$in.f"
+      },
+      {
+       "kind": "turn",
+       "length": "$in.L",
+       "D": "$in.D",
+       "speed": "$in.speed",
+       "f": "$in.f",
+       "stock": "$stock.float",
+       "depth": "$in.ap"
+      },
+      {
+       "kind": "drill",
+       "length": "$in.hl",
+       "D": "$in.hd",
+       "speed": 25,
+       "f": 0.00012,
+       "holes": "$in.holes",
+       "tool": "drill"
+      }
+     ],
+     "load_time": "$in.load",
+     "setup": "$in.setup",
+     "batch": "$in.lot"
+    },
+    "why": "time of a part and of the batch"
+   },
+   {
+    "name": "mass",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "pi/4*d^2*(l+0.005)*r",
+     "variables": {
+      "d": "$in.D",
+      "l": "$in.L",
+      "r": "$in.rho"
+     },
+     "exact_mode": "float"
+    },
+    "why": "mass of the bar for a part, with 5 mm to cut it off"
+   },
+   {
+    "name": "tool_each",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "t/n",
+     "variables": {
+      "t": "$in.tools",
+      "n": "$in.lot"
+     },
+     "exact_mode": "float"
+    },
+    "why": "tools for a part"
+   },
+   {
+    "name": "cost",
+    "operation": "part_cost",
+    "params": {
+     "cycle_time": "$time.time_each",
+     "setup_time": "$in.setup",
+     "lot": "$in.lot",
+     "machine_rate": "$in.rate",
+     "operator_rate": "$in.labour",
+     "operator_share": 0.5,
+     "material_mass": "$mass.float",
+     "material_price": "$in.mat",
+     "extra_cost": "$tool_each.float",
+     "scrap_rate": 0.03,
+     "margin": 0.2
+    },
+    "why": "cost and price of a part"
+   }
+  ],
+  "design_rules": [
+   "Large batches pay the set-up; many small ones do not."
+  ],
+  "not_covered": [
+   "inspection and packaging",
+   "heat treatment"
+  ]
+ },
+ {
+  "id": "injection_mold_full",
+  "title": "Injection mould: pressure, clamping, cooling, ejection",
+  "profession": "workshop",
+  "goal": "Will the part fill, with which press, how long is the cycle, and does it come off the core?",
+  "inputs": [
+   {
+    "name": "volume",
+    "ask": "volume of the part, m3",
+    "example": 2.4e-05
+   },
+   {
+    "name": "area",
+    "ask": "projected area, m2",
+    "example": 0.0064
+   },
+   {
+    "name": "wall",
+    "ask": "wall, m",
+    "example": 0.002
+   },
+   {
+    "name": "path",
+    "ask": "longest flow from the gate, m",
+    "example": 0.11
+   },
+   {
+    "name": "wide",
+    "ask": "width of the flow, m",
+    "example": 0.08
+   },
+   {
+    "name": "fill",
+    "ask": "filling time, s",
+    "example": 1.0
+   },
+   {
+    "name": "K",
+    "ask": "consistency of the melt, Pa s^n",
+    "example": 9000
+   },
+   {
+    "name": "n",
+    "ask": "exponent of the melt",
+    "example": 0.35
+   },
+   {
+    "name": "runner",
+    "ask": "diameter of the runner, m",
+    "example": 0.006
+   },
+   {
+    "name": "runner_l",
+    "ask": "length of the runner, m",
+    "example": 0.09
+   },
+   {
+    "name": "melt",
+    "ask": "melt temperature, C",
+    "example": 230
+   },
+   {
+    "name": "mold",
+    "ask": "mould temperature, C",
+    "example": 40
+   },
+   {
+    "name": "eject",
+    "ask": "ejection temperature, C",
+    "example": 85
+   },
+   {
+    "name": "core",
+    "ask": "diameter of the core, m",
+    "example": 0.05
+   },
+   {
+    "name": "deep",
+    "ask": "depth of the core, m",
+    "example": 0.04
+   },
+   {
+    "name": "E",
+    "ask": "modulus at ejection, Pa",
+    "example": 1000000000.0
+   },
+   {
+    "name": "shrink",
+    "ask": "shrinkage, share",
+    "example": 0.006
+   },
+   {
+    "name": "draft",
+    "ask": "draft, degrees",
+    "example": 1.0
+   },
+   {
+    "name": "size",
+    "ask": "size to hold, m",
+    "example": 0.08
+   }
+  ],
+  "steps": [
+   {
+    "name": "fill",
+    "operation": "mold_filling",
+    "params": {
+     "volume": "$in.volume",
+     "time": "$in.fill",
+     "wall": "$in.wall",
+     "flow_length": "$in.path",
+     "flow_width": "$in.wide",
+     "K": "$in.K",
+     "n": "$in.n",
+     "runner_d": "$in.runner",
+     "runner_length": "$in.runner_l"
+    },
+    "why": "pressure to fill"
+   },
+   {
+    "name": "press",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "max(2*p,30e6)",
+     "variables": {
+      "p": "$fill.mean_cavity_pressure"
+     },
+     "exact_mode": "float"
+    },
+    "why": "pressure in the cavity while packing: twice the mean of the filling, at least 30 MPa"
+   },
+   {
+    "name": "mould",
+    "operation": "injection_molding",
+    "params": {
+     "projected_area": "$in.area",
+     "cavity_pressure": "$press.float",
+     "wall": "$in.wall",
+     "melt_temperature": [
+      "$in.melt",
+      "C"
+     ],
+     "mold_temperature": [
+      "$in.mold",
+      "C"
+     ],
+     "eject_temperature": [
+      "$in.eject",
+      "C"
+     ],
+     "other_time": 6,
+     "shrinkage": "$in.shrink",
+     "part_size": "$in.size"
+    },
+    "why": "press, cooling, cycle, size of the cavity"
+   },
+   {
+    "name": "out",
+    "operation": "mold_filling",
+    "params": {
+     "wall": "$in.wall",
+     "core_d": "$in.core",
+     "core_length": "$in.deep",
+     "E_hot": "$in.E",
+     "shrinkage": "$in.shrink",
+     "draft_deg": "$in.draft"
+    },
+    "why": "force of the ejectors"
+   }
+  ],
+  "design_rules": [
+   "Keep the wall even: a thick spot sinks.",
+   "Ribs at most 0.6 of the wall, with 1 degree of draft.",
+   "Put the gate where the wall is thickest."
+  ],
+  "not_covered": [
+   "weld lines, air traps and warping: a simulation",
+   "steel, wear and life of the mould"
+  ]
+ },
+ {
+  "id": "quench_temper_shaft",
+  "title": "Quenched and tempered shaft",
+  "profession": "mechanical",
+  "goal": "Which tempering gives the strength wanted, and how strong is the shaft?",
+  "inputs": [
+   {
+    "name": "carbon",
+    "ask": "carbon of the steel, %",
+    "example": 0.42
+   },
+   {
+    "name": "want",
+    "ask": "hardness wanted, HRC",
+    "example": 36
+   },
+   {
+    "name": "curve",
+    "ask": "hardness after one hour at each temperature, rows [C, HRC] of the data sheet",
+    "example": [
+     [
+      300,
+      52
+     ],
+     [
+      400,
+      46
+     ],
+     [
+      500,
+      39
+     ],
+     [
+      600,
+      32
+     ]
+    ]
+   },
+   {
+    "name": "time",
+    "ask": "time in the furnace, s",
+    "example": 5400
+   },
+   {
+    "name": "d",
+    "ask": "diameter, m",
+    "example": 0.03
+   },
+   {
+    "name": "T",
+    "ask": "torque, N m",
+    "example": 500
+   },
+   {
+    "name": "M",
+    "ask": "bending moment, N m",
+    "example": 250
+   }
+  ],
+  "steps": [
+   {
+    "name": "quench",
+    "operation": "hardness_convert",
+    "params": {
+     "carbon": "$in.carbon"
+    },
+    "why": "hardness of a full quench"
+   },
+   {
+    "name": "temper",
+    "operation": "temper_equivalent",
+    "params": {
+     "hardness": "$in.want",
+     "curve": "$in.curve",
+     "time_new": "$in.time"
+    },
+    "why": "temperature of tempering for this time"
+   },
+   {
+    "name": "strength",
+    "operation": "hardness_convert",
+    "params": {
+     "HRC": "$in.want"
+    },
+    "why": "tensile strength"
+   },
+   {
+    "name": "allowed",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "0.8*r/2.5",
+     "variables": {
+      "r": "$strength.Rm"
+     },
+     "exact_mode": "float"
+    },
+    "why": "allowed stress: yield about 0.8 of the strength, safety 2.5"
+   },
+   {
+    "name": "shaft",
+    "operation": "shaft_torsion_bending",
+    "params": {
+     "d": "$in.d",
+     "T": "$in.T",
+     "M": "$in.M"
+    },
+    "why": "stress of the shaft"
+   },
+   {
+    "name": "margin",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "a/s",
+     "variables": {
+      "a": "$allowed.float",
+      "s": "$shaft.sigma_eq"
+     },
+     "exact_mode": "float"
+    },
+    "why": "allowed stress over real stress: 1 or more"
+   }
+  ],
+  "design_rules": [
+   "Avoid 250 to 400 C with many steels: they become brittle.",
+   "Leave 0.3 mm to grind: the quench bends and scales."
+  ],
+  "not_covered": [
+   "depth of the quench in thick parts",
+   "fatigue at shoulders and keys"
+  ]
+ },
+ {
+  "id": "plated_part_fit",
+  "title": "Plated shaft in its hole",
+  "profession": "mechanical",
+  "goal": "Does a plated shaft still enter its hole, and how should it be turned?",
+  "inputs": [
+   {
+    "name": "size",
+    "ask": "nominal diameter, mm",
+    "example": 20
+   },
+   {
+    "name": "hole",
+    "ask": "class of the hole",
+    "example": "H7"
+   },
+   {
+    "name": "shaft",
+    "ask": "class of the finished shaft",
+    "example": "g6"
+   },
+   {
+    "name": "j",
+    "ask": "current density, A/m2",
+    "example": 200
+   },
+   {
+    "name": "thick",
+    "ask": "thickness of the coating, m",
+    "example": 8e-06
+   },
+   {
+    "name": "T",
+    "ask": "temperature in the workshop, C",
+    "example": 26
+   }
+  ],
+  "steps": [
+   {
+    "name": "fit",
+    "operation": "iso_fit",
+    "params": {
+     "size": "$in.size",
+     "hole": "$in.hole",
+     "shaft": "$in.shaft"
+    },
+    "why": "limits of the finished fit"
+   },
+   {
+    "name": "coat",
+    "operation": "coating_thickness",
+    "params": {
+     "metal": "zinc",
+     "current_density": "$in.j",
+     "thickness": "$in.thick"
+    },
+    "why": "time in the bath and growth"
+   },
+   {
+    "name": "turn",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "g*1e6",
+     "variables": {
+      "g": "$coat.growth_diameter"
+     },
+     "exact_mode": "float"
+    },
+    "why": "micrometres to take off the diameter before plating"
+   },
+   {
+    "name": "metres",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "s/1000",
+     "variables": {
+      "s": "$in.size"
+     },
+     "exact_mode": "float"
+    },
+    "why": "size in m"
+   },
+   {
+    "name": "check",
+    "operation": "length_measurement",
+    "params": {
+     "length": "$metres.float",
+     "T_part": [
+      "$in.T",
+      "C"
+     ],
+     "T_scale": [
+      20,
+      "C"
+     ]
+    },
+    "why": "what a gauge at 20 C should read on a warm part"
+   }
+  ],
+  "design_rules": [
+   "Round the edges: the current builds the coating there.",
+   "Bake high-strength steel within 4 hours after plating."
+  ],
+  "not_covered": [
+   "spread of the thickness: ask the plater for the least and the most"
+  ]
+ },
+ {
+  "id": "glued_joint",
+  "title": "Glued lap joint",
+  "profession": "mechanical",
+  "goal": "Does a glued overlap hold the load, and is a longer one of any use?",
+  "inputs": [
+   {
+    "name": "F",
+    "ask": "force, N",
+    "example": 1500
+   },
+   {
+    "name": "b",
+    "ask": "width, m",
+    "example": 0.03
+   },
+   {
+    "name": "t",
+    "ask": "thickness of the sheets, m",
+    "example": 0.002
+   },
+   {
+    "name": "E",
+    "ask": "modulus of the sheets, Pa",
+    "example": 70000000000.0
+   },
+   {
+    "name": "G",
+    "ask": "shear modulus of the glue, Pa",
+    "example": 900000000.0
+   },
+   {
+    "name": "bond",
+    "ask": "thickness of the glue, m",
+    "example": 0.0002
+   },
+   {
+    "name": "tau",
+    "ask": "shear strength of the glue, Pa",
+    "example": 25000000.0
+   },
+   {
+    "name": "L",
+    "ask": "overlap, m",
+    "example": 0.02
+   },
+   {
+    "name": "Re",
+    "ask": "yield strength of the sheets, Pa",
+    "example": 160000000.0
+   }
+  ],
+  "steps": [
+   {
+    "name": "joint",
+    "operation": "adhesive_joint",
+    "params": {
+     "force": "$in.F",
+     "width": "$in.b",
+     "overlap": "$in.L",
+     "t1": "$in.t",
+     "E1": "$in.E",
+     "G": "$in.G",
+     "bond": "$in.bond",
+     "strength": "$in.tau"
+    },
+    "why": "mean and peak stress, force allowed"
+   },
+   {
+    "name": "sheet",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "r*b*t/f",
+     "variables": {
+      "r": "$in.Re",
+      "b": "$in.b",
+      "t": "$in.t",
+      "f": "$in.F"
+     },
+     "exact_mode": "float"
+    },
+    "why": "safety of the sheet itself"
+   },
+   {
+    "name": "best",
+    "operation": "adhesive_joint",
+    "params": {
+     "force": "$in.F",
+     "width": "$in.b",
+     "overlap": "$joint.useful_overlap",
+     "t1": "$in.t",
+     "E1": "$in.E",
+     "G": "$in.G",
+     "bond": "$in.bond",
+     "strength": "$in.tau"
+    },
+    "why": "the same joint with the largest useful overlap"
+   }
+  ],
+  "design_rules": [
+   "Sand, degrease and glue at once: the surface decides.",
+   "Widen the joint rather than lengthen it.",
+   "Keep the glue between 0.1 and 0.3 mm with wires or beads."
+  ],
+  "not_covered": [
+   "peeling and bending of a single lap",
+   "years in water, heat and creep"
+  ]
+ },
+ {
+  "id": "sheet_nesting_job",
+  "title": "Batch of bent sheet parts",
+  "profession": "workshop",
+  "goal": "Sheets needed, laser time, bending force and cost of a batch of brackets.",
+  "inputs": [
+   {
+    "name": "a",
+    "ask": "first flange, outside, m",
+    "example": 0.06
+   },
+   {
+    "name": "b",
+    "ask": "second flange, outside, m",
+    "example": 0.09
+   },
+   {
+    "name": "wide",
+    "ask": "width of the bracket, m",
+    "example": 0.05
+   },
+   {
+    "name": "t",
+    "ask": "thickness, m",
+    "example": 0.002
+   },
+   {
+    "name": "r",
+    "ask": "inner radius, m",
+    "example": 0.002
+   },
+   {
+    "name": "n",
+    "ask": "number of parts",
+    "example": 120
+   },
+   {
+    "name": "W",
+    "ask": "width of the sheet, m",
+    "example": 2.0
+   },
+   {
+    "name": "H",
+    "ask": "height of the sheet, m",
+    "example": 1.0
+   },
+   {
+    "name": "price",
+    "ask": "price of a sheet",
+    "example": 38
+   },
+   {
+    "name": "P",
+    "ask": "power of the laser, W",
+    "example": 1500
+   },
+   {
+    "name": "spot",
+    "ask": "width of the cut, m",
+    "example": 0.00015
+   },
+   {
+    "name": "rate",
+    "ask": "machine rate, currency an hour",
+    "example": 90
+   },
+   {
+    "name": "Rm",
+    "ask": "strength of the sheet, Pa",
+    "example": 400000000.0
+   }
+  ],
+  "steps": [
+   {
+    "name": "flat",
+    "operation": "sheet_bend",
+    "params": {
+     "t": "$in.t",
+     "angle_deg": 90,
+     "r": "$in.r",
+     "flanges": [
+      "$in.a",
+      "$in.b"
+     ],
+     "Rm": "$in.Rm",
+     "length": "$in.wide"
+    },
+    "why": "flat length and bending force"
+   },
+   {
+    "name": "nest",
+    "operation": "cutting_stock",
+    "params": {
+     "pieces": [
+      [
+       "$flat.flat_length",
+       "$in.wide",
+       "$in.n"
+      ]
+     ],
+     "stock": [
+      "$in.W",
+      "$in.H"
+     ],
+     "kerf": 0.008,
+     "price": "$in.price"
+    },
+    "why": "sheets, with 8 mm between the parts"
+   },
+   {
+    "name": "edge",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "2*(l+w)",
+     "variables": {
+      "l": "$flat.flat_length",
+      "w": "$in.wide"
+     },
+     "exact_mode": "float"
+    },
+    "why": "contour of a part"
+   },
+   {
+    "name": "laser",
+    "operation": "laser_spot",
+    "params": {
+     "power": "$in.P",
+     "wavelength": 1.07e-06,
+     "spot_d": "$in.spot",
+     "absorption": 0.4,
+     "rho": 7850,
+     "cp": 600,
+     "T_change": 1500,
+     "latent": 270000,
+     "thickness": "$in.t",
+     "contour": "$edge.float"
+    },
+    "why": "fastest cut"
+   },
+   {
+    "name": "time",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "n*(2.5*c+12)",
+     "variables": {
+      "n": "$in.n",
+      "c": "$laser.cut_time"
+     },
+     "exact_mode": "float"
+    },
+    "why": "seconds for the batch: real speed 40 % of the limit, 12 s to bend each"
+   },
+   {
+    "name": "hours",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "t/3600",
+     "variables": {
+      "t": "$time.float"
+     },
+     "exact_mode": "float"
+    },
+    "why": "hours"
+   },
+   {
+    "name": "total",
+    "operation": "cost_estimate",
+    "params": {
+     "items": [
+      [
+       "sheets",
+       "$nest.stock_needed",
+       "$in.price"
+      ],
+      [
+       "hours of machine",
+       "$hours.float",
+       "$in.rate"
+      ]
+     ],
+     "contingency": 0.05
+    },
+    "why": "cost of the batch"
+   }
+  ],
+  "design_rules": [
+   "Keep the bends across the rolling direction.",
+   "Holes at least 2.5 thicknesses from the bend."
+  ],
+  "not_covered": [
+   "set-up of the press brake",
+   "gas and electricity of the laser"
+  ]
+ },
+ {
+  "id": "inspection_plan",
+  "title": "Can this gauge check this tolerance?",
+  "profession": "workshop",
+  "goal": "Is the instrument good enough for the size, and where do the limits of acceptance go?",
+  "inputs": [
+   {
+    "name": "size",
+    "ask": "nominal size, mm",
+    "example": 20
+   },
+   {
+    "name": "hole",
+    "ask": "class",
+    "example": "H7"
+   },
+   {
+    "name": "data",
+    "ask": "readings [operator][part][repeat], mm",
+    "example": [
+     [
+      [
+       20.004,
+       20.005
+      ],
+      [
+       20.011,
+       20.01
+      ],
+      [
+       20.017,
+       20.018
+      ],
+      [
+       20.008,
+       20.008
+      ],
+      [
+       20.014,
+       20.013
+      ]
+     ],
+     [
+      [
+       20.005,
+       20.005
+      ],
+      [
+       20.011,
+       20.012
+      ],
+      [
+       20.018,
+       20.017
+      ],
+      [
+       20.008,
+       20.009
+      ],
+      [
+       20.014,
+       20.015
+      ]
+     ]
+    ]
+   },
+   {
+    "name": "u",
+    "ask": "standard uncertainty of the instrument, mm",
+    "example": 0.0008
+   },
+   {
+    "name": "value",
+    "ask": "a reading to judge, mm",
+    "example": 20.0195
+   }
+  ],
+  "steps": [
+   {
+    "name": "limits",
+    "operation": "iso_fit",
+    "params": {
+     "size": "$in.size",
+     "hole": "$in.hole"
+    },
+    "why": "limits of the size"
+   },
+   {
+    "name": "band",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "(u-l)*1000",
+     "variables": {
+      "u": "$limits.hole_max",
+      "l": "$limits.hole_min"
+     },
+     "exact_mode": "float"
+    },
+    "why": "width of the tolerance, mm"
+   },
+   {
+    "name": "study",
+    "operation": "gauge_rr",
+    "params": {
+     "data": "$in.data",
+     "tolerance": "$band.float"
+    },
+    "why": "share of the tolerance used by the gauge"
+   },
+   {
+    "name": "total",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "sqrt(a^2+b^2)",
+     "variables": {
+      "a": "$study.grr",
+      "b": "$in.u"
+     },
+     "exact_mode": "float"
+    },
+    "why": "uncertainty with people and repeats"
+   },
+   {
+    "name": "low",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "1000*x",
+     "variables": {
+      "x": "$limits.hole_min"
+     },
+     "exact_mode": "float"
+    },
+    "why": "lower limit, mm"
+   },
+   {
+    "name": "high",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "1000*x",
+     "variables": {
+      "x": "$limits.hole_max"
+     },
+     "exact_mode": "float"
+    },
+    "why": "upper limit, mm"
+   },
+   {
+    "name": "judge",
+    "operation": "conformity",
+    "params": {
+     "value": "$in.value",
+     "u": "$total.float",
+     "lower": "$low.float",
+     "upper": "$high.float"
+    },
+    "why": "accept or refuse"
+   }
+  ],
+  "design_rules": [
+   "Measure at 20 C, or correct with length_measurement.",
+   "A gauge should take less than a tenth of the tolerance."
+  ],
+  "not_covered": [
+   "calibration of the instrument",
+   "sampling of a lot"
+  ]
  }
 ]

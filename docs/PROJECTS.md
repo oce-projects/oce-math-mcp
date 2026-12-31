@@ -1,6 +1,6 @@
 # Guided projects
 
-123 chains of calculations, run by the tool `projects`. This page is written by
+134 chains of calculations, run by the tool `projects`. This page is written by
 `tools/docs/projects_page.py` from the data of the package: do not edit it by hand.
 
 The projects help and check a design. They do not replace the standards in force or a professional.
@@ -30,6 +30,7 @@ steps that it contains; it is named in their details. The others have no such co
 | [`wall_insulation`](#wall_insulation) | Insulation of a wall | U-value, condensation and saving. |
 | [`stairs_and_ramp`](#stairs_and_ramp) | Stairs and access ramp | Steps, slope and length. |
 | [`shelter_ventilation`](#shelter_ventilation) | Ventilation of a closed shelter | Air for the people, heat, over-pressure, filters and fan of a room that is closed in an emergency. |
+| [`cut_list_job`](#cut_list_job) | Cut list for a frame | How many bars and boards to buy, how to cut them, and what it costs. |
 
 ## Mechanical design
 
@@ -58,6 +59,9 @@ steps that it contains; it is named in their details. The others have no such co
 | [`helical_gear_pair`](#helical_gear_pair) | Pair of helical gears | Do these gears carry the torque, how are they measured, and what do they ask of the bearings? |
 | [`clamp_hub_drive`](#clamp_hub_drive) | Hub on a shaft without a key | Split hub, press fit or key: which one carries the torque? |
 | [`flywheel_inertia`](#flywheel_inertia) | Flywheel made of simple bodies | Mass, inertia and stored energy of a wheel with rim, disc and hub, and the time to start it. |
+| [`quench_temper_shaft`](#quench_temper_shaft) | Quenched and tempered shaft | Which tempering gives the strength wanted, and how strong is the shaft? |
+| [`plated_part_fit`](#plated_part_fit) | Plated shaft in its hole | Does a plated shaft still enter its hole, and how should it be turned? |
+| [`glued_joint`](#glued_joint) | Glued lap joint | Does a glued overlap hold the load, and is a longer one of any use? |
 
 ## Electronics
 
@@ -126,6 +130,13 @@ steps that it contains; it is named in their details. The others have no such co
 | [`multi_tool_base`](#multi_tool_base) | Base of a machine with exchangeable heads | One frame and three axes that print, cut with a laser and mill lightly: are the shafts, the frame, the motors and the bed enough? |
 | [`exchangeable_print_head`](#exchangeable_print_head) | Exchangeable print head: mount, hot end, air, motor | A head that goes on and off a machine in the same place: size the mount, the heater, the cooling air and the motor. |
 | [`crane_beam`](#crane_beam) | Lifting beam with slings | Which profile, welds and slings lift a load hung under a beam? |
+| [`printer_300_cube`](#printer_300_cube) | CoreXY printer from its print volume | From a print volume to a whole CoreXY printer: is it feasible, how large, which motors, belts, bed, hot end, supply, and what does it cost? |
+| [`chatter_free_milling`](#chatter_free_milling) | Milling without chatter | At which speed and depth does this end mill cut without vibrating? |
+| [`vise_fixturing`](#vise_fixturing) | Holding a part in a vise | Does the vise hold the part while it is milled and drilled, without crushing it? |
+| [`machined_batch_cost`](#machined_batch_cost) | Cost of a batch of machined parts | How long and how much for a batch of turned parts, tools and set-up included? |
+| [`injection_mold_full`](#injection_mold_full) | Injection mould: pressure, clamping, cooling, ejection | Will the part fill, with which press, how long is the cycle, and does it come off the core? |
+| [`sheet_nesting_job`](#sheet_nesting_job) | Batch of bent sheet parts | Sheets needed, laser time, bending force and cost of a batch of brackets. |
+| [`inspection_plan`](#inspection_plan) | Can this gauge check this tolerance? | Is the instrument good enough for the size, and where do the limits of acceptance go? |
 
 ## Automation and robotics
 
@@ -3464,3 +3475,444 @@ Rules for the shape:
 - Guard it: a rim that breaks is a bullet.
 
 Not computed: balancing: rotor_balance; stress at the joint of disc and rim; critical speed of the shaft.
+
+### `printer_300_cube`
+
+CoreXY printer from its print volume. From a print volume to a whole CoreXY printer: is it feasible, how large, which motors, belts, bed, hot end, supply, and what does it cost?
+
+Inputs:
+
+- `x`: print volume along x, m (example: `0.3`)
+- `y`: print volume along y, m (example: `0.3`)
+- `z`: print volume along z, m (example: `0.3`)
+- `head_w`: width of the print head, m (example: `0.07`)
+- `head_h`: height of the head with its beam above the nozzle, m (example: `0.09`)
+- `profile`: side of the aluminium profile, m (example: `0.02`)
+- `area`: area of the section of the profile, m2 (example: `0.000161`)
+- `inertia`: second moment of area of the profile, m4 (example: `7e-09`)
+- `torsion`: torsion constant of the profile, m4 (example: `2e-09`)
+- `head`: moving mass of the head, kg (example: `0.45`)
+- `beam`: moving mass of the x beam with its carriages, kg (example: `0.55`)
+- `speed`: print speed, m/s (example: `0.15`)
+- `fast`: travel speed, m/s (example: `0.3`)
+- `acc`: acceleration, m/s2 (example: `5`)
+- `teeth`: teeth of the motor pulleys (example: `20`)
+- `belt_k`: stiffness of the belt for a strain of 1, N (example: `12000`)
+- `belt_m`: mass of the belt, kg/m (example: `0.009`)
+- `tension`: pretension of the belt, N (example: `35`)
+- `hold`: holding torque of an XY motor, N m (example: `0.45`)
+- `amps`: peak current of a phase, A (example: `2.0`)
+- `ohm`: resistance of a phase, ohm (example: `1.4`)
+- `henry`: inductance of a phase, H (example: `0.003`)
+- `volts`: supply voltage, V (example: `24`)
+- `rail_C`: dynamic rating of a rail carriage, N (example: `1470`)
+- `rail_C0`: static rating of a rail carriage, N (example: `2210`)
+- `plate`: thickness of the aluminium bed, m (example: `0.005`)
+- `T_bed`: temperature of the bed, K or [value, "C"] (example: `[100, "C"]`)
+- `warm`: heating time wanted for the bed, s (example: `480`)
+- `z_lead`: lead of the z screws, m (example: `0.004`)
+- `z_screws`: number of z screws (example: `3`)
+- `z_root`: root diameter of the z screws, m (example: `0.006`)
+- `z_hold`: holding torque of a z motor, N m (example: `0.4`)
+- `nozzle`: nozzle diameter, m (example: `0.0004`)
+- `line`: line width, m (example: `0.00045`)
+- `layer`: layer height, m (example: `0.0002`)
+- `K`: consistency of the melt, Pa s^n (example: `4000`)
+- `n`: exponent of the melt (example: `0.5`)
+- `E_torque`: torque of the extruder motor, N m (example: `0.09`)
+- `E_ratio`: ratio of the extruder (example: `3`)
+- `E_gear`: diameter of the drive gear, m (example: `0.011`)
+- `price`: cost of the parts besides profiles, bed and electronics, currency (example: `420`)
+
+Steps:
+
+1. `travel`, with `math_eval`: stroke of x with room to park the nozzle beside the bed: half a head on each side. Formula: `x+w`, x = `x`, w = `head_w`
+2. `rail_x`, with `math_eval`: length of the x rail: stroke and carriage. Formula: `t+0.06`, t = `travel`
+3. `outer_x`, with `math_eval`: outer width: rail, two profiles, belts and motors beside them. Formula: `r+4*p+0.04`, r = `rail_x`, p = `profile`
+4. `rail_y`, with `math_eval`: length of the y rails. Formula: `y+0.05+0.06`, y = `y`
+5. `outer_y`, with `math_eval`: outer depth: rail, profiles, motors at the back. Formula: `r+4*p+0.03`, r = `rail_y`, p = `profile`
+6. `outer_z`, with `math_eval`: outer height: stroke, head, bed with its frame, supply below. Formula: `z+h+0.16`, z = `z`, h = `head_h`
+7. `cuts`, with `cutting_stock`: profiles to cut from bars of 2 m. Fixed: `stock = 2.0, kerf = 0.003`
+8. `frame`, with `frame_vibration`: lowest natural frequency of the bare frame: panels raise it a lot. Fixed: `members = [[1, 2], [2, 3], [3, 4], [4, 1], [1, 5], [2, 6], [3, 7], [4, 8], [5, 6], [6, 7], [7, 8], [8, 5]], supports = [[1, 1, 1, 1, 0, 0, 0], [2, 1, 1, 1, 0, 0, 0], [3, 1, 1, 1, 0, 0, 0], [4, 1, 1, 1, 0, 0, 0]], E = 70000000000.0, nu = 0.33, rho = 2700, divisions = 2`
+9. `inertia`, with `math_eval`: force of the head when it accelerates. Formula: `m*a`, m = `head`, a = `acc`
+10. `weight`, with `math_eval`: weight of the head. Formula: `-9.80665*m`, m = `head`
+11. `beam`, with `gantry_stiffness`: bending of the x beam when the head accelerates. Fixed: `E = 70000000000.0, offset = 0.03`
+12. `rail`, with `rail_load`: load of the carriage of x. Fixed: `force_x = 0, point = [0, 0.03, -0.04], rail_spacing = 0.02, carriage_spacing = 0.03`
+13. `moving`, with `math_eval`: mass that y moves. Formula: `a+b`, a = `head`, b = `beam`
+14. `pull`, with `math_eval`: pull of the belts. Formula: `m*a`, m = `moving`, a = `acc`
+15. `belt_c`, with `math_eval`: half of the closed path of one belt. Formula: `x+y`, x = `outer_x`, y = `outer_y`
+16. `belt`, with `timing_belt`: closed length, stretch and the note to tune each belt. Fixed: `pitch = 0.002`
+17. `steps`, with `steps_per_mm`: firmware setting of x and y. Fixed: `drive = "belt", belt_pitch = 2, microsteps = 16`
+18. `motor`, with `axis_drive`: one motor moves everything on a diagonal: the worst case of CoreXY. Fixed: `type = "belt", motor_inertia = 5.4e-06`
+19. `heat`, with `stepper_heat`: temperature of the motors. Fixed: `size = "NEMA17", length = 0.048`
+20. `swing`, with `math_eval`: frequency of the moving mass on its belts. Formula: `sqrt(k/m)/(2*pi)`, k = `belt.stiffness`, m = `moving`
+21. `shaker`, with `input_shaper`: shaper for the ringing of head on belt. Fixed: `shaper = "mzv"`
+22. `sheet`, with `math_eval`: mass of the bed: plate 10 mm wider on each side, magnet and sheet. Formula: `(x+0.02)*(y+0.02)*t*2700+0.5`, x = `x`, y = `y`, t = `plate`
+23. `bed_x`, with `math_eval`: width of the plate. Formula: `x+0.02`, x = `x`
+24. `bed_y`, with `math_eval`: depth of the plate. Formula: `y+0.02`, y = `y`
+25. `span`, with `math_eval`: distance between the supports. Formula: `0.8*x`, x = `x`
+26. `bed`, with `heated_bed`: power, growth and sag of the bed. Fixed: `insulation = 0.005`
+27. `lift`, with `math_eval`: load of a z screw: bed, its frame 1 kg, a print of 2 kg. Formula: `(m+1.0+2.0)*9.80665/n`, m = `sheet`, n = `z_screws`
+28. `z_len`, with `math_eval`: free length of the screws. Formula: `z+0.05`, z = `z`
+29. `screw`, with `linear_motion`: each z screw: buckling and torque. Fixed: `kind = "screw", efficiency = 0.4, support = "fixed_free"`
+30. `z_margin`, with `math_eval`: usable torque of a z motor over the torque needed: more than 2. Formula: `0.7*h/t`, h = `z_hold`, t = `screw.torque`
+31. `flow`, with `math_eval`: melt needed at the print speed, m3/s. Formula: `v*w*h`, v = `speed`, w = `line`, h = `layer`
+32. `hot`, with `hotend_power`: heater and largest flow of the hot end. Fixed: `material = "PLA", melt_length = 0.02, heater_power = 50`
+33. `push`, with `extruder_push`: push of the extruder against the nozzle. Fixed: `melt_length = 0.02`
+34. `supply`, with `power_budget`: low-voltage supply, fuses and wires; the bed has its own circuit. Fixed: `length = 0.8, loads = [{"name": "hot end", "power": 50}, {"name": "motors", "power": 50}, {"name": "fans and board", "power": 25}]`
+35. `job`, with `print_job`: a usual part of 150 cm3: time and mass. Fixed: `volume = 0.00015, area = 0.045, height = 0.1, price = 22`
+36. `cost`, with `cost_estimate`: budget. Fixed: `contingency = 0.15`
+
+Rules for the shape:
+
+- Put the motors and the supply outside a closed chamber: they do not like 50 C.
+- Fix the bed on three points: three screws can level it alone.
+- The two belts of a CoreXY must have the same length and the same note.
+- Close the back and the sides with panels screwed on every side: the frame becomes several times stiffer.
+- Square the frame before the belts: measure the diagonals.
+
+Not computed: shape of the head, ducts and cable chains; firmware and its thermal protections; mains wiring of a bed at 230 V: a qualified electrician; noise and fumes.
+
+### `chatter_free_milling`
+
+Milling without chatter. At which speed and depth does this end mill cut without vibrating?
+
+Inputs:
+
+- `d`: diameter of the end mill, m (example: `0.01`)
+- `teeth`: teeth (example: `3`)
+- `overhang`: length out of the holder, m (example: `0.035`)
+- `E`: modulus of the tool, Pa (example: `600000000000.0`)
+- `mass`: moving mass at the tip, kg (example: `0.035`)
+- `damping`: damping ratio measured with a hammer (example: `0.03`)
+- `kt`: cutting force of the material, Pa (example: `800000000.0`)
+- `ae`: width of cut, m (example: `0.004`)
+- `fz`: feed per tooth, m (example: `4e-05`)
+- `rpm`: speed you would like, rpm (example: `14000`)
+- `top`: highest speed of the spindle, rpm (example: `24000`)
+- `ap`: depth you would like, m (example: `0.0015`)
+
+Steps:
+
+1. `bend`, with `tool_deflection`: stiffness and bending of the tool. Fixed: `mc = 0.25`
+2. `own`, with `math_eval`: natural frequency of tool and holder; a measured one is better. Formula: `sqrt(k/m)/(2*pi)`, k = `bend.stiffness`, m = `mass`
+3. `lobes`, with `chatter_lobes`: stable depth at this speed and the best speed near it
+4. `safe`, with `math_eval`: depth to use at the best speed, with 30 % of margin. Formula: `0.7*a`, a = `lobes.depth_at_best`
+5. `power`, with `milling_force`: force and power at the best speed. Fixed: `material = "aluminium"`
+
+Rules for the shape:
+
+- Shorten the tool first: its stiffness grows with the cube.
+- If it screams, change the speed by 10 %, not only the feed.
+- Tools with uneven teeth break the rhythm.
+
+Not computed: modes of the part and of the machine; process damping at low speed: real cuts there bear more.
+
+### `vise_fixturing`
+
+Holding a part in a vise. Does the vise hold the part while it is milled and drilled, without crushing it?
+
+Inputs:
+
+- `tool`: end mill, m (example: `0.016`)
+- `teeth`: teeth (example: `4`)
+- `rpm`: speed, rpm (example: `3000`)
+- `fz`: feed per tooth, m (example: `8e-05`)
+- `ap`: depth of cut, m (example: `0.004`)
+- `ae`: width of cut, m (example: `0.008`)
+- `drill`: drill, m (example: `0.012`)
+- `f`: feed of the drill a turn, m (example: `0.0002`)
+- `kc`: cutting force kc1.1 of the material, Pa (example: `1700000000.0`)
+- `mu`: friction between jaws and part (example: `0.15`)
+- `safety`: safety factor (example: `2.5`)
+- `wide`: width of the part in the jaws, m (example: `0.08`)
+- `high`: height of the part in the jaws, m (example: `0.015`)
+- `limit`: pressure that marks the part, Pa (example: `120000000.0`)
+- `screw`: screw of the vise, m (example: `0.02`)
+- `pitch`: pitch of the screw, m (example: `0.005`)
+
+Steps:
+
+1. `cut`, with `milling_force`: largest side force. Fixed: `material = "steel"`
+2. `lift`, with `math_eval`: pull upwards of a helical end mill, about 0.4 of the side force. Formula: `0.4*f`, f = `cut.force_peak`
+3. `hole`, with `drilling_tapping`: thrust and torque of the drill
+4. `spin`, with `math_eval`: force on the jaws when the drill grabs. Formula: `t/(w/4)`, t = `hole.torque`, w = `wide`
+5. `worst`, with `math_eval`: worse of the two. Formula: `max(a,b)`, a = `cut.force_peak`, b = `spin`
+6. `face`, with `math_eval`: area in the jaws. Formula: `w*h`, w = `wide`, h = `high`
+7. `grip`, with `workholding_force`: clamping force, torque on the handle, pressure on the part. Fixed: `kind = "vise"`
+
+Rules for the shape:
+
+- Push the cut towards the fixed jaw.
+- Put a stop at the end of the part: friction then only helps.
+- Deburr the faces: a chip under the part takes away the grip.
+
+Not computed: bending of thin parts; vibration of parts that stick out of the jaws.
+
+### `cut_list_job`
+
+Cut list for a frame. How many bars and boards to buy, how to cut them, and what it costs.
+
+Inputs:
+
+- `bar`: length of the bars, m (example: `4.0`)
+- `price`: price of a bar (example: `18.0`)
+- `a`: first length, m (example: `2.4`)
+- `na`: number of first length (example: `6`)
+- `b`: second length, m (example: `1.15`)
+- `nb`: number of second length (example: `10`)
+- `c`: third length, m (example: `0.6`)
+- `nc`: number of third length (example: `12`)
+- `sheet_w`: width of a board, m (example: `2.5`)
+- `sheet_h`: height of a board, m (example: `1.25`)
+- `sheet_price`: price of a board (example: `42.0`)
+- `w`: width of the panels, m (example: `1.15`)
+- `h`: height of the panels, m (example: `0.6`)
+- `n`: number of panels (example: `8`)
+- `kerf`: width of the saw cut, m (example: `0.003`)
+
+Steps:
+
+1. `bars`, with `cutting_stock`: bars and how to cut each
+2. `boards`, with `cutting_stock`: boards and where each panel goes
+3. `total`, with `cost_estimate`: cost with a reserve. Fixed: `contingency = 0.05`
+
+Rules for the shape:
+
+- Cut the longest pieces first.
+- Look at the grain: for visible panels set the rotation off.
+
+Not computed: defects of the wood: choose the bars in the shop; screws and glue.
+
+### `machined_batch_cost`
+
+Cost of a batch of machined parts. How long and how much for a batch of turned parts, tools and set-up included?
+
+Inputs:
+
+- `L`: length of the part, m (example: `0.08`)
+- `D`: diameter of the bar, m (example: `0.04`)
+- `finish`: finished diameter, m (example: `0.032`)
+- `speed`: cutting speed, m/min (example: `180`)
+- `f`: feed a turn, m (example: `0.0002`)
+- `ap`: depth of a pass, m (example: `0.002`)
+- `holes`: number of holes (example: `4`)
+- `hd`: diameter of the holes, m (example: `0.0068`)
+- `hl`: depth of the holes, m (example: `0.02`)
+- `lot`: parts (example: `50`)
+- `setup`: set-up time, s (example: `2700`)
+- `load`: loading time of a part, s (example: `45`)
+- `rate`: machine rate, currency an hour (example: `45`)
+- `labour`: operator rate, currency an hour (example: `28`)
+- `mat`: price of the material, currency a kg (example: `2.8`)
+- `rho`: density, kg/m3 (example: `7850`)
+- `tools`: tools for the batch, currency (example: `60`)
+
+Steps:
+
+1. `stock`, with `math_eval`: material to take off on the radius. Formula: `(a-b)/2`, a = `D`, b = `finish`
+2. `time`, with `machining_time`: time of a part and of the batch
+3. `mass`, with `math_eval`: mass of the bar for a part, with 5 mm to cut it off. Formula: `pi/4*d^2*(l+0.005)*r`, d = `D`, l = `L`, r = `rho`
+4. `tool_each`, with `math_eval`: tools for a part. Formula: `t/n`, t = `tools`, n = `lot`
+5. `cost`, with `part_cost`: cost and price of a part. Fixed: `operator_share = 0.5, scrap_rate = 0.03, margin = 0.2`
+
+Rules for the shape:
+
+- Large batches pay the set-up; many small ones do not.
+
+Not computed: inspection and packaging; heat treatment.
+
+### `injection_mold_full`
+
+Injection mould: pressure, clamping, cooling, ejection. Will the part fill, with which press, how long is the cycle, and does it come off the core?
+
+Inputs:
+
+- `volume`: volume of the part, m3 (example: `2.4e-05`)
+- `area`: projected area, m2 (example: `0.0064`)
+- `wall`: wall, m (example: `0.002`)
+- `path`: longest flow from the gate, m (example: `0.11`)
+- `wide`: width of the flow, m (example: `0.08`)
+- `fill`: filling time, s (example: `1.0`)
+- `K`: consistency of the melt, Pa s^n (example: `9000`)
+- `n`: exponent of the melt (example: `0.35`)
+- `runner`: diameter of the runner, m (example: `0.006`)
+- `runner_l`: length of the runner, m (example: `0.09`)
+- `melt`: melt temperature, C (example: `230`)
+- `mold`: mould temperature, C (example: `40`)
+- `eject`: ejection temperature, C (example: `85`)
+- `core`: diameter of the core, m (example: `0.05`)
+- `deep`: depth of the core, m (example: `0.04`)
+- `E`: modulus at ejection, Pa (example: `1000000000.0`)
+- `shrink`: shrinkage, share (example: `0.006`)
+- `draft`: draft, degrees (example: `1.0`)
+- `size`: size to hold, m (example: `0.08`)
+
+Steps:
+
+1. `fill`, with `mold_filling`: pressure to fill
+2. `press`, with `math_eval`: pressure in the cavity while packing: twice the mean of the filling, at least 30 MPa. Formula: `max(2*p,30e6)`, p = `fill.mean_cavity_pressure`
+3. `mould`, with `injection_molding`: press, cooling, cycle, size of the cavity. Fixed: `other_time = 6`
+4. `out`, with `mold_filling`: force of the ejectors
+
+Rules for the shape:
+
+- Keep the wall even: a thick spot sinks.
+- Ribs at most 0.6 of the wall, with 1 degree of draft.
+- Put the gate where the wall is thickest.
+
+Not computed: weld lines, air traps and warping: a simulation; steel, wear and life of the mould.
+
+### `quench_temper_shaft`
+
+Quenched and tempered shaft. Which tempering gives the strength wanted, and how strong is the shaft?
+
+Inputs:
+
+- `carbon`: carbon of the steel, % (example: `0.42`)
+- `want`: hardness wanted, HRC (example: `36`)
+- `curve`: hardness after one hour at each temperature, rows [C, HRC] of the data sheet (example: `[[300, 52], [400, 46], [500, 39], [600, 32]]`)
+- `time`: time in the furnace, s (example: `5400`)
+- `d`: diameter, m (example: `0.03`)
+- `T`: torque, N m (example: `500`)
+- `M`: bending moment, N m (example: `250`)
+
+Steps:
+
+1. `quench`, with `hardness_convert`: hardness of a full quench
+2. `temper`, with `temper_equivalent`: temperature of tempering for this time
+3. `strength`, with `hardness_convert`: tensile strength
+4. `allowed`, with `math_eval`: allowed stress: yield about 0.8 of the strength, safety 2.5. Formula: `0.8*r/2.5`, r = `strength.Rm`
+5. `shaft`, with `shaft_torsion_bending`: stress of the shaft
+6. `margin`, with `math_eval`: allowed stress over real stress: 1 or more. Formula: `a/s`, a = `allowed`, s = `shaft.sigma_eq`
+
+Rules for the shape:
+
+- Avoid 250 to 400 C with many steels: they become brittle.
+- Leave 0.3 mm to grind: the quench bends and scales.
+
+Not computed: depth of the quench in thick parts; fatigue at shoulders and keys.
+
+### `plated_part_fit`
+
+Plated shaft in its hole. Does a plated shaft still enter its hole, and how should it be turned?
+
+Inputs:
+
+- `size`: nominal diameter, mm (example: `20`)
+- `hole`: class of the hole (example: `"H7"`)
+- `shaft`: class of the finished shaft (example: `"g6"`)
+- `j`: current density, A/m2 (example: `200`)
+- `thick`: thickness of the coating, m (example: `8e-06`)
+- `T`: temperature in the workshop, C (example: `26`)
+
+Steps:
+
+1. `fit`, with `iso_fit`: limits of the finished fit
+2. `coat`, with `coating_thickness`: time in the bath and growth. Fixed: `metal = "zinc"`
+3. `turn`, with `math_eval`: micrometres to take off the diameter before plating. Formula: `g*1e6`, g = `coat.growth_diameter`
+4. `metres`, with `math_eval`: size in m. Formula: `s/1000`, s = `size`
+5. `check`, with `length_measurement`: what a gauge at 20 C should read on a warm part. Fixed: `T_scale = [20, "C"]`
+
+Rules for the shape:
+
+- Round the edges: the current builds the coating there.
+- Bake high-strength steel within 4 hours after plating.
+
+Not computed: spread of the thickness: ask the plater for the least and the most.
+
+### `glued_joint`
+
+Glued lap joint. Does a glued overlap hold the load, and is a longer one of any use?
+
+Inputs:
+
+- `F`: force, N (example: `1500`)
+- `b`: width, m (example: `0.03`)
+- `t`: thickness of the sheets, m (example: `0.002`)
+- `E`: modulus of the sheets, Pa (example: `70000000000.0`)
+- `G`: shear modulus of the glue, Pa (example: `900000000.0`)
+- `bond`: thickness of the glue, m (example: `0.0002`)
+- `tau`: shear strength of the glue, Pa (example: `25000000.0`)
+- `L`: overlap, m (example: `0.02`)
+- `Re`: yield strength of the sheets, Pa (example: `160000000.0`)
+
+Steps:
+
+1. `joint`, with `adhesive_joint`: mean and peak stress, force allowed
+2. `sheet`, with `math_eval`: safety of the sheet itself. Formula: `r*b*t/f`, r = `Re`, b = `b`, t = `t`, f = `F`
+3. `best`, with `adhesive_joint`: the same joint with the largest useful overlap
+
+Rules for the shape:
+
+- Sand, degrease and glue at once: the surface decides.
+- Widen the joint rather than lengthen it.
+- Keep the glue between 0.1 and 0.3 mm with wires or beads.
+
+Not computed: peeling and bending of a single lap; years in water, heat and creep.
+
+### `sheet_nesting_job`
+
+Batch of bent sheet parts. Sheets needed, laser time, bending force and cost of a batch of brackets.
+
+Inputs:
+
+- `a`: first flange, outside, m (example: `0.06`)
+- `b`: second flange, outside, m (example: `0.09`)
+- `wide`: width of the bracket, m (example: `0.05`)
+- `t`: thickness, m (example: `0.002`)
+- `r`: inner radius, m (example: `0.002`)
+- `n`: number of parts (example: `120`)
+- `W`: width of the sheet, m (example: `2.0`)
+- `H`: height of the sheet, m (example: `1.0`)
+- `price`: price of a sheet (example: `38`)
+- `P`: power of the laser, W (example: `1500`)
+- `spot`: width of the cut, m (example: `0.00015`)
+- `rate`: machine rate, currency an hour (example: `90`)
+- `Rm`: strength of the sheet, Pa (example: `400000000.0`)
+
+Steps:
+
+1. `flat`, with `sheet_bend`: flat length and bending force. Fixed: `angle_deg = 90`
+2. `nest`, with `cutting_stock`: sheets, with 8 mm between the parts. Fixed: `kerf = 0.008`
+3. `edge`, with `math_eval`: contour of a part. Formula: `2*(l+w)`, l = `flat.flat_length`, w = `wide`
+4. `laser`, with `laser_spot`: fastest cut. Fixed: `wavelength = 1.07e-06, absorption = 0.4, rho = 7850, cp = 600, T_change = 1500, latent = 270000`
+5. `time`, with `math_eval`: seconds for the batch: real speed 40 % of the limit, 12 s to bend each. Formula: `n*(2.5*c+12)`, n = `n`, c = `laser.cut_time`
+6. `hours`, with `math_eval`: hours. Formula: `t/3600`, t = `time`
+7. `total`, with `cost_estimate`: cost of the batch. Fixed: `contingency = 0.05`
+
+Rules for the shape:
+
+- Keep the bends across the rolling direction.
+- Holes at least 2.5 thicknesses from the bend.
+
+Not computed: set-up of the press brake; gas and electricity of the laser.
+
+### `inspection_plan`
+
+Can this gauge check this tolerance?. Is the instrument good enough for the size, and where do the limits of acceptance go?
+
+Inputs:
+
+- `size`: nominal size, mm (example: `20`)
+- `hole`: class (example: `"H7"`)
+- `data`: readings [operator][part][repeat], mm (example: `[[[20.004, 20.005], [20.011, 20.01], [20.017, 20.018], [20.008, 20.008], [20.014, 20.013]], [[20.005, 20.005], [20.011, 20.012], [20.018, 20.017], [20.008, 20.009], [20.014, 20.015]]]`)
+- `u`: standard uncertainty of the instrument, mm (example: `0.0008`)
+- `value`: a reading to judge, mm (example: `20.0195`)
+
+Steps:
+
+1. `limits`, with `iso_fit`: limits of the size
+2. `band`, with `math_eval`: width of the tolerance, mm. Formula: `(u-l)*1000`, u = `limits.hole_max`, l = `limits.hole_min`
+3. `study`, with `gauge_rr`: share of the tolerance used by the gauge
+4. `total`, with `math_eval`: uncertainty with people and repeats. Formula: `sqrt(a^2+b^2)`, a = `study.grr`, b = `u`
+5. `low`, with `math_eval`: lower limit, mm. Formula: `1000*x`, x = `limits.hole_min`
+6. `high`, with `math_eval`: upper limit, mm. Formula: `1000*x`, x = `limits.hole_max`
+7. `judge`, with `conformity`: accept or refuse
+
+Rules for the shape:
+
+- Measure at 20 C, or correct with length_measurement.
+- A gauge should take less than a tenth of the tolerance.
+
+Not computed: calibration of the instrument; sampling of a lot.

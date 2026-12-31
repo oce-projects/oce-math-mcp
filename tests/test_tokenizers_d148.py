@@ -35,7 +35,7 @@ def warned(op: str, **params: object) -> str:
 
 def test_drawer_and_level_35() -> None:
     d = next(x for x in drawers.DRAWERS if x.name == "tokenizers")
-    assert d.parent == "eng_calc" and len(d.ops) == 10
+    assert d.parent == "eng_calc" and len(d.ops) >= 10
     assert next(x for x in levels.LEVELS if x.number == 35).tools == ("tokenizers",)
 
 

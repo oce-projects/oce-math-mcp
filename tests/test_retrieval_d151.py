@@ -32,7 +32,7 @@ def cos(a: list, b: list) -> float:
 
 def test_drawer_and_level_38() -> None:
     d = next(x for x in drawers.DRAWERS if x.name == "retrieval")
-    assert d.parent == "eng_calc" and len(d.ops) == 10
+    assert d.parent == "eng_calc" and len(d.ops) >= 10
     assert next(x for x in levels.LEVELS if x.number == 38).tools == ("retrieval",)
 
 

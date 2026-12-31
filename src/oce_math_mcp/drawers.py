@@ -710,17 +710,17 @@ DRAWERS: tuple[Drawer, ...] = (
     Drawer(
         "optimization",
         "eng_calc",
-        "Optimization and operations research (D129). Put the inputs in params. transportation: "
-        "supply, demand, cost (rows x columns), maximize. assignment: cost matrix, maximize. "
-        "Graphs: edges [[from, to, weight or capacity]], nodes are numbers or names. "
-        "shortest_path: edges, source, target, directed (default true; negative weights by "
-        "Bellman-Ford). max_flow: edges, source, sink (min cut too). min_spanning_tree: edges, "
-        "maximize. knapsack: values, weights (integers), capacity, kind zero_one, bounded "
-        "(counts) or unbounded. quadratic_program: Q, c, A_eq, b_eq, A_ub, b_ub (convex, KKT "
-        "multipliers). critical_path: activities [{name, duration or optimistic, most_likely, "
-        "pessimistic, after}]. General LP and MILP: math_numeric linprog."
-        " game_matrix: payoff of the row player, payoff_column when the game is not zero-sum, rows, columns: "
-        "equilibria and mixed strategies.",
+        "Optimization and operations research (D129). Put the inputs in params. transportation: supply, demand, "
+        "cost (rows x columns), maximize. assignment: cost matrix, maximize. Graphs: edges [[from, to, weight or "
+        "capacity]], nodes are numbers or names. shortest_path: edges, source, target, directed (default true; "
+        "negative weights by Bellman-Ford). max_flow: edges, source, sink (min cut too). min_spanning_tree: "
+        "edges, maximize. knapsack: values, weights (integers), capacity, kind zero_one, bounded (counts) or "
+        "unbounded. quadratic_program: Q, c, A_eq, b_eq, A_ub, b_ub (convex, KKT multipliers). critical_path: "
+        "activities [{name, duration or optimistic, most_likely, pessimistic, after}]. General LP and MILP: "
+        "math_numeric linprog. game_matrix: payoff of the row player, payoff_column when the game is not "
+        "zero-sum, rows, columns: equilibria and mixed strategies. cutting_stock: pieces [[length, number], ...] "
+        "with stock a length, or [[width, height, number], ...] with stock [width, height], kerf, price: bars or "
+        "sheets needed, cutting patterns.",
         (
             "transportation",
             "assignment",
@@ -731,6 +731,7 @@ DRAWERS: tuple[Drawer, ...] = (
             "quadratic_program",
             "critical_path",
             "game_matrix",
+            "cutting_stock",
         ),
         fields=("params",),
     ),
@@ -880,11 +881,12 @@ DRAWERS: tuple[Drawer, ...] = (
         "print_speed, line_width, layer_height, filament_diameter, acceleration, e_steps_per_mm, e_jerk. "
         "delta_kinematics: radius, diagonal_rod, position or carriages. corexy: x, y or a, b; feed_x, feed_y, "
         "steps_per_mm. extrusion_flow: print_speed, line_width, layer_height, filament_diameter, max_flow, "
-        "steps_per_mm, e_steps_per_mm, max_step_rate, length. SI units or [value, unit] from here. axis_drive: "
-        "type screw or belt, mass, force, speed, acceleration, lead or pulley_d, holding_torque, motor_current, "
-        "inductance, supply_voltage: torque of the stepper, lost steps. hotend_power: material, flow or "
-        "print_speed with line_width and layer_height, melt_length: heater and largest flow. heated_bed: width, "
-        "length, T_bed, mass, power or time, voltage.",
+        "steps_per_mm, e_steps_per_mm, max_step_rate, length. SI units or [value, unit] from here. hotend_power: "
+        "material, flow or print_speed with line_width and layer_height, melt_length: heater and largest flow. "
+        "heated_bed: width, length, T_bed, mass, power or time, voltage, thickness with supports_span (growth, "
+        "sag). extruder_push: flow, nozzle_d, K, n, motor_torque, ratio, gear_d: pressure in the nozzle, push of "
+        "the extruder, largest flow. print_job: volume, area, height, layer_height, line_width, walls, infill, "
+        "speed, acceleration, max_flow, price: time, mass, filament, cost.",
         (
             "steps_per_mm",
             "trapezoid_move",
@@ -894,9 +896,10 @@ DRAWERS: tuple[Drawer, ...] = (
             "delta_kinematics",
             "corexy",
             "extrusion_flow",
-            "axis_drive",
             "hotend_power",
             "heated_bed",
+            "extruder_push",
+            "print_job",
         ),
         fields=("params",),
     ),
@@ -963,7 +966,8 @@ DRAWERS: tuple[Drawer, ...] = (
         "utilisation_factor, maintenance_factor. lightning_risk: length, width, height, ground_flash_density, "
         "location_factor, tolerable_frequency. pv_string: Voc, Vmp, Isc, beta_voc, tolerance (of the data sheet, "
         "0.03), T_min, T_max, V_max, V_mppt_min, V_mppt_max, V_start, I_max, mppt_count, mppt_power, "
-        "module_power: modules in series and in parallel.",
+        "module_power: modules in series and in parallel. power_budget: loads [{name, power or current, voltage, "
+        "duty, peak, length}], voltage, margin: power supply, fuses and wires of a machine.",
         (
             "demand_current",
             "power_factor_correction",
@@ -971,6 +975,7 @@ DRAWERS: tuple[Drawer, ...] = (
             "lighting_lumen",
             "lightning_risk",
             "pv_string",
+            "power_budget",
         ),
         fields=("params",),
     ),
@@ -1483,7 +1488,8 @@ DRAWERS: tuple[Drawer, ...] = (
         "service_factor, stiffness, J_motor, J_load) or clamp (d, screws, size, grade): size, natural frequency, "
         "torque of a split hub. bearing_pair: Fr_A, Fr_B, Fa, Y_A, Y_B, C_A, C_B, n, type: thrust that tapered or"
         " angular bearings give each other, life. oil_film: kind line or point, F, length, R_x, speed, viscosity,"
-        " roughness_1: oil film between rolling surfaces.",
+        " roughness_1: oil film between rolling surfaces. spindle_stiffness: d, span, overhang, k_front, k_rear, "
+        "force: stiffness at the nose, best span.",
         (
             "shaft_reactions",
             "shaft_torsion_bending",
@@ -1496,6 +1502,7 @@ DRAWERS: tuple[Drawer, ...] = (
             "shaft_coupling",
             "bearing_pair",
             "oil_film",
+            "spindle_stiffness",
         ),
         fields=("params",),
     ),
@@ -1513,7 +1520,9 @@ DRAWERS: tuple[Drawer, ...] = (
         "brake_clutch: kind disc (r_o, r_i, faces, theory), band (wrap_deg, r) or block (r); mu, F or "
         "torque_needed; inertia and omega: stop time and heat. gear_tooth: m, z1, z2, x1, x2, beta_deg, a, "
         "thinning, pin_d: profile shift, span over teeth, over pins, backlash. gear_strength: m, z1, z2, x1, x2, "
-        "b, T1 or P with n1, K_A, K_V, K_beta, sigma_F_lim, sigma_H_lim: ISO 6336 safety of root and flank.",
+        "b, T1 or P with n1, K_A, K_V, K_beta, sigma_F_lim, sigma_H_lim: ISO 6336 safety of root and flank. "
+        "timing_belt: pitch, z1, z2, center or belt_teeth, force or torque, strand_stiffness, mass_per_length: "
+        "toothed belt length, tension, stretch.",
         (
             "gear_spur",
             "gear_contact",
@@ -1526,6 +1535,7 @@ DRAWERS: tuple[Drawer, ...] = (
             "brake_clutch",
             "gear_tooth",
             "gear_strength",
+            "timing_belt",
         ),
         fields=("params",),
     ),
@@ -1694,7 +1704,12 @@ DRAWERS: tuple[Drawer, ...] = (
         "volume, surface, chvorinov (s/m2), shrinkage, head and gate_time: modulus, riser, solidification, gates."
         " welding_heat: U, I, speed, efficiency, composition {C, Mn, Cr, Mo, V, Ni, Cu} in %, thickness, preheat,"
         " HD (hydrogen of the filler): heat input, carbon equivalent, t8/5, preheat needed. hardness_convert: one"
-        " of HV, HB, HRC, Rm; or carbon (%): other scales, strength, hardness after quenching.",
+        " of HV, HB, HRC, Rm; or carbon (%): other scales, strength, hardness after quenching. adhesive_joint: "
+        "force, width, overlap, t1, t2, E1, E2, G, bond, strength: glued lap joint. coating_thickness: metal or "
+        "kind anodizing, current_density (A/m2), time or thickness, area, d: electroplating. temper_equivalent: "
+        "T, time, T_new or time_new, curve [[T, hardness], ...], hardness: tempering of steel. mold_filling: "
+        "volume, time, wall, flow_length, flow_width, K, n, runner_d; core_d, core_length, E_hot, shrinkage: "
+        "injection pressure, ejection force.",
         (
             "sheet_bend",
             "sheet_blanking",
@@ -1703,6 +1718,10 @@ DRAWERS: tuple[Drawer, ...] = (
             "casting",
             "welding_heat",
             "hardness_convert",
+            "adhesive_joint",
+            "coating_thickness",
+            "temper_equivalent",
+            "mold_filling",
         ),
         fields=("params",),
     ),
@@ -1716,7 +1735,15 @@ DRAWERS: tuple[Drawer, ...] = (
         " pocket_depth, force, wall_t, wall_h: corner radii, bending of end mill and wall. gantry_stiffness: "
         "force, span, E, I, J, offset of the tool, ends: deflection of the beam. rail_load: force_x, force_y, "
         "force_z, point, rail_spacing, carriage_spacing, C, C0: load of four carriages, life. laser_spot: power, "
-        "wavelength, beam_d with focal_length or spot_d, speed, absorption: spot, depth, danger to the eye.",
+        "wavelength, beam_d with focal_length or spot_d, speed, absorption, thickness: spot, depth, fastest cut, "
+        "danger to the eye. machining_time: cuts [{kind turn, face, mill or drill, length, width, D, speed "
+        "(m/min) or n, f or fz, teeth, stock, depth}], batch, setup, machine_rate: time and cost of a part. "
+        "workholding_force: kind vise, clamps or chuck, force, lift, torque with radius, mu, safety, height with "
+        "arm, jaw_mass with n: clamping force. drilling_tapping: kind drill (d, f, n, kc11, mc, depth, pilot_d, "
+        "peck) or tap (size, kc11, engagement): thrust, torque, time, hole. chatter_lobes: process milling or "
+        "turning, frequency, stiffness, damping, kt, kr, teeth, d, width, n, depth: stable depth at every speed. "
+        "axis_drive: type screw or belt, mass, force, speed, acceleration, lead or pulley_d, holding_torque, "
+        "motor_current, inductance, supply_voltage, motor_inertia: torque of the stepper, lost steps, resonance.",
         (
             "cnc_machining",
             "milling_force",
@@ -1725,6 +1752,11 @@ DRAWERS: tuple[Drawer, ...] = (
             "gantry_stiffness",
             "rail_load",
             "laser_spot",
+            "machining_time",
+            "workholding_force",
+            "drilling_tapping",
+            "chatter_lobes",
+            "axis_drive",
         ),
         fields=("params",),
     ),
@@ -1732,17 +1764,19 @@ DRAWERS: tuple[Drawer, ...] = (
         "reliability_production",
         "eng_calc",
         "Reliability, maintenance and production (D163). component_reliability: mtbf or shape and scale "
-        "(Weibull), time, target; or a test: hours, failures, confidence. system_reliability: block "
-        '{"series": [0.99, {"parallel": [0.9, 0.9]}, {"k": 2, "of": [...]}]}, common_cause. availability: '
-        "mtbf, mttr, logistic_delay, preventive_hours, target: downtime a year, copies needed. spare_parts: "
-        "mtbf or failure_rate, units, period, service_level: spares to keep. replacement_age: shape, scale, "
-        "cost_planned, cost_failure: when to change a part before it breaks. inventory_lot: demand a year, "
-        "order_cost, unit_cost, holding_rate, lead_time, demand_deviation, service_level: lot and reorder "
-        "point. line_cycle: available_time, demand, task_times: takt and stations; planned_time, downtime, "
-        "ideal_cycle, pieces, good_pieces: OEE. safety_function: category B, 1, 2, 3 or 4, mttf_d (years, each "
-        "channel), dc, ccf_score; or pfh_parts with pl_parts for the chain; required a to e: performance level (PL) and "
-        "if it is reached. backup_plan: "
-        "data, daily_change, keep_fulls, daily_kept, compression, rate, window, copies: space and time.",
+        '(Weibull), time, target; or a test: hours, failures, confidence. system_reliability: block {"series": '
+        '[0.99, {"parallel": [0.9, 0.9]}, {"k": 2, "of": [...]}]}, common_cause. availability: mtbf, mttr, '
+        "logistic_delay, preventive_hours, target: downtime a year, copies needed. spare_parts: mtbf or "
+        "failure_rate, units, period, service_level: spares to keep. replacement_age: shape, scale, cost_planned,"
+        " cost_failure: when to change a part before it breaks. inventory_lot: demand a year, order_cost, "
+        "unit_cost, holding_rate, lead_time, demand_deviation, service_level: lot and reorder point. line_cycle: "
+        "available_time, demand, task_times: takt and stations; planned_time, downtime, ideal_cycle, pieces, "
+        "good_pieces: OEE. safety_function: category B, 1, 2, 3 or 4, mttf_d (years, each channel), dc, "
+        "ccf_score; or pfh_parts with pl_parts for the chain; required a to e: performance level (PL) and if it "
+        "is reached. backup_plan: data, daily_change, keep_fulls, daily_kept, compression, rate, window, copies: "
+        "space and time. gauge_rr: data [operator][part][reading], tolerance: repeatability and reproducibility "
+        "of a gauge. length_measurement: length, T_part, T_scale (to 20 C); thread_d, P (three wires); sine_bar, "
+        "angle_deg: corrected measures.",
         (
             "component_reliability",
             "system_reliability",
@@ -1753,6 +1787,8 @@ DRAWERS: tuple[Drawer, ...] = (
             "line_cycle",
             "safety_function",
             "backup_plan",
+            "gauge_rr",
+            "length_measurement",
         ),
         fields=("params",),
     ),

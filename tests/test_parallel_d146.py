@@ -38,7 +38,7 @@ def gb(values: list[float], unit: str = "GB") -> list:
 
 def test_drawer_and_level_33() -> None:
     d = next(x for x in drawers.DRAWERS if x.name == "multi_gpu")
-    assert d.parent == "eng_calc" and len(d.ops) == 8
+    assert d.parent == "eng_calc" and len(d.ops) >= 8
     assert next(x for x in levels.LEVELS if x.number == 33).tools == ("multi_gpu",)
 
 

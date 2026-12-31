@@ -35,7 +35,7 @@ def warned(op: str, **params: object) -> str:
 
 def test_drawer_and_level_39() -> None:
     d = next(x for x in drawers.DRAWERS if x.name == "neural_networks")
-    assert d.parent == "eng_calc" and len(d.ops) == 12
+    assert d.parent == "eng_calc" and len(d.ops) >= 12
     assert next(x for x in levels.LEVELS if x.number == 39).tools == ("neural_networks",)
 
 

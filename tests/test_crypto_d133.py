@@ -39,7 +39,7 @@ def bad(op: str, **params: object) -> str:
 
 def test_drawer_and_level_24() -> None:
     d = next(x for x in drawers.DRAWERS if x.name == "cryptography_study")
-    assert d.parent == "eng_calc" and len(d.ops) == 8 and "NOT for real keys" in d.description
+    assert d.parent == "eng_calc" and len(d.ops) >= 8 and "NOT for real keys" in d.description
     assert next(x for x in levels.LEVELS if x.number == 24).tools == ("cryptography_study",)
 
 

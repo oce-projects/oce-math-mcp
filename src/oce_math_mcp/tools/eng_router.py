@@ -284,6 +284,7 @@ def _rail(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         "steps",
         "microsteps",
         "vertical",
+        "rotor_teeth",
     ),
 )
 def _axis(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
@@ -364,6 +365,16 @@ def _axis(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
             ctx.units["corner_rpm"] = "rpm"
             parts.append(
                 f"the motor keeps its torque up to about {fmt_sig(corner * 30 / math.pi, 3)} rpm"
+            )
+        if p.get("rotor_teeth") is not None or p.get("motor_inertia") is not None:
+            # the rotor swings around each step like a spring of rate p T_hold
+            teeth = number(p, "rotor_teeth", None, 50.0)
+            swing = math.sqrt(teeth * hold / (j + m * per_rad**2)) / (2 * math.pi)
+            out["resonance"] = swing
+            out["resonance_rpm"] = swing * 60 / number(p, "steps", None, 200.0)
+            ctx.units |= {"resonance": "Hz", "resonance_rpm": "rpm"}
+            parts.append(
+                f"it vibrates near {fmt_sig(out['resonance_rpm'], 3)} rpm: cross that speed quickly or use microsteps"
             )
         out |= {
             "available_torque": 0.7 * room,

@@ -5,7 +5,7 @@
 
 ## Badges
 
-![Version](https://img.shields.io/badge/version-0.46.0-blue)
+![Version](https://img.shields.io/badge/version-0.47.0-blue)
 ![Python](https://img.shields.io/badge/python-3.12%2B-blue)
 ![Platform](https://img.shields.io/badge/platform-windows%20%7C%20linux-lightgrey)
 ![License](https://img.shields.io/badge/license-Apache--2.0-green)
@@ -13,7 +13,7 @@
 A mathematics MCP (Model Context Protocol) server for any language model that can call tools, local
 or hosted, through any MCP client. It lets the model work on calculations that it cannot do in its
 head: exact arithmetic, symbolic algebra, calculus, number theory, numerical methods, answer checking,
-the Italian calendar, 3D geometry for CAD/CNC, formal proofs in Lean 4 and 572 engineering, physics,
+the Italian calendar, 3D geometry for CAD/CNC, formal proofs in Lean 4 and 588 engineering, physics,
 chemistry and AI-model operations (memory and speed, hardware, quantization, architecture, training, search).
 It also holds 116 [guided projects](docs/PROJECTS.md), from a scaffold to a circuit board: it says what to ask, runs
 every calculation in order and passes each result to the next one.
@@ -22,11 +22,11 @@ Any AI with MCP access can use it, local or in the cloud: assistants such as Cla
 OpenAI Codex and Gemini CLI, and local models run through an MCP client. A model without an MCP client
 can use the same tools as function definitions (step 4).
 
-**Status: version 0.46.0.** All 78 tools answer: the 10 computation tools, the 4 largest split into
+**Status: version 0.47.0.** All 78 tools answer: the 10 computation tools, the 4 largest split into
 drawers of at most 12 operations (decision D122), grouped into 55 numbered levels that a client can
 list one by one (decision D123, table in "Levels" below). Levels 16-55 were added one subject at a
-time (decisions D124-D183); level 10 has 2D and 3D frames (decision D126). The contract defines 703
-operations and all 703 are implemented (for `eng_calc` a test compares the contract with the code).
+time (decisions D124-D184); level 10 has 2D and 3D frames (decision D126). The contract defines 719
+operations and all 719 are implemented (for `eng_calc` a test compares the contract with the code).
 
 ## Contents
 
@@ -86,15 +86,15 @@ computation tools instead; every name of both sets can always be called.
 | `eng_chemistry` | molar mass, stoichiometry, pH, solutions, kinetics, electrochemistry, electronegativity, titration, distillation, reactors, equilibrium | 11 |
 | `control_signals` | control systems, signals and PLC timing, Kalman filter, sensor fusion, spectrum | 12 |
 | `statistics` | tests, intervals, regression, ANOVA, Bayes, Markov chains, interpolation | 10 |
-| `optimization` | networks, transport, knapsack, quadratic programming, critical path, matrix games | 9 |
+| `optimization` | networks, transport, knapsack, quadratic programming, critical path, matrix games, cutting of bars and sheets | 10 |
 | `finance` | loans, bonds, options, cost of capital, depreciation, investment appraisal, portfolio risk, scenarios, property, company value | 12 |
 | `vehicle_energy` | road load, EV range, battery packs, solar PV, wind, gear motors, storage, charging, drive cycles, braking, cornering, brushless motors | 12 |
 | `information_codes` | entropy, Huffman, Hamming, CRC, checksums, channel capacity, link budget, BER, RAID, subnets, network delay, logic | 12 |
 | `cryptography_study` | RSA, Diffie-Hellman, ElGamal, elliptic curves, classical ciphers, hashes (for study, not for real keys) | 8 |
-| `printer_motion` | firmware motion of 3D printers: steps/mm, trapezoids, junction deviation, input shaping, linear advance, delta, CoreXY; motors of the axes of printers and small mills, hot end, heated bed | 11 |
+| `printer_motion` | firmware motion of 3D printers: steps/mm, trapezoids, junction deviation, input shaping, linear advance, delta, CoreXY; hot end, heated bed, push of the extruder, time and cost of a print | 12 |
 | `printed_parts` | design of 3D-printed parts, for any CAD program: walls, holes and fits, screws, inserts, nuts, printed threads, snap hooks and round lids, strength along and across the layers, orientation, press fits, shrinkage and heat, overhangs, living hinges | 12 |
 | `electrical_installations` | voltage drop, short circuit, overload, earthing, disconnection times, losses and economic section of cables | 6 |
-| `electrical_loads` | demand of a panel, power-factor correction, motor starting, lighting, lightning risk, strings of solar modules | 6 |
+| `electrical_loads` | demand of a panel, power-factor correction, motor starting, lighting, lightning risk, strings of solar modules, power supply of a machine | 7 |
 | `acoustics_building` | reverberation, sound insulation, noise, room modes, absorbers, U-value, Glaser, heat load | 8 |
 | `materials` | composites and laminates, fracture mechanics, crack growth, creep, strain life, rainflow, diffusion | 8 |
 | `nuclear_radiation` | reactor criticality and kinetics, decay heat, shielding, gamma dose, ICRP weighting, counting | 8 |
@@ -111,17 +111,17 @@ computation tools instead; every name of both sets can always be called.
 | `uncertainty_tolerances` | measurement uncertainty and tolerances: budget of a formula (GUM), Monte Carlo, coverage factor, rounding, comparison of results, conformity to limits, Cp and Cpk, tolerance chains, hole and shaft fits, limits of ISO 286, position tolerance of holes | 12 |
 | `projects` | guided projects of ten trades (list, guide, run) and chains of calculations where a result enters the next step | 4 |
 | `design_common` | operating point of two curves, duty cycle and battery life, load combinations, heating of a machine, stiffness of a chain of parts, motor selection, cost of a part and of works; round shafts with ball bushings, kinematic mount of a head, grippers, heat of a stepper motor | 12 |
-| `bearings_drives` | loads on the bearings of a shaft, shaft stress, critical speed, life of rolling bearings with constant or changing loads, plain bearings, wear of bushings, screws and linear guides; pairs of tapered bearings, oil film, couplings and split hubs | 11 |
-| `gears_belts` | spur, planetary, worm and bevel gears, tooth contact, belts, chains, ropes, brakes and clutches; teeth with profile shift and their measures, ISO 6336 strength | 11 |
+| `bearings_drives` | loads on the bearings of a shaft, shaft stress, critical speed, life of rolling bearings with constant or changing loads, plain bearings, wear of bushings, screws and linear guides; pairs of tapered bearings, oil film, couplings and split hubs, spindles | 12 |
+| `gears_belts` | spur, planetary, worm and bevel gears, tooth contact, belts, chains, ropes, brakes and clutches; teeth with profile shift and their measures, ISO 6336 strength, toothed belts | 12 |
 | `constructions` | buckling resistance with imperfections, snow and wind, concrete and timber sections, stairs and ramps, facade anchors | 6 |
 | `soil_foundations` | footings, bearing capacity, settlement, earth pressure, retaining walls, slopes | 6 |
 | `surveying` | distances and courses on the Earth, UTM coordinates, traverses, earthwork, weighted areas, standard atmosphere, tides | 7 |
 | `power_boards` | switching converters, MOSFET losses, tracks and vias, controlled impedance, preferred values, any linear circuit, noise, active filters, digital lines, antennas, strain bridges | 11 |
 | `piston_engines` | power and consumption of a piston engine, pressure degree by degree, crank torque and flywheel, balance, valves and cams, tuned pipes, mixture and exhaust gas; do the parts fit, knock, torsional vibration, oil pump | 11 |
 | `boats_aircraft` | stability and resistance of a hull, propellers, anchoring, performance of an aircraft, hover of a drone, flight of a rocket | 7 |
-| `forming_molding` | bending of sheet with flat length and springback, blanking, deep drawing, injection moulding, casting, heat of welding and preheat, hardness | 7 |
-| `machine_tools` | cutting speed, feed and power, force of milling, deflection of a tool, milled pockets and walls, stiffness of the gantry, rails, laser cutting | 7 |
-| `reliability_production` | reliability of a part and of a system, availability, spare parts, replacement age, order quantity, takt and OEE, safety functions, backups | 9 |
+| `forming_molding` | bending of sheet with flat length and springback, blanking, deep drawing, injection moulding, casting, heat of welding and preheat, hardness, glued joints, plating and anodizing, tempering, filling of a mould and ejection | 11 |
+| `machine_tools` | cutting speed, feed and power, force of milling, deflection of a tool, milled pockets and walls, stiffness of the gantry, rails, motors of the axes, laser cutting, chatter, clamping of the part, drilling and tapping, machining time | 12 |
+| `reliability_production` | reliability of a part and of a system, availability, spare parts, replacement age, order quantity, takt and OEE, safety functions, backups, gauge study, corrected measures | 11 |
 | `building_services` | radiators and heated floors, heat pumps, expansion vessels, flues, air ducts, cooling load | 6 |
 | `water_sun` | water demand, rain, tanks, sun on a tilted plane, solar collectors, hourly energy balance | 6 |
 | `oil_hydraulics` | power units and hydraulic lines: flows of the cylinders, cycle with accumulator, pump, steel tubes and hoses for flow and pressure, tank levels, heating of the oil, pilot oil, terminals of the board, viscosity of the oil, calibrated holes | 12 |
@@ -314,7 +314,7 @@ and `OCE_MATH_LEVELS` lists only the chosen ones:
 - A wrong value stops the server at start with a message that gives the valid levels.
 - The numbers never change once released: new levels are added at the end.
 
-Level 1 lists 3 tools in 3,890 characters of schema; all 78 drawers take 209,273. The size of every
+Level 1 lists 3 tools in 3,890 characters of schema; all 78 drawers take 213,843. The size of every
 level is in the spec (`docs/spec/SPEC_OCE_MATH_MCP_V3.md`, section "Levels").
 
 Levels 1-17 stay below 64,434 characters (OpenAI functions, compact JSON): the size of the tools of
@@ -384,14 +384,14 @@ calls with known answers. It prints a JSON report and exits with code 0 only if 
 ```json
 {
   "ok": true,
-  "server_version": "0.46.0",
+  "server_version": "0.47.0",
   "python": "3.12.13",
   "tools": 78,
   "checks": [
     {
       "name": "initialize",
       "ok": true,
-      "detail": "oce-math-mcp 0.46.0"
+      "detail": "oce-math-mcp 0.47.0"
     },
     {
       "name": "tools/list",
@@ -484,8 +484,8 @@ Only `lean_check` needs it. See [Lean 4 and Mathlib](#lean-4-and-mathlib).
 
 ### Platform
 
-Version 0.46.0 was tested on Ubuntu 22.04 (x86_64) with Python 3.12.13 (2026-12-31): `--self-check`
-passes and the test suite gives 4,275 passed and 9 skipped (Lean and `pyarrow` not installed). Earlier
+Version 0.47.0 was tested on Ubuntu 22.04 (x86_64) with Python 3.12.13 (2026-12-31): `--self-check`
+passes and the test suite gives 4,348 passed and 9 skipped (Lean and `pyarrow` not installed). Earlier
 versions were also tested on Windows 10 with Python 3.12.13 and 3.13.13; this one was not. On Linux the memory
 limit of the computing process is `RLIMIT_AS`: `/proc/<pid>/limits` of a worker shows 1,073,741,824
 bytes for `memory_mb = 1024`, and a 12.8 GB array is refused. Not tested: Lean on Linux, and macOS.

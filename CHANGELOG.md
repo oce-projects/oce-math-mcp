@@ -2,6 +2,16 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.47.0 - 2026-12-31
+
+- **Workshop and 3D printer (D184), 16 new operations**: `machining_time`, `workholding_force`, `drilling_tapping`, `chatter_lobes`,
+  `spindle_stiffness`, `timing_belt`, `cutting_stock` (bars with the least waste, sheets), `adhesive_joint`, `coating_thickness`,
+  `temper_equivalent`, `mold_filling`, `extruder_push`, `print_job` (time, filament, cost), `power_budget`, `gauge_rr`, `length_measurement`.
+- `axis_drive`: resonance of the stepper. `heated_bed`: growth and sag of the plate. `laser_spot`: fastest cut through a thickness.
+- Eleven guided projects, first of all **`printer_300_cube`: from a print volume to a whole CoreXY printer** in 36 steps, with frame,
+  belts, motors, bed, hot end, supply and cost. Then `chatter_free_milling`, `vise_fixturing`, `cut_list_job`, `machined_batch_cost`,
+  `injection_mold_full`, `quench_temper_shaft`, `plated_part_fit`, `glued_joint`, `sheet_nesting_job`, `inspection_plan`.
+
 ## 0.46.0 - 2026-12-31
 
 - **Five full drawers are split inside their level** (D182): 78 tools instead of 73, still 55 levels and at most 12 operations each. New:

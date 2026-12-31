@@ -2934,6 +2934,33 @@
    ]
   }
  },
+ "cutting_stock": {
+  "tool": "eng_calc",
+  "subject": "optimization",
+  "title": "optimization: networks, transport, knapsack, QP, CPM",
+  "what": "cut list: bars, planks, plywood panels and sheets needed, cutting plan, waste, nesting",
+  "about": "pieces [[length, number], ...] with stock a length, or [[width, height, number], ...] with stock [width, height], kerf, price: bars or sheets needed, cutting patterns",
+  "keys": "kerf, pieces, price, rotate (yes|no), stock",
+  "example": {
+   "pieces": [
+    [
+     1.2,
+     4
+    ],
+    [
+     0.75,
+     6
+    ],
+    [
+     2.1,
+     3
+    ]
+   ],
+   "stock": 6,
+   "kerf": 0.003,
+   "price": 28
+  }
+ },
  "loan_schedule": {
   "tool": "eng_calc",
   "subject": "finance",
@@ -3519,41 +3546,6 @@
   "about": "print_speed, line_width, layer_height, filament_diameter, max_flow, steps_per_mm, e_steps_per_mm, max_step_rate, length. SI units or [value, unit] from here",
   "keys": "e_steps_per_mm, filament_diameter, layer_height, length, line_width, max_flow, max_step_rate, print_speed, steps_per_mm"
  },
- "axis_drive": {
-  "tool": "eng_calc",
-  "subject": "printer_motion",
-  "title": "3D printing: design of printed parts (walls, fits, snaps, screws, strength), motion of printers, hot end and bed",
-  "what": "stepper motor for an axis with ball screw or belt: torque, speed, lost steps",
-  "about": "type screw or belt, mass, force, speed, acceleration, lead or pulley_d, holding_torque, motor_current, inductance, supply_voltage: torque of the stepper, lost steps",
-  "keys": "acceleration, efficiency, force, friction, holding_torque, inductance, lead, mass, microsteps, motor_current, motor_inertia, pulley_d, ratio, resistance, screw_d, screw_length, speed, steps, supply_voltage, type (screw|belt), vertical (yes|no)",
-  "example": {
-   "type": "screw",
-   "mass": 12,
-   "force": 150,
-   "speed": [
-    3,
-    "m/min"
-   ],
-   "acceleration": 0.5,
-   "lead": [
-    5,
-    "mm"
-   ],
-   "screw_d": [
-    16,
-    "mm"
-   ],
-   "screw_length": 0.4,
-   "holding_torque": 1.9,
-   "motor_current": 2.8,
-   "inductance": [
-    3.2,
-    "mH"
-   ],
-   "resistance": 1.1,
-   "supply_voltage": 36
-  }
- },
  "hotend_power": {
   "tool": "eng_calc",
   "subject": "printer_motion",
@@ -3583,18 +3575,86 @@
   "subject": "printer_motion",
   "title": "3D printing: design of printed parts (walls, fits, snaps, screws, strength), motion of printers, hot end and bed",
   "what": "heated bed of a 3D printer: power, heating time, heat losses, current",
-  "about": "width, length, T_bed, mass, power or time, voltage",
-  "keys": "T_bed, T_room, cp, emissivity, insulation, insulation_k, length, mass, power, time, voltage, width",
+  "about": "width, length, T_bed, mass, power or time, voltage, thickness with supports_span (growth, sag)",
+  "keys": "E, T_bed, T_room, cp, emissivity, expansion, insulation, insulation_k, length, load, mass, power, supports_span, thickness, time, voltage, width",
   "example": {
-   "width": 0.35,
-   "length": 0.35,
+   "width": 0.31,
+   "length": 0.31,
    "T_bed": [
     100,
     "C"
    ],
    "mass": 1.6,
    "power": 500,
-   "voltage": 230
+   "thickness": [
+    4,
+    "mm"
+   ],
+   "supports_span": [
+    250,
+    "mm"
+   ],
+   "load": 10
+  }
+ },
+ "extruder_push": {
+  "tool": "eng_calc",
+  "subject": "printer_motion",
+  "title": "3D printing: design of printed parts (walls, fits, snaps, screws, strength), motion of printers, hot end and bed",
+  "what": "3D printer extruder force, nozzle pressure, filament slipping, gear ratio",
+  "about": "flow, nozzle_d, K, n, motor_torque, ratio, gear_d: pressure in the nozzle, push of the extruder, largest flow",
+  "keys": "K, efficiency, filament_d, flow, gear_d, grip, melt_d, melt_length, motor_torque, n, nozzle_d, nozzle_length, ratio",
+  "example": {
+   "flow": [
+    10,
+    "mm3/s"
+   ],
+   "nozzle_d": [
+    0.4,
+    "mm"
+   ],
+   "K": 4000,
+   "n": 0.5,
+   "motor_torque": 0.1,
+   "ratio": 3,
+   "gear_d": [
+    11,
+    "mm"
+   ]
+  }
+ },
+ "print_job": {
+  "tool": "eng_calc",
+  "subject": "printer_motion",
+  "title": "3D printing: design of printed parts (walls, fits, snaps, screws, strength), motion of printers, hot end and bed",
+  "what": "3D print time, weight of filament, cost of a print",
+  "about": "volume, area, height, layer_height, line_width, walls, infill, speed, acceleration, max_flow, price: time, mass, filament, cost",
+  "keys": "acceleration, area, copies, density, energy_price, filament_d, height, horizontal_area, infill, layer_change, layer_height, line_width, max_flow, power, price, segment, speed, top_bottom, travel_share, volume, walls, warm_up, waste",
+  "example": {
+   "volume": [
+    60,
+    "cm3"
+   ],
+   "area": [
+    220,
+    "cm2"
+   ],
+   "height": [
+    50,
+    "mm"
+   ],
+   "speed": [
+    100,
+    "mm/s"
+   ],
+   "acceleration": 3,
+   "max_flow": [
+    12,
+    "mm3/s"
+   ],
+   "price": 22,
+   "power": 120,
+   "energy_price": 0.25
   }
  },
  "print_wall": {
@@ -4008,6 +4068,38 @@
    "mppt_power": 4000,
    "pv_power_max": 8000,
    "module_power": 475
+  }
+ },
+ "power_budget": {
+  "tool": "eng_calc",
+  "subject": "electrical_loads",
+  "title": "electrical installations: cables, short circuit, protection, earthing; loads, power factor, motors, light, PV strings",
+  "what": "power supply of a machine: sum of loads, fuses, wire size at low voltage",
+  "about": "loads [{name, power or current, voltage, duty, peak, length}], voltage, margin: power supply, fuses and wires of a machine",
+  "keys": "drop_limit, length, loads, margin, simultaneity, voltage",
+  "example": {
+   "voltage": 24,
+   "length": 0.8,
+   "loads": [
+    {
+     "name": "bed",
+     "power": 300,
+     "duty": 0.6
+    },
+    {
+     "name": "hot end",
+     "power": 50,
+     "duty": 0.5
+    },
+    {
+     "name": "motors",
+     "power": 60
+    },
+    {
+     "name": "fans",
+     "current": 0.6
+    }
+   ]
   }
  },
  "reverberation_time": {
@@ -5770,6 +5862,43 @@
    ]
   }
  },
+ "spindle_stiffness": {
+  "tool": "eng_calc",
+  "subject": "bearings_drives",
+  "title": "bearings, bushings, shafts, screws and guides; gears, belts, chains, ropes, brakes",
+  "what": "spindle on two bearings: stiffness at the nose, bearing distance",
+  "about": "d, span, overhang, k_front, k_rear, force: stiffness at the nose, best span",
+  "keys": "E, bearing_dn, d, d_i, d_nose, dn_limit, force, friction_torque, k_front, k_rear, n, overhang, span",
+  "example": {
+   "d": [
+    30,
+    "mm"
+   ],
+   "span": [
+    120,
+    "mm"
+   ],
+   "overhang": [
+    50,
+    "mm"
+   ],
+   "k_front": [
+    200,
+    "N/um"
+   ],
+   "k_rear": [
+    100,
+    "N/um"
+   ],
+   "force": 200,
+   "n": [
+    12000,
+    "rpm"
+   ],
+   "dn_limit": 600000,
+   "friction_torque": 0.02
+  }
+ },
  "gear_spur": {
   "tool": "eng_calc",
   "subject": "gears_belts",
@@ -5947,6 +6076,28 @@
     1500,
     "MPa"
    ]
+  }
+ },
+ "timing_belt": {
+  "tool": "eng_calc",
+  "subject": "gears_belts",
+  "title": "bearings, bushings, shafts, screws and guides; gears, belts, chains, ropes, brakes",
+  "what": "toothed timing belt GT2 HTD: length, teeth, tension, stretch, frequency to tighten it",
+  "about": "pitch, z1, z2, center or belt_teeth, force or torque, strand_stiffness, mass_per_length: toothed belt length, tension, stretch",
+  "keys": "belt_teeth, center, force, loop, mass_per_length, n1, pitch, pretension, span, strand_stiffness, tension_allowed, torque, z1, z2",
+  "example": {
+   "pitch": [
+    2,
+    "mm"
+   ],
+   "z1": 20,
+   "z2": 60,
+   "center": [
+    150,
+    "mm"
+   ],
+   "torque": 0.4,
+   "tension_allowed": 150
   }
  },
  "column_resistance": {
@@ -7255,6 +7406,139 @@
    "HRC": 50
   }
  },
+ "adhesive_joint": {
+  "tool": "eng_calc",
+  "subject": "forming_molding",
+  "title": "forming, moulding, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
+  "what": "glued lap joint, adhesive bonding: shear stress, overlap length",
+  "about": "force, width, overlap, t1, t2, E1, E2, G, bond, strength: glued lap joint",
+  "keys": "E1, E2, G, bond, force, overlap, safety, strength, t1, t2, width",
+  "example": {
+   "force": 2000,
+   "width": [
+    25,
+    "mm"
+   ],
+   "overlap": [
+    15,
+    "mm"
+   ],
+   "t1": [
+    2,
+    "mm"
+   ],
+   "E1": [
+    70,
+    "GPa"
+   ],
+   "G": [
+    900,
+    "MPa"
+   ],
+   "strength": [
+    25,
+    "MPa"
+   ]
+  }
+ },
+ "coating_thickness": {
+  "tool": "eng_calc",
+  "subject": "forming_molding",
+  "title": "forming, moulding, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
+  "what": "electroplating, zinc or nickel plating, anodizing: thickness, time, change of diameter",
+  "about": "metal or kind anodizing, current_density (A/m2), time or thickness, area, d: electroplating",
+  "keys": "area, current_density, d, efficiency, kind (plating|anodizing), metal (zinc|nickel|copper_acid|copper_cyanide|chromium_hex|chromium_tri|tin|silver|gold), thickness, time",
+  "example": {
+   "metal": "zinc",
+   "current_density": 200,
+   "time": [
+    30,
+    "min"
+   ],
+   "area": 0.05,
+   "d": [
+    20,
+    "mm"
+   ]
+  }
+ },
+ "temper_equivalent": {
+  "tool": "eng_calc",
+  "subject": "forming_molding",
+  "title": "forming, moulding, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
+  "what": "tempering of quenched steel: equivalent time and temperature, hardness after tempering",
+  "about": "T, time, T_new or time_new, curve [[T, hardness], ...], hardness: tempering of steel",
+  "keys": "T, T_new, constant, curve, hardness, time, time_new",
+  "example": {
+   "T": [
+    550,
+    "C"
+   ],
+   "time": [
+    1,
+    "h"
+   ],
+   "T_new": [
+    500,
+    "C"
+   ],
+   "curve": [
+    [
+     400,
+     48
+    ],
+    [
+     500,
+     42
+    ],
+    [
+     600,
+     35
+    ]
+   ]
+  }
+ },
+ "mold_filling": {
+  "tool": "eng_calc",
+  "subject": "forming_molding",
+  "title": "forming, moulding, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
+  "what": "injection mold filling pressure, runner, ejection force, draft",
+  "about": "volume, time, wall, flow_length, flow_width, K, n, runner_d; core_d, core_length, E_hot, shrinkage: injection pressure, ejection force",
+  "keys": "E_hot, K, core_d, core_length, draft_deg, flow_length, flow_width, machine_pressure, mu, n, nu, runner_d, runner_length, shrinkage, time, volume, wall",
+  "example": {
+   "volume": [
+    20,
+    "cm3"
+   ],
+   "time": 1,
+   "wall": [
+    2,
+    "mm"
+   ],
+   "flow_length": [
+    100,
+    "mm"
+   ],
+   "flow_width": [
+    80,
+    "mm"
+   ],
+   "K": 10000,
+   "n": 0.35,
+   "runner_d": [
+    5,
+    "mm"
+   ],
+   "runner_length": [
+    80,
+    "mm"
+   ],
+   "machine_pressure": [
+    180,
+    "MPa"
+   ]
+  }
+ },
  "cnc_machining": {
   "tool": "eng_calc",
   "subject": "machine_tools",
@@ -7394,27 +7678,186 @@
   "subject": "machine_tools",
   "title": "forming, moulding, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
   "what": "laser cutter or engraver: focus spot, power density, cutting depth, eye safety distance",
-  "about": "power, wavelength, beam_d with focal_length or spot_d, speed, absorption: spot, depth, danger to the eye",
-  "keys": "M2, T_change, absorption, beam_d, cp, divergence_mrad, exposure_limit, focal_length, latent, power, rho, speed, spot_d, wavelength",
+  "about": "power, wavelength, beam_d with focal_length or spot_d, speed, absorption, thickness: spot, depth, fastest cut, danger to the eye",
+  "keys": "M2, T_change, absorption, beam_d, contour, cp, divergence_mrad, exposure_limit, focal_length, latent, power, rho, speed, spot_d, thickness, wavelength",
   "example": {
-   "power": 10,
+   "power": 1000,
    "wavelength": [
-    450,
+    1070,
     "nm"
    ],
    "spot_d": [
     0.1,
     "mm"
    ],
-   "speed": [
-    10,
-    "mm/s"
+   "absorption": 0.4,
+   "rho": 7850,
+   "cp": 600,
+   "T_change": 1500,
+   "latent": 270000,
+   "thickness": [
+    3,
+    "mm"
    ],
-   "absorption": 0.8,
-   "rho": 600,
-   "cp": 2000,
-   "T_change": 300,
-   "latent": 2000000
+   "contour": 2,
+   "exposure_limit": 50
+  }
+ },
+ "machining_time": {
+  "tool": "eng_calc",
+  "subject": "machine_tools",
+  "title": "forming, moulding, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
+  "what": "machining time of a part: turning, facing, milling, drilling, passes, batch, cost",
+  "about": "cuts [{kind turn, face, mill or drill, length, width, D, speed (m/min) or n, f or fz, teeth, stock, depth}], batch, setup, machine_rate: time and cost of a part",
+  "keys": "batch, cuts, load_time, machine_rate, rapid, setup, tool_change",
+  "example": {
+   "cuts": [
+    {
+     "kind": "turn",
+     "length": 0.1,
+     "D": 0.04,
+     "speed": 150,
+     "f": 0.0002,
+     "stock": 0.004,
+     "depth": 0.002
+    },
+    {
+     "kind": "drill",
+     "length": 0.03,
+     "D": 0.01,
+     "speed": 25,
+     "f": 0.00015,
+     "holes": 4
+    }
+   ],
+   "batch": 20,
+   "setup": [
+    30,
+    "min"
+   ],
+   "load_time": 60,
+   "machine_rate": 45
+  }
+ },
+ "workholding_force": {
+  "tool": "eng_calc",
+  "subject": "machine_tools",
+  "title": "forming, moulding, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
+  "what": "clamping force of a vise, clamps or chuck to hold a workpiece",
+  "about": "kind vise, clamps or chuck, force, lift, torque with radius, mu, safety, height with arm, jaw_mass with n: clamping force",
+  "keys": "arm, clamps, contact_area, force, height, jaw_mass, jaws, kind (vise|clamps|chuck), lift, mu, mu_base, n, pitch, pressure_limit, radius, safety, screw_d, torque",
+  "example": {
+   "kind": "vise",
+   "force": 800,
+   "lift": 200,
+   "screw_d": [
+    20,
+    "mm"
+   ],
+   "pitch": [
+    4,
+    "mm"
+   ],
+   "contact_area": [
+    1500,
+    "mm2"
+   ],
+   "pressure_limit": [
+    60,
+    "MPa"
+   ]
+  }
+ },
+ "drilling_tapping": {
+  "tool": "eng_calc",
+  "subject": "machine_tools",
+  "title": "forming, moulding, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
+  "what": "drilling thrust and torque, tapping torque, tap hole diameter",
+  "about": "kind drill (d, f, n, kc11, mc, depth, pilot_d, peck) or tap (size, kc11, engagement): thrust, torque, time, hole",
+  "keys": "P, breaking_torque, d, depth, engagement, f, kc11, kind (drill|tap), mc, n, peck, pilot_d, point_deg, size",
+  "example": {
+   "d": [
+    10,
+    "mm"
+   ],
+   "f": [
+    0.15,
+    "mm"
+   ],
+   "kc11": [
+    1700,
+    "MPa"
+   ],
+   "n": [
+    1000,
+    "rpm"
+   ],
+   "depth": [
+    30,
+    "mm"
+   ]
+  }
+ },
+ "chatter_lobes": {
+  "tool": "eng_calc",
+  "subject": "machine_tools",
+  "title": "forming, moulding, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
+  "what": "chatter, stability lobes, vibration of milling: stable depth of cut and best speed",
+  "about": "process milling or turning, frequency, stiffness, damping, kt, kr, teeth, d, width, n, depth: stable depth at every speed",
+  "keys": "angle_deg, d, damping, depth, frequency, kr, kt, mass, milling (down|up), n, n_max, n_min, process (milling|turning), stiffness, teeth, width",
+  "example": {
+   "frequency": 800,
+   "stiffness": [
+    8,
+    "N/um"
+   ],
+   "damping": 0.04,
+   "kt": [
+    700,
+    "MPa"
+   ],
+   "kr": 0.3,
+   "teeth": 3,
+   "d": [
+    12,
+    "mm"
+   ],
+   "width": [
+    6,
+    "mm"
+   ],
+   "n": [
+    12000,
+    "rpm"
+   ],
+   "depth": [
+    1,
+    "mm"
+   ]
+  }
+ },
+ "axis_drive": {
+  "tool": "eng_calc",
+  "subject": "machine_tools",
+  "title": "forming, moulding, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
+  "what": "stepper motor for an axis with ball screw or belt: torque, speed, lost steps",
+  "about": "type screw or belt, mass, force, speed, acceleration, lead or pulley_d, holding_torque, motor_current, inductance, supply_voltage, motor_inertia: torque of the stepper, lost steps, resonance",
+  "keys": "acceleration, efficiency, force, friction, holding_torque, inductance, lead, mass, microsteps, motor_current, motor_inertia, pulley_d, ratio, resistance, rotor_teeth, screw_d, screw_length, speed, steps, supply_voltage, type (screw|belt), vertical (yes|no)",
+  "example": {
+   "type": "screw",
+   "mass": 5,
+   "force": 50,
+   "speed": 0.05,
+   "acceleration": 1,
+   "lead": [
+    8,
+    "mm"
+   ],
+   "holding_torque": 1.2,
+   "motor_current": 2.8,
+   "inductance": 0.003,
+   "supply_voltage": 36,
+   "motor_inertia": 3e-05
   }
  },
  "component_reliability": {
@@ -7581,6 +8024,75 @@
    ],
    "compression": 1.4,
    "copies": 2
+  }
+ },
+ "gauge_rr": {
+  "tool": "eng_calc",
+  "subject": "reliability_production",
+  "title": "reliability, maintenance and production: MTBF, redundancy, availability, spares, replacement, lots, OEE, backups",
+  "what": "gauge repeatability and reproducibility study, measuring system analysis",
+  "about": "data [operator][part][reading], tolerance: repeatability and reproducibility of a gauge",
+  "keys": "data, sigma, tolerance",
+  "example": {
+   "data": [
+    [
+     [
+      10.1,
+      10.2
+     ],
+     [
+      9.8,
+      9.9
+     ],
+     [
+      10.4,
+      10.4
+     ]
+    ],
+    [
+     [
+      10.2,
+      10.2
+     ],
+     [
+      9.9,
+      9.8
+     ],
+     [
+      10.5,
+      10.4
+     ]
+    ]
+   ],
+   "tolerance": 1
+  }
+ },
+ "length_measurement": {
+  "tool": "eng_calc",
+  "subject": "reliability_production",
+  "title": "reliability, maintenance and production: MTBF, redundancy, availability, spares, replacement, lots, OEE, backups",
+  "what": "measure at 20 C, thermal correction of a length, three wire thread measurement, sine bar",
+  "about": "length, T_part, T_scale (to 20 C); thread_d, P (three wires); sine_bar, angle_deg: corrected measures",
+  "keys": "P, T_part, T_scale, abbe_offset, alpha_part, alpha_scale, angle_deg, blocks, length, misalign_deg, sine_bar, thread_d, tilt_deg, wire_d",
+  "example": {
+   "length": [
+    250,
+    "mm"
+   ],
+   "T_part": [
+    27,
+    "C"
+   ],
+   "T_scale": [
+    21,
+    "C"
+   ],
+   "alpha_part": 2.3e-05,
+   "abbe_offset": [
+    30,
+    "mm"
+   ],
+   "tilt_deg": 0.01
   }
  },
  "heat_emitter": {
