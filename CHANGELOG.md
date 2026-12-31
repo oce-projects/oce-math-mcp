@@ -2,6 +2,14 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.52.0 - 2026-12-31
+
+- **Vehicles, aircraft and boats (D189), 6 new operations**: `vehicle_suspension`, `gear_ratios` (speed in each gear, change points,
+  centrifugal clutch), `trailer_load`, `wing_spar_loads` (Schrenk, gusts, spar), `aircraft_stability` (neutral point, static margin),
+  `propeller_match` (engine and propeller of a boat).
+- `motor_constants` moved from `vehicle_energy` to `eng_electrical`.
+- Four guided projects: `light_aircraft_wing_tail`, `motorcycle_chassis`, `motor_boat_engine_match`, `trailer_complete`.
+
 ## 0.51.0 - 2026-12-31
 
 - **Experiments and choices (D188), 4 new operations**: `doe_design` (factorial, fractional, Box-Behnken and central composite plans,

@@ -210,7 +210,18 @@
   ["choose a material with two goals", "pareto_front"],
   ["should I buy or rent a machine", "buy_or_rent"],
   ["size of a database table with indexes", "io_rate"],
-  ["wifi signal through walls", "link_budget"]
+  ["wifi signal through walls", "link_budget"],
+  ["spring for a motorcycle fork", "vehicle_suspension"],
+  ["suspension sag", "vehicle_suspension"],
+  ["top speed in each gear", "gear_ratios"],
+  ["when to change gear", "gear_ratios"],
+  ["centrifugal clutch engagement rpm", "gear_ratios"],
+  ["weight on the tow hook of a trailer", "trailer_load"],
+  ["bending moment of a wing", "wing_spar_loads"],
+  ["gust load factor", "wing_spar_loads"],
+  ["centre of gravity of an RC plane", "aircraft_stability"],
+  ["static margin", "aircraft_stability"],
+  ["which pitch for my boat propeller", "propeller_match"]
  ],
  "held_out": [
   ["how thick must the wall of a gas cylinder be", "pressure_vessel"],

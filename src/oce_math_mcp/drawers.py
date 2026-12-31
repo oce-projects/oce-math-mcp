@@ -472,7 +472,9 @@ DRAWERS: tuple[Drawer, ...] = (
         "(two bodies, shells, effective gravity, Gauss's law, gravitomagnetism, gravitational waves). "
         "orbit_position: a body on its orbit (Kepler). cam_profile: lift, rise_deg, dwell_deg, return_deg, law "
         "(cycloidal, poly_345, valve), n, base_radius, follower roller or flat, roller_radius, mass, stiffness, "
-        "preload: acceleration, pressure angle, smallest radius, contact.",
+        "preload: acceleration, pressure angle, smallest radius, contact. vehicle_suspension: sprung_mass on a "
+        "wheel, sag, frequency or k_spring, motion_ratio, travel, damping_ratio, tyre_stiffness, deceleration "
+        "with mass, cg_height, wheelbase.",
         (
             "kinematics_dynamics",
             "vibration_1dof",
@@ -485,6 +487,7 @@ DRAWERS: tuple[Drawer, ...] = (
             "gravitation",
             "orbit_position",
             "cam_profile",
+            "vehicle_suspension",
         ),
         fields=("params",),
     ),
@@ -570,18 +573,17 @@ DRAWERS: tuple[Drawer, ...] = (
     Drawer(
         "eng_electrical",
         "eng_calc",
-        "Electrical engineering and electromagnetism: AC/DC circuits (Ohm, resistors and "
-        "conductances, coupled inductors), RLC filters, practical electronics (LED resistor, "
-        "op-amp circuits, Wheatstone bridge, 555 timer, thermistors), electric machines "
-        "(transformer, DC, induction and synchronous motors), Clarke/Park transforms, "
-        "electrostatics (Coulomb's law, fields and potentials of charges, capacitance of plates, "
-        "cylinders, wires and spheres, capacitor combinations, electric dipole), magnetism "
-        "(fields of wires, loops, solenoids and toroids, forces on wires, Lorentz force and "
-        "cyclotron motion), inductance (solenoids, toroids, coaxial cables, wires, loops, "
-        "Wheeler coils), electromagnetic induction (Faraday flux change, rotating coil, moving "
-        "rod), magnetic dipoles (field, vector potential, moment of a loop, torque, energy, "
-        "Larmor precession), magnetic circuits (magnetomotive force, reluctance, Hopkinson's "
-        "law).",
+        "Electrical engineering and electromagnetism: AC/DC circuits (Ohm, resistors and conductances, coupled "
+        "inductors), RLC filters, practical electronics (LED resistor, op-amp circuits, Wheatstone bridge, 555 "
+        "timer, thermistors), electric machines (transformer, DC, induction and synchronous motors), Clarke/Park "
+        "transforms, electrostatics (Coulomb's law, fields and potentials of charges, capacitance of plates, "
+        "cylinders, wires and spheres, capacitor combinations, electric dipole), magnetism (fields of wires, "
+        "loops, solenoids and toroids, forces on wires, Lorentz force and cyclotron motion), inductance "
+        "(solenoids, toroids, coaxial cables, wires, loops, Wheeler coils), electromagnetic induction (Faraday "
+        "flux change, rotating coil, moving rod), magnetic dipoles (field, vector potential, moment of a loop, "
+        "torque, energy, Larmor precession), magnetic circuits (magnetomotive force, reluctance, Hopkinson's "
+        "law). motor_constants: Kv (rpm/V) or Kt, R, V, I0, I or n, turns and new_turns: brushless motor, "
+        "efficiency, rewinding.",
         (
             "circuit_ac_dc",
             "rlc_filter",
@@ -594,6 +596,7 @@ DRAWERS: tuple[Drawer, ...] = (
             "electromagnetic_induction",
             "magnetic_dipole",
             "magnetic_circuit",
+            "motor_constants",
         ),
         fields=("params",),
     ),
@@ -779,24 +782,21 @@ DRAWERS: tuple[Drawer, ...] = (
     Drawer(
         "vehicle_energy",
         "eng_calc",
-        "Vehicles, batteries and renewable energy (D131). Put the inputs in params, SI or [value, "
-        '"unit"]. road_load: mass, cd, frontal_area, crr, grade (rise/run), speed, acceleration, '
-        "rotational_mass_factor, or power (top speed). ev_range: battery_energy, usable_fraction, "
-        "mass, cd, frontal_area, speed, drivetrain_efficiency, auxiliary_power, or consumption "
-        "(J/m). battery_pack: cell_voltage, cell_capacity (Ah), series, parallel, cell_mass, "
-        "cell_resistance, c_rate or current, peukert. solar_pv: mode sun_position (latitude, "
-        "day_of_year, solar_time), module (p_stc, gamma, noct, irradiance, ambient), "
-        "daily_energy. wind_turbine: diameter, wind_speed, cp (<= 16/27), rpm, weibull_k and "
-        "weibull_c, altitude. gear_motor: stall_torque, no_load_speed, ratio, efficiency, "
-        "load_torque, or motor_inertia and load_inertia. energy_storage: kind flywheel, "
-        "pumped_hydro, capacitor, compressed_air. charging: energy, power, efficiency, soc_start, "
-        "soc_end, price per kWh."
-        " drive_cycle: speeds (m/s) every step s, mass, cd, frontal_area, crr, efficiency, regeneration, "
-        "auxiliary_power, battery_energy: consumption and range. vehicle_braking: speed, mu, wheelbase, "
-        "cg_height, front_share, brake_front_share, mass, disc_mass, reaction_time, grade. vehicle_cornering:"
-        " radius, mu, speed, track, cg_height, bank_deg, wheelbase, stiffness_front, stiffness_rear, mass. "
-        "motor_constants: Kv (rpm/V) or Kt, R, V, I0, I or n, turns and new_turns: brushless motor, "
-        "efficiency, rewinding.",
+        'Vehicles, batteries and renewable energy (D131). Put the inputs in params, SI or [value, "unit"]. '
+        "road_load: mass, cd, frontal_area, crr, grade (rise/run), speed, acceleration, rotational_mass_factor, "
+        "or power (top speed). ev_range: battery_energy, usable_fraction, mass, cd, frontal_area, speed, "
+        "drivetrain_efficiency, auxiliary_power, or consumption (J/m). battery_pack: cell_voltage, cell_capacity "
+        "(Ah), series, parallel, cell_mass, cell_resistance, c_rate or current, peukert. solar_pv: mode "
+        "sun_position (latitude, day_of_year, solar_time), module (p_stc, gamma, noct, irradiance, ambient), "
+        "daily_energy. wind_turbine: diameter, wind_speed, cp (<= 16/27), rpm, weibull_k and weibull_c, altitude."
+        " gear_motor: stall_torque, no_load_speed, ratio, efficiency, load_torque, or motor_inertia and "
+        "load_inertia. energy_storage: kind flywheel, pumped_hydro, capacitor, compressed_air. charging: energy, "
+        "power, efficiency, soc_start, soc_end, price per kWh. drive_cycle: speeds (m/s) every step s, mass, cd, "
+        "frontal_area, crr, efficiency, regeneration, auxiliary_power, battery_energy: consumption and range. "
+        "vehicle_braking: speed, mu, wheelbase, cg_height, front_share, brake_front_share, mass, disc_mass, "
+        "reaction_time, grade. vehicle_cornering: radius, mu, speed, track, cg_height, bank_deg, wheelbase, "
+        "stiffness_front, stiffness_rear, mass. gear_ratios: torque_curve [[rpm, N m]], ratios (or gears, first, "
+        "last), final, primary, wheel_radius, mass, cd_area, grade, clutch: speed in each gear, change points.",
         (
             "road_load",
             "ev_range",
@@ -809,7 +809,7 @@ DRAWERS: tuple[Drawer, ...] = (
             "drive_cycle",
             "vehicle_braking",
             "vehicle_cornering",
-            "motor_constants",
+            "gear_ratios",
         ),
         fields=("params",),
     ),
@@ -1767,17 +1767,21 @@ DRAWERS: tuple[Drawer, ...] = (
     Drawer(
         "boats_aircraft",
         "eng_calc",
-        "Boats, aircraft, drones and rockets (D161). hull_stability: mass, waterplane_inertia or length and "
-        "beam, draft or KB, KG, heel_deg, moved_mass with moved_distance: GM and righting moment. "
-        "hull_resistance: mode displacement (speed, waterline_length, wetted_area, residuary_coefficient) or "
-        "planing (mass, power or speed, crouch_c). propeller: mode disc (thrust or power, D, v, rho), "
-        "coefficients (K_T, K_Q, n, D) or pitch (n, slip, v or pitch). anchor_chain: depth, weight_per_length"
-        " (N/m in water), horizontal_force or wind_speed with wind_area, anchor_mass with holding_power: "
-        "chain to let out. flight_performance: mass, S, span, Cd0, oswald, CL_max, speed, power, bank_deg, "
-        "battery_energy or fuel_mass: glide, stall, power, climb, range. multirotor_hover: mass, payload, "
-        "rotors, D, figure_of_merit, battery_energy, max_thrust of a rotor: hover power and time. "
-        "rocket_flight: dry_mass, propellant_mass, thrust with burn_time or isp, Cd, diameter: speed and "
-        "height; or stages [[m0, m1, isp], ...].",
+        "Boats, aircraft, drones and rockets (D161). hull_stability: mass, waterplane_inertia or length and beam,"
+        " draft or KB, KG, heel_deg, moved_mass with moved_distance: GM and righting moment. hull_resistance: "
+        "mode displacement (speed, waterline_length, wetted_area, residuary_coefficient) or planing (mass, power "
+        "or speed, crouch_c). propeller: mode disc (thrust or power, D, v, rho), coefficients (K_T, K_Q, n, D) or"
+        " pitch (n, slip, v or pitch). anchor_chain: depth, weight_per_length (N/m in water), horizontal_force or"
+        " wind_speed with wind_area, anchor_mass with holding_power: chain to let out. flight_performance: mass, "
+        "S, span, Cd0, oswald, CL_max, speed, power, bank_deg, battery_energy or fuel_mass: glide, stall, power, "
+        "climb, range. multirotor_hover: mass, payload, rotors, D, figure_of_merit, battery_energy, max_thrust of"
+        " a rotor: hover power and time. rocket_flight: dry_mass, propellant_mass, thrust with burn_time or isp, "
+        "Cd, diameter: speed and height; or stages [[m0, m1, isp], ...]. trailer_load: mass, cg_x and axles "
+        "(distances from the hook), tow_mass, grade, D_value, hook_mass_max: hook, axles, pull. wing_spar_loads: "
+        "mass, span, root_chord, tip_chord, n_max, gust, speed, CL_max, spar_height, cap_area, strength: shear, "
+        "moment, spar. aircraft_stability: wing_area, chord, span, tail_area, tail_span, tail_arm, parts [[name, "
+        "mass, x]] or cg: neutral point, static margin. propeller_match: power_curve [[rpm, W]], propeller_power "
+        "at propeller_rpm (or D, K_Q), reduction, rated_rpm, pitch, slip: engine speed, pitch, fuel.",
         (
             "hull_stability",
             "hull_resistance",
@@ -1786,6 +1790,10 @@ DRAWERS: tuple[Drawer, ...] = (
             "flight_performance",
             "multirotor_hover",
             "rocket_flight",
+            "trailer_load",
+            "wing_spar_loads",
+            "aircraft_stability",
+            "propeller_match",
         ),
         fields=("params",),
     ),

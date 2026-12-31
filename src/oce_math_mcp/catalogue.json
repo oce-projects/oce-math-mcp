@@ -1989,6 +1989,31 @@
    ]
   }
  },
+ "vehicle_suspension": {
+  "tool": "eng_calc",
+  "subject": "eng_dynamics",
+  "title": "mechanics: structures, stress, dynamics, cams",
+  "what": "suspension spring of a motorcycle, kart or car, sag, damper, dive in braking",
+  "about": "sprung_mass on a wheel, sag, frequency or k_spring, motion_ratio, travel, damping_ratio, tyre_stiffness, deceleration with mass, cg_height, wheelbase",
+  "keys": "anti_dive, cg_height, damping_ratio, deceleration, frequency, k_spring, mass, motion_ratio, preload, sag, sprung_mass, travel, tyre_stiffness, unsprung_mass, wheelbase, wheels",
+  "example": {
+   "sprung_mass": 85,
+   "sag": [
+    35,
+    "mm"
+   ],
+   "motion_ratio": 0.45,
+   "travel": [
+    120,
+    "mm"
+   ],
+   "deceleration": 8,
+   "mass": 230,
+   "cg_height": 0.6,
+   "wheelbase": 1.4,
+   "wheels": 1
+  }
+ },
  "fluid_pipe": {
   "tool": "eng_calc",
   "subject": "eng_fluids",
@@ -2463,6 +2488,23 @@
   "what": "magnetic circuit with core and air gap, reluctance, electromagnet",
   "about": "",
   "keys": "F, I, N, Phi, R, segments"
+ },
+ "motor_constants": {
+  "tool": "eng_calc",
+  "subject": "eng_electrical",
+  "title": "electrical engineering and optics",
+  "what": "brushless motor constants Kv Kt, rewinding, efficiency",
+  "about": "Kv (rpm/V) or Kt, R, V, I0, I or n, turns and new_turns: brushless motor, efficiency, rewinding",
+  "keys": "I, I0, I_max, Kt, Kv, R, V, n, new_Kv, new_turns, turns",
+  "example": {
+   "Kv": 900,
+   "R": 0.1,
+   "V": 14.8,
+   "I0": 0.6,
+   "I": 10,
+   "turns": 12,
+   "new_turns": 14
+  }
  },
  "optics_acoustics": {
   "tool": "eng_calc",
@@ -3411,21 +3453,43 @@
    "stiffness_rear": 95000
   }
  },
- "motor_constants": {
+ "gear_ratios": {
   "tool": "eng_calc",
   "subject": "vehicle_energy",
   "title": "vehicle and energy: road load, EV range, batteries, PV, wind, gear motors, storage",
-  "what": "brushless motor constants Kv Kt, rewinding, efficiency",
-  "about": "Kv (rpm/V) or Kt, R, V, I0, I or n, turns and new_turns: brushless motor, efficiency, rewinding",
-  "keys": "I, I0, I_max, Kt, Kv, R, V, n, new_Kv, new_turns, turns",
+  "what": "gearbox ratios, final drive, top speed in each gear, gradeability, centrifugal clutch",
+  "about": "torque_curve [[rpm, N m]], ratios (or gears, first, last), final, primary, wheel_radius, mass, cd_area, grade, clutch: speed in each gear, change points",
+  "keys": "air_density, cd_area, clutch, crr, efficiency, final, first, gears, grade, last, mass, primary, ratios, torque_curve, wheel_radius",
   "example": {
-   "Kv": 900,
-   "R": 0.1,
-   "V": 14.8,
-   "I0": 0.6,
-   "I": 10,
-   "turns": 12,
-   "new_turns": 14
+   "torque_curve": [
+    [
+     3000,
+     8
+    ],
+    [
+     6000,
+     10
+    ],
+    [
+     9000,
+     9
+    ],
+    [
+     10500,
+     6
+    ]
+   ],
+   "ratios": [
+    2.8,
+    1.8,
+    1.3,
+    1.0
+   ],
+   "final": 3,
+   "primary": 3.4,
+   "wheel_radius": 0.3,
+   "mass": 180,
+   "cd_area": 0.5
   }
  },
  "entropy": {
@@ -8413,6 +8477,118 @@
    "burn_time": 1.7,
    "Cd": 0.6,
    "diameter": 0.03
+  }
+ },
+ "trailer_load": {
+  "tool": "eng_calc",
+  "subject": "boats_aircraft",
+  "title": "boats, aircraft, drones and rockets: stability, resistance, propellers, anchoring, flight, hover, rocket flight",
+  "what": "trailer: load on the tow hook, axle load, D value, sway",
+  "about": "mass, cg_x and axles (distances from the hook), tow_mass, grade, D_value, hook_mass_max: hook, axles, pull",
+  "keys": "D_value, acceleration, axles, cg_height, cg_x, grade, hook_mass_max, mass, tow_mass, tyre_load_max",
+  "example": {
+   "mass": 750,
+   "cg_x": 2.85,
+   "axles": [
+    3.0
+   ],
+   "tow_mass": 1500,
+   "grade": 0.1,
+   "hook_mass_max": 75
+  }
+ },
+ "wing_spar_loads": {
+  "tool": "eng_calc",
+  "subject": "boats_aircraft",
+  "title": "boats, aircraft, drones and rockets: stability, resistance, propellers, anchoring, flight, hover, rocket flight",
+  "what": "wing spar: lift distribution, bending moment, gust load factor, manoeuvre speed",
+  "about": "mass, span, root_chord, tip_chord, n_max, gust, speed, CL_max, spar_height, cap_area, strength: shear, moment, spar",
+  "keys": "CL_max, Cm, cap_area, cl_alpha, gust, mass, n_max, points, rho, root_chord, safety, shear_strength, span, spar_height, speed, strength, tip_chord, web_thickness, wing_mass",
+  "example": {
+   "mass": 600,
+   "span": 9,
+   "root_chord": 1.4,
+   "tip_chord": 0.9,
+   "gust": 15,
+   "speed": 50,
+   "CL_max": 1.6,
+   "spar_height": 0.14,
+   "cap_area": [
+    300,
+    "mm2"
+   ],
+   "strength": [
+    250,
+    "MPa"
+   ]
+  }
+ },
+ "aircraft_stability": {
+  "tool": "eng_calc",
+  "subject": "boats_aircraft",
+  "title": "boats, aircraft, drones and rockets: stability, resistance, propellers, anchoring, flight, hover, rocket flight",
+  "what": "centre of gravity of an aeroplane or model, static margin, neutral point, tail volume",
+  "about": "wing_area, chord, span, tail_area, tail_span, tail_arm, parts [[name, mass, x]] or cg: neutral point, static margin",
+  "keys": "body_shift, cg, chord, fin_area, margin_max, margin_min, parts, span, tail_area, tail_arm, tail_efficiency, tail_span, wing_ac, wing_area",
+  "example": {
+   "wing_area": 0.45,
+   "chord": 0.25,
+   "span": 1.8,
+   "tail_area": 0.09,
+   "tail_span": 0.6,
+   "tail_arm": 0.75,
+   "parts": [
+    [
+     "motor",
+     0.2,
+     -0.12
+    ],
+    [
+     "battery",
+     0.35,
+     0.02
+    ],
+    [
+     "structure",
+     0.85,
+     0.14
+    ]
+   ]
+  }
+ },
+ "propeller_match": {
+  "tool": "eng_calc",
+  "subject": "boats_aircraft",
+  "title": "boats, aircraft, drones and rockets: stability, resistance, propellers, anchoring, flight, hover, rocket flight",
+  "what": "match a boat propeller to the engine, wide open throttle rpm, propeller pitch, fuel use",
+  "about": "power_curve [[rpm, W]], propeller_power at propeller_rpm (or D, K_Q), reduction, rated_rpm, pitch, slip: engine speed, pitch, fuel",
+  "keys": "D, K_Q, consumption, exponent, fuel_density, pitch, power_curve, propeller_power, propeller_rpm, rated_rpm, reduction, rho, slip",
+  "example": {
+   "power_curve": [
+    [
+     2000,
+     12000
+    ],
+    [
+     3500,
+     24000
+    ],
+    [
+     4500,
+     29000
+    ],
+    [
+     5500,
+     30000
+    ]
+   ],
+   "propeller_power": 30000,
+   "propeller_rpm": 5000,
+   "rated_rpm": 5500,
+   "pitch": [
+    15,
+    "inch"
+   ]
   }
  },
  "sheet_bend": {

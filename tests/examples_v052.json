@@ -1,0 +1,8 @@
+{
+ "vehicle_suspension": [{"sprung_mass": 85, "sag": [35, "mm"], "motion_ratio": 0.45, "travel": [120, "mm"], "deceleration": 8, "mass": 230, "cg_height": 0.6, "wheelbase": 1.4, "wheels": 1}],
+ "gear_ratios": [{"torque_curve": [[3000, 8], [6000, 10], [9000, 9], [10500, 6]], "ratios": [2.8, 1.8, 1.3, 1.0], "final": 3, "primary": 3.4, "wheel_radius": 0.3, "mass": 180, "cd_area": 0.5}],
+ "trailer_load": [{"mass": 750, "cg_x": 2.85, "axles": [3.0], "tow_mass": 1500, "grade": 0.1, "hook_mass_max": 75}],
+ "wing_spar_loads": [{"mass": 600, "span": 9, "root_chord": 1.4, "tip_chord": 0.9, "gust": 15, "speed": 50, "CL_max": 1.6, "spar_height": 0.14, "cap_area": [300, "mm2"], "strength": [250, "MPa"]}],
+ "aircraft_stability": [{"wing_area": 0.45, "chord": 0.25, "span": 1.8, "tail_area": 0.09, "tail_span": 0.6, "tail_arm": 0.75, "parts": [["motor", 0.2, -0.12], ["battery", 0.35, 0.02], ["structure", 0.85, 0.14]]}],
+ "propeller_match": [{"power_curve": [[2000, 12000], [3500, 24000], [4500, 29000], [5500, 30000]], "propeller_power": 30000, "propeller_rpm": 5000, "rated_rpm": 5500, "pitch": [15, "inch"]}]
+}

@@ -1,6 +1,6 @@
 # Guided projects
 
-163 chains of calculations, run by the tool `projects`. This page is written by
+167 chains of calculations, run by the tool `projects`. This page is written by
 `tools/docs/projects_page.py` from the data of the package: do not edit it by hand.
 
 The projects help and check a design. They do not replace the standards in force or a professional.
@@ -196,6 +196,10 @@ steps that it contains; it is named in their details. The others have no such co
 | [`engine_valvetrain`](#engine_valvetrain) | Valve train of an engine | Does the valve follow the cam and does the spring last at the highest speed? |
 | [`turbo_engine_boost`](#turbo_engine_boost) | Turbocharging an engine | Which boost gives the power wanted, and do injectors, head and cooling follow? |
 | [`engine_start_ignition`](#engine_start_ignition) | Cold start and spark | Does the engine turn fast enough when cold, and is the spark strong enough? |
+| [`light_aircraft_wing_tail`](#light_aircraft_wing_tail) | Wing and tail of a light aircraft or large model | Speeds, load on the wing, spar, tail and centre of gravity. |
+| [`motorcycle_chassis`](#motorcycle_chassis) | Motorcycle or kart | Gears, suspension, braking and cornering. |
+| [`motor_boat_engine_match`](#motor_boat_engine_match) | Motor boat: hull, engine, propeller | Power for a speed, propeller that lets the engine reach its speed, fuel and range. |
+| [`trailer_complete`](#trailer_complete) | Small trailer | Balance, hook, axle, suspension and bearings. |
 
 ## Computing and AI
 
@@ -4951,3 +4955,162 @@ Rules for the shape:
 - Heat of the room: the watts of the server, all the year.
 
 Not computed: locks and slow queries; network: network_delay; cooling of the room: cooling_load.
+
+### `light_aircraft_wing_tail`
+
+Wing and tail of a light aircraft or large model. Speeds, load on the wing, spar, tail and centre of gravity.
+
+Inputs:
+
+- `m`: take-off mass, kg (example: `14`)
+- `b`: span, m (example: `3.2`)
+- `c0`: chord at the root, m (example: `0.38`)
+- `c1`: chord at the tip, m (example: `0.28`)
+- `Cd0`: drag without lift (example: `0.03`)
+- `CL`: largest lift coefficient (example: `1.3`)
+- `n`: load factor allowed (example: `5`)
+- `gust`: gust, m/s (example: `10`)
+- `v`: cruise speed, m/s (example: `22`)
+- `h`: height between the caps of the spar, m (example: `0.034`)
+- `A`: area of a cap, mm2 (example: `40`)
+- `strong`: strength of the caps in compression, MPa (example: `400`)
+- `St`: tail area, m2 (example: `0.16`)
+- `bt`: span of the tail, m (example: `0.85`)
+- `lt`: distance between wing and tail, m (example: `1.15`)
+- `Sf`: fin area, m2 (example: `0.07`)
+- `parts`: [name, mass kg, distance behind the leading edge m] (example: `[["motor", 1.3, -0.35], ["battery", 2.2, -0.08], ["payload", 3.0, 0.1], ["structure", 7.5, 0.24]]`)
+
+Steps:
+
+1. `area`, with `math_eval`: wing area, m2. Formula: `b*(r+t)/2`, b = `b`, r = `c0`, t = `c1`
+2. `mac`, with `math_eval`: mean aerodynamic chord, m. Formula: `2/3*(r^2+r*t+t^2)/(r+t)`, r = `c0`, t = `c1`
+3. `fly`, with `flight_performance`: speeds and power
+4. `wing`, with `wing_spar_loads`: spar at the root
+5. `tail`, with `aircraft_stability`: centre of gravity and margin
+
+Rules for the shape:
+
+- Weigh the finished aircraft and measure its balance: the sum of the parts is only a plan.
+- Proof of the wing with sandbags up to the limit load before flying.
+- First flight at the front limit of the balance.
+
+Not computed: flutter, joints, buckling of the skin; certification and permits: with people on board a professional is compulsory; controls and servos.
+
+### `motorcycle_chassis`
+
+Motorcycle or kart. Gears, suspension, braking and cornering.
+
+Inputs:
+
+- `curve`: torque curve [[rpm, N m]] (example: `[[3000, 8], [6000, 10], [9000, 9], [10500, 6]]`)
+- `gears`: number of gears (example: `5`)
+- `first`: ratio of the first gear (example: `2.8`)
+- `last`: ratio of the last gear (example: `0.95`)
+- `primary`: primary ratio (example: `3.4`)
+- `final`: final ratio (example: `3.0`)
+- `r`: wheel radius, m (example: `0.3`)
+- `m`: mass with rider, kg (example: `180`)
+- `cda`: drag area, m2 (example: `0.5`)
+- `grade`: slope to climb (example: `0.0`)
+- `front`: share of the mass on the front (example: `0.48`)
+- `unsprung`: unsprung mass in front, kg (example: `12`)
+- `sag`: sag in front, m (example: `0.035`)
+- `travel`: travel in front, m (example: `0.12`)
+- `mr`: motion ratio in front: 1 for a fork (example: `1.0`)
+- `forks`: springs of the fork (example: `2`)
+- `h`: height of the centre of gravity, m (example: `0.6`)
+- `L`: wheelbase, m (example: `1.35`)
+- `mu`: grip (example: `0.9`)
+- `v`: speed before braking, m/s (example: `25`)
+- `R`: radius of a bend, m (example: `40`)
+
+Steps:
+
+1. `gears`, with `gear_ratios`: speed in each gear
+2. `load`, with `math_eval`: sprung mass on the front, kg. Formula: `m*f-u`, m = `m`, f = `front`, u = `unsprung`
+3. `brake`, with `vehicle_braking`: braking
+4. `fork`, with `vehicle_suspension`: front suspension. Fixed: `wheels = 1`
+5. `each`, with `math_eval`: stiffness of each spring, N/mm. Formula: `k/n/1000`, k = `fork.k_spring`, n = `forks`
+6. `bend`, with `math_eval`: fastest speed in the bend, km/h. Formula: `sqrt(m*9.80665*r)*3.6`, m = `mu`, r = `R`
+7. `lean`, with `math_eval`: lean angle at that speed, degrees. Formula: `atan(m)*180/pi`, m = `mu`
+
+Rules for the shape:
+
+- Set the sag with the rider in full gear.
+- More damping in rebound than in compression.
+- A stiffer spring before more damping if it hits the stop.
+
+Not computed: strength of frame and fork: frame; trail and steering head angle; rules for the road.
+
+### `motor_boat_engine_match`
+
+Motor boat: hull, engine, propeller. Power for a speed, propeller that lets the engine reach its speed, fuel and range.
+
+Inputs:
+
+- `mass`: mass of the loaded boat, kg (example: `900`)
+- `v`: speed wanted, m/s (example: `13`)
+- `C`: Crouch constant of the hull (example: `160`)
+- `curve`: power at full throttle [[rpm, W]] (example: `[[2000, 14000], [3500, 30000], [4500, 40000], [5500, 44000]]`)
+- `Pp`: power absorbed by the propeller, W (example: `44000`)
+- `np`: at this engine speed, rpm (example: `5300`)
+- `rated`: rated engine speed, rpm (example: `5500`)
+- `reduction`: reduction of the leg (example: `2.0`)
+- `pitch`: pitch of the propeller, inches (example: `15`)
+- `slip`: slip (example: `0.12`)
+- `tank`: fuel tank, L (example: `70`)
+
+Steps:
+
+1. `need`, with `hull_resistance`: power at the shaft for this speed. Fixed: `mode = "planing"`
+2. `match`, with `propeller_match`: engine and propeller
+3. `top`, with `hull_resistance`: speed with all the power: compare with the speed of the pitch. Fixed: `mode = "planing"`
+4. `hours`, with `math_eval`: hours at full throttle with a third left. Formula: `t/1000/q/3600*2/3`, t = `tank`, q = `match.fuel_volume_flow`
+5. `range`, with `math_eval`: range at that speed, km. Formula: `h*v*3.6`, h = `hours`, v = `top.speed`
+
+Rules for the shape:
+
+- Try with the usual load: the engine must reach its rated speed.
+- A third of the fuel to go, a third to come back, a third in reserve.
+
+Not computed: stability: hull_stability; cavitation and height of the engine on the transom.
+
+### `trailer_complete`
+
+Small trailer. Balance, hook, axle, suspension and bearings.
+
+Inputs:
+
+- `m`: loaded mass, kg (example: `750`)
+- `x`: centre of gravity from the hook, m (example: `2.85`)
+- `axle`: axle from the hook, m (example: `3.0`)
+- `car`: mass of the car, kg (example: `1500`)
+- `hook`: largest mass on the hook, kg (example: `75`)
+- `unsprung`: mass of axle and wheels, kg (example: `90`)
+- `sag`: sag of the springs, m (example: `0.05`)
+- `travel`: travel, m (example: `0.13`)
+- `track`: distance between the wheels, m (example: `1.5`)
+- `seat`: distance between the springs, m (example: `1.1`)
+- `strength`: allowed stress in the axle, MPa (example: `120`)
+- `Cd`: dynamic load of a bearing, N (example: `30000`)
+- `r`: wheel radius, m (example: `0.29`)
+- `v`: speed, km/h (example: `80`)
+
+Steps:
+
+1. `balance`, with `trailer_load`: hook and axle
+2. `one`, with `math_eval`: sprung mass on each side, kg. Formula: `f/9.80665/2-u/2`, f = `balance.axle_load`, u = `unsprung`
+3. `spring`, with `vehicle_suspension`: spring of each side. Fixed: `damping_ratio = 0.2`
+4. `M`, with `math_eval`: moment in the axle with a bump of 2.5 g, N m. Formula: `2.5*f/2*(t-s)/2`, f = `balance.axle_load`, t = `track`, s = `seat`
+5. `d`, with `math_eval`: diameter of a solid round axle, mm. Formula: `1000*(32*m/(pi*s*1e6))^(1/3)`, m = `M`, s = `strength`
+6. `rpm`, with `math_eval`: speed of the wheel, rpm. Formula: `v/3.6/(2*pi*r)*60`, v = `v`, r = `r`
+7. `F`, with `math_eval`: load of each of two bearings in a wheel, N. Formula: `1.3*f/4`, f = `balance.axle_load`
+8. `life`, with `bearing_life`: life of the bearings. Fixed: `type = "roller"`
+
+Rules for the shape:
+
+- Hook load between 4 and 7 % of the mass.
+- Lights, brakes and papers as the law asks.
+- Tighten the wheels again after 50 km.
+
+Not computed: frame of the trailer: frame; overrun brake; approval for the road.

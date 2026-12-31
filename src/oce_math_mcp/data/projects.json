@@ -24512,5 +24512,812 @@
    "network: network_delay",
    "cooling of the room: cooling_load"
   ]
+ },
+ {
+  "id": "light_aircraft_wing_tail",
+  "title": "Wing and tail of a light aircraft or large model",
+  "profession": "vehicles",
+  "goal": "Speeds, load on the wing, spar, tail and centre of gravity.",
+  "inputs": [
+   {
+    "name": "m",
+    "ask": "take-off mass, kg",
+    "example": 14
+   },
+   {
+    "name": "b",
+    "ask": "span, m",
+    "example": 3.2
+   },
+   {
+    "name": "c0",
+    "ask": "chord at the root, m",
+    "example": 0.38
+   },
+   {
+    "name": "c1",
+    "ask": "chord at the tip, m",
+    "example": 0.28
+   },
+   {
+    "name": "Cd0",
+    "ask": "drag without lift",
+    "example": 0.03
+   },
+   {
+    "name": "CL",
+    "ask": "largest lift coefficient",
+    "example": 1.3
+   },
+   {
+    "name": "n",
+    "ask": "load factor allowed",
+    "example": 5
+   },
+   {
+    "name": "gust",
+    "ask": "gust, m/s",
+    "example": 10
+   },
+   {
+    "name": "v",
+    "ask": "cruise speed, m/s",
+    "example": 22
+   },
+   {
+    "name": "h",
+    "ask": "height between the caps of the spar, m",
+    "example": 0.034
+   },
+   {
+    "name": "A",
+    "ask": "area of a cap, mm2",
+    "example": 40
+   },
+   {
+    "name": "strong",
+    "ask": "strength of the caps in compression, MPa",
+    "example": 400
+   },
+   {
+    "name": "St",
+    "ask": "tail area, m2",
+    "example": 0.16
+   },
+   {
+    "name": "bt",
+    "ask": "span of the tail, m",
+    "example": 0.85
+   },
+   {
+    "name": "lt",
+    "ask": "distance between wing and tail, m",
+    "example": 1.15
+   },
+   {
+    "name": "Sf",
+    "ask": "fin area, m2",
+    "example": 0.07
+   },
+   {
+    "name": "parts",
+    "ask": "[name, mass kg, distance behind the leading edge m]",
+    "example": [
+     [
+      "motor",
+      1.3,
+      -0.35
+     ],
+     [
+      "battery",
+      2.2,
+      -0.08
+     ],
+     [
+      "payload",
+      3.0,
+      0.1
+     ],
+     [
+      "structure",
+      7.5,
+      0.24
+     ]
+    ]
+   }
+  ],
+  "steps": [
+   {
+    "name": "area",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "b*(r+t)/2",
+     "variables": {
+      "b": "$in.b",
+      "r": "$in.c0",
+      "t": "$in.c1"
+     },
+     "exact_mode": "float"
+    },
+    "why": "wing area, m2"
+   },
+   {
+    "name": "mac",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "2/3*(r^2+r*t+t^2)/(r+t)",
+     "variables": {
+      "r": "$in.c0",
+      "t": "$in.c1"
+     },
+     "exact_mode": "float"
+    },
+    "why": "mean aerodynamic chord, m"
+   },
+   {
+    "name": "fly",
+    "operation": "flight_performance",
+    "params": {
+     "mass": "$in.m",
+     "S": "$area.float",
+     "span": "$in.b",
+     "Cd0": "$in.Cd0",
+     "CL_max": "$in.CL",
+     "speed": "$in.v"
+    },
+    "why": "speeds and power"
+   },
+   {
+    "name": "wing",
+    "operation": "wing_spar_loads",
+    "params": {
+     "mass": "$in.m",
+     "span": "$in.b",
+     "root_chord": "$in.c0",
+     "tip_chord": "$in.c1",
+     "n_max": "$in.n",
+     "gust": "$in.gust",
+     "speed": "$in.v",
+     "CL_max": "$in.CL",
+     "spar_height": "$in.h",
+     "cap_area": [
+      "$in.A",
+      "mm2"
+     ],
+     "strength": [
+      "$in.strong",
+      "MPa"
+     ]
+    },
+    "why": "spar at the root"
+   },
+   {
+    "name": "tail",
+    "operation": "aircraft_stability",
+    "params": {
+     "wing_area": "$area.float",
+     "chord": "$mac.float",
+     "span": "$in.b",
+     "tail_area": "$in.St",
+     "tail_span": "$in.bt",
+     "tail_arm": "$in.lt",
+     "fin_area": "$in.Sf",
+     "parts": "$in.parts"
+    },
+    "why": "centre of gravity and margin"
+   }
+  ],
+  "design_rules": [
+   "Weigh the finished aircraft and measure its balance: the sum of the parts is only a plan.",
+   "Proof of the wing with sandbags up to the limit load before flying.",
+   "First flight at the front limit of the balance."
+  ],
+  "not_covered": [
+   "flutter, joints, buckling of the skin",
+   "certification and permits: with people on board a professional is compulsory",
+   "controls and servos"
+  ]
+ },
+ {
+  "id": "motorcycle_chassis",
+  "title": "Motorcycle or kart",
+  "profession": "vehicles",
+  "goal": "Gears, suspension, braking and cornering.",
+  "inputs": [
+   {
+    "name": "curve",
+    "ask": "torque curve [[rpm, N m]]",
+    "example": [
+     [
+      3000,
+      8
+     ],
+     [
+      6000,
+      10
+     ],
+     [
+      9000,
+      9
+     ],
+     [
+      10500,
+      6
+     ]
+    ]
+   },
+   {
+    "name": "gears",
+    "ask": "number of gears",
+    "example": 5
+   },
+   {
+    "name": "first",
+    "ask": "ratio of the first gear",
+    "example": 2.8
+   },
+   {
+    "name": "last",
+    "ask": "ratio of the last gear",
+    "example": 0.95
+   },
+   {
+    "name": "primary",
+    "ask": "primary ratio",
+    "example": 3.4
+   },
+   {
+    "name": "final",
+    "ask": "final ratio",
+    "example": 3.0
+   },
+   {
+    "name": "r",
+    "ask": "wheel radius, m",
+    "example": 0.3
+   },
+   {
+    "name": "m",
+    "ask": "mass with rider, kg",
+    "example": 180
+   },
+   {
+    "name": "cda",
+    "ask": "drag area, m2",
+    "example": 0.5
+   },
+   {
+    "name": "grade",
+    "ask": "slope to climb",
+    "example": 0.0
+   },
+   {
+    "name": "front",
+    "ask": "share of the mass on the front",
+    "example": 0.48
+   },
+   {
+    "name": "unsprung",
+    "ask": "unsprung mass in front, kg",
+    "example": 12
+   },
+   {
+    "name": "sag",
+    "ask": "sag in front, m",
+    "example": 0.035
+   },
+   {
+    "name": "travel",
+    "ask": "travel in front, m",
+    "example": 0.12
+   },
+   {
+    "name": "mr",
+    "ask": "motion ratio in front: 1 for a fork",
+    "example": 1.0
+   },
+   {
+    "name": "forks",
+    "ask": "springs of the fork",
+    "example": 2
+   },
+   {
+    "name": "h",
+    "ask": "height of the centre of gravity, m",
+    "example": 0.6
+   },
+   {
+    "name": "L",
+    "ask": "wheelbase, m",
+    "example": 1.35
+   },
+   {
+    "name": "mu",
+    "ask": "grip",
+    "example": 0.9
+   },
+   {
+    "name": "v",
+    "ask": "speed before braking, m/s",
+    "example": 25
+   },
+   {
+    "name": "R",
+    "ask": "radius of a bend, m",
+    "example": 40
+   }
+  ],
+  "steps": [
+   {
+    "name": "gears",
+    "operation": "gear_ratios",
+    "params": {
+     "torque_curve": "$in.curve",
+     "gears": "$in.gears",
+     "first": "$in.first",
+     "last": "$in.last",
+     "primary": "$in.primary",
+     "final": "$in.final",
+     "wheel_radius": "$in.r",
+     "mass": "$in.m",
+     "cd_area": "$in.cda",
+     "grade": "$in.grade"
+    },
+    "why": "speed in each gear"
+   },
+   {
+    "name": "load",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "m*f-u",
+     "variables": {
+      "m": "$in.m",
+      "f": "$in.front",
+      "u": "$in.unsprung"
+     },
+     "exact_mode": "float"
+    },
+    "why": "sprung mass on the front, kg"
+   },
+   {
+    "name": "brake",
+    "operation": "vehicle_braking",
+    "params": {
+     "speed": "$in.v",
+     "mu": "$in.mu",
+     "wheelbase": "$in.L",
+     "cg_height": "$in.h",
+     "front_share": "$in.front",
+     "mass": "$in.m"
+    },
+    "why": "braking"
+   },
+   {
+    "name": "fork",
+    "operation": "vehicle_suspension",
+    "params": {
+     "sprung_mass": "$load.float",
+     "sag": "$in.sag",
+     "travel": "$in.travel",
+     "motion_ratio": "$in.mr",
+     "deceleration": "$brake.deceleration",
+     "mass": "$in.m",
+     "cg_height": "$in.h",
+     "wheelbase": "$in.L",
+     "wheels": 1
+    },
+    "why": "front suspension"
+   },
+   {
+    "name": "each",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "k/n/1000",
+     "variables": {
+      "k": "$fork.k_spring",
+      "n": "$in.forks"
+     },
+     "exact_mode": "float"
+    },
+    "why": "stiffness of each spring, N/mm"
+   },
+   {
+    "name": "bend",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "sqrt(m*9.80665*r)*3.6",
+     "variables": {
+      "m": "$in.mu",
+      "r": "$in.R"
+     },
+     "exact_mode": "float"
+    },
+    "why": "fastest speed in the bend, km/h"
+   },
+   {
+    "name": "lean",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "atan(m)*180/pi",
+     "variables": {
+      "m": "$in.mu"
+     },
+     "exact_mode": "float"
+    },
+    "why": "lean angle at that speed, degrees"
+   }
+  ],
+  "design_rules": [
+   "Set the sag with the rider in full gear.",
+   "More damping in rebound than in compression.",
+   "A stiffer spring before more damping if it hits the stop."
+  ],
+  "not_covered": [
+   "strength of frame and fork: frame",
+   "trail and steering head angle",
+   "rules for the road"
+  ]
+ },
+ {
+  "id": "motor_boat_engine_match",
+  "title": "Motor boat: hull, engine, propeller",
+  "profession": "vehicles",
+  "goal": "Power for a speed, propeller that lets the engine reach its speed, fuel and range.",
+  "inputs": [
+   {
+    "name": "mass",
+    "ask": "mass of the loaded boat, kg",
+    "example": 900
+   },
+   {
+    "name": "v",
+    "ask": "speed wanted, m/s",
+    "example": 13
+   },
+   {
+    "name": "C",
+    "ask": "Crouch constant of the hull",
+    "example": 160
+   },
+   {
+    "name": "curve",
+    "ask": "power at full throttle [[rpm, W]]",
+    "example": [
+     [
+      2000,
+      14000
+     ],
+     [
+      3500,
+      30000
+     ],
+     [
+      4500,
+      40000
+     ],
+     [
+      5500,
+      44000
+     ]
+    ]
+   },
+   {
+    "name": "Pp",
+    "ask": "power absorbed by the propeller, W",
+    "example": 44000
+   },
+   {
+    "name": "np",
+    "ask": "at this engine speed, rpm",
+    "example": 5300
+   },
+   {
+    "name": "rated",
+    "ask": "rated engine speed, rpm",
+    "example": 5500
+   },
+   {
+    "name": "reduction",
+    "ask": "reduction of the leg",
+    "example": 2.0
+   },
+   {
+    "name": "pitch",
+    "ask": "pitch of the propeller, inches",
+    "example": 15
+   },
+   {
+    "name": "slip",
+    "ask": "slip",
+    "example": 0.12
+   },
+   {
+    "name": "tank",
+    "ask": "fuel tank, L",
+    "example": 70
+   }
+  ],
+  "steps": [
+   {
+    "name": "need",
+    "operation": "hull_resistance",
+    "params": {
+     "mode": "planing",
+     "mass": "$in.mass",
+     "speed": "$in.v",
+     "crouch_c": "$in.C"
+    },
+    "why": "power at the shaft for this speed"
+   },
+   {
+    "name": "match",
+    "operation": "propeller_match",
+    "params": {
+     "power_curve": "$in.curve",
+     "propeller_power": "$in.Pp",
+     "propeller_rpm": "$in.np",
+     "rated_rpm": "$in.rated",
+     "reduction": "$in.reduction",
+     "pitch": [
+      "$in.pitch",
+      "inch"
+     ],
+     "slip": "$in.slip"
+    },
+    "why": "engine and propeller"
+   },
+   {
+    "name": "top",
+    "operation": "hull_resistance",
+    "params": {
+     "mode": "planing",
+     "mass": "$in.mass",
+     "power": "$match.power",
+     "crouch_c": "$in.C"
+    },
+    "why": "speed with all the power: compare with the speed of the pitch"
+   },
+   {
+    "name": "hours",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "t/1000/q/3600*2/3",
+     "variables": {
+      "t": "$in.tank",
+      "q": "$match.fuel_volume_flow"
+     },
+     "exact_mode": "float"
+    },
+    "why": "hours at full throttle with a third left"
+   },
+   {
+    "name": "range",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "h*v*3.6",
+     "variables": {
+      "h": "$hours.float",
+      "v": "$top.speed"
+     },
+     "exact_mode": "float"
+    },
+    "why": "range at that speed, km"
+   }
+  ],
+  "design_rules": [
+   "Try with the usual load: the engine must reach its rated speed.",
+   "A third of the fuel to go, a third to come back, a third in reserve."
+  ],
+  "not_covered": [
+   "stability: hull_stability",
+   "cavitation and height of the engine on the transom"
+  ]
+ },
+ {
+  "id": "trailer_complete",
+  "title": "Small trailer",
+  "profession": "vehicles",
+  "goal": "Balance, hook, axle, suspension and bearings.",
+  "inputs": [
+   {
+    "name": "m",
+    "ask": "loaded mass, kg",
+    "example": 750
+   },
+   {
+    "name": "x",
+    "ask": "centre of gravity from the hook, m",
+    "example": 2.85
+   },
+   {
+    "name": "axle",
+    "ask": "axle from the hook, m",
+    "example": 3.0
+   },
+   {
+    "name": "car",
+    "ask": "mass of the car, kg",
+    "example": 1500
+   },
+   {
+    "name": "hook",
+    "ask": "largest mass on the hook, kg",
+    "example": 75
+   },
+   {
+    "name": "unsprung",
+    "ask": "mass of axle and wheels, kg",
+    "example": 90
+   },
+   {
+    "name": "sag",
+    "ask": "sag of the springs, m",
+    "example": 0.05
+   },
+   {
+    "name": "travel",
+    "ask": "travel, m",
+    "example": 0.13
+   },
+   {
+    "name": "track",
+    "ask": "distance between the wheels, m",
+    "example": 1.5
+   },
+   {
+    "name": "seat",
+    "ask": "distance between the springs, m",
+    "example": 1.1
+   },
+   {
+    "name": "strength",
+    "ask": "allowed stress in the axle, MPa",
+    "example": 120
+   },
+   {
+    "name": "Cd",
+    "ask": "dynamic load of a bearing, N",
+    "example": 30000
+   },
+   {
+    "name": "r",
+    "ask": "wheel radius, m",
+    "example": 0.29
+   },
+   {
+    "name": "v",
+    "ask": "speed, km/h",
+    "example": 80
+   }
+  ],
+  "steps": [
+   {
+    "name": "balance",
+    "operation": "trailer_load",
+    "params": {
+     "mass": "$in.m",
+     "cg_x": "$in.x",
+     "axles": [
+      "$in.axle"
+     ],
+     "tow_mass": "$in.car",
+     "hook_mass_max": "$in.hook"
+    },
+    "why": "hook and axle"
+   },
+   {
+    "name": "one",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "f/9.80665/2-u/2",
+     "variables": {
+      "f": "$balance.axle_load",
+      "u": "$in.unsprung"
+     },
+     "exact_mode": "float"
+    },
+    "why": "sprung mass on each side, kg"
+   },
+   {
+    "name": "spring",
+    "operation": "vehicle_suspension",
+    "params": {
+     "sprung_mass": "$one.float",
+     "sag": "$in.sag",
+     "travel": "$in.travel",
+     "damping_ratio": 0.2
+    },
+    "why": "spring of each side"
+   },
+   {
+    "name": "M",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "2.5*f/2*(t-s)/2",
+     "variables": {
+      "f": "$balance.axle_load",
+      "t": "$in.track",
+      "s": "$in.seat"
+     },
+     "exact_mode": "float"
+    },
+    "why": "moment in the axle with a bump of 2.5 g, N m"
+   },
+   {
+    "name": "d",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "1000*(32*m/(pi*s*1e6))^(1/3)",
+     "variables": {
+      "m": "$M.float",
+      "s": "$in.strength"
+     },
+     "exact_mode": "float"
+    },
+    "why": "diameter of a solid round axle, mm"
+   },
+   {
+    "name": "rpm",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "v/3.6/(2*pi*r)*60",
+     "variables": {
+      "v": "$in.v",
+      "r": "$in.r"
+     },
+     "exact_mode": "float"
+    },
+    "why": "speed of the wheel, rpm"
+   },
+   {
+    "name": "F",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "1.3*f/4",
+     "variables": {
+      "f": "$balance.axle_load"
+     },
+     "exact_mode": "float"
+    },
+    "why": "load of each of two bearings in a wheel, N"
+   },
+   {
+    "name": "life",
+    "operation": "bearing_life",
+    "params": {
+     "C": "$in.Cd",
+     "P": "$F.float",
+     "n": [
+      "$rpm.float",
+      "rpm"
+     ],
+     "type": "roller"
+    },
+    "why": "life of the bearings"
+   }
+  ],
+  "design_rules": [
+   "Hook load between 4 and 7 % of the mass.",
+   "Lights, brakes and papers as the law asks.",
+   "Tighten the wheels again after 50 km."
+  ],
+  "not_covered": [
+   "frame of the trailer: frame",
+   "overrun brake",
+   "approval for the road"
+  ]
  }
 ]
