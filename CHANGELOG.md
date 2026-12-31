@@ -2,6 +2,16 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.51.0 - 2026-12-31
+
+- **Experiments and choices (D188), 4 new operations**: `doe_design` (factorial, fractional, Box-Behnken and central composite plans,
+  then effects and best settings), `distribution_fit` (six distributions, normality, outlier, return period), `pareto_front`,
+  `buy_or_rent`.
+- `process_capability`: control charts. `llm_serving_queue`: constant or scattered service times, limited room with refusals.
+  `link_budget`: walls and floors. `io_rate`: size and reads of a database. `solid_properties` and `composite_properties`: frustum,
+  torus, ellipsoid, hollow box, half cylinder, prism.
+- Two guided projects: `experiment_plan`, `db_server_sizing`.
+
 ## 0.50.0 - 2026-12-31
 
 - **Building, house and land (D187), 20 new operations**: `steel_member` (lateral buckling, bending with compression),

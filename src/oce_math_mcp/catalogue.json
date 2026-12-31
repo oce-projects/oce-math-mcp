@@ -868,7 +868,7 @@
   "subject": "geom3d_measure",
   "title": "3D geometry and CAD",
   "what": "volume, surface, mass and inertia of a solid: box, cylinder, cone, sphere, tube",
-  "about": "shape cylinder or cone (radius, height), tube (D, d, height), box (size), sphere (radius), flange (D, d, thickness, n_holes, hole_d, pcd), density, length_unit m, cm or mm",
+  "about": "shape cylinder or cone (radius, height), tube (D, d, height), box (size), sphere (radius), flange (D, d, thickness, n_holes, hole_d, pcd), frustum (radius, top_radius, height), torus (ring_radius, radius), ellipsoid (a, b, c), hollow_box (a, b, c, thickness), half_cylinder, prism (points, height), density, length_unit m, cm or mm",
   "keys": "params.shape (cylinder, tube, box, sphere, cone, flange), dimensions, params.density (kg/m³, optional)"
  },
  "section_properties": {
@@ -2887,6 +2887,65 @@
    "derivative": "yes"
   }
  },
+ "doe_design": {
+  "tool": "eng_calc",
+  "subject": "statistics",
+  "title": "statistics: tests, intervals, regression, ANOVA, Bayes",
+  "what": "design of experiments: factorial plan, fractional, response surface, effects of factors, optimum",
+  "about": "factors {name: [low, high]}, kind full, fractional (runs or generators), levels, box_behnken, central_composite; results of the runs: effects, best settings",
+  "keys": "alpha, centre, factors, generators, goal (max|min), kind (full|fractional|levels|box_behnken|central_composite), results, runs, seed",
+  "example": {
+   "factors": {
+    "temperature": [
+     200,
+     220
+    ],
+    "speed": [
+     40,
+     60
+    ],
+    "layer": [
+     0.1,
+     0.2
+    ]
+   },
+   "results": [
+    31,
+    35,
+    28,
+    33,
+    30,
+    36,
+    25,
+    31
+   ]
+  }
+ },
+ "distribution_fit": {
+  "tool": "eng_calc",
+  "subject": "statistics",
+  "title": "statistics: tests, intervals, regression, ANOVA, Bayes",
+  "what": "fit a distribution to data, normality test, outlier, return period, Weibull",
+  "about": "data, kind best, normal, lognormal, weibull, gamma, exponential or gumbel, return_period, limit: fit, normality, outlier",
+  "keys": "data, kind, limit, probability, return_period",
+  "example": {
+   "data": [
+    40,
+    52,
+    47,
+    61,
+    38,
+    55,
+    49,
+    70,
+    44,
+    58,
+    51,
+    46
+   ],
+   "return_period": 50
+  }
+ },
  "transportation": {
   "tool": "eng_calc",
   "subject": "optimization",
@@ -3003,6 +3062,51 @@
    "stock": 6,
    "kerf": 0.003,
    "price": 28
+  }
+ },
+ "pareto_front": {
+  "tool": "eng_calc",
+  "subject": "optimization",
+  "title": "optimization: networks, transport, knapsack, QP, CPM",
+  "what": "compare options with several goals, Pareto front, trade-off, best compromise",
+  "about": "options {name: [values]}, goals [min, max], weights: options that no other beats",
+  "keys": "goals, options, weights",
+  "example": {
+   "options": {
+    "steel": [
+     12,
+     40
+    ],
+    "aluminium": [
+     5,
+     70
+    ],
+    "wood": [
+     6,
+     75
+    ]
+   },
+   "goals": [
+    "min",
+    "min"
+   ]
+  }
+ },
+ "buy_or_rent": {
+  "tool": "eng_calc",
+  "subject": "optimization",
+  "title": "optimization: networks, transport, knapsack, QP, CPM",
+  "what": "buy or rent, lease or purchase, life cycle cost, break-even years",
+  "about": "price, residual, upkeep, rent, years, rate, inflation: cheaper choice",
+  "keys": "energy_buy, energy_rent, inflation, price, rate, rent, residual, upkeep, years",
+  "example": {
+   "price": 12000,
+   "residual": 3000,
+   "upkeep": 600,
+   "rent": 2800,
+   "years": 6,
+   "rate": 0.04,
+   "inflation": 0.02
   }
  },
  "loan_schedule": {
@@ -3376,9 +3480,21 @@
   "tool": "eng_calc",
   "subject": "information_codes",
   "title": "information and codes: entropy, Huffman, Hamming, CRC, checksums, capacity, link budget, BER",
-  "what": "radio link budget, range, received power",
-  "about": "frequency, distance, tx_power_dbm, gains in dBi, losses_db, bandwidth, noise_figure_db, sensitivity_dbm or required_snr_db",
-  "keys": "bandwidth, distance, frequency, losses_db, noise_figure_db, required_snr_db, rx_gain_dbi, sensitivity_dbm, temperature, tx_gain_dbi, tx_power_dbm"
+  "what": "radio link budget, range, received power, wifi signal through walls indoors",
+  "about": "frequency, distance, tx_power_dbm, gains in dBi, losses_db, bandwidth, noise_figure_db, sensitivity_dbm or required_snr_db; indoors walls [[number, dB]], floors, indoor_n",
+  "keys": "bandwidth, distance, floors, frequency, indoor_n, losses_db, noise_figure_db, required_snr_db, rx_gain_dbi, sensitivity_dbm, temperature, tx_gain_dbi, tx_power_dbm, walls",
+  "example": {
+   "frequency": 2450000000.0,
+   "tx_power_dbm": 20,
+   "sensitivity_dbm": -70,
+   "distance": 12,
+   "walls": [
+    [
+     2,
+     8
+    ]
+   ]
+  }
  },
  "modulation_ber": {
   "tool": "eng_calc",
@@ -4725,8 +4841,14 @@
   "subject": "llm_inference",
   "title": "language models at inference: memory, reading and writing speed, drafts, experts, conversations, queues",
   "what": "queue of requests, users served by a model",
-  "about": "arrival_rate (1/s), service_time, slots, wait_limit",
-  "keys": "arrival_rate, service_time, slots, wait_limit"
+  "about": "arrival_rate (1/s), service_time, slots, wait_limit, cv (scatter of the service time), room (requests that fit: the others are refused)",
+  "keys": "arrival_rate, cv, room, service_time, slots, wait_limit",
+  "example": {
+   "arrival_rate": 2,
+   "service_time": 1,
+   "slots": 3,
+   "room": 6
+  }
  },
  "memory_bandwidth": {
   "tool": "eng_calc",
@@ -4764,9 +4886,19 @@
   "tool": "eng_calc",
   "subject": "computer_hardware",
   "title": "computer hardware: memory, processors, caches, PCI Express and other links, disks, power, cost",
-  "what": "input output rate of a disk or network, IOPS",
+  "what": "input output rate of a disk or network, IOPS, size of a database table with indexes",
   "about": "",
-  "keys": "bandwidth_limit, block_size, in_flight, latency, size, target"
+  "keys": "bandwidth_limit, block_size, cache_hit, fill, in_flight, indexes, key_size, latency, queries, row_size, rows, rows_each, size, target",
+  "example": {
+   "rows": 10000000.0,
+   "row_size": [
+    100,
+    "B"
+   ],
+   "indexes": 2,
+   "queries": 500,
+   "cache_hit": 0.95
+  }
  },
  "pcie_link": {
   "tool": "eng_calc",
@@ -5540,9 +5672,34 @@
   "tool": "eng_calc",
   "subject": "uncertainty_tolerances",
   "title": "measurement uncertainty and tolerances: budget (GUM), Monte Carlo, conformity, Cpk, tolerance chains, fits",
-  "what": "process capability Cp Cpk",
-  "about": "data, or mean and sigma; lower, upper, target",
-  "keys": "data, lower, mean, sigma, target, upper"
+  "what": "process capability Cp Cpk, control chart xbar R",
+  "about": "data, or mean and sigma; lower, upper, target; or chart xbar_r, i_mr, p, cusum, ewma with data (control chart)",
+  "keys": "chart, data, lower, mean, sigma, target, upper, weight",
+  "example": {
+   "chart": "xbar_r",
+   "data": [
+    [
+     20.1,
+     19.9,
+     20.0
+    ],
+    [
+     20.2,
+     20.0,
+     19.9
+    ],
+    [
+     19.8,
+     20.1,
+     20.0
+    ],
+    [
+     20.0,
+     20.3,
+     20.1
+    ]
+   ]
+  }
  },
  "tolerance_stack": {
   "tool": "eng_calc",

@@ -464,8 +464,12 @@ def _conformity(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     return out
 
 
-@op("process_capability", ("data", "mean", "sigma", "lower", "upper", "target"))
+@op("process_capability", ("data", "mean", "sigma", "lower", "upper", "target", "chart", "weight"))
 def _capability(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
+    if p.get("chart") is not None:  # D188: control chart
+        from .eng_experiments import control_chart
+
+        return control_chart(p, ctx)
     lo, hi = _limits(p)
     out: dict[str, Any] = {}
     if one_of(p, ("data", "mean"), "the process") == "data":

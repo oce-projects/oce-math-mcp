@@ -561,11 +561,122 @@ def _solid(p: dict[str, Any]) -> dict[str, Any]:
             "I": [Ixx, Iyy, Izz],
             "bbox": ([-R, -R, 0.0], [R, R, t]),
         }
+    more = _more_solids(str(shape), p)
+    if more is not None:
+        return more
     raise ToolError(
         "INVALID_ARGUMENT",
-        "params.shape: cylinder, tube, box, sphere, cone, flange.",
+        "params.shape: cylinder, tube, box, sphere, cone, flange, frustum, torus, ellipsoid, hollow_box, half_cylinder, prism.",
         '{"shape": "cylinder", "radius": 10, "height": 20}',
     )
+
+
+def _more_solids(shape: str, p: dict[str, Any]) -> dict[str, Any] | None:
+    """D188: frustum, torus, ellipsoid, hollow box, half cylinder, prism on any outline."""
+    if shape == "frustum":
+        a, b, h = num(p, "radius"), num(p, "top_radius"), num(p, "height")
+        s2, s4 = a * a + a * b + b * b, a**4 + a**3 * b + a * a * b * b + a * b**3 + b**4
+        v = math.pi * h * s2 / 3
+        z = h * (a * a + 2 * a * b + 3 * b * b) / (4 * s2)
+        iz = math.pi * h * s4 / 10
+        base = math.pi * h**3 * (a * a + 3 * a * b + 6 * b * b) / 30  # of z^2, from the base
+        ix = iz / 2 + base - v * z * z
+        return {
+            "volume": v,
+            "surface_area": math.pi * (a * a + b * b + (a + b) * math.hypot(h, a - b)),
+            "centroid": [0.0, 0.0, z],
+            "I": [ix, ix, iz],
+            "bbox": ([-max(a, b), -max(a, b), 0.0], [max(a, b), max(a, b), h]),
+        }
+    if shape == "torus":
+        big, r = num(p, "ring_radius"), num(p, "radius")
+        if r > big:
+            raise ToolError(
+                "INVALID_ARGUMENT", "params.radius, of the wire, is not above ring_radius."
+            )
+        v = 2 * math.pi**2 * big * r * r
+        ix = v * (4 * big * big + 5 * r * r) / 8
+        return {
+            "volume": v,
+            "surface_area": 4 * math.pi**2 * big * r,
+            "centroid": [0.0, 0.0, 0.0],
+            "I": [ix, ix, v * (big * big + 0.75 * r * r)],
+            "bbox": ([-big - r, -big - r, -r], [big + r, big + r, r]),
+        }
+    if shape == "ellipsoid":
+        a, b, c = num(p, "a"), num(p, "b"), num(p, "c")
+        v = 4 / 3 * math.pi * a * b * c
+        z, w = np.polynomial.legendre.leggauss(80)
+        t = (z + 1) * math.pi / 4  # an eighth of the sphere, both angles
+        th, ph = np.meshgrid(t, t, indexing="ij")
+        ds = np.sin(th) * np.sqrt(
+            (b * c * np.sin(th) * np.cos(ph)) ** 2
+            + (a * c * np.sin(th) * np.sin(ph)) ** 2
+            + (a * b * np.cos(th)) ** 2
+        )
+        return {
+            "volume": v,
+            "surface_area": float(8 * (math.pi / 4) ** 2 * (w @ ds @ w)),
+            "centroid": [0.0, 0.0, 0.0],
+            "I": [v * (b * b + c * c) / 5, v * (a * a + c * c) / 5, v * (a * a + b * b) / 5],
+            "bbox": ([-a, -b, -c], [a, b, c]),
+        }
+    if shape == "hollow_box":
+        a, b, c, t = num(p, "a"), num(p, "b"), num(p, "c"), num(p, "thickness")
+        x, y, z = a - 2 * t, b - 2 * t, c - 2 * t
+        if min(x, y, z) <= 0:
+            raise ToolError("INVALID_ARGUMENT", "params.thickness is too large for this box.")
+        v, w = a * b * c, x * y * z
+        return {
+            "volume": v - w,
+            "surface_area": 2 * (a * b + b * c + a * c) + 2 * (x * y + y * z + x * z),
+            "centroid": [a / 2, b / 2, c / 2],
+            "I": [
+                (v * (b * b + c * c) - w * (y * y + z * z)) / 12,
+                (v * (a * a + c * c) - w * (x * x + z * z)) / 12,
+                (v * (a * a + b * b) - w * (x * x + y * y)) / 12,
+            ],
+            "bbox": ([0.0, 0.0, 0.0], [a, b, c]),
+        }
+    if shape == "half_cylinder":  # flat face on y = 0, axis along z
+        r, h = num(p, "radius"), num(p, "height")
+        v, y = math.pi * r * r * h / 2, 4 * r / (3 * math.pi)
+        return {
+            "volume": v,
+            "surface_area": math.pi * r * r + (math.pi + 2) * r * h,
+            "centroid": [0.0, y, h / 2],
+            "I": [
+                v * (r * r / 4 - y * y + h * h / 12),
+                v * (3 * r * r + h * h) / 12,
+                v * (r * r / 2 - y * y),
+            ],
+            "bbox": ([-r, 0.0, 0.0], [r, r, h]),
+        }
+    if shape == "prism":
+        from .eng_profiles import polygon
+
+        h, q = num(p, "height"), points(p.get("points"), "params.points", 2, 3)
+        area, x, y, ix, iy, ixy = polygon(q)
+        area, ix, iy, ixy = abs(area), abs(ix), abs(iy), ixy * math.copysign(1, area)
+        if area <= EPS:
+            raise ToolError("MATH_ERROR", "The outline has no area.")
+        if abs(ixy) > 1e-9 * (ix + iy):
+            raise ToolError(
+                "INVALID_ARGUMENT",
+                "This outline has a mixed moment about x and y: turn it along its "
+                "principal axes (section_properties gives the angle), or use mesh_properties.",
+            )
+        lo, hi = q.min(axis=0), q.max(axis=0)
+        edge = float(np.linalg.norm(np.roll(q, -1, axis=0) - q, axis=1).sum())
+        v = area * h
+        return {
+            "volume": v,
+            "surface_area": 2 * area + edge * h,
+            "centroid": [x, y, h / 2],
+            "I": [ix * h + v * h * h / 12, iy * h + v * h * h / 12, (ix + iy) * h],
+            "bbox": ([float(lo[0]), float(lo[1]), 0.0], [float(hi[0]), float(hi[1]), h]),
+        }
+    return None
 
 
 def _mass_scale(p: dict[str, Any], ctx: Ctx) -> tuple[float | None, float]:

@@ -1,0 +1,10 @@
+{
+ "doe_design": [{"factors": {"temperature": [200, 220], "speed": [40, 60], "layer": [0.1, 0.2]}, "results": [31, 35, 28, 33, 30, 36, 25, 31]}, {"factors": {"temperature": [200, 220], "speed": [40, 60], "layer": [0.1, 0.2]}, "kind": "box_behnken"}],
+ "distribution_fit": [{"data": [40, 52, 47, 61, 38, 55, 49, 70, 44, 58, 51, 46], "return_period": 50}],
+ "pareto_front": [{"options": {"steel": [12, 40], "aluminium": [5, 70], "wood": [6, 75]}, "goals": ["min", "min"]}],
+ "buy_or_rent": [{"price": 12000, "residual": 3000, "upkeep": 600, "rent": 2800, "years": 6, "rate": 0.04, "inflation": 0.02}],
+ "process_capability": [{"chart": "xbar_r", "data": [[20.1, 19.9, 20.0], [20.2, 20.0, 19.9], [19.8, 20.1, 20.0], [20.0, 20.3, 20.1]]}],
+ "llm_serving_queue": [{"arrival_rate": 2, "service_time": 1, "slots": 3, "room": 6}],
+ "link_budget": [{"frequency": 2450000000.0, "tx_power_dbm": 20, "sensitivity_dbm": -70, "distance": 12, "walls": [[2, 8]]}],
+ "io_rate": [{"rows": 10000000.0, "row_size": [100, "B"], "indexes": 2, "queries": 500, "cache_hit": 0.95}]
+}

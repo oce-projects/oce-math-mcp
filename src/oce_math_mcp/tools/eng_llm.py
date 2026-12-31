@@ -390,7 +390,42 @@ def _moe(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
 # ------------------------------------------------------------------ llm_serving_queue
 
 
-@op("llm_serving_queue", ("arrival_rate", "service_time", "slots", "wait_limit"))
+def _lossy(p: dict[str, Any], ctx: Ctx, lam: float, s: float, c: int) -> dict[str, Any]:
+    """M/M/c/K: only `room` requests fit, served and waiting; the others are refused."""
+    top = _count(p, "room")
+    if not c <= top <= 100_000:
+        raise _bad("params.room, requests served and waiting, is at least the slots.")
+    if p.get("cv") is not None:
+        raise _bad("params.room works with exponential service times: leave cv out.")
+    load, logs = lam * s, [0.0]
+    for n in range(1, top + 1):
+        logs.append(logs[-1] + math.log(load / min(n, c)))
+    big = max(logs)
+    share_ = [math.exp(v - big) for v in logs]
+    total = math.fsum(share_)
+    prob = [v / total for v in share_]
+    kept = lam * (1 - prob[-1])
+    waiting = math.fsum((n - c) * q for n, q in enumerate(prob) if n > c)
+    out: dict[str, Any] = {
+        "refused_share": prob[-1],
+        "served_rate": kept,
+        "utilisation": kept * s / c,
+        "mean_waiting": waiting,
+        "mean_wait": waiting / kept,
+        "mean_time": waiting / kept + s,
+    }
+    if p.get("wait_limit") is not None:
+        raise _bad("params.wait_limit is not computed together with room.")
+    ctx.units = {"served_rate": "1/s", "mean_wait": "s", "mean_time": "s"}
+    ctx.formula = "M/M/c/K: p_n from p_(n-1) lambda s/min(n, c); refused = p_K; Little's law"
+    ctx.formatted = (
+        f"{fmt_sig(100 * prob[-1], 3)} % of the requests are refused, mean wait {_seconds(waiting / kept)}, "
+        f"load {fmt_sig(100 * out['utilisation'], 4)} %."
+    )
+    return out
+
+
+@op("llm_serving_queue", ("arrival_rate", "service_time", "slots", "wait_limit", "cv", "room"))
 def _queue(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     lam, s, c = (
         need(p, "arrival_rate", "frequency"),
@@ -401,6 +436,8 @@ def _queue(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         raise _bad("params.slots: at most 100000.")
     load = lam * s
     rho = load / c
+    if p.get("room") is not None:
+        return _lossy(p, ctx, lam, s, c)
     if rho >= 1:
         raise _bad(
             f"The queue grows without end: {load:.6g} requests of work for {c} slots. At least {math.floor(load) + 1} slots."
@@ -410,6 +447,10 @@ def _queue(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         b = load * b / (k + load * b)
     pw = b / (1 - rho * (1 - b))
     drain = (c - load) / s
+    spread = _opt(
+        p, "cv", None, 1.0
+    )  # scatter of the service time: 0 always the same, 1 exponential
+    drain /= (1 + spread**2) / 2  # Pollaczek-Khinchine; Allen-Cunneen for several slots
     out: dict[str, Any] = {
         "utilisation": rho,
         "wait_probability": pw,
@@ -422,7 +463,14 @@ def _queue(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     if p.get("wait_limit") is not None:
         out["within_limit"] = 1 - pw * math.exp(-drain * need(p, "wait_limit", "time"))
     ctx.units = {k: "s" for k in ("mean_wait", "mean_time", "wait_p95")}
-    ctx.formula = "M/M/c: arrivals at random, exponential service times, one queue; Erlang C; Little's law L = lambda W"
+    ctx.formula = (
+        "M/M/c: arrivals at random, exponential service times, one queue; Erlang C; Little's law L = lambda "
+        "W; other service times x (1 + cv^2)/2"
+    )
+    if spread != 1:
+        ctx.warn(
+            "With cv the mean wait is exact for one slot and close for more; wait_p95 is an estimate."
+        )
     ctx.formatted = (
         f"Load {fmt_sig(100 * rho, 4)} %, mean wait {_seconds(pw / drain)}, "
         f"95 % wait less than {_seconds(out['wait_p95'])}."

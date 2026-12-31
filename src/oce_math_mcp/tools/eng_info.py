@@ -540,7 +540,8 @@ def _capacity(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
 
 
 @op("link_budget", ("frequency", "distance", "tx_power_dbm", "tx_gain_dbi", "rx_gain_dbi", "losses_db",
-                    "bandwidth", "noise_figure_db", "temperature", "sensitivity_dbm", "required_snr_db"))  # fmt: skip
+                    "bandwidth", "noise_figure_db", "temperature", "sensitivity_dbm", "required_snr_db",
+                    "walls", "floors", "indoor_n"))  # fmt: skip
 def _link(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     f = need(p, "frequency", "frequency")
     lam = C0 / f
@@ -564,9 +565,35 @@ def _link(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         if sens is not None:
             raise _bad("Give sensitivity_dbm or required_snr_db with a bandwidth, not both.")
         sens = need(p, "sensitivity_dbm", None, positive=False)
+    indoor = any(p.get(k) is not None for k in ("walls", "floors", "indoor_n"))
+    slope = (
+        need(p, "indoor_n", None)
+        if p.get("indoor_n") is not None
+        else 20.0
+        if p.get("walls") is not None
+        else 28.0
+    )
+    if indoor and not 15 <= slope <= 50:
+        raise _bad(
+            "params.indoor_n, dB for ten times the distance: 20 with the walls counted, 28 to 30 in a house "
+            "without counting them."
+        )
+    if indoor:
+        for row in p.get("walls") or []:
+            if not isinstance(row, list) or len(row) != 2:
+                raise _bad(
+                    "params.walls: rows [number, dB each]: plasterboard 3, brick 8, concrete 15 at 2.4 GHz."
+                )
+            loss += need({"walls": row[0]}, "walls", None, positive=False) * need(
+                {"walls": row[1]}, "walls", None, positive=False
+            )
+        loss += (qty(p, "floors", None, positive=False, default=0.0) or 0.0) * 15.0
+        out["obstacles_db"] = loss - (qty(p, "losses_db", None, positive=False, default=0.0) or 0.0)
     if p.get("distance") is not None:
         d = need(p, "distance", "length")
         fspl = 20 * math.log10(4 * math.pi * d / lam)
+        if indoor:  # ITU-R P.1238: free space at 1 m, then its own slope
+            fspl = 20 * math.log10(4 * math.pi / lam) + slope * math.log10(max(d, 1.0))
         prx = eirp + gr - fspl - loss
         out |= {"fspl_db": fspl, "rx_power_dbm": prx, "fresnel_radius": math.sqrt(lam * d) / 2}
         if "noise_floor_dbm" in out:
@@ -576,9 +603,12 @@ def _link(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     if sens is not None:
         allowed = eirp + gr - loss - sens
         out["max_range"] = lam / (4 * math.pi) * 10 ** (allowed / 20)
+        if indoor:
+            out["max_range"] = 10 ** ((allowed - 20 * math.log10(4 * math.pi / lam)) / slope)
     ctx.formula = (
         "Friis: P_rx = P_tx + G_t + G_r - FSPL - losses (dB); FSPL = 20 log10(4 pi d / lambda); noise floor "
-        "10 log10(k T B / 1 mW) + NF; first Fresnel zone at midpath sqrt(lambda d) / 2; free space, no fading"
+        "10 log10(k T B / 1 mW) + NF; first Fresnel zone at midpath sqrt(lambda d) / 2; free space, no fading; "
+        "indoors 20 log10(4 pi/lambda) + n log10(d) + walls (ITU-R P.1238)"
     )
     ctx.formatted = "; ".join(f"{k} = {fmt_sig(v, 6)}" for k, v in out.items()) + "."
     return out

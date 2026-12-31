@@ -255,20 +255,20 @@ DRAWERS: tuple[Drawer, ...] = (
     Drawer(
         "geom3d_measure",
         "geom3d_calc",
-        "3D measurement for CAD and CNC: distances point-plane and point-line, line-plane "
-        "intersection, intersections of lines, planes, spheres and cylinders, solid and "
-        "cross-section properties, point clouds (bounding box, centroid, convex hull), mesh and "
-        "composite part checks (volume, centroid, bounding box). Fields: point_plane_distance: v1, "
-        "plane_point, plane_normal; line_plane_intersect: v1, v2 (direction), plane_point, "
-        "plane_normal; the others use params: point_line_distance: v1 and params.line_point, "
-        "line_dir; intersect: a, b as {type: line with point, dir; plane with point, normal; sphere "
-        "with center, radius; cylinder with point, axis, radius}; solid_properties: shape cylinder "
-        "or cone (radius, height), tube (D, d, height), box (size), sphere (radius), flange (D, d, "
-        "thickness, n_holes, hole_d, pcd), density, length_unit m, cm or mm; section_properties: "
-        "shape rectangle (b, h), circle (D), hollow_circle (D, d), rect_tube (b, h, t), i_beam, "
-        "t_section (flange on top) or c_section (b, h, tf, tw); any other flat outline: polygon_2d "
-        "of geom3d_sketch; mesh_properties: vertices, faces; composite_properties: parts [{shape, "
-        "sizes, position, op add or subtract}], density: inertia; point_cloud: points.",
+        "3D measurement for CAD and CNC: distances point-plane and point-line, line-plane intersection, "
+        "intersections of lines, planes, spheres and cylinders, solid and cross-section properties, point clouds "
+        "(bounding box, centroid, convex hull), mesh and composite part checks (volume, centroid, bounding box). "
+        "Fields: point_plane_distance: v1, plane_point, plane_normal; line_plane_intersect: v1, v2 (direction), "
+        "plane_point, plane_normal; the others use params: point_line_distance: v1 and params.line_point, "
+        "line_dir; intersect: a, b as {type: line with point, dir; plane with point, normal; sphere with center, "
+        "radius; cylinder with point, axis, radius}; solid_properties: shape cylinder or cone (radius, height), "
+        "tube (D, d, height), box (size), sphere (radius), flange (D, d, thickness, n_holes, hole_d, pcd), "
+        "frustum (radius, top_radius, height), torus (ring_radius, radius), ellipsoid (a, b, c), hollow_box (a, "
+        "b, c, thickness), half_cylinder, prism (points, height), density, length_unit m, cm or mm; "
+        "section_properties: shape rectangle (b, h), circle (D), hollow_circle (D, d), rect_tube (b, h, t), "
+        "i_beam, t_section (flange on top) or c_section (b, h, tf, tw); any other flat outline: polygon_2d of "
+        "geom3d_sketch; mesh_properties: vertices, faces; composite_properties: parts [{shape, sizes, position, "
+        "op add or subtract}], density: inertia; point_cloud: points.",
         (
             "point_plane_distance",
             "line_plane_intersect",
@@ -676,21 +676,21 @@ DRAWERS: tuple[Drawer, ...] = (
     Drawer(
         "statistics",
         "eng_calc",
-        "Statistical inference (D128). Put the inputs in params; data are lists of numbers. "
-        "hypothesis_test: kind z_mean, t_one_sample, t_two_sample, t_paired, proportion, "
-        "two_proportions, variance, two_variances, mann_whitney or wilcoxon; data x, y or "
-        "summaries mean, sd, n (mean1, sd1, n1, ...); mu0, sigma, delta0, p0, sigma0, equal_var, "
-        "alternative two-sided, less or greater, alpha. confidence_interval: kind mean, "
-        "proportion (method wilson, wald, clopper_pearson), variance, mean_difference; "
-        "confidence. regression: x (list or rows of predictors), y, x0, intercept, confidence. "
-        "anova: groups, tukey, alpha. chi_square: table (independence, yates) or observed with "
-        "expected or probabilities. sample_size: kind mean, proportion (margin, population), "
-        "two_means (sigma, delta), two_proportions (p1, p2); power, alpha, alternative. "
-        "bayes_conjugate: kind beta_binomial, normal_known_variance, gamma_poisson, "
-        "diagnostic_test (sensitivity, specificity, prevalence). correlation: x, y, method "
-        "pearson, spearman or kendall."
-        " markov_chain: P (rows add up to 1), states, start, steps, target: long run, distribution, mean time."
-        " interpolate: x, y, at, method pchip, linear, cubic_spline, akima or polynomial, derivative.",
+        "Statistical inference (D128). Put the inputs in params; data are lists of numbers. hypothesis_test: kind"
+        " z_mean, t_one_sample, t_two_sample, t_paired, proportion, two_proportions, variance, two_variances, "
+        "mann_whitney or wilcoxon; data x, y or summaries mean, sd, n (mean1, sd1, n1, ...); mu0, sigma, delta0, "
+        "p0, sigma0, equal_var, alternative two-sided, less or greater, alpha. confidence_interval: kind mean, "
+        "proportion (method wilson, wald, clopper_pearson), variance, mean_difference; confidence. regression: x "
+        "(list or rows of predictors), y, x0, intercept, confidence. anova: groups, tukey, alpha. chi_square: "
+        "table (independence, yates) or observed with expected or probabilities. sample_size: kind mean, "
+        "proportion (margin, population), two_means (sigma, delta), two_proportions (p1, p2); power, alpha, "
+        "alternative. bayes_conjugate: kind beta_binomial, normal_known_variance, gamma_poisson, diagnostic_test "
+        "(sensitivity, specificity, prevalence). correlation: x, y, method pearson, spearman or kendall. "
+        "markov_chain: P (rows add up to 1), states, start, steps, target: long run, distribution, mean time. "
+        "interpolate: x, y, at, method pchip, linear, cubic_spline, akima or polynomial, derivative. doe_design: "
+        "factors {name: [low, high]}, kind full, fractional (runs or generators), levels, box_behnken, "
+        "central_composite; results of the runs: effects, best settings. distribution_fit: data, kind best, "
+        "normal, lognormal, weibull, gamma, exponential or gumbel, return_period, limit: fit, normality, outlier.",
         (
             "hypothesis_test",
             "confidence_interval",
@@ -702,6 +702,8 @@ DRAWERS: tuple[Drawer, ...] = (
             "correlation",
             "markov_chain",
             "interpolate",
+            "doe_design",
+            "distribution_fit",
         ),
         fields=("params",),
     ),
@@ -718,7 +720,9 @@ DRAWERS: tuple[Drawer, ...] = (
         "math_numeric linprog. game_matrix: payoff of the row player, payoff_column when the game is not "
         "zero-sum, rows, columns: equilibria and mixed strategies. cutting_stock: pieces [[length, number], ...] "
         "with stock a length, or [[width, height, number], ...] with stock [width, height], kerf, price: bars or "
-        "sheets needed, cutting patterns.",
+        "sheets needed, cutting patterns. pareto_front: options {name: [values]}, goals [min, max], weights: "
+        "options that no other beats. buy_or_rent: price, residual, upkeep, rent, years, rate, inflation: cheaper"
+        " choice.",
         (
             "transportation",
             "assignment",
@@ -730,6 +734,8 @@ DRAWERS: tuple[Drawer, ...] = (
             "critical_path",
             "game_matrix",
             "cutting_stock",
+            "pareto_front",
+            "buy_or_rent",
         ),
         fields=("params",),
     ),
@@ -810,22 +816,20 @@ DRAWERS: tuple[Drawer, ...] = (
     Drawer(
         "information_codes",
         "eng_calc",
-        "Information theory, codes and radio links (D132). Put the inputs in params. entropy: "
-        "probabilities (or counts), q (KL divergence), joint (mutual information), or text. "
-        'huffman: probabilities with symbols, or text. hamming_code: data (bits "1011") to '
-        "encode, or received with data_bits to decode; extended for SECDED. crc: preset (crc-8, "
-        "crc-16/modbus, crc-16/ibm-3740, crc-32, crc-32c ...) or width, poly, init, refin, "
-        "refout, xorout; data as text or hex. checksum: method luhn, isbn13, isbn10 (number as a "
-        "string), internet, adler32, fletcher16, xor8, sum8 (text or hex). channel_capacity: kind "
-        "awgn (bandwidth, snr_db, bit_rate), bsc, erasure. link_budget: frequency, distance, "
-        "tx_power_dbm, gains in dBi, losses_db, bandwidth, noise_figure_db, sensitivity_dbm or "
-        "required_snr_db. modulation_ber: modulation bpsk, qpsk, psk, qam, fsk_coherent, "
-        "fsk_noncoherent, order, ebn0_db or target_ber."
-        " raid_storage: level 0, 1, 5, 6, 10, 50, 60, z1, z2, z3, disks, disk_size, disk_iops, read_share, "
-        'afr, rebuild_rate: space, speed, risk. ip_subnet: network "192.0.2.0/24", split, hosts [100, 50, '
-        "10], address. network_delay: bandwidth, distance or rtt, size, window, loss: delay, throughput, "
-        'transfer time. boolean_logic: expression "A AND (B OR NOT C)", or variables with minterms and '
-        "dont_care; equals: truth table, simplest form, equivalence.",
+        "Information theory, codes and radio links (D132). Put the inputs in params. entropy: probabilities (or "
+        "counts), q (KL divergence), joint (mutual information), or text. huffman: probabilities with symbols, or"
+        ' text. hamming_code: data (bits "1011") to encode, or received with data_bits to decode; extended for '
+        "SECDED. crc: preset (crc-8, crc-16/modbus, crc-16/ibm-3740, crc-32, crc-32c ...) or width, poly, init, "
+        "refin, refout, xorout; data as text or hex. checksum: method luhn, isbn13, isbn10 (number as a string), "
+        "internet, adler32, fletcher16, xor8, sum8 (text or hex). channel_capacity: kind awgn (bandwidth, snr_db,"
+        " bit_rate), bsc, erasure. link_budget: frequency, distance, tx_power_dbm, gains in dBi, losses_db, "
+        "bandwidth, noise_figure_db, sensitivity_dbm or required_snr_db; indoors walls [[number, dB]], floors, "
+        "indoor_n. modulation_ber: modulation bpsk, qpsk, psk, qam, fsk_coherent, fsk_noncoherent, order, ebn0_db"
+        " or target_ber. raid_storage: level 0, 1, 5, 6, 10, 50, 60, z1, z2, z3, disks, disk_size, disk_iops, "
+        'read_share, afr, rebuild_rate: space, speed, risk. ip_subnet: network "192.0.2.0/24", split, hosts [100,'
+        " 50, 10], address. network_delay: bandwidth, distance or rtt, size, window, loss: delay, throughput, "
+        'transfer time. boolean_logic: expression "A AND (B OR NOT C)", or variables with minterms and dont_care;'
+        " equals: truth table, simplest form, equivalence.",
         (
             "entropy",
             "huffman",
@@ -1105,15 +1109,16 @@ DRAWERS: tuple[Drawer, ...] = (
         'computing speeds with their unit: [24, "GiB"], [346, "GB/s"], [11.8, "TFLOPS"] (GB is 1e9 bytes, GiB is '
         "2^30). llm_memory: weight_bytes, or parameters (35e9) with bits_per_weight; kv_layers, kv_heads "
         "(key/value heads), head_dim, kv_bits (16), context, sequences, state_bytes (a sequence), overhead and "
-        "available (a card), cards. llm_decode_speed (upper bound): bytes_read for a step (weights used), kv_read (a "
-        "sequence), bandwidth and compute of one card, flops_per_token, sequences, cards, split tensor (cards "
-        "together) or layer (in turn), efficiency, fixed_time, measured_speed. llm_prefill_time: prompt, cached, "
-        "chunk, flops_per_token, compute, bytes_read, bandwidth, efficiency, fixed_time. llm_request_time: prompt, "
-        "cached, output, read_speed, write_speed (tokens/s), wait. llm_conversation: turns, first_prompt, added and "
-        "output a turn, read_speed, write_speed, context_limit. speculative_decoding: drafts a round, acceptance or "
-        "accepted with rounds, cost_ratio, operations_ratio, base_speed, max_drafts. moe_expert_reads: experts, used, "
-        "layers, tokens, expert_bytes, bandwidth, cards. llm_serving_queue: arrival_rate (1/s), service_time, slots, "
-        "wait_limit.",
+        "available (a card), cards. llm_decode_speed (upper bound): bytes_read for a step (weights used), kv_read"
+        " (a sequence), bandwidth and compute of one card, flops_per_token, sequences, cards, split tensor (cards"
+        " together) or layer (in turn), efficiency, fixed_time, measured_speed. llm_prefill_time: prompt, cached,"
+        " chunk, flops_per_token, compute, bytes_read, bandwidth, efficiency, fixed_time. llm_request_time: "
+        "prompt, cached, output, read_speed, write_speed (tokens/s), wait. llm_conversation: turns, first_prompt,"
+        " added and output a turn, read_speed, write_speed, context_limit. speculative_decoding: drafts a round, "
+        "acceptance or accepted with rounds, cost_ratio, operations_ratio, base_speed, max_drafts. "
+        "moe_expert_reads: experts, used, layers, tokens, expert_bytes, bandwidth, cards. llm_serving_queue: "
+        "arrival_rate (1/s), service_time, slots, wait_limit, cv (scatter of the service time), room (requests "
+        "that fit: the others are refused).",
         (
             "llm_memory",
             "llm_decode_speed",
@@ -1129,23 +1134,25 @@ DRAWERS: tuple[Drawer, ...] = (
     Drawer(
         "computer_hardware",
         "eng_calc",
-        "Speeds of memory, processors, links and disks, power and cost of a computer (D144). Put the inputs in params, with "
-        'units: [2400, "MT/s"], [8, "GT/s"], [100, "MHz"], [80, "ns"], [36, "GB"], [12, "GB/s"]. memory_bandwidth (DDR, '
-        "GDDR, HBM, front-side bus): transfer_rate, or clock with transfers_per_clock (2); bus_width in bits of one "
-        "channel (64), channels, efficiency, cas_latency (cycles), burst_length, size, measured. clock_multiplier: "
-        "base_clock (BCLK), multiplier or clock, offset, new_base_clock. compute_peak (CPU or GPU, roofline): cores, "
-        "sockets, clock, operations_per_cycle or vector_bits with data_bits, vector_units, operations_per_lane (2: "
-        "fused multiply-add); bandwidth, intensity (operations/B), measured. cache_access_time: hit_cycles and "
-        "miss_rates (lists, a value a level), clock, memory_latency. io_rate (disk or memory): block_size, latency, "
-        "in_flight (queue depth), bandwidth_limit, target, size. pcie_link: generation 1-7, lanes, payload_bytes "
-        "(256), overhead_bytes (24), efficiency, latency, size, measured. serial_link (NVLink, SATA, Ethernet): "
-        "lane_rate, lanes, links, line_code none, 8b/10b, 64b/66b, 128b/130b or 242b/256b, payload_bytes, "
-        "overhead_bytes, efficiency, latency, size. data_path (disk to card): size, bandwidths (list, in order), "
-        "chunk, latency. mixed_memory_speed (part on the card, part in RAM): sizes, bandwidths (lists), together no or "
-        "yes. chip_power_scaling: power, static_power, clock, new_clock, voltage, new_voltage, clock_bound (0-1). "
-        "compute_cost: power, idle_power, speed (units/s, as tokens/s), utilisation (0-1), pue, energy_price (a kWh), "
-        "hardware_price, life_years, amount (1e6), compare_price. power_supply_load: loads (list, W), rating, "
-        "supply_efficiency, peak_factor, mains_voltage, power_factor, air_rise (K).",
+        "Speeds of memory, processors, links and disks, power and cost of a computer (D144). Put the inputs in "
+        'params, with units: [2400, "MT/s"], [8, "GT/s"], [100, "MHz"], [80, "ns"], [36, "GB"], [12, "GB/s"]. '
+        "memory_bandwidth (DDR, GDDR, HBM, front-side bus): transfer_rate, or clock with transfers_per_clock (2);"
+        " bus_width in bits of one channel (64), channels, efficiency, cas_latency (cycles), burst_length, size, "
+        "measured. clock_multiplier: base_clock (BCLK), multiplier or clock, offset, new_base_clock. compute_peak"
+        " (CPU or GPU, roofline): cores, sockets, clock, operations_per_cycle or vector_bits with data_bits, "
+        "vector_units, operations_per_lane (2: fused multiply-add); bandwidth, intensity (operations/B), "
+        "measured. cache_access_time: hit_cycles and miss_rates (lists, a value a level), clock, memory_latency. "
+        "io_rate (disk or memory): block_size, latency, in_flight (queue depth), bandwidth_limit, target, size; "
+        "database: rows, row_size, key_size, indexes, queries, cache_hit. pcie_link: generation 1-7, lanes, "
+        "payload_bytes (256), overhead_bytes (24), efficiency, latency, size, measured. serial_link (NVLink, "
+        "SATA, Ethernet): lane_rate, lanes, links, line_code none, 8b/10b, 64b/66b, 128b/130b or 242b/256b, "
+        "payload_bytes, overhead_bytes, efficiency, latency, size. data_path (disk to card): size, bandwidths "
+        "(list, in order), chunk, latency. mixed_memory_speed (part on the card, part in RAM): sizes, bandwidths "
+        "(lists), together no or yes. chip_power_scaling: power, static_power, clock, new_clock, voltage, "
+        "new_voltage, clock_bound (0-1). compute_cost: power, idle_power, speed (units/s, as tokens/s), "
+        "utilisation (0-1), pue, energy_price (a kWh), hardware_price, life_years, amount (1e6), compare_price. "
+        "power_supply_load: loads (list, W), rating, supply_efficiency, peak_factor, mains_voltage, power_factor,"
+        " air_rise (K).",
         (
             "memory_bandwidth",
             "clock_multiplier",
@@ -1419,13 +1426,13 @@ DRAWERS: tuple[Drawer, ...] = (
         "confidence, second_order yes or no. uncertainty_monte_carlo: the same, with trials (20000) and seed. "
         "round_uncertainty: value, u, digits (2), rounding nearest or up. compare_results: values, uncertainties "
         "(standard), k (2), reference, reference_uncertainty. conformity: value, u, lower, upper, k, risk (0.05)."
-        ' process_capability: data, or mean and sigma; lower, upper, target. tolerance_stack: parts [{"nominal": '
-        '50, "plus": 0.1, "minus": 0.05, "direction": 1, "count": 1}, {"nominal": 20, "tolerance": 0.1, '
-        '"direction": -1}], lower, upper, sigma_level (3). fit_limits: nominal, hole_upper, hole_lower, '
-        "shaft_upper, shaft_lower (deviations, from the ISO 286 table), sigma_level. iso_fit: size in mm, hole "
-        "(H7), shaft (g6): limits of ISO 286 and clearance. position_tolerance: hole_min, pin_max, fastener "
-        "floating or fixed, tolerance, modifier maximum_material, hole_actual, dx, dy: position tolerance of "
-        "holes.",
+        " process_capability: data, or mean and sigma; lower, upper, target; or chart xbar_r, i_mr, p, cusum, "
+        'ewma with data (control chart). tolerance_stack: parts [{"nominal": 50, "plus": 0.1, "minus": 0.05, '
+        '"direction": 1, "count": 1}, {"nominal": 20, "tolerance": 0.1, "direction": -1}], lower, upper, '
+        "sigma_level (3). fit_limits: nominal, hole_upper, hole_lower, shaft_upper, shaft_lower (deviations, from"
+        " the ISO 286 table), sigma_level. iso_fit: size in mm, hole (H7), shaft (g6): limits of ISO 286 and "
+        "clearance. position_tolerance: hole_min, pin_max, fastener floating or fixed, tolerance, modifier "
+        "maximum_material, hole_actual, dx, dy: position tolerance of holes.",
         (
             "standard_uncertainty",
             "coverage_factor",

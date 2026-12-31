@@ -22949,7 +22949,7 @@
  {
   "id": "well_and_irrigation",
   "title": "Well and drip irrigation",
-  "profession": "agriculture",
+  "profession": "plumbing_heating",
   "goal": "Water needed by a field, level in the well, line of drippers, pump and pressure tank.",
   "inputs": [
    {
@@ -23193,7 +23193,7 @@
  {
   "id": "hot_water_house",
   "title": "Hot water of a house",
-  "profession": "plumbing",
+  "profession": "plumbing_heating",
   "goal": "Store, expansion vessel, insulation of the pipe and cost with a heat pump.",
   "inputs": [
    {
@@ -23327,7 +23327,7 @@
  {
   "id": "floor_heating_house",
   "title": "Heated floor of a room",
-  "profession": "plumbing",
+  "profession": "plumbing_heating",
   "goal": "Heat needed, loops, pump and heat pump.",
   "inputs": [
    {
@@ -23610,7 +23610,7 @@
  {
   "id": "greenhouse",
   "title": "Greenhouse",
-  "profession": "agriculture",
+  "profession": "plumbing_heating",
   "goal": "Heating in winter, air in summer, fan and water.",
   "inputs": [
    {
@@ -23867,7 +23867,7 @@
  {
   "id": "road_or_path_setting_out",
   "title": "Country road: levels, curve, earthwork",
-  "profession": "surveying",
+  "profession": "construction",
   "goal": "Close a levelling, stake a curve and a hump, count the earth to move.",
   "inputs": [
    {
@@ -24219,6 +24219,298 @@
    "slab on columns: punching_shear",
    "openings, fire, earthquake",
    "props and time before removing them"
+  ]
+ },
+ {
+  "id": "experiment_plan",
+  "title": "Plan and read an experiment",
+  "profession": "workshop",
+  "goal": "Few runs that tell which factor matters, the best settings, and what the part is worth afterwards.",
+  "inputs": [
+   {
+    "name": "factors",
+    "ask": "name of each factor with its lowest and highest value",
+    "example": {
+     "nozzle temperature": [
+      200,
+      220
+     ],
+     "speed": [
+      40,
+      60
+     ],
+     "layer": [
+      0.1,
+      0.2
+     ]
+    }
+   },
+   {
+    "name": "results",
+    "ask": "result of every run, in the order of the plan",
+    "example": [
+     31,
+     35,
+     28,
+     33,
+     30,
+     36,
+     25,
+     31
+    ]
+   },
+   {
+    "name": "goal",
+    "ask": "max or min",
+    "example": "max"
+   },
+   {
+    "name": "confirm",
+    "ask": "results of new parts at the best settings",
+    "example": [
+     35.2,
+     36.1,
+     35.6,
+     34.9,
+     36.0,
+     35.4,
+     35.8,
+     35.1
+    ]
+   },
+   {
+    "name": "limit",
+    "ask": "lowest value accepted",
+    "example": 32
+   }
+  ],
+  "steps": [
+   {
+    "name": "plan",
+    "operation": "doe_design",
+    "params": {
+     "factors": "$in.factors",
+     "seed": 1
+    },
+    "why": "the runs, with a shuffled order to do them"
+   },
+   {
+    "name": "effects",
+    "operation": "doe_design",
+    "params": {
+     "factors": "$in.factors",
+     "results": "$in.results",
+     "goal": "$in.goal"
+    },
+    "why": "which factor matters"
+   },
+   {
+    "name": "proof",
+    "operation": "distribution_fit",
+    "params": {
+     "data": "$in.confirm",
+     "kind": "normal"
+    },
+    "why": "scatter of the new parts, strange values"
+   },
+   {
+    "name": "able",
+    "operation": "process_capability",
+    "params": {
+     "data": "$in.confirm",
+     "lower": "$in.limit"
+    },
+    "why": "how many parts would fail"
+   }
+  ],
+  "design_rules": [
+   "Change all the factors together as in the plan, never one at a time.",
+   "Do the runs in the shuffled order: drift then becomes noise and not a false effect.",
+   "Always confirm the best settings with new parts."
+  ],
+  "not_covered": [
+   "more than two levels: kind box_behnken or central_composite",
+   "several results to balance: pareto_front"
+  ]
+ },
+ {
+  "id": "db_server_sizing",
+  "title": "Server for a database",
+  "profession": "computing",
+  "goal": "Disk, memory, reads, power and cooling of a small database server.",
+  "inputs": [
+   {
+    "name": "rows",
+    "ask": "rows of the main table",
+    "example": 50000000.0
+   },
+   {
+    "name": "row",
+    "ask": "bytes of a row",
+    "example": 200
+   },
+   {
+    "name": "indexes",
+    "ask": "indexes",
+    "example": 3
+   },
+   {
+    "name": "q",
+    "ask": "queries a second",
+    "example": 2000
+   },
+   {
+    "name": "each",
+    "ask": "rows read by a query",
+    "example": 5
+   },
+   {
+    "name": "hit",
+    "ask": "share found in memory",
+    "example": 0.95
+   },
+   {
+    "name": "years",
+    "ask": "growth: times the size of today",
+    "example": 3
+   },
+   {
+    "name": "disks",
+    "ask": "disks",
+    "example": 4
+   },
+   {
+    "name": "size",
+    "ask": "size of a disk, TB",
+    "example": 2
+   },
+   {
+    "name": "iops",
+    "ask": "reads a second of a disk",
+    "example": 200000
+   },
+   {
+    "name": "latency",
+    "ask": "time of a read, us",
+    "example": 100
+   },
+   {
+    "name": "watt",
+    "ask": "power of the server, W",
+    "example": 350
+   },
+   {
+    "name": "backup",
+    "ask": "minutes on battery",
+    "example": 10
+   }
+  ],
+  "steps": [
+   {
+    "name": "db",
+    "operation": "io_rate",
+    "params": {
+     "rows": "$in.rows",
+     "row_size": [
+      "$in.row",
+      "B"
+     ],
+     "indexes": "$in.indexes",
+     "queries": "$in.q",
+     "rows_each": "$in.each",
+     "cache_hit": "$in.hit",
+     "latency": [
+      "$in.latency",
+      "us"
+     ]
+    },
+    "why": "size and reads of today"
+   },
+   {
+    "name": "later",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "s*g/1e12*2",
+     "variables": {
+      "s": "$db.total_size",
+      "g": "$in.years"
+     },
+     "exact_mode": "float"
+    },
+    "why": "TB after the growth, with as much free"
+   },
+   {
+    "name": "raid",
+    "operation": "raid_storage",
+    "params": {
+     "level": 10,
+     "disks": "$in.disks",
+     "disk_size": [
+      "$in.size",
+      "TB"
+     ],
+     "disk_iops": "$in.iops"
+    },
+    "why": "mirror and stripe"
+   },
+   {
+    "name": "busy",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "d/n",
+     "variables": {
+      "d": "$db.disk_reads_per_second",
+      "n": "$raid.iops"
+     },
+     "exact_mode": "float"
+    },
+    "why": "share of the reads of the disks: below 0.5"
+   },
+   {
+    "name": "ram",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "i*g/1e9+0.1*t*g/1e9",
+     "variables": {
+      "i": "$db.memory_for_indexes",
+      "t": "$db.table_size",
+      "g": "$in.years"
+     },
+     "exact_mode": "float"
+    },
+    "why": "GB of memory: all the indexes and a tenth of the table"
+   },
+   {
+    "name": "ups",
+    "operation": "battery_runtime",
+    "params": {
+     "energy": [
+      1,
+      "kWh"
+     ],
+     "voltage": 48,
+     "load": "$in.watt",
+     "chemistry": "lead",
+     "time_needed": [
+      "$in.backup",
+      "min"
+     ]
+    },
+    "why": "battery: compare energy_needed with a kWh"
+   }
+  ],
+  "design_rules": [
+   "A copy on another machine, and a restore tried every month.",
+   "Logs and data on mirrors.",
+   "Heat of the room: the watts of the server, all the year."
+  ],
+  "not_covered": [
+   "locks and slow queries",
+   "network: network_delay",
+   "cooling of the room: cooling_load"
   ]
  }
 ]

@@ -1,6 +1,6 @@
 # Guided projects
 
-161 chains of calculations, run by the tool `projects`. This page is written by
+163 chains of calculations, run by the tool `projects`. This page is written by
 `tools/docs/projects_page.py` from the data of the package: do not edit it by hand.
 
 The projects help and check a design. They do not replace the standards in force or a professional.
@@ -35,6 +35,7 @@ steps that it contains; it is named in their details. The others have no such co
 | [`seismic_house`](#seismic_house) | Earthquake on a masonry house | Forces on the floors, shear and compression of the walls, pressure on the ground. |
 | [`wood_stove_cabin`](#wood_stove_cabin) | Cabin with a wood stove | Heat needed, wood for the winter, flue and air. |
 | [`septic_drainage`](#septic_drainage) | Rain water into the ground | Peak flow, pipe, tank or trench that lets the water soak in. |
+| [`road_or_path_setting_out`](#road_or_path_setting_out) | Country road: levels, curve, earthwork | Close a levelling, stake a curve and a hump, count the earth to move. |
 | [`rc_slab_house`](#rc_slab_house) | Concrete slab of a house | Moment, bars, cracks, deflection and punching of a slab. |
 
 ## Mechanical design
@@ -125,6 +126,10 @@ steps that it contains; it is named in their details. The others have no such co
 | [`heat_recovery_ventilation`](#heat_recovery_ventilation) | Ventilation with heat recovery | Air, ducts, recovery and saving. |
 | [`rain_water_system`](#rain_water_system) | Rain water for a house | Tank, share of the use, pump tank and disinfection of rain water. |
 | [`refrigeration_cold_room`](#refrigeration_cold_room) | Cold room | Load, refrigerant, compressor, exchangers and insulation of a small cold room. |
+| [`well_and_irrigation`](#well_and_irrigation) | Well and drip irrigation | Water needed by a field, level in the well, line of drippers, pump and pressure tank. |
+| [`hot_water_house`](#hot_water_house) | Hot water of a house | Store, expansion vessel, insulation of the pipe and cost with a heat pump. |
+| [`floor_heating_house`](#floor_heating_house) | Heated floor of a room | Heat needed, loops, pump and heat pump. |
+| [`greenhouse`](#greenhouse) | Greenhouse | Heating in winter, air in summer, fan and water. |
 
 ## Workshop and manufacturing
 
@@ -152,6 +157,7 @@ steps that it contains; it is named in their details. The others have no such co
 | [`injection_mold_full`](#injection_mold_full) | Injection mould: pressure, clamping, cooling, ejection | Will the part fill, with which press, how long is the cycle, and does it come off the core? |
 | [`sheet_nesting_job`](#sheet_nesting_job) | Batch of bent sheet parts | Sheets needed, laser time, bending force and cost of a batch of brackets. |
 | [`inspection_plan`](#inspection_plan) | Can this gauge check this tolerance? | Is the instrument good enough for the size, and where do the limits of acceptance go? |
+| [`experiment_plan`](#experiment_plan) | Plan and read an experiment | Few runs that tell which factor matters, the best settings, and what the part is worth afterwards. |
 
 ## Automation and robotics
 
@@ -205,6 +211,7 @@ steps that it contains; it is named in their details. The others have no such co
 | [`password_policy`](#password_policy) | Password policy | Strength and time to break. |
 | [`server_room_cooling`](#server_room_cooling) | Cooling of a server room | Heat, air, machine and running cost. |
 | [`model_comparison`](#model_comparison) | Comparison of two models | Is the difference real, and how many questions are needed? |
+| [`db_server_sizing`](#db_server_sizing) | Server for a database | Disk, memory, reads, power and cooling of a small database server. |
 
 ## Finance and property
 
@@ -4880,3 +4887,67 @@ Rules for the shape:
 - Keep the bars at their height with spacers: a centimetre lower on top costs a tenth of the strength.
 
 Not computed: slab on columns: punching_shear; openings, fire, earthquake; props and time before removing them.
+
+### `experiment_plan`
+
+Plan and read an experiment. Few runs that tell which factor matters, the best settings, and what the part is worth afterwards.
+
+Inputs:
+
+- `factors`: name of each factor with its lowest and highest value (example: `{"nozzle temperature": [200, 220], "speed": [40, 60], "layer": [0.1, 0.2]}`)
+- `results`: result of every run, in the order of the plan (example: `[31, 35, 28, 33, 30, 36, 25, 31]`)
+- `goal`: max or min (example: `"max"`)
+- `confirm`: results of new parts at the best settings (example: `[35.2, 36.1, 35.6, 34.9, 36.0, 35.4, 35.8, 35.1]`)
+- `limit`: lowest value accepted (example: `32`)
+
+Steps:
+
+1. `plan`, with `doe_design`: the runs, with a shuffled order to do them. Fixed: `seed = 1`
+2. `effects`, with `doe_design`: which factor matters
+3. `proof`, with `distribution_fit`: scatter of the new parts, strange values. Fixed: `kind = "normal"`
+4. `able`, with `process_capability`: how many parts would fail
+
+Rules for the shape:
+
+- Change all the factors together as in the plan, never one at a time.
+- Do the runs in the shuffled order: drift then becomes noise and not a false effect.
+- Always confirm the best settings with new parts.
+
+Not computed: more than two levels: kind box_behnken or central_composite; several results to balance: pareto_front.
+
+### `db_server_sizing`
+
+Server for a database. Disk, memory, reads, power and cooling of a small database server.
+
+Inputs:
+
+- `rows`: rows of the main table (example: `50000000.0`)
+- `row`: bytes of a row (example: `200`)
+- `indexes`: indexes (example: `3`)
+- `q`: queries a second (example: `2000`)
+- `each`: rows read by a query (example: `5`)
+- `hit`: share found in memory (example: `0.95`)
+- `years`: growth: times the size of today (example: `3`)
+- `disks`: disks (example: `4`)
+- `size`: size of a disk, TB (example: `2`)
+- `iops`: reads a second of a disk (example: `200000`)
+- `latency`: time of a read, us (example: `100`)
+- `watt`: power of the server, W (example: `350`)
+- `backup`: minutes on battery (example: `10`)
+
+Steps:
+
+1. `db`, with `io_rate`: size and reads of today
+2. `later`, with `math_eval`: TB after the growth, with as much free. Formula: `s*g/1e12*2`, s = `db.total_size`, g = `years`
+3. `raid`, with `raid_storage`: mirror and stripe. Fixed: `level = 10`
+4. `busy`, with `math_eval`: share of the reads of the disks: below 0.5. Formula: `d/n`, d = `db.disk_reads_per_second`, n = `raid.iops`
+5. `ram`, with `math_eval`: GB of memory: all the indexes and a tenth of the table. Formula: `i*g/1e9+0.1*t*g/1e9`, i = `db.memory_for_indexes`, t = `db.table_size`, g = `years`
+6. `ups`, with `battery_runtime`: battery: compare energy_needed with a kWh. Fixed: `energy = [1, "kWh"], voltage = 48, chemistry = "lead"`
+
+Rules for the shape:
+
+- A copy on another machine, and a restore tried every month.
+- Logs and data on mirrors.
+- Heat of the room: the watts of the server, all the year.
+
+Not computed: locks and slow queries; network: network_delay; cooling of the room: cooling_load.

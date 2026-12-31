@@ -200,7 +200,17 @@
   ["drip irrigation line length", "irrigation_design"],
   ["soakaway for roof water", "stormwater_storage"],
   ["levelling closing error", "levelling"],
-  ["stake out a road curve", "curve_setting_out"]
+  ["stake out a road curve", "curve_setting_out"],
+  ["plan of experiments with three factors", "doe_design"],
+  ["fractional factorial aliases", "doe_design"],
+  ["fit a Weibull distribution to failures", "distribution_fit"],
+  ["flood with a 50 year return period from yearly maxima", "distribution_fit"],
+  ["are my data normal", "distribution_fit"],
+  ["control chart xbar R", "process_capability"],
+  ["choose a material with two goals", "pareto_front"],
+  ["should I buy or rent a machine", "buy_or_rent"],
+  ["size of a database table with indexes", "io_rate"],
+  ["wifi signal through walls", "link_budget"]
  ],
  "held_out": [
   ["how thick must the wall of a gas cylinder be", "pressure_vessel"],

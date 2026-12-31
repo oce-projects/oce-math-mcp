@@ -5,7 +5,7 @@
 
 ## Badges
 
-![Version](https://img.shields.io/badge/version-0.50.0-blue)
+![Version](https://img.shields.io/badge/version-0.51.0-blue)
 ![Python](https://img.shields.io/badge/python-3.12%2B-blue)
 ![Platform](https://img.shields.io/badge/platform-windows%20%7C%20linux-lightgrey)
 ![License](https://img.shields.io/badge/license-Apache--2.0-green)
@@ -13,7 +13,7 @@
 A mathematics MCP (Model Context Protocol) server for any language model that can call tools, local
 or hosted, through any MCP client. It lets the model work on calculations that it cannot do in its
 head: exact arithmetic, symbolic algebra, calculus, number theory, numerical methods, answer checking,
-the Italian calendar, 3D geometry for CAD/CNC, formal proofs in Lean 4 and 641 engineering, physics,
+the Italian calendar, 3D geometry for CAD/CNC, formal proofs in Lean 4 and 645 engineering, physics,
 chemistry and AI-model operations (memory and speed, hardware, quantization, architecture, training, search).
 It also holds 116 [guided projects](docs/PROJECTS.md), from a scaffold to a circuit board: it says what to ask, runs
 every calculation in order and passes each result to the next one.
@@ -22,11 +22,11 @@ Any AI with MCP access can use it, local or in the cloud: assistants such as Cla
 OpenAI Codex and Gemini CLI, and local models run through an MCP client. A model without an MCP client
 can use the same tools as function definitions (step 4).
 
-**Status: version 0.50.0.** All 80 tools answer: the 10 computation tools, the 4 largest split into
+**Status: version 0.51.0.** All 80 tools answer: the 10 computation tools, the 4 largest split into
 drawers of at most 12 operations (decision D122), grouped into 55 numbered levels that a client can
 list one by one (decision D123, table in "Levels" below). Levels 16-55 were added one subject at a
-time (decisions D124-D187); level 10 has 2D and 3D frames (decision D126). The contract defines 772
-operations and all 772 are implemented (for `eng_calc` a test compares the contract with the code).
+time (decisions D124-D188); level 10 has 2D and 3D frames (decision D126). The contract defines 776
+operations and all 776 are implemented (for `eng_calc` a test compares the contract with the code).
 
 ## Contents
 
@@ -85,8 +85,8 @@ computation tools instead; every name of both sets can always be called.
 | `eng_modern_physics` | CODATA 2022 constants, modern physics, special relativity, nuclide data (AME2020, NUBASE2020), decay, nuclear reactions and scattering | 7 |
 | `eng_chemistry` | molar mass, stoichiometry, pH, solutions, kinetics, electrochemistry, electronegativity, titration, distillation, reactors, equilibrium | 11 |
 | `control_signals` | control systems, signals and PLC timing, Kalman filter, sensor fusion, spectrum; PID tuning from a step test | 12 |
-| `statistics` | tests, intervals, regression, ANOVA, Bayes, Markov chains, interpolation | 10 |
-| `optimization` | networks, transport, knapsack, quadratic programming, critical path, matrix games, cutting of bars and sheets | 10 |
+| `statistics` | tests, intervals, regression, ANOVA, Bayes, Markov chains, interpolation; plans of experiments, fits of distributions | 12 |
+| `optimization` | networks, transport, knapsack, quadratic programming, critical path, matrix games, cutting of bars and sheets; Pareto front, buy or rent | 12 |
 | `finance` | loans, bonds, options, cost of capital, depreciation, investment appraisal, portfolio risk, scenarios, property, company value | 12 |
 | `vehicle_energy` | road load, EV range, battery packs, solar PV, wind, gear motors, storage, charging, drive cycles, braking, cornering, brushless motors | 12 |
 | `information_codes` | entropy, Huffman, Hamming, CRC, checksums, channel capacity, link budget, BER, RAID, subnets, network delay, logic | 12 |
@@ -316,7 +316,7 @@ and `OCE_MATH_LEVELS` lists only the chosen ones:
 - A wrong value stops the server at start with a message that gives the valid levels.
 - The numbers never change once released: new levels are added at the end.
 
-Level 1 lists 3 tools in 3,890 characters of schema; all 80 drawers take 230,566. The size of every
+Level 1 lists 3 tools in 3,890 characters of schema; all 80 drawers take 232,008. The size of every
 level is in the spec (`docs/spec/SPEC_OCE_MATH_MCP_V3.md`, section "Levels").
 
 Levels 1-17 stay below 64,434 characters (OpenAI functions, compact JSON): the size of the tools of
@@ -386,14 +386,14 @@ calls with known answers. It prints a JSON report and exits with code 0 only if 
 ```json
 {
   "ok": true,
-  "server_version": "0.50.0",
+  "server_version": "0.51.0",
   "python": "3.12.13",
   "tools": 80,
   "checks": [
     {
       "name": "initialize",
       "ok": true,
-      "detail": "oce-math-mcp 0.50.0"
+      "detail": "oce-math-mcp 0.51.0"
     },
     {
       "name": "tools/list",
@@ -486,8 +486,8 @@ Only `lean_check` needs it. See [Lean 4 and Mathlib](#lean-4-and-mathlib).
 
 ### Platform
 
-Version 0.50.0 was tested on Ubuntu 22.04 (x86_64) with Python 3.12.13 (2026-12-31): `--self-check`
-passes and the test suite gives 0 passed and 9 skipped (Lean and `pyarrow` not installed). Earlier
+Version 0.51.0 was tested on Ubuntu 22.04 (x86_64) with Python 3.12.13 (2026-12-31): `--self-check`
+passes and the test suite gives 4,638 passed and 9 skipped (Lean and `pyarrow` not installed). Earlier
 versions were also tested on Windows 10 with Python 3.12.13 and 3.13.13; this one was not. On Linux the memory
 limit of the computing process is `RLIMIT_AS`: `/proc/<pid>/limits` of a worker shows 1,073,741,824
 bytes for `memory_mb = 1024`, and a 12.8 GB array is refused. Not tested: Lean on Linux, and macOS.

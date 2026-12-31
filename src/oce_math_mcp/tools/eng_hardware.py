@@ -222,8 +222,83 @@ def _amat(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
 # ------------------------------------------------------------------ io_rate
 
 
-@op("io_rate", ("block_size", "latency", "in_flight", "bandwidth_limit", "target", "size"))
+def _database(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
+    """Size of a table with B-tree indexes and the reads of its queries (D188)."""
+    rows, row = (
+        need(p, "rows", None),
+        need(p, "row_size", "data") + 28,
+    )  # header and pointer of a row
+    page = need(p, "block_size", "data") if p.get("block_size") is not None else 8192.0
+    fill = _opt(p, "fill", None, 0.9)
+    if not 0 < fill <= 1:
+        raise _bad("params.fill is a share up to 1.")
+    many = max(1, math.floor((page - 24) / row))
+    heap = math.ceil(rows / many)
+    entry = (need(p, "key_size", "data") if p.get("key_size") is not None else 8.0) + 12
+    fan = max(2, math.floor((page - 40) * fill / entry))
+    pages, level, depth = 0, rows, 0
+    while True:
+        level = math.ceil(level / fan)
+        pages, depth = pages + level, depth + 1
+        if level <= 1:
+            break
+    count = _count(p, "indexes", 1)
+    out: dict[str, Any] = {
+        "table_size": heap * page,
+        "index_size": pages * page,
+        "total_size": (heap + count * pages) * page,
+        "rows_in_a_page": many,
+        "index_depth": depth,
+        "memory_for_indexes": count * pages * page,
+    }
+    text = f"Table {fmt_sig(heap * page / 1e9, 4)} GB, each index {fmt_sig(pages * page / 1e9, 4)} GB with {depth} levels"
+    ctx.units = {k: "B" for k in ("table_size", "index_size", "total_size", "memory_for_indexes")}
+    if p.get("queries") is not None:
+        rate = need(p, "queries", "frequency")
+        reads = depth + _opt(p, "rows_each", None, 1.0)
+        miss = 1 - _opt(p, "cache_hit", None, 0.0)
+        if miss < 0:
+            raise _bad("params.cache_hit is a share up to 1.")
+        out |= {"pages_each_query": reads, "disk_reads_per_second": rate * reads * miss}
+        ctx.units["disk_reads_per_second"] = "1/s"
+        text += f"; {fmt_sig(rate * reads * miss, 4)} reads of the disk a second"
+        if p.get("latency") is not None:
+            wait = reads * miss * _latency(p, "latency")
+            out |= {"query_time": wait, "connections_busy": rate * wait}
+            ctx.units["query_time"] = "s"
+    ctx.formula = (
+        "rows in a page = (page - 24)/(row + 28); entries in a page = page x fill/(key + 12); depth by "
+        "dividing up to the root; reads = depth + rows, x (1 - cache hit); Little's law"
+    )
+    ctx.formatted = text + "."
+    ctx.warn(
+        "Headers as in PostgreSQL. Dead rows, long texts kept apart and logs come on top: leave as much free space again."
+    )
+    return out
+
+
+@op(
+    "io_rate",
+    (
+        "block_size",
+        "latency",
+        "in_flight",
+        "bandwidth_limit",
+        "target",
+        "size",
+        "rows",
+        "row_size",
+        "key_size",
+        "indexes",
+        "fill",
+        "queries",
+        "rows_each",
+        "cache_hit",
+    ),
+)
 def _io(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
+    if p.get("rows") is not None:
+        return _database(p, ctx)
     block, lat = need(p, "block_size", "data"), _latency(p, "latency")
     if not lat:
         raise _bad('Missing params.latency of one request ([100, "us"]).')
