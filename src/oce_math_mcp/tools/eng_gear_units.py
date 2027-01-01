@@ -19,6 +19,7 @@ from .eng_design import number, op, sentence, share
 from .eng_gearbox import (  # pyright: ignore[reportPrivateUsage]
     _FRICTION,
     _MODULES,  # pyright: ignore[reportPrivateUsage]
+    LAYER_WARNING,
     _plastic,
     _Try,
     _warm,
@@ -88,6 +89,8 @@ def _stage(q: dict[str, Any], ratio: float, a: float | None, wide: float) -> _Tr
         "strength2",
         "softening1",
         "softening2",
+        "print_axis",
+        "layer_share",
         "lubrication",
         "mu",
         "hours",
@@ -209,6 +212,8 @@ def _train(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     )
     ctx.formula = "each stage sized as plastic_gear with its own torque, speed and turns; ratio of the product of the teeth"
     ctx.formatted = sentence(words)
+    if p.get("print_axis") == "horizontal":
+        ctx.warn(LAYER_WARNING)
     ctx.warn(
         "Lengths in stages are in m, torques in N m. inline: the last two stages have the same centre "
         "distance, so that motor and "
@@ -260,6 +265,8 @@ def _solve(
         "E2",
         "strength2",
         "softening2",
+        "print_axis",
+        "layer_share",
         "lubrication",
         "mu",
         "hours",
@@ -296,7 +303,11 @@ def _worm(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     name, _, strength, soft, end = _plastic(
         {
             "material2": p.get("wheel", "PLA"),
-            **{k: p.get(k) for k in ("E2", "strength2", "softening2")},
+            **{
+                k: p[k]
+                for k in ("E2", "strength2", "softening2", "print_axis", "layer_share")
+                if p.get(k) is not None
+            },
         },
         "2",
     )
@@ -378,6 +389,8 @@ def _worm(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         "T = Ta + heat/(h A)"
     )
     ctx.formatted = sentence(words)
+    if p.get("print_axis") == "horizontal":
+        ctx.warn(LAYER_WARNING)
     ctx.warn(
         "Worm of steel, ground or polished; a printed worm grinds the wheel: print only slow, lightly loaded "
         "ones, upright and with "
@@ -836,6 +849,7 @@ def _friction(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         "strength",
         "E",
         "strength_z",
+        "print_axis",
         "pawls",
         "safety",
         "K_A",
@@ -864,7 +878,8 @@ def _ratchet(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     bend = 6 * each * high / (b * root**2)
     shear = 1.5 * each / (b * root)
     total = math.sqrt(bend**2 + 3 * shear**2)
-    allowed = stock.strength / number(p, "safety", None, 3.0)
+    lying = choice(p, "print_axis", ("vertical", "horizontal"), "vertical") == "vertical"
+    allowed = (stock.strength if lying else stock.strength_z) / number(p, "safety", None, 3.0)
     mu = number(p, "mu", None, 0.3)
     out: dict[str, Any] = {
         "tooth_force": each,
@@ -900,8 +915,8 @@ def _ratchet(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         ]
     )
     ctx.warn(
-        "Backstop of a hoist: a second safety beside it, steel pawl and pin. Printed flat; the spring of the "
-        "pawl of steel."
+        "Backstop of a hoist: a second safety beside it, steel pawl and pin. Printed flat (axis vertical) "
+        "unless print_axis says horizontal; the spring of the pawl of steel."
     )
     return out
 
@@ -921,6 +936,8 @@ def _ratchet(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         "efficiency",
         "material1",
         "material2",
+        "print_axis",
+        "layer_share",
         "lubrication",
         "hours",
         "duty",
@@ -961,7 +978,10 @@ def _rack(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
             {
                 **{
                     k: p[k]
-                    for k in ("material1", "material2", "lubrication", "hours", "duty")
+                    for k in (
+                        *("material1", "material2", "lubrication", "hours", "duty"),
+                        *("print_axis", "layer_share"),
+                    )
                     if p.get(k) is not None
                 },
                 "T1": load * d / 2,
@@ -999,6 +1019,8 @@ def _rack(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         "T = F m z/(2 eta); travel pi m z; teeth as plastic_gear against a wheel of 400 teeth"
     )
     ctx.formatted = sentence(words)
+    if p.get("print_axis") == "horizontal":
+        ctx.warn(LAYER_WARNING)
     ctx.warn(
         "For metals use gear_strength. The same play appears at every change of direction: a second pinion "
         "pulled by a spring removes it."

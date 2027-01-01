@@ -521,11 +521,11 @@ and `OCE_MATH_LEVELS` lists only the chosen ones:
 | 46 | piston engines: power, pressure, balance, valves; two-stroke ports, piston, rod, crankshaft, head, cooling | `piston_engines`, `engine_design`, `engine_mixture` |
 | 47 | boats, aircraft, drones and rockets: stability, propellers, flight, hover; turbine stages, pump wheels, discs, nozzles | `boats_aircraft`, `turbines_rockets` |
 | 48 | forming, moulding, casting, welding heat, hardness; milling machines, cutting tools, laser cutting | `forming_molding`, `machine_tools` |
-| 49 | reliability, maintenance and production: MTBF, redundancy, availability, spares, replacement, lots, OEE, backups | `reliability_production` |
+| 49 | reliability and production: MTBF, redundancy, spares, lots, OEE, backups; gear units, belts and chains, design rules | `reliability_production`, `gear_units` |
 | 50 | building services: heating, heat pumps, ducts, cooling, flues, water, sun, rain; shelter air, filters, disinfection | `building_services`, `water_sun`, `shelter_water` |
 | 51 | oil hydraulics: cylinders, cycle and accumulator, pump, tubes, hoses, tank, heating of the oil; pressure vessels | `oil_hydraulics`, `hydraulic_systems` |
 | 52 | hydraulic parts: intensifiers, dampers, coolers and tube exchangers, ports, blind holes, threads, lugs | `hydraulic_parts` |
-| 53 | seals, flanges, standard parts: O-rings, SAE, square and PN flanges, motor faces, screws, bearings; gear units | `seals_flanges`, `standard_parts`, `gear_units` |
+| 53 | seals, flanges, standard parts: O-rings, SAE, square and PN flanges, motor faces, screws, bearings | `seals_flanges`, `standard_parts` |
 | 54 | limits of hydraulics: water and oil hammer, closed oil, pump cavitation, cushions, proportional valves, clean oil | `hydraulic_limits` |
 | 55 | energy for a house and hydrogen: costs, cogeneration, water, biogas; cell, tank, engine, fuel cell, microturbine | `home_energy`, `hydrogen` |
 

@@ -1593,8 +1593,7 @@ DRAWERS: tuple[Drawer, ...] = (
         "omega_r, omega_c: speeds of the train; differential. internal_gear: m, z1, z2, x1, x2, ring_tip: ring "
         "and pinion, interferences. planetary_design: ratio or z_sun with z_planet, m, planets, ring_max, T_in, "
         "n: teeth that assemble, forces, torque, efficiency. plastic_gear: P or T1, n1, ratio, teeth spur, "
-        "helical, herringbone or bevel, material1, lubrication, hours; m, b, z1 to check: module, stress, "
-        "temperature, safety.",
+        "helical, herringbone or bevel, material1, lubrication, hours, print_axis.",
         (
             "worm_gear",
             "cycloidal_drive",
@@ -2171,7 +2170,8 @@ DRAWERS: tuple[Drawer, ...] = (
         "strength. set_screw_hold: size, shaft, count, torque, seat, T_needed: torque held by set screws. "
         "case_gasket: section round or rectangular, width, height, hardness, squeeze, length, screws: groove, "
         "force, screw spacing. motor_mount_heat: P, R_motor_air, area, layers [[mm, W/(m K), name]], R_case_air: "
-        "temperatures.",
+        "temperatures. seat_pressure: size, head, washer normal, large or none, count, F or torque, material or "
+        "p_allow: pressure under the head.",
         (
             "circlip",
             "motor_frame",
@@ -2183,6 +2183,7 @@ DRAWERS: tuple[Drawer, ...] = (
             "set_screw_hold",
             "case_gasket",
             "motor_mount_heat",
+            "seat_pressure",
         ),
         fields=("params",),
     ),
@@ -2200,7 +2201,10 @@ DRAWERS: tuple[Drawer, ...] = (
         "gearbox_selection: T_load, ratio, J_load, J_motor, hours_per_day, starts_per_hour: service factor. "
         "friction_drive: T_out, r_out, r_min, r_max, mu, width: pressing force, range of ratios, sliding. "
         "ratchet_pawl: T, D, teeth, b, material: stress of the teeth. rack_pinion: F or mass, m, z, v, b, "
-        "material1: torque, strength.",
+        "material1: torque, strength. gearbox_series: a and b (centre distances and widths of 1 or 2 stages), "
+        "ratios, n1, motor_torque, material1, teeth, hours: teeth and torque of every ratio in one housing. "
+        "design_rules: topics (gears, screws, bearings, shafts, seals, housing, printing, motor, belts, "
+        "assembly...) or search: practical rules to follow in a design.",
         (
             "gearbox_interface",
             "gear_train",
@@ -2212,6 +2216,8 @@ DRAWERS: tuple[Drawer, ...] = (
             "friction_drive",
             "ratchet_pawl",
             "rack_pinion",
+            "gearbox_series",
+            "design_rules",
         ),
         fields=("params",),
     ),

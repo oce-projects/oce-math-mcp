@@ -188,8 +188,8 @@ LEVELS: tuple[Level, ...] = (
     ),
     Level(
         49,
-        "reliability, maintenance and production: MTBF, redundancy, availability, spares, replacement, lots, OEE, backups",
-        ("reliability_production",),
+        "reliability and production: MTBF, redundancy, spares, lots, OEE, backups; gear units, belts and chains, design rules",
+        ("reliability_production", "gear_units"),
     ),
     Level(
         50,
@@ -208,12 +208,8 @@ LEVELS: tuple[Level, ...] = (
     ),
     Level(
         53,
-        "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, motor faces, screws, bearings; gear units",
-        (
-            "seals_flanges",
-            "standard_parts",
-            "gear_units",
-        ),
+        "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, motor faces, screws, bearings",
+        ("seals_flanges", "standard_parts"),
     ),
     Level(
         54,

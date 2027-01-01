@@ -412,6 +412,11 @@ def _project_run(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
             f"Steps with typical values, not the user's: {', '.join(alone)}. project_guide shows the values; "
             "run the operation again with the real ones."
         )
+    if x["profession"] == "mechanical":
+        ctx.warn(
+            "Before drawing and at the end: design_rules with the topics of this machine (gears, screws, bearings, housing, "
+            "printing...): washers, spacers, what holds each part and how it is assembled."
+        )
     if x.get("not_covered"):
         ctx.warn("Not computed here: " + "; ".join(x["not_covered"]) + ".")
     ctx.warn(

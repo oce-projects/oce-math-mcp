@@ -1,0 +1,5 @@
+{
+ "gearbox_series": [{"a": [[55, "mm"], [55, "mm"]], "b": [[12, "mm"], [22, "mm"]], "ratios": [5, 10, 20], "n1": [300, "rpm"], "motor_torque": 0.25, "material1": "bambu_pa6_cf"}],
+ "design_rules": [{"topics": ["gears", "screws"]}, {"search": "washer"}],
+ "seat_pressure": [{"size": "M5", "F": 800, "washer": "large", "material": "PETG"}]
+}

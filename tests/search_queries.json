@@ -335,7 +335,12 @@
   ["flat bar 50x5 mass", "steel_profile"],
   ["bent U channel 40x40x3 moment of inertia", "steel_profile"],
   ["unequal angle 80x60x6 section modulus", "steel_profile"],
-  ["quick connector aluminium profile", "part_size"]
+  ["quick connector aluminium profile", "part_size"],
+  ["do I need a washer under the nut", "design_rules"],
+  ["plastic gear rubbing on the plastic housing", "design_rules"],
+  ["checklist of a mechanical design", "design_rules"],
+  ["pressure under a screw head on PETG with a large washer", "seat_pressure"],
+  ["standard series of gearboxes for a NEMA 17 with several ratios", "gearbox_series"]
  ],
  "held_out": [
   ["how thick must the wall of a gas cylinder be", "pressure_vessel"],

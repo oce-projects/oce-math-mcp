@@ -17,7 +17,7 @@ from .eng_base import celsius, choice, fmt_sig, integer, need
 from .eng_design import number, op, sentence, share
 from .eng_heat_safety import _set  # pyright: ignore[reportPrivateUsage]
 from .eng_llm import _bad, _count, _opt
-from .eng_printed import _NAMES, _PLASTICS, product  # pyright: ignore[reportPrivateUsage]
+from .eng_printed import _LAYER_SHARE, _NAMES, _PLASTICS, product  # pyright: ignore[reportPrivateUsage]
 from .eng_teeth import _inv, _Pair, root_factors  # pyright: ignore[reportPrivateUsage]
 
 _MODULES = (0.5, 0.8, 1.0, 1.25, 1.5, 2.0, 2.5, 3.0, 4.0, 5.0)
@@ -389,7 +389,35 @@ _FRICTION = {"dry": 0.35, "grease": 0.09, "oil": 0.04}
 _HOUSE = {"open": 0.0, "vented": 0.03, "closed": 0.06}  # K m2/W
 
 
+def layer_share(p: dict[str, Any], raw: Any) -> float:
+    """Share of the strength that is left to the teeth: 1 printed flat, less when the load opens the layers (D199)."""
+    if choice(p, "print_axis", ("vertical", "horizontal"), "vertical") == "vertical":
+        if p.get("layer_share") is not None:
+            raise _bad(
+                "params.layer_share is for print_axis horizontal: flat gears are loaded in the layers."
+            )
+        return 1.0
+    known = product(raw) if isinstance(raw, str) else None
+    measured = known[2] / known[1].strength if known is not None and known[2] else _LAYER_SHARE
+    return share(p, "layer_share", measured)
+
+
+LAYER_WARNING = (
+    "Printed with the axis horizontal: the load of some teeth opens the layers. Counted with the strength between them, "
+    "measured when the data sheet has it, otherwise half; no fatigue test of such teeth was found. Print gears flat."
+)
+
+
 def _plastic(p: dict[str, Any], side: str) -> tuple[str, float, float, float, float]:
+    """As _in_layers, with the strength that the direction of printing leaves."""
+    name, e, strength, soft, end = _in_layers(p, side)
+    if strength == math.inf:
+        return name, e, strength, soft, end
+    raw = p.get(f"material{side}") or (p.get("material1") if side == "2" else None)
+    return name, e, strength * layer_share(p, raw), soft, end
+
+
+def _in_layers(p: dict[str, Any], side: str) -> tuple[str, float, float, float, float]:
     """Name, modulus, strength in the layers, softening temperature, temperature at which nothing is left."""
     raw = p.get(f"material{side}")
     if raw is None:
@@ -622,6 +650,8 @@ def load_case(p: dict[str, Any]) -> dict[str, Any]:
         "strength2",
         "softening1",
         "softening2",
+        "print_axis",
+        "layer_share",
         "sigma_F_lim",
         "lubrication",
         "mu",
@@ -803,8 +833,11 @@ def _plastic_gear(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         "2736); allowable = strength (2e6/N)^(1/5.5)/10 (T_Vicat - T)/(T_Vicat - 23); deflection 7.5 Ft/b (1/E1 + 1/E2)"
     )
     ctx.formatted = sentence(words)
+    if p.get("print_axis") == "horizontal":
+        ctx.warn(LAYER_WARNING)
     ctx.warn(
-        "Gears printed flat (teeth in the layers), solid, with 0.1 to 0.3 mm of backlash. The fatigue curve "
+        "Gears printed flat (teeth in the layers) unless print_axis says horizontal, solid, with 0.1 to 0.3 mm of backlash. A "
+        "shaft printed upright in one piece with its gear twists and bends between the layers: steel shaft. The fatigue curve "
         "(Ezeh and Susmel, 97.7 % of "
         "survival) was measured on PLA and is used for every plastic; the temperature agrees within 5 C with "
         "published tests at a friction of 0.18, and friction is the "

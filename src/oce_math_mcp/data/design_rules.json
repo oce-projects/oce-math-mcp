@@ -1,0 +1,659 @@
+{
+"note": "Practical rules of mechanical design, written for this server from common workshop practice; numbers are usual values, not limits of a standard. Each row: topics, rule, reason, what to do, operations that compute it.",
+"rules": [
+[
+[
+"gears",
+"wear",
+"printing"
+],
+"A plastic gear never rubs its side on a plastic housing or on another plastic wheel.",
+"Same plastic on itself has high friction, heats and welds; the faces wear first and the teeth then lose their place.",
+"Hold the gear between two metal shoulders: inner ring of the bearing, spacer tube, or shim rings DIN 988 of steel on both sides. Where a face must slide: a washer of PTFE, POM or filled sliding plastic, or a thin needle thrust bearing. Leave 0.3 to 0.5 mm of free air between every other face and the wall.",
+"part_size (DIN 988), bushing_wear, bearing_size"
+],
+[
+[
+"gears",
+"wear"
+],
+"Two wheels that mesh are of different plastics, or one is of metal.",
+"Equal plastics wear each other much faster than good pairs.",
+"Steel or brass pinion with a nylon wheel; POM with nylon; with one printer only: nylon with PETG, or the same plastic with grease and low speed.",
+"plastic_gear"
+],
+[
+[
+"gears"
+],
+"Make the pinion of the stronger material or wider than the wheel by 1 to 2 mm.",
+"It turns more, so each tooth works more often; a wider pinion forgives the errors of assembly.",
+"Steel pinion on the motor shaft where possible.",
+"plastic_gear"
+],
+[
+[
+"gears"
+],
+"Plastic gears need backlash: 0.1 to 0.3 mm at small modules, more when hot or moist.",
+"Plastic grows with heat, nylon also with water: a tight pair locks.",
+"Increase the centre distance, or thin the teeth; check the growth.",
+"gear_spur, thermal_stress"
+],
+[
+[
+"gears",
+"shafts"
+],
+"A gear is held on its shaft in three ways: against turning, against sliding, and centred.",
+"One set screw alone does all three badly.",
+"Key, flat or hex for the torque; shoulder and circlip, nut or spacer for the side; a close seat for the centre.",
+"key_joint, circlip, set_screw_hold"
+],
+[
+[
+"gears"
+],
+"Helical and bevel gears push along the shaft: one bearing must take it.",
+"Without a stop the wheel walks until it touches the housing.",
+"Fixed bearing on one side, free one on the other; herringbone teeth cancel the thrust.",
+"bearing_pair, plastic_gear"
+],
+[
+[
+"gears"
+],
+"Grease for plastic gears without solvents and without harsh additives: silicone, or lithium on PAO oil.",
+"Mineral oils with additives crack PC, ABS and ASA.",
+"Try it on a loaded scrap for a week.",
+""
+],
+[
+[
+"gears",
+"printing"
+],
+"Print gears flat, 100 % filled, at least 4 perimeters, seam between two teeth.",
+"Upright teeth break between the layers.",
+"plastic_gear with print_axis horizontal shows how much is lost.",
+"plastic_gear, print_orientation"
+],
+[
+[
+"gears"
+],
+"Numbers of teeth without common factors.",
+"Every tooth meets all the others: the wear is even and the noise lower.",
+"19/51 rather than 20/50.",
+"gear_train"
+],
+[
+[
+"gears",
+"bearings"
+],
+"Planets turn on needle bearings, ball bearings or bushings on steel pins, never plastic on a plastic pin.",
+"Force and speed are greatest exactly there.",
+"A washer on each side of the planet keeps it away from the carrier.",
+"bushing_wear, planetary_design"
+],
+[
+[
+"screws"
+],
+"A washer goes under the head of the screw and under the nut.",
+"It spreads the force, protects the face, and the part that is turned slides on steel and not on the work; plastic and aluminium sink without it.",
+"Normal washer ISO 7089 on metal, large one ISO 7093 on plastic and wood. Not needed: flanged heads and nuts, which carry their own. Not possible: countersunk heads; then a cup washer or a metal insert.",
+"seat_pressure, part_size"
+],
+[
+[
+"screws",
+"printing"
+],
+"In plastic the force of a screw fades with time.",
+"The plastic creeps under the head: a joint tight today is loose in a month.",
+"Metal sleeve as long as the thickness, so that the screw presses metal; large washer; or disc springs. Tighten again after a day.",
+"seat_pressure, disc_spring"
+],
+[
+[
+"screws",
+"vibration"
+],
+"Every screw that sees vibrations needs something that stops it from turning.",
+"Shocks slide the faces and the nut walks off.",
+"Nyloc nut (one use), all-metal nut when hot, medium threadlocker, wedge washers, tab washer. A spring washer alone holds little. No threadlocker on ABS, PC and ASA: it cracks them.",
+"part_size (DIN 985, ISO 7042, DIN 463)"
+],
+[
+[
+"screws"
+],
+"Thread engaged: 1 d in steel, 1.5 d in cast iron and brass, 2 d in aluminium, 2.5 d in plastic.",
+"Less and the thread strips before the screw breaks, without a warning.",
+"At least 2 turns of thread out of the nut.",
+"bolted_joint, print_screw"
+],
+[
+[
+"screws",
+"printing"
+],
+"Parts that are opened again get brass inserts or captive nuts.",
+"A thread cut in plastic lasts a few assemblies.",
+"Insert pushed from the side opposite to the pull.",
+"print_screw"
+],
+[
+[
+"screws"
+],
+"Screws hold the parts together, pins put them in place.",
+"The hole of a screw has play: parts assembled again do not return to their place.",
+"Two dowel pins far apart, one in a hole and one in a slot.",
+"part_size (ISO 8734), fit_limits"
+],
+[
+[
+"screws"
+],
+"Leave room for the tool: spanner, socket and the hand.",
+"Most parts drawn on a screen cannot be assembled.",
+"Draw the tool, not only the screw.",
+"screw_space"
+],
+[
+[
+"screws"
+],
+"Tighten in a cross and in two or three steps.",
+"A flange tightened round and round stays bent and leaks.",
+"",
+"flange_bolts"
+],
+[
+[
+"screws",
+"corrosion"
+],
+"Stainless screws on aluminium outside: isolate them.",
+"Salt water makes a battery and eats the aluminium.",
+"Plastic washer and sleeve, grease, or sealing paste. Stainless on stainless seizes: anti-seize paste.",
+""
+],
+[
+[
+"screws"
+],
+"Few sizes of screw in one machine.",
+"Fewer tools, fewer mistakes, easier spares.",
+"Two diameters, three lengths, one key.",
+""
+],
+[
+[
+"bearings",
+"shafts"
+],
+"One bearing fixed, the other free to slide.",
+"The shaft grows with heat; two fixed bearings press each other and fail.",
+"Fixed: both rings held on both sides. Free: outer ring slides 0.5 to 1 mm in its seat.",
+"bearing_pair, thermal_stress"
+],
+[
+[
+"bearings"
+],
+"The ring that turns with the load is the tight one.",
+"Otherwise it creeps and wears its seat.",
+"Turning shaft: inner ring k6, housing H7.",
+"fit_limits"
+],
+[
+[
+"bearings"
+],
+"A bearing is pushed on the ring that is tight, never through the balls.",
+"The balls dent the races: noise and short life.",
+"Leave a shoulder lower than the ring, and holes or slots to pull it out.",
+"bearing_size"
+],
+[
+[
+"bearings",
+"printing"
+],
+"Bearings in plastic: seat long as the bearing, lip on one side, held on the other.",
+"Plastic relaxes and the bearing walks.",
+"Circlip, screwed cap, or a clamp slot with a screw. Metal sleeve for hot or heavy work.",
+"print_press_fit, circlip"
+],
+[
+[
+"shafts"
+],
+"Shafts of steel; plastic is for the wheels.",
+"A printed shaft twists, bends and melts in the bearings.",
+"Drawn or ground bar h6, hex bar, or a screw with a smooth shank.",
+"shaft_torsion_bending"
+],
+[
+[
+"shafts"
+],
+"Round every step of a shaft and keep keyways away from the steps.",
+"A sharp corner doubles the stress: the shaft breaks there by fatigue.",
+"Radius at least 5 % of the diameter; the radius of the seat smaller than that of the bearing.",
+"fatigue_life"
+],
+[
+[
+"shafts",
+"motor"
+],
+"Motor and shaft are never joined rigidly when each has two bearings.",
+"Three or four bearings on a line fight each other.",
+"Flexible coupling, or the pinion straight on the motor shaft.",
+"shaft_coupling"
+],
+[
+[
+"shafts",
+"bearings"
+],
+"Keep the load near the bearing.",
+"Load that hangs out multiplies the force on the bearing.",
+"Or add a bearing on the other side.",
+"overhung_load"
+],
+[
+[
+"bearings"
+],
+"A bushing needs the right partner: steel, hard and smooth.",
+"Aluminium and soft stainless score.",
+"Ground bar, roughness Ra 0.2 to 0.4; check pressure times speed.",
+"bushing_wear"
+],
+[
+[
+"housing"
+],
+"The housing opens without pulling the shafts out.",
+"A gearbox that cannot be opened cannot be repaired.",
+"Split on the plane of the shafts, or a cover on one side; two slots for a screwdriver.",
+"case_gasket"
+],
+[
+[
+"housing",
+"seals"
+],
+"Gasket in a groove inside the line of screws; the faces touch.",
+"The groove decides the squeeze; oil does not reach the screws.",
+"Corners with a radius; no seam of the print across the groove.",
+"case_gasket"
+],
+[
+[
+"seals"
+],
+"A lip seal wants a smooth shaft, a chamfer to enter and grease.",
+"A scratch or a sharp edge cuts the lip at the first turn.",
+"Chamfer of 15 to 30 degrees, Ra 0.2 to 0.8, no spiral marks.",
+"lip_seal"
+],
+[
+[
+"housing",
+"heat"
+],
+"A closed box that warms needs a breather.",
+"Hot air pushes the grease out through the seals.",
+"A small hole with a felt or a sintered plug, above the oil.",
+"gearbox_heat"
+],
+[
+[
+"housing"
+],
+"Ribs, not thick walls.",
+"A thick wall shrinks, warps and costs time; a rib gives stiffness by its height.",
+"Rib 0.6 to 0.8 of the wall, radius at the foot.",
+"print_wall"
+],
+[
+[
+"housing"
+],
+"Feet, lifting points and a way to drain.",
+"They are always remembered last.",
+"Eye bolt above 20 kg, drain at the lowest point, filler and level where the eye sees them.",
+"eye_bolt"
+],
+[
+[
+"printing"
+],
+"The layers lie along the load.",
+"Between the layers a print keeps 20 to 90 % of its strength, fibre filled plastics the least.",
+"Turn or split the part; a screw through the layers presses them together.",
+"print_orientation, print_strength"
+],
+[
+[
+"printing"
+],
+"Plastic under a load that stays: use a quarter of its strength.",
+"It creeps and then breaks without more load.",
+"",
+"print_strength"
+],
+[
+[
+"printing"
+],
+"Holes come out small, pegs large.",
+"The plastic shrinks and the corners of the path close in.",
+"Add 0.2 to 0.4 mm or ream; try the fit on a small piece.",
+"print_hole, print_size"
+],
+[
+[
+"printing"
+],
+"Flat bottom, chamfer on the bed side, no support inside holes.",
+"The first layer spreads; supports leave rough faces where the fit is.",
+"Chamfer 0.5 mm, teardrop holes when the axis is horizontal.",
+"print_overhang"
+],
+[
+[
+"printing"
+],
+"Parts larger than the bed are cut where the stress is low.",
+"A joint is the weakest place.",
+"Dovetail, pins and screws; glue only besides.",
+"print_orientation"
+],
+[
+[
+"printing",
+"heat"
+],
+"A printed part near a motor or in a car needs a plastic above 80 C.",
+"PLA softens at 55 C, PETG near 70 C.",
+"ASA, ABS, nylon, PC; or an aluminium plate between.",
+"print_material, motor_mount_heat"
+],
+[
+[
+"printing"
+],
+"Nylon drinks water: dry it before printing and design for the wet strength.",
+"Wet nylon loses up to half of its stiffness and grows by 0.5 % or more.",
+"",
+"print_material"
+],
+[
+[
+"printing"
+],
+"Keep ground surfaces and threads metal.",
+"Plastic wears where metal slides.",
+"Rails, screws, pins and bushings are bought.",
+""
+],
+[
+[
+"motor"
+],
+"Size on the torque at the working speed, not on the holding torque.",
+"A stepper loses half of it or more when it runs.",
+"Use the curve of the motor with its voltage; half of it for a stepper.",
+"stepper_driver"
+],
+[
+[
+"motor"
+],
+"A stepper that loses steps does not say so.",
+"The machine goes on in the wrong place.",
+"Margin of 2, end switch at each start, or an encoder.",
+"axis_drive"
+],
+[
+[
+"motor"
+],
+"Inertia of the load, seen by the motor, below 3 to 10 times that of the motor.",
+"Above it the axis rings.",
+"A gear divides it by the square of the ratio.",
+"gearbox_selection"
+],
+[
+[
+"motor",
+"safety"
+],
+"A vertical axis falls when the current goes off.",
+"Ball screws and belts do not hold.",
+"Brake, counterweight, or a screw that locks by itself; never hands below.",
+"linear_motion"
+],
+[
+[
+"motor",
+"electric"
+],
+"Cables that move: chain or loop with a large radius, strain relief at both ends.",
+"The copper breaks where the cable is clamped.",
+"Radius at least 7.5 to 10 times the diameter; clamp the sheath, not the wires.",
+""
+],
+[
+[
+"electric",
+"safety"
+],
+"Metal parts of a machine with mains inside are earthed.",
+"A loose wire makes the housing live.",
+"Earth wire longest, toothed washer under its eye.",
+"earth_electrode"
+],
+[
+[
+"belts"
+],
+"A belt must be tightened: slots, eccentric, or an idler.",
+"It stretches and it must be put on.",
+"Idler on the slack side, near the small pulley; teeth inside, smooth back outside.",
+"timing_belt, belt_drive"
+],
+[
+[
+"belts"
+],
+"At least 6 teeth of a timing belt in mesh, and flanges on the small pulley.",
+"Fewer and it jumps; without flanges it walks off.",
+"A flange on each side of the small pulley, or one on each pulley on opposite sides.",
+"timing_belt"
+],
+[
+[
+"belts",
+"chains",
+"safety"
+],
+"Guards on belts, chains and gears within reach.",
+"They pull in fingers, hair and sleeves.",
+"A mesh that a finger does not pass; it opens only with a tool.",
+""
+],
+[
+[
+"chains"
+],
+"An odd number of teeth on the small sprocket, an even number of links.",
+"Even wear, and no cranked link, which is weaker.",
+"17 teeth or more.",
+"chain_drive"
+],
+[
+[
+"frames"
+],
+"A frame needs diagonals or plates.",
+"A rectangle of bars folds at its corners.",
+"Plate, diagonal or stiff corner brackets.",
+"slotted_profile, frame"
+],
+[
+[
+"frames"
+],
+"Three feet stand, four rock.",
+"A floor is never flat.",
+"Four feet: at least one adjustable.",
+"part_size (Levelling foot)"
+],
+[
+[
+"welding"
+],
+"Weld first, machine after.",
+"The heat bends the part by millimetres.",
+"Leave 2 to 3 mm on the faces that must be true; drill after welding.",
+"weld_fillet"
+],
+[
+[
+"welding"
+],
+"Closed tubes that go in the zinc bath need holes.",
+"The air inside explodes.",
+"A hole at each end, at the corners.",
+""
+],
+[
+[
+"hydraulics",
+"safety"
+],
+"Every pump has a relief valve, every accumulator a way to empty it.",
+"The pressure finds the weakest part.",
+"Valve at 1.1 times the working pressure; gauge that a person sees.",
+"line_shock"
+],
+[
+[
+"hydraulics"
+],
+"Hoses do not twist and do not rub.",
+"A hose twisted by 7 degrees loses most of its life.",
+"Elbows, clamps, and some slack: it shortens under pressure.",
+"hose_select"
+],
+[
+[
+"pneumatics"
+],
+"Regulate the air that leaves the cylinder.",
+"The piston then moves evenly.",
+"Flow control on the exhaust; soft start valve.",
+"pneumatic_cylinder"
+],
+[
+[
+"assembly"
+],
+"A part that can be fitted in the wrong way will be.",
+"",
+"Make it symmetrical, or clearly not: a pin out of centre.",
+""
+],
+[
+[
+"assembly"
+],
+"Write the order of assembly before drawing the last part.",
+"It shows the screw that cannot be reached.",
+"",
+""
+],
+[
+[
+"assembly"
+],
+"Chamfers on every edge that enters somewhere.",
+"Parts find their way and O-rings are not cut.",
+"0.5 to 1 mm by 30 to 45 degrees.",
+"oring_groove"
+],
+[
+[
+"maintenance"
+],
+"What wears is easy to change and is bought in a shop.",
+"",
+"Belts, bearings, seals, brushes: standard sizes, no glue.",
+"part_size"
+],
+[
+[
+"tolerances"
+],
+"Tight tolerances only where two parts fit.",
+"Each tight one costs; the sum of many loose ones decides the assembly.",
+"Add up the chain of sizes.",
+"tolerance_stack, fit_limits"
+],
+[
+[
+"tolerances",
+"heat"
+],
+"Different materials grow differently.",
+"Plastic grows 5 to 8 times more than steel.",
+"Slots instead of holes, one fixed point.",
+"thermal_stress"
+],
+[
+[
+"corrosion"
+],
+"Two metals that touch and get wet: the less noble one goes.",
+"Zinc protects steel, copper eats aluminium.",
+"Same metal, paint, or plastic between.",
+""
+],
+[
+[
+"tests"
+],
+"Test the first piece above its load: 1.5 times, slowly, behind a screen.",
+"Calculations do not see a bubble, a seam or a wrong filament.",
+"Measure it before and after; 100 cycles, then look for cracks.",
+""
+],
+[
+[
+"tests"
+],
+"Weigh, photograph and number each version.",
+"A month later nobody knows which one held.",
+"",
+""
+],
+[
+[
+"safety"
+],
+"Sharp edges, pinch points, hot faces: remove them, then guard them, then warn.",
+"A label is the last defence, not the first.",
+"Gap below 4 mm or above 25 mm for fingers.",
+""
+]
+]
+}
