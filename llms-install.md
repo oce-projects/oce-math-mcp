@@ -8,7 +8,7 @@ The human guide with the same steps is the Installation section of `README.md`.
 
 Ask these questions once, before any change:
 
-1. Where to put the repo. Use a local folder, not a network drive (decision D26 in `docs/DECISIONS.md`).
+1. Where to put the repo. Use a local folder: on a network drive the installation took 352 s instead of 20 s.
 2. Whether you may install `uv` if it is missing (step 1). It installs into the user's profile.
 3. Whether they want Lean 4 for `lean_check` (step 6). It downloads about 10 GB and is optional.
 4. Which MCP client to register the server in (step 5).
@@ -147,11 +147,11 @@ uv run --directory <REPO> oce-math-mcp --install-lean
 Check: step 4 again reports `"lean": "installed"`.
 
 The first `lean_check` after a start takes about 20 s, because the Lean REPL loads Mathlib once; the next
-ones take less than 0.1 s (decision D103). If the first one answers `TIMEOUT` on a slow disk, run it again.
+ones take less than 0.1 s. If the first one answers `TIMEOUT` on a slow disk, run it again.
 
 ## After the installation
 
-Tell the user what they can ask. For a whole design the tool `projects` has 116 guided projects
+Tell the user what they can ask. For a whole design the tool `projects` has 180 guided projects
 (`docs/PROJECTS.md`): `project_list`, then `project_guide`, then `project_run` with the values given by the user.
 Never fill a missing input with the example: ask for it.
 

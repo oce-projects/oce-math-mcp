@@ -877,7 +877,7 @@ Cylindrical coordinates `[r, theta_deg, z]`; spherical ISO 80000-2 `[r, theta_de
 | `point_line_distance` | `v1` point, `params.line_point`, `params.line_dir` | `distance`, `foot` |
 | `coord_convert` | `v1`, `coord_from`, `coord_to` | `coords` |
 | `pcd_holes` | `params.n`, `params.pcd_diameter`, `params.start_angle_deg` (0), `params.center` (`[0, 0]`), `params.clockwise` (`false`) | `holes` (list `[x, y]` to 6 decimals), `angle_step_deg` |
-| `solid_properties` | `params.shape` (`cylinder`, `tube`, `box`, `sphere`, `cone`, `flange`), dimensions, `params.density` (kg/m³, optional) | `volume`, `surface_area`, `centroid`, `mass`, `inertia` (tensor at the centre of mass) |
+| `solid_properties` | `params.shape`: `cylinder` or `cone` (radius, height), `tube` (D, d, height), `box` (size [a, b, c]), `sphere` (radius), `flange` (D, d, thickness, n_holes, hole_d, pcd); `params.density` (kg/m³, optional) | `volume`, `surface_area`, `centroid`, `mass`, `inertia` (tensor at the centre of mass) |
 | `section_properties` | `params.shape` (`rectangle`, `circle`, `hollow_circle`, `rect_tube`, `i_beam`, `t_section`, `c_section`), dimensions | `area`, `centroid`, `Ix`, `Iy`, `Wx`, `Wy`, `Ip`, `rx`, `ry` |
 
 **Operations for 3D drawing (D22).** They are used to calculate before drawing with SolidCraft,

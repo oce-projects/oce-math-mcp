@@ -127,6 +127,7 @@ def _screw(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         out["T_c"] = t_c
         out["T_raise_total"] = t_raise + t_c
         ctx.formula += "; collar T_c = F mu_c d_c / 2"
+        out["efficiency_total"] = f * lead / (2 * math.pi * (t_raise + t_c))
     lam = math.atan(lead / (math.pi * d_m))
     out["efficiency"] = (math.cos(alpha) - mu * math.tan(lam)) / (
         math.cos(alpha) + mu / math.tan(lam)
@@ -139,6 +140,12 @@ def _screw(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     ctx.formatted = (
         f"Torque to raise {fmt_sig(t_raise, 6)} N*m, to lower {fmt_sig(t_lower, 6)} N*m, "
         f"efficiency {fmt_sig(100 * out['efficiency'], 4)}%."
+        + (
+            f" With the collar: {fmt_sig(out['T_raise_total'], 6)} N*m, efficiency "
+            f"{fmt_sig(100 * out['efficiency_total'], 4)}%: size the motor on these."
+            if "T_c" in out
+            else ""
+        )
     )
     return out
 

@@ -62,6 +62,20 @@ def test_operations_of_the_largest_tools() -> None:
         assert f"| `{name}` | {ops[name]} | {children} |" in spec, name
 
 
+@pytest.mark.parametrize(
+    "name", [*DOCS, "CITATION.cff", "pyproject.toml", "docs/github_about.json"]
+)
+def test_numbers_of_operations_and_projects(name: str) -> None:
+    """D194: 116 projects and 688 operations stayed in five places for eight versions."""
+    text = _text(name)
+    total = sum(_operations("tools.json").values())
+    plans = len(json.loads(_text("src/oce_math_mcp/data/projects.json")))
+    found = re.findall(r"\b(\d+) \[?guided projects\b", text)
+    assert {int(n) for n in found} <= {plans}, found
+    found = re.findall(r"\b(\d+) deterministic operations|any of the (\d+) operations", text)
+    assert {int(a or b) for a, b in found} <= {total}, found
+
+
 def test_security_policy_names_no_old_version() -> None:
     assert not re.search(r"\b0\.\d+\.x\b", _text("SECURITY.md"))
 

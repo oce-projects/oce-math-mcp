@@ -243,8 +243,12 @@ def _propeller(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     }
     ctx.formatted = (
         f"Thrust {fmt_sig(out['thrust'])} N, power "
-        f"{fmt_sig(out.get('power', out.get('ideal_power', 0.0)))} W, efficiency "
-        f"{fmt_sig(100 * out['efficiency'], 4)} %."
+        f"{fmt_sig(out.get('power', out.get('ideal_power', 0.0)))} W, "
+        + (
+            f"efficiency {fmt_sig(100 * out['efficiency'], 4)} %."
+            if v
+            else "standing still: the efficiency counts only with a speed v."
+        )
     )
     return out
 

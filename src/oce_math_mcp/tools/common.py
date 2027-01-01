@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import math
+from collections.abc import Callable
 from typing import Any, cast
 
 import sympy as sp
@@ -36,6 +38,24 @@ def _orthogonal(fn: Any) -> Any:
 
     return call
 
+
+def _bounded(fn: Any, bits: Callable[[float], float]) -> Any:
+    """An integer function whose result would be too long is refused before the work, not after seconds (D194)."""
+
+    def call(n: Any) -> Any:
+        if isinstance(n, sp.Integer) and n > 0 and bits(float(n)) > limits.INT_BITS_MAX:
+            raise ToolError(
+                "LIMIT_EXCEEDED",
+                f"{fn.__name__}({n}) has more than 1,200,000 digits. For its size use loggamma(n + 1) in math_numeric.",
+                f"{fn.__name__}(20)",
+            )
+        return fn(n)
+
+    return call
+
+
+_factorial = _bounded(sp.factorial, lambda n: math.lgamma(n + 1) / math.log(2))
+_fibonacci = _bounded(sp.fibonacci, lambda n: n * math.log2((1 + math.sqrt(5)) / 2))
 
 SOLVE_FUNCS: dict[str, Any] = {
     "sin": sp.sin,
@@ -80,7 +100,7 @@ SOLVE_FUNCS: dict[str, Any] = {
     "floor": sp.floor,
     "ceiling": sp.ceiling,
     "ceil": sp.ceiling,
-    "factorial": sp.factorial,
+    "factorial": _factorial,
     "binomial": sp.binomial,
     "comb": sp.binomial,
     "gamma": sp.gamma,
@@ -101,7 +121,7 @@ SOLVE_FUNCS: dict[str, Any] = {
     "Mod": sp.Mod,
     "gcd": sp.gcd,
     "lcm": sp.lcm,
-    "fibonacci": sp.fibonacci,
+    "fibonacci": _fibonacci,
     "harmonic": sp.harmonic,
     "LambertW": sp.LambertW,
     "besselj": sp.besselj,

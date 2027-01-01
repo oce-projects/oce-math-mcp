@@ -96,6 +96,8 @@ def _magnet(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         "B_core": inside,
         "ampere_turns": ni,
         "ampere_turns_gap": b * 2 * gap / _MU0,
+        "ok": inside <= top,
+        "force_at_B_max": (top * a_core / (leak * area)) ** 2 * area / _MU0,
         "force_closed": min(
             (ni * _MU0 / (core * leak * area / a_core / mu_r)) ** 2,
             (top * a_core / (leak * area)) ** 2,
@@ -105,13 +107,15 @@ def _magnet(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     }
     text = [
         (
-            f"{fmt_sig(force, 4)} N with {fmt_sig(ni, 4)} ampere-turns, {fmt_sig(b, 3)} T at the poles, "
+            ("" if inside <= top else "NOT possible with this core: ")
+            + f"{fmt_sig(force, 4)} N with {fmt_sig(ni, 4)} ampere-turns, {fmt_sig(b, 3)} T at the poles, "
             f"{fmt_sig(inside, 3)} T in the core"
         )
     ]
     if inside > top:
         ctx.warn(
-            f"The core saturates above {fmt_sig(top, 3)} T: this force is not reached. Larger poles and core."
+            f"The core saturates above {fmt_sig(top, 3)} T: this force is not reached. These poles give at most "
+            f"{fmt_sig(out['force_at_B_max'], 4)} N. Larger poles and core."
         )
     if gap == 0:
         ctx.warn(
@@ -175,7 +179,7 @@ def _magnet(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         ctx,
         out,
         {
-            "force force_closed": "N",
+            "force force_closed force_at_B_max": "N",
             "B_poles B_core": "T",
             "ampere_turns ampere_turns_gap current": "A",
             "wire_diameter": "m",

@@ -60,6 +60,16 @@ _FORBIDDEN_WORDS = (
     "polyrith",
     "bv_decide",
     "bv_check",
+    # terms and commands that run code or read a file while Lean compiles (D194)
+    "include_str",
+    "include_bytes",
+    "by_elab",
+    "eval%",
+    "simproc_decl",
+    "dsimproc_decl",
+    "builtin_simproc_decl",
+    "builtin_dsimproc_decl",
+    "builtin_dsimproc",
 )
 # Constant names that are also written with the prefix (`Lean.ofReduceBool`).
 _FORBIDDEN_NAMES = ("ofReduceBool", "ofReduceNat", "trustCompiler", "sorryAx")

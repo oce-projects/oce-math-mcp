@@ -1,0 +1,11 @@
+{
+ "math_eval": [
+  {"expr": "unit_convert(250, 'bar', 'Pa')"}
+ ],
+ "section_properties": [
+  {"shape": "i_beam", "b": 100, "h": 200, "tf": 8.5, "tw": 5.6}
+ ],
+ "solid_properties": [
+  {"shape": "tube", "D": 0.05, "d": 0.04, "height": 1, "density": 7850}
+ ]
+}

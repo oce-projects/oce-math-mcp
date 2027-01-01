@@ -402,8 +402,11 @@ def _shell_tube(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     fixed = p.get("tubes") is not None
     pass_share = 0.93 if passes == 1 else 0.90 if passes == 2 else 0.85
 
+    room = pitch**2 * (1.0 if square else math.sqrt(3) / 2)
+    if p.get("baffle_spacing") is not None and need(p, "baffle_spacing", "length") > length:
+        raise _bad("params.baffle_spacing is longer than the tubes: at most the length.")
+
     def rate(n: int) -> dict[str, Any]:
-        room = pitch**2 * (1.0 if square else math.sqrt(3) / 2)
         ds = number(p, "shell_diameter", "length", math.sqrt(4 * n * room / (math.pi * pass_share)))
         gap = number(p, "baffle_spacing", "length", min(0.4 * ds, length))
         vt = t["flow"] / (t["rho"] * n / passes * math.pi * di**2 / 4)  # type: ignore[operator]
@@ -456,6 +459,19 @@ def _shell_tube(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         if groups is None:
             raise _bad("More than 20,000 groups of tubes: a larger length, or more exchangers.")
         out = rate(groups * passes)
+    # tubes that the circle of the shell holds at this pitch, with the lanes between the passes
+    places = math.pi * pass_share * out["shell_diameter"] ** 2 / (4 * room)
+    if out["tubes"] > 1.1 * places:
+        least = math.sqrt(4 * out["tubes"] * room / (math.pi * pass_share))
+        raise _bad(
+            f"{out['tubes']} tubes do not fit in a shell of {fmt_sig(out['shell_diameter'] * 1e3, 4)} mm: about "
+            f"{math.floor(places)} do. They need a shell of {fmt_sig(least * 1e3, 4)} mm, or leave out shell_diameter."
+        )
+    if out["tubes"] < 0.5 * places:
+        ctx.warn(
+            f"The shell holds about {math.floor(places)} tubes: with {out['tubes']} most of the fluid passes beside them "
+            "and the exchange is lower than computed. A smaller shell."
+        )
     out |= {
         "heat": q,
         "lmtd": lmtd,

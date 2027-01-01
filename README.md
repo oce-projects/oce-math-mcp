@@ -5,7 +5,7 @@
 
 ## Badges
 
-![Version](https://img.shields.io/badge/version-0.53.0-blue)
+![Version](https://img.shields.io/badge/version-0.53.1-blue)
 ![Python](https://img.shields.io/badge/python-3.12%2B-blue)
 ![Platform](https://img.shields.io/badge/platform-windows%20%7C%20linux-lightgrey)
 ![License](https://img.shields.io/badge/license-Apache--2.0-green)
@@ -15,24 +15,56 @@ or hosted, through any MCP client. It lets the model work on calculations that i
 head: exact arithmetic, symbolic algebra, calculus, number theory, numerical methods, answer checking,
 the Italian calendar, 3D geometry for CAD/CNC, formal proofs in Lean 4 and 665 engineering, physics,
 chemistry and AI-model operations (memory and speed, hardware, quantization, architecture, training, search).
-It also holds 116 [guided projects](docs/PROJECTS.md), from a scaffold to a circuit board: it says what to ask, runs
+It also holds 180 [guided projects](docs/PROJECTS.md), from a scaffold to a circuit board: it says what to ask, runs
 every calculation in order and passes each result to the next one.
 
 Any AI with MCP access can use it, local or in the cloud: assistants such as Claude Code, Claude Desktop,
 OpenAI Codex and Gemini CLI, and local models run through an MCP client. A model without an MCP client
 can use the same tools as function definitions (step 4).
 
-**Status: version 0.53.0.** All 83 tools answer: the 10 computation tools, the 4 largest split into
+**Status: version 0.53.1.** All 83 tools answer: the 10 computation tools, the 4 largest split into
 drawers of at most 12 operations (decision D122), grouped into 55 numbered levels that a client can
 list one by one (decision D123, table in "Levels" below). Levels 16-55 were added one subject at a
-time (decisions D124-D193); level 10 has 2D and 3D frames (decision D126). The contract defines 796
+time (decisions D124-D194); level 10 has 2D and 3D frames (decision D126). The contract defines 796
 operations and all 796 are implemented (for `eng_calc` a test compares the contract with the code).
+
+## Quick start
+
+With [uv](https://docs.astral.sh/uv/getting-started/installation/) and Git installed, one command downloads the server and checks it:
+
+```bash
+uvx --from git+https://github.com/oce-projects/oce-math-mcp oce-math-mcp --self-check
+```
+
+The same command without `--self-check` is the server. In the configuration of an MCP client:
+
+```json
+{
+  "mcpServers": {
+    "oce-math": {
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/oce-projects/oce-math-mcp", "oce-math-mcp"],
+      "env": {"OCE_MATH_TOOLSET": "auto"}
+    }
+  }
+}
+```
+
+With `OCE_MATH_TOOLSET=auto` the model sees three tools and searches the operation it needs; without it, it sees all 83. Then it can call:
+
+```text
+{"name": "find_calculation", "arguments": {"query": "deflection of a beam"}}
+{"name": "calculate", "arguments": {"operation": "section_properties", "params": {"shape": "rectangle", "b": 0.1, "h": 0.2}}}
+-> A = 0.02, Ix = 6.66667e-05, in powers of the length unit of the inputs
+```
+
+To keep a copy on the disk, for Lean 4 or for the settings of each client, follow [Installation](#installation).
 
 ## Contents
 
-- [Why](#why)
-- [Tools](#tools), [guided projects](#projects-from-a-formula-to-a-whole-design), [automatic mode](#automatic-mode-the-model-chooses-the-tools) and [levels](#levels-list-only-what-an-agent-needs)
+- [Quick start](#quick-start) and [why](#why)
 - [Installation](#installation) in five steps, and [common problems](#common-problems)
+- [Tools](#tools), [guided projects](#projects-from-a-formula-to-a-whole-design), [automatic mode](#automatic-mode-the-model-chooses-the-tools) and [levels](#levels-list-only-what-an-agent-needs)
 - [Running](#running) and [options](#options)
 - [Lean 4 and Mathlib](#lean-4-and-mathlib) (optional)
 - [Security](#security), [development](#development) and [documents](#documents)
@@ -43,6 +75,184 @@ Language models get many complex calculations wrong. In the starting benchmark, 
 local model) gave the exact result in 1 problem out of 12. A model should not compute in its head: it
 should call a deterministic, verifiable tool. The same server can also produce the true answers of a
 training dataset that teaches a model to use the tools.
+
+## Installation
+
+Five steps. An AI agent that installs the server for you can follow
+[`llms-install.md`](llms-install.md) instead: the same steps, with a check after each one.
+
+### 1. Requirements
+
+- [Git](https://git-scm.com/downloads).
+- [uv](https://docs.astral.sh/uv/getting-started/installation/), the Python package manager. If
+  Python 3.12 or newer is missing, uv downloads it.
+- About 0.6 GB of disk for the Python environment (564 MB measured on Windows, development tools
+  included). Lean 4 is optional and needs about 10 GB more (see [Lean 4 and Mathlib](#lean-4-and-mathlib)).
+
+Install uv on Windows (PowerShell):
+
+```powershell
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
+
+Install uv on macOS or Linux:
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+Open a new terminal afterwards, so that `uv` is on the `PATH`.
+
+### 2. Download and install
+
+```powershell
+git clone https://github.com/oce-projects/oce-math-mcp.git
+```
+
+```powershell
+cd oce-math-mcp
+```
+
+```powershell
+uv sync --compile-bytecode
+```
+
+`--compile-bytecode` is needed once: without it every computing process recompiles SymPy and SciPy
+when `PYTHONDONTWRITEBYTECODE` is set (start measured at 4.997 s against 2.853 s, decision D34).
+
+If the repo is on a network drive, keep the Python environment on a local drive (decision D26):
+
+```powershell
+$env:UV_PROJECT_ENVIRONMENT = "$HOME\.venvs\oce-math-mcp"; uv sync --compile-bytecode
+```
+
+### 3. Check the installation
+
+```powershell
+uv run oce-math-mcp --self-check
+```
+
+The command starts the server as an MCP client does (stdio), lists the tools and runs two
+calls with known answers. It prints a JSON report and exits with code 0 only if every check passes:
+
+```json
+{
+  "ok": true,
+  "server_version": "0.53.1",
+  "python": "3.12.13",
+  "tools": 83,
+  "checks": [
+    {
+      "name": "initialize",
+      "ok": true,
+      "detail": "oce-math-mcp 0.53.1"
+    },
+    {
+      "name": "tools/list",
+      "ok": true,
+      "detail": "83 tools"
+    },
+    {
+      "name": "math_eval",
+      "ok": true,
+      "detail": "2**100 + 1/3 = 3802951800684688204490109616129/3"
+    },
+    {
+      "name": "eng_optics_waves",
+      "ok": true,
+      "detail": "mirror f = 0.1 m, d_o = 0.3 m: d_i = 0.15 m (0.15 expected)"
+    }
+  ],
+  "lean": "not installed (optional: --install-lean)",
+  "seconds": 3.22
+}
+```
+
+`lean` is information only: without Lean the other tools work and the check still passes.
+
+### 4. Register the server in your MCP client
+
+Use the absolute path of the folder you cloned in step 2.
+
+Claude Code (one command, available in every project with `--scope user`):
+
+```powershell
+claude mcp add --scope user oce-math -- uv run --directory C:\path\to\oce-math-mcp oce-math-mcp
+```
+
+Claude Desktop and other clients that read an `mcpServers` JSON file. For Claude Desktop the file
+is `%APPDATA%\Claude\claude_desktop_config.json` on Windows and
+`~/Library/Application Support/Claude/claude_desktop_config.json` on macOS:
+
+```json
+{
+  "mcpServers": {
+    "oce-math": {
+      "command": "uv",
+      "args": ["run", "--directory", "C:/path/to/oce-math-mcp", "oce-math-mcp"]
+    }
+  }
+}
+```
+
+On Windows write the path with forward slashes, as above, or write every backslash twice: JSON reads
+a single backslash as an escape. Restart the client after the change.
+
+OpenAI Codex reads `~/.codex/config.toml` (`%USERPROFILE%\.codex\config.toml` on Windows):
+
+```toml
+[mcp_servers.oce-math]
+command = "uv"
+args = ["run", "--directory", "C:/path/to/oce-math-mcp", "oce-math-mcp"]
+```
+
+To list only some levels (see "Levels" below), give the variable to the server; in an
+`mcpServers` JSON file:
+
+```json
+{
+  "mcpServers": {
+    "oce-math": {
+      "command": "uv",
+      "args": ["run", "--directory", "C:/path/to/oce-math-mcp", "oce-math-mcp"],
+      "env": {"OCE_MATH_LEVELS": "1,9-10"}
+    }
+  }
+}
+```
+
+Gemini CLI reads the same `mcpServers` entry as above from `~/.gemini/settings.json`
+(`%USERPROFILE%\.gemini\settings.json` on Windows). The Codex and Gemini CLI entries follow the
+documentation of those clients; the project has not tested them.
+
+A local model without an MCP client (for example through an OpenAI-compatible API) can use the
+same tools as function definitions:
+
+```powershell
+uv run oce-math-mcp --dump-schemas --format openai
+```
+
+### 5. Optional: Lean 4
+
+Only `lean_check` needs it. See [Lean 4 and Mathlib](#lean-4-and-mathlib).
+
+### Platform
+
+Version 0.53.1 was tested on Ubuntu 22.04 (x86_64) with Python 3.12.13 (2026-12-31): `--self-check`
+passes and the test suite gives 4,894 passed and 9 skipped (Lean and `pyarrow` not installed). Earlier
+versions were also tested on Windows 10 with Python 3.12.13 and 3.13.13; this one was not. On Linux the memory
+limit of the computing process is `RLIMIT_AS`: `/proc/<pid>/limits` of a worker shows 1,073,741,824
+bytes for `memory_mb = 1024`, and a 12.8 GB array is refused. Not tested: Lean on Linux, and macOS.
+
+### Common problems
+
+| Problem | Cause and fix |
+|---|---|
+| `uv` is not found | open a new terminal after installing uv |
+| the client cannot start the server, but `--self-check` passes | desktop apps do not always see the terminal `PATH`: put the full path of `uv` in `command` (`where.exe uv` on Windows, `which uv` on macOS and Linux) |
+| the first call takes a few seconds | the server starts its computing processes: 3.603 s for one process, measured in `docs/BENCHMARK.md` |
+| the first `lean_check` takes about 20 s | the Lean REPL loads Mathlib once (16.16 s measured); the next checks take less than 0.1 s. `OCE_MATH_LEAN_REPL=warm` loads it when the server starts (see below) |
+| `uv sync` is slow or fails on a network drive | use a local environment with `UV_PROJECT_ENVIRONMENT` (step 2) |
 
 ## Tools
 
@@ -152,7 +362,7 @@ The full contract (names, JSON schemas, examples) is in `docs/spec/SPEC_OCE_MATH
 ### Projects: from a formula to a whole design
 
 A design is a chain of calculations: which ones, in which order, and which result enters the next one. The tool
-`projects` (level 1) holds 100 of them, ten for each of ten trades; the list is in [docs/PROJECTS.md](docs/PROJECTS.md).
+`projects` (level 1) holds 180 guided projects for ten trades; the list is in [docs/PROJECTS.md](docs/PROJECTS.md).
 
 | Operation | `params` | What it does |
 |---|---|---|
@@ -182,9 +392,12 @@ The answer has the result of every step (shortened here):
 The warnings say what was not computed: here eccentric couplers, bracing and the assembly plan. When a value is missing, the
 answer is an error with the questions for the user: the server never guesses an input.
 
-Eight projects are compared, in the steps that the example contains, with a worked example published by others (textbooks, a wood
-association, a belt maker, a research centre): the guide and [docs/PROJECTS.md](docs/PROJECTS.md) name it. The other 92 have
-no such comparison yet.
+An input may carry its unit: `[196, "kN"]` and `"196 kN"` are 196000 for a question in N; a mass given for a force is refused, with
+its weight in the message. Steps that use only typical values are named in the warnings.
+
+Eight projects name, in the guide and in [docs/PROJECTS.md](docs/PROJECTS.md), the published example with which they are compared
+(textbooks, a wood association, a belt maker, a research centre). The tests compare at least one step of 116 projects with
+published pages.
 
 A chain made by the model works in the same way: `"$pipe.h_friction"` puts a result of the step `pipe` into a later step.
 
@@ -237,7 +450,7 @@ reading all their schemas. With `OCE_MATH_TOOLSET=auto` the server lists three t
 | Tool | What it does |
 |---|---|
 | `find_calculation` | the model says in a few words, in plain English, what it needs (it translates the words of its user); it gets the best operations with their keys and an example, and the guided projects for a whole machine |
-| `calculate` | runs any of the 688 operations |
+| `calculate` | runs any of the 796 operations |
 | `math_eval` | plain arithmetic |
 
 ```text
@@ -245,7 +458,7 @@ reading all their schemas. With `OCE_MATH_TOOLSET=auto` the server lists three t
 {"name": "calculate", "arguments": {"operation": "connecting_rod", "params": {"bore": [54, "mm"], "p": [60, "bar"], "stroke": [54.5, "mm"], "rod": [105, "mm"], "n": [9000, "rpm"], "reciprocating_mass": 0.18}}}
 ```
 
-The schemas take 2,333 characters instead of 200,635, and an answer of the search about 2,000. On 40 questions never used to
+The schemas take 2,333 characters instead of 240,716, and an answer of the search about 2,000. On 40 questions never used to
 tune it, the search gave the right operation among the first four 38 times (33 times in the first place). It has not been tested yet
 with a model in the loop. The levels below do the same job by hand, when the subject is known before.
 
@@ -326,184 +539,6 @@ Levels 1-17 stay below 64,434 characters (OpenAI functions, compact JSON): the s
 an earlier assistant of the maintainer that answered right 24 times out of 25. With the levels from
 18 on, all the drawers together go beyond that size, so a client with a small local model should
 list only the levels it needs (decision D132).
-
-## Installation
-
-Five steps. An AI agent that installs the server for you can follow
-[`llms-install.md`](llms-install.md) instead: the same steps, with a check after each one.
-
-### 1. Requirements
-
-- [Git](https://git-scm.com/downloads).
-- [uv](https://docs.astral.sh/uv/getting-started/installation/), the Python package manager. If
-  Python 3.12 or newer is missing, uv downloads it.
-- About 0.6 GB of disk for the Python environment (564 MB measured on Windows, development tools
-  included). Lean 4 is optional and needs about 10 GB more (see [Lean 4 and Mathlib](#lean-4-and-mathlib)).
-
-Install uv on Windows (PowerShell):
-
-```powershell
-powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
-```
-
-Install uv on macOS or Linux:
-
-```bash
-curl -LsSf https://astral.sh/uv/install.sh | sh
-```
-
-Open a new terminal afterwards, so that `uv` is on the `PATH`.
-
-### 2. Download and install
-
-```powershell
-git clone https://github.com/oce-projects/oce-math-mcp.git
-```
-
-```powershell
-cd oce-math-mcp
-```
-
-```powershell
-uv sync --compile-bytecode
-```
-
-`--compile-bytecode` is needed once: without it every computing process recompiles SymPy and SciPy
-when `PYTHONDONTWRITEBYTECODE` is set (start measured at 4.997 s against 2.853 s, decision D34).
-
-If the repo is on a network drive, keep the Python environment on a local drive (decision D26):
-
-```powershell
-$env:UV_PROJECT_ENVIRONMENT = "$HOME\.venvs\oce-math-mcp"; uv sync --compile-bytecode
-```
-
-### 3. Check the installation
-
-```powershell
-uv run oce-math-mcp --self-check
-```
-
-The command starts the server as an MCP client does (stdio), lists the tools and runs two
-calls with known answers. It prints a JSON report and exits with code 0 only if every check passes:
-
-```json
-{
-  "ok": true,
-  "server_version": "0.53.0",
-  "python": "3.12.13",
-  "tools": 83,
-  "checks": [
-    {
-      "name": "initialize",
-      "ok": true,
-      "detail": "oce-math-mcp 0.53.0"
-    },
-    {
-      "name": "tools/list",
-      "ok": true,
-      "detail": "83 tools"
-    },
-    {
-      "name": "math_eval",
-      "ok": true,
-      "detail": "2**100 + 1/3 = 3802951800684688204490109616129/3"
-    },
-    {
-      "name": "eng_optics_waves",
-      "ok": true,
-      "detail": "mirror f = 0.1 m, d_o = 0.3 m: d_i = 0.15 m (0.15 expected)"
-    }
-  ],
-  "lean": "not installed (optional: --install-lean)",
-  "seconds": 3.22
-}
-```
-
-`lean` is information only: without Lean the other tools work and the check still passes.
-
-### 4. Register the server in your MCP client
-
-Use the absolute path of the folder you cloned in step 2.
-
-Claude Code (one command, available in every project with `--scope user`):
-
-```powershell
-claude mcp add --scope user oce-math -- uv run --directory C:\path\to\oce-math-mcp oce-math-mcp
-```
-
-Claude Desktop and other clients that read an `mcpServers` JSON file. For Claude Desktop the file
-is `%APPDATA%\Claude\claude_desktop_config.json` on Windows and
-`~/Library/Application Support/Claude/claude_desktop_config.json` on macOS:
-
-```json
-{
-  "mcpServers": {
-    "oce-math": {
-      "command": "uv",
-      "args": ["run", "--directory", "C:/path/to/oce-math-mcp", "oce-math-mcp"]
-    }
-  }
-}
-```
-
-On Windows write the path with forward slashes, as above, or write every backslash twice: JSON reads
-a single backslash as an escape. Restart the client after the change.
-
-OpenAI Codex reads `~/.codex/config.toml` (`%USERPROFILE%\.codex\config.toml` on Windows):
-
-```toml
-[mcp_servers.oce-math]
-command = "uv"
-args = ["run", "--directory", "C:/path/to/oce-math-mcp", "oce-math-mcp"]
-```
-
-To list only some levels (see "Levels" above), give the variable to the server; in an
-`mcpServers` JSON file:
-
-```json
-{
-  "mcpServers": {
-    "oce-math": {
-      "command": "uv",
-      "args": ["run", "--directory", "C:/path/to/oce-math-mcp", "oce-math-mcp"],
-      "env": {"OCE_MATH_LEVELS": "1,9-10"}
-    }
-  }
-}
-```
-
-Gemini CLI reads the same `mcpServers` entry as above from `~/.gemini/settings.json`
-(`%USERPROFILE%\.gemini\settings.json` on Windows). The Codex and Gemini CLI entries follow the
-documentation of those clients; the project has not tested them.
-
-A local model without an MCP client (for example through an OpenAI-compatible API) can use the
-same tools as function definitions:
-
-```powershell
-uv run oce-math-mcp --dump-schemas --format openai
-```
-
-### 5. Optional: Lean 4
-
-Only `lean_check` needs it. See [Lean 4 and Mathlib](#lean-4-and-mathlib).
-
-### Platform
-
-Version 0.53.0 was tested on Ubuntu 22.04 (x86_64) with Python 3.12.13 (2026-12-31): `--self-check`
-passes and the test suite gives 4,845 passed and 9 skipped (Lean and `pyarrow` not installed). Earlier
-versions were also tested on Windows 10 with Python 3.12.13 and 3.13.13; this one was not. On Linux the memory
-limit of the computing process is `RLIMIT_AS`: `/proc/<pid>/limits` of a worker shows 1,073,741,824
-bytes for `memory_mb = 1024`, and a 12.8 GB array is refused. Not tested: Lean on Linux, and macOS.
-
-### Common problems
-
-| Problem | Cause and fix |
-|---|---|
-| `uv` is not found | open a new terminal after installing uv |
-| the client cannot start the server, but `--self-check` passes | desktop apps do not always see the terminal `PATH`: put the full path of `uv` in `command` (`where.exe uv` on Windows, `which uv` on macOS and Linux) |
-| the first call takes a few seconds | the server starts its computing processes: 3.603 s for one process, measured in `docs/BENCHMARK.md` |
-| the first `lean_check` takes about 20 s | the Lean REPL loads Mathlib once (16.16 s measured); the next checks take less than 0.1 s. `OCE_MATH_LEAN_REPL=warm` loads it when the server starts (see below) |
-| `uv sync` is slow or fails on a network drive | use a local environment with `UV_PROJECT_ENVIRONMENT` (step 2) |
 
 ## Running
 
@@ -638,7 +673,7 @@ one scans the repo for personal data before publication.
 
 ## Documents
 
-- `docs/PROJECTS.md`: the 116 guided projects, with inputs, steps and what is not computed
+- `docs/PROJECTS.md`: the 180 guided projects, with inputs, steps and what is not computed
 - `docs/spec/SPEC_OCE_MATH_MCP_V3.md`: contract of the 10 tools and table of the 83 drawers
 - `docs/DECISIONS.md`: decision log (the D numbers quoted in the code)
 - `docs/BENCHMARK.md`: measured times

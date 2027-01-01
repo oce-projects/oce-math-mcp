@@ -189,6 +189,27 @@ class _Worker:
                     stream.close()
 
 
+class Cancel:
+    """Lets the server stop a call that the client cancelled: its process is killed and replaced (D194)."""
+
+    def __init__(self) -> None:
+        self._lock = threading.Lock()
+        self._worker: _Worker | None = None
+        self.done = False
+
+    def holds(self, w: _Worker | None) -> bool:
+        """Notes the process of the call; False when the call was cancelled while it waited."""
+        with self._lock:
+            self._worker = w
+            return not self.done
+
+    def cancel(self) -> None:
+        with self._lock:
+            self.done = True
+            if self._worker is not None:
+                self._worker.proc.kill()
+
+
 class ComputePool:
     """Pool of computing processes. call() is safe from several threads at once."""
 
@@ -248,7 +269,9 @@ class ComputePool:
         w.kill()
         threading.Thread(target=self._spawn, daemon=True).start()
 
-    def call(self, tool: str, args: dict[str, Any] | None) -> dict[str, Any]:
+    def call(
+        self, tool: str, args: dict[str, Any] | None, cancel: Cancel | None = None
+    ) -> dict[str, Any]:
         """Runs a tool in a computing process and returns the 9-field envelope."""
         op = (
             args.get("operation")
@@ -260,9 +283,26 @@ class ComputePool:
 
             return run_tool(tool, args)
         try:
-            w = self._idle.get(timeout=180)
+            w = self._idle.get(timeout=limits.QUEUE_S)
         except queue.Empty:
-            return build_error(tool, op, "UNAVAILABLE", "No free computing process within 180 s.")
+            return build_error(
+                tool,
+                op,
+                "UNAVAILABLE",
+                f"All {self.size} computing processes were busy for {limits.QUEUE_S:g} s: retry, with fewer calls at once.",
+            )
+        if cancel is not None and not cancel.holds(w):
+            self._idle.put(w)
+            return build_error(tool, op, "UNAVAILABLE", "Cancelled by the client.")
+        try:
+            return self._answer(w, tool, op, args)
+        finally:
+            if cancel is not None:
+                cancel.holds(None)
+
+    def _answer(
+        self, w: _Worker, tool: str, op: str | None, args: dict[str, Any] | None
+    ) -> dict[str, Any]:
         t0 = time.perf_counter()
         try:
             w.send(tool, args)

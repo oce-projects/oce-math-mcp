@@ -959,7 +959,8 @@ Steps:
 1. `ntc`, with `electronics`: resistance at that temperature. Fixed: `mode = "thermistor", model = "beta", T0 = [25, "C"]`
 2. `adc`, with `math_eval`: counts. Formula: `V*r/(r+u)/V*2^n`, V = `V`, r = `ntc.R`, u = `R_up`, n = `bits`
 3. `error`, with `uncertainty_budget`: uncertainty from the parts. Fixed: `expression = "r/(r+u)"`
-4. `noise`, with `amplifier_noise`: thermal noise, usually negligible. Fixed: `R_source = 5000, bandwidth = 100`
+4. `source`, with `math_eval`: resistance seen by the converter, ohm. Formula: `r*u/(r+u)`, r = `ntc.R`, u = `R_up`
+5. `noise`, with `amplifier_noise`: thermal noise, usually negligible. Fixed: `bandwidth = 100`
 
 Not computed: self-heating of the sensor; position of the sensor.
 
@@ -1377,13 +1378,17 @@ Inputs:
 - `tilt`: tilt, degrees (example: `40`)
 - `day`: day of the year (example: `105`)
 - `horizontal`: light on the horizontal, Wh/m2 a day (example: `4800`)
+- `use`: hot water of a day, L: about 50 a person (example: `200`)
+- `hot`: temperature of the hot water, C (example: `45`)
+- `cold`: temperature of the cold water, C (example: `10`)
 
 Steps:
 
 1. `sun`, with `solar_tilted`: light on the plane
 2. `heat`, with `solar_collector`: heat and temperature. Fixed: `irradiance = 700, fluid = 45, ambient = 15`
-3. `need`, with `calorimetry`: heat for four people. Fixed: `mode = "sensible", m = 200, c = 4186, dT = 35`
-4. `share`, with `math_eval`: share of the need. Formula: `min(1, q*3600/n)`, q = `heat.heat_per_day`, n = `need.Q`
+3. `rise`, with `math_eval`: the water warms by, K. Formula: `h-c`, h = `hot`, c = `cold`
+4. `need`, with `calorimetry`: heat for the hot water of a day. Fixed: `mode = "sensible", c = 4186`
+5. `share`, with `math_eval`: share of the need. Formula: `min(1, q*3600/n)`, q = `heat.heat_per_day`, n = `need.Q`
 
 Not computed: losses of the tank; overheating in summer; legionella.
 
@@ -1579,6 +1584,9 @@ Inputs:
 - `hole`: diameter of a hole, m (example: `0.008`)
 - `pcd`: diameter of the circle of the holes, mm (example: `60`)
 - `Rm`: tensile strength, Pa (example: `360000000.0`)
+- `lot`: pieces of the lot (example: `200`)
+- `cycle`: time for a piece, s (example: `60`)
+- `rate`: cost of an hour of the machine (example: `55`)
 
 Steps:
 
@@ -1587,7 +1595,7 @@ Steps:
 3. `around`, with `math_eval`: outer perimeter. Formula: `2*(a+b)`, a = `bend.flat_length`, b = `width`
 4. `one`, with `math_eval`: perimeter of a hole. Formula: `pi*d`, d = `hole`
 5. `punch`, with `sheet_blanking`: force
-6. `cost`, with `part_cost`: cost of the work. Fixed: `cycle_time = 60, lot = 200, setup_time = [1, "h"], machine_rate = 55`
+6. `cost`, with `part_cost`: cost of the work. Fixed: `setup_time = [1, "h"]`
 
 Not computed: holes too near the bend.
 
@@ -1806,6 +1814,7 @@ Inputs:
 - `cycles`: cycles a minute (example: `20`)
 - `number`: cylinders (example: `4`)
 - `valve`: flow of the valve, m3/s of free air (example: `0.008`)
+- `scan`: scan time of the PLC, s (example: `0.01`)
 
 Steps:
 
@@ -1813,7 +1822,7 @@ Steps:
 2. `mm`, with `math_eval`: in mm: take the next commercial bore. Formula: `d*1000`, d = `size.bore_needed`
 3. `air`, with `pneumatic_cylinder`: air and time
 4. `all`, with `math_eval`: compressor, L/min, with 30 % for leaks. Formula: `q*n*60000*1.3`, q = `air.free_air_flow`, n = `number`
-5. `plc`, with `plc_timing`: delay of the control. Fixed: `mode = "response", scan_time = 0.01, input_filter = 0.003, output_delay = 0.01`
+5. `plc`, with `plc_timing`: delay of the control. Fixed: `mode = "response", input_filter = 0.003, output_delay = 0.01`
 
 Not computed: what happens when the air fails; cushioning.
 
@@ -2000,8 +2009,9 @@ Steps:
 4. `k`, with `motor_constants`: torque constant
 5. `amp`, with `math_eval`: current of the motor. Formula: `T/k+0.5`, T = `torque`, k = `k.Kt`
 6. `motor`, with `motor_constants`: what the motor does at full voltage. Fixed: `I0 = 0.5`
-7. `range`, with `ev_range`: range on the flat without pedalling. Fixed: `usable_fraction = 0.9, cd = 1.0, frontal_area = 0.5, crr = 0.007, speed = 6, drivetrain_efficiency = 0.8`
-8. `brake`, with `vehicle_braking`: braking. Fixed: `speed = 7, mu = 0.7, wheelbase = 1.1, cg_height = 1.1, front_share = 0.45`
+7. `reserve`, with `math_eval`: speed the motor can hold with that torque over the speed needed: below 1 it cannot climb so fast. Formula: `a/n`, a = `motor.point.rpm`, n = `rpm`
+8. `range`, with `ev_range`: range on the flat without pedalling. Fixed: `usable_fraction = 0.9, cd = 1.0, frontal_area = 0.5, crr = 0.007, speed = 6, drivetrain_efficiency = 0.8`
+9. `brake`, with `vehicle_braking`: braking. Fixed: `speed = 7, mu = 0.7, wheelbase = 1.1, cg_height = 1.1, front_share = 0.45`
 
 Not computed: legal limits of power and speed; heat of the motor on a long climb.
 
@@ -2040,7 +2050,7 @@ Inputs:
 
 - `mass`: mass, kg (example: `1.5`)
 - `D`: propeller diameter, m (example: `0.254`)
-- `battery`: battery (example: `[74, "Wh"]`)
+- `battery`: energy of the battery, Wh (example: `74`)
 - `V`: battery voltage, V (example: `14.8`)
 - `Kv`: motor constant, rpm/V (example: `900`)
 - `R`: motor resistance, ohm (example: `0.1`)
@@ -2055,7 +2065,10 @@ Steps:
 4. `k`, with `motor_constants`: torque constant
 5. `amp`, with `math_eval`: current of a motor. Formula: `Q/k+0.6`, Q = `prop.torque`, k = `k.Kt`
 6. `volt`, with `math_eval`: share of the battery voltage used in hover: about half leaves room to climb. Formula: `(I*R+n/K)/V`, I = `amp`, R = `R`, n = `n`, K = `Kv`, V = `V`
-7. `cell`, with `battery_pack`: battery. Fixed: `cell_voltage = 3.7, cell_capacity = 5, series = 4, parallel = 1, current = 20`
+7. `series`, with `math_eval`: cells in series. Formula: `round(V/3.7,0)`, V = `V`
+8. `ah`, with `math_eval`: capacity of the battery, Ah. Formula: `E/(s*3.7)`, E = `battery`, s = `series`
+9. `all`, with `math_eval`: current of the four motors in hover, A. Formula: `4*I`, I = `amp`
+10. `cell`, with `battery_pack`: battery. Fixed: `cell_voltage = 3.7, parallel = 1`
 
 Not computed: flight control and vibration; rules for drones.
 

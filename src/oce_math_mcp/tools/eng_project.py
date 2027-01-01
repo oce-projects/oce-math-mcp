@@ -20,7 +20,7 @@ from typing import Any
 
 from ..envelope import Ctx
 from ..errors import ToolError
-from .eng_base import _EXTRA, choice, fmt_sig, op
+from .eng_base import _EXTRA, _plain_unit, choice, fmt_sig, from_text, op
 from .eng_llm import _bad
 from .math_eval import unit_factor
 
@@ -36,13 +36,23 @@ _STEP = (
 )
 
 
+_DEGREES = {
+    "C": (1.0, 0.0),
+    "K": (1.0, -273.15),
+    "F": (5 / 9, -160 / 9),
+}  # to C: factor and offset
+_G = 9.80665
+
+
 # ------------------------------------------------------------------ the chain
 
 
 def _known(unit: Any) -> bool:
     if not isinstance(unit, str) or unit in ("", "1", "%", "-"):
         return False
-    return unit_factor(unit) is not None or any(unit in t for t in _EXTRA.values()) or unit == "K"
+    return (
+        unit_factor(unit) is not None or any(unit in t for t in _EXTRA.values()) or unit in _DEGREES
+    )
 
 
 def _lookup(text: str, done: dict[str, dict[str, Any]], step: str) -> tuple[Any, str | None]:
@@ -143,12 +153,15 @@ def _bare(params: dict[str, Any], message: str) -> dict[str, Any] | None:
 
 
 def _run(
-    steps: list[dict[str, Any]], ctx: Ctx, given: dict[str, Any] | None = None
+    steps: list[dict[str, Any]],
+    ctx: Ctx,
+    given: dict[str, Any] | None = None,
+    units: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     from .. import drawers
 
     done: dict[str, dict[str, Any]] = (
-        {} if given is None else {"in": {"result": given, "units": {}}}
+        {} if given is None else {"in": {"result": given, "units": units or {}}}
     )
     rows: list[dict[str, Any]] = []
     for s in steps:
@@ -286,7 +299,10 @@ def _guide(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     ctx.formatted = f"{x['title']}: {x['goal']} Ask for: {'; '.join(asks)}. Steps: " + " -> ".join(
         s["name"] for s in x["steps"]
     )
-    ctx.warn("Ask the user for the inputs: an example is not a value of their project.")
+    ctx.warn(
+        "Ask the user for the inputs: an example is not a value of their project. A value "
+        'may carry its unit: [196, "kN"].'
+    )
     return {
         "id": x["id"],
         "title": x["title"],
@@ -297,6 +313,67 @@ def _guide(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         "not_covered": x.get("not_covered", []),
         **({"checked_against": x["checked_against"]} if x.get("checked_against") else {}),
     }
+
+
+def _scales(unit: str) -> dict[str, float]:
+    """Kinds of quantity that a unit measures, with its factor: "W" is a power and an apparent power."""
+    for u in (unit, _plain_unit(unit), unit.strip().replace(" ", "*")):
+        found = {k: t[u] for k, t in _EXTRA.items() if u in t}
+        plain = unit_factor(u)
+        if plain is not None:
+            found[plain[0]] = plain[1]
+        if found:
+            return found
+    return {}
+
+
+def _asked_unit(i: dict[str, Any]) -> str | None:
+    """Unit in which a project asks an input: "speed, m/s" is m/s. None for a pure number or a text."""
+    if "unit" in i:
+        return i["unit"]
+    for part in i["ask"].split(",")[1:]:
+        unit = re.split(r" ?\(|:| (?:an?|rms|peak|each|below|of|at|with|for) ", part.strip() + " ")[
+            0
+        ]
+        unit = unit.strip()
+        if unit in _DEGREES or _scales(unit):
+            return unit
+    return None
+
+
+def _read(i: dict[str, Any], value: Any) -> Any:
+    """One input in the unit in which the steps expect it: [196, "kN"] and "196 kN" are 196000 for "force, N"."""
+    pair = from_text(value)
+    if isinstance(i["example"], list | str) or not isinstance(pair, list) or len(pair) != 2:
+        return pair if isinstance(pair, int | float) and not isinstance(pair, bool) else value
+    number, unit = from_text(pair[0]), pair[1]
+    if not isinstance(unit, str) or isinstance(number, bool) or not isinstance(number, int | float):
+        return value
+    asked, what = _asked_unit(i), f"Input '{i['name']}' ({i['ask']})"
+    if unit == asked or any(
+        part.strip().startswith(unit) for part in i["ask"].split(",")[1:] if asked is None
+    ):
+        return number
+    if unit == "%" and asked is None:
+        return number if "%" in i["ask"] or "percent" in i["ask"] else number / 100
+    if asked is None:
+        raise _bad(f"{what}: give a number alone, as the question says, not {number:g} {unit}.")
+    if asked in _DEGREES and unit in _DEGREES:
+        if asked == "K":  # a difference, a constant or an absolute temperature: only the user knows
+            raise _bad(f"{what}: give the number in K.")
+        (f1, o1), (f2, o2) = _DEGREES[unit], _DEGREES[asked]
+        return (number * f1 + o1 - o2) / f2
+    have, want = _scales(unit), _scales(asked)
+    both = [k for k in want if k in have]
+    if both:
+        ratio = have[both[0]] / want[both[0]]
+        return float(f"{number * ratio:.15g}")
+    help_ = f"{what} wants {asked}, not {unit}."
+    if "mass" in have and "force" in want:
+        help_ += f" A mass of {number:g} {unit} weighs {fmt_sig(number * have['mass'] * _G / want['force'], 6)} {asked}."
+    if "force" in have and "mass" in want:
+        help_ += f" {number:g} {unit} is the weight of {fmt_sig(number * have['force'] / _G / want['mass'], 6)} {asked}."
+    raise _bad(help_, json.dumps({i["name"]: i["example"]}))
 
 
 @op("project_run", ("id", "values", "use_examples"))
@@ -315,10 +392,24 @@ def _project_run(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     if lack and choice(p, "use_examples", ("no", "yes"), "no") == "no":
         asks = "; ".join(f"{i['name']}: {i['ask']} (e.g. {json.dumps(i['example'])})" for i in lack)
         raise _bad(f"Ask the user for the missing inputs, do not guess them. {asks}.")
-    given = {i["name"]: values.get(i["name"], i["example"]) for i in x["inputs"]}
+    given = {
+        i["name"]: i["example"] if values.get(i["name"]) is None else _read(i, values[i["name"]])
+        for i in x["inputs"]
+    }
+    units = {
+        i["name"]: u
+        for i in x["inputs"]
+        if (u := i.get("unit") or ("C" if _asked_unit(i) == "C" else None))
+    }
     if lack:
         ctx.warn(f"EXAMPLE values, not the user's: {', '.join(i['name'] for i in lack)}.")
-    out = _run(_clean_steps(x["steps"]), ctx, given)
+    out = _run(_clean_steps(x["steps"]), ctx, given, units)
+    alone = [r["name"] for r in out["steps"] if not r["received"]]
+    if alone:
+        ctx.warn(
+            f"Steps with typical values, not the user's: {', '.join(alone)}. project_guide shows the values; "
+            "run the operation again with the real ones."
+        )
     if x.get("not_covered"):
         ctx.warn("Not computed here: " + "; ".join(x["not_covered"]) + ".")
     ctx.warn(

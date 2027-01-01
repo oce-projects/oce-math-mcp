@@ -4135,10 +4135,24 @@
     "why": "uncertainty from the parts"
    },
    {
+    "name": "source",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "r*u/(r+u)",
+     "variables": {
+      "r": "$ntc.R",
+      "u": "$in.R_up"
+     },
+     "exact_mode": "float"
+    },
+    "why": "resistance seen by the converter, ohm"
+   },
+   {
     "name": "noise",
     "operation": "amplifier_noise",
     "params": {
-     "R_source": 5000,
+     "R_source": "$source.float",
      "bandwidth": 100
     },
     "why": "thermal noise, usually negligible"
@@ -6131,6 +6145,21 @@
     "name": "horizontal",
     "ask": "light on the horizontal, Wh/m2 a day",
     "example": 4800
+   },
+   {
+    "name": "use",
+    "ask": "hot water of a day, L: about 50 a person",
+    "example": 200
+   },
+   {
+    "name": "hot",
+    "ask": "temperature of the hot water, C",
+    "example": 45
+   },
+   {
+    "name": "cold",
+    "ask": "temperature of the cold water, C",
+    "example": 10
    }
   ],
   "steps": [
@@ -6159,15 +6188,29 @@
     "why": "heat and temperature"
    },
    {
+    "name": "rise",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "h-c",
+     "variables": {
+      "h": "$in.hot",
+      "c": "$in.cold"
+     },
+     "exact_mode": "float"
+    },
+    "why": "the water warms by, K"
+   },
+   {
     "name": "need",
     "operation": "calorimetry",
     "params": {
      "mode": "sensible",
-     "m": 200,
+     "m": "$in.use",
      "c": 4186,
-     "dT": 35
+     "dT": "$rise.float"
     },
-    "why": "heat for four people"
+    "why": "heat for the hot water of a day"
    },
    {
     "name": "share",
@@ -7065,6 +7108,21 @@
     "name": "Rm",
     "ask": "tensile strength, Pa",
     "example": 360000000.0
+   },
+   {
+    "name": "lot",
+    "ask": "pieces of the lot",
+    "example": 200
+   },
+   {
+    "name": "cycle",
+    "ask": "time for a piece, s",
+    "example": 60
+   },
+   {
+    "name": "rate",
+    "ask": "cost of an hour of the machine",
+    "example": 55
    }
   ],
   "steps": [
@@ -7147,13 +7205,13 @@
     "name": "cost",
     "operation": "part_cost",
     "params": {
-     "cycle_time": 60,
-     "lot": 200,
+     "cycle_time": "$in.cycle",
+     "lot": "$in.lot",
      "setup_time": [
       1,
       "h"
      ],
-     "machine_rate": 55
+     "machine_rate": "$in.rate"
     },
     "why": "cost of the work"
    }
@@ -8530,6 +8588,11 @@
     "name": "valve",
     "ask": "flow of the valve, m3/s of free air",
     "example": 0.008
+   },
+   {
+    "name": "scan",
+    "ask": "scan time of the PLC, s",
+    "example": 0.01
    }
   ],
   "steps": [
@@ -8586,7 +8649,7 @@
     "operation": "plc_timing",
     "params": {
      "mode": "response",
-     "scan_time": 0.01,
+     "scan_time": "$in.scan",
      "input_filter": 0.003,
      "output_delay": 0.01
     },
@@ -9462,6 +9525,20 @@
     "why": "what the motor does at full voltage"
    },
    {
+    "name": "reserve",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "a/n",
+     "variables": {
+      "a": "$motor.point.rpm",
+      "n": "$rpm.float"
+     },
+     "exact_mode": "float"
+    },
+    "why": "speed the motor can hold with that torque over the speed needed: below 1 it cannot climb so fast"
+   },
+   {
     "name": "range",
     "operation": "ev_range",
     "params": {
@@ -9663,11 +9740,9 @@
    },
    {
     "name": "battery",
-    "ask": "battery",
-    "example": [
-     74,
-     "Wh"
-    ]
+    "ask": "energy of the battery, Wh",
+    "example": 74,
+    "unit": "Wh"
    },
    {
     "name": "V",
@@ -9778,14 +9853,54 @@
     "why": "share of the battery voltage used in hover: about half leaves room to climb"
    },
    {
+    "name": "series",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "round(V/3.7,0)",
+     "variables": {
+      "V": "$in.V"
+     },
+     "exact_mode": "float"
+    },
+    "why": "cells in series"
+   },
+   {
+    "name": "ah",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "E/(s*3.7)",
+     "variables": {
+      "E": "$in.battery",
+      "s": "$series.float"
+     },
+     "exact_mode": "float"
+    },
+    "why": "capacity of the battery, Ah"
+   },
+   {
+    "name": "all",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "4*I",
+     "variables": {
+      "I": "$amp.float"
+     },
+     "exact_mode": "float"
+    },
+    "why": "current of the four motors in hover, A"
+   },
+   {
     "name": "cell",
     "operation": "battery_pack",
     "params": {
      "cell_voltage": 3.7,
-     "cell_capacity": 5,
-     "series": 4,
+     "cell_capacity": "$ah.float",
+     "series": "$series.float",
      "parallel": 1,
-     "current": 20
+     "current": "$all.float"
     },
     "why": "battery"
    }

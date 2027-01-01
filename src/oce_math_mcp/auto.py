@@ -263,12 +263,88 @@ def _projects() -> _Index:
 
 def _card(op: str) -> dict[str, Any]:
     e = catalogue()[op]
-    card = {"operation": op, "what": e["what"], "params": e["keys"]}
+    # In calculate every input is a key of params: the "params." of the geometry tool would be read as one more level.
+    card = {"operation": op, "what": e["what"], "params": e["keys"].replace("params.", "")}
     if e["about"]:
         card["inputs"] = e["about"]
     if "example" in e:
         card["example"] = {"operation": op, "params": e["example"]}
     return card
+
+
+# Names of units in words: two of them, or "units", with a verb of conversion ask for unit_convert (D194).
+_UNIT_WORDS = frozenset(
+    [
+        "metre",
+        "meter",
+        "mm",
+        "cm",
+        "km",
+        "inch",
+        "foot",
+        "feet",
+        "yard",
+        "mile",
+        "litre",
+        "liter",
+        "gallon",
+        "gram",
+        "kg",
+        "kilogram",
+        "tonne",
+        "ton",
+        "tf",
+        "kgf",
+        "pound",
+        "ounce",
+        "newton",
+        "kn",
+        "lbf",
+        "pascal",
+        "pa",
+        "kpa",
+        "mpa",
+        "bar",
+        "psi",
+        "atm",
+        "atmosphere",
+        "joule",
+        "kj",
+        "mj",
+        "wh",
+        "kwh",
+        "calorie",
+        "kcal",
+        "btu",
+        "watt",
+        "kw",
+        "horsepower",
+        "hp",
+        "cv",
+        "degree",
+        "radian",
+        "celsius",
+        "fahrenheit",
+        "kelvin",
+        "knot",
+        "mph",
+        "rpm",
+        "nm",
+        "second",
+        "minute",
+        "hour",
+        "tonf",
+    ]
+)
+
+
+def _asks_conversion(query: str) -> bool:
+    words = re.findall(r"[a-z]+", _plain(query))
+    names = [w for w in words if w in _UNIT_WORDS or w.removesuffix("s") in _UNIT_WORDS]
+    if "unit" in words or "units" in words:
+        return bool({"convert", "conversion", "converter", "change"} & set(words))
+    verbs = {"convert", "conversion", "to", "into", "in"} & set(words)
+    return len(names) >= 2 and len(names) * 3 >= len(words) and bool(verbs)
 
 
 def find(args: dict[str, Any]) -> tuple[dict[str, Any], str, list[str]]:
@@ -296,11 +372,14 @@ def find(args: dict[str, Any]) -> tuple[dict[str, Any], str, list[str]]:
     if not isinstance(query, str) or not query.strip():
         raise ToolError("INVALID_ARGUMENT", "Give query: what to compute, in a few words.", _ASK)
     query = query[:500]
+    convert = _asks_conversion(query)
     exact = _plain(query).strip().replace(" ", "_")
     if exact in table:
         ranked = [exact, *(op for op, _ in _operations().rank(query) if op != exact)][:count]
     else:
         ranked = [op for op, _ in _operations().rank(query)[:count]]
+    if convert and exact not in table:
+        ranked = ["math_eval", *(op for op in ranked if op != "math_eval")][:count]
     warnings: list[str] = []
     if not ranked:
         return (
@@ -325,6 +404,28 @@ def find(args: dict[str, Any]) -> tuple[dict[str, Any], str, list[str]]:
             f'params {{"id": "{plans[0]["id"]}"}}.'
         )
     return {"operations": [_card(op) for op in ranked], "projects": plans}, text, warnings
+
+
+@cache
+def _own_fields(tool: str) -> frozenset[str]:
+    return frozenset(schemas.get_tool(tool)["parameters"]["properties"])
+
+
+def _geometry(entry: dict[str, Any], params: dict[str, Any]) -> dict[str, Any]:
+    """geom3d_calc reads a few inputs beside params (v1, axis, ...) and the others inside it: the flat form is split here.
+
+    `trajectory` has its own v1, inside params: the keys of the contract say "params.v1".
+    """
+    inner = params.get("params")
+    if inner is not None and not isinstance(inner, dict):
+        return params
+    inside = set(re.findall(r"params\.(\w+)", entry["keys"]))
+    if "params." not in entry["keys"] and not re.search(r"\b(v1|quat|dh_table)\b", entry["keys"]):
+        inside = set(params) - {"params"}  # pattern has an axis of its own
+    own = _own_fields("geom3d_calc") - inside
+    beside = {k: v for k, v in params.items() if k in own and k != "params"}
+    moved = {k: v for k, v in params.items() if k not in own and k != "params"}
+    return {**beside, "params": {**moved, **(inner or {})}} if moved or inner else beside
 
 
 def target(args: dict[str, Any]) -> tuple[str, dict[str, Any]]:
@@ -360,6 +461,8 @@ def target(args: dict[str, Any]) -> tuple[str, dict[str, Any]]:
         return "eng_calc", {"operation": op, "params": params}
     if op == entry["tool"]:
         return op, dict(params)
+    if entry["tool"] == "geom3d_calc":
+        return "geom3d_calc", {"operation": op, **_geometry(entry, params)}
     return entry["tool"], {"operation": op, **params}
 
 

@@ -584,7 +584,9 @@ def test_kerosene_and_gasoline_of_the_nptel_course() -> None:
     )
     assert r["h_shell"] / 5.678263 == pytest.approx(155.3, rel=0.06)
     assert r["h_tube"] / 5.678263 * 0.834 == pytest.approx(117.8, rel=0.20)
-    assert r["U"] / 5.678263 == pytest.approx(53.5, rel=0.25)  # other correlations than the charts
+    assert r["U"] / 5.678263 == pytest.approx(
+        59.75, rel=0.12
+    )  # the sum of the coefficients of the page; it prints 53.5
     assert r["dp_tube"] / 6894.757 == pytest.approx(6.54, rel=0.15) and r[
         "dp_shell"
     ] / 6894.757 == pytest.approx(1.4, rel=0.12)

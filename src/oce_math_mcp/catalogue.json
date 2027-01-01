@@ -5,7 +5,10 @@
   "title": "basic arithmetic and checking",
   "what": "plain arithmetic, percentages, logarithms, trigonometry, unit conversion, mean, statistics, physical constants",
   "about": "Exact arithmetic and scalar functions: Decimal/Fraction/float modes, logs, roots, trig in rad and deg, hyperbolic, combinatorics, statistics and distributions, Italian finance (VAT, withholding, loans, NPV, IRR, DCF), unit conversion, CODATA physical constants via const(\"h\").",
-  "keys": "expr, variables, exact_mode, precision, show_steps"
+  "keys": "expr, variables, exact_mode, precision, show_steps",
+  "example": {
+   "expr": "unit_convert(250, 'bar', 'Pa')"
+  }
  },
  "solve": {
   "tool": "math_solve",
@@ -869,7 +872,14 @@
   "title": "3D geometry and CAD",
   "what": "volume, surface, mass and inertia of a solid: box, cylinder, cone, sphere, tube",
   "about": "shape cylinder or cone (radius, height), tube (D, d, height), box (size), sphere (radius), flange (D, d, thickness, n_holes, hole_d, pcd), frustum (radius, top_radius, height), torus (ring_radius, radius), ellipsoid (a, b, c), hollow_box (a, b, c, thickness), half_cylinder, prism (points, height), density, length_unit m, cm or mm",
-  "keys": "params.shape (cylinder, tube, box, sphere, cone, flange), dimensions, params.density (kg/m³, optional)"
+  "keys": "params.shape: cylinder or cone (radius, height), tube (D, d, height), box (size [a, b, c]), sphere (radius), flange (D, d, thickness, n_holes, hole_d, pcd); params.density (kg/m³, optional)",
+  "example": {
+   "shape": "tube",
+   "D": 0.05,
+   "d": 0.04,
+   "height": 1,
+   "density": 7850
+  }
  },
  "section_properties": {
   "tool": "geom3d_calc",
@@ -877,7 +887,14 @@
   "title": "3D geometry and CAD",
   "what": "area and second moment of area of a section: rectangle, tube, I profile, section modulus",
   "about": "shape rectangle (b, h), circle (D), hollow_circle (D, d), rect_tube (b, h, t), i_beam, t_section (flange on top) or c_section (b, h, tf, tw); any other flat outline: polygon_2d of geom3d_sketch",
-  "keys": "params.shape (rectangle, circle, hollow_circle, rect_tube, i_beam, t_section, c_section), dimensions"
+  "keys": "params.shape (rectangle, circle, hollow_circle, rect_tube, i_beam, t_section, c_section), dimensions",
+  "example": {
+   "shape": "i_beam",
+   "b": 100,
+   "h": 200,
+   "tf": 8.5,
+   "tw": 5.6
+  }
  },
  "mesh_properties": {
   "tool": "geom3d_calc",

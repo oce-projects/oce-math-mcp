@@ -71,6 +71,8 @@ def test_every_example_runs_through_calculate_with_the_same_answer() -> None:
             continue
         r = call("calculate", operation=op, params=e["example"])
         assert r["ok"] and r["tool"] == "calculate" and r["operation"] == op, r
+        if e["tool"] != "eng_calc":
+            continue
         same = call("eng_calc", operation=op, params=e["example"])
         assert r["result"] == same["result"] and r["units"] == same["units"]
         n += 1

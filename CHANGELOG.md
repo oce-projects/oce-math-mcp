@@ -2,6 +2,22 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.53.1 - 2027-01-01
+
+Corrections found by using the server as a client does (D194).
+
+- **Automatic mode**: the geometry operations (`section_properties`, `solid_properties`, `polygon_2d`, ...) take their inputs flat in
+  `params`, as the search shows them. Before they answered "Unknown field".
+- **Guided projects**: an input may carry its unit also where a formula uses it; the wrong quantity is refused by name. Steps that
+  ignored the inputs are corrected in `quadcopter`, `solar_hot_water`, `sheet_box`, `pneumatic_gripper`, `temperature_sensor`; the
+  steps that keep typical values are named in a warning. `electric_bike` says if the motor holds the speed on the climb.
+- **Impossible parts**: `shell_tube_exchanger` refuses tubes that do not fit in the shell and baffles farther apart than the length;
+  `electromagnet` gives `ok` and the largest force of the poles; a screw with a collar gives its whole efficiency.
+- **Search**: questions about units find `unit_convert`; "250 bar in Pa" is answered with the call to write. New unit `tf`.
+- **Safety**: `lean_check` refuses `include_str`, `by_elab`, `eval%` and `simproc_decl`. A cancelled call frees its process; no process
+  outlives the server; a call waits at most 60 s for a free process. Huge factorials are refused at once.
+- **Documents**: a quick start with one command; numbers of operations and projects written by the code and checked by a test.
+
 ## 0.53.0 - 2027-01-01
 
 - **Turbines, vessels, exchangers and small parts (D193), 14 new operations**: `turbine_stage`, `radial_impeller`, `disc_stress`,

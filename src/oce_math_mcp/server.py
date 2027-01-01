@@ -12,7 +12,7 @@ from mcp_types import Tool as MCPTool
 
 from . import __version__, auto, drawers, schemas
 from .dispatch import run_tool
-from .pool import ComputePool
+from .pool import Cancel, ComputePool
 
 INSTRUCTIONS = (
     "Deterministic and verifiable mathematics tools. A tool returns JSON: read result, units and "
@@ -55,7 +55,14 @@ class OceMathServer(MCPServer):
     ) -> CallToolResult:
         pool = self._pool
         if pool is not None:
-            resp = await anyio.to_thread.run_sync(pool.call, name, arguments)
+            cancel = Cancel()
+            try:
+                resp = await anyio.to_thread.run_sync(
+                    pool.call, name, arguments, cancel, abandon_on_cancel=True
+                )
+            except anyio.get_cancelled_exc_class():
+                cancel.cancel()  # the client does not wait any more: free the process
+                raise
         else:
             resp = await anyio.to_thread.run_sync(run_tool, name, arguments)
         text = json.dumps(resp, ensure_ascii=False)

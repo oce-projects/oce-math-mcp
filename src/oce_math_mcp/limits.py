@@ -16,6 +16,8 @@ SANDBOX_SEQ_MAX = 10_000_000
 LEAN_CODE_MAX = 20_000
 # D170: 10 s, it was 5: the Hamiltonian of a double pendulum takes 3.1-5.6 s on a loaded computer.
 TIMEOUT_S = 10.0
+# D194: wait for a free process. 180 s was longer than the patience of every client.
+QUEUE_S = 60.0
 LEAN_TIMEOUT_S = 60.0
 # D104: degree of legendre/hermite/laguerre and of math_numeric.polyroots. Measured 2026-11-26: building
 # laguerre(200, x) 0.30 s, laguerre(300, x) 1.06 s, laguerre(500, x) 6.07 s (over the limit of that day, 5 s).

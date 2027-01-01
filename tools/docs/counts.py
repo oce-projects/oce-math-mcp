@@ -13,7 +13,15 @@ from oce_math_mcp import drawers, levels, schemas
 
 ROOT = Path(__file__).resolve().parents[2]
 SPEC = "docs/spec/SPEC_OCE_MATH_MCP_V3.md"
-DOCS = ("README.md", "CLAUDE.md", "CONTRIBUTING.md", "llms-install.md", SPEC)
+DOCS = (
+    "README.md",
+    "CLAUDE.md",
+    "CONTRIBUTING.md",
+    "llms-install.md",
+    "CITATION.cff",
+    "pyproject.toml",
+    SPEC,
+)
 
 
 def main() -> None:
@@ -42,6 +50,10 @@ def main() -> None:
             (r"(Lean 4 and )\d+(?= engineering)", sizes["eng_calc"]),
             (r"(engineering formulas \()\d+(?= operations)", sizes["eng_calc"]),
             (r"(drawers take )[\d,]+", chars),
+            (r"(formal proofs in Lean 4 and )\d+", sizes["eng_calc"]),
+            (r"(any of the )\d+(?= operations)", operations),
+            (r"()\b\d+(?= deterministic operations)", operations),
+            (r"()\b\d+(?= (?:\[)?guided projects\b)", projects),
         ):
             text = re.sub(pattern, rf"\g<1>{value}", text)
         texts[name] = text

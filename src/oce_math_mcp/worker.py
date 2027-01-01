@@ -11,6 +11,8 @@ import json
 import os
 import struct
 import sys
+import threading
+import time
 from typing import IO, Any
 
 _HDR = struct.Struct(">I")
@@ -38,6 +40,16 @@ def write_frame(stream: IO[bytes], obj: Any) -> None:
     stream.flush()
 
 
+def _leave_with(parent: int) -> None:
+    """Ends this process when the server is gone, also in the middle of a calculation (D194).
+
+    Windows does it with the Job Object. PR_SET_PDEATHSIG would fire when the thread that started the process ends.
+    """
+    while os.getppid() == parent:
+        time.sleep(1)
+    os._exit(1)
+
+
 def main(argv: list[str] | None = None) -> int:
     args = sys.argv[1:] if argv is None else argv
     memory_mb = int(args[0]) if args else 0
@@ -55,6 +67,8 @@ def main(argv: list[str] | None = None) -> int:
     os.dup2(devnull, 1)
     sys.stdout = open(os.devnull, "w", encoding="utf-8")  # noqa: SIM115 - open for the whole life of the process
     inp = sys.stdin.buffer
+    if sys.platform != "win32":
+        threading.Thread(target=_leave_with, args=(os.getppid(),), daemon=True).start()
     if sys.platform != "win32" and memory_mb > 0:
         import resource
 

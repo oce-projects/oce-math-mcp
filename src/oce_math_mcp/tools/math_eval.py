@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import ast
 import math
+import re
 from decimal import ROUND_HALF_UP, Decimal
 from fractions import Fraction
 from typing import Any, cast
@@ -69,6 +70,7 @@ _u("force", 1, "N")
 _u("force", 1000, "kN")
 _u("force", 10**6, "MN")
 _u("force", R("9.80665"), "kgf")
+_u("force", R("9806.65"), "tf")
 _u("force", R(_LBF), "lbf")
 _u("pressure", 1, "Pa")
 _u("pressure", 1000, "kPa")
@@ -154,8 +156,15 @@ def unit_convert(value: Any, src: Any, dst: Any) -> Any:
     if c1 != c2:
         raise ToolError(
             "INVALID_ARGUMENT",
-            f"'{src}' is {c1}, '{dst}' is {c2}: not convertible.",
-            "unit_convert(1, 'm', 'ft')",
+            f"'{src}' is {c1}, '{dst}' is {c2}: not convertible."
+            + (
+                " The weight of a mass: 1 kg weighs 1 kgf, 1 t weighs 1 tf, which convert to N."
+                if {c1, c2} == {"mass", "force"}
+                else ""
+            ),
+            "unit_convert(20, 'tf', 'N')"
+            if {c1, c2} == {"mass", "force"}
+            else "unit_convert(1, 'm', 'ft')",
         )
     return value * f1 / f2
 
@@ -559,8 +568,22 @@ def _steps(ctx: Ctx, src: str, value: Any, variables: dict[str, Any]) -> None:
     ctx.step(f"Numerical check with 30 digits: {approx}.", approx)
 
 
+_IN_WORDS = re.compile(
+    r"\s*([-+]?[\d.]+(?:[eE][-+]?\d+)?)\s*([A-Za-z]\S*)\s+(?:in|to|into)\s+([A-Za-z]\S*)\s*"
+)
+
+
+def _said_in_words(src: Any) -> None:
+    """ "250 bar in Pa" is how a person asks: the error gives the call that answers (D194)."""
+    m = _IN_WORDS.fullmatch(src) if isinstance(src, str) else None
+    if m and all(u in _UNITS or u in _TEMPS for u in m.groups()[1:]):
+        call = f"unit_convert({m[1]}, '{m[2]}', '{m[3]}')"
+        raise ToolError("PARSE_ERROR", f"A conversion is written {call}.", call)
+
+
 def handle(args: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     src: str = args["expr"]
+    _said_in_words(src)
     mode: str = args.get("exact_mode", "decimal")
     places: int = args.get("precision", 6)
     raw_vars: dict[str, Any] = args.get("variables") or {}
