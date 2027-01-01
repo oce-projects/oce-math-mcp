@@ -3,7 +3,7 @@
 The 10 computation tools of the contract (`tools.json`) stay as they are. The 4 largest ones
 (`eng_calc` 530 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
 drawers by subject: a drawer holds some operations of its parent tool and only the fields that
-these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 87 tools
+these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 88 tools
 (28 in D122, plus one drawer for each level added since D124)
 instead of 10, but no tool has more than 12 operations: the
 rule comes from an earlier assistant of the maintainer, where 167 flat tools made the local model
@@ -1863,33 +1863,58 @@ DRAWERS: tuple[Drawer, ...] = (
     Drawer(
         "forming_molding",
         "eng_calc",
-        "Sheet metal, moulding, casting, welding and heat treatment (D162). sheet_bend: t, angle_deg (how much "
-        "the sheet turns), r, K, flanges [outer lengths], Rm with length (force), Re (springback): flat length, "
-        "force, overbend. sheet_blanking: perimeter or shapes [[perimeter, number], ...], t, Rm: force, "
-        "clearance. deep_drawing: d, h, t, first_ratio, next_ratio, Rm: blank, number of draws, force. "
-        "injection_molding: projected_area, cavities, cavity_pressure; wall, melt_temperature, mold_temperature, "
-        "eject_temperature, diffusivity; shrinkage with part_size: clamp, cooling, cycle, cavity size. casting: "
-        "volume, surface, chvorinov (s/m2), shrinkage, head and gate_time: modulus, riser, solidification, gates."
-        " welding_heat: U, I, speed, efficiency, composition {C, Mn, Cr, Mo, V, Ni, Cu} in %, thickness, preheat,"
-        " HD (hydrogen of the filler): heat input, carbon equivalent, t8/5, preheat needed. hardness_convert: one"
-        " of HV, HB, HRC, Rm; or carbon (%): other scales, strength, hardness after quenching. adhesive_joint: "
+        "Sheet metal, casting, welding and heat treatment (D162). sheet_bend: t, angle_deg (how much the sheet "
+        "turns), r, K, flanges [outer lengths], Rm with length (force), Re (springback): flat length, force, "
+        "overbend. sheet_blanking: perimeter or shapes [[perimeter, number], ...], t, Rm: force, clearance. "
+        "deep_drawing: d, h, t, first_ratio, next_ratio, Rm: blank, number of draws, force. casting: volume, "
+        "surface, chvorinov (s/m2), shrinkage, head and gate_time: modulus, riser, solidification, gates. "
+        "welding_heat: U, I, speed, efficiency, composition {C, Mn, Cr, Mo, V, Ni, Cu} in %, thickness, preheat, "
+        "HD (hydrogen of the filler): heat input, carbon equivalent, t8/5, preheat needed. hardness_convert: one "
+        "of HV, HB, HRC, Rm; or carbon (%): other scales, strength, hardness after quenching. adhesive_joint: "
         "force, width, overlap, t1, t2, E1, E2, G, bond, strength: glued lap joint. coating_thickness: metal or "
         "kind anodizing, current_density (A/m2), time or thickness, area, d: electroplating. temper_equivalent: "
-        "T, time, T_new or time_new, curve [[T, hardness], ...], hardness: tempering of steel. mold_filling: "
-        "volume, time, wall, flow_length, flow_width, K, n, runner_d; core_d, core_length, E_hot, shrinkage: "
-        "injection pressure, ejection force.",
+        "T, time, T_new or time_new, curve [[T, hardness], ...], hardness: tempering of steel.",
         (
             "sheet_bend",
             "sheet_blanking",
             "deep_drawing",
-            "injection_molding",
             "casting",
             "welding_heat",
             "hardness_convert",
             "adhesive_joint",
             "coating_thickness",
             "temper_equivalent",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "molds",
+        "eng_calc",
+        "Injection moulds from the part to the press; typical data of 22 plastics. injection_molding: "
+        "projected_area, cavities, cavity_pressure; wall, melt_temperature, mold_temperature, eject_temperature, "
+        "diffusivity; shrinkage with part_size: clamp, cooling, cycle, cavity size. mold_filling: volume, time, "
+        "wall, flow_length, flow_width, K, n, runner_d; core_d, core_length, E_hot, shrinkage: injection "
+        "pressure, ejection force. molded_part: plastic, wall, rib, height, size, screw_d, texture_depth, "
+        "draft_deg: wall range, ribs, bosses, sink, draft, shrinkage. mold_vents: volume, time, perimeter, "
+        "plastic or depth; pins: air vents, number, depth, spacing. mold_runners: cavities, volume, time, K, n, "
+        "levels [{branches, length}], pressure, gate, wall, shear_max; or paths [{length, volume}], d_ref: "
+        "balanced runners, gate. mold_cooling: power, area, channel_d, pitch, depth, k_mold, T_water, circuits: "
+        "water channels, flow, temperature of the cavity and its spread. mold_plates: pressure, length, width, "
+        "depth, E, yield, plastic or deflection_max; span, pillars; clamp_force, contact_area: side walls, "
+        "support plate. mold_ejectors: force, pins, pin_length, E, yield, strength_hot, wall, cavity_pressure, "
+        "height: diameter, marks, buckling, stroke. mold_press: clamp_force, shot_volume, mold_width, "
+        "mold_height, mold_thickness, part_height, presses [{name, clamp, shot_volume, tie_bars, opening}]: press"
+        " that fits.",
+        (
+            "injection_molding",
             "mold_filling",
+            "molded_part",
+            "mold_vents",
+            "mold_runners",
+            "mold_cooling",
+            "mold_plates",
+            "mold_ejectors",
+            "mold_press",
         ),
         fields=("params",),
     ),
@@ -2244,7 +2269,10 @@ DRAWERS: tuple[Drawer, ...] = (
         "interference, lip_thickness; gap, length, oil_head: friction, leak. oil_fill: box, wheels [{at, axis, d,"
         " b}], openings {name: {at, d}}, positions B3 to V6: level, volume. design_name: product (R80) and parts "
         "[{group, name, material, ratio, variant, quantity}], version: codes and file names; or code: its "
-        "meaning.",
+        "meaning. ribbed_wall: a, b, F with patch or q, edges, material, deflection_max, load_type, rib_share "
+        "(0.5 if moulded): lightest wall, with or without ribs. housing_ribs: inside [x, y, z], base, seats "
+        "[{wall (x-, y+ ...), at, d, force}], material, deflection_max: lightest gearbox housing, wall and ribs "
+        "by the bearing loads.",
         (
             "gearbox_series",
             "right_angle_series",
@@ -2253,6 +2281,8 @@ DRAWERS: tuple[Drawer, ...] = (
             "print_seal",
             "oil_fill",
             "design_name",
+            "ribbed_wall",
+            "housing_ribs",
         ),
         fields=("params",),
     ),

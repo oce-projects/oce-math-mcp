@@ -7221,148 +7221,6 @@
   ]
  },
  {
-  "id": "injection_mold",
-  "title": "Injection mould",
-  "profession": "workshop",
-  "goal": "Clamp, cooling, cavity and cost of a part.",
-  "inputs": [
-   {
-    "name": "area",
-    "ask": "projected area of a part, m2",
-    "example": 0.006
-   },
-   {
-    "name": "cavities",
-    "ask": "cavities",
-    "example": 2
-   },
-   {
-    "name": "wall",
-    "ask": "wall, m",
-    "example": 0.002
-   },
-   {
-    "name": "melt",
-    "ask": "melt temperature",
-    "example": [
-     230,
-     "C"
-    ]
-   },
-   {
-    "name": "mold",
-    "ask": "mould temperature, C",
-    "example": 50
-   },
-   {
-    "name": "eject",
-    "ask": "ejection temperature, C",
-    "example": 90
-   },
-   {
-    "name": "mass",
-    "ask": "mass of a part, kg",
-    "example": 0.025
-   },
-   {
-    "name": "shrink",
-    "ask": "shrinkage",
-    "example": 0.005
-   },
-   {
-    "name": "size",
-    "ask": "main size, m",
-    "example": 0.1
-   },
-   {
-    "name": "price",
-    "ask": "price of the plastic for a kg",
-    "example": 1.8
-   },
-   {
-    "name": "mould_cost",
-    "ask": "cost of the mould",
-    "example": 15000
-   },
-   {
-    "name": "lot",
-    "ask": "parts in all",
-    "example": 20000
-   }
-  ],
-  "steps": [
-   {
-    "name": "press",
-    "operation": "injection_molding",
-    "params": {
-     "projected_area": "$in.area",
-     "cavities": "$in.cavities",
-     "wall": "$in.wall",
-     "melt_temperature": "$in.melt",
-     "mold_temperature": "$in.mold",
-     "eject_temperature": "$in.eject",
-     "diffusivity": 9e-08,
-     "other_time": 8,
-     "part_mass": "$in.mass",
-     "shrinkage": "$in.shrink",
-     "part_size": "$in.size"
-    },
-    "why": "press, cycle, cavity"
-   },
-   {
-    "name": "each",
-    "tool": "math_eval",
-    "operation": null,
-    "params": {
-     "expr": "t/n",
-     "variables": {
-      "t": "$press.cycle_time",
-      "n": "$in.cavities"
-     },
-     "exact_mode": "float"
-    },
-    "why": "seconds for a part"
-   },
-   {
-    "name": "tool",
-    "tool": "math_eval",
-    "operation": null,
-    "params": {
-     "expr": "c/n",
-     "variables": {
-      "c": "$in.mould_cost",
-      "n": "$in.lot"
-     },
-     "exact_mode": "float"
-    },
-    "why": "mould for each part"
-   },
-   {
-    "name": "cost",
-    "operation": "part_cost",
-    "params": {
-     "cycle_time": "$each.float",
-     "lot": "$in.lot",
-     "setup_time": [
-      3,
-      "h"
-     ],
-     "machine_rate": 40,
-     "material_mass": "$in.mass",
-     "material_price": "$in.price",
-     "scrap_rate": 0.02,
-     "extra_cost": "$tool.float"
-    },
-    "why": "cost"
-   }
-  ],
-  "not_covered": [
-   "filling and weld lines",
-   "warping",
-   "cooling channels"
-  ]
- },
- {
   "id": "printed_bracket",
   "title": "3D-printed bracket",
   "profession": "workshop",
@@ -31834,6 +31692,21 @@
     "name": "screws",
     "ask": "screws around the housing",
     "example": 12
+   },
+   {
+    "name": "pull",
+    "ask": "largest radial force of the belt or chain on the output shaft, N",
+    "example": 100
+   },
+   {
+    "name": "push",
+    "ask": "axial force on the output shaft, N",
+    "example": 40
+   },
+   {
+    "name": "move",
+    "ask": "movement allowed to the bearing seats, mm",
+    "example": 0.3
    }
   ],
   "steps": [
@@ -32160,6 +32033,162 @@
      "T_max": 55
     },
     "why": "temperature inside"
+   },
+   {
+    "name": "near",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "F*(1+x/L)",
+     "variables": {
+      "F": "$in.pull",
+      "x": "$in.x",
+      "L": "$in.span"
+     },
+     "exact_mode": "float"
+    },
+    "why": "force on the output bearing near the load, N"
+   },
+   {
+    "name": "far",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "-F*x/L",
+     "variables": {
+      "F": "$in.pull",
+      "x": "$in.x",
+      "L": "$in.span"
+     },
+     "exact_mode": "float"
+    },
+    "why": "force on the far bearing, N"
+   },
+   {
+    "name": "side",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "T/(0.15*s/1000)",
+     "variables": {
+      "T": "$in.Tm",
+      "s": "$in.space"
+     },
+     "exact_mode": "float"
+    },
+    "why": "largest force of the teeth on the smallest pinion, N"
+   },
+   {
+    "name": "mid",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "s/2",
+     "variables": {
+      "s": "$in.space"
+     },
+     "exact_mode": "float"
+    },
+    "why": "middle of the walls, mm"
+   },
+   {
+    "name": "housing",
+    "operation": "housing_ribs",
+    "params": {
+     "inside": [
+      [
+       "$in.space",
+       "mm"
+      ],
+      [
+       "$in.space",
+       "mm"
+      ],
+      [
+       "$in.space",
+       "mm"
+      ]
+     ],
+     "base": "z-",
+     "material": "$in.case",
+     "wall_min": [
+      4,
+      "mm"
+     ],
+     "deflection_max": [
+      "$in.move",
+      "mm"
+     ],
+     "seats": [
+      {
+       "wall": "y-",
+       "at": [
+        [
+         "$mid.float",
+         "mm"
+        ],
+        [
+         "$mid.float",
+         "mm"
+        ]
+       ],
+       "d": [
+        28,
+        "mm"
+       ],
+       "force": [
+        "$near.float",
+        "$in.push",
+        0
+       ]
+      },
+      {
+       "wall": "y+",
+       "at": [
+        [
+         "$mid.float",
+         "mm"
+        ],
+        [
+         "$mid.float",
+         "mm"
+        ]
+       ],
+       "d": [
+        28,
+        "mm"
+       ],
+       "force": [
+        "$far.float",
+        0,
+        0
+       ]
+      },
+      {
+       "wall": "z+",
+       "at": [
+        [
+         "$mid.float",
+         "mm"
+        ],
+        [
+         "$mid.float",
+         "mm"
+        ]
+       ],
+       "d": [
+        22,
+        "mm"
+       ],
+       "force": [
+        "$side.float",
+        "$side.float",
+        0
+       ]
+      }
+     ]
+    },
+    "why": "lightest housing for these loads, with ribs where they help"
    }
   ],
   "design_rules": [
@@ -32168,12 +32197,545 @@
    "Gears between spacers, never against the wall of the housing; washers under every screw head and nut.",
    "Printed shims of 0.1 and 0.2 mm behind the wheel set the play of the bevel gears: 0.1 to 0.2 mm at the teeth.",
    "One or two output ends, wheel on side A or B: the same parts, mounted the other way. A printed plug closes the side that is not used.",
-   "Mark the code, the ratio and the sense of rotation on the housing while printing."
+   "Mark the code, the ratio and the sense of rotation on the housing while printing.",
+   "Ribs of the housing help against axial forces; against radial ones the wall itself counts. Seats of 28 and 22 mm are for bearings 6001 and a NEMA 17: change them with the parts."
   ],
   "not_covered": [
-   "stiffness of the housing around the bearings: solid_fem",
+   "the joint between the halves of the housing: softer than the closed box of the calculation",
    "two-stage ratios above 8: gear_train with layout right_angle",
    "noise, and the test bench: prove 1.5 times Mn2"
+  ]
+ },
+ {
+  "id": "injection_mold",
+  "title": "Injection mould",
+  "profession": "workshop",
+  "goal": "A whole mould for a plastic part: rules of the part, filling, runners and gates, air vents, press, cooling channels, plates, ejector pins, cost.",
+  "inputs": [
+   {
+    "name": "plastic",
+    "ask": "plastic, as ABS, PP, PC, PA6",
+    "example": "ABS"
+   },
+   {
+    "name": "area",
+    "ask": "projected area of a part, m2",
+    "example": 0.0064
+   },
+   {
+    "name": "cavities",
+    "ask": "cavities, 2 or 4 or 8",
+    "example": 2
+   },
+   {
+    "name": "wall",
+    "ask": "wall, m",
+    "example": 0.002
+   },
+   {
+    "name": "height",
+    "ask": "height of the part, mm",
+    "example": 30
+   },
+   {
+    "name": "size",
+    "ask": "main size of the part, mm",
+    "example": 100
+   },
+   {
+    "name": "width",
+    "ask": "its width, mm",
+    "example": 64
+   },
+   {
+    "name": "mass",
+    "ask": "mass of a part, kg",
+    "example": 0.025
+   },
+   {
+    "name": "melt",
+    "ask": "melt temperature",
+    "example": [
+     230,
+     "C"
+    ]
+   },
+   {
+    "name": "mold",
+    "ask": "mould temperature, C",
+    "example": 50
+   },
+   {
+    "name": "eject",
+    "ask": "ejection temperature, C",
+    "example": 90
+   },
+   {
+    "name": "shrink",
+    "ask": "shrinkage from the sheet of the plastic",
+    "example": 0.005
+   },
+   {
+    "name": "K",
+    "ask": "melt: K at this temperature, Pa s^n",
+    "example": 15000
+   },
+   {
+    "name": "n",
+    "ask": "melt: exponent n",
+    "example": 0.3
+   },
+   {
+    "name": "rho",
+    "ask": "density of the melt, kg/m3",
+    "example": 950
+   },
+   {
+    "name": "fill",
+    "ask": "filling time, s",
+    "example": 1.2
+   },
+   {
+    "name": "press",
+    "ask": "largest pressure in the cavity, MPa",
+    "example": 40
+   },
+   {
+    "name": "l1",
+    "ask": "runner from the sprue to the parting, mm",
+    "example": 60
+   },
+   {
+    "name": "core",
+    "ask": "mean diameter of the core, mm",
+    "example": 80
+   },
+   {
+    "name": "E_hot",
+    "ask": "modulus of the plastic when it is ejected, MPa",
+    "example": 1000
+   },
+   {
+    "name": "hot",
+    "ask": "its strength then, MPa",
+    "example": 12
+   },
+   {
+    "name": "pins",
+    "ask": "ejector pins for a part",
+    "example": 8
+   },
+   {
+    "name": "E",
+    "ask": "modulus of the mould steel, GPa",
+    "example": 205
+   },
+   {
+    "name": "Re",
+    "ask": "its yield strength, MPa",
+    "example": 900
+   },
+   {
+    "name": "k",
+    "ask": "its conductivity, W/(m K)",
+    "example": 29
+   },
+   {
+    "name": "water",
+    "ask": "water temperature, C",
+    "example": 15
+   },
+   {
+    "name": "d",
+    "ask": "diameter of the water channels, mm",
+    "example": 8
+   },
+   {
+    "name": "price",
+    "ask": "price of the plastic for a kg",
+    "example": 1.8
+   },
+   {
+    "name": "mould_cost",
+    "ask": "cost of the mould",
+    "example": 15000
+   },
+   {
+    "name": "lot",
+    "ask": "parts in all",
+    "example": 20000
+   }
+  ],
+  "steps": [
+   {
+    "name": "part",
+    "operation": "molded_part",
+    "params": {
+     "plastic": "$in.plastic",
+     "wall": "$in.wall",
+     "height": [
+      "$in.height",
+      "mm"
+     ],
+     "size": [
+      "$in.size",
+      "mm"
+     ]
+    },
+    "why": "wall, ribs, bosses, draft"
+   },
+   {
+    "name": "press",
+    "operation": "injection_molding",
+    "params": {
+     "projected_area": "$in.area",
+     "cavities": "$in.cavities",
+     "cavity_pressure": [
+      "$in.press",
+      "MPa"
+     ],
+     "wall": "$in.wall",
+     "melt_temperature": "$in.melt",
+     "mold_temperature": "$in.mold",
+     "eject_temperature": "$in.eject",
+     "diffusivity": 9e-08,
+     "other_time": 8,
+     "part_mass": "$in.mass",
+     "shrinkage": "$in.shrink",
+     "part_size": [
+      "$in.size",
+      "mm"
+     ]
+    },
+    "why": "clamp, cycle, heat, cavity"
+   },
+   {
+    "name": "volume",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "m/r",
+     "variables": {
+      "m": "$in.mass",
+      "r": "$in.rho"
+     },
+     "exact_mode": "float"
+    },
+    "why": "melt for a part, m3"
+   },
+   {
+    "name": "path",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "L/2+h",
+     "variables": {
+      "L": "$in.size",
+      "h": "$in.height"
+     },
+     "exact_mode": "float"
+    },
+    "why": "way of the melt from a gate in the middle, mm"
+   },
+   {
+    "name": "filling",
+    "operation": "mold_filling",
+    "params": {
+     "volume": "$volume.float",
+     "time": "$in.fill",
+     "wall": "$in.wall",
+     "flow_length": [
+      "$path.float",
+      "mm"
+     ],
+     "flow_width": [
+      "$in.width",
+      "mm"
+     ],
+     "K": "$in.K",
+     "n": "$in.n",
+     "core_d": [
+      "$in.core",
+      "mm"
+     ],
+     "core_length": [
+      "$in.height",
+      "mm"
+     ],
+     "E_hot": [
+      "$in.E_hot",
+      "MPa"
+     ],
+     "shrinkage": "$in.shrink"
+    },
+    "why": "pressure to fill, force to eject"
+   },
+   {
+    "name": "runners",
+    "operation": "mold_runners",
+    "params": {
+     "cavities": "$in.cavities",
+     "volume": "$volume.float",
+     "time": "$in.fill",
+     "K": "$in.K",
+     "n": "$in.n",
+     "levels": [
+      {
+       "branches": "$in.cavities",
+       "length": [
+        "$in.l1",
+        "mm"
+       ]
+      }
+     ],
+     "pressure": [
+      20,
+      "MPa"
+     ],
+     "density": "$in.rho",
+     "wall": "$in.wall",
+     "gate": "edge"
+    },
+    "why": "runners in a star, gate"
+   },
+   {
+    "name": "edge",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "2*(a+b)",
+     "variables": {
+      "a": "$in.size",
+      "b": "$in.width"
+     },
+     "exact_mode": "float"
+    },
+    "why": "edge of the cavity, mm"
+   },
+   {
+    "name": "vents",
+    "operation": "mold_vents",
+    "params": {
+     "volume": "$volume.float",
+     "time": "$in.fill",
+     "perimeter": [
+      "$edge.float",
+      "mm"
+     ],
+     "plastic": "$in.plastic",
+     "T_mold": "$in.mold"
+    },
+    "why": "air vents"
+   },
+   {
+    "name": "faces",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "2*a",
+     "variables": {
+      "a": "$in.area"
+     },
+     "exact_mode": "float"
+    },
+    "why": "faces cooled by one half of the mould for two sides, m2"
+   },
+   {
+    "name": "heat",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "P/n",
+     "variables": {
+      "P": "$press.cooling_power",
+      "n": "$in.cavities"
+     },
+     "exact_mode": "float"
+    },
+    "why": "heat of a part, W"
+   },
+   {
+    "name": "water",
+    "operation": "mold_cooling",
+    "params": {
+     "power": "$heat.float",
+     "area": "$faces.float",
+     "channel_d": [
+      "$in.d",
+      "mm"
+     ],
+     "k_mold": "$in.k",
+     "T_water": "$in.water",
+     "circuits": 2,
+     "T_wall_max": "$in.mold"
+    },
+    "why": "water channels for a cavity"
+   },
+   {
+    "name": "plates",
+    "operation": "mold_plates",
+    "params": {
+     "pressure": [
+      "$in.press",
+      "MPa"
+     ],
+     "length": [
+      "$in.size",
+      "mm"
+     ],
+     "width": [
+      "$in.width",
+      "mm"
+     ],
+     "depth": [
+      "$in.height",
+      "mm"
+     ],
+     "plastic": "$in.plastic",
+     "E": [
+      "$in.E",
+      "GPa"
+     ],
+     "yield": [
+      "$in.Re",
+      "MPa"
+     ]
+    },
+    "why": "walls of the cavity"
+   },
+   {
+    "name": "pins",
+    "operation": "mold_ejectors",
+    "params": {
+     "force": "$filling.ejection_force",
+     "pins": "$in.pins",
+     "pin_length": [
+      120,
+      "mm"
+     ],
+     "E": [
+      "$in.E",
+      "GPa"
+     ],
+     "yield": [
+      "$in.Re",
+      "MPa"
+     ],
+     "strength_hot": [
+      "$in.hot",
+      "MPa"
+     ],
+     "wall": "$in.wall",
+     "height": [
+      "$in.height",
+      "mm"
+     ],
+     "cavity_pressure": [
+      "$in.press",
+      "MPa"
+     ]
+    },
+    "why": "ejector pins"
+   },
+   {
+    "name": "shot",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "n*v+r",
+     "variables": {
+      "n": "$in.cavities",
+      "v": "$volume.float",
+      "r": "$runners.runner_volume"
+     },
+     "exact_mode": "float"
+    },
+    "why": "melt for a shot, m3"
+   },
+   {
+    "name": "machine",
+    "operation": "mold_press",
+    "params": {
+     "clamp_force": "$press.clamp_force",
+     "shot_volume": "$shot.float",
+     "mold_width": [
+      296,
+      "mm"
+     ],
+     "mold_height": [
+      346,
+      "mm"
+     ],
+     "mold_thickness": [
+      300,
+      "mm"
+     ],
+     "part_height": [
+      "$in.height",
+      "mm"
+     ]
+    },
+    "why": "press: add the sheets of yours as presses"
+   },
+   {
+    "name": "each",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "t/n",
+     "variables": {
+      "t": "$press.cycle_time",
+      "n": "$in.cavities"
+     },
+     "exact_mode": "float"
+    },
+    "why": "seconds for a part"
+   },
+   {
+    "name": "tool",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "c/n",
+     "variables": {
+      "c": "$in.mould_cost",
+      "n": "$in.lot"
+     },
+     "exact_mode": "float"
+    },
+    "why": "mould for each part"
+   },
+   {
+    "name": "cost",
+    "operation": "part_cost",
+    "params": {
+     "cycle_time": "$each.float",
+     "lot": "$in.lot",
+     "setup_time": [
+      3,
+      "h"
+     ],
+     "machine_rate": 40,
+     "material_mass": "$in.mass",
+     "material_price": "$in.price",
+     "scrap_rate": 0.02,
+     "extra_cost": "$tool.float"
+    },
+    "why": "cost"
+   }
+  ],
+  "design_rules": [
+   "Equal way from the sprue to every cavity; the gate on the thickest wall, where its mark does not matter.",
+   "Vents where the melt arrives last and where two fronts meet; a pin or an insert at the bottom of ribs and bosses.",
+   "Water channels at 2 to 2.5 diameters from the cavity, 3 to 5 apart; the core cooled as much as the cavity.",
+   "The cavity opens less than the depth of the vents, or the mould flashes.",
+   "Steel-safe: leave steel where a size is in doubt, it is easy to take off and hard to put back."
+  ],
+  "not_covered": [
+   "weld lines and warping: a filling simulation",
+   "slides and lifters for undercuts",
+   "support plate and pillars: mold_plates with span, when the plates are chosen",
+   "fatigue of the mould over many shots: crack_growth"
   ]
  }
 ]

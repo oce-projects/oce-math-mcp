@@ -143,8 +143,8 @@ LEVELS: tuple[Level, ...] = (
     ),
     Level(
         40,
-        "measurement uncertainty and tolerances: budget (GUM), Monte Carlo, conformity, Cpk, tolerance chains, fits",
-        ("uncertainty_tolerances",),
+        "uncertainty and tolerances: budget (GUM), Monte Carlo, conformity, Cpk, tolerance chains, fits; injection moulds",
+        ("uncertainty_tolerances", "molds"),
     ),
     Level(
         41,
@@ -183,7 +183,7 @@ LEVELS: tuple[Level, ...] = (
     ),
     Level(
         48,
-        "forming, moulding, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
+        "forming, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
         ("forming_molding", "machine_tools"),
     ),
     Level(

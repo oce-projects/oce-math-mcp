@@ -5887,7 +5887,7 @@
  "standard_uncertainty": {
   "tool": "eng_calc",
   "subject": "uncertainty_tolerances",
-  "title": "measurement uncertainty and tolerances: budget (GUM), Monte Carlo, conformity, Cpk, tolerance chains, fits",
+  "title": "uncertainty and tolerances: budget (GUM), Monte Carlo, conformity, Cpk, tolerance chains, fits; injection moulds",
   "what": "standard uncertainty from repeated readings",
   "about": "readings (list), half_width with distribution rectangular, triangular or u_shaped, resolution, expanded with k (from a certificate), confidence (0.95)",
   "keys": "confidence, distribution (rectangular|triangular|u_shaped), expanded, half_width, k, readings, resolution"
@@ -5895,7 +5895,7 @@
  "coverage_factor": {
   "tool": "eng_calc",
   "subject": "uncertainty_tolerances",
-  "title": "measurement uncertainty and tolerances: budget (GUM), Monte Carlo, conformity, Cpk, tolerance chains, fits",
+  "title": "uncertainty and tolerances: budget (GUM), Monte Carlo, conformity, Cpk, tolerance chains, fits; injection moulds",
   "what": "coverage factor, Student, degrees of freedom",
   "about": "dof with u, or components [[u, dof], ...] (null: infinite), confidence",
   "keys": "components, confidence, dof, u"
@@ -5903,7 +5903,7 @@
  "uncertainty_budget": {
   "tool": "eng_calc",
   "subject": "uncertainty_tolerances",
-  "title": "measurement uncertainty and tolerances: budget (GUM), Monte Carlo, conformity, Cpk, tolerance chains, fits",
+  "title": "uncertainty and tolerances: budget (GUM), Monte Carlo, conformity, Cpk, tolerance chains, fits; injection moulds",
   "what": "measurement uncertainty budget, propagation of errors",
   "about": "expression (\"V/I*cos(phi)\"), inputs {\"V\": [value, u], \"I\": {\"value\": 5, \"half_width\": 0.1, \"distribution\": \"rectangular\", \"dof\": 9}}, correlations [[\"V\", \"I\", -0.36]], confidence, second_order yes or no",
   "keys": "confidence, correlations, expression, inputs, second_order (no|yes)"
@@ -5911,7 +5911,7 @@
  "uncertainty_monte_carlo": {
   "tool": "eng_calc",
   "subject": "uncertainty_tolerances",
-  "title": "measurement uncertainty and tolerances: budget (GUM), Monte Carlo, conformity, Cpk, tolerance chains, fits",
+  "title": "uncertainty and tolerances: budget (GUM), Monte Carlo, conformity, Cpk, tolerance chains, fits; injection moulds",
   "what": "measurement uncertainty by Monte Carlo",
   "about": "the same, with trials (20000) and seed",
   "keys": "confidence, correlations, expression, inputs, seed, trials"
@@ -5919,7 +5919,7 @@
  "round_uncertainty": {
   "tool": "eng_calc",
   "subject": "uncertainty_tolerances",
-  "title": "measurement uncertainty and tolerances: budget (GUM), Monte Carlo, conformity, Cpk, tolerance chains, fits",
+  "title": "uncertainty and tolerances: budget (GUM), Monte Carlo, conformity, Cpk, tolerance chains, fits; injection moulds",
   "what": "round a result with its uncertainty",
   "about": "value, u, digits (2), rounding nearest or up",
   "keys": "digits, rounding (nearest|up), u, value"
@@ -5927,7 +5927,7 @@
  "compare_results": {
   "tool": "eng_calc",
   "subject": "uncertainty_tolerances",
-  "title": "measurement uncertainty and tolerances: budget (GUM), Monte Carlo, conformity, Cpk, tolerance chains, fits",
+  "title": "uncertainty and tolerances: budget (GUM), Monte Carlo, conformity, Cpk, tolerance chains, fits; injection moulds",
   "what": "compare two measurements with uncertainty",
   "about": "values, uncertainties (standard), k (2), reference, reference_uncertainty",
   "keys": "k, reference, reference_uncertainty, uncertainties, values"
@@ -5935,7 +5935,7 @@
  "conformity": {
   "tool": "eng_calc",
   "subject": "uncertainty_tolerances",
-  "title": "measurement uncertainty and tolerances: budget (GUM), Monte Carlo, conformity, Cpk, tolerance chains, fits",
+  "title": "uncertainty and tolerances: budget (GUM), Monte Carlo, conformity, Cpk, tolerance chains, fits; injection moulds",
   "what": "is a measured part inside the tolerance, conformity decision",
   "about": "value, u, lower, upper, k, risk (0.05)",
   "keys": "k, lower, risk, u, upper, value"
@@ -5943,7 +5943,7 @@
  "process_capability": {
   "tool": "eng_calc",
   "subject": "uncertainty_tolerances",
-  "title": "measurement uncertainty and tolerances: budget (GUM), Monte Carlo, conformity, Cpk, tolerance chains, fits",
+  "title": "uncertainty and tolerances: budget (GUM), Monte Carlo, conformity, Cpk, tolerance chains, fits; injection moulds",
   "what": "process capability Cp Cpk, control chart xbar R",
   "about": "data, or mean and sigma; lower, upper, target; or chart xbar_r, i_mr, p, cusum, ewma with data (control chart)",
   "keys": "chart, data, lower, mean, sigma, target, upper, weight",
@@ -5976,7 +5976,7 @@
  "tolerance_stack": {
   "tool": "eng_calc",
   "subject": "uncertainty_tolerances",
-  "title": "measurement uncertainty and tolerances: budget (GUM), Monte Carlo, conformity, Cpk, tolerance chains, fits",
+  "title": "uncertainty and tolerances: budget (GUM), Monte Carlo, conformity, Cpk, tolerance chains, fits; injection moulds",
   "what": "tolerance chain, stack of dimensions",
   "about": "parts [{\"nominal\": 50, \"plus\": 0.1, \"minus\": 0.05, \"direction\": 1, \"count\": 1}, {\"nominal\": 20, \"tolerance\": 0.1, \"direction\": -1}], lower, upper, sigma_level (3)",
   "keys": "lower, parts, sigma_level, upper"
@@ -5984,7 +5984,7 @@
  "fit_limits": {
   "tool": "eng_calc",
   "subject": "uncertainty_tolerances",
-  "title": "measurement uncertainty and tolerances: budget (GUM), Monte Carlo, conformity, Cpk, tolerance chains, fits",
+  "title": "uncertainty and tolerances: budget (GUM), Monte Carlo, conformity, Cpk, tolerance chains, fits; injection moulds",
   "what": "limits of a fit from its deviations, clearance",
   "about": "nominal, hole_upper, hole_lower, shaft_upper, shaft_lower (deviations, from the ISO 286 table), sigma_level",
   "keys": "hole_lower, hole_upper, nominal, shaft_lower, shaft_upper, sigma_level"
@@ -5992,7 +5992,7 @@
  "iso_fit": {
   "tool": "eng_calc",
   "subject": "uncertainty_tolerances",
-  "title": "measurement uncertainty and tolerances: budget (GUM), Monte Carlo, conformity, Cpk, tolerance chains, fits",
+  "title": "uncertainty and tolerances: budget (GUM), Monte Carlo, conformity, Cpk, tolerance chains, fits; injection moulds",
   "what": "ISO 286 fit H7 g6: tolerance limits of hole and shaft, clearance or interference",
   "about": "size in mm, hole (H7), shaft (g6): limits of ISO 286 and clearance",
   "keys": "hole, shaft, size",
@@ -6005,7 +6005,7 @@
  "position_tolerance": {
   "tool": "eng_calc",
   "subject": "uncertainty_tolerances",
-  "title": "measurement uncertainty and tolerances: budget (GUM), Monte Carlo, conformity, Cpk, tolerance chains, fits",
+  "title": "uncertainty and tolerances: budget (GUM), Monte Carlo, conformity, Cpk, tolerance chains, fits; injection moulds",
   "what": "true position tolerance of holes, maximum material, bonus, fixed and floating screws",
   "about": "hole_min, pin_max, fastener floating or fixed, tolerance, modifier maximum_material, hole_actual, dx, dy: position tolerance of holes",
   "keys": "clearance, dx, dy, fastener (floating|fixed), hole_actual, hole_min, modifier (none|maximum_material), pin_max, tolerance",
@@ -9104,7 +9104,7 @@
  "sheet_bend": {
   "tool": "eng_calc",
   "subject": "forming_molding",
-  "title": "forming, moulding, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
+  "title": "forming, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
   "what": "bending of sheet metal: bend allowance, flat length, press force",
   "about": "t, angle_deg (how much the sheet turns), r, K, flanges [outer lengths], Rm with length (force), Re (springback): flat length, force, overbend",
   "keys": "E, K, Re, Rm, angle_deg, die_width, flanges, legs_to (outer_corner|tangent), length, r, t",
@@ -9125,7 +9125,7 @@
  "sheet_blanking": {
   "tool": "eng_calc",
   "subject": "forming_molding",
-  "title": "forming, moulding, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
+  "title": "forming, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
   "what": "punching and blanking force of sheet metal, clearance",
   "about": "perimeter or shapes [[perimeter, number], ...], t, Rm: force, clearance",
   "keys": "Rm, clearance_ratio, perimeter, shapes, shear_factor, strip_factor, t",
@@ -9147,7 +9147,7 @@
  "deep_drawing": {
   "tool": "eng_calc",
   "subject": "forming_molding",
-  "title": "forming, moulding, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
+  "title": "forming, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
   "what": "deep drawing: blank diameter, force, number of draws",
   "about": "d, h, t, first_ratio, next_ratio, Rm: blank, number of draws, force",
   "keys": "D, Rm, d, first_ratio, flange_trim, h, next_ratio, t",
@@ -9158,35 +9158,10 @@
    "Rm": 350000000.0
   }
  },
- "injection_molding": {
-  "tool": "eng_calc",
-  "subject": "forming_molding",
-  "title": "forming, moulding, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
-  "what": "plastic injection molding: clamping force, cooling time, shrinkage",
-  "about": "projected_area, cavities, cavity_pressure; wall, melt_temperature, mold_temperature, eject_temperature, diffusivity; shrinkage with part_size: clamp, cooling, cycle, cavity size",
-  "keys": "cavities, cavity_pressure, coolant_cp, coolant_flow, cp, criterion (centre|mean), diffusivity, eject_temperature, melt_temperature, mold_temperature, other_time, part_mass, part_size, projected_area, runner_mass, safety, shrinkage, wall",
-  "example": {
-   "projected_area": 0.006,
-   "cavities": 2,
-   "cavity_pressure": 40000000.0,
-   "wall": 0.002,
-   "melt_temperature": [
-    230,
-    "C"
-   ],
-   "mold_temperature": 50,
-   "eject_temperature": 90,
-   "diffusivity": 9e-08,
-   "other_time": 8,
-   "part_mass": 0.025,
-   "shrinkage": 0.005,
-   "part_size": 0.1
-  }
- },
  "casting": {
   "tool": "eng_calc",
   "subject": "forming_molding",
-  "title": "forming, moulding, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
+  "title": "forming, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
   "what": "metal casting: riser, solidification time, shrinkage",
   "about": "volume, surface, chvorinov (s/m2), shrinkage, head and gate_time: modulus, riser, solidification, gates",
   "keys": "chvorinov, density, discharge, exponent, gate_time, head, riser_ratio, shrinkage, surface, volume",
@@ -9202,7 +9177,7 @@
  "welding_heat": {
   "tool": "eng_calc",
   "subject": "forming_molding",
-  "title": "forming, moulding, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
+  "title": "forming, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
   "what": "welding heat input, preheat, carbon equivalent",
   "about": "U, I, speed, efficiency, composition {C, Mn, Cr, Mo, V, Ni, Cu} in %, thickness, preheat, HD (hydrogen of the filler): heat input, carbon equivalent, t8/5, preheat needed",
   "keys": "HD, I, U, composition, efficiency, joint_factor, preheat, speed, thickness",
@@ -9222,7 +9197,7 @@
  "hardness_convert": {
   "tool": "eng_calc",
   "subject": "forming_molding",
-  "title": "forming, moulding, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
+  "title": "forming, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
   "what": "hardness conversion HRC HB HV, tensile strength",
   "about": "one of HV, HB, HRC, Rm; or carbon (%): other scales, strength, hardness after quenching",
   "keys": "HB, HRC, HV, Rm, carbon",
@@ -9233,7 +9208,7 @@
  "adhesive_joint": {
   "tool": "eng_calc",
   "subject": "forming_molding",
-  "title": "forming, moulding, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
+  "title": "forming, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
   "what": "glued lap joint, adhesive bonding: shear stress, overlap length",
   "about": "force, width, overlap, t1, t2, E1, E2, G, bond, strength: glued lap joint",
   "keys": "E1, E2, G, bond, force, overlap, safety, strength, t1, t2, width",
@@ -9268,7 +9243,7 @@
  "coating_thickness": {
   "tool": "eng_calc",
   "subject": "forming_molding",
-  "title": "forming, moulding, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
+  "title": "forming, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
   "what": "electroplating, zinc or nickel plating, anodizing: thickness, time, change of diameter",
   "about": "metal or kind anodizing, current_density (A/m2), time or thickness, area, d: electroplating",
   "keys": "area, current_density, d, efficiency, kind (plating|anodizing), metal (zinc|nickel|copper_acid|copper_cyanide|chromium_hex|chromium_tri|tin|silver|gold), thickness, time",
@@ -9289,7 +9264,7 @@
  "temper_equivalent": {
   "tool": "eng_calc",
   "subject": "forming_molding",
-  "title": "forming, moulding, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
+  "title": "forming, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
   "what": "tempering of quenched steel: equivalent time and temperature, hardness after tempering",
   "about": "T, time, T_new or time_new, curve [[T, hardness], ...], hardness: tempering of steel",
   "keys": "T, T_new, constant, curve, hardness, time, time_new",
@@ -9322,10 +9297,35 @@
    ]
   }
  },
+ "injection_molding": {
+  "tool": "eng_calc",
+  "subject": "molds",
+  "title": "uncertainty and tolerances: budget (GUM), Monte Carlo, conformity, Cpk, tolerance chains, fits; injection moulds",
+  "what": "plastic injection molding: clamping force, cooling time, shrinkage",
+  "about": "projected_area, cavities, cavity_pressure; wall, melt_temperature, mold_temperature, eject_temperature, diffusivity; shrinkage with part_size: clamp, cooling, cycle, cavity size",
+  "keys": "cavities, cavity_pressure, coolant_cp, coolant_flow, cp, criterion (centre|mean), diffusivity, eject_temperature, melt_temperature, mold_temperature, other_time, part_mass, part_size, projected_area, runner_mass, safety, shrinkage, wall",
+  "example": {
+   "projected_area": 0.006,
+   "cavities": 2,
+   "cavity_pressure": 40000000.0,
+   "wall": 0.002,
+   "melt_temperature": [
+    230,
+    "C"
+   ],
+   "mold_temperature": 50,
+   "eject_temperature": 90,
+   "diffusivity": 9e-08,
+   "other_time": 8,
+   "part_mass": 0.025,
+   "shrinkage": 0.005,
+   "part_size": 0.1
+  }
+ },
  "mold_filling": {
   "tool": "eng_calc",
-  "subject": "forming_molding",
-  "title": "forming, moulding, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
+  "subject": "molds",
+  "title": "uncertainty and tolerances: budget (GUM), Monte Carlo, conformity, Cpk, tolerance chains, fits; injection moulds",
   "what": "injection mold filling pressure, runner, ejection force, draft",
   "about": "volume, time, wall, flow_length, flow_width, K, n, runner_d; core_d, core_length, E_hot, shrinkage: injection pressure, ejection force",
   "keys": "E_hot, K, core_d, core_length, draft_deg, flow_length, flow_width, machine_pressure, mu, n, nu, runner_d, runner_length, shrinkage, time, volume, wall",
@@ -9363,10 +9363,311 @@
    ]
   }
  },
+ "molded_part": {
+  "tool": "eng_calc",
+  "subject": "molds",
+  "title": "uncertainty and tolerances: budget (GUM), Monte Carlo, conformity, Cpk, tolerance chains, fits; injection moulds",
+  "what": "rules of a moulded plastic part: wall thickness, ribs, bosses, sink marks, draft angle, shrinkage, temperatures of the plastic",
+  "about": "plastic, wall, rib, height, size, screw_d, texture_depth, draft_deg: wall range, ribs, bosses, sink, draft, shrinkage",
+  "keys": "draft_deg, fillet, height, plastic, rib, screw_d, size, texture_depth, wall",
+  "example": {
+   "plastic": "ABS",
+   "wall": [
+    2.5,
+    "mm"
+   ],
+   "height": [
+    40,
+    "mm"
+   ],
+   "size": [
+    100,
+    "mm"
+   ],
+   "screw_d": [
+    4,
+    "mm"
+   ],
+   "texture_depth": [
+    0.025,
+    "mm"
+   ],
+   "draft_deg": 3
+  }
+ },
+ "mold_vents": {
+  "tool": "eng_calc",
+  "subject": "molds",
+  "title": "uncertainty and tolerances: budget (GUM), Monte Carlo, conformity, Cpk, tolerance chains, fits; injection moulds",
+  "what": "air vents of an injection mould: depth, width, number and spacing, air through the ejector pins",
+  "about": "volume, time, perimeter, plastic or depth",
+  "keys": "T_mold, depth, land, overpressure, perimeter, pin_clearance, pin_d, pin_land, pins, plastic, time, volume, width",
+  "example": {
+   "volume": [
+    30,
+    "cm3"
+   ],
+   "time": 1,
+   "perimeter": [
+    400,
+    "mm"
+   ],
+   "plastic": "ABS"
+  }
+ },
+ "mold_runners": {
+  "tool": "eng_calc",
+  "subject": "molds",
+  "title": "uncertainty and tolerances: budget (GUM), Monte Carlo, conformity, Cpk, tolerance chains, fits; injection moulds",
+  "what": "runners and gates of an injection mould: balanced diameters, pressure drop, waste, gate size and shear rate",
+  "about": "cavities, volume, time, K, n, levels [{branches, length}], pressure, gate, wall, shear_max; or paths [{length, volume}], d_ref: balanced runners, gate",
+  "keys": "K, cavities, d_min, d_ref, density, gate (edge|tunnel|pin), gate_land, gate_share, levels, n, paths, pressure, shear_max, step, time, volume, wall",
+  "example": {
+   "cavities": 4,
+   "volume": [
+    10,
+    "cm3"
+   ],
+   "time": 1,
+   "K": 15000,
+   "n": 0.3,
+   "levels": [
+    {
+     "branches": 2,
+     "length": [
+      60,
+      "mm"
+     ]
+    },
+    {
+     "branches": 2,
+     "length": [
+      30,
+      "mm"
+     ]
+    }
+   ],
+   "pressure": [
+    20,
+    "MPa"
+   ],
+   "density": 950,
+   "wall": [
+    2.5,
+    "mm"
+   ],
+   "gate": "edge",
+   "shear_max": 50000
+  }
+ },
+ "mold_cooling": {
+  "tool": "eng_calc",
+  "subject": "molds",
+  "title": "uncertainty and tolerances: budget (GUM), Monte Carlo, conformity, Cpk, tolerance chains, fits; injection moulds",
+  "what": "cooling channels of a mould: diameter, pitch, distance from the cavity, water flow, temperature of the cavity",
+  "about": "power, area, channel_d, pitch, depth, k_mold, T_water, circuits: water channels, flow, temperature of the cavity and its spread",
+  "keys": "Re_min, T_wall_max, T_water, area, channel_d, circuits, depth, flow, k_mold, pitch, power, rise_max, spread_max",
+  "example": {
+   "power": 1500,
+   "area": [
+    200,
+    "cm2"
+   ],
+   "channel_d": [
+    8,
+    "mm"
+   ],
+   "k_mold": 29,
+   "T_water": 20,
+   "circuits": 2
+  }
+ },
+ "mold_plates": {
+  "tool": "eng_calc",
+  "subject": "molds",
+  "title": "uncertainty and tolerances: budget (GUM), Monte Carlo, conformity, Cpk, tolerance chains, fits; injection moulds",
+  "what": "strength of an injection mould: thickness of the side walls of the cavity, support plate, pillars, parting face, flash",
+  "about": "pressure, length, width, depth, E, yield, plastic or deflection_max; span, pillars; clamp_force, contact_area: side walls, support plate",
+  "keys": "E, clamp_force, contact_area, deflection_max, depth, length, nu, pillar_d, pillar_rows, pillars, plastic, plate_width, pressure, safety, side_wall, spacer, span, step, support, width, yield",
+  "example": {
+   "pressure": [
+    40,
+    "MPa"
+   ],
+   "length": [
+    100,
+    "mm"
+   ],
+   "width": [
+    64,
+    "mm"
+   ],
+   "depth": [
+    40,
+    "mm"
+   ],
+   "plastic": "ABS",
+   "E": [
+    205,
+    "GPa"
+   ],
+   "span": [
+    140,
+    "mm"
+   ],
+   "plate_width": [
+    196,
+    "mm"
+   ],
+   "clamp_force": [
+    300,
+    "kN"
+   ],
+   "contact_area": [
+    60,
+    "cm2"
+   ],
+   "yield": [
+    900,
+    "MPa"
+   ]
+  }
+ },
+ "mold_ejectors": {
+  "tool": "eng_calc",
+  "subject": "molds",
+  "title": "uncertainty and tolerances: budget (GUM), Monte Carlo, conformity, Cpk, tolerance chains, fits; injection moulds",
+  "what": "ejector pins of a mould: number, diameter, marks on the part, buckling, stroke",
+  "about": "force, pins, pin_length, E, yield, strength_hot, wall, cavity_pressure, height: diameter, marks, buckling, stroke",
+  "keys": "E, cavity_pressure, clearance, ends (guided|pinned), force, height, pin_d, pin_length, pins, safety, step, strength_hot, wall, yield",
+  "example": {
+   "force": 2000,
+   "pins": 6,
+   "pin_length": [
+    120,
+    "mm"
+   ],
+   "E": [
+    210,
+    "GPa"
+   ],
+   "strength_hot": [
+    10,
+    "MPa"
+   ],
+   "wall": [
+    2.5,
+    "mm"
+   ],
+   "height": [
+    40,
+    "mm"
+   ],
+   "cavity_pressure": [
+    40,
+    "MPa"
+   ],
+   "yield": [
+    1000,
+    "MPa"
+   ]
+  }
+ },
+ "mold_press": {
+  "tool": "eng_calc",
+  "subject": "molds",
+  "title": "uncertainty and tolerances: budget (GUM), Monte Carlo, conformity, Cpk, tolerance chains, fits; injection moulds",
+  "what": "choose the injection moulding press: clamp force, shot, tie bars, opening stroke, residence time",
+  "about": "clamp_force, shot_volume, mold_width, mold_height, mold_thickness, part_height, presses [{name, clamp, shot_volume, tie_bars, opening}]: press that fits",
+  "keys": "clamp_force, clamp_share, cycle, gap, mold_height, mold_thickness, mold_width, part_height, plates (two|three), presses, runner_height, shot_range, shot_volume",
+  "example": {
+   "clamp_force": [
+    300,
+    "kN"
+   ],
+   "shot_volume": [
+    45,
+    "cm3"
+   ],
+   "mold_width": [
+    196,
+    "mm"
+   ],
+   "mold_height": [
+    246,
+    "mm"
+   ],
+   "mold_thickness": [
+    250,
+    "mm"
+   ],
+   "part_height": [
+    40,
+    "mm"
+   ],
+   "runner_height": [
+    50,
+    "mm"
+   ],
+   "cycle": 25,
+   "presses": [
+    {
+     "name": "A",
+     "clamp": [
+      250,
+      "kN"
+     ],
+     "shot_volume": [
+      60,
+      "cm3"
+     ]
+    },
+    {
+     "name": "B",
+     "clamp": [
+      500,
+      "kN"
+     ],
+     "shot_volume": [
+      120,
+      "cm3"
+     ],
+     "tie_bars": [
+      [
+       370,
+       "mm"
+      ],
+      [
+       370,
+       "mm"
+      ]
+     ],
+     "mold_thickness": [
+      [
+       200,
+       "mm"
+      ],
+      [
+       450,
+       "mm"
+      ]
+     ],
+     "opening": [
+      400,
+      "mm"
+     ],
+     "barrel_volume": [
+      200,
+      "cm3"
+     ]
+    }
+   ]
+  }
+ },
  "cnc_machining": {
   "tool": "eng_calc",
   "subject": "machine_tools",
-  "title": "forming, moulding, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
+  "title": "forming, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
   "what": "cutting speed, spindle speed, feed, power for milling, turning and drilling",
   "about": "D, Vc or n, fz, z, ap, ae, kc, f: speed, feed and power of milling, turning and drilling",
   "keys": "D, Vc, ae, ap, eta, f, fz, kc, mode (turning|milling|drilling), n, z"
@@ -9374,7 +9675,7 @@
  "milling_force": {
   "tool": "eng_calc",
   "subject": "machine_tools",
-  "title": "forming, moulding, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
+  "title": "forming, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
   "what": "cutting force and spindle power of milling, end mill, chip load",
   "about": "material, tool_d, teeth, n, feed, depth, width: force, power",
   "keys": "depth, efficiency, feed, feed_per_tooth, kc11, material (aluminium|brass|steel|stainless|plastic|hardwood), mc, n, runout, teeth, tool_d, width",
@@ -9406,7 +9707,7 @@
  "tool_deflection": {
   "tool": "eng_calc",
   "subject": "machine_tools",
-  "title": "forming, moulding, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
+  "title": "forming, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
   "what": "deflection of an end mill or boring bar, chatter",
   "about": "d, overhang, F or kc with mc, ap, fz, holder_stiffness, tolerance: how much a cutter bends",
   "keys": "E, F, ap, core_ratio, d, fz, holder_stiffness, kc, mc, overhang, teeth_engaged, tolerance, width",
@@ -9422,7 +9723,7 @@
  "milled_part": {
   "tool": "eng_calc",
   "subject": "machine_tools",
-  "title": "forming, moulding, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
+  "title": "forming, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
   "what": "milled pocket and thin wall: corner radius, end mill bending, minimum wall",
   "about": "tool_d or corner_radius, pocket_depth, force, wall_t, wall_h: corner radii, bending of end mill and wall",
   "keys": "E_part, E_tool, corner_radius, force, limit, pocket_depth, tool_d, wall_h, wall_l, wall_t",
@@ -9445,7 +9746,7 @@
  "gantry_stiffness": {
   "tool": "eng_calc",
   "subject": "machine_tools",
-  "title": "forming, moulding, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
+  "title": "forming, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
   "what": "stiffness of the gantry of a CNC router, deflection of the beam at the tool",
   "about": "force, span, E, I, J, offset of the tool, ends: deflection of the beam",
   "keys": "E, G, I, J, column_stiffness, ends (fixed|hinged), force, limit, offset, rail_stiffness, span",
@@ -9474,7 +9775,7 @@
  "rail_load": {
   "tool": "eng_calc",
   "subject": "machine_tools",
-  "title": "forming, moulding, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
+  "title": "forming, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
   "what": "linear rails and carriages: load, static safety and life",
   "about": "force_x, force_y, force_z, point, rail_spacing, carriage_spacing, C, C0: load of four carriages, life",
   "keys": "C, C0, carriage_spacing, distance, force_x, force_y, force_z, point, rail_spacing, reference_km, shock, weight",
@@ -9500,7 +9801,7 @@
  "laser_spot": {
   "tool": "eng_calc",
   "subject": "machine_tools",
-  "title": "forming, moulding, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
+  "title": "forming, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
   "what": "laser cutter or engraver: focus spot, power density, cutting depth, eye safety distance",
   "about": "power, wavelength, beam_d with focal_length or spot_d, speed, absorption, thickness: spot, depth, fastest cut, danger to the eye",
   "keys": "M2, T_change, absorption, beam_d, contour, cp, divergence_mrad, exposure_limit, focal_length, latent, power, rho, speed, spot_d, thickness, wavelength",
@@ -9530,7 +9831,7 @@
  "machining_time": {
   "tool": "eng_calc",
   "subject": "machine_tools",
-  "title": "forming, moulding, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
+  "title": "forming, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
   "what": "machining time of a part: turning, facing, milling, drilling, passes, batch, cost",
   "about": "cuts [{kind turn, face, mill or drill, length, width, D, speed (m/min) or n, f or fz, teeth, stock, depth}], batch, setup, machine_rate: time and cost of a part",
   "keys": "batch, cuts, load_time, machine_rate, rapid, setup, tool_change",
@@ -9566,7 +9867,7 @@
  "workholding_force": {
   "tool": "eng_calc",
   "subject": "machine_tools",
-  "title": "forming, moulding, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
+  "title": "forming, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
   "what": "clamping force of a vise, clamps or chuck to hold a workpiece",
   "about": "kind vise, clamps or chuck, force, lift, torque with radius, mu, safety, height with arm, jaw_mass with n: clamping force",
   "keys": "arm, clamps, contact_area, force, height, jaw_mass, jaws, kind (vise|clamps|chuck), lift, mu, mu_base, n, pitch, pressure_limit, radius, safety, screw_d, torque",
@@ -9595,7 +9896,7 @@
  "drilling_tapping": {
   "tool": "eng_calc",
   "subject": "machine_tools",
-  "title": "forming, moulding, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
+  "title": "forming, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
   "what": "drilling thrust and torque, tapping torque, tap hole diameter",
   "about": "kind drill (d, f, n, kc11, mc, depth, pilot_d, peck) or tap (size, kc11, engagement): thrust, torque, time, hole",
   "keys": "P, breaking_torque, d, depth, engagement, f, kc11, kind (drill|tap), mc, n, peck, pilot_d, point_deg, size",
@@ -9625,7 +9926,7 @@
  "chatter_lobes": {
   "tool": "eng_calc",
   "subject": "machine_tools",
-  "title": "forming, moulding, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
+  "title": "forming, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
   "what": "chatter, stability lobes, vibration of milling: stable depth of cut and best speed",
   "about": "process milling or turning, frequency, stiffness, damping, kt, kr, teeth, d, width, n, depth: stable depth at every speed",
   "keys": "angle_deg, d, damping, depth, frequency, kr, kt, mass, milling (down|up), n, n_max, n_min, process (milling|turning), stiffness, teeth, width",
@@ -9663,7 +9964,7 @@
  "axis_drive": {
   "tool": "eng_calc",
   "subject": "machine_tools",
-  "title": "forming, moulding, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
+  "title": "forming, casting, welding heat, hardness; milling machines, cutting tools, laser cutting",
   "what": "stepper motor for an axis with ball screw or belt: torque, speed, lost steps",
   "about": "type screw or belt, mass, force, speed, acceleration, lead or pulley_d, holding_torque, motor_current, inductance, supply_voltage, motor_inertia: torque of the stepper, lost steps, resonance",
   "keys": "acceleration, efficiency, force, friction, holding_torque, inductance, lead, mass, microsteps, motor_current, motor_inertia, pulley_d, ratio, resistance, rotor_teeth, screw_d, screw_length, speed, steps, supply_voltage, type (screw|belt), vertical (yes|no)",
@@ -12285,6 +12586,132 @@
      "material": "PETG",
      "quantity": 2
     }
+   ]
+  }
+ },
+ "ribbed_wall": {
+  "tool": "eng_calc",
+  "subject": "printed_gearboxes",
+  "title": "materials: composites, fracture, creep, strain life, diffusion, filaments; slotted profiles; printed gearbox series",
+  "what": "lightest plastic wall or cover with stiffening ribs: number, height and thickness of the ribs, material saved against a flat wall",
+  "about": "a, b, F with patch or q, edges, material, deflection_max, load_type, rib_share (0.5 if moulded): lightest wall, with or without ribs",
+  "keys": "E, F, a, b, creep, deflection_max, density, edges (clamped|supported), load_type (sustained|short), material, patch, q, rib_max, rib_share, ribs_max, safety, strength, strength_z, wall_max, wall_min",
+  "example": {
+   "a": [
+    80,
+    "mm"
+   ],
+   "b": [
+    80,
+    "mm"
+   ],
+   "F": 300,
+   "material": "bambu_petg_basic",
+   "deflection_max": [
+    0.4,
+    "mm"
+   ]
+  }
+ },
+ "housing_ribs": {
+  "tool": "eng_calc",
+  "subject": "printed_gearboxes",
+  "title": "materials: composites, fracture, creep, strain life, diffusion, filaments; slotted profiles; printed gearbox series",
+  "what": "optimise the housing of a gearbox: wall thickness and ribs by the loads of the bearings, movement of the seats, tilt of the shaft, material saved",
+  "about": "inside [x, y, z], base, seats [{wall (x-, y+ ...), at, d, force}], material, deflection_max: lightest gearbox housing, wall and ribs by the bearing loads",
+  "keys": "E, base (x-|x+|y-|y+|z-|z+), creep, deflection_max, density, inside, load_type (sustained|short), material, rib_height, ribs_max, safety, seats, strength, strength_z, wall_max, wall_min",
+  "example": {
+   "inside": [
+    [
+     80,
+     "mm"
+    ],
+    [
+     80,
+     "mm"
+    ],
+    [
+     80,
+     "mm"
+    ]
+   ],
+   "base": "z-",
+   "material": "bambu_petg_basic",
+   "seats": [
+    {
+     "wall": "y-",
+     "at": [
+      [
+       40,
+       "mm"
+      ],
+      [
+       40,
+       "mm"
+      ]
+     ],
+     "d": [
+      28,
+      "mm"
+     ],
+     "force": [
+      270,
+      60,
+      0
+     ]
+    },
+    {
+     "wall": "y+",
+     "at": [
+      [
+       40,
+       "mm"
+      ],
+      [
+       40,
+       "mm"
+      ]
+     ],
+     "d": [
+      28,
+      "mm"
+     ],
+     "force": [
+      -70,
+      0,
+      0
+     ]
+    },
+    {
+     "wall": "z+",
+     "at": [
+      [
+       40,
+       "mm"
+      ],
+      [
+       40,
+       "mm"
+      ]
+     ],
+     "d": [
+      22,
+      "mm"
+     ],
+     "force": [
+      10,
+      10,
+      30
+     ]
+    }
+   ],
+   "deflection_max": [
+    0.6,
+    "mm"
+   ],
+   "wall_min": [
+    4,
+    "mm"
    ]
   }
  },

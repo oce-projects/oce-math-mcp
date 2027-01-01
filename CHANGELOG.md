@@ -2,6 +2,18 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.59.0 - 2027-01-01
+
+Ribs and housings by finite elements, injection moulds from the part to the press (D203, D204).
+
+- **`ribbed_wall`**, **`housing_ribs`** (drawer `printed_gearboxes`): lightest wall and lightest housing, with ribs only where they help.
+- **New drawer `molds`** in level 40: `molded_part`, `mold_vents`, `mold_runners`, `mold_cooling`, `mold_plates`, `mold_ejectors`, `mold_press`;
+  `injection_molding` and `mold_filling` moved there. Typical data of 22 plastics.
+- Guided project `injection_mold` covers the whole mould; `printed_right_angle_series` ends with the housing.
+- `design_rules`: 5 rules on moulds and ribs, topic `moulds`.
+- `solid_fem` puts whole cubes in the thinnest wall and solves thin parts by factors: a ribbed plate of 2 mm came out 40 % wrong before.
+- Finite elements and every operation with large arrays no longer stall on servers with little free memory in one piece.
+
 ## 0.58.0 - 2027-01-01
 
 A product line of printed gearboxes, practical rules, belts and names (D199 to D202).

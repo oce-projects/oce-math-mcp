@@ -162,7 +162,6 @@ steps that it contains; it is named in their details. The others have no such co
 | [`tapped_hole`](#tapped_hole) | Threaded blind hole | Drill, depth, cutting data, screw and stripping of the thread. |
 | [`shaft_hole_fit`](#shaft_hole_fit) | Fit of a shaft in a hole | Limits of ISO 286, clearance and whether the machine holds the tolerance. |
 | [`sheet_box`](#sheet_box) | Punched and bent sheet part | Holes, flat length, forces and cost. |
-| [`injection_mold`](#injection_mold) | Injection mould | Clamp, cooling, cavity and cost of a part. |
 | [`printed_bracket`](#printed_bracket) | 3D-printed bracket | Flow, time, bending and cost. |
 | [`diy_cnc_router`](#diy_cnc_router) | Home-made CNC router | Screw, motor, guides and stiffness of an axis. |
 | [`welded_frame`](#welded_frame) | Welded frame | Resistance of the weld, heat and preheating. |
@@ -183,6 +182,7 @@ steps that it contains; it is named in their details. The others have no such co
 | [`small_lathe_spindle`](#small_lathe_spindle) | Spindle of a small lathe | Cut, stiffness, bearings and speed of a spindle to build. |
 | [`mobile_yard_crane`](#mobile_yard_crane) | Small mobile crane or engine hoist | Does it tip, how much counterweight does it need, and does the boom hold? |
 | [`printed_motion_printer`](#printed_motion_printer) | 3D printer with printed supports: round rods, ball screws, belts | Every part that moves and holds: linear bushings with their circlips, rods, printed housings checked with finite elements, belts for X and Y, ball screw for Z, motors, screws and tolerances. |
+| [`injection_mold`](#injection_mold) | Injection mould | A whole mould for a plastic part: rules of the part, filling, runners and gates, air vents, press, cooling channels, plates, ejector pins, cost. |
 
 ## Automation and robotics
 
@@ -1614,34 +1614,6 @@ Steps:
 6. `cost`, with `part_cost`: cost of the work. Fixed: `setup_time = [1, "h"]`
 
 Not computed: holes too near the bend.
-
-### `injection_mold`
-
-Injection mould. Clamp, cooling, cavity and cost of a part.
-
-Inputs:
-
-- `area`: projected area of a part, m2 (example: `0.006`)
-- `cavities`: cavities (example: `2`)
-- `wall`: wall, m (example: `0.002`)
-- `melt`: melt temperature (example: `[230, "C"]`)
-- `mold`: mould temperature, C (example: `50`)
-- `eject`: ejection temperature, C (example: `90`)
-- `mass`: mass of a part, kg (example: `0.025`)
-- `shrink`: shrinkage (example: `0.005`)
-- `size`: main size, m (example: `0.1`)
-- `price`: price of the plastic for a kg (example: `1.8`)
-- `mould_cost`: cost of the mould (example: `15000`)
-- `lot`: parts in all (example: `20000`)
-
-Steps:
-
-1. `press`, with `injection_molding`: press, cycle, cavity. Fixed: `diffusivity = 9e-08, other_time = 8`
-2. `each`, with `math_eval`: seconds for a part. Formula: `t/n`, t = `press.cycle_time`, n = `cavities`
-3. `tool`, with `math_eval`: mould for each part. Formula: `c/n`, c = `mould_cost`, n = `lot`
-4. `cost`, with `part_cost`: cost. Fixed: `setup_time = [3, "h"], machine_rate = 40, scrap_rate = 0.02`
-
-Not computed: filling and weld lines; warping; cooling channels.
 
 ### `printed_bracket`
 
@@ -6270,6 +6242,9 @@ Inputs:
 - `hub2`: hub of the wheel, mm (example: `24`)
 - `edge`: length of the joint around the housing, mm (example: `380`)
 - `screws`: screws around the housing (example: `12`)
+- `pull`: largest radial force of the belt or chain on the output shaft, N (example: `100`)
+- `push`: axial force on the output shaft, N (example: `40`)
+- `move`: movement allowed to the bearing seats, mm (example: `0.3`)
 
 Steps:
 
@@ -6285,6 +6260,11 @@ Steps:
 10. `oil`, with `oil_fill`: grease or oil, for the largest wheel of an 80 mm housing: change the sizes with space. Fixed: `wheels = [{"at": [[40, "mm"], [20, "mm"], [40, "mm"]], "axis": "y", "d": [78, "mm"], "b": [14, "mm"]}, {"at": [[40, "mm"], [40, "mm"], [20, "mm"]], "axis": "z", "d": [24, "mm"], "b": [14, "mm"]}]`
 11. `power`, with `math_eval`: power of the motor, W. Formula: `t*n*pi/30`, t = `Tm`, n = `n`
 12. `warm`, with `gearbox_heat`: temperature inside. Fixed: `efficiency = 0.94, area = [400, "cm2"], wall = [5, "mm"], T_max = 55`
+13. `near`, with `math_eval`: force on the output bearing near the load, N. Formula: `F*(1+x/L)`, F = `pull`, x = `x`, L = `span`
+14. `far`, with `math_eval`: force on the far bearing, N. Formula: `-F*x/L`, F = `pull`, x = `x`, L = `span`
+15. `side`, with `math_eval`: largest force of the teeth on the smallest pinion, N. Formula: `T/(0.15*s/1000)`, T = `Tm`, s = `space`
+16. `mid`, with `math_eval`: middle of the walls, mm. Formula: `s/2`, s = `space`
+17. `housing`, with `housing_ribs`: lightest housing for these loads, with ribs where they help. Fixed: `base = "z-", wall_min = [4, "mm"]`
 
 Rules for the shape:
 
@@ -6294,5 +6274,74 @@ Rules for the shape:
 - Printed shims of 0.1 and 0.2 mm behind the wheel set the play of the bevel gears: 0.1 to 0.2 mm at the teeth.
 - One or two output ends, wheel on side A or B: the same parts, mounted the other way. A printed plug closes the side that is not used.
 - Mark the code, the ratio and the sense of rotation on the housing while printing.
+- Ribs of the housing help against axial forces; against radial ones the wall itself counts. Seats of 28 and 22 mm are for bearings 6001 and a NEMA 17: change them with the parts.
 
-Not computed: stiffness of the housing around the bearings: solid_fem; two-stage ratios above 8: gear_train with layout right_angle; noise, and the test bench: prove 1.5 times Mn2.
+Not computed: the joint between the halves of the housing: softer than the closed box of the calculation; two-stage ratios above 8: gear_train with layout right_angle; noise, and the test bench: prove 1.5 times Mn2.
+
+### `injection_mold`
+
+Injection mould. A whole mould for a plastic part: rules of the part, filling, runners and gates, air vents, press, cooling channels, plates, ejector pins, cost.
+
+Inputs:
+
+- `plastic`: plastic, as ABS, PP, PC, PA6 (example: `"ABS"`)
+- `area`: projected area of a part, m2 (example: `0.0064`)
+- `cavities`: cavities, 2 or 4 or 8 (example: `2`)
+- `wall`: wall, m (example: `0.002`)
+- `height`: height of the part, mm (example: `30`)
+- `size`: main size of the part, mm (example: `100`)
+- `width`: its width, mm (example: `64`)
+- `mass`: mass of a part, kg (example: `0.025`)
+- `melt`: melt temperature (example: `[230, "C"]`)
+- `mold`: mould temperature, C (example: `50`)
+- `eject`: ejection temperature, C (example: `90`)
+- `shrink`: shrinkage from the sheet of the plastic (example: `0.005`)
+- `K`: melt: K at this temperature, Pa s^n (example: `15000`)
+- `n`: melt: exponent n (example: `0.3`)
+- `rho`: density of the melt, kg/m3 (example: `950`)
+- `fill`: filling time, s (example: `1.2`)
+- `press`: largest pressure in the cavity, MPa (example: `40`)
+- `l1`: runner from the sprue to the parting, mm (example: `60`)
+- `core`: mean diameter of the core, mm (example: `80`)
+- `E_hot`: modulus of the plastic when it is ejected, MPa (example: `1000`)
+- `hot`: its strength then, MPa (example: `12`)
+- `pins`: ejector pins for a part (example: `8`)
+- `E`: modulus of the mould steel, GPa (example: `205`)
+- `Re`: its yield strength, MPa (example: `900`)
+- `k`: its conductivity, W/(m K) (example: `29`)
+- `water`: water temperature, C (example: `15`)
+- `d`: diameter of the water channels, mm (example: `8`)
+- `price`: price of the plastic for a kg (example: `1.8`)
+- `mould_cost`: cost of the mould (example: `15000`)
+- `lot`: parts in all (example: `20000`)
+
+Steps:
+
+1. `part`, with `molded_part`: wall, ribs, bosses, draft
+2. `press`, with `injection_molding`: clamp, cycle, heat, cavity. Fixed: `diffusivity = 9e-08, other_time = 8`
+3. `volume`, with `math_eval`: melt for a part, m3. Formula: `m/r`, m = `mass`, r = `rho`
+4. `path`, with `math_eval`: way of the melt from a gate in the middle, mm. Formula: `L/2+h`, L = `size`, h = `height`
+5. `filling`, with `mold_filling`: pressure to fill, force to eject
+6. `runners`, with `mold_runners`: runners in a star, gate. Fixed: `pressure = [20, "MPa"], gate = "edge"`
+7. `edge`, with `math_eval`: edge of the cavity, mm. Formula: `2*(a+b)`, a = `size`, b = `width`
+8. `vents`, with `mold_vents`: air vents
+9. `faces`, with `math_eval`: faces cooled by one half of the mould for two sides, m2. Formula: `2*a`, a = `area`
+10. `heat`, with `math_eval`: heat of a part, W. Formula: `P/n`, P = `press.cooling_power`, n = `cavities`
+11. `water`, with `mold_cooling`: water channels for a cavity. Fixed: `circuits = 2`
+12. `plates`, with `mold_plates`: walls of the cavity
+13. `pins`, with `mold_ejectors`: ejector pins. Fixed: `pin_length = [120, "mm"]`
+14. `shot`, with `math_eval`: melt for a shot, m3. Formula: `n*v+r`, n = `cavities`, v = `volume`, r = `runners.runner_volume`
+15. `machine`, with `mold_press`: press: add the sheets of yours as presses. Fixed: `mold_width = [296, "mm"], mold_height = [346, "mm"], mold_thickness = [300, "mm"]`
+16. `each`, with `math_eval`: seconds for a part. Formula: `t/n`, t = `press.cycle_time`, n = `cavities`
+17. `tool`, with `math_eval`: mould for each part. Formula: `c/n`, c = `mould_cost`, n = `lot`
+18. `cost`, with `part_cost`: cost. Fixed: `setup_time = [3, "h"], machine_rate = 40, scrap_rate = 0.02`
+
+Rules for the shape:
+
+- Equal way from the sprue to every cavity; the gate on the thickest wall, where its mark does not matter.
+- Vents where the melt arrives last and where two fronts meet; a pin or an insert at the bottom of ribs and bosses.
+- Water channels at 2 to 2.5 diameters from the cavity, 3 to 5 apart; the core cooled as much as the cavity.
+- The cavity opens less than the depth of the vents, or the mould flashes.
+- Steel-safe: leave steel where a size is in doubt, it is easy to take off and hard to put back.
+
+Not computed: weld lines and warping: a filling simulation; slides and lifters for undercuts; support plate and pillars: mold_plates with span, when the plates are chosen; fatigue of the mould over many shots: crack_growth.

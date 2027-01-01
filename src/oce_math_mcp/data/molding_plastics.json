@@ -1,0 +1,518 @@
+{
+ "note": "Typical ranges for a first design; the sheet of the grade comes first. Vent depth, cavity pressure and shrinkage: one mould maker; filled nylons, TPU, PET and PVC from generic rows. Temperatures: widest of two charts. Wall: the range on which two sources agree.",
+ "sources": [
+  "https://moldmakingtechnology.com/articles/how-to-determine-the-proper-vent-depth",
+  "https://protolabs.com/services/injection-molding/plastic-injection-molding/design-guidelines",
+  "https://ptonline.com/articles/determining-vent-depths-in-injection-molding",
+  "https://solutions.covestro.com/-/media/covestro/solution-center/whitepapers/process-variables---injection-molding.pdf",
+  "https://www.fictiv.com/articles/injection-molding-design-guide",
+  "https://www.foxmolds.com/blog/injection-molding-temperature-chart-melt-and-mold-temperatures-for-common-plastics/",
+  "https://www.hoorenwell.com/news/858-en.html",
+  "https://www.rosti.com/en-us/resources/blogs/design-tips-for-injection-molding-with-high-heat-or-exotic-resins/",
+  "https://www.rosti.com/wp-content/uploads/2024/01/ROS-Shrink-Rate-Guide.pdf"
+ ],
+ "plastics": {
+  "PP": {
+   "vent_mm": [
+    0.0127,
+    0.0508
+   ],
+   "cavity_MPa": [
+    34.5,
+    48.3
+   ],
+   "shrinkage": [
+    0.01,
+    0.03
+   ],
+   "melt_C": [
+    170,
+    280
+   ],
+   "mold_C": [
+    20,
+    80
+   ],
+   "wall_mm": [
+    1.02,
+    3.81
+   ]
+  },
+  "PE-HD": {
+   "vent_mm": [
+    0.0203,
+    0.0254
+   ],
+   "cavity_MPa": [
+    34.5,
+    48.3
+   ],
+   "shrinkage": [
+    0.015,
+    0.03
+   ],
+   "melt_C": [
+    180,
+    280
+   ],
+   "mold_C": [
+    20,
+    70
+   ],
+   "wall_mm": [
+    0.76,
+    5.08
+   ]
+  },
+  "PE-LD": {
+   "vent_mm": [
+    0.0127,
+    0.0178
+   ],
+   "cavity_MPa": [
+    27.6,
+    41.4
+   ],
+   "shrinkage": [
+    0.015,
+    0.035
+   ],
+   "melt_C": [
+    160,
+    260
+   ],
+   "mold_C": [
+    20,
+    60
+   ],
+   "wall_mm": [
+    0.76,
+    5.08
+   ]
+  },
+  "PS": {
+   "vent_mm": [
+    0.0381,
+    0.0508
+   ],
+   "cavity_MPa": [
+    27.6,
+    34.5
+   ],
+   "shrinkage": [
+    0.002,
+    0.008
+   ],
+   "melt_C": [
+    180,
+    260
+   ],
+   "mold_C": [
+    20,
+    60
+   ],
+   "wall_mm": [
+    0.89,
+    3.17
+   ]
+  },
+  "ABS": {
+   "vent_mm": [
+    0.0254,
+    0.0508
+   ],
+   "cavity_MPa": [
+    34.5,
+    48.3
+   ],
+   "shrinkage": [
+    0.004,
+    0.008
+   ],
+   "melt_C": [
+    200,
+    260
+   ],
+   "mold_C": [
+    40,
+    80
+   ],
+   "wall_mm": [
+    1.14,
+    3.56
+   ]
+  },
+  "PMMA": {
+   "vent_mm": [
+    0.0381,
+    0.0508
+   ],
+   "cavity_MPa": [
+    41.4,
+    55.2
+   ],
+   "shrinkage": [
+    0.002,
+    0.01
+   ],
+   "melt_C": [
+    210,
+    260
+   ],
+   "mold_C": [
+    40,
+    80
+   ],
+   "wall_mm": [
+    0.64,
+    3.81
+   ]
+  },
+  "PC": {
+   "vent_mm": [
+    0.0254,
+    0.0762
+   ],
+   "cavity_MPa": [
+    55.2,
+    68.9
+   ],
+   "shrinkage": [
+    0.005,
+    0.007
+   ],
+   "melt_C": [
+    240,
+    320
+   ],
+   "mold_C": [
+    70,
+    120
+   ],
+   "wall_mm": [
+    1.02,
+    3.81
+   ],
+   "eject_C": 130
+  },
+  "PC/ABS": {
+   "vent_mm": [
+    0.0381,
+    0.0762
+   ],
+   "cavity_MPa": [
+    41.4,
+    55.2
+   ],
+   "shrinkage": [
+    0.004,
+    0.007
+   ],
+   "melt_C": [
+    240,
+    280
+   ],
+   "mold_C": [
+    60,
+    90
+   ],
+   "eject_C": 110
+  },
+  "PA6": {
+   "vent_mm": [
+    0.0127,
+    0.0508
+   ],
+   "cavity_MPa": [
+    41.4,
+    55.2
+   ],
+   "shrinkage": [
+    0.007,
+    0.025
+   ],
+   "melt_C": [
+    220,
+    290
+   ],
+   "mold_C": [
+    40,
+    100
+   ],
+   "wall_mm": [
+    0.76,
+    2.92
+   ]
+  },
+  "PA66": {
+   "vent_mm": [
+    0.0127,
+    0.0508
+   ],
+   "cavity_MPa": [
+    41.4,
+    55.2
+   ],
+   "shrinkage": [
+    0.007,
+    0.025
+   ],
+   "melt_C": [
+    260,
+    300
+   ],
+   "mold_C": [
+    60,
+    100
+   ],
+   "wall_mm": [
+    0.76,
+    2.92
+   ]
+  },
+  "PA6-GF30": {
+   "vent_mm": [
+    0.0076,
+    0.0254
+   ],
+   "cavity_MPa": [
+    55.2,
+    68.9
+   ],
+   "shrinkage": [
+    0.005,
+    0.01
+   ]
+  },
+  "PA66-GF30": {
+   "vent_mm": [
+    0.0076,
+    0.0254
+   ],
+   "cavity_MPa": [
+    55.2,
+    68.9
+   ],
+   "shrinkage": [
+    0.005,
+    0.01
+   ]
+  },
+  "POM": {
+   "vent_mm": [
+    0.0127,
+    0.0381
+   ],
+   "cavity_MPa": [
+    41.4,
+    55.2
+   ],
+   "shrinkage": [
+    0.02,
+    0.035
+   ],
+   "melt_C": [
+    180,
+    230
+   ],
+   "mold_C": [
+    60,
+    120
+   ],
+   "wall_mm": [
+    0.76,
+    3.05
+   ]
+  },
+  "PBT": {
+   "vent_mm": [
+    0.0127,
+    0.0381
+   ],
+   "cavity_MPa": [
+    41.4,
+    55.2
+   ],
+   "shrinkage": [
+    0.008,
+    0.01
+   ],
+   "melt_C": [
+    240,
+    270
+   ],
+   "mold_C": [
+    40,
+    80
+   ],
+   "wall_mm": [
+    2.03,
+    6.35
+   ]
+  },
+  "PET": {
+   "vent_mm": [
+    0.0127,
+    0.0254
+   ],
+   "cavity_MPa": [
+    34.5,
+    48.3
+   ],
+   "shrinkage": [
+    0.006,
+    0.022
+   ],
+   "melt_C": [
+    260,
+    290
+   ],
+   "mold_C": [
+    10,
+    50
+   ]
+  },
+  "PPS": {
+   "vent_mm": [
+    0.0127,
+    0.0254
+   ],
+   "cavity_MPa": [
+    48.3,
+    62.1
+   ],
+   "shrinkage": [
+    0.002,
+    0.005
+   ],
+   "melt_C": [
+    300,
+    340
+   ],
+   "mold_C": [
+    120,
+    160
+   ],
+   "wall_mm": [
+    0.51,
+    4.57
+   ]
+  },
+  "PEEK": {
+   "vent_mm": [
+    0.0127,
+    0.0178
+   ],
+   "cavity_MPa": [
+    55.2,
+    68.9
+   ],
+   "shrinkage": [
+    0.01,
+    0.02
+   ],
+   "melt_C": [
+    350,
+    400
+   ],
+   "mold_C": [
+    150,
+    200
+   ],
+   "wall_mm": [
+    0.51,
+    5.08
+   ]
+  },
+  "TPU": {
+   "vent_mm": [
+    0.0102,
+    0.0254
+   ],
+   "cavity_MPa": [
+    34.5,
+    48.3
+   ],
+   "shrinkage": [
+    0.01,
+    0.02
+   ],
+   "melt_C": [
+    190,
+    230
+   ],
+   "mold_C": [
+    20,
+    50
+   ]
+  },
+  "TPE": {
+   "vent_mm": [
+    0.0203,
+    0.0254
+   ],
+   "cavity_MPa": [
+    34.5,
+    48.3
+   ],
+   "shrinkage": [
+    0.005,
+    0.02
+   ],
+   "melt_C": [
+    180,
+    230
+   ],
+   "mold_C": [
+    20,
+    50
+   ],
+   "wall_mm": [
+    0.64,
+    3.17
+   ]
+  },
+  "PVC rigid": {
+   "vent_mm": [
+    0.0127,
+    0.0508
+   ],
+   "cavity_MPa": [
+    34.5,
+    48.3
+   ],
+   "shrinkage": [
+    0.002,
+    0.03
+   ],
+   "melt_C": [
+    160,
+    190
+   ],
+   "mold_C": [
+    30,
+    60
+   ]
+  },
+  "SAN": {
+   "melt_C": [
+    200,
+    260
+   ],
+   "mold_C": [
+    40,
+    80
+   ]
+  },
+  "HIPS": {
+   "melt_C": [
+    200,
+    260
+   ],
+   "mold_C": [
+    20,
+    60
+   ]
+  }
+ }
+}

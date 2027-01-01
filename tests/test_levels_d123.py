@@ -64,7 +64,7 @@ FROZEN = {
     37: ("model_training",),
     38: ("retrieval",),
     39: ("neural_networks",),
-    40: ("uncertainty_tolerances",),
+    40: ("uncertainty_tolerances", "molds"),
     41: ("design_common", "eng_machine_design"),
     42: ("bearings_drives", "gears_belts", "reducers"),
     43: ("constructions", "soil_foundations"),

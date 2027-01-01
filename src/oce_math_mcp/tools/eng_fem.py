@@ -4,7 +4,8 @@ Linear elasticity on a grid of equal cubes. Each cube is the 8-node brick with t
 Taylor, so that a few cubes in the thickness already bend well. Cubes
 cut by a surface count for their filled share. A printed part is
 stiffer and stronger in the layers than across them: transversely isotropic material with the layers in the plane x y. The linear
-system is solved by conjugate gradients; the same part on a coarser grid gives an estimate of the error.
+system is solved by factors when the part is thin, by conjugate gradients when
+it is a block; the same part on a coarser grid gives an estimate of the error.
 """
 
 from __future__ import annotations
@@ -14,6 +15,8 @@ import time
 from typing import Any
 
 import numpy as np
+import scipy.sparse as sp
+from scipy.linalg import solve_triangular
 
 from ..envelope import Ctx
 from ..errors import ToolError
@@ -155,18 +158,33 @@ class _Model:
         c: np.ndarray,
         cubes: int,
         weight: np.ndarray,
+        side: float | None = None,
     ) -> None:
         solid = [s for s in shapes if not s.cut]
         low, high = np.min([s.low for s in solid], axis=0), np.max([s.high for s in solid], axis=0)
         span = high - low
         # side of the cubes: the filled ones are about `cubes`, and the thinnest direction has whole cubes
         h = (np.prod(span) / cubes) ** (1 / 3)
-        for _ in range(4):
+        for _ in range(4 if side is None else 0):
             n = np.maximum(1, np.ceil(span / h - 1e-9)).astype(int)
             share_ = self._fill(shapes, low, h, np.minimum(n, 400), 2)
             h *= (max(np.count_nonzero(share_ > 0.05), 1) / cubes) ** (1 / 3)
-        thin = float(np.min(span))
-        h = thin / max(1, round(thin / h))
+        if side is None:
+            # whole cubes in the thinnest box, if it takes few more of them; otherwise in the thinnest direction of the part
+            wall = min(
+                (float(np.min(s.high - s.low)) for s in solid if s.kind == "box"), default=0.0
+            )
+            whole = math.floor(wall / h + 0.1)
+            few = h <= 1.2 * wall or (
+                cubes > _LEAST and cubes * (h / max(wall, 1e-9)) ** 3 <= 10_000
+            )
+            if wall > 0 and (whole >= 1 or few):
+                h = wall / max(1, whole)
+            else:
+                thin = float(np.min(span))
+                h = thin / max(1, round(thin / h))
+        else:  # the faces of the shapes lie on the grid, so that one cube is a whole wall
+            h = side
         n = np.maximum(1, np.round(np.ceil(span / h - 0.02))).astype(int)
         if np.prod(n) > 4_000_000:
             raise _bad("The part is too thin for its size: compute a piece of it.")
@@ -294,6 +312,109 @@ class _Model:
         return total, good
 
 
+def _grid(model: _Model) -> np.ndarray:
+    return np.round((model.xyz - model.low) / model.h).astype(int)
+
+
+def _tree(at: np.ndarray) -> list[tuple[np.ndarray, list[int]]]:
+    """Nested dissection: a plane across the longest side comes after its two halves. Groups of nodes with their children."""
+    groups: list[tuple[np.ndarray, list[int]]] = []
+
+    def cut(part: np.ndarray) -> int:
+        span = np.ptp(at[part], axis=0)
+        axis = int(np.argmax(span))
+        kids: list[int] = []
+        if len(part) > 40 and span[axis] >= 2:
+            x = at[part, axis]
+            # the emptiest plane with at least a fifth of the nodes on each side: never along a whole wall
+            many = np.bincount(x - x.min())
+            before = np.cumsum(many) - many
+            after = len(part) - before - many
+            even = np.minimum(before, after)
+            even[[0, -1]] = -1
+            fair = even >= 0.2 * len(part)
+            mid = int(
+                np.argmin(np.where(fair, many, len(part) + 1)) if fair.any() else np.argmax(even)
+            ) + int(x.min())
+            kids = [cut(side) for side in (part[x < mid], part[x > mid]) if len(side)]
+            part = part[x == mid]
+        groups.append((part, kids))
+        return len(groups) - 1
+
+    cut(np.arange(len(at)))
+    return groups
+
+
+def solve(model: _Model, tree: list[tuple[np.ndarray, list[int]]] | None = None) -> np.ndarray:
+    """Displacements by Cholesky factors in dense blocks (multifrontal), in the order of the nested dissection."""
+    size = len(model.f)
+    rows = np.repeat(model.dof, 24, axis=1).ravel()
+    cols = np.tile(model.dof, (1, 24)).ravel()
+    data = (model.rho[:, None, None] * model.brick[None]).ravel()
+    k = sp.csr_matrix((data, (rows, cols)), shape=(size, size))
+    groups = tree if tree is not None else _tree(_grid(model))
+    own: list[np.ndarray] = []
+    for nodes, _ in groups:
+        dofs = (3 * nodes[:, None] + np.arange(3)).ravel()
+        dofs = dofs[model.free[dofs]]
+        own.append(dofs)
+    back = np.concatenate(own)
+    k = k[back][:, back].tocsr()
+    rhs = model.f[back].copy()
+    left: dict[int, tuple[np.ndarray, np.ndarray]] = {}
+    factors: list[tuple[int, int, np.ndarray, np.ndarray, np.ndarray]] = []
+    start = 0
+    for i, (_, kids) in enumerate(groups):
+        n = len(own[i])
+        end = start + n
+        block = k[start:end].tocoo()
+        later = block.col >= start
+        r, c, v = block.row[later], block.col[later], block.data[later]
+        beyond = [c[c >= end], *(left[j][0][left[j][0] >= end] for j in kids)]
+        edge = np.unique(np.concatenate(beyond))
+        index = np.concatenate([np.arange(start, end), edge])
+        front = np.zeros((len(index), len(index)))
+        spot = np.searchsorted(index, c)
+        front[spot, r] = v
+        for j in kids:
+            at, update = left.pop(j)
+            where = np.searchsorted(index, at)
+            front[np.ix_(where, where)] += update
+        try:
+            low = np.linalg.cholesky(front[:n, :n]) if n else np.zeros((0, 0))
+        except np.linalg.LinAlgError as exc:
+            raise _bad("The part is not held: it moves as a whole.") from exc
+        side = (
+            solve_triangular(low, front[n:, :n].T, lower=True, check_finite=False).T
+            if n and len(edge)
+            else np.zeros((len(edge), n))
+        )
+        left[i] = (edge, front[n:, n:] - side @ side.T)
+        if n:
+            rhs[start:end] = solve_triangular(low, rhs[start:end], lower=True, check_finite=False)
+            rhs[edge] -= side @ rhs[start:end]
+        factors.append((start, end, low, side, edge))
+        start = end
+    for start, end, low, side, edge in reversed(factors):
+        if end > start:
+            rhs[start:end] = solve_triangular(
+                low.T, rhs[start:end] - side.T @ rhs[edge], lower=False, check_finite=False
+            )
+    u = np.zeros(size)
+    u[back] = rhs
+    if not np.all(np.isfinite(u)) or np.max(np.abs(u)) > 10 * np.max(model.n) * model.h:
+        raise _bad("The part is not held: it moves as a whole.")
+    return u
+
+
+def _displacements(model: _Model, until: float) -> np.ndarray:
+    """Thin parts: factors, fast and sure; the conjugate gradients need thousands of steps there. Blocks: the other way round."""
+    tree = _tree(_grid(model))
+    if max(len(nodes) for nodes, _ in tree) <= 500:
+        return solve(model, tree)
+    return model.solve(until)
+
+
 def _mises(s: np.ndarray) -> np.ndarray:
     return np.sqrt(
         0.5 * ((s[:, 0] - s[:, 1]) ** 2 + (s[:, 1] - s[:, 2]) ** 2 + (s[:, 2] - s[:, 0]) ** 2)
@@ -368,7 +489,9 @@ def _solid(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     for count in (_LEAST, max(_LEAST, cubes // 4), min(cubes, _MOST)):
         try:
             model = _Model(shapes, fixed, loads, c, count, weight)
-            u = model.solve(until)
+            if runs and abs(runs[-1][0].h - model.h) < 1e-9 * model.h:
+                continue  # the same grid again says nothing about the error
+            u = _displacements(model, until)
         except ToolError as exc:
             if exc.code == "TIMEOUT" and runs:
                 ctx.warn("The finer grid took too long: the result is that of a coarser one.")
