@@ -1,6 +1,6 @@
 # Guided projects
 
-195 chains of calculations, run by the tool `projects`. This page is written by
+196 chains of calculations, run by the tool `projects`. This page is written by
 `tools/docs/projects_page.py` from the data of the package: do not edit it by hand.
 
 The projects help and check a design. They do not replace the standards in force or a professional.
@@ -87,6 +87,7 @@ steps that it contains; it is named in their details. The others have no such co
 | [`split_case_sealing`](#split_case_sealing) | Split case: gasket, screws and heat of the motor | Two printed halves that close without leaks, and a motor that does not soften them. |
 | [`slotted_profile_frame`](#slotted_profile_frame) | Bench or machine frame of slotted aluminium profiles | Choose the profile of the beams, check the posts, the brackets and the feet of a bolted frame. |
 | [`welded_tube_frame`](#welded_tube_frame) | Welded frame of square tube | Choose the tube of the beams and the welds of a welded frame. |
+| [`printed_right_angle_series`](#printed_right_angle_series) | Series of printed right-angle gearboxes in one housing | A product line as in a catalogue: one printed housing for a NEMA motor, several ratios, single or double output shaft, every mounting position. Bought: motor, bearings, grease, a steel bar, pins. |
 
 ## Electronics
 
@@ -6238,3 +6239,60 @@ Rules for the shape:
 - Weld opposite sides in turn: the frame pulls itself out of square.
 
 Not computed: stiff corners: frame; fatigue of the welds.
+
+### `printed_right_angle_series`
+
+Series of printed right-angle gearboxes in one housing. A product line as in a catalogue: one printed housing for a NEMA motor, several ratios, single or double output shaft, every mounting position. Bought: motor, bearings, grease, a steel bar, pins.
+
+Inputs:
+
+- `motor`: motor (example: `"NEMA17"`)
+- `Tm`: torque of the motor at the working speed, N m (example: `0.25`)
+- `n`: speed of the motor, rpm (example: `300`)
+- `space`: free width inside the housing for the largest wheel, mm (example: `80`)
+- `i1`: first ratio (example: `1`)
+- `i2`: second ratio (example: `2`)
+- `i3`: third ratio (example: `3`)
+- `i4`: fourth ratio (example: `4`)
+- `gears`: filament of the gears, id of print_material (example: `"bambu_pa6_cf"`)
+- `case`: filament of the housing (example: `"bambu_petg_basic"`)
+- `tpu`: hardness of the TPU of seals and gaskets, Shore A (example: `85`)
+- `hours`: hours of work (example: `500`)
+- `ds`: shaft of the motor, mm (example: `5`)
+- `hub`: outside of the hub of the pinion, mm (example: `14`)
+- `pin1`: pin through the motor shaft, mm (example: `2`)
+- `do`: output shaft, steel bar, mm (example: `12`)
+- `bo`: its bore when it is a tube, mm: 0 for a bar (example: `0`)
+- `brg`: output bearing (example: `"6001"`)
+- `span`: distance of the two output bearings, mm (example: `60`)
+- `x`: middle of the output end from the near bearing, mm (example: `20`)
+- `pin2`: pin of the wheel on the output shaft, mm (example: `3`)
+- `hub2`: hub of the wheel, mm (example: `24`)
+- `edge`: length of the joint around the housing, mm (example: `380`)
+- `screws`: screws around the housing (example: `12`)
+
+Steps:
+
+1. `series`, with `right_angle_series`: teeth, torque, power and radial load of every ratio
+2. `face`, with `motor_frame`: face of the motor
+3. `code`, with `gearbox_interface`: code of the slowest one, double shaft. Fixed: `type = "bevel", output_ends = "D", wheel_side = "A", position = "B3"`
+4. `pinion`, with `cross_pin`: pin through the shaft of the motor and the pinion
+5. `T2`, with `math_eval`: largest torque at the output that the motor can give, N m. Formula: `T*r*0.96`, T = `Tm`, r = `i4`
+6. `wheel`, with `cross_pin`: pin through the output shaft and the wheel
+7. `seal`, with `print_seal`: printed lip on the output shaft, at the speed of ratio 1
+8. `gasket`, with `case_gasket`: printed cord between the halves of the housing. Fixed: `section = "round", height = [2.5, "mm"], squeeze = 0.25, flange_width = [10, "mm"], flange_thickness = [6, "mm"]`
+9. `bolts`, with `print_thread`: printed screws that close the housing. Fixed: `size = "M8", print = "lying", load_type = "sustained", engagement = [16, "mm"]`
+10. `oil`, with `oil_fill`: grease or oil, for the largest wheel of an 80 mm housing: change the sizes with space. Fixed: `wheels = [{"at": [[40, "mm"], [20, "mm"], [40, "mm"]], "axis": "y", "d": [78, "mm"], "b": [14, "mm"]}, {"at": [[40, "mm"], [40, "mm"], [20, "mm"]], "axis": "z", "d": [24, "mm"], "b": [14, "mm"]}]`
+11. `power`, with `math_eval`: power of the motor, W. Formula: `t*n*pi/30`, t = `Tm`, n = `n`
+12. `warm`, with `gearbox_heat`: temperature inside. Fixed: `efficiency = 0.94, area = [400, "cm2"], wall = [5, "mm"], T_max = 55`
+
+Rules for the shape:
+
+- Same bearings and same housing for every ratio: only pinion, wheel and spacers change (pinion_spacer, wheel_spacer).
+- Output shaft: a bar or a tube as it is bought, cut and with two cross holes; no turning. Shoulders are printed spacers that push on the inner rings.
+- Gears between spacers, never against the wall of the housing; washers under every screw head and nut.
+- Printed shims of 0.1 and 0.2 mm behind the wheel set the play of the bevel gears: 0.1 to 0.2 mm at the teeth.
+- One or two output ends, wheel on side A or B: the same parts, mounted the other way. A printed plug closes the side that is not used.
+- Mark the code, the ratio and the sense of rotation on the housing while printing.
+
+Not computed: stiffness of the housing around the bearings: solid_fem; two-stage ratios above 8: gear_train with layout right_angle; noise, and the test bench: prove 1.5 times Mn2.

@@ -72,6 +72,10 @@ public pages (the tables of fasteners on https://www.fasten.it ), free samples o
 Lovejoy, Camozzi, Metal Work, Kinex, HIWIN, Stauff, Hutchinson, Hummel, NSK, Halder, Swagelok, Weidmueller, Littelfuse, Eaton, Cooltron and others), and compared between two of them where possible. The texts and drawings of the
 standards are not included; the standards and the drawing of the maker prevail. Ratings are examples of one catalogue.
 
+belts.json contains ratings read in catalogues of Gates (PowerGrip Light Power, handbook of industrial V belts), Fenner and Conti
+Synchroflex, and the grooves of ISO 4183 as printed there; chains and bushes of components.json come from iwis and PTI. design_rules.json was
+written for this project.
+
 slotted_profiles.json contains numbers of the catalogues of Bosch Rexroth (MGE 14.0), item and Alusic; steel_profiles.json the sizes of EN 10365, EN
 10056-1, EN 10210-2 and EN 10219-2 as printed by steel makers and reference sites. No drawing or text of them is here; names are trade
 marks of their owners.

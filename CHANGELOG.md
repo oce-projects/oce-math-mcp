@@ -2,6 +2,20 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.58.0 - 2027-01-01
+
+A product line of printed gearboxes, practical rules, belts and names (D199 to D202).
+
+- **Series**: `right_angle_series`, `gearbox_series`. `gearbox_interface` takes type bevel, `output_ends`, `wheel_side`, `position`.
+- **New drawer `printed_gearboxes`** in level 28: `right_angle_series`, `print_shaft`, `cross_pin`, `print_seal`, `oil_fill`, `design_name`,
+  `gearbox_series`.
+- **`print_axis`** and `layer_share` in `plastic_gear`, `gear_train`, `gearbox_series`, `plastic_worm`, `rack_pinion`, `ratchet_pawl`.
+- **`design_rules`** (74 rules) and `seat_pressure` (washers). The mechanical guided projects point to the rules.
+- **New drawer `belts`** in level 49: `timing_belt_select`, `v_belt_select`; `gearbox_selection` and `chain_drive` moved there. `part_size` has the chains of
+  ISO 606 and taper bushes. The drawer `gear_units` is in level 49.
+- **`design_name`** and `docs/NAMING.md`.
+- Guided project `printed_right_angle_series`.
+
 ## 0.57.0 - 2027-01-01
 
 Profiles for welded and bolted frames (D198).

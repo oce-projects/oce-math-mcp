@@ -278,6 +278,28 @@
 ],
 [
 [
+"gears",
+"motor",
+"shafts",
+"printing"
+],
+"Small motor shaft and printed gear: a pin through both, not a set screw.",
+"A set screw marks the shaft, turns loose and cracks the plastic.",
+"Cross hole through the shaft and the whole hub: steel pin of 0.4 times the shaft, 2 mm for 5 mm; drill in a jig that holds the shaft, with the motor covered from the chips.",
+"cross_pin"
+],
+[
+[
+"shafts",
+"printing"
+],
+"An output shaft needs no lathe: a bar or a tube as it is bought, cut, with cross holes.",
+"Turning costs more than the rest of the gearbox.",
+"Drawn bar h9 or ground h6 of the size of the bearing; shoulders are printed spacers that push on the inner rings.",
+"cross_pin, shaft_torsion_bending"
+],
+[
+[
 "housing"
 ],
 "The housing opens without pulling the shafts out.",
@@ -645,6 +667,25 @@
 "A month later nobody knows which one held.",
 "",
 ""
+],
+[
+[
+"naming"
+],
+"Name the product by family, size and choices, the part by product, group, word and version.",
+"A file called final2 cannot be printed again next year.",
+"R80-1-i3-N17-S12K-DA-B3 for the gearbox, R80-31-WHEEL-I3-PA6CF-v1.0 for its wheel; parts common to all ratios carry no ratio.",
+"design_name, gearbox_interface"
+],
+[
+[
+"naming",
+"tests"
+],
+"Code and version are embossed on the part.",
+"Two versions on the same bench look the same.",
+"Letters 0.4 mm deep on a face that is seen when mounted; first number of the version when the part no longer fits the old one.",
+"design_name"
 ],
 [
 [

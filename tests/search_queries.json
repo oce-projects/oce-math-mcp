@@ -346,7 +346,14 @@
   ["right angle gearbox series with several ratios for a NEMA 17", "right_angle_series"],
   ["printed TPU lip seal for a shaft", "print_seal"],
   ["oil level of a gearbox mounted on its side", "oil_fill"],
-  ["set screw slips on the motor shaft what instead", "cross_pin"]
+  ["set screw slips on the motor shaft what instead", "cross_pin"],
+  ["choose a GT2 belt for a NEMA 17 ratio 5", "timing_belt_select"],
+  ["how many SPA belts for 5.5 kW", "v_belt_select"],
+  ["dimensions of a V pulley groove", "v_belt_select"],
+  ["roller chain 08B dimensions", "part_size"],
+  ["how to name the parts of my design", "design_name"],
+  ["part numbering and version of files", "design_name"],
+  ["taper lock bush 1210", "part_size"]
  ],
  "held_out": [
   ["how thick must the wall of a gas cylinder be", "pressure_vessel"],

@@ -3,7 +3,7 @@
 The 10 computation tools of the contract (`tools.json`) stay as they are. The 4 largest ones
 (`eng_calc` 530 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
 drawers by subject: a drawer holds some operations of its parent tool and only the fields that
-these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 86 tools
+these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 87 tools
 (28 in D122, plus one drawer for each level added since D124)
 instead of 10, but no tool has more than 12 operations: the
 rule comes from an earlier assistant of the maintainer, where 167 flat tools made the local model
@@ -1561,12 +1561,11 @@ DRAWERS: tuple[Drawer, ...] = (
         "beta_deg, Y: size, forces, bending stress of the teeth. gear_contact: m, z1, z2, b, T1, sigma_allow: "
         "contact stress of the teeth (pitting). bevel_gear: m, z1, z2, shaft_angle_deg, b, T1: cone angles and "
         "forces. belt_drive: D, d, C, n, P, mu, groove_deg, m_l: length, wrap, tensions of flat and V belts. "
-        "chain_drive: pitch, z1, z2, n1, P, center, breaking_load: links, speed, pull, safety. rope_drum: load, "
-        "parts (falls of rope), rope_diameter, drum_diameter, breaking_load, speed, rope_length with drum_length."
-        " brake_clutch: kind disc (r_o, r_i, faces, theory), band (wrap_deg, r) or block (r); mu, F or "
-        "torque_needed; inertia and omega: stop time and heat. gear_tooth: m, z1, z2, x1, x2, beta_deg, a, "
-        "thinning, pin_d: profile shift, span over teeth, over pins, backlash. gear_strength: m, z1, z2, x1, x2, "
-        "b, T1 or P with n1, K_A, K_V, K_beta, sigma_F_lim, sigma_H_lim: ISO 6336 safety of root and flank. "
+        "rope_drum: load, parts (falls of rope), rope_diameter, drum_diameter, breaking_load, speed, rope_length "
+        "with drum_length. brake_clutch: kind disc (r_o, r_i, faces, theory), band (wrap_deg, r) or block (r); "
+        "mu, F or torque_needed; inertia and omega: stop time and heat. gear_tooth: m, z1, z2, x1, x2, beta_deg, "
+        "a, thinning, pin_d: profile shift, span over teeth, over pins, backlash. gear_strength: m, z1, z2, x1, "
+        "x2, b, T1 or P with n1, K_A, K_V, K_beta, sigma_F_lim, sigma_H_lim: ISO 6336 safety of root and flank. "
         "timing_belt: pitch, z1, z2, center or belt_teeth, force or torque, strand_stiffness, mass_per_length: "
         "toothed belt length, tension, stretch.",
         (
@@ -1574,7 +1573,6 @@ DRAWERS: tuple[Drawer, ...] = (
             "gear_contact",
             "bevel_gear",
             "belt_drive",
-            "chain_drive",
             "rope_drum",
             "brake_clutch",
             "gear_tooth",
@@ -2198,12 +2196,10 @@ DRAWERS: tuple[Drawer, ...] = (
         "z_ring_fixed, z_ring_out, z_planet_out, planets, T_in: ratio, assembly, efficiency both ways. "
         "shaft_mounted: T, arm, d, D, length, mount key or shrink_disc: torque arm, key or clamp, hollow shaft. "
         "overhung_load: T, D, element gear, chain, v_belt, x, span, C, n: radial load, bearings, life. "
-        "gearbox_selection: T_load, ratio, J_load, J_motor, hours_per_day, starts_per_hour: service factor. "
         "friction_drive: T_out, r_out, r_min, r_max, mu, width: pressing force, range of ratios, sliding. "
         "ratchet_pawl: T, D, teeth, b, material: stress of the teeth. rack_pinion: F or mass, m, z, v, b, "
         "material1: torque, strength. design_rules: topics (gears, screws, bearings, housing, printing...) or "
-        "search: practical rules of a design. gearbox_series: a and b (centre distance and width of 1 or 2 "
-        "stages), ratios, n1, motor_torque, material1, teeth: torque of every ratio in one housing.",
+        "search: practical rules of a design.",
         (
             "gearbox_interface",
             "gear_train",
@@ -2211,12 +2207,27 @@ DRAWERS: tuple[Drawer, ...] = (
             "compound_planetary",
             "shaft_mounted",
             "overhung_load",
-            "gearbox_selection",
             "friction_drive",
             "ratchet_pawl",
             "rack_pinion",
             "design_rules",
-            "gearbox_series",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "belts",
+        "eng_calc",
+        "Belts chosen from the ratings of the makers (D201). Put the inputs in params, SI or [value, unit].  "
+        "gearbox_selection: T_load, ratio, J_load, J_motor, hours_per_day, starts_per_hour: service factor. "
+        "timing_belt_select: profile (GT3 2M, HTD 5M, T5, AT10...), P or T1, n1, z1, z2 or ratio, center, width, "
+        "service: width, belt teeth, centre distance, safety. v_belt_select: profile (Z A B C SPZ SPA SPB SPC "
+        "XPZ...), P, n1, d1, d2 or ratio, center, service: number of belts, length, grooves, force on the shafts."
+        " chain_drive: pitch, z1, z2, n1, P, center, breaking_load: links, speed, pull, safety.",
+        (
+            "gearbox_selection",
+            "timing_belt_select",
+            "v_belt_select",
+            "chain_drive",
         ),
         fields=("params",),
     ),
@@ -2231,7 +2242,9 @@ DRAWERS: tuple[Drawer, ...] = (
         "joint_length, print_axis, material: safety. cross_pin: T, shaft_d, shaft_bore, pin_d, hub_d, hub "
         "(filament): pin through shaft and gear, weakest part. print_seal: kind lip or labyrinth, d, n, "
         "interference, lip_thickness; gap, length, oil_head: friction, leak. oil_fill: box, wheels [{at, axis, d,"
-        " b}], openings {name: {at, d}}, positions B3 to V6: level, volume.",
+        " b}], openings {name: {at, d}}, positions B3 to V6: level, volume. design_name: product (R80) and parts "
+        "[{group, name, material, ratio, variant, quantity}], version: codes and file names; or code: its "
+        "meaning.",
         (
             "gearbox_series",
             "right_angle_series",
@@ -2239,6 +2252,7 @@ DRAWERS: tuple[Drawer, ...] = (
             "cross_pin",
             "print_seal",
             "oil_fill",
+            "design_name",
         ),
         fields=("params",),
     ),

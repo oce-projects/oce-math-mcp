@@ -1,0 +1,4 @@
+{
+ "timing_belt_select": [{"profile": "HTD 5M", "T1": 2, "n1": [1000, "rpm"], "z1": 24, "ratio": 2}, {"profile": "T5", "T1": 1, "n1": [600, "rpm"], "z1": 20, "ratio": 2}],
+ "v_belt_select": [{"profile": "SPA", "P": [5.5, "kW"], "n1": [1450, "rpm"], "d1": [100, "mm"], "ratio": 2}]
+}

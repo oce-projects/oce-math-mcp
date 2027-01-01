@@ -47,7 +47,10 @@ def bad(op: str, **params: object) -> str:
 def test_drawer_and_level_28() -> None:
     d = next(x for x in drawers.DRAWERS if x.name == "materials")
     assert d.parent == "eng_calc" and len(d.ops) >= 8
-    assert next(x for x in levels.LEVELS if x.number == 28).tools == ("materials",)
+    assert next(x for x in levels.LEVELS if x.number == 28).tools == (
+        "materials",
+        "printed_gearboxes",
+    )
 
 
 def test_ply_micromechanics() -> None:

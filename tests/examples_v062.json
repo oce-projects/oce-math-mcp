@@ -1,0 +1,3 @@
+{
+ "design_name": [{"product": "R80", "parts": [{"group": "gears", "name": "pinion", "ratio": 3, "material": "PA6-CF"}, {"group": "housing", "name": "case", "material": "PETG", "quantity": 2}]}, {"code": "R80-1-i3-N17-S12K-DA-B3"}]
+}

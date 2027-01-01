@@ -189,7 +189,7 @@ LEVELS: tuple[Level, ...] = (
     Level(
         49,
         "reliability and production: MTBF, redundancy, spares, lots, OEE, backups; gear units, belts and chains, design rules",
-        ("reliability_production", "gear_units"),
+        ("reliability_production", "gear_units", "belts"),
     ),
     Level(
         50,
