@@ -251,7 +251,14 @@
   ["harmonic drive", "strain_wave_gear"],
   ["strain wave gear life", "strain_wave_gear"],
   ["aluminium cable ampacity", "cable_ampacity"],
-  ["differential pair usb impedance", "track_impedance"]
+  ["differential pair usb impedance", "track_impedance"],
+  ["will my engine hoist tip over", "crane_tipping"],
+  ["mobile crane tipping stability counterweight", "crane_tipping"],
+  ["outrigger reaction of a crane", "crane_tipping"],
+  ["rated load of a jib crane at a radius", "crane_tipping"],
+  ["audio power amplifier output power from rail voltage", "audio_amplifier"],
+  ["class AB amplifier heat sink", "audio_amplifier"],
+  ["supply voltage for 50 watt into 8 ohm loudspeaker", "audio_amplifier"]
  ],
  "held_out": [
   ["how thick must the wall of a gas cylinder be", "pressure_vessel"],

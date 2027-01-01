@@ -445,7 +445,8 @@ DRAWERS: tuple[Drawer, ...] = (
         "disc_spring: D_o, D_i, t, h0, deflection or F, parallel, series: force, stiffness, stress. "
         "torsion_spring: kind helical (d, D, N, torque or angle_deg, arms) or leaf (L, b, t, leaves, F): rate, "
         "stress. sling_load: mass, legs, angle_deg from the vertical or leg_length with spread, hitch, wll: force"
-        " in a sling.",
+        " in a sling. crane_tipping: parts [[mass, x], ...], load, radius, front and back supports, "
+        "counterweight_x, tip_height, slope_deg, wind_force: tipping load, rated load, reactions.",
         (
             "bolt_joint",
             "weld_fillet",
@@ -458,6 +459,7 @@ DRAWERS: tuple[Drawer, ...] = (
             "disc_spring",
             "torsion_spring",
             "sling_load",
+            "crane_tipping",
         ),
         fields=("params",),
     ),
@@ -953,7 +955,8 @@ DRAWERS: tuple[Drawer, ...] = (
         "circuit of a real transformer. pv_dc_side: Isc, strings, fuse_max, V_oc_cold, length, I_mp, V_mp: string"
         " fuses, cable, switch of solar panels. insulation_distance: voltage, mains_voltage, "
         "overvoltage_category, pollution, material_group, insulation basic or reinforced: creepage, clearance, "
-        "tracks.",
+        "tracks. mains_filter: frequency, noise_cm, noise_dm, limit, margin, L_cm, L_dm: Cx, Cy, leakage, "
+        "discharge resistor.",
         (
             "voltage_drop",
             "short_circuit",
@@ -965,6 +968,7 @@ DRAWERS: tuple[Drawer, ...] = (
             "breaker_selectivity",
             "transformer_sizing",
             "pv_dc_side",
+            "mains_filter",
             "insulation_distance",
         ),
         fields=("params",),
@@ -1732,8 +1736,8 @@ DRAWERS: tuple[Drawer, ...] = (
         "voltage, load, chemistry, temperature, ageing, resistance, time_needed: running time. field_bus: bus "
         "modbus_rtu, rs485 or can, baud, length, nodes, registers, messages: length, cycle time, load. "
         "electromagnet: force or turns and current, pole_area of one pole, gap, core_length, voltage, "
-        "turn_length, window_area: wire, turns, heat. mains_filter: frequency, noise_cm, noise_dm, limit, margin,"
-        " L_cm, L_dm: Cx, Cy, leakage, discharge resistor.",
+        "turn_length, window_area: wire, turns, heat. audio_amplifier: power or rail, load, supply split, single "
+        "or bridge, channels, dropout, input_level, R_jc, T_j: supply voltage, heat, heat sink, gain.",
         (
             "sampling",
             "linear_regulator",
@@ -1746,7 +1750,7 @@ DRAWERS: tuple[Drawer, ...] = (
             "battery_runtime",
             "field_bus",
             "electromagnet",
-            "mains_filter",
+            "audio_amplifier",
         ),
         fields=("params",),
     ),

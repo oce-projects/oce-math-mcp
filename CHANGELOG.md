@@ -2,6 +2,14 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.54.0 - 2027-01-01
+
+- **Cranes and audio amplifiers (D195), 2 new operations**: `crane_tipping` (tipping and rated load, reactions, largest radius,
+  counterweight to add, slope, wind, pressure under a pad) and `audio_amplifier` (supply, heat, heat sink and gain of a class AB stage,
+  split, single or bridge).
+- Two guided projects: `mobile_yard_crane`, `audio_power_amplifier`.
+- `mains_filter` moved to the drawer `electrical_installations`.
+
 ## 0.53.1 - 2027-01-01
 
 Corrections found by using the server as a client does (D194).

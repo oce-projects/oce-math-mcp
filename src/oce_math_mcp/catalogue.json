@@ -1885,6 +1885,35 @@
    "wll": 2000
   }
  },
+ "crane_tipping": {
+  "tool": "eng_calc",
+  "subject": "eng_machine_design",
+  "title": "shared by many projects: operating point, duty cycle, heating, motor choice, costs; bolts, welds, pins, springs, slings",
+  "what": "stability of a mobile crane, jib crane or engine hoist: tipping load, counterweight, outrigger reactions",
+  "about": "parts [[mass, x], ...], load, radius, front and back supports, counterweight_x, tip_height, slope_deg, wind_force: tipping load, rated load, reactions",
+  "keys": "back, counterweight_x, front, load, pad_area, parts, radius, rated_share, slope_deg, tip_height, wind_force, wind_height",
+  "example": {
+   "parts": [
+    [
+     400,
+     -0.7
+    ],
+    [
+     60,
+     0.8
+    ]
+   ],
+   "load": 300,
+   "radius": 1.8,
+   "front": 0.9,
+   "back": 0.9,
+   "counterweight_x": -1.0,
+   "pad_area": [
+    400,
+    "cm2"
+   ]
+  }
+ },
  "kinematics_dynamics": {
   "tool": "eng_calc",
   "subject": "eng_dynamics",
@@ -4299,6 +4328,32 @@
    "length": 25,
    "V_mp": 500,
    "I_mp": 13
+  }
+ },
+ "mains_filter": {
+  "tool": "eng_calc",
+  "subject": "electrical_installations",
+  "title": "electrical installations: cables, short circuit, protection, earthing; loads, power factor, motors, light, PV strings",
+  "what": "EMC mains filter: common mode choke, X and Y capacitors, attenuation, leakage current",
+  "about": "frequency, noise_cm, noise_dm, limit, margin, L_cm, L_dm: Cx, Cy, leakage, discharge resistor",
+  "keys": "C_x, C_y, L_cm, L_dm, attenuation_cm, attenuation_dm, discharge_time, frequency, leakage_max, limit, mains_frequency, margin, noise_cm, noise_dm, voltage",
+  "example": {
+   "frequency": [
+    180,
+    "kHz"
+   ],
+   "noise_cm": 108,
+   "noise_dm": 101,
+   "limit": 65,
+   "margin": 3,
+   "L_cm": [
+    3,
+    "mH"
+   ],
+   "L_dm": [
+    22.2,
+    "uH"
+   ]
   }
  },
  "insulation_distance": {
@@ -7978,29 +8033,20 @@
    ]
   }
  },
- "mains_filter": {
+ "audio_amplifier": {
   "tool": "eng_calc",
   "subject": "electronic_parts",
   "title": "power electronics and circuit boards: converters, MOSFET, tracks, impedance, circuits, noise, filters, antennas",
-  "what": "EMC mains filter: common mode choke, X and Y capacitors, attenuation, leakage current",
-  "about": "frequency, noise_cm, noise_dm, limit, margin, L_cm, L_dm: Cx, Cy, leakage, discharge resistor",
-  "keys": "C_x, C_y, L_cm, L_dm, attenuation_cm, attenuation_dm, discharge_time, frequency, leakage_max, limit, mains_frequency, margin, noise_cm, noise_dm, voltage",
+  "what": "audio power amplifier, class AB output stage: supply voltage, watts into a loudspeaker, heat sink",
+  "about": "power or rail, load, supply split, single or bridge, channels, dropout, input_level, R_jc, T_j: supply voltage, heat, heat sink, gain",
+  "keys": "R_cs, R_jc, T_j, ambient, channels, dropout, idle_current, input_level, load, mains_rise, packages, power, rail, regulation, supply (split|single|bridge)",
   "example": {
-   "frequency": [
-    180,
-    "kHz"
-   ],
-   "noise_cm": 108,
-   "noise_dm": 101,
-   "limit": 65,
-   "margin": 3,
-   "L_cm": [
-    3,
-    "mH"
-   ],
-   "L_dm": [
-    22.2,
-    "uH"
+   "power": 40,
+   "load": 4,
+   "input_level": 1,
+   "ambient": [
+    40,
+    "C"
    ]
   }
  },

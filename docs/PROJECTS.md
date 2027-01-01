@@ -1,6 +1,6 @@
 # Guided projects
 
-180 chains of calculations, run by the tool `projects`. This page is written by
+182 chains of calculations, run by the tool `projects`. This page is written by
 `tools/docs/projects_page.py` from the data of the package: do not edit it by hand.
 
 The projects help and check a design. They do not replace the standards in force or a professional.
@@ -96,6 +96,7 @@ steps that it contains; it is named in their details. The others have no such co
 | [`lithium_battery_pack`](#lithium_battery_pack) | Lithium battery for a robot | Cells, voltage under load, running time, shunt and regulator. |
 | [`mains_supply_safety`](#mains_supply_safety) | Mains side of a power supply | Filter against disturbances, leakage current and insulation distances on the board. |
 | [`speaker_cabinet`](#speaker_cabinet) | Loudspeaker cabinet | Box, port, panels and crossover frequency from the data of the speaker. |
+| [`audio_power_amplifier`](#audio_power_amplifier) | Audio power amplifier | Supply, heat sink and gain from the watts and the loudspeaker. |
 
 ## Electrical installations
 
@@ -167,6 +168,7 @@ steps that it contains; it is named in their details. The others have no such co
 | [`inspection_plan`](#inspection_plan) | Can this gauge check this tolerance? | Is the instrument good enough for the size, and where do the limits of acceptance go? |
 | [`experiment_plan`](#experiment_plan) | Plan and read an experiment | Few runs that tell which factor matters, the best settings, and what the part is worth afterwards. |
 | [`small_lathe_spindle`](#small_lathe_spindle) | Spindle of a small lathe | Cut, stiffness, bearings and speed of a spindle to build. |
+| [`mobile_yard_crane`](#mobile_yard_crane) | Small mobile crane or engine hoist | Does it tip, how much counterweight does it need, and does the boom hold? |
 
 ## Automation and robotics
 
@@ -709,8 +711,8 @@ Inputs:
 - `wall`: thickness of the cylinder, m (example: `0.015`)
 - `width`: width of the frame, m (example: `0.8`)
 - `height`: height of the frame, m (example: `1.2`)
-- `inertia`: second moment of area of the frame, m4 (example: `2e-05`)
-- `modulus`: section modulus of the frame, m3 (example: `0.0002`)
+- `inertia`: second moment of area of the frame, m4 (steel_profile gives it) (example: `2e-05`)
+- `modulus`: section modulus of the frame, m3 (steel_profile gives it) (example: `0.0002`)
 
 Steps:
 
@@ -5564,3 +5566,79 @@ Rules for the shape:
 - 120 ohm at the two ends only, shield to earth at one end.
 
 Not computed: retries after errors; Ethernet: network_delay; safety: safety_stop.
+
+### `mobile_yard_crane`
+
+Small mobile crane or engine hoist. Does it tip, how much counterweight does it need, and does the boom hold?
+
+Inputs:
+
+- `load`: mass to lift with hook and slings, kg (example: `250`)
+- `r`: distance of the hook from the column, m (example: `1.5`)
+- `front`: front supports from the column, m (example: `1.0`)
+- `back`: back supports from the column, m (example: `0.5`)
+- `own`: mass of the crane without boom and counterweight, kg (example: `90`)
+- `xo`: its centre from the column, positive towards the load, m (example: `0.1`)
+- `mb`: mass of the boom, kg (example: `30`)
+- `mc`: mass of the counterweight, kg (example: `100`)
+- `xc`: distance of the counterweight behind the column, m (example: `0.4`)
+- `h`: height of the tip of the boom, m (example: `2.2`)
+- `slope`: slope of the ground towards the load, degrees: a yard is rarely flatter than 2 (example: `2`)
+- `profile`: square or rectangular tube of the boom (example: `"RHS 100x100x5"`)
+- `fy`: yield strength of the steel, Pa (example: `235000000.0`)
+- `kick`: dynamic factor: 1.3 for a workshop hoist (example: `1.3`)
+- `pad`: area of the smallest support on the ground, cm2 (example: `100`)
+
+Steps:
+
+1. `half`, with `math_eval`: centre of the boom, m. Formula: `r/2`, r = `r`
+2. `behind`, with `math_eval`: position of the counterweight, m. Formula: `-x`, x = `xc`
+3. `low`, with `math_eval`: height of the centre of the crane, m: about a third. Formula: `h/3`, h = `h`
+4. `tip`, with `crane_tipping`: tipping load, rated load, largest distance, counterweight to add
+5. `force`, with `math_eval`: force on the tip with its shock, N. Formula: `m*9.80665*k`, m = `load`, k = `kick`
+6. `tube`, with `steel_profile`: section of the boom
+7. `bend`, with `beam_calc`: moment at the column and movement of the tip. Fixed: `support = "cantilever", load = "point", E = 210000000000.0`
+8. `stress`, with `math_eval`: share of the yield strength used at the column: 0.5 or less. Formula: `f*r/w/s`, f = `force`, r = `r`, w = `tube.Wel_y`, s = `fy`
+
+Rules for the shape:
+
+- Mark the rated load of every position of the hook on the boom.
+- Move the crane only with the load low, near the column and on a flat floor.
+- Every added counterweight is fastened: one that slides away tips the crane.
+
+Not computed: cylinder of the boom: hydraulic_cylinders, cylinder_load; pins and lugs: pin_joint, lifting_lug; column in bending and its welds: weld_group; test with 1.25 times the load, and the rules on lifting machines.
+
+### `audio_power_amplifier`
+
+Audio power amplifier. Supply, heat sink and gain from the watts and the loudspeaker.
+
+Inputs:
+
+- `P`: power on the loudspeaker, W (example: `40`)
+- `R`: impedance of the loudspeaker, ohm (example: `8`)
+- `ch`: channels (example: `2`)
+- `level`: input signal for full power, V rms (example: `1`)
+- `drop`: voltage lost in the output transistors, V: 4 for an integrated amplifier (example: `4`)
+- `Rj`: thermal resistance from chip to case, K/W (example: `1`)
+- `Tj`: highest temperature of the chip, C (example: `125`)
+- `T`: air around the heat sink, C (example: `40`)
+- `w`: width of the heat sink, mm (example: `250`)
+- `l`: height of the heat sink, mm (example: `150`)
+- `fin`: length of the fins, mm (example: `40`)
+
+Steps:
+
+1. `amp`, with `audio_amplifier`: volts, heat, heat sink, gain. Fixed: `packages = 1`
+2. `sink`, with `heatsink_design`: what this heat sink does
+3. `spare`, with `math_eval`: heat sink needed over the real one: at least 1. Formula: `n/h`, n = `amp.heatsink_needed`, h = `sink.R_th`
+4. `ac`, with `math_eval`: voltage of each winding of the transformer without load, V rms. Formula: `(v+1.5)/sqrt(2)`, v = `amp.rail_idle`
+5. `va`, with `math_eval`: transformer, VA, for a sine at full power; for music half is usual. Formula: `p/0.6`, p = `amp.supply_power`
+6. `caps`, with `rectifier_filter`: capacitor of each side. Fixed: `ripple = 3`
+7. `bass`, with `math_eval`: uF in series with the loudspeaker only if the supply is single, for 10 Hz. Formula: `1/(2*pi*10*r)*1000000`, r = `R`
+
+Rules for the shape:
+
+- Look at the largest voltage without load, not at the nominal one: it destroys chips and capacitors.
+- Fuse in every side of the supply, and a relay that disconnects the loudspeaker if the output has a direct voltage.
+
+Not computed: stability and distortion: data sheet of the amplifier; safe area of the output transistors with a real loudspeaker; box: guided project speaker_cabinet; mains side: guided project mains_supply_safety.

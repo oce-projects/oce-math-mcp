@@ -301,6 +301,7 @@ def test_huge_integers_are_refused_at_once() -> None:
     assert ok("math_eval", expr="fibonacci(90)")["value"].replace(",", "") == "2880067194370816120"
 
 
+# The sandbox stops it by itself after about 10 s: the tests below must see the end well before.
 LOOP = {"code": "x = 0\nwhile True:\n    x += 1"}
 
 
@@ -314,7 +315,7 @@ def test_a_cancelled_call_frees_its_process() -> None:
         time.sleep(1)
         t0 = time.perf_counter()
         stop.cancel()
-        t.join(10)
+        t.join(4)
         assert not t.is_alive()
         assert pool.call("math_eval", {"expr": "2+2"})["ok"] and time.perf_counter() - t0 < 20
         assert pool.call("math_eval", {"expr": "2+2"}, stop)["error"]["code"] == "UNAVAILABLE"
@@ -328,15 +329,19 @@ def test_the_server_passes_the_cancellation_on() -> None:
     try:
         assert pool.call("math_eval", {"expr": "1+1"})["ok"]
         server = build_server(pool)
+        busy = list(pool._all)
 
         async def go() -> float:
             with anyio.move_on_after(1):
                 await server.call_tool("python_sandbox", LOOP)
             t0 = time.perf_counter()
+            while any(w.proc.poll() is None for w in busy) and time.perf_counter() - t0 < 6:
+                await anyio.sleep(0.05)
+            spent = time.perf_counter() - t0
             assert not (await server.call_tool("math_eval", {"expr": "2+2"})).is_error
-            return time.perf_counter() - t0
+            return spent
 
-        assert anyio.run(go) < 20
+        assert anyio.run(go) < 4
     finally:
         pool.close()
 
@@ -361,7 +366,7 @@ def test_a_busy_process_does_not_outlive_the_server() -> None:
     assert Path(f"/proc/{worker}").exists() or os.name != "posix"
     server.kill()
     server.wait(5)
-    end = time.time() + 10
+    end = time.time() + 4
 
     def alive() -> bool:
         try:
