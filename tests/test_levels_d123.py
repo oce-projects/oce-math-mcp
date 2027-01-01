@@ -52,7 +52,7 @@ FROZEN = {
     25: ("printer_motion", "printed_parts"),
     26: ("electrical_installations", "electrical_loads"),
     27: ("acoustics_building",),
-    28: ("materials",),
+    28: ("materials", "printed_gearboxes"),
     29: ("nuclear_radiation",),
     30: ("llm_inference",),
     31: ("computer_hardware",),

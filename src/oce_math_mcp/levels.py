@@ -83,8 +83,8 @@ LEVELS: tuple[Level, ...] = (
     ),
     Level(
         28,
-        "materials: composites, fracture mechanics, crack growth, creep, strain life, rainflow, diffusion",
-        ("materials",),
+        "materials: composites, fracture, creep, strain life, diffusion, filaments; slotted profiles; printed gearbox series",
+        ("materials", "printed_gearboxes"),
     ),
     Level(
         29,

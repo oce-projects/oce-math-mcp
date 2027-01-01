@@ -964,7 +964,8 @@ _ENDS = (
     (48, 110),
     (55, 110),
 )
-_TYPES = {"planetary": "P", "helical": "C", "worm": "W", "cycloidal": "X"}
+_TYPES = {"planetary": "P", "helical": "C", "worm": "W", "cycloidal": "X", "bevel": "R"}
+_POSITIONS = ("B3", "B6", "B7", "B8", "V5", "V6")
 
 
 @op(
@@ -979,6 +980,9 @@ _TYPES = {"planetary": "P", "helical": "C", "worm": "W", "cycloidal": "X"}
         "output_shaft",
         "output_frame",
         "output_mount",
+        "output_ends",
+        "wheel_side",
+        "position",
         "T_rated",
         "service_factor",
         "efficiency",
@@ -1056,6 +1060,23 @@ def _interface(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
             raise _bad(
                 "The output shaft does not pass through the pilot of output_frame: a larger flange."
             )
+    if kind not in ("bevel", "worm") and (p.get("output_ends") or p.get("wheel_side")) is not None:
+        raise _bad(
+            "params.output_ends and wheel_side are for right-angle gearboxes, type bevel or worm."
+        )
+    if kind in ("bevel", "worm"):
+        ends, side = (
+            choice(p, "output_ends", ("S", "D"), "S"),
+            choice(p, "wheel_side", ("A", "B"), "A"),
+        )
+        label.append(ends + side)
+        out |= {
+            "output_ends": ends,
+            "wheel_side": side,
+            "output_turns": "as drawn" if side == "A" else "against side A, with the same motor",
+        }
+    if p.get("position") is not None:
+        label.append(choice(p, "position", _POSITIONS))
     out["code"] = "-".join(label)
     words = [
         f"{out['code']}: {kind} gearbox, ratio {fmt_sig(ratio, 5)} in {len(ratios)} "

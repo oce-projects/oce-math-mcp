@@ -31708,5 +31708,472 @@
    "stiff corners: frame",
    "fatigue of the welds"
   ]
+ },
+ {
+  "id": "printed_right_angle_series",
+  "title": "Series of printed right-angle gearboxes in one housing",
+  "profession": "mechanical",
+  "goal": "A product line as in a catalogue: one printed housing for a NEMA motor, several ratios, single or double output shaft, every mounting position. Bought: motor, bearings, grease, a steel bar, pins.",
+  "inputs": [
+   {
+    "name": "motor",
+    "ask": "motor",
+    "example": "NEMA17"
+   },
+   {
+    "name": "Tm",
+    "ask": "torque of the motor at the working speed, N m",
+    "example": 0.25
+   },
+   {
+    "name": "n",
+    "ask": "speed of the motor, rpm",
+    "example": 300
+   },
+   {
+    "name": "space",
+    "ask": "free width inside the housing for the largest wheel, mm",
+    "example": 80
+   },
+   {
+    "name": "i1",
+    "ask": "first ratio",
+    "example": 1
+   },
+   {
+    "name": "i2",
+    "ask": "second ratio",
+    "example": 2
+   },
+   {
+    "name": "i3",
+    "ask": "third ratio",
+    "example": 3
+   },
+   {
+    "name": "i4",
+    "ask": "fourth ratio",
+    "example": 4
+   },
+   {
+    "name": "gears",
+    "ask": "filament of the gears, id of print_material",
+    "example": "bambu_pa6_cf"
+   },
+   {
+    "name": "case",
+    "ask": "filament of the housing",
+    "example": "bambu_petg_basic"
+   },
+   {
+    "name": "tpu",
+    "ask": "hardness of the TPU of seals and gaskets, Shore A",
+    "example": 85
+   },
+   {
+    "name": "hours",
+    "ask": "hours of work",
+    "example": 500
+   },
+   {
+    "name": "ds",
+    "ask": "shaft of the motor, mm",
+    "example": 5
+   },
+   {
+    "name": "hub",
+    "ask": "outside of the hub of the pinion, mm",
+    "example": 14
+   },
+   {
+    "name": "pin1",
+    "ask": "pin through the motor shaft, mm",
+    "example": 2
+   },
+   {
+    "name": "do",
+    "ask": "output shaft, steel bar, mm",
+    "example": 12
+   },
+   {
+    "name": "bo",
+    "ask": "its bore when it is a tube, mm: 0 for a bar",
+    "example": 0
+   },
+   {
+    "name": "brg",
+    "ask": "output bearing",
+    "example": "6001"
+   },
+   {
+    "name": "span",
+    "ask": "distance of the two output bearings, mm",
+    "example": 60
+   },
+   {
+    "name": "x",
+    "ask": "middle of the output end from the near bearing, mm",
+    "example": 20
+   },
+   {
+    "name": "pin2",
+    "ask": "pin of the wheel on the output shaft, mm",
+    "example": 3
+   },
+   {
+    "name": "hub2",
+    "ask": "hub of the wheel, mm",
+    "example": 24
+   },
+   {
+    "name": "edge",
+    "ask": "length of the joint around the housing, mm",
+    "example": 380
+   },
+   {
+    "name": "screws",
+    "ask": "screws around the housing",
+    "example": 12
+   }
+  ],
+  "steps": [
+   {
+    "name": "series",
+    "operation": "right_angle_series",
+    "params": {
+     "space": [
+      "$in.space",
+      "mm"
+     ],
+     "ratios": [
+      "$in.i1",
+      "$in.i2",
+      "$in.i3",
+      "$in.i4"
+     ],
+     "n1": [
+      "$in.n",
+      "rpm"
+     ],
+     "motor_torque": "$in.Tm",
+     "material1": "$in.gears",
+     "hours": "$in.hours",
+     "shaft1": [
+      "$in.ds",
+      "mm"
+     ],
+     "shaft2": [
+      "$in.do",
+      "mm"
+     ],
+     "shaft2_bore": [
+      "$in.bo",
+      "mm"
+     ],
+     "bearing2": "$in.brg",
+     "span2": [
+      "$in.span",
+      "mm"
+     ],
+     "overhang2": [
+      "$in.x",
+      "mm"
+     ],
+     "housing": "$in.case"
+    },
+    "why": "teeth, torque, power and radial load of every ratio"
+   },
+   {
+    "name": "face",
+    "operation": "motor_frame",
+    "params": {
+     "frame": "$in.motor"
+    },
+    "why": "face of the motor"
+   },
+   {
+    "name": "code",
+    "operation": "gearbox_interface",
+    "params": {
+     "type": "bevel",
+     "size": [
+      "$in.space",
+      "mm"
+     ],
+     "ratios": [
+      "$in.i4"
+     ],
+     "motor": "$in.motor",
+     "motor_torque": "$in.Tm",
+     "output_shaft": [
+      "$in.do",
+      "mm"
+     ],
+     "output_ends": "D",
+     "wheel_side": "A",
+     "position": "B3"
+    },
+    "why": "code of the slowest one, double shaft"
+   },
+   {
+    "name": "pinion",
+    "operation": "cross_pin",
+    "params": {
+     "T": "$in.Tm",
+     "shaft_d": [
+      "$in.ds",
+      "mm"
+     ],
+     "pin_d": [
+      "$in.pin1",
+      "mm"
+     ],
+     "hub_d": [
+      "$in.hub",
+      "mm"
+     ],
+     "hub": "$in.gears"
+    },
+    "why": "pin through the shaft of the motor and the pinion"
+   },
+   {
+    "name": "T2",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "T*r*0.96",
+     "variables": {
+      "T": "$in.Tm",
+      "r": "$in.i4"
+     },
+     "exact_mode": "float"
+    },
+    "why": "largest torque at the output that the motor can give, N m"
+   },
+   {
+    "name": "wheel",
+    "operation": "cross_pin",
+    "params": {
+     "T": "$T2.float",
+     "shaft_d": [
+      "$in.do",
+      "mm"
+     ],
+     "shaft_bore": [
+      "$in.bo",
+      "mm"
+     ],
+     "pin_d": [
+      "$in.pin2",
+      "mm"
+     ],
+     "hub_d": [
+      "$in.hub2",
+      "mm"
+     ],
+     "hub": "$in.gears"
+    },
+    "why": "pin through the output shaft and the wheel"
+   },
+   {
+    "name": "seal",
+    "operation": "print_seal",
+    "params": {
+     "d": [
+      "$in.do",
+      "mm"
+     ],
+     "n": [
+      "$in.n",
+      "rpm"
+     ],
+     "hardness": "$in.tpu"
+    },
+    "why": "printed lip on the output shaft, at the speed of ratio 1"
+   },
+   {
+    "name": "gasket",
+    "operation": "case_gasket",
+    "params": {
+     "section": "round",
+     "height": [
+      2.5,
+      "mm"
+     ],
+     "hardness": "$in.tpu",
+     "squeeze": 0.25,
+     "length": [
+      "$in.edge",
+      "mm"
+     ],
+     "screws": "$in.screws",
+     "flange_width": [
+      10,
+      "mm"
+     ],
+     "flange_thickness": [
+      6,
+      "mm"
+     ]
+    },
+    "why": "printed cord between the halves of the housing"
+   },
+   {
+    "name": "bolts",
+    "operation": "print_thread",
+    "params": {
+     "size": "M8",
+     "material": "$in.gears",
+     "print": "lying",
+     "force": "$gasket.force_per_screw",
+     "load_type": "sustained",
+     "engagement": [
+      16,
+      "mm"
+     ]
+    },
+    "why": "printed screws that close the housing"
+   },
+   {
+    "name": "oil",
+    "operation": "oil_fill",
+    "params": {
+     "box": [
+      [
+       "$in.space",
+       "mm"
+      ],
+      [
+       "$in.space",
+       "mm"
+      ],
+      [
+       "$in.space",
+       "mm"
+      ]
+     ],
+     "wheels": [
+      {
+       "at": [
+        [
+         40,
+         "mm"
+        ],
+        [
+         20,
+         "mm"
+        ],
+        [
+         40,
+         "mm"
+        ]
+       ],
+       "axis": "y",
+       "d": [
+        78,
+        "mm"
+       ],
+       "b": [
+        14,
+        "mm"
+       ]
+      },
+      {
+       "at": [
+        [
+         40,
+         "mm"
+        ],
+        [
+         40,
+         "mm"
+        ],
+        [
+         20,
+         "mm"
+        ]
+       ],
+       "axis": "z",
+       "d": [
+        24,
+        "mm"
+       ],
+       "b": [
+        14,
+        "mm"
+       ]
+      }
+     ],
+     "openings": {
+      "output": {
+       "at": [
+        [
+         40,
+         "mm"
+        ],
+        [
+         0,
+         "mm"
+        ],
+        [
+         40,
+         "mm"
+        ]
+       ],
+       "d": [
+        "$in.do",
+        "mm"
+       ]
+      }
+     }
+    },
+    "why": "grease or oil, for the largest wheel of an 80 mm housing: change the sizes with space"
+   },
+   {
+    "name": "power",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "t*n*pi/30",
+     "variables": {
+      "t": "$in.Tm",
+      "n": "$in.n"
+     },
+     "exact_mode": "float"
+    },
+    "why": "power of the motor, W"
+   },
+   {
+    "name": "warm",
+    "operation": "gearbox_heat",
+    "params": {
+     "P_in": "$power.float",
+     "efficiency": 0.94,
+     "area": [
+      400,
+      "cm2"
+     ],
+     "wall": [
+      5,
+      "mm"
+     ],
+     "T_max": 55
+    },
+    "why": "temperature inside"
+   }
+  ],
+  "design_rules": [
+   "Same bearings and same housing for every ratio: only pinion, wheel and spacers change (pinion_spacer, wheel_spacer).",
+   "Output shaft: a bar or a tube as it is bought, cut and with two cross holes; no turning. Shoulders are printed spacers that push on the inner rings.",
+   "Gears between spacers, never against the wall of the housing; washers under every screw head and nut.",
+   "Printed shims of 0.1 and 0.2 mm behind the wheel set the play of the bevel gears: 0.1 to 0.2 mm at the teeth.",
+   "One or two output ends, wheel on side A or B: the same parts, mounted the other way. A printed plug closes the side that is not used.",
+   "Mark the code, the ratio and the sense of rotation on the housing while printing."
+  ],
+  "not_covered": [
+   "stiffness of the housing around the bearings: solid_fem",
+   "two-stage ratios above 8: gear_train with layout right_angle",
+   "noise, and the test bench: prove 1.5 times Mn2"
+  ]
  }
 ]

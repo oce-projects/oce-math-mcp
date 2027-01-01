@@ -340,7 +340,13 @@
   ["plastic gear rubbing on the plastic housing", "design_rules"],
   ["checklist of a mechanical design", "design_rules"],
   ["pressure under a screw head on PETG with a large washer", "seat_pressure"],
-  ["standard series of gearboxes for a NEMA 17 with several ratios", "gearbox_series"]
+  ["standard series of gearboxes for a NEMA 17 with several ratios", "gearbox_series"],
+  ["pin through the motor shaft and the printed gear", "cross_pin"],
+  ["printed shaft torsion between the layers", "print_shaft"],
+  ["right angle gearbox series with several ratios for a NEMA 17", "right_angle_series"],
+  ["printed TPU lip seal for a shaft", "print_seal"],
+  ["oil level of a gearbox mounted on its side", "oil_fill"],
+  ["set screw slips on the motor shaft what instead", "cross_pin"]
  ],
  "held_out": [
   ["how thick must the wall of a gas cylinder be", "pressure_vessel"],

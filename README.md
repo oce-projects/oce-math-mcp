@@ -344,13 +344,14 @@ computation tools instead; every name of both sets can always be called.
 | `seals_flanges` | O-rings chosen by diameter, pressure and gap, with groove and compound; SAE, square and EN 1092-1 flanges with their screws; threaded sleeves, eye bolts, lip seals | 12 |
 | `standard_parts` | sizes of ISO, IEC, DIN and NEMA: motor faces and shafts, screws, nuts, washers, holes and room for the spanner, ball and linear bearings, circlips also in printed plastic; gearboxes with standard faces, their heat and grease | 10 |
 | `gear_units` | whole gear units, printed or in metal: trains in line, parallel or at a right angle, plastic worm wheels, split ring planetary sets, hollow shaft with torque arm, radial load, service factor, friction variator, ratchet, rack | 10 |
+| `printed_gearboxes` | a product line of printed gearboxes: right-angle series in one housing with torque and radial load, printed shafts, pins through shaft and gear, printed seals, oil for every mounting position | 5 |
 | `hydraulic_limits` | pressure shock (water hammer) in oil and in water, oil closed and heated, cavitation of pumps and valves, multiplied pressure and runaway loads, cushions, regenerative circuit, proportional valves, oscillation, filters and cleanliness | 10 |
 | `hydrogen` | electrolyser, drying, compression, tank, four-stroke engine on 100 % hydrogen, injector, generator set, fuel cell, leaks and ventilation, energy that comes back, microturbine with five fuels | 12 |
 | `home_energy` | consumption and cost of a generator, energy that comes back in a closed loop, hydrogen from water or methane, cogeneration, cost of a kWh and payback, small water power, biogas, electricity from heat, months without enough energy, **photovoltaic simulator from latitude and longitude**, battery bank, direct-current cables | 12 |
 | `engine_design` | two-stroke ports and time-area, crankcase, expansion chamber, piston, pin, rings, connecting rod, crankshaft, flywheel, head and studs, cooling; injectors | 12 |
 | `shelter_water` | air, CO2 and heat of a closed shelter, over-pressure, activated carbon, filters and fan, fallout decay; rain water tank, disinfection, pressure tank; fan with its duct; hot water stores | 10 |
 
-The 55 drawers from `eng_structures` to `shelter_water` are computed by `eng_calc`: inputs in SI units (or `[value, "unit"]`),
+The 56 drawers from `eng_structures` to `shelter_water` are computed by `eng_calc`: inputs in SI units (or `[value, "unit"]`),
 results with units and the formula used. The description of each of these drawers lists the
 `params` keys of each of its operations. The drawers of `math_solve` (`math_algebra` to
 `math_physics`), `number_theory` (`number_*`) and `geom3d_calc` (`geom3d_*`, `robotics`, `cnc`) give the same results
@@ -500,7 +501,7 @@ and `OCE_MATH_LEVELS` lists only the chosen ones:
 | 25 | 3D printing: design of printed parts (walls, fits, snaps, screws, strength), motion of printers, hot end and bed | `printer_motion`, `printed_parts` |
 | 26 | electrical installations: cables, short circuit, protection, earthing; loads, power factor, motors, light, PV strings | `electrical_installations`, `electrical_loads` |
 | 27 | acoustics and building physics: reverberation, sound insulation, noise, room modes, U-value, Glaser | `acoustics_building` |
-| 28 | materials: composites, fracture mechanics, crack growth, creep, strain life, rainflow, diffusion | `materials` |
+| 28 | materials: composites, fracture, creep, strain life, diffusion, filaments; slotted profiles; printed gearbox series | `materials`, `printed_gearboxes` |
 | 29 | reactor physics and radiation protection: criticality, kinetics, decay heat, shielding, dose, counting | `nuclear_radiation` |
 | 30 | language models at inference: memory, reading and writing speed, drafts, experts, conversations, queues | `llm_inference` |
 | 31 | computer hardware: memory, processors, caches, PCI Express and other links, disks, power, cost | `computer_hardware` |

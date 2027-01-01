@@ -3,7 +3,7 @@
 The 10 computation tools of the contract (`tools.json`) stay as they are. The 4 largest ones
 (`eng_calc` 530 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
 drawers by subject: a drawer holds some operations of its parent tool and only the fields that
-these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 85 tools
+these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 86 tools
 (28 in D122, plus one drawer for each level added since D124)
 instead of 10, but no tool has more than 12 operations: the
 rule comes from an earlier assistant of the maintainer, where 167 flat tools made the local model
@@ -2201,10 +2201,9 @@ DRAWERS: tuple[Drawer, ...] = (
         "gearbox_selection: T_load, ratio, J_load, J_motor, hours_per_day, starts_per_hour: service factor. "
         "friction_drive: T_out, r_out, r_min, r_max, mu, width: pressing force, range of ratios, sliding. "
         "ratchet_pawl: T, D, teeth, b, material: stress of the teeth. rack_pinion: F or mass, m, z, v, b, "
-        "material1: torque, strength. gearbox_series: a and b (centre distances and widths of 1 or 2 stages), "
-        "ratios, n1, motor_torque, material1, teeth, hours: teeth and torque of every ratio in one housing. "
-        "design_rules: topics (gears, screws, bearings, shafts, seals, housing, printing, motor, belts, "
-        "assembly...) or search: practical rules to follow in a design.",
+        "material1: torque, strength. design_rules: topics (gears, screws, bearings, housing, printing...) or "
+        "search: practical rules of a design. gearbox_series: a and b (centre distance and width of 1 or 2 "
+        "stages), ratios, n1, motor_torque, material1, teeth: torque of every ratio in one housing.",
         (
             "gearbox_interface",
             "gear_train",
@@ -2216,8 +2215,30 @@ DRAWERS: tuple[Drawer, ...] = (
             "friction_drive",
             "ratchet_pawl",
             "rack_pinion",
-            "gearbox_series",
             "design_rules",
+            "gearbox_series",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "printed_gearboxes",
+        "eng_calc",
+        "Printed gearboxes as a product line (D200). Put the inputs in params, SI or [value, unit].  "
+        "gearbox_series: a and b (centre distances and widths of 1 or 2 stages), ratios, n1, motor_torque, "
+        "material1, teeth, hours: teeth and torque of every ratio in one housing. right_angle_series: space, "
+        "ratios, n1, motor_torque, material1, shaft1, shaft2, bearing2, span2, overhang2: bevel teeth, torque, "
+        "radial load of each ratio. print_shaft: d, section round, D, hex, square, T, M or F with arm, n, "
+        "joint_length, print_axis, material: safety. cross_pin: T, shaft_d, shaft_bore, pin_d, hub_d, hub "
+        "(filament): pin through shaft and gear, weakest part. print_seal: kind lip or labyrinth, d, n, "
+        "interference, lip_thickness; gap, length, oil_head: friction, leak. oil_fill: box, wheels [{at, axis, d,"
+        " b}], openings {name: {at, d}}, positions B3 to V6: level, volume.",
+        (
+            "gearbox_series",
+            "right_angle_series",
+            "print_shaft",
+            "cross_pin",
+            "print_seal",
+            "oil_fill",
         ),
         fields=("params",),
     ),

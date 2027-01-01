@@ -1,0 +1,7 @@
+{
+ "right_angle_series": [{"space": [70, "mm"], "ratios": [1, 2, 3], "n1": [300, "rpm"], "motor_torque": 0.25, "material1": "bambu_pa6_cf", "shaft1": [5, "mm"], "shaft2": [12, "mm"], "bearing2": "6001", "span2": [60, "mm"], "overhang2": [20, "mm"]}],
+ "print_shaft": [{"d": [14, "mm"], "T": 0.6, "F": 40, "arm": [15, "mm"], "n": [150, "rpm"], "section": "hex", "joint_length": [15, "mm"], "material": "bambu_pa6_cf"}],
+ "cross_pin": [{"T": 0.4, "shaft_d": [5, "mm"], "pin_d": [1.5, "mm"], "hub_d": [14, "mm"], "hub": "bambu_pa6_cf"}],
+ "print_seal": [{"d": [12, "mm"], "n": [150, "rpm"]}, {"kind": "labyrinth", "d": [12, "mm"], "n": [150, "rpm"]}],
+ "oil_fill": [{"box": [[80, "mm"], [60, "mm"], [80, "mm"]], "wheels": [{"at": [[40, "mm"], [30, "mm"], [40, "mm"]], "axis": "y", "d": [60, "mm"], "b": [12, "mm"]}], "openings": {"output": {"at": [[40, "mm"], [0, "mm"], [40, "mm"]], "d": [12, "mm"]}}}]
+}

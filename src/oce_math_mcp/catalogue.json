@@ -4797,7 +4797,7 @@
  "composite_ply": {
   "tool": "eng_calc",
   "subject": "materials",
-  "title": "materials: composites, fracture mechanics, crack growth, creep, strain life, rainflow, diffusion",
+  "title": "materials: composites, fracture, creep, strain life, diffusion, filaments; slotted profiles; printed gearboxes in series",
   "what": "elastic properties of a fibre composite ply, carbon fibre",
   "about": "fibre_modulus, matrix_modulus, fibre_poisson, matrix_poisson, fibre_fraction or weight_fraction with densities; sigma_1, sigma_2, tau_12 with strength_xt, strength_xc, strength_yt, strength_yc, strength_s for Tsai-Hill and Tsai-Wu",
   "keys": "fibre_density, fibre_fraction, fibre_modulus, fibre_poisson, fibre_shear, matrix_density, matrix_modulus, matrix_poisson, matrix_shear, sigma_1, sigma_2, strength_s, strength_xc, strength_xt, strength_yc, strength_yt, tau_12, weight_fraction"
@@ -4805,7 +4805,7 @@
  "laminate_clt": {
   "tool": "eng_calc",
   "subject": "materials",
-  "title": "materials: composites, fracture mechanics, crack growth, creep, strain life, rainflow, diffusion",
+  "title": "materials: composites, fracture, creep, strain life, diffusion, filaments; slotted profiles; printed gearboxes in series",
   "what": "laminate of composite plies, stiffness ABD, failure",
   "about": "e1, e2, g12, nu12, plies [[angle deg, thickness m], ...] bottom to top, forces [Nx, Ny, Nxy], moments [Mx, My, Mxy], strengths",
   "keys": "e1, e2, forces, g12, moments, nu12, plies, strength_s, strength_xc, strength_xt, strength_yc, strength_yt"
@@ -4813,7 +4813,7 @@
  "fracture_mechanics": {
   "tool": "eng_calc",
   "subject": "materials",
-  "title": "materials: composites, fracture mechanics, crack growth, creep, strain life, rainflow, diffusion",
+  "title": "materials: composites, fracture, creep, strain life, diffusion, filaments; slotted profiles; printed gearboxes in series",
   "what": "fracture toughness, critical crack length",
   "about": "stress, crack_length, geometry infinite, center_finite, edge_finite, edge_semi_infinite or penny, width, geometry_factor, fracture_toughness, yield_strength, youngs_modulus",
   "keys": "condition (plane_strain|plane_stress), crack_length, fracture_toughness, geometry (infinite|center_finite|edge_finite|edge_semi_infinite|penny), geometry_factor, poisson, stress, width, yield_strength, youngs_modulus"
@@ -4821,7 +4821,7 @@
  "crack_growth": {
   "tool": "eng_calc",
   "subject": "materials",
-  "title": "materials: composites, fracture mechanics, crack growth, creep, strain life, rainflow, diffusion",
+  "title": "materials: composites, fracture, creep, strain life, diffusion, filaments; slotted profiles; printed gearboxes in series",
   "what": "crack growth by fatigue, Paris law",
   "about": "paris_c, paris_m (dK in MPa m^0.5), stress_range, initial_crack, final_crack or fracture_toughness with max_stress, geometry",
   "keys": "final_crack, fracture_toughness, geometry (infinite|center_finite|edge_finite|edge_semi_infinite|penny), geometry_factor, initial_crack, max_stress, paris_c, paris_m, stress_range, threshold, width"
@@ -4829,7 +4829,7 @@
  "creep": {
   "tool": "eng_calc",
   "subject": "materials",
-  "title": "materials: composites, fracture mechanics, crack growth, creep, strain life, rainflow, diffusion",
+  "title": "materials: composites, fracture, creep, strain life, diffusion, filaments; slotted profiles; printed gearboxes in series",
   "what": "creep at high temperature, life, Larson-Miller",
   "about": "mode larson_miller (two of temperature, rupture_time in h, lmp) or norton (coefficient, exponent, activation_energy, stress, temperature)",
   "keys": "activation_energy, coefficient, exponent, lmp, lmp_constant, mode (larson_miller|norton), monkman_grant, monkman_grant_m, rupture_time, stress, temperature, temperature_2"
@@ -4837,7 +4837,7 @@
  "strain_life": {
   "tool": "eng_calc",
   "subject": "materials",
-  "title": "materials: composites, fracture mechanics, crack growth, creep, strain life, rainflow, diffusion",
+  "title": "materials: composites, fracture, creep, strain life, diffusion, filaments; slotted profiles; printed gearboxes in series",
   "what": "low cycle fatigue, strain life",
   "about": "youngs_modulus, fatigue_strength_coefficient and exponent, fatigue_ductility_coefficient and exponent, strain_amplitude, mean_stress, correction none, morrow or swt, cyclic_k, cyclic_n, stress_concentration with nominal_amplitude (Neuber)",
   "keys": "correction (none|morrow|swt), cyclic_k, cyclic_n, fatigue_ductility_coefficient, fatigue_ductility_exponent, fatigue_strength_coefficient, fatigue_strength_exponent, mean_stress, nominal_amplitude, strain_amplitude, stress_concentration, youngs_modulus"
@@ -4845,7 +4845,7 @@
  "rainflow_count": {
   "tool": "eng_calc",
   "subject": "materials",
-  "title": "materials: composites, fracture mechanics, crack growth, creep, strain life, rainflow, diffusion",
+  "title": "materials: composites, fracture, creep, strain life, diffusion, filaments; slotted profiles; printed gearboxes in series",
   "what": "rainflow cycle counting, Miner damage",
   "about": "series, sn_exponent, sn_reference [S, N]",
   "keys": "endurance_range, series, sn_exponent, sn_reference"
@@ -4853,7 +4853,7 @@
  "solid_diffusion": {
   "tool": "eng_calc",
   "subject": "materials",
-  "title": "materials: composites, fracture mechanics, crack growth, creep, strain life, rainflow, diffusion",
+  "title": "materials: composites, fracture, creep, strain life, diffusion, filaments; slotted profiles; printed gearboxes in series",
   "what": "diffusion in solids, carburizing depth, Fick",
   "about": "diffusivity or d0 with activation_energy and temperature, surface_concentration, initial_concentration, time, depth, target_concentration",
   "keys": "activation_energy, d0, depth, diffusivity, initial_concentration, surface_concentration, target_concentration, temperature, time"
@@ -4861,7 +4861,7 @@
  "hydrogen_service": {
   "tool": "eng_calc",
   "subject": "materials",
-  "title": "materials: composites, fracture mechanics, crack growth, creep, strain life, rainflow, diffusion",
+  "title": "materials: composites, fracture, creep, strain life, diffusion, filaments; slotted profiles; printed gearboxes in series",
   "what": "hydrogen embrittlement, permeation through steel, which steel for hydrogen",
   "about": "p, T, thickness (300-series steel), Rm, HRC, cycles: permeation of hydrogen, choice of the steel",
   "keys": "HRC, Rm, T, area, cycles, diffusivity, diffusivity_energy, material (austenitic|other), p, permeability, permeability_energy, thickness",
@@ -4885,7 +4885,7 @@
  "solid_fem": {
   "tool": "eng_calc",
   "subject": "materials",
-  "title": "materials: composites, fracture mechanics, crack growth, creep, strain life, rainflow, diffusion",
+  "title": "materials: composites, fracture, creep, strain life, diffusion, filaments; slotted profiles; printed gearboxes in series",
   "what": "finite element analysis FEM of a solid part, printed bracket or bearing housing: stress and deflection",
   "about": "shapes (box, cylinder, cut), fixed, loads, E, E_z, strength, strength_z, detail: stress, layers, movement, safety",
   "keys": "E, E_z, deflection_max, density, detail (low|medium|high), fill, fixed, gravity (x|y|z), loads, nu, safety, shapes, strength, strength_z",
@@ -4967,7 +4967,7 @@
  "print_material": {
   "tool": "eng_calc",
   "subject": "materials",
-  "title": "materials: composites, fracture mechanics, crack growth, creep, strain life, rainflow, diffusion",
+  "title": "materials: composites, fracture, creep, strain life, diffusion, filaments; slotted profiles; printed gearboxes in series",
   "what": "filament for 3D printing: which filament resists heat, thermally conductive filament, data sheets of PLA PETG ABS ASA nylon TPU carbon fibre filaments, strength, modulus, softening temperature, drying",
   "about": "id of a filament, or family, maker, fibre, temperature, strength_min, conductive, no_enclosure, sort: data sheets of 116 filaments",
   "keys": "E_min, conductive, count, density_max, elongation_min, family, fibre (none|carbon|glass|other), id, maker, no_enclosure, sort (strength|strength_z|E|temperature|elongation|impact), strength_min, strength_z_min, temperature",
@@ -4978,7 +4978,7 @@
  "slotted_profile": {
   "tool": "eng_calc",
   "subject": "materials",
-  "title": "materials: composites, fracture mechanics, crack growth, creep, strain life, rainflow, diffusion",
+  "title": "materials: composites, fracture, creep, strain life, diffusion, filaments; slotted profiles; printed gearboxes in series",
   "what": "slotted aluminium profile of a frame: T slot extrusion Bosch Rexroth, item, 40x40, 45x45, 8020, inertia, deflection, choose the profile for a span and a load",
   "about": "profile (45x45L) or maker, slot, with length, F, q, support, axis, deflection_max, pull: the lightest that holds; I, W, mass, deflection, slot force",
   "keys": "F, I_needed, W_needed, axis (strong|weak), deflection_max, length, maker, profile, pull, q, safety, slot, support (cantilever|simple|fixed)",
@@ -11744,7 +11744,7 @@
   "title": "reliability and production: MTBF, redundancy, spares, lots, OEE, backups; gear units, belts and chains, design rules",
   "what": "modular gear reducer with standard motor flange and output shaft, designation, service factor, input NEMA or IEC",
   "about": "size, ratios, motor, motor_torque, output_shaft, output_frame, T_rated, service_factor: code, faces, key, checks",
-  "keys": "T_rated, efficiency, motor, motor_shaft, motor_torque, output_frame, output_mount (B5|B14), output_shaft, ratios, service_factor, size, tau_allow, type (planetary|helical|worm|cycloidal)",
+  "keys": "T_rated, efficiency, motor, motor_shaft, motor_torque, output_ends (S|D), output_frame, output_mount (B5|B14), output_shaft, position (B3|B6|B7|B8|V5|V6), ratios, service_factor, size, tau_allow, type (planetary|helical|worm|cycloidal|bevel), wheel_side (A|B)",
   "example": {
    "size": [
     60,
@@ -11979,10 +11979,24 @@
    "material1": "bambu_pa6_cf"
   }
  },
- "gearbox_series": {
+ "design_rules": {
   "tool": "eng_calc",
   "subject": "gear_units",
   "title": "reliability and production: MTBF, redundancy, spares, lots, OEE, backups; gear units, belts and chains, design rules",
+  "what": "practical design rules and checklist: washers under screws and nuts, plastic gear that rubs on plastic, spacers, what is missing in a machine design, good practice",
+  "about": "topics (gears, screws, bearings, housing, printing...) or search: practical rules of a design",
+  "keys": "search, topics",
+  "example": {
+   "topics": [
+    "gears",
+    "screws"
+   ]
+  }
+ },
+ "gearbox_series": {
+  "tool": "eng_calc",
+  "subject": "printed_gearboxes",
+  "title": "materials: composites, fracture, creep, strain life, diffusion, filaments; slotted profiles; printed gearboxes in series",
   "what": "catalogue of a standard series of gearboxes as a maker of gear motors does: one housing, many ratios, torque of each, for a NEMA 17 or 23 motor",
   "about": "a and b (centre distances and widths of 1 or 2 stages), ratios, n1, motor_torque, material1, teeth, hours: teeth and torque of every ratio in one housing",
   "keys": "K_A, a, ambient, b, duty, hours, layer_share, lubrication, material1, material2, motor_torque, n1, print_axis, ratios, reversing, safety, teeth (spur|herringbone), tolerance",
@@ -12020,18 +12034,191 @@
    "material1": "bambu_pa6_cf"
   }
  },
- "design_rules": {
+ "right_angle_series": {
   "tool": "eng_calc",
-  "subject": "gear_units",
-  "title": "reliability and production: MTBF, redundancy, spares, lots, OEE, backups; gear units, belts and chains, design rules",
-  "what": "practical design rules and checklist: washers under screws and nuts, plastic gear that rubs on plastic, spacers, what is missing in a machine design, good practice",
-  "about": "topics (gears, screws, bearings, shafts, seals, housing, printing, motor, belts, assembly...) or search: practical rules to follow in a design",
-  "keys": "search, topics",
+  "subject": "printed_gearboxes",
+  "title": "materials: composites, fracture, creep, strain life, diffusion, filaments; slotted profiles; printed gearboxes in series",
+  "what": "series of right-angle gearboxes with bevel gears in one housing, catalogue with rated torque and radial load, printed for a NEMA 17",
+  "about": "space, ratios, n1, motor_torque, material1, shaft1, shaft2, bearing2, span2, overhang2: bevel teeth, torque, radial load of each ratio",
+  "keys": "K_A, ambient, bearing2, duty, hours, housing, layer_share, lubrication, material1, material2, motor_torque, n1, overhang2, print_axis, ratios, safety, shaft1, shaft2, shaft2_bore, shaft2_material, sigma_allow, space, span2, tolerance",
   "example": {
-   "topics": [
-    "gears",
-    "screws"
+   "space": [
+    70,
+    "mm"
+   ],
+   "ratios": [
+    1,
+    2,
+    3
+   ],
+   "n1": [
+    300,
+    "rpm"
+   ],
+   "motor_torque": 0.25,
+   "material1": "bambu_pa6_cf",
+   "shaft1": [
+    5,
+    "mm"
+   ],
+   "shaft2": [
+    12,
+    "mm"
+   ],
+   "bearing2": "6001",
+   "span2": [
+    60,
+    "mm"
+   ],
+   "overhang2": [
+    20,
+    "mm"
    ]
+  }
+ },
+ "print_shaft": {
+  "tool": "eng_calc",
+  "subject": "printed_gearboxes",
+  "title": "materials: composites, fracture, creep, strain life, diffusion, filaments; slotted profiles; printed gearboxes in series",
+  "what": "3D printed shaft: torsion between the layers, turning bending, hex or D joint with the gear",
+  "about": "d, section round, D, hex, square, T, M or F with arm, n, joint_length, print_axis, material: safety",
+  "keys": "E, F, M, T, arm, bore, d, flat, hours, joint_length, length, material, n, print_axis (vertical|horizontal), safety, section (round|D|hex|square), strength, strength_z",
+  "example": {
+   "d": [
+    14,
+    "mm"
+   ],
+   "T": 0.6,
+   "F": 40,
+   "arm": [
+    15,
+    "mm"
+   ],
+   "n": [
+    150,
+    "rpm"
+   ],
+   "section": "hex",
+   "joint_length": [
+    15,
+    "mm"
+   ],
+   "material": "bambu_pa6_cf"
+  }
+ },
+ "cross_pin": {
+  "tool": "eng_calc",
+  "subject": "printed_gearboxes",
+  "title": "materials: composites, fracture, creep, strain life, diffusion, filaments; slotted profiles; printed gearboxes in series",
+  "what": "pin through the motor shaft and the printed gear, better than a set screw; drilled shaft strength, pin in a tube",
+  "about": "T, shaft_d, shaft_bore, pin_d, hub_d, hub (filament): pin through shaft and gear, weakest part",
+  "keys": "K_A, T, edge, hub, hub_d, pin_d, pin_fy, safety, shaft_bore, shaft_d, shaft_fy, shaft_material, stress_factor",
+  "example": {
+   "T": 0.4,
+   "shaft_d": [
+    5,
+    "mm"
+   ],
+   "pin_d": [
+    1.5,
+    "mm"
+   ],
+   "hub_d": [
+    14,
+    "mm"
+   ],
+   "hub": "bambu_pa6_cf"
+  }
+ },
+ "print_seal": {
+  "tool": "eng_calc",
+  "subject": "printed_gearboxes",
+  "title": "materials: composites, fracture, creep, strain life, diffusion, filaments; slotted profiles; printed gearboxes in series",
+  "what": "3D printed TPU lip seal or labyrinth seal for a shaft, grease",
+  "about": "kind lip or labyrinth, d, n, interference, lip_thickness; gap, length, oil_head: friction, leak",
+  "keys": "E, d, density, gap, hardness, interference, kind (lip|labyrinth), length, lip_length, lip_thickness, mu, n, oil_head, runout, viscosity",
+  "example": {
+   "d": [
+    12,
+    "mm"
+   ],
+   "n": [
+    150,
+    "rpm"
+   ]
+  }
+ },
+ "oil_fill": {
+  "tool": "eng_calc",
+  "subject": "printed_gearboxes",
+  "title": "materials: composites, fracture, creep, strain life, diffusion, filaments; slotted profiles; printed gearboxes in series",
+  "what": "how much oil in a gearbox for each mounting position, oil level, grease",
+  "about": "box, wheels [{at, axis, d, b}], openings {name: {at, d}}, positions B3 to V6: level, volume",
+  "keys": "box, dip, openings, positions, wheels",
+  "example": {
+   "box": [
+    [
+     80,
+     "mm"
+    ],
+    [
+     60,
+     "mm"
+    ],
+    [
+     80,
+     "mm"
+    ]
+   ],
+   "wheels": [
+    {
+     "at": [
+      [
+       40,
+       "mm"
+      ],
+      [
+       30,
+       "mm"
+      ],
+      [
+       40,
+       "mm"
+      ]
+     ],
+     "axis": "y",
+     "d": [
+      60,
+      "mm"
+     ],
+     "b": [
+      12,
+      "mm"
+     ]
+    }
+   ],
+   "openings": {
+    "output": {
+     "at": [
+      [
+       40,
+       "mm"
+      ],
+      [
+       0,
+       "mm"
+      ],
+      [
+       40,
+       "mm"
+      ]
+     ],
+     "d": [
+      12,
+      "mm"
+     ]
+    }
+   }
   }
  },
  "line_shock": {
