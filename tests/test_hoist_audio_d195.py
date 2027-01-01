@@ -182,6 +182,15 @@ def test_idle_current_single_supply_and_channels() -> None:
         assert two[k] == NEAR(2 * one_[k]), k
 
 
+def test_a_bridge_shares_the_swing_and_the_heat_between_its_halves() -> None:
+    r = run("audio_amplifier", power=40, load=8, supply="bridge", dropout=3)
+    assert r["rail"] == NEAR(math.sqrt(2 * 40 * 8) / 2 + 3)
+    assert run("audio_amplifier", rail=r["rail"], load=8, supply="bridge", dropout=3)[
+        "power"
+    ] == NEAR(40)
+    assert r["heatsink_needed"] == NEAR((85 - r["heat_max"] / 2 * 1.2) / r["heat_max"])
+
+
 def test_audio_refusals() -> None:
     assert "power" in bad("audio_amplifier", load=8)
     assert "rail" in bad("audio_amplifier", load=8, power=10, rail=20)

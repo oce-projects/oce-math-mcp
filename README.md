@@ -239,7 +239,7 @@ Only `lean_check` needs it. See [Lean 4 and Mathlib](#lean-4-and-mathlib).
 ### Platform
 
 Version 0.54.0 was tested on Ubuntu 22.04 (x86_64) with Python 3.12.13 (2026-12-31): `--self-check`
-passes and the test suite gives 4,914 passed and 9 skipped (Lean and `pyarrow` not installed). Earlier
+passes and the test suite gives 4,915 passed and 9 skipped (Lean and `pyarrow` not installed). Earlier
 versions were also tested on Windows 10 with Python 3.12.13 and 3.13.13; this one was not. On Linux the memory
 limit of the computing process is `RLIMIT_AS`: `/proc/<pid>/limits` of a worker shows 1,073,741,824
 bytes for `memory_mb = 1024`, and a 12.8 GB array is refused. Not tested: Lean on Linux, and macOS.
@@ -285,7 +285,7 @@ computation tools instead; every name of both sets can always be called.
 | `cnc` | tool life, surface finish, arcs, tool offsets, threads, 5-axis kinematics | 6 |
 | `eng_structures` | Hooke's law, beams, continuous beams, plates, trusses, 2D and 3D frames, cables, buckling, torsion, pressure vessels; natural frequencies of frames; rolled profiles by name (IPE, HEA, UPN, tubes, angles) | 12 |
 | `eng_stress` | failure criteria, strain rosettes, stress concentration, thermal stress, fatigue, Hertz contact, fits, a material database with cited sources | 8 |
-| `eng_machine_design` | bolted joints and their preload (VDI 2230), groups of bolts and of welds, fillet welds, pins, helical, disc, torsion and leaf springs, keys and splines, lifting slings | 12 |
+| `eng_machine_design` | bolted joints and their preload (VDI 2230), groups of bolts and of welds, fillet welds, pins, helical, disc, torsion and leaf springs, keys and splines, lifting slings, cranes that tip | 12 |
 | `eng_dynamics` | kinematics, vibrations, control, rolling, friction, linkages, rotor balancing, reference frames, gravitation, position on an orbit; cams and followers; suspensions | 12 |
 | `eng_fluids` | pipes, local losses, drag and lift, hydrostatics, pumps, open channels, flow meters, compressible flow, pneumatic cylinders, valves, water hammer, pipe networks | 12 |
 | `eng_thermo` | ideal gases, cycles, calorimetry, water and steam (IAPWS-IF97), psychrometrics, kinetic theory, statistical mechanics, accumulators; safety valves | 9 |
@@ -303,7 +303,7 @@ computation tools instead; every name of both sets can always be called.
 | `cryptography_study` | RSA, Diffie-Hellman, ElGamal, elliptic curves, classical ciphers, hashes (for study, not for real keys) | 8 |
 | `printer_motion` | firmware motion of 3D printers: steps/mm, trapezoids, junction deviation, input shaping, linear advance, delta, CoreXY; hot end, heated bed, push of the extruder, time and cost of a print | 12 |
 | `printed_parts` | design of 3D-printed parts, for any CAD program: walls, holes and fits, screws, inserts, nuts, printed threads, snap hooks and round lids, strength along and across the layers, orientation, press fits, shrinkage and heat, overhangs, living hinges | 12 |
-| `electrical_installations` | voltage drop, short circuit, overload, earthing, disconnection times, losses and economic section of cables; ampacity of cables, selectivity, transformers, dc side of solar panels; creepage and clearance | 12 |
+| `electrical_installations` | voltage drop, short circuit, overload, earthing, disconnection times, losses and economic section of cables; ampacity of cables, selectivity, transformers, dc side of solar panels; creepage and clearance, mains filters | 12 |
 | `electrical_loads` | demand of a panel, power-factor correction, motor starting, lighting, lightning risk, strings of solar modules, power supply of a machine; cooling of cabinets, ignition and starter of an engine; drives and braking, harmonics, generating sets | 12 |
 | `acoustics_building` | reverberation, sound insulation, noise, room modes, absorbers, U-value, Glaser, heat load; roofs, heated floors, greenhouses, duct networks | 12 |
 | `materials` | composites and laminates, fracture mechanics, crack growth, creep, strain life, rainflow, diffusion; hydrogen in steels | 9 |
@@ -328,7 +328,7 @@ computation tools instead; every name of both sets can always be called.
 | `soil_foundations` | footings, bearing capacity, settlement, earth pressure, retaining walls, slopes; punching, masonry walls, piles | 9 |
 | `surveying` | distances and courses on the Earth, UTM coordinates, traverses, earthwork, weighted areas, standard atmosphere, tides; wells, irrigation, storm water, levelling, curves | 12 |
 | `power_boards` | switching converters, MOSFET losses, tracks and vias, controlled impedance, preferred values, any linear circuit, noise, active filters, digital lines, antennas, strain bridges; drivers of stepper motors: heat, shutdown, lost steps | 12 |
-| `electronic_parts` | linear regulators, Pt100 and thermocouples, shunts, rectifiers, flyback converters, cores, clamps and fuses, batteries, industrial buses; electromagnets, mains filters | 12 |
+| `electronic_parts` | linear regulators, Pt100 and thermocouples, shunts, rectifiers, flyback converters, cores, clamps and fuses, batteries, industrial buses; electromagnets, audio power amplifiers | 12 |
 | `piston_engines` | power and consumption of a piston engine, pressure degree by degree, crank torque and flywheel, balance, valves and cams; do the parts fit, torsional vibration, oil pump; turbochargers | 9 |
 | `engine_mixture` | mixture and exhaust gas, carburettor venturi and jets, tuned pipes, knock | 4 |
 | `boats_aircraft` | stability and resistance of a hull, propellers, anchoring, performance of an aircraft, hover of a drone; trailers, wing spars, stability of aircraft, engine and propeller | 10 |
