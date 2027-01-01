@@ -47,7 +47,11 @@ LEVELS: tuple[Level, ...] = (
     Level(15, "code execution: Python and Lean", ("python_sandbox", "lean_check")),
     Level(16, "robotics: robot arms and wheeled robots", ("robotics",)),
     Level(17, "CNC: tool life, finish, arcs, offsets, threads, 5 axes", ("cnc",)),
-    Level(18, "control systems, signals and PLC timing", ("control_signals",)),
+    Level(
+        18,
+        "control systems, signals and PLC timing; sealed devices, lean of a motorcycle",
+        ("control_signals", "outdoor_devices"),
+    ),
     Level(19, "statistics: tests, intervals, regression, ANOVA, Bayes", ("statistics",)),
     Level(20, "optimization: networks, transport, knapsack, QP, CPM", ("optimization",)),
     Level(21, "finance: loans, bonds, options, cost of capital, appraisal", ("finance",)),

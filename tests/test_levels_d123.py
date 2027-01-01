@@ -42,7 +42,7 @@ FROZEN = {
     15: ("python_sandbox", "lean_check"),
     16: ("robotics",),
     17: ("cnc",),
-    18: ("control_signals",),
+    18: ("control_signals", "outdoor_devices"),
     19: ("statistics",),
     20: ("optimization",),
     21: ("finance",),

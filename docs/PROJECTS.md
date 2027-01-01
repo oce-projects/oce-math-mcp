@@ -1,6 +1,6 @@
 # Guided projects
 
-196 chains of calculations, run by the tool `projects`. This page is written by
+197 chains of calculations, run by the tool `projects`. This page is written by
 `tools/docs/projects_page.py` from the data of the package: do not edit it by hand.
 
 The projects help and check a design. They do not replace the standards in force or a professional.
@@ -110,6 +110,7 @@ steps that it contains; it is named in their details. The others have no such co
 | [`mains_supply_safety`](#mains_supply_safety) | Mains side of a power supply | Filter against disturbances, leakage current and insulation distances on the board. |
 | [`speaker_cabinet`](#speaker_cabinet) | Loudspeaker cabinet | Box, port, panels and crossover frequency from the data of the speaker. |
 | [`audio_power_amplifier`](#audio_power_amplifier) | Audio power amplifier | Supply, heat sink and gain from the watts and the loudspeaker. |
+| [`motorcycle_lean_lights`](#motorcycle_lean_lights) | Cornering lights switched by the lean of a motorcycle | A device that lights the lamp on the inside of a curve: sensors, program, 12 V supply, outputs, watertight printed box under the seat with two screws, sealed cables. Every part is bought, the box is printed. |
 
 ## Electrical installations
 
@@ -6345,3 +6346,66 @@ Rules for the shape:
 - Steel-safe: leave steel where a size is in doubt, it is easy to take off and hard to put back.
 
 Not computed: weld lines and warping: a filling simulation; slides and lifters for undercuts; support plate and pillars: mold_plates with span, when the plates are chosen; fatigue of the mould over many shots: crack_growth.
+
+### `motorcycle_lean_lights`
+
+Cornering lights switched by the lean of a motorcycle. A device that lights the lamp on the inside of a curve: sensors, program, 12 V supply, outputs, watertight printed box under the seat with two screws, sealed cables. Every part is bought, the box is printed.
+
+Inputs:
+
+- `lamp`: power of one lamp, W (example: `20`)
+- `V`: voltage with the engine running (example: `14`)
+- `wire`: length of the wire to the lamps, m (example: `2`)
+- `section`: its section, mm2 (example: `0.75`)
+- `on`: lean that switches on, degrees (example: `12`)
+- `off`: lean that switches off, degrees (example: `8`)
+- `v1`: slow speed, km/h (example: `50`)
+- `v2`: fast speed, km/h (example: `90`)
+- `tyre`: round of the rear tyre, half of its width, mm (example: `90`)
+- `stand`: lean on the side stand, degrees (example: `13`)
+- `board`: current of microcontroller, sensor and relay coils, A at 5 V (example: `0.25`)
+- `sleep`: current with the motorcycle off, mA: 0 when fed from the ignition (example: `0.1`)
+- `battery`: battery, Ah (example: `8`)
+- `a`: free length in the box, mm (example: `90`)
+- `b`: free width, mm (example: `60`)
+- `c`: free height, mm (example: `30`)
+- `plastic`: filament of the box (example: `"bambu_petg_basic"`)
+- `depth`: depth of the water test, m (example: `1.5`)
+- `hot`: hottest air under the seat, C (example: `50`)
+- `cable`: diameter of a cable, mm (example: `2.4`)
+- `bond`: shear strength of the sealing compound on that plastic, MPa: from its sheet (example: `0.5`)
+- `lid`: screws of the lid (example: `6`)
+- `mass`: mass of the finished box, kg (example: `0.25`)
+- `shock`: acceleration of vibration and bumps, in g (example: `15`)
+
+Steps:
+
+1. `lean`, with `lean_sensing`: what the sensors see: the accelerometer alone is not enough. Fixed: `lean_deg = 25, gyro_bias_deg = 0.3`
+2. `ride`, with `lean_switch`: the program on a simulated ride: long curves on both sides
+3. `parked`, with `lean_switch`: on the side stand no light comes on
+4. `lamp`, with `math_eval`: current of a lamp, A. Formula: `P/V`, P = `lamp`, V = `V`
+5. `fuse`, with `power_budget`: fuse at the battery and wire
+6. `drop`, with `voltage_drop`: voltage lost in the wire. Fixed: `system = "single_phase", material = "copper", cos_phi = 1`
+7. `five`, with `switching_converter`: converter from 12 V to 5 V. Fixed: `type = "buck", V_out = 5, f = 500000, ripple_voltage = 0.03`
+8. `coil`, with `inductive_clamp`: diode across the coil of a relay of 5 V. Fixed: `L = 0.2, R = 70, V = 5, V_clamp = 0.7, rate = 1`
+9. `bus`, with `digital_line`: resistors between microcontroller and sensor. Fixed: `mode = "i2c_pullup", V = 3.3, bus_capacitance = 1e-10, rise_time = 3e-07`
+10. `rest`, with `math_eval`: days parked until half of the battery is gone. Formula: `0.5*C*1000/(I+0.001)/24`, C = `battery`, I = `sleep`
+11. `box`, with `sealed_box`: wall, temperature inside, pressures. Fixed: `power = 1.0`
+12. `gasket`, with `case_gasket`: bought silicone cord under the lid. Fixed: `section = "round", height = [2.5, "mm"], hardness = 40, squeeze = 0.25, flange_width = [10, "mm"], flange_thickness = [6, "mm"]`
+13. `inserts`, with `print_screw`: screws of the lid in brass inserts. Fixed: `size = "M4", method = "insert", load_type = "sustained"`
+14. `cables`, with `cable_seal`: supply, ground, two lamps, ignition. Fixed: `pull = 15`
+15. `shake`, with `math_eval`: force on one of the two fixing screws when it takes all of the bump, N. Formula: `m*9.81*a/2*2`, m = `mass`, a = `shock`
+16. `fixing`, with `print_screw`: ears of the box under the two screws. Fixed: `size = "M5", method = "through", load_type = "cyclic", cycles = 1000000`
+
+Rules for the shape:
+
+- Sensor: a six-axis chip (accelerometer and gyroscope). The accelerometer alone reads zero in a curve. Fix it rigidly, and let the program learn which way it is mounted.
+- Take the zero of the gyroscope at every stop, with the motorcycle still.
+- Parts for vehicles: a converter that stands 40 V or more, a TVS diode at the input, a diode against reversed wires, a fuse near the battery. The 12 V of a motorcycle has peaks far above 14 V.
+- Relay or transistor: a high-side switch for vehicles has no contacts that vibrate. With relays: coil driven by a transistor, never by the pin; contact rated for the cold current of the lamp.
+- Outputs off at start, at reset and when the sensor does not answer; watchdog on. Never both lamps lost because of this device: the original lights stay untouched.
+- Two ears outside the gasket for the two fixing screws, with washers and rubber pads; lid screws are others.
+- Cables leave downwards with a drip loop, clamped before the seal; strip and tin each wire inside the compound.
+- Before the road: approval marks of the lamps and rules of the country.
+
+Not computed: the circuit diagram and the board: a program for circuits; the program of the microcontroller: lean_switch gives its formula; the 3D model of the box: a program that draws; tests of the 12 V peaks (ISO 7637-2, ISO 16750-2) and the approval for the road; the water test: a box is IP68 only after it has passed it.

@@ -1035,7 +1035,7 @@
  "tf_analysis": {
   "tool": "eng_calc",
   "subject": "control_signals",
-  "title": "control systems, signals and PLC timing",
+  "title": "control systems, signals and PLC timing; sealed devices, lean of a motorcycle",
   "what": "transfer function: poles, zeros, step response, stability",
   "about": "num, den, K, feedback none or unity (poles, zeros, step figures, error constants)",
   "keys": "K, den, feedback (none|unity), num"
@@ -1043,7 +1043,7 @@
  "frequency_response": {
   "tool": "eng_calc",
   "subject": "control_signals",
-  "title": "control systems, signals and PLC timing",
+  "title": "control systems, signals and PLC timing; sealed devices, lean of a motorcycle",
   "what": "Bode diagram, gain and phase margin",
   "about": "num, den, w (rad/s) or f (Hz)",
   "keys": "den, f, num, w"
@@ -1051,7 +1051,7 @@
  "routh_hurwitz": {
   "tool": "eng_calc",
   "subject": "control_signals",
-  "title": "control systems, signals and PLC timing",
+  "title": "control systems, signals and PLC timing; sealed devices, lean of a motorcycle",
   "what": "stability with Routh-Hurwitz",
   "about": "coefficients",
   "keys": "coefficients"
@@ -1059,7 +1059,7 @@
  "root_locus": {
   "tool": "eng_calc",
   "subject": "control_signals",
-  "title": "control systems, signals and PLC timing",
+  "title": "control systems, signals and PLC timing; sealed devices, lean of a motorcycle",
   "what": "root locus of a loop",
   "about": "num, den, K (list)",
   "keys": "K, den, num"
@@ -1067,7 +1067,7 @@
  "state_space": {
   "tool": "eng_calc",
   "subject": "control_signals",
-  "title": "control systems, signals and PLC timing",
+  "title": "control systems, signals and PLC timing; sealed devices, lean of a motorcycle",
   "what": "state space model, controllability, observability, pole placement",
   "about": "num and den, or A, B, C, D; poles, observer_poles",
   "keys": "A, B, C, D, den, num, observer_poles, poles"
@@ -1075,7 +1075,7 @@
  "discretize": {
   "tool": "eng_calc",
   "subject": "control_signals",
-  "title": "control systems, signals and PLC timing",
+  "title": "control systems, signals and PLC timing; sealed devices, lean of a motorcycle",
   "what": "discretize a continuous controller, sample time",
   "about": "num, den, Ts, method zoh, tustin, tustin_prewarp (w_prewarp), forward_euler, backward_euler",
   "keys": "Ts, den, method (zoh|tustin|tustin_prewarp|forward_euler|backward_euler), num, w_prewarp"
@@ -1083,7 +1083,7 @@
  "filter_design": {
   "tool": "eng_calc",
   "subject": "control_signals",
-  "title": "control systems, signals and PLC timing",
+  "title": "control systems, signals and PLC timing; sealed devices, lean of a motorcycle",
   "what": "digital filter design, Butterworth, FIR, IIR",
   "about": "family butterworth or chebyshev1, band lowpass or highpass, order and f_cut, or f_pass, f_stop, rp_dB, rs_dB; fs (Hz) for a digital filter",
   "keys": "band (lowpass|highpass), f_cut, f_pass, f_stop, family (butterworth|chebyshev1), fs, order, rp_dB, rs_dB"
@@ -1091,7 +1091,7 @@
  "plc_timing": {
   "tool": "eng_calc",
   "subject": "control_signals",
-  "title": "control systems, signals and PLC timing",
+  "title": "control systems, signals and PLC timing; sealed devices, lean of a motorcycle",
   "what": "PLC scan time, timers, encoder counts",
   "about": "mode response (scan_time, input_filter, output_delay), analog_scaling (raw or value, raw_min, raw_max, eng_min, eng_max) or pid (scan_time, Kp, Ti, Td). Results in SI units",
   "keys": "Kp, Td, Ti, eng_max, eng_min, input_filter, mode (response|analog_scaling|pid), output_delay, raw, raw_max, raw_min, scan_time, value"
@@ -1099,7 +1099,7 @@
  "kalman_filter": {
   "tool": "eng_calc",
   "subject": "control_signals",
-  "title": "control systems, signals and PLC timing",
+  "title": "control systems, signals and PLC timing; sealed devices, lean of a motorcycle",
   "what": "Kalman filter, estimate from noisy measures",
   "about": "F, H, Q, R, x0, P0, measurements (null when missing), B, u",
   "keys": "B, F, H, P0, Q, R, measurements, u, x0",
@@ -1161,7 +1161,7 @@
  "sensor_fusion": {
   "tool": "eng_calc",
   "subject": "control_signals",
-  "title": "control systems, signals and PLC timing",
+  "title": "control systems, signals and PLC timing; sealed devices, lean of a motorcycle",
   "what": "fusion of accelerometer and gyroscope, attitude, complementary filter",
   "about": "mode weighted (values, deviations) or complementary (rates, references, dt, tau)",
   "keys": "deviations, dt, mode (weighted|complementary), rates, references, start, tau, values",
@@ -1179,7 +1179,7 @@
  "spectrum": {
   "tool": "eng_calc",
   "subject": "control_signals",
-  "title": "control systems, signals and PLC timing",
+  "title": "control systems, signals and PLC timing; sealed devices, lean of a motorcycle",
   "what": "frequency spectrum of a signal, peaks, harmonics",
   "about": "samples, fs, window hann, rectangular or flattop, peaks",
   "keys": "fs, peaks, samples, window (hann|rectangular|flattop)",
@@ -1224,7 +1224,7 @@
  "pid_tuning": {
   "tool": "eng_calc",
   "subject": "control_signals",
-  "title": "control systems, signals and PLC timing",
+  "title": "control systems, signals and PLC timing; sealed devices, lean of a motorcycle",
   "what": "PID tuning from a step response, lambda tuning, SIMC, Cohen-Coon, anti-windup",
   "about": "K, T, L or times, values, step (test), method simc, imc, cohen_coon or ziegler_nichols, lambda, controller: PID and margins",
   "keys": "K, L, T, controller (PI|PID), lambda, method (simc|imc|cohen_coon|ziegler_nichols), step, times, values, y0",
@@ -1232,6 +1232,148 @@
    "K": 2,
    "T": 50,
    "L": 8
+  }
+ },
+ "lean_sensing": {
+  "tool": "eng_calc",
+  "subject": "outdoor_devices",
+  "title": "control systems, signals and PLC timing; sealed devices, lean of a motorcycle",
+  "what": "lean angle of a motorcycle in a curve, what an accelerometer and a gyroscope (IMU) measure when it leans",
+  "about": "speed, radius or lean_deg, tire_radius, cog_height, gyro_bias_deg: lean of a motorcycle and what accelerometer and gyroscope read",
+  "keys": "cog_height, gyro_bias_deg, lean_deg, radius, speed, tire_radius",
+  "example": {
+   "speed": [
+    60,
+    "km/h"
+   ],
+   "radius": 50,
+   "tire_radius": [
+    90,
+    "mm"
+   ],
+   "gyro_bias_deg": 0.3
+  }
+ },
+ "lean_switch": {
+  "tool": "eng_calc",
+  "subject": "outdoor_devices",
+  "title": "control systems, signals and PLC timing; sealed devices, lean of a motorcycle",
+  "what": "lights or relays switched by the lean of a motorcycle: cornering lights, threshold, hysteresis, filter, simulated ride",
+  "about": "ride [{time, speed, lean_deg}] (right +, left -), on_deg, off_deg, method (gyro_ratio, complementary, accelerometer), delay, tau: simulated ride, lights on and off, delay",
+  "keys": "delay, gyro_bias_deg, gyro_noise_deg, late_max, method (gyro_ratio|complementary|accelerometer), off_deg, on_deg, ride, roll_rate_deg, tau, turn_min_deg, vibration",
+  "example": {
+   "ride": [
+    {
+     "time": 5,
+     "speed": [
+      50,
+      "km/h"
+     ]
+    },
+    {
+     "time": 12,
+     "speed": [
+      50,
+      "km/h"
+     ],
+     "lean_deg": 25
+    },
+    {
+     "time": 4,
+     "speed": [
+      50,
+      "km/h"
+     ]
+    },
+    {
+     "time": 8,
+     "speed": [
+      90,
+      "km/h"
+     ],
+     "lean_deg": -30
+    },
+    {
+     "time": 4,
+     "speed": [
+      90,
+      "km/h"
+     ]
+    },
+    {
+     "time": 10,
+     "speed": 0,
+     "lean_deg": -13
+    }
+   ],
+   "on_deg": 12,
+   "off_deg": 8
+  }
+ },
+ "sealed_box": {
+  "tool": "eng_calc",
+  "subject": "outdoor_devices",
+  "title": "control systems, signals and PLC timing; sealed devices, lean of a motorcycle",
+  "what": "waterproof box IP67 IP68 for electronics: wall thickness for water pressure, temperature inside, breather membrane, force on the lid",
+  "about": "inside [x, y, z], material, depth, power, T_ambient, T_cold, screws, vent, parts_volume: watertight box, wall, temperature inside, pressure, water sucked by a leak",
+  "keys": "E, T_ambient, T_cold, T_max, T_seal, deflection_max, depth, h, inside, k_wall, line_width, material, parts_volume, power, screws, strength, strength_z, vent, wall",
+  "example": {
+   "inside": [
+    [
+     90,
+     "mm"
+    ],
+    [
+     60,
+     "mm"
+    ],
+    [
+     30,
+     "mm"
+    ]
+   ],
+   "material": "bambu_petg_basic",
+   "depth": 1.5,
+   "power": 0.8,
+   "T_ambient": 50,
+   "screws": 6
+  }
+ },
+ "cable_seal": {
+  "tool": "eng_calc",
+  "subject": "outdoor_devices",
+  "title": "control systems, signals and PLC timing; sealed devices, lean of a motorcycle",
+  "what": "watertight passage of cables potted with silicone or epoxy: hole, length, quantity of compound, pull",
+  "about": "cables [diameters], bond, pull, pressure, gap: hole filled with silicone or resin, length, volume",
+  "keys": "bond, cables, density, gap, hole, length, pressure, pull, safety",
+  "example": {
+   "cables": [
+    [
+     2.4,
+     "mm"
+    ],
+    [
+     2.4,
+     "mm"
+    ],
+    [
+     2.4,
+     "mm"
+    ],
+    [
+     2.4,
+     "mm"
+    ],
+    [
+     2.4,
+     "mm"
+    ]
+   ],
+   "bond": [
+    0.5,
+    "MPa"
+   ],
+   "pull": 15
   }
  },
  "tool_life": {
@@ -12594,8 +12736,8 @@
   "subject": "printed_gearboxes",
   "title": "materials: composites, fracture, creep, strain life, diffusion, filaments; slotted profiles; printed gearbox series",
   "what": "lightest plastic wall or cover with stiffening ribs: number, height and thickness of the ribs, material saved against a flat wall",
-  "about": "a, b, F with patch or q, edges, material, deflection_max, load_type, rib_share (0.5 if moulded): lightest wall, with or without ribs",
-  "keys": "E, F, a, b, creep, deflection_max, density, edges (clamped|supported), load_type (sustained|short), material, patch, q, rib_max, rib_share, ribs_max, safety, strength, strength_z, wall_max, wall_min",
+  "about": "a, b, F with patch or q, edges, material, deflection_max, load_type, rib_share (0.5 if moulded), fill, shell: lightest wall, with or without ribs",
+  "keys": "E, F, a, b, creep, deflection_max, density, edges (clamped|supported), fill, load_type (sustained|short), material, patch, q, rib_max, rib_share, ribs_max, safety, shell, strength, strength_z, wall_max, wall_min",
   "example": {
    "a": [
     80,
@@ -12610,7 +12752,8 @@
    "deflection_max": [
     0.4,
     "mm"
-   ]
+   ],
+   "fill": 0.3
   }
  },
  "housing_ribs": {
@@ -12618,8 +12761,8 @@
   "subject": "printed_gearboxes",
   "title": "materials: composites, fracture, creep, strain life, diffusion, filaments; slotted profiles; printed gearbox series",
   "what": "optimise the housing of a gearbox: wall thickness and ribs by the loads of the bearings, movement of the seats, tilt of the shaft, material saved",
-  "about": "inside [x, y, z], base, seats [{wall (x-, y+ ...), at, d, force}], material, deflection_max: lightest gearbox housing, wall and ribs by the bearing loads",
-  "keys": "E, base (x-|x+|y-|y+|z-|z+), creep, deflection_max, density, inside, load_type (sustained|short), material, rib_height, ribs_max, safety, seats, strength, strength_z, wall_max, wall_min",
+  "about": "inside [x, y, z], base, seats [{wall (x-, y+ ...), at, d, force}], material, deflection_max; print_axis, fill, shell: lightest gearbox housing, wall and ribs by the bearing loads, printed without supports",
+  "keys": "E, E_z, base (x-|x+|y-|y+|z-|z+), creep, deflection_max, density, fill, inside, load_type (sustained|short), material, print_axis, rib_height, ribs_max, safety, seats, shell, strength, strength_z, supports, wall_max, wall_min",
   "example": {
    "inside": [
     [
@@ -12655,53 +12798,9 @@
       "mm"
      ],
      "force": [
-      270,
-      60,
+      50,
+      150,
       0
-     ]
-    },
-    {
-     "wall": "y+",
-     "at": [
-      [
-       40,
-       "mm"
-      ],
-      [
-       40,
-       "mm"
-      ]
-     ],
-     "d": [
-      28,
-      "mm"
-     ],
-     "force": [
-      -70,
-      0,
-      0
-     ]
-    },
-    {
-     "wall": "z+",
-     "at": [
-      [
-       40,
-       "mm"
-      ],
-      [
-       40,
-       "mm"
-      ]
-     ],
-     "d": [
-      22,
-      "mm"
-     ],
-     "force": [
-      10,
-      10,
-      30
      ]
     }
    ],
@@ -12712,7 +12811,9 @@
    "wall_min": [
     4,
     "mm"
-   ]
+   ],
+   "print_axis": "z",
+   "fill": 0.3
   }
  },
  "line_shock": {

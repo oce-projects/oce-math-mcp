@@ -3,7 +3,7 @@
 The 10 computation tools of the contract (`tools.json`) stay as they are. The 4 largest ones
 (`eng_calc` 530 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
 drawers by subject: a drawer holds some operations of its parent tool and only the fields that
-these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 88 tools
+these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 89 tools
 (28 in D122, plus one drawer for each level added since D124)
 instead of 10, but no tool has more than 12 operations: the
 rule comes from an earlier assistant of the maintainer, where 167 flat tools made the local model
@@ -360,6 +360,24 @@ DRAWERS: tuple[Drawer, ...] = (
             "sensor_fusion",
             "spectrum",
             "pid_tuning",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "outdoor_devices",
+        "eng_calc",
+        "Electronic devices outdoors and on vehicles that lean. lean_sensing: speed, radius or lean_deg, "
+        "tire_radius, cog_height, gyro_bias_deg: lean of a motorcycle and what accelerometer and gyroscope read. "
+        "lean_switch: ride [{time, speed, lean_deg}] (right +, left -), on_deg, off_deg, method (gyro_ratio, "
+        "complementary, accelerometer), delay, tau: simulated ride, lights on and off, delay. sealed_box: inside "
+        "[x, y, z], material, depth, power, T_ambient, T_cold, screws, vent, parts_volume: watertight box, wall, "
+        "temperature inside, pressure, water sucked by a leak. cable_seal: cables [diameters], bond, pull, "
+        "pressure, gap: hole filled with silicone or resin, length, volume.",
+        (
+            "lean_sensing",
+            "lean_switch",
+            "sealed_box",
+            "cable_seal",
         ),
         fields=("params",),
     ),
@@ -2270,9 +2288,9 @@ DRAWERS: tuple[Drawer, ...] = (
         " b}], openings {name: {at, d}}, positions B3 to V6: level, volume. design_name: product (R80) and parts "
         "[{group, name, material, ratio, variant, quantity}], version: codes and file names; or code: its "
         "meaning. ribbed_wall: a, b, F with patch or q, edges, material, deflection_max, load_type, rib_share "
-        "(0.5 if moulded): lightest wall, with or without ribs. housing_ribs: inside [x, y, z], base, seats "
-        "[{wall (x-, y+ ...), at, d, force}], material, deflection_max: lightest gearbox housing, wall and ribs "
-        "by the bearing loads.",
+        "(0.5 if moulded), fill, shell: lightest wall, with or without ribs. housing_ribs: inside [x, y, z], "
+        "base, seats [{wall (x-, y+ ...), at, d, force}], material, deflection_max; print_axis, fill, shell: "
+        "lightest gearbox housing, wall and ribs by the bearing loads, printed without supports.",
         (
             "gearbox_series",
             "right_angle_series",

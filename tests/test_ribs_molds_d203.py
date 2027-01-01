@@ -1016,3 +1016,95 @@ def test_press_choice() -> None:
     assert "none fits" in full("mold_press", presses=rows[2:], **p)["formatted"]
     assert "unknown" in bad("mold_press", presses=[{"size": 3}], **p)
     assert "shot_range" in bad("mold_press", shot_range=0.5, **p)
+
+
+# ------------------------------------------------------------------ printing (D205)
+
+
+def test_housing_infill_is_two_skins_and_a_core() -> None:
+    q = dict(seats=_seats(20, 20), deflection_max=mm(1), **{**BOX, "wall_min": mm(5)})
+    full_, light = run("housing_ribs", **q), run("housing_ribs", fill=0.3, shell=mm(1), **q)
+    assert full_["wall"] == light["wall"] == NEAR(5e-3)
+    assert light["mass"] == NEAR(full_["mass"] * (0.4 + 0.6 * 0.3))
+    assert light["deflection"] == NEAR(full_["deflection"] / (0.4 + 0.6 * 0.09)) and light["stress"] == NEAR(full_["stress"] / 0.454)  # fmt: skip  # noqa: E501
+    # skins that fill the wall: solid
+    assert run("housing_ribs", fill=0.3, shell=mm(2.5), **q)["mass"] == NEAR(full_["mass"])
+
+
+def test_wall_infill_counts_the_mass() -> None:
+    p = dict(a=mm(80), b=mm(80), F=300, deflection_max=mm(0.3), load_type="short", **PLASTIC)
+    solid, light = run("ribbed_wall", **p), run("ribbed_wall", fill=0.2, shell=mm(1.2), **p)
+    t = light["plain_wall"]
+    assert t >= solid["plain_wall"]
+    assert light["plain_mass"] == NEAR(0.0064 * 1270 * (2.4e-3 + 0.2 * (t - 2.4e-3)))
+    assert light["deflection"] <= 0.3e-3 and light["mass"] <= light["plain_mass"]
+
+
+def test_ribs_without_supports() -> None:
+    p = dict(seats=_seats(50, 300), deflection_max=mm(0.2), **BOX)
+    r = run("housing_ribs", print_axis="z", **p)
+    assert r["ribs"] and all(x["along"] == "z" or x["wall"] == "z+" for x in r["ribs"])
+    side = run("housing_ribs", print_axis="-y", **p)
+    assert all(x["along"] == "y" or x["wall"] == "y-" for x in side["ribs"])
+    free = run("housing_ribs", print_axis="z", supports=True, **p)
+    assert any(x["along"] != "z" and x["wall"] != "z+" for x in free["ribs"])
+    assert "without supports" in str(full("housing_ribs", print_axis="z", **p)["warnings"])
+
+
+def test_layers_turned_with_the_part() -> None:
+    """The same box printed along y, and turned so that the same side grows along z: same movements, same pull on the layers."""
+    a = {"inside": [mm(60), mm(100), mm(80)], "base": "x-", "wall_min": mm(5), "load_type": "short", "deflection_max": mm(1), "E_z": [1000, "MPa"]}  # fmt: skip  # noqa: E501
+    one = run("housing_ribs", print_axis="y", seats=[{"wall": "x+", "at": [mm(40), mm(30)], "d": mm(20), "force": [70, 50, 20]}], **a, **PLASTIC)  # fmt: skip  # noqa: E501
+    b = {**a, "inside": [mm(60), mm(80), mm(100)]}
+    two = run("housing_ribs", print_axis="z", seats=[{"wall": "x+", "at": [mm(30), mm(40)], "d": mm(20), "force": [70, 20, 50]}], **b, **PLASTIC)  # fmt: skip  # noqa: E501
+    for key in ("deflection", "stress", "layer_tension", "mass"):
+        assert one[key] == NEAR(two[key], rel=1e-6), key
+    assert one["layer_safety"] == NEAR(15e6 / one["layer_tension"])
+    other = run("housing_ribs", print_axis="x", seats=[{"wall": "x+", "at": [mm(40), mm(30)], "d": mm(20), "force": [70, 50, 20]}], **a, **PLASTIC)  # fmt: skip  # noqa: E501
+    assert abs(other["deflection"] / one["deflection"] - 1) > 0.02
+
+
+def test_layers_square_to_x() -> None:
+    a = {
+        "wall_min": mm(5),
+        "load_type": "short",
+        "deflection_max": mm(1),
+        "E_z": [1000, "MPa"],
+        **PLASTIC,
+    }
+    seat = {"d": mm(20), "force": [20, 50, 70]}
+    one = run("housing_ribs", print_axis="x", inside=[mm(100), mm(80), mm(60)], base="z-", seats=[{"wall": "z+", "at": [mm(30), mm(40)], **seat}], **a)  # fmt: skip  # noqa: E501
+    turned = [{"wall": "x+", "at": [mm(40), mm(30)], "d": mm(20), "force": [70, 50, 20]}]
+    two = run(
+        "housing_ribs",
+        print_axis="z",
+        inside=[mm(60), mm(80), mm(100)],
+        base="x-",
+        seats=turned,
+        **a,
+    )
+    for key in ("deflection", "stress", "layer_tension", "mass"):
+        assert one[key] == NEAR(two[key], rel=1e-6), key
+
+
+def test_weak_layers_ask_for_more() -> None:
+    p = dict(
+        seats=_seats(50, 300), deflection_max=mm(3), ribs_max=1, **{**BOX, "strength_z": [2, "MPa"]}
+    )
+    weak = run("housing_ribs", print_axis="z", **p)
+    strong = run("housing_ribs", print_axis="z", **{**p, "strength_z": [30, "MPa"]})
+    assert weak["mass"] > strong["mass"] and weak["layer_tension"] <= 1e6 < strong["layer_tension"]
+
+
+def test_softness_across_the_layers() -> None:
+    p = dict(seats=_seats(100, 50), deflection_max=mm(1), **BOX)
+    usual = run("housing_ribs", print_axis="z", **p)
+    assert usual["deflection"] == NEAR(
+        run("housing_ribs", print_axis="z", E_z=[1640, "MPa"], **p)["deflection"]
+    )
+    same = run("housing_ribs", print_axis="z", E_z=[2000, "MPa"], **p)
+    assert same["deflection"] == NEAR(run("housing_ribs", **p)["deflection"], rel=1e-9) and usual["deflection"] > same["deflection"]  # fmt: skip  # noqa: E501
+    assert "needs print_axis" in bad("housing_ribs", E_z=[1, "GPa"], **p) and "needs print_axis" in bad("housing_ribs", supports=True, **p)  # fmt: skip  # noqa: E501
+    assert "0.2 to 1.5" in bad("housing_ribs", print_axis="z", E_z=[100, "MPa"], **p) and "fill" in bad("housing_ribs", fill=0.01, **p)  # fmt: skip  # noqa: E501
+    sheet = dict(material="bambu_petg_basic", inside=[mm(80)] * 3, base="z-", seats=_seats(50, 20), deflection_max=mm(1), wall_min=mm(4))  # fmt: skip  # noqa: E501
+    assert run("housing_ribs", print_axis="z", **sheet)["layer_safety"] > 0

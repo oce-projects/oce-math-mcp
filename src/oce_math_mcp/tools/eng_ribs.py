@@ -15,8 +15,9 @@ from typing import Any
 import numpy as np
 
 from ..envelope import Ctx
+from .common import yes_no
 from .eng_base import choice, fmt_sig, need
-from .eng_design import number, op, sentence
+from .eng_design import number, op, sentence, share
 from .eng_fem import (  # pyright: ignore[reportPrivateUsage]
     _elastic,
     _mises,
@@ -24,6 +25,7 @@ from .eng_fem import (  # pyright: ignore[reportPrivateUsage]
     _Shape,
     solve,
 )
+from .eng_filaments import filament
 from .eng_heat_safety import _set  # pyright: ignore[reportPrivateUsage]
 from .eng_llm import _bad, _count, _opt
 from .eng_printed import _stock  # pyright: ignore[reportPrivateUsage]
@@ -65,6 +67,56 @@ def _material(p: dict[str, Any], ctx: Ctx) -> tuple[Any, np.ndarray, float, floa
     return stock, _elastic(stock.E, 0.38, stock.E, stock.E / 2.76), share * stock.strength, grow
 
 
+class _Print:
+    """How the part is printed: direction of growth, infill between two solid skins."""
+
+    def __init__(self, p: dict[str, Any]) -> None:
+        way = (
+            choice(p, "print_axis", ("x", "y", "z", "-x", "-y", "-z"), "z")
+            if p.get("print_axis") is not None
+            else None
+        )
+        self.axis = None if way is None else "xyz".index(way[-1])
+        self.down = "" if way is None else way[-1] + ("+" if way[0] == "-" else "-")
+        self.supports = yes_no(p, "supports")
+        self.fill, self.shell = share(p, "fill", 1.0), _opt(p, "shell", "length", 1.2e-3)
+        if self.axis is None and p.get("supports") is not None:
+            raise _bad("params.supports needs print_axis.", '{"print_axis": "z"}')
+        if self.fill < 0.05:
+            raise _bad("params.fill is a share: 0.05 to 1, 0.3 for 30 %.")
+
+    def skins(self, t: float) -> float:
+        return min(1.0, 2 * self.shell / t)
+
+    def stiff(self, t: float) -> float:
+        """Stiffness over that of a full wall when it is pulled: bending is better, so it is on the safe side."""
+        return self.skins(t) + (1 - self.skins(t)) * self.fill**2
+
+    def heavy(self, t: float) -> float:
+        return self.skins(t) + (1 - self.skins(t)) * self.fill
+
+    def allows(self, wall: str, along: int) -> bool:
+        """A rib that prints without supports: upright on the side walls, or on the face printed last."""
+        if self.axis is None or self.supports:
+            return True
+        return wall != self.down and (_WALLS[wall][0] == self.axis or along == self.axis)
+
+
+def _layers(c: np.ndarray, axis: int) -> np.ndarray:
+    """Elastic matrix with the layers square to another axis."""
+    order = {0: [2, 1, 0, 4, 3, 5], 1: [0, 2, 1, 5, 4, 3], 2: [0, 1, 2, 3, 4, 5]}[axis]
+    return c[np.ix_(order, order)]
+
+
+def _pull(model: _Model, u: np.ndarray, skip: list[_Shape], axis: int) -> float:
+    """Largest tension that opens the layers."""
+    s, good = model.stress(u)
+    far = good.copy()
+    for shape in skip:
+        far &= ~shape.inside(model.xyz, 1.6 * model.h)
+    return float(np.max(np.where(far, s[:, axis], 0.0), initial=0.0))
+
+
 def _peak(model: _Model, u: np.ndarray, skip: list[_Shape]) -> float:
     s, good = model.stress(u)
     far = good.copy()
@@ -93,7 +145,7 @@ def _peak(model: _Model, u: np.ndarray, skip: list[_Shape]) -> float:
             "rib_max",
             "ribs_max",
         ),
-        *("load_type", "safety", "creep", "density", *_KEYS),
+        *("load_type", "safety", "creep", "density", "fill", "shell", *_KEYS),
     ),
 )
 def _wall(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
@@ -111,6 +163,7 @@ def _wall(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     edges = choice(p, "edges", ("clamped", "supported"), "clamped")
     low = _opt(p, "wall_min", "length", 2e-3)
     high = _opt(p, "wall_max", "length", max(low, min(8e-3, min(a, b) / 6)))
+    printed = _Print(p)
     share = number(p, "rib_share", None, 1.0)
     tall = _opt(p, "rib_max", "length", 15e-3)
     most = _count(p, "ribs_max", 4) if p.get("ribs_max") is not None else 3
@@ -189,7 +242,8 @@ def _wall(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
             model.rho[model.cells[:, 2] > 0] *= share
         u = solve(model)
         move = float(np.max(np.abs(u[2::3]))) * grow
-        return move, _peak(model, u, [s for s, _ in fixed])
+        soft = printed.stiff(t)
+        return move / soft, _peak(model, u, [s for s, _ in fixed]) / soft
 
     found: dict[str, tuple[float, float, int, int, int, float, float]] = {}
     tried, full = 0, True
@@ -203,14 +257,15 @@ def _wall(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     def test(t: float, nx: int, ny: int, k: int, volume: float) -> float:
         """Runs a plan, keeps it when it holds and is the lightest; how far it is from the limits."""
         nonlocal tried, clock, thick
+        weight = volume * printed.heavy(t)
         begin = time.perf_counter()
         move, stress = run(t, nx, ny, k)
         clock, thick = time.perf_counter() - begin, t
         tried += 1
         kind = "ribs" if nx + ny else "plain"
         worst = max(move / limit, stress / allowed)
-        if worst <= 1 and (kind not in found or volume < found[kind][0]):
-            found[kind] = (volume, t, nx, ny, k, move, stress)
+        if worst <= 1 and (kind not in found or weight < found[kind][0]):
+            found[kind] = (weight, t, nx, ny, k, move, stress)
         return worst
 
     # the flat wall by halving, then ribs on thinner walls, from the thick ones, which are fast
@@ -233,7 +288,7 @@ def _wall(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
             if late(t):
                 full = False
                 break
-            if volume >= min((v[0] for v in found.values()), default=math.inf):
+            if volume * printed.heavy(t) >= min((v[0] for v in found.values()), default=math.inf):
                 break
             weight = guess(t, nx, ny, k)
             if weight < wanted:
@@ -325,6 +380,7 @@ class _Housing:
         self.n = [max(4, math.ceil(x / t - 1e-9)) for x in inside]
         self.outer = [(k + 2) * t for k in self.n]
         self.seats = seats
+        self.pull = 0.0  # tension across the layers, written by the check
         self.ribs: list[
             tuple[str, int, int, int]
         ] = []  # wall, axis along the wall, grid line, height in cubes
@@ -412,7 +468,7 @@ class _Housing:
             "load_type",
             "safety",
         ),
-        *("creep", "density", *_KEYS),
+        *("creep", "density", "print_axis", "supports", "fill", "shell", "E_z", *_KEYS),
     ),
 )
 def _housing(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
@@ -463,6 +519,21 @@ def _housing(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     if not any(any(s["force"]) for s in seats):
         raise _bad("params.seats: at least one force is not zero.", example)
     stock, c, allowed, grow = _material(p, ctx)
+    printed = _Print(p)
+    allowed_z = allowed * stock.strength_z / stock.strength
+    if printed.axis is None and p.get("E_z") is not None:
+        raise _bad("params.E_z needs print_axis.", '{"print_axis": "z"}')
+    if printed.axis is not None:
+        known = filament(p["material"]) if isinstance(p.get("material"), str) else None
+        ratio = (
+            0.82
+            if known is None
+            else (known.get("youngs_modulus_z_MPa") or 0.82 * stock.E / 1e6) * 1e6 / stock.E
+        )
+        ez = number(p, "E_z", "pressure", min(ratio, 1.0) * stock.E)
+        if not 0.2 * stock.E <= ez <= 1.5 * stock.E:
+            raise _bad("params.E_z, across the layers, is 0.2 to 1.5 times E.")
+        c = _layers(_elastic(stock.E, 0.38, ez, ez / 2.76), printed.axis)
     limit = _opt(p, "deflection_max", "length", 1e-4)
     low, high = _opt(p, "wall_min", "length", 3e-3), _opt(p, "wall_max", "length", 8e-3)
     if not 1e-3 <= low <= high <= min(inside) / 5 or max(inside) / low > 70:
@@ -479,9 +550,18 @@ def _housing(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         model = h.model(boss)
         u = solve(model)
         moves = h.seat_moves(model, u)
-        far = max(float(np.linalg.norm(x)) for x in moves) * grow
-        stress = _peak(model, u, h.skip)
-        return far <= limit and stress <= allowed, far, stress, model, u, moves
+        soft = printed.stiff(h.t)
+        far = max(float(np.linalg.norm(x)) for x in moves) * grow / soft
+        stress = _peak(model, u, h.skip) / soft
+        h.pull = 0.0 if printed.axis is None else _pull(model, u, h.skip, printed.axis) / soft
+        return (
+            far <= limit and stress <= allowed and h.pull <= allowed_z,
+            far,
+            stress,
+            model,
+            u,
+            moves,
+        )
 
     def late(t: float) -> bool:
         return time.perf_counter() - start + clock * (thick / t) ** 3 > _BUDGET_S
@@ -510,7 +590,7 @@ def _housing(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         h = _Housing(inside, steps[place], seats, base, c)
         fine, far, stress, model, _, moves = run(h)
         if fine:
-            plain = (model.volume, steps[place], far, stress, h, moves)
+            plain = (model.volume * printed.heavy(h.t), steps[place], far, stress, h, moves)
             last = place - 1
         elif plain is None:
             break
@@ -529,15 +609,15 @@ def _housing(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
                 complete = False
                 break
             fine, far, stress, model, u, moves = run(h)
-            if best is not None and model.volume >= best[0]:
+            if best is not None and model.volume * printed.heavy(t) >= best[0]:
                 break
             if fine:
-                best, good = (model.volume, t, far, stress, h, moves), True
+                best, good = (model.volume * printed.heavy(t), t, far, stress, h, moves), True
                 break
             added = 0
             for _, wall, along, line in h.worth(model, u):
                 near = any(w == wall and a == along and abs(k - line) < 3 for w, a, k, _ in h.ribs)
-                if not near and added < 2 and len(h.ribs) < most:
+                if printed.allows(wall, along) and not near and added < 2 and len(h.ribs) < most:
                     h.ribs.append((wall, along, line, rise))
                     added += 1
             if not added:
@@ -567,7 +647,7 @@ def _housing(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         "ribs": ribs,
         "mass": volume * density,
         "tried": tried,
-        "seat_moves": [float(np.linalg.norm(m)) * grow for m in moves],
+        "seat_moves": [float(np.linalg.norm(m)) * grow / printed.stiff(t) for m in moves],
         "deflection": far,
         "stress": stress,
         "safety": allowed / stress if stress else math.inf,
@@ -597,9 +677,33 @@ def _housing(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         for j in range(i):
             if seats[j]["wall"][0] == s["wall"][0]:
                 axis = _WALLS[s["wall"]][0]
-                tilt = (moves[i] - moves[j]) * grow
+                tilt = (moves[i] - moves[j]) * grow / printed.stiff(t)
                 tilt[axis] = 0
                 out["shaft_tilt_deg"] = math.degrees(float(np.linalg.norm(tilt)) / h.outer[axis])
+    if printed.axis is None:
+        ctx.warn(
+            "Printed part: print_axis checks the layers, which hold less, and keeps the ribs that need no supports."
+        )
+    else:
+        out["layer_tension"] = h.pull
+        out["layer_safety"] = allowed_z / h.pull if h.pull else math.inf
+        words.append(
+            f"layers square to {'xyz'[printed.axis]}: {fmt_sig(h.pull / 1e6, 3)} MPa pull them apart, "
+            f"{fmt_sig(allowed_z / 1e6, 3)} allowed"
+        )
+        ctx.warn(
+            f"Printed from {printed.down} upwards"
+            + (
+                ", ribs also where they need supports."
+                if printed.supports
+                else ": every rib prints without supports."
+            )
+            + " The closed box is a model: print it in two halves, open side up, or its ceiling hangs in the air."
+        )
+    if printed.fill < 1 and printed.skins(t) < 1:
+        words.append(
+            f"{fmt_sig(100 * printed.fill, 3)} % infill between skins of {fmt_sig(printed.shell * 1e3, 3)} mm"
+        )
     if not complete:
         ctx.warn(
             "Time was over before every plan was tried: a lighter housing may exist. Larger wall_min makes the "
@@ -612,7 +716,7 @@ def _housing(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
             "wall deflection plain_wall": "m",
             "seat_moves": "m",
             "mass plain_mass": "kg",
-            "stress": "Pa",
+            "stress layer_tension": "Pa",
             "shaft_tilt_deg": "deg",
         },
     )

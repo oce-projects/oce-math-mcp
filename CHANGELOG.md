@@ -2,6 +2,14 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.60.0 - 2027-01-01
+
+Housings optimised for printing, and a device for a motorcycle (D205, D206).
+
+- **`housing_ribs`**: `print_axis`, `E_z`, `strength_z`, `supports`, `fill`, `shell`; results `layer_tension`, `layer_safety`. **`ribbed_wall`**: `fill`, `shell`.
+- **New drawer `outdoor_devices`** in level 18: `lean_sensing`, `lean_switch`, `sealed_box`, `cable_seal`.
+- Guided project `motorcycle_lean_lights`.
+
 ## 0.59.0 - 2027-01-01
 
 Ribs and housings by finite elements, injection moulds from the part to the press (D203, D204).

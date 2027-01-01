@@ -1,0 +1,8 @@
+{
+ "lean_sensing": [{"speed": [60, "km/h"], "radius": 50, "tire_radius": [90, "mm"], "gyro_bias_deg": 0.3}, {"speed": [60, "km/h"], "lean_deg": 30}],
+ "lean_switch": [{"ride": [{"time": 5, "speed": [50, "km/h"]}, {"time": 12, "speed": [50, "km/h"], "lean_deg": 25}, {"time": 4, "speed": [50, "km/h"]}, {"time": 8, "speed": [90, "km/h"], "lean_deg": -30}, {"time": 4, "speed": [90, "km/h"]}, {"time": 10, "speed": 0, "lean_deg": -13}], "on_deg": 12, "off_deg": 8}],
+ "sealed_box": [{"inside": [[90, "mm"], [60, "mm"], [30, "mm"]], "material": "bambu_petg_basic", "depth": 1.5, "power": 0.8, "T_ambient": 50, "screws": 6}, {"inside": [[90, "mm"], [60, "mm"], [30, "mm"]], "material": "bambu_petg_basic", "depth": 1.5, "power": 0.8, "T_ambient": 50, "vent": true}],
+ "cable_seal": [{"cables": [[2.4, "mm"], [2.4, "mm"], [2.4, "mm"], [2.4, "mm"], [2.4, "mm"]], "bond": [0.5, "MPa"], "pull": 15}],
+ "housing_ribs": [{"inside": [[80, "mm"], [80, "mm"], [80, "mm"]], "base": "z-", "material": "bambu_petg_basic", "seats": [{"wall": "y-", "at": [[40, "mm"], [40, "mm"]], "d": [28, "mm"], "force": [50, 150, 0]}], "deflection_max": [0.6, "mm"], "wall_min": [4, "mm"], "print_axis": "z", "fill": 0.3}],
+ "ribbed_wall": [{"a": [80, "mm"], "b": [80, "mm"], "F": 300, "material": "bambu_petg_basic", "deflection_max": [0.4, "mm"], "fill": 0.3}]
+}

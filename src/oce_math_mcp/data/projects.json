@@ -32737,5 +32737,455 @@
    "support plate and pillars: mold_plates with span, when the plates are chosen",
    "fatigue of the mould over many shots: crack_growth"
   ]
+ },
+ {
+  "id": "motorcycle_lean_lights",
+  "title": "Cornering lights switched by the lean of a motorcycle",
+  "profession": "electronics",
+  "goal": "A device that lights the lamp on the inside of a curve: sensors, program, 12 V supply, outputs, watertight printed box under the seat with two screws, sealed cables. Every part is bought, the box is printed.",
+  "inputs": [
+   {
+    "name": "lamp",
+    "ask": "power of one lamp, W",
+    "example": 20
+   },
+   {
+    "name": "V",
+    "ask": "voltage with the engine running",
+    "example": 14
+   },
+   {
+    "name": "wire",
+    "ask": "length of the wire to the lamps, m",
+    "example": 2
+   },
+   {
+    "name": "section",
+    "ask": "its section, mm2",
+    "example": 0.75
+   },
+   {
+    "name": "on",
+    "ask": "lean that switches on, degrees",
+    "example": 12
+   },
+   {
+    "name": "off",
+    "ask": "lean that switches off, degrees",
+    "example": 8
+   },
+   {
+    "name": "v1",
+    "ask": "slow speed, km/h",
+    "example": 50
+   },
+   {
+    "name": "v2",
+    "ask": "fast speed, km/h",
+    "example": 90
+   },
+   {
+    "name": "tyre",
+    "ask": "round of the rear tyre, half of its width, mm",
+    "example": 90
+   },
+   {
+    "name": "stand",
+    "ask": "lean on the side stand, degrees",
+    "example": 13
+   },
+   {
+    "name": "board",
+    "ask": "current of microcontroller, sensor and relay coils, A at 5 V",
+    "example": 0.25
+   },
+   {
+    "name": "sleep",
+    "ask": "current with the motorcycle off, mA: 0 when fed from the ignition",
+    "example": 0.1
+   },
+   {
+    "name": "battery",
+    "ask": "battery, Ah",
+    "example": 8
+   },
+   {
+    "name": "a",
+    "ask": "free length in the box, mm",
+    "example": 90
+   },
+   {
+    "name": "b",
+    "ask": "free width, mm",
+    "example": 60
+   },
+   {
+    "name": "c",
+    "ask": "free height, mm",
+    "example": 30
+   },
+   {
+    "name": "plastic",
+    "ask": "filament of the box",
+    "example": "bambu_petg_basic"
+   },
+   {
+    "name": "depth",
+    "ask": "depth of the water test, m",
+    "example": 1.5
+   },
+   {
+    "name": "hot",
+    "ask": "hottest air under the seat, C",
+    "example": 50
+   },
+   {
+    "name": "cable",
+    "ask": "diameter of a cable, mm",
+    "example": 2.4
+   },
+   {
+    "name": "bond",
+    "ask": "shear strength of the sealing compound on that plastic, MPa: from its sheet",
+    "example": 0.5
+   },
+   {
+    "name": "lid",
+    "ask": "screws of the lid",
+    "example": 6
+   },
+   {
+    "name": "mass",
+    "ask": "mass of the finished box, kg",
+    "example": 0.25
+   },
+   {
+    "name": "shock",
+    "ask": "acceleration of vibration and bumps, in g",
+    "example": 15
+   }
+  ],
+  "steps": [
+   {
+    "name": "lean",
+    "operation": "lean_sensing",
+    "params": {
+     "speed": [
+      "$in.v1",
+      "km/h"
+     ],
+     "lean_deg": 25,
+     "tire_radius": [
+      "$in.tyre",
+      "mm"
+     ],
+     "gyro_bias_deg": 0.3
+    },
+    "why": "what the sensors see: the accelerometer alone is not enough"
+   },
+   {
+    "name": "ride",
+    "operation": "lean_switch",
+    "params": {
+     "on_deg": "$in.on",
+     "off_deg": "$in.off",
+     "ride": [
+      {
+       "time": 5,
+       "speed": [
+        "$in.v1",
+        "km/h"
+       ]
+      },
+      {
+       "time": 12,
+       "speed": [
+        "$in.v1",
+        "km/h"
+       ],
+       "lean_deg": 25
+      },
+      {
+       "time": 4,
+       "speed": [
+        "$in.v1",
+        "km/h"
+       ]
+      },
+      {
+       "time": 8,
+       "speed": [
+        "$in.v2",
+        "km/h"
+       ],
+       "lean_deg": -30
+      },
+      {
+       "time": 4,
+       "speed": [
+        "$in.v2",
+        "km/h"
+       ]
+      }
+     ]
+    },
+    "why": "the program on a simulated ride: long curves on both sides"
+   },
+   {
+    "name": "parked",
+    "operation": "lean_switch",
+    "params": {
+     "on_deg": "$in.on",
+     "off_deg": "$in.off",
+     "ride": [
+      {
+       "time": 10,
+       "speed": 0,
+       "lean_deg": "$in.stand"
+      }
+     ]
+    },
+    "why": "on the side stand no light comes on"
+   },
+   {
+    "name": "lamp",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "P/V",
+     "variables": {
+      "P": "$in.lamp",
+      "V": "$in.V"
+     },
+     "exact_mode": "float"
+    },
+    "why": "current of a lamp, A"
+   },
+   {
+    "name": "fuse",
+    "operation": "power_budget",
+    "params": {
+     "voltage": "$in.V",
+     "length": "$in.wire",
+     "loads": [
+      {
+       "name": "lamp",
+       "power": "$in.lamp"
+      },
+      {
+       "name": "board",
+       "power": 3
+      }
+     ]
+    },
+    "why": "fuse at the battery and wire"
+   },
+   {
+    "name": "drop",
+    "operation": "voltage_drop",
+    "params": {
+     "system": "single_phase",
+     "voltage": "$in.V",
+     "current": "$lamp.float",
+     "length": "$in.wire",
+     "section": "$in.section",
+     "material": "copper",
+     "cos_phi": 1
+    },
+    "why": "voltage lost in the wire"
+   },
+   {
+    "name": "five",
+    "operation": "switching_converter",
+    "params": {
+     "type": "buck",
+     "V_in": "$in.V",
+     "V_out": 5,
+     "I_out": "$in.board",
+     "f": 500000,
+     "ripple_voltage": 0.03
+    },
+    "why": "converter from 12 V to 5 V"
+   },
+   {
+    "name": "coil",
+    "operation": "inductive_clamp",
+    "params": {
+     "L": 0.2,
+     "R": 70,
+     "V": 5,
+     "V_clamp": 0.7,
+     "rate": 1
+    },
+    "why": "diode across the coil of a relay of 5 V"
+   },
+   {
+    "name": "bus",
+    "operation": "digital_line",
+    "params": {
+     "mode": "i2c_pullup",
+     "V": 3.3,
+     "bus_capacitance": 1e-10,
+     "rise_time": 3e-07
+    },
+    "why": "resistors between microcontroller and sensor"
+   },
+   {
+    "name": "rest",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "0.5*C*1000/(I+0.001)/24",
+     "variables": {
+      "C": "$in.battery",
+      "I": "$in.sleep"
+     },
+     "exact_mode": "float"
+    },
+    "why": "days parked until half of the battery is gone"
+   },
+   {
+    "name": "box",
+    "operation": "sealed_box",
+    "params": {
+     "inside": [
+      [
+       "$in.a",
+       "mm"
+      ],
+      [
+       "$in.b",
+       "mm"
+      ],
+      [
+       "$in.c",
+       "mm"
+      ]
+     ],
+     "material": "$in.plastic",
+     "depth": "$in.depth",
+     "power": 1.0,
+     "T_ambient": "$in.hot",
+     "screws": "$in.lid"
+    },
+    "why": "wall, temperature inside, pressures"
+   },
+   {
+    "name": "gasket",
+    "operation": "case_gasket",
+    "params": {
+     "section": "round",
+     "height": [
+      2.5,
+      "mm"
+     ],
+     "hardness": 40,
+     "squeeze": 0.25,
+     "length": "$box.gasket_length",
+     "screws": "$in.lid",
+     "flange_width": [
+      10,
+      "mm"
+     ],
+     "flange_thickness": [
+      6,
+      "mm"
+     ],
+     "pressure": "$box.crush_pressure"
+    },
+    "why": "bought silicone cord under the lid"
+   },
+   {
+    "name": "inserts",
+    "operation": "print_screw",
+    "params": {
+     "size": "M4",
+     "method": "insert",
+     "material": "$in.plastic",
+     "force": "$gasket.force_per_screw",
+     "load_type": "sustained"
+    },
+    "why": "screws of the lid in brass inserts"
+   },
+   {
+    "name": "cables",
+    "operation": "cable_seal",
+    "params": {
+     "cables": [
+      [
+       "$in.cable",
+       "mm"
+      ],
+      [
+       "$in.cable",
+       "mm"
+      ],
+      [
+       "$in.cable",
+       "mm"
+      ],
+      [
+       "$in.cable",
+       "mm"
+      ],
+      [
+       "$in.cable",
+       "mm"
+      ]
+     ],
+     "bond": [
+      "$in.bond",
+      "MPa"
+     ],
+     "pull": 15,
+     "pressure": "$box.crush_pressure"
+    },
+    "why": "supply, ground, two lamps, ignition"
+   },
+   {
+    "name": "shake",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "m*9.81*a/2*2",
+     "variables": {
+      "m": "$in.mass",
+      "a": "$in.shock"
+     },
+     "exact_mode": "float"
+    },
+    "why": "force on one of the two fixing screws when it takes all of the bump, N"
+   },
+   {
+    "name": "fixing",
+    "operation": "print_screw",
+    "params": {
+     "size": "M5",
+     "method": "through",
+     "material": "$in.plastic",
+     "force": "$shake.float",
+     "load_type": "cyclic",
+     "cycles": 1000000
+    },
+    "why": "ears of the box under the two screws"
+   }
+  ],
+  "design_rules": [
+   "Sensor: a six-axis chip (accelerometer and gyroscope). The accelerometer alone reads zero in a curve. Fix it rigidly, and let the program learn which way it is mounted.",
+   "Take the zero of the gyroscope at every stop, with the motorcycle still.",
+   "Parts for vehicles: a converter that stands 40 V or more, a TVS diode at the input, a diode against reversed wires, a fuse near the battery. The 12 V of a motorcycle has peaks far above 14 V.",
+   "Relay or transistor: a high-side switch for vehicles has no contacts that vibrate. With relays: coil driven by a transistor, never by the pin; contact rated for the cold current of the lamp.",
+   "Outputs off at start, at reset and when the sensor does not answer; watchdog on. Never both lamps lost because of this device: the original lights stay untouched.",
+   "Two ears outside the gasket for the two fixing screws, with washers and rubber pads; lid screws are others.",
+   "Cables leave downwards with a drip loop, clamped before the seal; strip and tin each wire inside the compound.",
+   "Before the road: approval marks of the lamps and rules of the country."
+  ],
+  "not_covered": [
+   "the circuit diagram and the board: a program for circuits",
+   "the program of the microcontroller: lean_switch gives its formula",
+   "the 3D model of the box: a program that draws",
+   "tests of the 12 V peaks (ISO 7637-2, ISO 16750-2) and the approval for the road",
+   "the water test: a box is IP68 only after it has passed it"
+  ]
  }
 ]

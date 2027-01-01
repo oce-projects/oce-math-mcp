@@ -371,7 +371,17 @@
   ["save material in a printed cover with ribs", "ribbed_wall"],
   ["optimise a gearbox housing with ribs", "housing_ribs"],
   ["lightest housing for the bearing loads", "housing_ribs"],
-  ["gearbox case wall thickness", "housing_ribs"]
+  ["gearbox case wall thickness", "housing_ribs"],
+  ["lean angle of a motorcycle from gyroscope and accelerometer", "lean_sensing"],
+  ["lean angle of a motorcycle in a curve from speed and radius", "lean_sensing"],
+  ["switch the lights when the motorcycle leans", "lean_switch"],
+  ["cornering lights with an ESP32 and an IMU", "lean_switch"],
+  ["waterproof enclosure IP68", "sealed_box"],
+  ["temperature inside a sealed electronics box", "sealed_box"],
+  ["breather membrane for a closed box that heats up", "sealed_box"],
+  ["potting compound silicone sealing cables", "cable_seal"],
+  ["watertight cable entry with silicone", "cable_seal"],
+  ["lightest printed housing without supports", "housing_ribs"]
  ],
  "held_out": [
   ["how thick must the wall of a gas cylinder be", "pressure_vessel"],

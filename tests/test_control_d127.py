@@ -55,7 +55,7 @@ def test_drawer_and_level_18() -> None:
     )  # D186: the drawer was full
     assert "sampling" in parts.ops
     lv = next(x for x in levels.LEVELS if x.number == 18)
-    assert lv.tools == ("control_signals",)
+    assert lv.tools == ("control_signals", "outdoor_devices")
 
 
 # ------------------------------------------------------------------ tf_analysis
