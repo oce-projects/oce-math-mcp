@@ -1,6 +1,6 @@
 # Guided projects
 
-193 chains of calculations, run by the tool `projects`. This page is written by
+195 chains of calculations, run by the tool `projects`. This page is written by
 `tools/docs/projects_page.py` from the data of the package: do not edit it by hand.
 
 The projects help and check a design. They do not replace the standards in force or a professional.
@@ -85,6 +85,8 @@ steps that it contains; it is named in their details. The others have no such co
 | [`split_ring_gearbox`](#split_ring_gearbox) | Compound planetary gearbox with two rings | Ratio of 40 to 200 in one flat printed stage. |
 | [`friction_variator`](#friction_variator) | Mechanical speed variator with a friction wheel | Speed changed by hand while it turns, and a gearbox behind it. |
 | [`split_case_sealing`](#split_case_sealing) | Split case: gasket, screws and heat of the motor | Two printed halves that close without leaks, and a motor that does not soften them. |
+| [`slotted_profile_frame`](#slotted_profile_frame) | Bench or machine frame of slotted aluminium profiles | Choose the profile of the beams, check the posts, the brackets and the feet of a bolted frame. |
+| [`welded_tube_frame`](#welded_tube_frame) | Welded frame of square tube | Choose the tube of the beams and the welds of a welded frame. |
 
 ## Electronics
 
@@ -6169,3 +6171,70 @@ Rules for the shape:
 - Keep the motor outside the sealed room, its face on a metal plate with fins.
 
 Not computed: chemical resistance of the TPU: most resist mineral oil and grease, few hot water.
+
+### `slotted_profile_frame`
+
+Bench or machine frame of slotted aluminium profiles. Choose the profile of the beams, check the posts, the brackets and the feet of a bolted frame.
+
+Inputs:
+
+- `maker`: maker of the profiles: Bosch Rexroth, item or Alusic (example: `"Bosch Rexroth"`)
+- `L`: longest beam between two posts, mm (example: `1200`)
+- `F`: load in the middle of that beam, N (example: `1000`)
+- `f`: largest deflection, mm (example: `2`)
+- `H`: height of the posts, mm (example: `900`)
+- `W`: whole load on the frame, N (example: `3000`)
+- `posts`: number of posts (example: `4`)
+- `slot`: slot of the profiles (example: `10`)
+- `br`: bracket, as wide as the profile (example: `"45x45"`)
+- `foot`: levelling foot (example: `"M12 D44 L85"`)
+
+Steps:
+
+1. `beam`, with `slotted_profile`: lightest profile that holds and stays stiff
+2. `post`, with `math_eval`: load of a post: one may not touch the floor, and twice for safety, N. Formula: `W/(n-1)*2`, W = `W`, n = `posts`
+3. `euler`, with `math_eval`: buckling load of a post of the same profile, free at the top, weaker of its axes as the beam lies, N. Formula: `pi^2*70000000000*I/(2*H/1000)^2`, I = `beam.I_other`, H = `H`
+4. `sure`, with `math_eval`: must be 1 or more. Formula: `a/b`, a = `euler`, b = `post`
+5. `bracket`, with `part_size`: force and moment of the bracket. Fixed: `standard = "Slot bracket"`
+6. `joint`, with `math_eval`: moment of one bracket over that of a stiff joint, F L/8: below 2, two brackets or consider the beam simply supported. Formula: `m/(F*L/1000/8)`, m = `bracket.moment_1`, F = `F`, L = `L`
+7. `shear`, with `math_eval`: force of one bracket over half the load: 2 or more. Formula: `f/(F/2)`, f = `bracket.force`, F = `F`
+8. `foot`, with `part_size`: foot. Fixed: `standard = "Levelling foot"`
+9. `feet`, with `math_eval`: must be 1 or more. Formula: `f/p`, f = `foot.force`, p = `post`
+
+Rules for the shape:
+
+- Lay the tall side of the profile upright under the load.
+- Posts go to the floor in one piece, beams sit between them or on top: weight on metal, not on the friction of a nut.
+- A frame without diagonals or panels sways: brackets on both sides of each joint or a panel screwed in the slots.
+- T-nuts slide under shocks: pin the joints that carry a side load.
+
+Not computed: swaying and vibrations of the whole frame: frame and frame_vibration; brackets of other makers.
+
+### `welded_tube_frame`
+
+Welded frame of square tube. Choose the tube of the beams and the welds of a welded frame.
+
+Inputs:
+
+- `L`: longest beam, mm (example: `1500`)
+- `F`: load in its middle, N (example: `5000`)
+- `fy`: yield of the steel, MPa (example: `235`)
+- `s`: safety (example: `2`)
+- `f`: largest deflection, mm (example: `4`)
+- `a`: throat of the welds, mm (example: `3`)
+
+Steps:
+
+1. `W`, with `math_eval`: section modulus, simply supported, m3. Formula: `F*L/1000/4*s/(fy*1000000)`, F = `F`, L = `L`, s = `s`, fy = `fy`
+2. `I`, with `math_eval`: moment of inertia for the deflection, m4. Formula: `F*(L/1000)^3/(48*210000000000*f/1000)`, F = `F`, L = `L`, f = `f`
+3. `tube`, with `steel_profile`: lightest square tube that is made. Fixed: `series = "SHS", forming = "cold"`
+4. `line`, with `math_eval`: length of weld around the tube, corners left out, m. Formula: `4*(b-3*t)`, b = `tube.b`, t = `tube.t`
+5. `weld`, with `weld_fillet`: weld around one end, whole load on one end. Fixed: `steel = "S235"`
+6. `thin`, with `math_eval`: wall over throat: 1 or more. Formula: `t*1000/a`, t = `tube.t`, a = `a`
+
+Rules for the shape:
+
+- Close the ends of the tubes or drill a hole for the zinc bath.
+- Weld opposite sides in turn: the frame pulls itself out of square.
+
+Not computed: stiff corners: frame; fatigue of the welds.

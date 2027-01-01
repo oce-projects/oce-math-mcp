@@ -5,7 +5,7 @@
 
 ## Badges
 
-![Version](https://img.shields.io/badge/version-0.56.0-blue)
+![Version](https://img.shields.io/badge/version-0.57.0-blue)
 ![Python](https://img.shields.io/badge/python-3.12%2B-blue)
 ![Platform](https://img.shields.io/badge/platform-windows%20%7C%20linux-lightgrey)
 ![License](https://img.shields.io/badge/license-Apache--2.0-green)
@@ -13,20 +13,20 @@
 A mathematics MCP (Model Context Protocol) server for any language model that can call tools, local
 or hosted, through any MCP client. It lets the model work on calculations that it cannot do in its
 head: exact arithmetic, symbolic algebra, calculus, number theory, numerical methods, answer checking,
-the Italian calendar, 3D geometry for CAD/CNC, formal proofs in Lean 4 and 692 engineering, physics,
+the Italian calendar, 3D geometry for CAD/CNC, formal proofs in Lean 4 and 693 engineering, physics,
 chemistry and AI-model operations (memory and speed, hardware, quantization, architecture, training, search).
-It also holds 193 [guided projects](docs/PROJECTS.md), from a scaffold to a circuit board: it says what to ask, runs
+It also holds 195 [guided projects](docs/PROJECTS.md), from a scaffold to a circuit board: it says what to ask, runs
 every calculation in order and passes each result to the next one.
 
 Any AI with MCP access can use it, local or in the cloud: assistants such as Claude Code, Claude Desktop,
 OpenAI Codex and Gemini CLI, and local models run through an MCP client. A model without an MCP client
 can use the same tools as function definitions (step 4).
 
-**Status: version 0.56.0.** All 85 tools answer: the 10 computation tools, the 4 largest split into
+**Status: version 0.57.0.** All 85 tools answer: the 10 computation tools, the 4 largest split into
 drawers of at most 12 operations (decision D122), grouped into 55 numbered levels that a client can
 list one by one (decision D123, table in "Levels" below). Levels 16-55 were added one subject at a
-time (decisions D124-D197); level 10 has 2D and 3D frames (decision D126). The contract defines 823
-operations and all 823 are implemented (for `eng_calc` a test compares the contract with the code).
+time (decisions D124-D198); level 10 has 2D and 3D frames (decision D126). The contract defines 824
+operations and all 824 are implemented (for `eng_calc` a test compares the contract with the code).
 
 ## Quick start
 
@@ -138,14 +138,14 @@ calls with known answers. It prints a JSON report and exits with code 0 only if 
 ```json
 {
   "ok": true,
-  "server_version": "0.56.0",
+  "server_version": "0.57.0",
   "python": "3.12.13",
   "tools": 85,
   "checks": [
     {
       "name": "initialize",
       "ok": true,
-      "detail": "oce-math-mcp 0.56.0"
+      "detail": "oce-math-mcp 0.57.0"
     },
     {
       "name": "tools/list",
@@ -238,8 +238,8 @@ Only `lean_check` needs it. See [Lean 4 and Mathlib](#lean-4-and-mathlib).
 
 ### Platform
 
-Version 0.56.0 was tested on Ubuntu 22.04 (x86_64) with Python 3.12.13 (2026-12-31): `--self-check`
-passes and the test suite gives 5,087 passed and 9 skipped (Lean and `pyarrow` not installed). Earlier
+Version 0.57.0 was tested on Ubuntu 22.04 (x86_64) with Python 3.12.13 (2026-12-31): `--self-check`
+passes and the test suite gives 5,118 passed and 9 skipped (Lean and `pyarrow` not installed). Earlier
 versions were also tested on Windows 10 with Python 3.12.13 and 3.13.13; this one was not. On Linux the memory
 limit of the computing process is `RLIMIT_AS`: `/proc/<pid>/limits` of a worker shows 1,073,741,824
 bytes for `memory_mb = 1024`, and a 12.8 GB array is refused. Not tested: Lean on Linux, and macOS.
@@ -306,7 +306,7 @@ computation tools instead; every name of both sets can always be called.
 | `electrical_installations` | voltage drop, short circuit, overload, earthing, disconnection times, losses and economic section of cables; ampacity of cables, selectivity, transformers, dc side of solar panels; creepage and clearance, mains filters | 12 |
 | `electrical_loads` | demand of a panel, power-factor correction, motor starting, lighting, lightning risk, strings of solar modules, power supply of a machine; cooling of cabinets, ignition and starter of an engine; drives and braking, harmonics, generating sets | 12 |
 | `acoustics_building` | reverberation, sound insulation, noise, room modes, absorbers, U-value, Glaser, heat load; roofs, heated floors, greenhouses, duct networks | 12 |
-| `materials` | composites and laminates, fracture mechanics, crack growth, creep, strain life, rainflow, diffusion; hydrogen in steels; finite elements of a solid part; data sheets of 91 printing filaments | 11 |
+| `materials` | composites and laminates, fracture mechanics, crack growth, creep, strain life, rainflow, diffusion; hydrogen in steels; finite elements of a solid part; data sheets of 116 printing filaments; slotted aluminium profiles chosen from the load | 12 |
 | `nuclear_radiation` | reactor criticality and kinetics, decay heat, shielding, gamma dose, ICRP weighting, counting | 8 |
 | `llm_inference` | language models at inference: memory, KV cache, reading and writing speed, drafts, experts, conversations, queues | 8 |
 | `computer_hardware` | computer hardware: memory bandwidth, clocks, peak speed, caches, disks, PCI Express, NVLink and Ethernet, chip power, cost of computing, power supply | 12 |
@@ -364,7 +364,7 @@ The full contract (names, JSON schemas, examples) is in `docs/spec/SPEC_OCE_MATH
 ### Projects: from a formula to a whole design
 
 A design is a chain of calculations: which ones, in which order, and which result enters the next one. The tool
-`projects` (level 1) holds 193 guided projects for ten trades; the list is in [docs/PROJECTS.md](docs/PROJECTS.md).
+`projects` (level 1) holds 195 guided projects for ten trades; the list is in [docs/PROJECTS.md](docs/PROJECTS.md).
 
 | Operation | `params` | What it does |
 |---|---|---|
@@ -452,7 +452,7 @@ reading all their schemas. With `OCE_MATH_TOOLSET=auto` the server lists three t
 | Tool | What it does |
 |---|---|
 | `find_calculation` | the model says in a few words, in plain English, what it needs (it translates the words of its user); it gets the best operations with their keys and an example, and the guided projects for a whole machine |
-| `calculate` | runs any of the 823 operations |
+| `calculate` | runs any of the 824 operations |
 | `math_eval` | plain arithmetic |
 
 ```text
@@ -534,7 +534,7 @@ and `OCE_MATH_LEVELS` lists only the chosen ones:
 - A wrong value stops the server at start with a message that gives the valid levels.
 - The numbers never change once released: new levels are added at the end.
 
-Level 1 lists 3 tools in 3,890 characters of schema; all 85 drawers take 249,394. The size of every
+Level 1 lists 3 tools in 3,890 characters of schema; all 85 drawers take 249,757. The size of every
 level is in the spec (`docs/spec/SPEC_OCE_MATH_MCP_V3.md`, section "Levels").
 
 Levels 1-17 stay below 64,434 characters (OpenAI functions, compact JSON): the size of the tools of
@@ -675,7 +675,7 @@ one scans the repo for personal data before publication.
 
 ## Documents
 
-- `docs/PROJECTS.md`: the 193 guided projects, with inputs, steps and what is not computed
+- `docs/PROJECTS.md`: the 195 guided projects, with inputs, steps and what is not computed
 - `docs/spec/SPEC_OCE_MATH_MCP_V3.md`: contract of the 10 tools and table of the 85 drawers
 - `docs/DECISIONS.md`: decision log (the D numbers quoted in the code)
 - `docs/BENCHMARK.md`: measured times

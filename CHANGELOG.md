@@ -2,6 +2,17 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.57.0 - 2027-01-01
+
+Profiles for welded and bolted frames (D198).
+
+- **`slotted_profile`** (drawer `materials`): 295 slotted aluminium profiles (97 Bosch Rexroth, 152 item, 46 Alusic); by name, or the lightest for a span, a load, a
+  deflection and a pull on the slot.
+- **`steel_profile`**: UPE, T, FL, SQ, RD, HEX, bent sheet U, C, LB, Z with `bend_radius`; 111 angles with the radii of EN 10056-1;
+  1,088 sizes of hollow sections; `series` SHS, RHS, CHS, L, UPE; shear centre and warping constant of UPE.
+- **`part_size`**: 9 tables of accessories of slotted profiles.
+- Guided projects `slotted_profile_frame`, `welded_tube_frame`.
+
 ## 0.56.0 - 2027-01-01
 
 Every family of gearbox designed from start to end, and the standard parts that go with it (D197).

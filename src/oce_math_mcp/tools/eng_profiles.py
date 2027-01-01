@@ -1,9 +1,10 @@
 """eng_calc: rolled steel profiles by name (D183).
 
-Dimensions of IPE, HEA, HEB, HEM, HEAA and UPN (EN 10365) are in `data/steel_profiles.json`, compared by a script between
+Dimensions of IPE, HEA, HEB, HEM, HEAA, UPN and UPE (EN 10365) are in `data/steel_profiles.json`, compared by a script between
 two public lists. Everything else is computed from the dimensions: I sections with their root fillets (torsion constant with
 the usual formula of the makers), hollow sections with the corner radii of EN 10210 (hot) or EN 10219 (cold), equal and unequal
-angles with sharp corners, UPN with the sloping flanges as a polygon.
+angles with the radii of EN 10056-1, UPN with the sloping flanges as a polygon. T sections, bars and sheet bent to U, C, L or Z
+are worked out from the sizes in their name (D198).
 """
 
 from __future__ import annotations
@@ -20,7 +21,7 @@ import numpy as np
 from ..envelope import Ctx
 from .eng_base import choice, fmt_sig, need, qty
 from .eng_design import number, op
-from .eng_llm import _bad
+from .eng_llm import _bad, _opt
 
 _EXAMPLE = '{"profile": "IPE 200"}'
 _I_SERIES = ("IPE", "HEA", "HEB", "HEM", "HEAA")
@@ -32,9 +33,24 @@ _FILLET_OWN = 1 / 3 - math.pi / 16 - (1 / 6) ** 2 / _FILLET_A
 
 
 @cache
+def _file() -> dict[str, Any]:
+    return json.loads(
+        resources.files("oce_math_mcp").joinpath("data/steel_profiles.json").read_text("utf-8")
+    )
+
+
 def _data() -> dict[str, dict[str, list[float]]]:
-    text = resources.files("oce_math_mcp").joinpath("data/steel_profiles.json").read_text("utf-8")
-    return json.loads(text)["series"]
+    return _file()["series"]
+
+
+def _listed(series: str, cold: bool) -> list[str]:
+    """Names of the sizes that are made."""
+    if series in _data():
+        return [f"{series} {k}" for k in _data()[series]]
+    if series == "L":
+        return [f"L {k}" for k in _file()["angles"]]
+    key = series if series == "CHS" else f"{series} {'cold' if cold else 'hot'}"
+    return [f"{series} {k}x{t:g}" for k, walls in _file()["sizes"][key].items() for t in walls]
 
 
 def polygon(points: np.ndarray) -> tuple[float, float, float, float, float, float]:
@@ -222,8 +238,166 @@ def _round_tube(d: float, t: float) -> dict[str, float]:
     }
 
 
-def _angle(h: float, b: float, t: float) -> dict[str, float]:
-    pts = np.array([[0, 0], [b, 0], [b, t], [t, t], [t, h], [0, h]])
+def outline(points: list[tuple[float, float, float]], n: int = 24) -> np.ndarray:
+    """Closed polygon with a round corner of radius r at each point (z, y, r)."""
+    out: list[np.ndarray] = []
+    for i, (z, y, r) in enumerate(points):
+        here = np.array([z, y])
+        if r <= 0:
+            out.append(here)
+            continue
+        back, ahead = (np.array(points[(i + k) % len(points)][:2]) - here for k in (-1, 1))
+        back, ahead = back / np.linalg.norm(back), ahead / np.linalg.norm(ahead)
+        half = math.acos(float(np.clip(back @ ahead, -1, 1))) / 2
+        start, stop = here + back * r / math.tan(half), here + ahead * r / math.tan(half)
+        centre = here + (back + ahead) / np.linalg.norm(back + ahead) * r / math.sin(half)
+        a0, a1 = (math.atan2(*(q - centre)[::-1]) for q in (start, stop))
+        turn = (a1 - a0 + math.pi) % (2 * math.pi) - math.pi
+        out += [
+            centre + r * np.array([math.cos(a), math.sin(a)])
+            for a in a0 + turn * np.linspace(0, 1, n + 1)
+        ]
+    return np.array(out)
+
+
+def _solid(pts: np.ndarray, torsion: float) -> dict[str, float]:
+    """Properties of any outline; the torsion constant comes from its parts."""
+    area, zs, ys, iy, iz, iyz = polygon(pts)
+    low, high = pts.min(axis=0), pts.max(axis=0)
+    out = {
+        "A": area,
+        "Iy": iy,
+        "Iz": iz,
+        "Wel_y": iy / max(ys - low[1], high[1] - ys),
+        "Wel_z": iz / max(zs - low[0], high[0] - zs),
+        "Wpl_y": half_moment([(1.0, pts)], 1),
+        "Wpl_z": half_moment([(1.0, pts)], 0),
+        "It": torsion,
+    }
+    if abs(iyz) > 1e-9 * max(iy, iz):
+        mean, half = (iy + iz) / 2, math.hypot((iy - iz) / 2, iyz)
+        out |= {"I_max": mean + half, "I_min": mean - half}
+    if abs(zs - (low[0] + high[0]) / 2) > 1e-9:
+        out["centroid_z"] = float(zs - low[0])
+    if abs(ys - (low[1] + high[1]) / 2) > 1e-9:
+        out["centroid_y"] = float(ys - low[1])
+    return {k: float(v) for k, v in out.items()}
+
+
+def _upe(h: float, b: float, tw: float, tf: float, r: float) -> dict[str, float]:
+    pts = outline(
+        [
+            (0, 0, 0),
+            (b, 0, 0),
+            (b, tf, 0),
+            (tw, tf, r),
+            (tw, h - tf, r),
+            (b, h - tf, 0),
+            (b, h, 0),
+            (0, h, 0),
+        ]
+    )
+    f, w = b - tw / 2, h - tf  # middle lines
+    # the two corners: circle D inside the joint, factor of El Darwish and Johnston; the free ends take away 0.21 tf^4 each
+    ring = 2 * (3 * r + tw + tf - math.sqrt(2 * (2 * r + tw) * (2 * r + tf)))
+    joint = (
+        -0.0908
+        + 0.2621 * tw / tf
+        + 0.1231 * r / tf
+        - 0.0752 * tw * r / tf**2
+        - 0.0945 * (tw / tf) ** 2
+    )
+    out = _solid(
+        pts, (2 * b * tf**3 + (h - 2 * tf) * tw**3) / 3 + 2 * joint * ring**4 - 0.42 * tf**4
+    )
+    down = 6 * f * tf + w * tw
+    return out | {
+        "Iw": tf * f**3 * w * w / 12 * (3 * f * tf + 2 * w * tw) / down,
+        "shear_centre": 3 * f * f * tf / down - tw / 2,
+        "Av_z": out["A"] - 2 * b * tf + (tw + r) * tf,
+    }
+
+
+def _bent(kind: str, sizes: list[float], r: float) -> tuple[dict[str, float], dict[str, float]]:
+    """Sheet bent to U (height, flange), C (height, flange, lip), L or Z; r is the inside radius of the bends."""
+    t = sizes[-1]
+    if kind == "C":
+        h, b, lip = sizes[:3]
+        line = [(b, lip), (b, 0), (0, 0), (0, h), (b, h), (b, h - lip)]
+    elif kind == "Z":
+        h, b = sizes[:2]
+        line = [(b, 0), (0, 0), (0, h - t), (-b + t, h - t)]
+    elif kind == "U":
+        h, b = sizes[:2]
+        line = [(b, 0), (0, 0), (0, h), (b, h)]
+    else:
+        h, b = sizes[:2]
+        line = [(b, 0), (0, 0), (0, h)]
+    # the line is the outside face, except in the second bend of a Z where it is the inside one
+    least = min(sizes[:-1]) if kind != "C" else min(h - 2 * t, b - t, sizes[2])
+    if t <= 0 or least <= t + r or h <= 2 * (t + r) * (kind != "L"):
+        raise _bad(
+            "params.profile: the bends do not fit in these sizes: thinner sheet or smaller bend_radius."
+        )
+    one = np.array(line, float)
+    side = []
+    for i in range(len(one)):  # the other face: each straight piece moved by t to its left or right
+        cuts = []
+        for j in (i - 1, i):
+            if 0 <= j < len(one) - 1:
+                u = one[j + 1] - one[j]
+                u = u / np.linalg.norm(u)
+                cuts.append((one[j] + t * np.array([u[1], -u[0]]), u))
+        if len(cuts) == 1:
+            p0, u = cuts[0]
+            side.append(p0 + u * float(u @ (one[i] - p0)))
+        else:
+            (p0, u), (p1, v) = cuts
+            k = np.linalg.solve(np.array([u, -v]).T, p1 - p0)
+            side.append(p0 + k[0] * u)
+    other = np.array(side)
+    corners: list[tuple[float, float, float]] = []
+    for face, back in ((one, other), (other[::-1], one[::-1])):
+        for i, q in enumerate(face):
+            inner = 0 < i < len(face) - 1
+            # the face on the outside of the bend is farther from the middle of the two neighbours
+            mid = (face[i - 1] + face[(i + 1) % len(face)]) / 2
+            far = np.linalg.norm(q - mid) > np.linalg.norm(
+                back[i] - (back[i - 1] + back[(i + 1) % len(back)]) / 2
+            )
+            corners.append((float(q[0]), float(q[1]), (r + t if far else r) if inner else 0.0))
+    pts = outline(corners)
+    length = polygon(pts)[0] / t
+    return {"h": h, "b": b, "t": t, "bend_radius": r}, _solid(pts, length * t**3 / 3)
+
+
+def _tee(h: float, b: float, t: float, r: float = 0.0) -> dict[str, float]:
+    w = t / 2
+    pts = outline(
+        [
+            (-b / 2, h, 0),
+            (-b / 2, h - t, 0),
+            (-w, h - t, r),
+            (-w, 0, 0),
+            (w, 0, 0),
+            (w, h - t, r),
+            (b / 2, h - t, 0),
+            (b / 2, h, 0),
+        ]
+    )
+    return _solid(pts, (b + h - t) * t**3 / 3)
+
+
+def _bar(h: float, b: float) -> dict[str, float]:
+    a, c = max(h, b), min(h, b)
+    torsion = a * c**3 * (1 / 3 - 0.21 * c / a * (1 - (c / a) ** 4 / 12))
+    return _solid(np.array([[0, 0], [b, 0], [b, h], [0, h]], float), torsion) | {
+        "Av_z": h * b * 5 / 6
+    }
+
+
+def _angle(h: float, b: float, t: float, r1: float = 0.0, r2: float = 0.0) -> dict[str, float]:
+    pts = outline([(0, 0, 0), (b, 0, 0), (b, t, r2), (t, t, r1), (t, h, r2), (0, h, 0)])
     area, zs, ys, iy, iz, iyz = polygon(pts)
     mean, half = (iy + iz) / 2, math.hypot((iy - iz) / 2, iyz)
     return {
@@ -246,7 +420,9 @@ def _sizes(names: tuple[str, ...], values: list[float]) -> dict[str, float]:
     return dict(zip(names, values, strict=True))
 
 
-def _by_name(name: str, cold: bool) -> tuple[str, dict[str, float], dict[str, float]]:
+def _by_name(
+    name: str, cold: bool, bend: float | None = None
+) -> tuple[str, dict[str, float], dict[str, float]]:
     text = (
         re.sub(r"[\s\-_]+", "", name.upper()).replace("×", "X").replace("*", "X").replace("MM", "")
     )
@@ -265,12 +441,22 @@ def _by_name(name: str, cold: bool) -> tuple[str, dict[str, float], dict[str, fl
         v = [x / 1000 for x in row]
         if kind == "UPN":
             return f"{kind} {rest}", _sizes(("h", "b", "tw", "tf"), v), _channel(*v)
-        return f"{kind} {rest}", _sizes(("h", "b", "tw", "tf", "r"), v), _i_section(*v)
+        make = _upe if kind == "UPE" else _i_section
+        return f"{kind} {rest}", _sizes(("h", "b", "tw", "tf", "r"), v), make(*v)
     try:
         nums = [float(x) / 1000 for x in rest.split("X")]
     except ValueError:
         nums = []
+    if kind in ("SQ", "RD", "ROUND", "HEX", "BAR", "FL", "FLAT") and len(nums) in (1, 2):
+        return _by_bar(kind, rest, nums)
     kind = {"RO": "CHS", "TUBE": "CHS", "SQ": "SHS", "RHS": "RHS", "LNP": "L"}.get(kind, kind)
+    if kind in ("U", "C", "Z", "LB") and len(nums) == (4 if kind == "C" else 3):
+        size, found = _bent(kind, nums, nums[-1] if bend is None else bend)
+        return f"{kind} {rest}", size, found
+    if kind == "T" and len(nums) in (2, 3):
+        h, b, t = (nums[0], nums[0], nums[1]) if len(nums) == 2 else nums
+        if 0 < t < min(h, b):
+            return f"T {rest}", {"h": h, "b": b, "t": t}, _tee(h, b, t)
     if kind == "SHS" and len(nums) == 2:
         nums = [nums[0], *nums]
     if kind in ("RHS", "SHS") and len(nums) == 3:
@@ -289,8 +475,48 @@ def _by_name(name: str, cold: bool) -> tuple[str, dict[str, float], dict[str, fl
     if kind == "L" and len(nums) in (2, 3):
         h, b, t = (nums[0], nums[0], nums[1]) if len(nums) == 2 else nums
         if 0 < t < min(h, b):
-            return f"{kind} {rest}", {"h": h, "b": b, "t": t}, _angle(h, b, t)
+            legs = sorted((h, b), reverse=True)
+            key = "x".join(f"{x * 1e3:g}" for x in ([h, t] if h == b else [*legs, t]))
+            row = _file()["angles"].get(key)
+            size = {"h": h, "b": b, "t": t}
+            if row:
+                size |= {"r": row[3] / 1e3, "r2": row[4] / 1e3}
+                return f"{kind} {rest}", size, _angle(h, b, t, row[3] / 1e3, row[4] / 1e3)
+            return f"{kind} {rest}", size, _angle(h, b, t)
     raise _bad(f"params.profile: {name!r} is not a known profile.", _EXAMPLE)
+
+
+def _by_bar(
+    kind: str, rest: str, nums: list[float]
+) -> tuple[str, dict[str, float], dict[str, float]]:
+    """Solid bars: FL 50x5, SQ 20, RD 20, HEX 17."""
+    if min(nums) <= 0:
+        raise _bad("params.profile: sizes of a bar are positive.", _EXAMPLE)
+    if kind in ("FL", "FLAT", "BAR") and len(nums) == 2:
+        h, b = max(nums), min(nums)
+        return f"FL {rest}", {"h": h, "b": b}, _bar(h, b)
+    if len(nums) == 2:
+        if kind == "SQ":  # a square tube written SQ 40x3
+            return _by_name(f"SHS{rest}", False)
+        raise _bad("params.profile: RD 20, SQ 20 and HEX 17 have one size.", _EXAMPLE)
+    d = nums[0]
+    if kind == "SQ":
+        return f"SQ {rest}", {"h": d, "b": d}, _bar(d, d)
+    if kind in ("RD", "ROUND"):
+        i = math.pi * d**4 / 64
+        w = {"Wel_y": 2 * i / d, "Wel_z": 2 * i / d, "Wpl_y": d**3 / 6, "Wpl_z": d**3 / 6}
+        return (
+            f"RD {rest}",
+            {"d": d},
+            {"A": math.pi * d * d / 4, "Iy": i, "Iz": i, **w, "It": 2 * i},
+        )
+    if kind == "HEX":
+        side = d / math.sqrt(3)
+        pts = np.array(
+            [[side * math.cos(k * math.pi / 3), side * math.sin(k * math.pi / 3)] for k in range(6)]
+        )
+        return f"HEX {rest}", {"h": d}, _solid(pts, 0.1154 * d**4)
+    raise _bad("params.profile: a flat bar has two sizes, FL 50x5.", _EXAMPLE)
 
 
 def _class(size: dict[str, float], kind: str, fy: float) -> tuple[int, int]:
@@ -318,17 +544,18 @@ def _class(size: dict[str, float], kind: str, fy: float) -> tuple[int, int]:
 
 @op(
     "steel_profile",
-    ("profile", "series", "W_needed", "I_needed", "A_needed", "plastic", "fy", "rho", "forming", "length"),
+    ("profile", "series", "W_needed", "I_needed", "A_needed", "plastic", "fy", "rho", "forming", "length", "bend_radius"),
 )  # fmt: skip
 def _profile(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     cold = choice(p, "forming", ("hot", "cold"), "hot") == "cold"
     rho = number(p, "rho", "density", 7850.0)
     ctx.formula = (
-        "geometry of the rolled section with its fillets; It = sum(b t^3)/3 with the root term (I), Bredt (tubes); Iw = tf "
+        "geometry of the rolled section with its fillets; It = sum(b t^3)/3 with the root term (I), Bredt "
+        "(tubes); Iw = tf "
         "b^3 (h - tf)^2 / 24; class of EN 1993-1-1 table 5.2"
     )
     if p.get("profile") is None:
-        series = choice(p, "series", (*_I_SERIES, "UPN"))
+        series = choice(p, "series", (*_I_SERIES, "UPN", "UPE", "SHS", "RHS", "CHS", "L"))
         plastic = choice(p, "plastic", ("yes", "no"), "no") == "yes"
         wanted = {
             ("Wpl_y" if plastic else "Wel_y"): qty(p, "W_needed", "volume", need=False),
@@ -339,8 +566,8 @@ def _profile(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         if not wanted:
             raise _bad("Give profile, or series with W_needed, I_needed or A_needed.", _EXAMPLE)
         fits = []
-        for size in _data()[series]:
-            found = _by_name(f"{series}{size}", cold)
+        for size in _listed(series, cold):
+            found = _by_name(size, cold)
             if all(found[2][k] >= v for k, v in wanted.items()):
                 fits.append((found[2]["A"], found[0]))
         if not fits:
@@ -352,8 +579,13 @@ def _profile(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         if any(p.get(k) is not None for k in ("series", "W_needed", "I_needed", "A_needed")):
             raise _bad("Give the name of the profile, or series with what is needed: not both.")
         name = p["profile"]
-    name, size, s = _by_name(name, cold)
+    bend = _opt(p, "bend_radius", "length", -1.0)
+    name, size, s = _by_name(name, cold, bend if p.get("bend_radius") is not None else None)
     kind = name.split()[0]
+    if p.get("bend_radius") is not None and kind not in ("U", "C", "Z", "LB"):
+        raise _bad(
+            "params.bend_radius is for bent sheet: U 40x40x3, C 60x30x10x2, Z 50x30x3, LB 40x40x3."
+        )
     out: dict[str, Any] = {"name": name, **size, **s}
     out |= {
         "i_y": math.sqrt(s["Iy"] / s["A"]),
@@ -363,8 +595,8 @@ def _profile(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     if p.get("length") is not None:
         out["mass"] = out["mass_per_length"] * need(p, "length", "length")
     if p.get("fy") is not None:
-        if kind == "L":
-            raise _bad("params.fy: the class of an angle is not computed here.")
+        if kind not in (*_data(), "SHS", "RHS", "CHS"):
+            raise _bad("params.fy: the class is computed for I, U and hollow sections.")
         out["class_bending"], out["class_compression"] = _class(
             size, kind, need(p, "fy", "pressure")
         )
@@ -372,13 +604,27 @@ def _profile(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
             ctx.warn(
                 "Class 4: a wall buckles before the steel yields, the full section does not count."
             )
-    if kind == "UPN":
+    if kind in ("UPN", "UPE", "U", "C"):
         ctx.warn(
             "A channel loaded through its centroid twists: load it at the shear centre, or use two."
         )
     if kind == "L":
         ctx.warn(
-            "Sharp corners: a rolled angle has about 1 to 3 % more or less. It bends about its inclined axes."
+            ("" if "r" in size else "Not a listed size: worked out with sharp corners. ")
+            + "It bends about its inclined axes: I_min decides the buckling."
+        )
+    if kind in ("SHS", "RHS", "CHS") and name.replace("X", "x") not in _listed(kind, cold):
+        ctx.warn(
+            "This size is not in the usual range: ask the seller. series lists the sizes that are made."
+        )
+    if kind in ("U", "C", "Z", "LB"):
+        ctx.warn(
+            "Bent sheet, outside sizes, inside radius equal to the thickness unless bend_radius says otherwise; "
+            "thin walls may buckle."
+        )
+    if kind == "T":
+        ctx.warn(
+            "Sharp corners: a rolled T of EN 10055 has round roots and slopes of 2 %, a few percent apart."
         )
     if kind in ("RHS", "SHS") and not cold:
         ctx.warn(
@@ -389,14 +635,18 @@ def _profile(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     )
     ctx.units = {
         k: "m"
-        for k in ("h", "b", "tw", "tf", "r", "t", "d", "i_y", "i_z", "centroid_z", "centroid_y")
+        for k in (
+            *("h", "b", "tw", "tf", "r", "r2", "t", "d", "i_y", "i_z", "centroid_z", "centroid_y"),
+            *("bend_radius", "shear_centre"),
+        )
     }
     ctx.units |= {"A": "m2", "Av_z": "m2", "Iw": "m6", "mass_per_length": "kg/m", "mass": "kg"}
     ctx.units |= {k: "m4" for k in ("Iy", "Iz", "It", "I_max", "I_min")}
     ctx.units |= {k: "m3" for k in ("Wel_y", "Wel_z", "Wpl_y", "Wpl_z")}
     ctx.units = {k: u for k, u in ctx.units.items() if k in out}
     ctx.formatted = (
-        f"{name}: {fmt_sig(out['mass_per_length'], 4)} kg/m, A {fmt_sig(s['A'] * 1e4, 4)} cm2, Iy {fmt_sig(s['Iy'] * 1e8, 4)} "
+        f"{name}: {fmt_sig(out['mass_per_length'], 4)} kg/m, A {fmt_sig(s['A'] * 1e4, 4)} cm2, Iy "
+        f"{fmt_sig(s['Iy'] * 1e8, 4)} "
         f"cm4, Wel,y {fmt_sig(s['Wel_y'] * 1e6, 4)} cm3, Wpl,y {fmt_sig(s['Wpl_y'] * 1e6, 4)} cm3, Iz "
         f"{fmt_sig(s['Iz'] * 1e8, 4)} cm4."
     )

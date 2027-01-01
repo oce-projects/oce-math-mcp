@@ -392,8 +392,8 @@ DRAWERS: tuple[Drawer, ...] = (
         "pin-jointed 2D and 3D trusses (member forces, reactions, displacements), 2D and 3D rigid-jointed frames "
         "(frame: axial force, shear, moment and torsion of every member; frame_vibration: natural frequencies), "
         "catenary cables (from span, length, sag or tension), Euler buckling, torsion of non-circular sections, "
-        "pressure vessels. steel_profile: profile (IPE 200, HEA 160, UPN 100, SHS 60x4, RHS 100x50x4, CHS "
-        "60.3x3.2, L 50x5) or series with W_needed, I_needed; fy: A, I, W, mass, class.",
+        "pressure vessels. steel_profile: profile (IPE 200, UPE 100, SHS 60x4, L 50x5, FL 50x5, RD 20, T 50x6, U "
+        "40x40x3 and C 60x30x10x2 bent) or series with W_needed: A, I, W, mass, class.",
         (
             "hooke_elastic",
             "beam_calc",
@@ -1067,7 +1067,9 @@ DRAWERS: tuple[Drawer, ...] = (
         "hydrogen_service: p, T, thickness (300-series steel), Rm, HRC, cycles: permeation of hydrogen, choice of"
         " the steel. solid_fem: shapes (box, cylinder, cut), fixed, loads, E, E_z, strength, strength_z, detail: "
         "stress, layers, movement, safety. print_material: id of a filament, or family, maker, fibre, "
-        "temperature, strength_min, conductive, no_enclosure, sort: data sheets of 116 filaments.",
+        "temperature, strength_min, conductive, no_enclosure, sort: data sheets of 116 filaments. "
+        "slotted_profile: profile (45x45L) or maker, slot, with length, F, q, support, axis, deflection_max, "
+        "pull: the lightest that holds; I, W, mass, deflection, slot force.",
         (
             "composite_ply",
             "laminate_clt",
@@ -1080,6 +1082,7 @@ DRAWERS: tuple[Drawer, ...] = (
             "hydrogen_service",
             "solid_fem",
             "print_material",
+            "slotted_profile",
         ),
         fields=("params",),
     ),

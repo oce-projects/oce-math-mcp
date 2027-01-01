@@ -31371,5 +31371,342 @@
   "not_covered": [
    "chemical resistance of the TPU: most resist mineral oil and grease, few hot water"
   ]
+ },
+ {
+  "id": "slotted_profile_frame",
+  "title": "Bench or machine frame of slotted aluminium profiles",
+  "profession": "mechanical",
+  "goal": "Choose the profile of the beams, check the posts, the brackets and the feet of a bolted frame.",
+  "inputs": [
+   {
+    "name": "maker",
+    "ask": "maker of the profiles: Bosch Rexroth, item or Alusic",
+    "example": "Bosch Rexroth"
+   },
+   {
+    "name": "L",
+    "ask": "longest beam between two posts, mm",
+    "example": 1200
+   },
+   {
+    "name": "F",
+    "ask": "load in the middle of that beam, N",
+    "example": 1000
+   },
+   {
+    "name": "f",
+    "ask": "largest deflection, mm",
+    "example": 2
+   },
+   {
+    "name": "H",
+    "ask": "height of the posts, mm",
+    "example": 900
+   },
+   {
+    "name": "W",
+    "ask": "whole load on the frame, N",
+    "example": 3000
+   },
+   {
+    "name": "posts",
+    "ask": "number of posts",
+    "example": 4
+   },
+   {
+    "name": "slot",
+    "ask": "slot of the profiles",
+    "example": 10
+   },
+   {
+    "name": "br",
+    "ask": "bracket, as wide as the profile",
+    "example": "45x45"
+   },
+   {
+    "name": "foot",
+    "ask": "levelling foot",
+    "example": "M12 D44 L85"
+   }
+  ],
+  "steps": [
+   {
+    "name": "beam",
+    "operation": "slotted_profile",
+    "params": {
+     "maker": "$in.maker",
+     "slot": "$in.slot",
+     "length": [
+      "$in.L",
+      "mm"
+     ],
+     "F": [
+      "$in.F",
+      "N"
+     ],
+     "deflection_max": [
+      "$in.f",
+      "mm"
+     ]
+    },
+    "why": "lightest profile that holds and stays stiff"
+   },
+   {
+    "name": "post",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "W/(n-1)*2",
+     "variables": {
+      "W": "$in.W",
+      "n": "$in.posts"
+     },
+     "exact_mode": "float"
+    },
+    "why": "load of a post: one may not touch the floor, and twice for safety, N"
+   },
+   {
+    "name": "euler",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "pi^2*70000000000*I/(2*H/1000)^2",
+     "variables": {
+      "I": "$beam.I_other",
+      "H": "$in.H"
+     },
+     "exact_mode": "float"
+    },
+    "why": "buckling load of a post of the same profile, free at the top, weaker of its axes as the beam lies, N"
+   },
+   {
+    "name": "sure",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "a/b",
+     "variables": {
+      "a": "$euler.float",
+      "b": "$post.float"
+     },
+     "exact_mode": "float"
+    },
+    "why": "must be 1 or more"
+   },
+   {
+    "name": "bracket",
+    "operation": "part_size",
+    "params": {
+     "standard": "Slot bracket",
+     "size": "$in.br"
+    },
+    "why": "force and moment of the bracket"
+   },
+   {
+    "name": "joint",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "m/(F*L/1000/8)",
+     "variables": {
+      "m": "$bracket.moment_1",
+      "F": "$in.F",
+      "L": "$in.L"
+     },
+     "exact_mode": "float"
+    },
+    "why": "moment of one bracket over that of a stiff joint, F L/8: below 2, two brackets or consider the beam simply supported"
+   },
+   {
+    "name": "shear",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "f/(F/2)",
+     "variables": {
+      "f": "$bracket.force",
+      "F": "$in.F"
+     },
+     "exact_mode": "float"
+    },
+    "why": "force of one bracket over half the load: 2 or more"
+   },
+   {
+    "name": "foot",
+    "operation": "part_size",
+    "params": {
+     "standard": "Levelling foot",
+     "size": "$in.foot"
+    },
+    "why": "foot"
+   },
+   {
+    "name": "feet",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "f/p",
+     "variables": {
+      "f": "$foot.force",
+      "p": "$post.float"
+     },
+     "exact_mode": "float"
+    },
+    "why": "must be 1 or more"
+   }
+  ],
+  "design_rules": [
+   "Lay the tall side of the profile upright under the load.",
+   "Posts go to the floor in one piece, beams sit between them or on top: weight on metal, not on the friction of a nut.",
+   "A frame without diagonals or panels sways: brackets on both sides of each joint or a panel screwed in the slots.",
+   "T-nuts slide under shocks: pin the joints that carry a side load."
+  ],
+  "not_covered": [
+   "swaying and vibrations of the whole frame: frame and frame_vibration",
+   "brackets of other makers"
+  ]
+ },
+ {
+  "id": "welded_tube_frame",
+  "title": "Welded frame of square tube",
+  "profession": "mechanical",
+  "goal": "Choose the tube of the beams and the welds of a welded frame.",
+  "inputs": [
+   {
+    "name": "L",
+    "ask": "longest beam, mm",
+    "example": 1500
+   },
+   {
+    "name": "F",
+    "ask": "load in its middle, N",
+    "example": 5000
+   },
+   {
+    "name": "fy",
+    "ask": "yield of the steel, MPa",
+    "example": 235
+   },
+   {
+    "name": "s",
+    "ask": "safety",
+    "example": 2
+   },
+   {
+    "name": "f",
+    "ask": "largest deflection, mm",
+    "example": 4
+   },
+   {
+    "name": "a",
+    "ask": "throat of the welds, mm",
+    "example": 3
+   }
+  ],
+  "steps": [
+   {
+    "name": "W",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "F*L/1000/4*s/(fy*1000000)",
+     "variables": {
+      "F": "$in.F",
+      "L": "$in.L",
+      "s": "$in.s",
+      "fy": "$in.fy"
+     },
+     "exact_mode": "float"
+    },
+    "why": "section modulus, simply supported, m3"
+   },
+   {
+    "name": "I",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "F*(L/1000)^3/(48*210000000000*f/1000)",
+     "variables": {
+      "F": "$in.F",
+      "L": "$in.L",
+      "f": "$in.f"
+     },
+     "exact_mode": "float"
+    },
+    "why": "moment of inertia for the deflection, m4"
+   },
+   {
+    "name": "tube",
+    "operation": "steel_profile",
+    "params": {
+     "series": "SHS",
+     "forming": "cold",
+     "W_needed": "$W.float",
+     "I_needed": "$I.float",
+     "length": [
+      "$in.L",
+      "mm"
+     ],
+     "fy": [
+      "$in.fy",
+      "MPa"
+     ]
+    },
+    "why": "lightest square tube that is made"
+   },
+   {
+    "name": "line",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "4*(b-3*t)",
+     "variables": {
+      "b": "$tube.b",
+      "t": "$tube.t"
+     },
+     "exact_mode": "float"
+    },
+    "why": "length of weld around the tube, corners left out, m"
+   },
+   {
+    "name": "weld",
+    "operation": "weld_fillet",
+    "params": {
+     "a": [
+      "$in.a",
+      "mm"
+     ],
+     "L": "$line.float",
+     "F": [
+      "$in.F",
+      "N"
+     ],
+     "steel": "S235"
+    },
+    "why": "weld around one end, whole load on one end"
+   },
+   {
+    "name": "thin",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "t*1000/a",
+     "variables": {
+      "t": "$tube.t",
+      "a": "$in.a"
+     },
+     "exact_mode": "float"
+    },
+    "why": "wall over throat: 1 or more"
+   }
+  ],
+  "design_rules": [
+   "Close the ends of the tubes or drill a hole for the zinc bath.",
+   "Weld opposite sides in turn: the frame pulls itself out of square."
+  ],
+  "not_covered": [
+   "stiff corners: frame",
+   "fatigue of the welds"
+  ]
  }
 ]

@@ -323,7 +323,19 @@
   ["MIDI fuse bolt distance", "part_size"],
   ["DIN rail height", "part_size"],
   ["helicoil insert M6 drill", "part_size"],
-  ["rod end M10 dimensions", "part_size"]
+  ["rod end M10 dimensions", "part_size"],
+  ["slotted aluminium profile 45x45 deflection", "slotted_profile"],
+  ["which item profile for a 1.5 m beam with 800 N", "slotted_profile"],
+  ["T-nut M8 for slot 10 pull", "part_size"],
+  ["angle bracket for aluminium profiles moment", "part_size"],
+  ["levelling foot load M12", "part_size"],
+  ["castor for a bench load", "part_size"],
+  ["UPE 200 moment of inertia", "steel_profile"],
+  ["square tube 60x60x3 weight for metre", "steel_profile"],
+  ["flat bar 50x5 mass", "steel_profile"],
+  ["bent U channel 40x40x3 moment of inertia", "steel_profile"],
+  ["unequal angle 80x60x6 section modulus", "steel_profile"],
+  ["quick connector aluminium profile", "part_size"]
  ],
  "held_out": [
   ["how thick must the wall of a gas cylinder be", "pressure_vessel"],
