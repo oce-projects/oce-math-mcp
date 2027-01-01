@@ -2,6 +2,11 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.52.2 - 2027-01-01
+
+- **More published examples (D191)**: 43 tests now compare 44 operations with pages of encyclopedias, universities and engineering
+  sites, read again one by one. All agree; no code changed.
+
 ## 0.52.1 - 2026-12-31
 
 - **Published examples (D190)**: eleven operations used by the guided projects are compared with examples that anybody can read again
