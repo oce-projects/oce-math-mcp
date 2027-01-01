@@ -56,6 +56,7 @@ _METHODS = ("A1", "A2", "B1", "B2", "C", "D1", "D2", "E")
         "arrangement",
         "soil_resistivity",
         "breaker",
+        "material",
     ),
 )
 def _ampacity(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
@@ -82,8 +83,14 @@ def _ampacity(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         _between(data["soil"][method], number(p, "soil_resistivity", None, 2.5)) if ground else 1.0
     )
     k = heat * group * soil
-    amps = data["amps"][f"{ins}_{loaded}"][method]
-    sizes = data["sizes"]
+    metal = choice(p, "material", ("copper", "aluminium"), "copper")
+    suffix = "" if metal == "copper" else "_aluminium"
+    sizes, amps = data["sizes" + suffix], data["amps" + suffix][f"{ins}_{loaded}"].get(method)
+    if amps is None:
+        raise _bad(
+            "Aluminium in an insulated wall (A1, A2): the table is here only for pvc with 3 conductors. Ask "
+            "the maker, or use copper."
+        )
     out: dict[str, Any] = {"temperature_factor": heat, "group_factor": group, "soil_factor": soil}
     if p.get("section") is not None:
         size = need(p, "section", None)  # mm2
@@ -102,7 +109,7 @@ def _ampacity(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     real = amps[i] * k
     out |= {"section_mm2": sizes[i], "ampacity_table": amps[i], "ampacity": real}
     text = [
-        f"{sizes[i]:g} mm2 carries {fmt_sig(real, 4)} A ({amps[i]:g} A in the table, factor {fmt_sig(k, 3)})"
+        f"{sizes[i]:g} mm2 of {metal} carries {fmt_sig(real, 4)} A ({amps[i]:g} A in the table, factor {fmt_sig(k, 3)})"
     ]
     if p.get("current") is not None:
         load = need(p, "current", "current")
@@ -122,17 +129,27 @@ def _ampacity(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         "Iz = table (IEC 60364-5-52) x sqrt((Tc - T)/(Tc - Tref)) x group x soil; Ib <= In <= Iz"
     )
     ctx.formatted = sentence(text)
+    if metal == "aluminium":
+        ctx.warn(
+            "Aluminium from 16 mm2: lugs and terminals marked for aluminium, brushed and greased, tightened to "
+            "the torque of the maker. On a copper "
+            "terminal it loosens and burns."
+        )
     ctx.warn(
-        "Copper. A1 and A2 inside an insulated wall, B1 wires in conduit on a wall, B2 cable in conduit, C cable on a "
+        "A1 and A2 inside an insulated wall, B1 wires in conduit on a wall, B2 cable in conduit, C cable on a "
         "wall, D1 duct and D2 cable in the ground, E cable "
-        "in free air. Check voltage_drop and the disconnection too; the national table and a qualified electrician rule."
+        "in free air. Check voltage_drop and the disconnection too; the national table and a qualified "
+        "electrician rule."
     )
     return out
 
 
 @op("breaker_selectivity", ("upstream", "downstream", "fault_current"))
 def _selective(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
-    example = '{"upstream": {"In": 63, "curve": "C"}, "downstream": {"In": 16, "curve": "C", "Icu": 6000}, "fault_current": 2500}'
+    example = (
+        '{"upstream": {"In": 63, "curve": "C"}, "downstream": {"In": 16, "curve": "C", "Icu": 6000}, '
+        '"fault_current": 2500}'
+    )
     rows = []
     for name in ("upstream", "downstream"):
         raw = p.get(name)
@@ -477,7 +494,10 @@ def _drive(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         "drive_current": amps * max(1.0, extra / 1.5) / derate,
     }
     text = [
-        f"drive of at least {fmt_sig(out['drive_current'], 4)} A (motor {fmt_sig(amps, 4)} A, derating {fmt_sig(derate, 3)})"
+        (
+            f"drive of at least {fmt_sig(out['drive_current'], 4)} A (motor {fmt_sig(amps, 4)} A, derating "
+            f"{fmt_sig(derate, 3)})"
+        )
     ]
     if p.get("inertia") is not None:
         w1 = need(p, "n1", "angular_velocity")
@@ -866,7 +886,10 @@ def _probe(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
             "cold_junction_emf": emf(kind, cold) / 1e3,
         }
         text = [
-            f"type {kind}: {fmt_sig(t, 5)} C, {fmt_sig(volts * 1e3, 5)} mV with the cold junction at {fmt_sig(cold, 4)} C"
+            (
+                f"type {kind}: {fmt_sig(t, 5)} C, {fmt_sig(volts * 1e3, 5)} mV with the cold junction at "
+                f"{fmt_sig(cold, 4)} C"
+            )
         ]
         ctx.formula = "E(T) - E(T_cold) with the ITS-90 polynomials of NIST"
         ctx.warn(
@@ -962,7 +985,10 @@ def _shunt(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
             "resolution offset_error error": "A",
         },
     )
-    ctx.formula = "V = R I; P = R I^2; gain = 0.95 V_adc/V; error = V_offset/R + I sqrt(tolerance^2 + gain^2 + (drift dT)^2)"
+    ctx.formula = (
+        "V = R I; P = R I^2; gain = 0.95 V_adc/V; error = V_offset/R + I sqrt(tolerance^2 + gain^2 + "
+        "(drift dT)^2)"
+    )
     ctx.formatted = sentence(text)
     ctx.warn(
         "Four-wire connection: the copper of the track in series counts. drift in 1/K (50e-6 for 50 ppm/K)."
@@ -1508,7 +1534,8 @@ def _clamp(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
             "100 000 switch-ons"
         )
         ctx.warn(
-            "The fuse also needs the voltage and the breaking capacity of its place. It protects wires, not transistors."
+            "The fuse also needs the voltage and the breaking capacity of its place. It protects wires, not "
+            "transistors."
         )
     ctx.formatted = sentence(text)
     return out
@@ -1660,7 +1687,10 @@ def _bus(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
                 ctx.warn(
                     "Above 50 % the messages of low priority wait: a faster bus or fewer messages."
                 )
-        ctx.formula = "length = (sample point/baud - 2 delay)/(2 x 5 ns/m); frame = 34 (54) + 8 n + 13 + worst stuffing bits"
+        ctx.formula = (
+            "length = (sample point/baud - 2 delay)/(2 x 5 ns/m); frame = 34 (54) + 8 n + 13 + worst "
+            "stuffing bits"
+        )
     else:
         far = 1200.0 if baud <= 90e3 else max(1e8 / baud, 0.0)
         out |= {"length_max": far, "termination": 120.0}

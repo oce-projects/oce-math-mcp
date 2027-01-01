@@ -1935,7 +1935,7 @@
   ],
   "not_covered": [
    "piston rings and lubrication",
-   "carburettor or injection map",
+   "carburettor: guided project carburettor_setup; injection map",
    "knock",
    "thermal deformation of the head",
    "emissions"
@@ -2723,7 +2723,7 @@
    }
   ],
   "not_covered": [
-   "dished ends, nozzles and flanges",
+   "dished ends and openings: guided project pressure_vessel_heads; flanges: flange_bolts",
    "fatigue",
    "certification: a pressure vessel follows the law (PED)"
   ]
@@ -6311,7 +6311,7 @@
   ],
   "not_covered": [
    "fouling",
-   "pressure drop"
+   "pressure drop; shell and tubes: guided project shell_tube_cooler"
   ]
  },
  {
@@ -10561,7 +10561,8 @@
   ],
   "not_covered": [
    "speed at the end of the launch rod",
-   "laws and safety distances"
+   "laws and safety distances",
+   "nozzle and chamber: guided project rocket_engine_study"
   ],
   "checked_against": [
    {
@@ -13177,7 +13178,7 @@
   "not_covered": [
    "direction and shape of the transfer ducts: flow bench",
    "interference of the crank pin: interference_fit",
-   "carburettor, ignition map and lubrication",
+   "carburettor: guided project carburettor_setup, ignition map and lubrication",
    "torsional vibration of the crankshaft",
    "temperatures of the piston: measured on the first engine"
   ]
@@ -13531,7 +13532,8 @@
    "measured efficiency of the machine: ask the maker, or measure fuel and power",
    "exhaust gas, noise and permits",
    "burner of the turbine and its control",
-   "safety of hydrogen: guided project hydrogen_generator"
+   "safety of hydrogen: guided project hydrogen_generator",
+   "blades, disc and wheel of the turbine: guided project gas_turbine_rotor"
   ]
  },
  {
@@ -25318,6 +25320,2072 @@
    "frame of the trailer: frame",
    "overrun brake",
    "approval for the road"
+  ]
+ },
+ {
+  "id": "gas_turbine_rotor",
+  "title": "Small gas turbine: cycle, blades, disc and compressor wheel",
+  "profession": "mechanical",
+  "goal": "From the power wanted to the blades, the disc and the compressor wheel of a single-shaft turbine.",
+  "inputs": [
+   {
+    "name": "P",
+    "ask": "electric power wanted, W",
+    "example": 30000
+   },
+   {
+    "name": "fuel",
+    "ask": "hydrogen, methane, propane, diesel or ethanol",
+    "example": "propane"
+   },
+   {
+    "name": "r",
+    "ask": "pressure ratio of the compressor",
+    "example": 3.0
+   },
+   {
+    "name": "T",
+    "ask": "temperature before the turbine, C",
+    "example": 900
+   },
+   {
+    "name": "n",
+    "ask": "speed, rpm",
+    "example": 62000
+   },
+   {
+    "name": "Dm",
+    "ask": "mean diameter of the blades, m",
+    "example": 0.125
+   },
+   {
+    "name": "hub",
+    "ask": "hub of the compressor wheel, m",
+    "example": 0.02
+   },
+   {
+    "name": "t",
+    "ask": "thickness of the disc, mm",
+    "example": 14
+   },
+   {
+    "name": "mb",
+    "ask": "mass of one blade, g",
+    "example": 2.5
+   },
+   {
+    "name": "Sb",
+    "ask": "strength of the blades at their temperature, MPa",
+    "example": 650
+   },
+   {
+    "name": "Rm",
+    "ask": "strength of the disc at its temperature, MPa",
+    "example": 1150
+   },
+   {
+    "name": "Re",
+    "ask": "yield of the disc at its temperature, MPa",
+    "example": 950
+   }
+  ],
+  "steps": [
+   {
+    "name": "cycle",
+    "operation": "microturbine",
+    "params": {
+     "power": "$in.P",
+     "fuel": "$in.fuel",
+     "pressure_ratio": "$in.r",
+     "turbine_inlet": [
+      "$in.T",
+      "C"
+     ]
+    },
+    "why": "air, fuel and power of turbine and compressor"
+   },
+   {
+    "name": "inlet",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "101325*r*0.94",
+     "variables": {
+      "r": "$in.r"
+     },
+     "exact_mode": "float"
+    },
+    "why": "pressure before the turbine, Pa, 6 % lost on the way"
+   },
+   {
+    "name": "stage",
+    "operation": "turbine_stage",
+    "params": {
+     "power": "$cycle.turbine_power",
+     "mass_flow": "$cycle.air_flow",
+     "n": [
+      "$in.n",
+      "rpm"
+     ],
+     "mean_diameter": "$in.Dm",
+     "T0": [
+      "$in.T",
+      "C"
+     ],
+     "p0": "$inlet.float",
+     "strength": [
+      "$in.Sb",
+      "MPa"
+     ]
+    },
+    "why": "angles, number and height of the blades"
+   },
+   {
+    "name": "root",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "d-h",
+     "variables": {
+      "d": "$in.Dm",
+      "h": "$stage.height_rotor"
+     },
+     "exact_mode": "float"
+    },
+    "why": "diameter of the disc under the blades, m"
+   },
+   {
+    "name": "disc",
+    "operation": "disc_stress",
+    "params": {
+     "n": [
+      "$in.n",
+      "rpm"
+     ],
+     "D": "$root.float",
+     "thickness": [
+      "$in.t",
+      "mm"
+     ],
+     "rho": 8200,
+     "blade_mass": [
+      "$in.mb",
+      "g"
+     ],
+     "blades": "$stage.blades",
+     "delta_T": 150,
+     "yield": [
+      "$in.Re",
+      "MPa"
+     ],
+     "ultimate": [
+      "$in.Rm",
+      "MPa"
+     ]
+    },
+    "why": "stress of the disc and burst speed"
+   },
+   {
+    "name": "wheel",
+    "operation": "radial_impeller",
+    "params": {
+     "machine": "compressor",
+     "mass_flow": "$cycle.air_flow",
+     "pressure_ratio": "$in.r",
+     "n": [
+      "$in.n",
+      "rpm"
+     ],
+     "hub_diameter": "$in.hub",
+     "efficiency": 0.7
+    },
+    "why": "compressor wheel on the same shaft"
+   }
+  ],
+  "design_rules": [
+   "Loading below 2 and reaction at the hub above 0: otherwise change speed or diameter.",
+   "Burst speed at least 1.5 times the working speed, and a steel guard around the rotor.",
+   "The same speed must suit turbine and compressor: change n until both are good."
+  ],
+  "not_covered": [
+   "creep of the blades: creep",
+   "critical speeds and bearings: critical_speed, journal_bearing",
+   "combustor and shape of the channels: a flow simulation",
+   "test of the rotor to overspeed, by experts"
+  ]
+ },
+ {
+  "id": "centrifugal_pump_wheel",
+  "title": "Centrifugal pump from flow and head",
+  "profession": "mechanical",
+  "goal": "Wheel, shaft power and suction of a pump to build or to print.",
+  "inputs": [
+   {
+    "name": "Q",
+    "ask": "flow, m3/h",
+    "example": 20
+   },
+   {
+    "name": "H",
+    "ask": "head, m",
+    "example": 20
+   },
+   {
+    "name": "n",
+    "ask": "speed, rpm",
+    "example": 2900
+   },
+   {
+    "name": "b2",
+    "ask": "angle of the blades at the outlet, deg",
+    "example": 25
+   },
+   {
+    "name": "z",
+    "ask": "number of blades",
+    "example": 6
+   },
+   {
+    "name": "hub",
+    "ask": "hub at the eye, mm",
+    "example": 0
+   },
+   {
+    "name": "pa",
+    "ask": "pressure on the water, Pa",
+    "example": 101325
+   },
+   {
+    "name": "pv",
+    "ask": "vapour pressure of the water, Pa",
+    "example": 2340
+   },
+   {
+    "name": "lift",
+    "ask": "height of the pump above the water, m",
+    "example": 2
+   },
+   {
+    "name": "loss",
+    "ask": "losses in the suction pipe, m",
+    "example": 0.8
+   },
+   {
+    "name": "tau",
+    "ask": "allowed stress of the shaft in torsion, MPa",
+    "example": 30
+   }
+  ],
+  "steps": [
+   {
+    "name": "wheel",
+    "operation": "radial_impeller",
+    "params": {
+     "flow": [
+      "$in.Q",
+      "m3/h"
+     ],
+     "head": "$in.H",
+     "n": [
+      "$in.n",
+      "rpm"
+     ],
+     "blade_angle": "$in.b2",
+     "blades": "$in.z",
+     "hub_diameter": [
+      "$in.hub",
+      "mm"
+     ]
+    },
+    "why": "diameters, width and angles of the wheel"
+   },
+   {
+    "name": "suction",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "(pa-pv)/(998*9.80665)-h-l",
+     "variables": {
+      "pa": "$in.pa",
+      "pv": "$in.pv",
+      "h": "$in.lift",
+      "l": "$in.loss"
+     },
+     "exact_mode": "float"
+    },
+    "why": "suction head available, m"
+   },
+   {
+    "name": "margin",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "a-r",
+     "variables": {
+      "a": "$suction.float",
+      "r": "$wheel.npsh_required"
+     },
+     "exact_mode": "float"
+    },
+    "why": "suction head left over, m: at least 0.5"
+   },
+   {
+    "name": "shaft",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "1000*(16*T/(pi*s*1000000))^(1/3)",
+     "variables": {
+      "T": "$wheel.torque",
+      "s": "$in.tau"
+     },
+     "exact_mode": "float"
+    },
+    "why": "least diameter of the shaft, mm"
+   },
+   {
+    "name": "disc",
+    "operation": "disc_stress",
+    "params": {
+     "n": [
+      "$in.n",
+      "rpm"
+     ],
+     "D": "$wheel.outlet_diameter",
+     "thickness": [
+      5,
+      "mm"
+     ],
+     "rho": 1240,
+     "E": [
+      1.7,
+      "GPa"
+     ]
+    },
+    "why": "wheel printed in plastic: stress from the speed"
+   }
+  ],
+  "design_rules": [
+   "A negative margin means cavitation: lower the pump, a wider pipe or a slower wheel.",
+   "Leave 0.2 to 0.5 mm between wheel and casing: the water that goes back is the largest loss of small pumps."
+  ],
+  "not_covered": [
+   "casing and its spiral",
+   "seals and bearings",
+   "the real curve: measured on the first pump"
+  ]
+ },
+ {
+  "id": "shell_tube_cooler",
+  "title": "Shell-and-tube cooler",
+  "profession": "plumbing_heating",
+  "goal": "Number of tubes, shell and pressure drops to cool oil with water.",
+  "inputs": [
+   {
+    "name": "mo",
+    "ask": "oil flow, kg/s",
+    "example": 2.5
+   },
+   {
+    "name": "To",
+    "ask": "oil in, C",
+    "example": 80
+   },
+   {
+    "name": "mw",
+    "ask": "water flow, kg/s",
+    "example": 2
+   },
+   {
+    "name": "Tw",
+    "ask": "water in, C",
+    "example": 20
+   },
+   {
+    "name": "Tw2",
+    "ask": "water out, C",
+    "example": 35
+   },
+   {
+    "name": "do",
+    "ask": "tube outside, mm",
+    "example": 19
+   },
+   {
+    "name": "wall",
+    "ask": "tube wall, mm",
+    "example": 1.65
+   },
+   {
+    "name": "L",
+    "ask": "tube length, m",
+    "example": 2.4
+   },
+   {
+    "name": "np",
+    "ask": "tube passes",
+    "example": 4
+   },
+   {
+    "name": "gap",
+    "ask": "distance between the baffles, mm",
+    "example": 70
+   },
+   {
+    "name": "mu",
+    "ask": "viscosity of the oil at the mean temperature, Pa s",
+    "example": 0.006
+   },
+   {
+    "name": "p",
+    "ask": "pressure of the oil, bar",
+    "example": 6
+   },
+   {
+    "name": "S",
+    "ask": "allowable stress of the shell, MPa",
+    "example": 138
+   }
+  ],
+  "steps": [
+   {
+    "name": "size",
+    "operation": "shell_tube_exchanger",
+    "params": {
+     "tube": {
+      "flow": "$in.mw",
+      "T_in": "$in.Tw",
+      "T_out": "$in.Tw2",
+      "rho": 996,
+      "mu": 0.0009,
+      "k": 0.61,
+      "cp": 4180
+     },
+     "shell": {
+      "flow": "$in.mo",
+      "T_in": "$in.To",
+      "rho": 840,
+      "mu": "$in.mu",
+      "k": 0.13,
+      "cp": 2100
+     },
+     "d_o": [
+      "$in.do",
+      "mm"
+     ],
+     "wall": [
+      "$in.wall",
+      "mm"
+     ],
+     "length": "$in.L",
+     "passes": "$in.np",
+     "baffle_spacing": [
+      "$in.gap",
+      "mm"
+     ]
+    },
+    "why": "tubes, shell, exchange and pressure drops"
+   },
+   {
+    "name": "head",
+    "operation": "vessel_head",
+    "params": {
+     "p": [
+      "$in.p",
+      "bar"
+     ],
+     "D": "$size.shell_diameter",
+     "S": [
+      "$in.S",
+      "MPa"
+     ]
+    },
+    "why": "thickness of shell and heads"
+   },
+   {
+    "name": "pump",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "dp*m/996/0.6",
+     "variables": {
+      "dp": "$size.dp_tube",
+      "m": "$in.mw"
+     },
+     "exact_mode": "float"
+    },
+    "why": "power of the water pump for the tubes alone, W"
+   }
+  ],
+  "design_rules": [
+   "Too much pressure drop in the shell: wider baffles. Too little exchange: closer baffles.",
+   "Dirty fluid in the tubes, which a brush can clean.",
+   "The tubes that vibrate break: support them at every baffle."
+  ],
+  "not_covered": [
+   "tube plate and expansion between tubes and shell",
+   "nozzles and their losses",
+   "corrosion and choice of the materials"
+  ]
+ },
+ {
+  "id": "pressure_vessel_heads",
+  "title": "Pressure vessel with heads and a pipe connection",
+  "profession": "mechanical",
+  "goal": "Shell, dished ends, reinforcement of an opening and safety valve of an air receiver.",
+  "inputs": [
+   {
+    "name": "p",
+    "ask": "design pressure, bar",
+    "example": 11
+   },
+   {
+    "name": "D",
+    "ask": "inside diameter, m",
+    "example": 0.5
+   },
+   {
+    "name": "L",
+    "ask": "length of the cylinder, m",
+    "example": 1.2
+   },
+   {
+    "name": "S",
+    "ask": "allowable stress of the code, MPa",
+    "example": 138
+   },
+   {
+    "name": "E",
+    "ask": "efficiency of the welds",
+    "example": 0.85
+   },
+   {
+    "name": "c",
+    "ask": "corrosion allowance, mm",
+    "example": 1
+   },
+   {
+    "name": "t",
+    "ask": "thickness of the sheet, mm",
+    "example": 6
+   },
+   {
+    "name": "hole",
+    "ask": "bore of the connection, mm",
+    "example": 80
+   },
+   {
+    "name": "tn",
+    "ask": "thickness of the connection, mm",
+    "example": 5
+   },
+   {
+    "name": "air",
+    "ask": "air of the compressor, kg/h",
+    "example": 60
+   }
+  ],
+  "steps": [
+   {
+    "name": "head",
+    "operation": "vessel_head",
+    "params": {
+     "type": "torispherical",
+     "p": [
+      "$in.p",
+      "bar"
+     ],
+     "D": "$in.D",
+     "S": [
+      "$in.S",
+      "MPa"
+     ],
+     "joint": "$in.E",
+     "corrosion": [
+      "$in.c",
+      "mm"
+     ],
+     "thickness": [
+      "$in.t",
+      "mm"
+     ]
+    },
+    "why": "thickness of heads and shell"
+   },
+   {
+    "name": "hole",
+    "operation": "vessel_opening",
+    "params": {
+     "p": [
+      "$in.p",
+      "bar"
+     ],
+     "S": [
+      "$in.S",
+      "MPa"
+     ],
+     "D": "$in.D",
+     "thickness": [
+      "$in.t",
+      "mm"
+     ],
+     "opening": [
+      "$in.hole",
+      "mm"
+     ],
+     "neck_thickness": [
+      "$in.tn",
+      "mm"
+     ],
+     "corrosion": [
+      "$in.c",
+      "mm"
+     ],
+     "weld_leg": [
+      4,
+      "mm"
+     ]
+    },
+    "why": "material around the opening"
+   },
+   {
+    "name": "volume",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "1000*(pi*d^2/4*l+2*v)",
+     "variables": {
+      "d": "$in.D",
+      "l": "$in.L",
+      "v": "$head.volume"
+     },
+     "exact_mode": "float"
+    },
+    "why": "volume, L"
+   },
+   {
+    "name": "valve",
+    "operation": "relief_valve",
+    "params": {
+     "kind": "gas",
+     "mass_flow": [
+      "$in.air",
+      "kg/h"
+     ],
+     "p_set": [
+      "$in.p",
+      "bar"
+     ],
+     "T": [
+      40,
+      "C"
+     ],
+     "M": [
+      28.97,
+      "g/mol"
+     ]
+    },
+    "why": "safety valve"
+   },
+   {
+    "name": "energy",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "p*100000*v/1000/0.4*(1-(1/(p+1))^(0.4/1.4))/1000",
+     "variables": {
+      "p": "$in.p",
+      "v": "$volume.float"
+     },
+     "exact_mode": "float"
+    },
+    "why": "energy set free if it bursts, kJ"
+   }
+  ],
+  "design_rules": [
+   "Test with water at 1.43 times the pressure, never with air.",
+   "A receiver rusts from inside: drain it, and measure its thickness with ultrasound."
+  ],
+  "not_covered": [
+   "supports, lifting lugs, external pressure",
+   "fatigue when it fills many times a day",
+   "certification: directive 2014/68/EU, approved welders"
+  ]
+ },
+ {
+  "id": "lifting_electromagnet",
+  "title": "Holding electromagnet",
+  "profession": "electrical",
+  "goal": "Poles, turns, wire, heat and switch-off of a magnet that holds a load.",
+  "inputs": [
+   {
+    "name": "F",
+    "ask": "weight to hold, N",
+    "example": 150
+   },
+   {
+    "name": "k",
+    "ask": "safety factor",
+    "example": 3
+   },
+   {
+    "name": "A",
+    "ask": "area of one pole, cm2",
+    "example": 6
+   },
+   {
+    "name": "g",
+    "ask": "gap: paint, rust, roughness, mm",
+    "example": 0.15
+   },
+   {
+    "name": "Lc",
+    "ask": "length of the core, m",
+    "example": 0.16
+   },
+   {
+    "name": "V",
+    "ask": "voltage, V",
+    "example": 24
+   },
+   {
+    "name": "lw",
+    "ask": "mean length of a turn, m",
+    "example": 0.12
+   },
+   {
+    "name": "Aw",
+    "ask": "window for the wire, cm2",
+    "example": 5
+   },
+   {
+    "name": "As",
+    "ask": "surface that cools, cm2",
+    "example": 150
+   },
+   {
+    "name": "duty",
+    "ask": "share of the time it is on",
+    "example": 0.5
+   }
+  ],
+  "steps": [
+   {
+    "name": "pull",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "f*k",
+     "variables": {
+      "f": "$in.F",
+      "k": "$in.k"
+     },
+     "exact_mode": "float"
+    },
+    "why": "force to design for, N"
+   },
+   {
+    "name": "coil",
+    "operation": "electromagnet",
+    "params": {
+     "force": "$pull.float",
+     "pole_area": [
+      "$in.A",
+      "cm2"
+     ],
+     "gap": [
+      "$in.g",
+      "mm"
+     ],
+     "core_length": "$in.Lc",
+     "voltage": "$in.V",
+     "turn_length": "$in.lw",
+     "window_area": [
+      "$in.Aw",
+      "cm2"
+     ],
+     "cooling_area": [
+      "$in.As",
+      "cm2"
+     ],
+     "duty": "$in.duty"
+    },
+    "why": "turns, wire, current and heat"
+   },
+   {
+    "name": "henry",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "n^2*1.2566370614e-6*a/10000/(2*g/1000+l*1.2/1500)",
+     "variables": {
+      "n": "$coil.turns",
+      "a": "$in.A",
+      "g": "$in.g",
+      "l": "$in.Lc"
+     },
+     "exact_mode": "float"
+    },
+    "why": "inductance of the coil, H"
+   },
+   {
+    "name": "off",
+    "operation": "inductive_clamp",
+    "params": {
+     "L": "$henry.float",
+     "R": "$coil.resistance",
+     "V": "$in.V",
+     "V_clamp": 36,
+     "rate": 1
+    },
+    "why": "voltage and energy when it switches off"
+   }
+  ],
+  "design_rules": [
+   "Thin plates carry less flux: try the real load.",
+   "Never people under a load held by a magnet; a battery holds it when the mains fail."
+  ],
+  "not_covered": [
+   "magnetism that remains in the steel: a thin brass shim releases the load",
+   "alternating current: it hums and needs a laminated core"
+  ]
+ },
+ {
+  "id": "mains_supply_safety",
+  "title": "Mains side of a power supply",
+  "profession": "electronics",
+  "goal": "Filter against disturbances, leakage current and insulation distances on the board.",
+  "inputs": [
+   {
+    "name": "f",
+    "ask": "first disturbed frequency above 150 kHz, kHz",
+    "example": 180
+   },
+   {
+    "name": "cm",
+    "ask": "common noise measured or assumed, dBuV",
+    "example": 100
+   },
+   {
+    "name": "dm",
+    "ask": "differential noise, dBuV",
+    "example": 95
+   },
+   {
+    "name": "lim",
+    "ask": "limit of the standard, dBuV",
+    "example": 65
+   },
+   {
+    "name": "Lc",
+    "ask": "common mode choke, mH",
+    "example": 5
+   },
+   {
+    "name": "Ls",
+    "ask": "its stray inductance, uH",
+    "example": 22.2
+   },
+   {
+    "name": "leak",
+    "ask": "leakage allowed, mA",
+    "example": 0.75
+   },
+   {
+    "name": "V",
+    "ask": "working voltage between mains and output, V",
+    "example": 250
+   },
+   {
+    "name": "cat",
+    "ask": "overvoltage category: II for an appliance with a plug",
+    "example": "II"
+   },
+   {
+    "name": "have",
+    "ask": "creepage on the board, mm",
+    "example": 8
+   },
+   {
+    "name": "air",
+    "ask": "clearance on the board, mm",
+    "example": 6
+   }
+  ],
+  "steps": [
+   {
+    "name": "filter",
+    "operation": "mains_filter",
+    "params": {
+     "frequency": [
+      "$in.f",
+      "kHz"
+     ],
+     "noise_cm": "$in.cm",
+     "noise_dm": "$in.dm",
+     "limit": "$in.lim",
+     "L_cm": [
+      "$in.Lc",
+      "mH"
+     ],
+     "L_dm": [
+      "$in.Ls",
+      "uH"
+     ],
+     "leakage_max": [
+      "$in.leak",
+      "mA"
+     ]
+    },
+    "why": "capacitors X and Y, leakage, resistor"
+   },
+   {
+    "name": "distance",
+    "operation": "insulation_distance",
+    "params": {
+     "voltage": "$in.V",
+     "mains_voltage": 230,
+     "overvoltage_category": "$in.cat",
+     "insulation": "reinforced",
+     "available_creepage": [
+      "$in.have",
+      "mm"
+     ],
+     "available_clearance": [
+      "$in.air",
+      "mm"
+     ]
+    },
+    "why": "distances between mains and the side that people touch"
+   }
+  ],
+  "design_rules": [
+   "A fuse and a varistor before the filter.",
+   "No copper, screw or label inside the insulation strip.",
+   "Mains voltage kills: a finished, certified module is the safer choice."
+  ],
+  "not_covered": [
+   "emissions: measured in a laboratory",
+   "dielectric strength test",
+   "transformer: flyback_converter"
+  ]
+ },
+ {
+  "id": "speaker_cabinet",
+  "title": "Loudspeaker cabinet",
+  "profession": "electronics",
+  "goal": "Box, port, panels and crossover frequency from the data of the speaker.",
+  "inputs": [
+   {
+    "name": "fs",
+    "ask": "resonance of the speaker, Hz",
+    "example": 38
+   },
+   {
+    "name": "Qts",
+    "ask": "total Q of the speaker",
+    "example": 0.33
+   },
+   {
+    "name": "Vas",
+    "ask": "equivalent volume, L",
+    "example": 45
+   },
+   {
+    "name": "port",
+    "ask": "diameter of the port, mm",
+    "example": 75
+   },
+   {
+    "name": "Sd",
+    "ask": "area of the cone, cm2",
+    "example": 220
+   },
+   {
+    "name": "xm",
+    "ask": "travel of the cone, mm",
+    "example": 5
+   },
+   {
+    "name": "extra",
+    "ask": "volume of speaker, port and braces, L",
+    "example": 2.5
+   },
+   {
+    "name": "wall",
+    "ask": "thickness of the panels, mm",
+    "example": 18
+   }
+  ],
+  "steps": [
+   {
+    "name": "sealed",
+    "operation": "speaker_box",
+    "params": {
+     "type": "sealed",
+     "f_s": "$in.fs",
+     "Q_ts": "$in.Qts",
+     "V_as": [
+      "$in.Vas",
+      "L"
+     ]
+    },
+    "why": "sealed box, for comparison"
+   },
+   {
+    "name": "vented",
+    "operation": "speaker_box",
+    "params": {
+     "type": "vented",
+     "f_s": "$in.fs",
+     "Q_ts": "$in.Qts",
+     "V_as": [
+      "$in.Vas",
+      "L"
+     ],
+     "port_diameter": [
+      "$in.port",
+      "mm"
+     ],
+     "S_d": [
+      "$in.Sd",
+      "cm2"
+     ],
+     "x_max": [
+      "$in.xm",
+      "mm"
+     ]
+    },
+    "why": "vented box with the flattest bass"
+   },
+   {
+    "name": "side",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "1000*((v*1000+e)/1000/(1.6*1.25))^(1/3)",
+     "variables": {
+      "v": "$vented.volume",
+      "e": "$in.extra"
+     },
+     "exact_mode": "float"
+    },
+    "why": "inside width, mm, with sides 1 : 1.25 : 1.6"
+   },
+   {
+    "name": "depth",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "1.25*w",
+     "variables": {
+      "w": "$side.float"
+     },
+     "exact_mode": "float"
+    },
+    "why": "inside depth, mm"
+   },
+   {
+    "name": "height",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "1.6*w",
+     "variables": {
+      "w": "$side.float"
+     },
+     "exact_mode": "float"
+    },
+    "why": "inside height, mm"
+   },
+   {
+    "name": "beam",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "343.2/(pi*sqrt(4*s/10000/pi))",
+     "variables": {
+      "s": "$in.Sd"
+     },
+     "exact_mode": "float"
+    },
+    "why": "above this frequency the cone beams, Hz: crossover below it"
+   },
+   {
+    "name": "panel",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "2*((w+2*t)*(h+2*t)+(d)*(h+2*t)+(w)*(d))/1000000",
+     "variables": {
+      "w": "$side.float",
+      "d": "$depth.float",
+      "h": "$height.float",
+      "t": "$in.wall"
+     },
+     "exact_mode": "float"
+    },
+    "why": "area of the panels, m2"
+   }
+  ],
+  "design_rules": [
+   "Glue and seal every joint: a leak ruins the tuning.",
+   "A brace between the largest panels.",
+   "Cut the port longer and shorten it while you measure the impedance."
+  ],
+  "not_covered": [
+   "crossover parts: rlc_filter",
+   "the room: room_modes"
+  ]
+ },
+ {
+  "id": "rocket_engine_study",
+  "title": "Study of a small rocket engine",
+  "profession": "vehicles",
+  "goal": "Nozzle, chamber, heat and flight on paper, from data of a combustion program.",
+  "inputs": [
+   {
+    "name": "F",
+    "ask": "thrust, N",
+    "example": 1000
+   },
+   {
+    "name": "pc",
+    "ask": "chamber pressure, bar",
+    "example": 20
+   },
+   {
+    "name": "Tc",
+    "ask": "gas temperature, K",
+    "example": 2900
+   },
+   {
+    "name": "g",
+    "ask": "gamma of the gas",
+    "example": 1.22
+   },
+   {
+    "name": "M",
+    "ask": "molar mass of the gas, g/mol",
+    "example": 22
+   },
+   {
+    "name": "mr",
+    "ask": "oxidizer over fuel, by mass",
+    "example": 2.2
+   },
+   {
+    "name": "Ls",
+    "ask": "volume of the chamber over its throat, m",
+    "example": 1.1
+   },
+   {
+    "name": "t",
+    "ask": "burn time, s",
+    "example": 10
+   },
+   {
+    "name": "dry",
+    "ask": "mass without propellant, kg",
+    "example": 25
+   },
+   {
+    "name": "d",
+    "ask": "diameter of the rocket, m",
+    "example": 0.16
+   },
+   {
+    "name": "S",
+    "ask": "allowed stress of the hot chamber wall, MPa",
+    "example": 60
+   }
+  ],
+  "steps": [
+   {
+    "name": "nozzle",
+    "operation": "rocket_nozzle",
+    "params": {
+     "thrust": "$in.F",
+     "chamber_pressure": [
+      "$in.pc",
+      "bar"
+     ],
+     "chamber_temperature": [
+      "$in.Tc",
+      "K"
+     ],
+     "gamma": "$in.g",
+     "molar_mass": [
+      "$in.M",
+      "g/mol"
+     ],
+     "mixture_ratio": "$in.mr",
+     "L_star": "$in.Ls"
+    },
+    "why": "throat, exit, chamber and heat"
+   },
+   {
+    "name": "prop",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "m*t",
+     "variables": {
+      "m": "$nozzle.mass_flow",
+      "t": "$in.t"
+     },
+     "exact_mode": "float"
+    },
+    "why": "propellant, kg"
+   },
+   {
+    "name": "wall",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "1000*p*0.1*d/(2*s)",
+     "variables": {
+      "p": "$in.pc",
+      "d": "$nozzle.chamber_diameter",
+      "s": "$in.S"
+     },
+     "exact_mode": "float"
+    },
+    "why": "least wall of the chamber, mm"
+   },
+   {
+    "name": "fly",
+    "operation": "rocket_flight",
+    "params": {
+     "dry_mass": "$in.dry",
+     "propellant_mass": "$prop.float",
+     "thrust": "$in.F",
+     "burn_time": "$in.t",
+     "Cd": 0.5,
+     "diameter": "$in.d"
+    },
+    "why": "speed and height"
+   }
+  ],
+  "design_rules": [
+   "Study only: pressure and oxidizers kill. Launches and tests need permits, a range and experts.",
+   "A throat with more than 5 MW/m2 melts bare steel in seconds: graphite, cooling or a very short burn."
+  ],
+  "not_covered": [
+   "combustion: gamma, temperature and molar mass from a program",
+   "injector, ignition, instability",
+   "cooling channels",
+   "tanks, valves, recovery"
+  ]
+ },
+ {
+  "id": "cycloidal_joint",
+  "title": "Joint of a robot with a cycloidal reducer",
+  "profession": "automation",
+  "goal": "Disc, pins and contact of a cycloidal reducer, and a strain wave gear as the alternative.",
+  "inputs": [
+   {
+    "name": "T",
+    "ask": "torque at the joint, N m",
+    "example": 30
+   },
+   {
+    "name": "n",
+    "ask": "speed of the motor, rpm",
+    "example": 2000
+   },
+   {
+    "name": "z",
+    "ask": "pins of the ring",
+    "example": 16
+   },
+   {
+    "name": "Dp",
+    "ask": "circle of the pins, mm",
+    "example": 80
+   },
+   {
+    "name": "dp",
+    "ask": "diameter of the pins, mm",
+    "example": 6
+   },
+   {
+    "name": "e",
+    "ask": "eccentricity, mm",
+    "example": 1.5
+   },
+   {
+    "name": "b",
+    "ask": "thickness of a disc, mm",
+    "example": 8
+   },
+   {
+    "name": "zo",
+    "ask": "output pins",
+    "example": 6
+   },
+   {
+    "name": "Do",
+    "ask": "circle of the output pins, mm",
+    "example": 42
+   },
+   {
+    "name": "do",
+    "ask": "diameter of the output pins, mm",
+    "example": 6
+   },
+   {
+    "name": "play",
+    "ask": "factor for the play: not all the pins push",
+    "example": 1.7
+   },
+   {
+    "name": "sH",
+    "ask": "contact stress allowed, MPa",
+    "example": 1100
+   },
+   {
+    "name": "Tr",
+    "ask": "rated torque of the strain wave gear in the catalogue, N m",
+    "example": 39
+   },
+   {
+    "name": "hours",
+    "ask": "life wanted, h",
+    "example": 10000
+   }
+  ],
+  "steps": [
+   {
+    "name": "load",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "t*k",
+     "variables": {
+      "t": "$in.T",
+      "k": "$in.play"
+     },
+     "exact_mode": "float"
+    },
+    "why": "torque to design the contact for, N m"
+   },
+   {
+    "name": "cyclo",
+    "operation": "cycloidal_drive",
+    "params": {
+     "pins": "$in.z",
+     "pin_circle": [
+      "$in.Dp",
+      "mm"
+     ],
+     "pin_diameter": [
+      "$in.dp",
+      "mm"
+     ],
+     "eccentricity": [
+      "$in.e",
+      "mm"
+     ],
+     "width": [
+      "$in.b",
+      "mm"
+     ],
+     "torque": "$load.float",
+     "output_pins": "$in.zo",
+     "output_circle": [
+      "$in.Do",
+      "mm"
+     ],
+     "output_pin_diameter": [
+      "$in.do",
+      "mm"
+     ],
+     "n": [
+      "$in.n",
+      "rpm"
+     ],
+     "contact_allowable": [
+      "$in.sH",
+      "MPa"
+     ]
+    },
+    "why": "ratio, forces, contact"
+   },
+   {
+    "name": "motor",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "t/r/0.85",
+     "variables": {
+      "t": "$in.T",
+      "r": "$cyclo.ratio"
+     },
+     "exact_mode": "float"
+    },
+    "why": "torque of the motor, N m"
+   },
+   {
+    "name": "out",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "n/r",
+     "variables": {
+      "n": "$in.n",
+      "r": "$cyclo.ratio"
+     },
+     "exact_mode": "float"
+    },
+    "why": "speed of the joint, rpm"
+   },
+   {
+    "name": "strain",
+    "operation": "strain_wave_gear",
+    "params": {
+     "ratio": "$cyclo.ratio",
+     "cycle": [
+      [
+       "$in.T",
+       "$out.float",
+       1
+      ]
+     ],
+     "rated_torque": "$in.Tr",
+     "life_wanted": "$in.hours"
+    },
+    "why": "life of a strain wave gear with the same work"
+   }
+  ],
+  "design_rules": [
+   "Two discs at 180 degrees, or it shakes.",
+   "Hardened steel for pins and discs; printed discs only for small torques."
+  ],
+  "not_covered": [
+   "play and its correction",
+   "bearing of the eccentric: bearing_life with eccentric_force",
+   "strain wave gears are made from ratio 30 up: below, two stages"
+  ]
+ },
+ {
+  "id": "carburettor_setup",
+  "title": "Carburettor of a small engine",
+  "profession": "vehicles",
+  "goal": "Venturi, main jet and air for full power, at home and in the mountains.",
+  "inputs": [
+   {
+    "name": "bore",
+    "ask": "bore, mm",
+    "example": 52
+   },
+   {
+    "name": "stroke",
+    "ask": "stroke, mm",
+    "example": 58
+   },
+   {
+    "name": "n",
+    "ask": "speed at full power, rpm",
+    "example": 8000
+   },
+   {
+    "name": "strokes",
+    "ask": "2 or 4 strokes",
+    "example": 4
+   },
+   {
+    "name": "ve",
+    "ask": "filling of the cylinder",
+    "example": 0.85
+   },
+   {
+    "name": "v",
+    "ask": "air speed wanted in the venturi, m/s",
+    "example": 75
+   },
+   {
+    "name": "gain",
+    "ask": "depression at the jet over that of the venturi: 1 if unknown",
+    "example": 2.5
+   },
+   {
+    "name": "pulse",
+    "ask": "highest flow over the mean: 2 to 3 for one cylinder, 1 for many",
+    "example": 2.5
+   },
+   {
+    "name": "p",
+    "ask": "air pressure in the mountains, Pa",
+    "example": 80000
+   }
+  ],
+  "steps": [
+   {
+    "name": "size",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "pi*b^2/4*s/1000",
+     "variables": {
+      "b": "$in.bore",
+      "s": "$in.stroke"
+     },
+     "exact_mode": "float"
+    },
+    "why": "displacement, cm3"
+   },
+   {
+    "name": "home",
+    "operation": "carburettor_jets",
+    "params": {
+     "displacement": [
+      "$size.float",
+      "cm3"
+     ],
+     "n": [
+      "$in.n",
+      "rpm"
+     ],
+     "strokes": "$in.strokes",
+     "ve": "$in.ve",
+     "air_speed": "$in.v",
+     "signal_gain": "$in.gain",
+     "pulse": "$in.pulse"
+    },
+    "why": "venturi and main jet at sea level"
+   },
+   {
+    "name": "high",
+    "operation": "carburettor_jets",
+    "params": {
+     "displacement": [
+      "$size.float",
+      "cm3"
+     ],
+     "n": [
+      "$in.n",
+      "rpm"
+     ],
+     "strokes": "$in.strokes",
+     "ve": "$in.ve",
+     "venturi": "$home.venturi",
+     "signal_gain": "$in.gain",
+     "pulse": "$in.pulse",
+     "p_air": [
+      "$in.p",
+      "Pa"
+     ]
+    },
+    "why": "main jet in the mountains, same venturi"
+   },
+   {
+    "name": "change",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "100*(1-b/a)",
+     "variables": {
+      "a": "$home.jet_diameter",
+      "b": "$high.jet_diameter"
+     },
+     "exact_mode": "float"
+    },
+    "why": "smaller jet in the mountains, %"
+   }
+  ],
+  "design_rules": [
+   "Start 10 % larger and go down: a lean mixture melts the piston.",
+   "Change one thing at a time and write it down."
+  ],
+  "not_covered": [
+   "needle, idle circuit and air corrector",
+   "emissions and approval"
+  ]
+ },
+ {
+  "id": "disc_spring_stack",
+  "title": "Stack of disc springs that keeps a clamp tight",
+  "profession": "mechanical",
+  "goal": "Springs, number in the stack and travel for a clamp that must not loosen.",
+  "inputs": [
+   {
+    "name": "F",
+    "ask": "clamping force, N",
+    "example": 12000
+   },
+   {
+    "name": "De",
+    "ask": "outside diameter, mm",
+    "example": 50
+   },
+   {
+    "name": "Di",
+    "ask": "inside diameter, mm",
+    "example": 25.4
+   },
+   {
+    "name": "t",
+    "ask": "thickness, mm",
+    "example": 3
+   },
+   {
+    "name": "h0",
+    "ask": "height of the cone, mm",
+    "example": 1.1
+   },
+   {
+    "name": "lost",
+    "ask": "travel that wear and settling take away, mm",
+    "example": 0.5
+   }
+  ],
+  "steps": [
+   {
+    "name": "work",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "0.75*h",
+     "variables": {
+      "h": "$in.h0"
+     },
+     "exact_mode": "float"
+    },
+    "why": "working deflection of one spring, mm"
+   },
+   {
+    "name": "one",
+    "operation": "disc_spring",
+    "params": {
+     "D_o": [
+      "$in.De",
+      "mm"
+     ],
+     "D_i": [
+      "$in.Di",
+      "mm"
+     ],
+     "t": [
+      "$in.t",
+      "mm"
+     ],
+     "h0": [
+      "$in.h0",
+      "mm"
+     ],
+     "deflection": [
+      "$work.float",
+      "mm"
+     ]
+    },
+    "why": "force and stress of one spring at 75 % of its travel"
+   },
+   {
+    "name": "pairs",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "ceil(f/p)",
+     "variables": {
+      "f": "$in.F",
+      "p": "$one.force"
+     },
+     "exact_mode": "float"
+    },
+    "why": "springs in the same direction, to add their forces"
+   },
+   {
+    "name": "series",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "max(2,ceil(lost/(0.2*h)))",
+     "variables": {
+      "lost": "$in.lost",
+      "h": "$work.float"
+     },
+     "exact_mode": "float"
+    },
+    "why": "groups one against the other, so that the travel lost is at most 20 %"
+   },
+   {
+    "name": "number",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "a*b",
+     "variables": {
+      "a": "$pairs.float",
+      "b": "$series.float"
+     },
+     "exact_mode": "float"
+    },
+    "why": "springs in all"
+   },
+   {
+    "name": "left",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "100*(1-lost/(n*s))",
+     "variables": {
+      "lost": "$in.lost",
+      "n": "$series.float",
+      "s": "$work.float"
+     },
+     "exact_mode": "float"
+    },
+    "why": "travel left after the wear, %"
+   }
+  ],
+  "design_rules": [
+   "A hardened washer under the stack and a pin inside to guide it.",
+   "At most 3 springs in the same direction: friction grows."
+  ],
+  "not_covered": [
+   "fatigue when the force changes often",
+   "relaxation above 100 C"
+  ]
+ },
+ {
+  "id": "small_lathe_spindle",
+  "title": "Spindle of a small lathe",
+  "profession": "workshop",
+  "goal": "Cut, stiffness, bearings and speed of a spindle to build.",
+  "inputs": [
+   {
+    "name": "Dw",
+    "ask": "largest diameter to turn, mm",
+    "example": 60
+   },
+   {
+    "name": "vc",
+    "ask": "cutting speed, m/min",
+    "example": 120
+   },
+   {
+    "name": "ap",
+    "ask": "depth of cut, mm",
+    "example": 1
+   },
+   {
+    "name": "f",
+    "ask": "feed, mm/rev",
+    "example": 0.12
+   },
+   {
+    "name": "kc",
+    "ask": "cutting pressure of the material, MPa",
+    "example": 2200
+   },
+   {
+    "name": "d",
+    "ask": "spindle between the bearings, mm",
+    "example": 40
+   },
+   {
+    "name": "span",
+    "ask": "distance between the bearings, mm",
+    "example": 130
+   },
+   {
+    "name": "a",
+    "ask": "overhang of the nose, mm",
+    "example": 55
+   },
+   {
+    "name": "kf",
+    "ask": "stiffness of the front bearing, N/um",
+    "example": 250
+   },
+   {
+    "name": "kr",
+    "ask": "stiffness of the rear bearing, N/um",
+    "example": 150
+   },
+   {
+    "name": "CA",
+    "ask": "dynamic capacity of the front bearing, N",
+    "example": 30000
+   },
+   {
+    "name": "CB",
+    "ask": "dynamic capacity of the rear bearing, N",
+    "example": 25000
+   },
+   {
+    "name": "Y",
+    "ask": "axial factor Y of the bearings",
+    "example": 1.6
+   }
+  ],
+  "steps": [
+   {
+    "name": "speed",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "1000*v/(pi*d)",
+     "variables": {
+      "v": "$in.vc",
+      "d": "$in.Dw"
+     },
+     "exact_mode": "float"
+    },
+    "why": "speed, rpm"
+   },
+   {
+    "name": "force",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "k*a*f",
+     "variables": {
+      "k": "$in.kc",
+      "a": "$in.ap",
+      "f": "$in.f"
+     },
+     "exact_mode": "float"
+    },
+    "why": "cutting force, N"
+   },
+   {
+    "name": "power",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "F*v/60",
+     "variables": {
+      "F": "$force.float",
+      "v": "$in.vc"
+     },
+     "exact_mode": "float"
+    },
+    "why": "power at the tool, W"
+   },
+   {
+    "name": "nose",
+    "operation": "spindle_stiffness",
+    "params": {
+     "d": [
+      "$in.d",
+      "mm"
+     ],
+     "span": [
+      "$in.span",
+      "mm"
+     ],
+     "overhang": [
+      "$in.a",
+      "mm"
+     ],
+     "k_front": [
+      "$in.kf",
+      "N/um"
+     ],
+     "k_rear": [
+      "$in.kr",
+      "N/um"
+     ],
+     "force": "$force.float",
+     "n": [
+      "$speed.float",
+      "rpm"
+     ]
+    },
+    "why": "deflection at the nose and best distance between the bearings"
+   },
+   {
+    "name": "front",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "F*(1+a/s)",
+     "variables": {
+      "F": "$force.float",
+      "a": "$in.a",
+      "s": "$in.span"
+     },
+     "exact_mode": "float"
+    },
+    "why": "load on the front bearing, N"
+   },
+   {
+    "name": "rear",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "F*a/s",
+     "variables": {
+      "F": "$force.float",
+      "a": "$in.a",
+      "s": "$in.span"
+     },
+     "exact_mode": "float"
+    },
+    "why": "load on the rear bearing, N"
+   },
+   {
+    "name": "axial",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "0.5*F",
+     "variables": {
+      "F": "$force.float"
+     },
+     "exact_mode": "float"
+    },
+    "why": "feed force, about half of the cutting force, N"
+   },
+   {
+    "name": "bearings",
+    "operation": "bearing_pair",
+    "params": {
+     "Fr_A": "$front.float",
+     "Fr_B": "$rear.float",
+     "Fa": "$axial.float",
+     "Y_A": "$in.Y",
+     "Y_B": "$in.Y",
+     "C_A": "$in.CA",
+     "C_B": "$in.CB",
+     "n": [
+      "$speed.float",
+      "rpm"
+     ]
+    },
+    "why": "life of the two bearings"
+   }
+  ],
+  "design_rules": [
+   "The nose decides the finish: keep the overhang short.",
+   "Warm up at half speed, then set the preload again."
+  ],
+  "not_covered": [
+   "belt and motor: timing_belt, motor_selection",
+   "chatter: chatter_lobes",
+   "guard of the chuck"
+  ]
+ },
+ {
+  "id": "industrial_network",
+  "title": "Network of a cell with more machines",
+  "profession": "automation",
+  "goal": "Cycle time, cable and stop of machines on a serial bus.",
+  "inputs": [
+   {
+    "name": "baud",
+    "ask": "speed of the bus, bit/s",
+    "example": 115200
+   },
+   {
+    "name": "nodes",
+    "ask": "devices on the bus",
+    "example": 12
+   },
+   {
+    "name": "regs",
+    "ask": "registers read from each device",
+    "example": 16
+   },
+   {
+    "name": "len",
+    "ask": "length of the cable, m",
+    "example": 80
+   },
+   {
+    "name": "want",
+    "ask": "cycle wanted, ms",
+    "example": 250
+   },
+   {
+    "name": "v",
+    "ask": "speed of the part that moves, m/s",
+    "example": 0.5
+   },
+   {
+    "name": "plc",
+    "ask": "cycle of the controller, ms",
+    "example": 10
+   }
+  ],
+  "steps": [
+   {
+    "name": "bus",
+    "operation": "field_bus",
+    "params": {
+     "baud": "$in.baud",
+     "nodes": "$in.nodes",
+     "registers": "$in.regs",
+     "length": "$in.len"
+    },
+    "why": "cycle and limits of the bus"
+   },
+   {
+    "name": "ms",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "1000*c",
+     "variables": {
+      "c": "$bus.cycle_time"
+     },
+     "exact_mode": "float"
+    },
+    "why": "cycle of the bus, ms"
+   },
+   {
+    "name": "spare",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "100*(1-c/w)",
+     "variables": {
+      "c": "$ms.float",
+      "w": "$in.want"
+     },
+     "exact_mode": "float"
+    },
+    "why": "time left over, %: at least 30"
+   },
+   {
+    "name": "react",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "2*c+2*p",
+     "variables": {
+      "c": "$ms.float",
+      "p": "$in.plc"
+     },
+     "exact_mode": "float"
+    },
+    "why": "worst reaction of the cell, ms"
+   },
+   {
+    "name": "travel",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "v*t",
+     "variables": {
+      "v": "$in.v",
+      "t": "$react.float"
+     },
+     "exact_mode": "float"
+    },
+    "why": "what the part does before it reacts, mm"
+   }
+  ],
+  "design_rules": [
+   "Emergency stop on its own wires or on a safety bus, never on this one.",
+   "120 ohm at the two ends only, shield to earth at one end."
+  ],
+  "not_covered": [
+   "retries after errors",
+   "Ethernet: network_delay",
+   "safety: safety_stop"
   ]
  }
 ]

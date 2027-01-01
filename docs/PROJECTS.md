@@ -1,6 +1,6 @@
 # Guided projects
 
-167 chains of calculations, run by the tool `projects`. This page is written by
+180 chains of calculations, run by the tool `projects`. This page is written by
 `tools/docs/projects_page.py` from the data of the package: do not edit it by hand.
 
 The projects help and check a design. They do not replace the standards in force or a professional.
@@ -71,6 +71,10 @@ steps that it contains; it is named in their details. The others have no such co
 | [`quench_temper_shaft`](#quench_temper_shaft) | Quenched and tempered shaft | Which tempering gives the strength wanted, and how strong is the shaft? |
 | [`plated_part_fit`](#plated_part_fit) | Plated shaft in its hole | Does a plated shaft still enter its hole, and how should it be turned? |
 | [`glued_joint`](#glued_joint) | Glued lap joint | Does a glued overlap hold the load, and is a longer one of any use? |
+| [`gas_turbine_rotor`](#gas_turbine_rotor) | Small gas turbine: cycle, blades, disc and compressor wheel | From the power wanted to the blades, the disc and the compressor wheel of a single-shaft turbine. |
+| [`centrifugal_pump_wheel`](#centrifugal_pump_wheel) | Centrifugal pump from flow and head | Wheel, shaft power and suction of a pump to build or to print. |
+| [`pressure_vessel_heads`](#pressure_vessel_heads) | Pressure vessel with heads and a pipe connection | Shell, dished ends, reinforcement of an opening and safety valve of an air receiver. |
+| [`disc_spring_stack`](#disc_spring_stack) | Stack of disc springs that keeps a clamp tight | Springs, number in the stack and travel for a clamp that must not loosen. |
 
 ## Electronics
 
@@ -90,6 +94,8 @@ steps that it contains; it is named in their details. The others have no such co
 | [`electronics_fan_cooling`](#electronics_fan_cooling) | Cooling a box of electronics | Heat sink, fan and temperature inside a box. |
 | [`sensor_front_end`](#sensor_front_end) | From the sensor to the number | Pt100 and shunt read by a converter: resolution and errors. |
 | [`lithium_battery_pack`](#lithium_battery_pack) | Lithium battery for a robot | Cells, voltage under load, running time, shunt and regulator. |
+| [`mains_supply_safety`](#mains_supply_safety) | Mains side of a power supply | Filter against disturbances, leakage current and insulation distances on the board. |
+| [`speaker_cabinet`](#speaker_cabinet) | Loudspeaker cabinet | Box, port, panels and crossover frequency from the data of the speaker. |
 
 ## Electrical installations
 
@@ -109,6 +115,7 @@ steps that it contains; it is named in their details. The others have no such co
 | [`offgrid_solar`](#offgrid_solar) | Off-grid photovoltaic system with batteries | From the coordinates and the data sheets to strings, production, battery bank, cables and fuses. |
 | [`vfd_motor_drive`](#vfd_motor_drive) | Motor with a frequency converter | Drive, braking resistor, cable and harmonics for a motor. |
 | [`pv_dc_side`](#pv_dc_side) | Direct-current side of a solar plant | Strings, fuses, cables and switch between panels and inverter. |
+| [`lifting_electromagnet`](#lifting_electromagnet) | Holding electromagnet | Poles, turns, wire, heat and switch-off of a magnet that holds a load. |
 
 ## Heating, cooling and water
 
@@ -130,6 +137,7 @@ steps that it contains; it is named in their details. The others have no such co
 | [`hot_water_house`](#hot_water_house) | Hot water of a house | Store, expansion vessel, insulation of the pipe and cost with a heat pump. |
 | [`floor_heating_house`](#floor_heating_house) | Heated floor of a room | Heat needed, loops, pump and heat pump. |
 | [`greenhouse`](#greenhouse) | Greenhouse | Heating in winter, air in summer, fan and water. |
+| [`shell_tube_cooler`](#shell_tube_cooler) | Shell-and-tube cooler | Number of tubes, shell and pressure drops to cool oil with water. |
 
 ## Workshop and manufacturing
 
@@ -158,6 +166,7 @@ steps that it contains; it is named in their details. The others have no such co
 | [`sheet_nesting_job`](#sheet_nesting_job) | Batch of bent sheet parts | Sheets needed, laser time, bending force and cost of a batch of brackets. |
 | [`inspection_plan`](#inspection_plan) | Can this gauge check this tolerance? | Is the instrument good enough for the size, and where do the limits of acceptance go? |
 | [`experiment_plan`](#experiment_plan) | Plan and read an experiment | Few runs that tell which factor matters, the best settings, and what the part is worth afterwards. |
+| [`small_lathe_spindle`](#small_lathe_spindle) | Spindle of a small lathe | Cut, stiffness, bearings and speed of a spindle to build. |
 
 ## Automation and robotics
 
@@ -178,6 +187,8 @@ steps that it contains; it is named in their details. The others have no such co
 | [`servo_axis_sizing`](#servo_axis_sizing) | Servo axis with a screw | Motor, reduction, resolution and tuning of an axis with a ball screw. |
 | [`pid_loop_tuning`](#pid_loop_tuning) | PID from a step test | From a step test to the numbers of the controller, and the sampling time. |
 | [`safety_function_machine`](#safety_function_machine) | Light curtain on a machine | Performance level of the stop, and the distance of the curtain. |
+| [`cycloidal_joint`](#cycloidal_joint) | Joint of a robot with a cycloidal reducer | Disc, pins and contact of a cycloidal reducer, and a strain wave gear as the alternative. |
+| [`industrial_network`](#industrial_network) | Network of a cell with more machines | Cycle time, cable and stop of machines on a serial bus. |
 
 ## Vehicles, boats and aircraft
 
@@ -200,6 +211,8 @@ steps that it contains; it is named in their details. The others have no such co
 | [`motorcycle_chassis`](#motorcycle_chassis) | Motorcycle or kart | Gears, suspension, braking and cornering. |
 | [`motor_boat_engine_match`](#motor_boat_engine_match) | Motor boat: hull, engine, propeller | Power for a speed, propeller that lets the engine reach its speed, fuel and range. |
 | [`trailer_complete`](#trailer_complete) | Small trailer | Balance, hook, axle, suspension and bearings. |
+| [`rocket_engine_study`](#rocket_engine_study) | Study of a small rocket engine | Nozzle, chamber, heat and flight on paper, from data of a combustion program. |
+| [`carburettor_setup`](#carburettor_setup) | Carburettor of a small engine | Venturi, main jet and air for full power, at home and in the mountains. |
 
 ## Computing and AI
 
@@ -540,7 +553,7 @@ Steps:
 9. `half`, with `math_eval`: mean load on one of two main bearings, about half of the peak. Formula: `F/2*0.5`, F = `crank.max_rod_force`
 10. `bearing`, with `bearing_life`: life of the main bearings. Fixed: `type = "ball"`
 
-Not computed: piston rings and lubrication; carburettor or injection map; knock; thermal deformation of the head; emissions.
+Not computed: piston rings and lubrication; carburettor: guided project carburettor_setup; injection map; knock; thermal deformation of the head; emissions.
 
 ### `two_stage_gearbox`
 
@@ -680,7 +693,7 @@ Steps:
 3. `weld`, with `weld_fillet`: circular weld. Fixed: `a = 0.004, steel = "S235", L = 1`
 4. `energy`, with `math_eval`: p V in kJ, for the class of the vessel. Formula: `p*V/1000`, p = `p`, V = `volume`
 
-Not computed: dished ends, nozzles and flanges; fatigue; certification: a pressure vessel follows the law (PED).
+Not computed: dished ends and openings: guided project pressure_vessel_heads; flanges: flange_bolts; fatigue; certification: a pressure vessel follows the law (PED).
 
 ### `hydraulic_press`
 
@@ -1395,7 +1408,7 @@ Steps:
 4. `cr`, with `math_eval`: ratio of the capacities. Formula: `min(a,b)/max(a,b)`, a = `size.C_hot`, b = `size.C_cold`
 5. `check`, with `heat_exchanger_ntu`: effectiveness: must agree. Fixed: `mode = "effectiveness", flow = "counter"`
 
-Not computed: fouling; pressure drop.
+Not computed: fouling; pressure drop; shell and tubes: guided project shell_tube_cooler.
 
 ### `rainwater`
 
@@ -2195,7 +2208,7 @@ Steps:
 6. `para`, with `math_eval`: diameter of the parachute, m. Formula: `sqrt(8*m*9.81/(pi*1.225*1.5*v^2))`, m = `dry`, v = `descent`
 7. `drift`, with `math_eval`: drift with 5 m/s of wind, m. Formula: `h/v*5`, h = `flight.apogee`, v = `descent`
 
-Not computed: speed at the end of the launch rod; laws and safety distances.
+Not computed: speed at the end of the launch rod; laws and safety distances; nozzle and chamber: guided project rocket_engine_study.
 
 Checked against a published example: [R. Culp, Barrowman equations, spreadsheet of the MinieMagg](https://www.rocketmime.com/rockets/Barrowman.html).
 
@@ -2724,7 +2737,7 @@ Steps:
 12. `head`, with `cylinder_head`: head and studs. Fixed: `studs = 4, stud_stress = 200000000.0`
 13. `cool`, with `engine_cooling`: heat, coolant and radiator. Fixed: `efficiency = 0.22, type = "water"`
 
-Not computed: direction and shape of the transfer ducts: flow bench; interference of the crank pin: interference_fit; carburettor, ignition map and lubrication; torsional vibration of the crankshaft; temperatures of the piston: measured on the first engine.
+Not computed: direction and shape of the transfer ducts: flow bench; interference of the crank pin: interference_fit; carburettor: guided project carburettor_setup, ignition map and lubrication; torsional vibration of the crankshaft; temperatures of the piston: measured on the first engine.
 
 ### `engine_four_stroke_parts`
 
@@ -2780,7 +2793,7 @@ Steps:
 6. `loop`, with `energy_loop`: share that comes back if the set makes its own hydrogen. Fixed: `stages = [["fuel cell", 0.49], ["inverter", 0.95], ["battery", 0.9], ["electrolyser", 0.6]], energy = [1, "kWh"]`
 7. `source`, with `hydrogen_source`: hydrogen from methane instead of water. Fixed: `source = "methane", generator_efficiency = 0.49`
 
-Not computed: measured efficiency of the machine: ask the maker, or measure fuel and power; exhaust gas, noise and permits; burner of the turbine and its control; safety of hydrogen: guided project hydrogen_generator.
+Not computed: measured efficiency of the machine: ask the maker, or measure fuel and power; exhaust gas, noise and permits; burner of the turbine and its control; safety of hydrogen: guided project hydrogen_generator; blades, disc and wheel of the turbine: guided project gas_turbine_rotor.
 
 ### `home_energy_plan`
 
@@ -5114,3 +5127,427 @@ Rules for the shape:
 - Tighten the wheels again after 50 km.
 
 Not computed: frame of the trailer: frame; overrun brake; approval for the road.
+
+### `gas_turbine_rotor`
+
+Small gas turbine: cycle, blades, disc and compressor wheel. From the power wanted to the blades, the disc and the compressor wheel of a single-shaft turbine.
+
+Inputs:
+
+- `P`: electric power wanted, W (example: `30000`)
+- `fuel`: hydrogen, methane, propane, diesel or ethanol (example: `"propane"`)
+- `r`: pressure ratio of the compressor (example: `3.0`)
+- `T`: temperature before the turbine, C (example: `900`)
+- `n`: speed, rpm (example: `62000`)
+- `Dm`: mean diameter of the blades, m (example: `0.125`)
+- `hub`: hub of the compressor wheel, m (example: `0.02`)
+- `t`: thickness of the disc, mm (example: `14`)
+- `mb`: mass of one blade, g (example: `2.5`)
+- `Sb`: strength of the blades at their temperature, MPa (example: `650`)
+- `Rm`: strength of the disc at its temperature, MPa (example: `1150`)
+- `Re`: yield of the disc at its temperature, MPa (example: `950`)
+
+Steps:
+
+1. `cycle`, with `microturbine`: air, fuel and power of turbine and compressor
+2. `inlet`, with `math_eval`: pressure before the turbine, Pa, 6 % lost on the way. Formula: `101325*r*0.94`, r = `r`
+3. `stage`, with `turbine_stage`: angles, number and height of the blades
+4. `root`, with `math_eval`: diameter of the disc under the blades, m. Formula: `d-h`, d = `Dm`, h = `stage.height_rotor`
+5. `disc`, with `disc_stress`: stress of the disc and burst speed. Fixed: `rho = 8200, delta_T = 150`
+6. `wheel`, with `radial_impeller`: compressor wheel on the same shaft. Fixed: `machine = "compressor", efficiency = 0.7`
+
+Rules for the shape:
+
+- Loading below 2 and reaction at the hub above 0: otherwise change speed or diameter.
+- Burst speed at least 1.5 times the working speed, and a steel guard around the rotor.
+- The same speed must suit turbine and compressor: change n until both are good.
+
+Not computed: creep of the blades: creep; critical speeds and bearings: critical_speed, journal_bearing; combustor and shape of the channels: a flow simulation; test of the rotor to overspeed, by experts.
+
+### `centrifugal_pump_wheel`
+
+Centrifugal pump from flow and head. Wheel, shaft power and suction of a pump to build or to print.
+
+Inputs:
+
+- `Q`: flow, m3/h (example: `20`)
+- `H`: head, m (example: `20`)
+- `n`: speed, rpm (example: `2900`)
+- `b2`: angle of the blades at the outlet, deg (example: `25`)
+- `z`: number of blades (example: `6`)
+- `hub`: hub at the eye, mm (example: `0`)
+- `pa`: pressure on the water, Pa (example: `101325`)
+- `pv`: vapour pressure of the water, Pa (example: `2340`)
+- `lift`: height of the pump above the water, m (example: `2`)
+- `loss`: losses in the suction pipe, m (example: `0.8`)
+- `tau`: allowed stress of the shaft in torsion, MPa (example: `30`)
+
+Steps:
+
+1. `wheel`, with `radial_impeller`: diameters, width and angles of the wheel
+2. `suction`, with `math_eval`: suction head available, m. Formula: `(pa-pv)/(998*9.80665)-h-l`, pa = `pa`, pv = `pv`, h = `lift`, l = `loss`
+3. `margin`, with `math_eval`: suction head left over, m: at least 0.5. Formula: `a-r`, a = `suction`, r = `wheel.npsh_required`
+4. `shaft`, with `math_eval`: least diameter of the shaft, mm. Formula: `1000*(16*T/(pi*s*1000000))^(1/3)`, T = `wheel.torque`, s = `tau`
+5. `disc`, with `disc_stress`: wheel printed in plastic: stress from the speed. Fixed: `thickness = [5, "mm"], rho = 1240, E = [1.7, "GPa"]`
+
+Rules for the shape:
+
+- A negative margin means cavitation: lower the pump, a wider pipe or a slower wheel.
+- Leave 0.2 to 0.5 mm between wheel and casing: the water that goes back is the largest loss of small pumps.
+
+Not computed: casing and its spiral; seals and bearings; the real curve: measured on the first pump.
+
+### `shell_tube_cooler`
+
+Shell-and-tube cooler. Number of tubes, shell and pressure drops to cool oil with water.
+
+Inputs:
+
+- `mo`: oil flow, kg/s (example: `2.5`)
+- `To`: oil in, C (example: `80`)
+- `mw`: water flow, kg/s (example: `2`)
+- `Tw`: water in, C (example: `20`)
+- `Tw2`: water out, C (example: `35`)
+- `do`: tube outside, mm (example: `19`)
+- `wall`: tube wall, mm (example: `1.65`)
+- `L`: tube length, m (example: `2.4`)
+- `np`: tube passes (example: `4`)
+- `gap`: distance between the baffles, mm (example: `70`)
+- `mu`: viscosity of the oil at the mean temperature, Pa s (example: `0.006`)
+- `p`: pressure of the oil, bar (example: `6`)
+- `S`: allowable stress of the shell, MPa (example: `138`)
+
+Steps:
+
+1. `size`, with `shell_tube_exchanger`: tubes, shell, exchange and pressure drops
+2. `head`, with `vessel_head`: thickness of shell and heads
+3. `pump`, with `math_eval`: power of the water pump for the tubes alone, W. Formula: `dp*m/996/0.6`, dp = `size.dp_tube`, m = `mw`
+
+Rules for the shape:
+
+- Too much pressure drop in the shell: wider baffles. Too little exchange: closer baffles.
+- Dirty fluid in the tubes, which a brush can clean.
+- The tubes that vibrate break: support them at every baffle.
+
+Not computed: tube plate and expansion between tubes and shell; nozzles and their losses; corrosion and choice of the materials.
+
+### `pressure_vessel_heads`
+
+Pressure vessel with heads and a pipe connection. Shell, dished ends, reinforcement of an opening and safety valve of an air receiver.
+
+Inputs:
+
+- `p`: design pressure, bar (example: `11`)
+- `D`: inside diameter, m (example: `0.5`)
+- `L`: length of the cylinder, m (example: `1.2`)
+- `S`: allowable stress of the code, MPa (example: `138`)
+- `E`: efficiency of the welds (example: `0.85`)
+- `c`: corrosion allowance, mm (example: `1`)
+- `t`: thickness of the sheet, mm (example: `6`)
+- `hole`: bore of the connection, mm (example: `80`)
+- `tn`: thickness of the connection, mm (example: `5`)
+- `air`: air of the compressor, kg/h (example: `60`)
+
+Steps:
+
+1. `head`, with `vessel_head`: thickness of heads and shell. Fixed: `type = "torispherical"`
+2. `hole`, with `vessel_opening`: material around the opening. Fixed: `weld_leg = [4, "mm"]`
+3. `volume`, with `math_eval`: volume, L. Formula: `1000*(pi*d^2/4*l+2*v)`, d = `D`, l = `L`, v = `head.volume`
+4. `valve`, with `relief_valve`: safety valve. Fixed: `kind = "gas", T = [40, "C"], M = [28.97, "g/mol"]`
+5. `energy`, with `math_eval`: energy set free if it bursts, kJ. Formula: `p*100000*v/1000/0.4*(1-(1/(p+1))^(0.4/1.4))/1000`, p = `p`, v = `volume`
+
+Rules for the shape:
+
+- Test with water at 1.43 times the pressure, never with air.
+- A receiver rusts from inside: drain it, and measure its thickness with ultrasound.
+
+Not computed: supports, lifting lugs, external pressure; fatigue when it fills many times a day; certification: directive 2014/68/EU, approved welders.
+
+### `lifting_electromagnet`
+
+Holding electromagnet. Poles, turns, wire, heat and switch-off of a magnet that holds a load.
+
+Inputs:
+
+- `F`: weight to hold, N (example: `150`)
+- `k`: safety factor (example: `3`)
+- `A`: area of one pole, cm2 (example: `6`)
+- `g`: gap: paint, rust, roughness, mm (example: `0.15`)
+- `Lc`: length of the core, m (example: `0.16`)
+- `V`: voltage, V (example: `24`)
+- `lw`: mean length of a turn, m (example: `0.12`)
+- `Aw`: window for the wire, cm2 (example: `5`)
+- `As`: surface that cools, cm2 (example: `150`)
+- `duty`: share of the time it is on (example: `0.5`)
+
+Steps:
+
+1. `pull`, with `math_eval`: force to design for, N. Formula: `f*k`, f = `F`, k = `k`
+2. `coil`, with `electromagnet`: turns, wire, current and heat
+3. `henry`, with `math_eval`: inductance of the coil, H. Formula: `n^2*1.2566370614e-6*a/10000/(2*g/1000+l*1.2/1500)`, n = `coil.turns`, a = `A`, g = `g`, l = `Lc`
+4. `off`, with `inductive_clamp`: voltage and energy when it switches off. Fixed: `V_clamp = 36, rate = 1`
+
+Rules for the shape:
+
+- Thin plates carry less flux: try the real load.
+- Never people under a load held by a magnet; a battery holds it when the mains fail.
+
+Not computed: magnetism that remains in the steel: a thin brass shim releases the load; alternating current: it hums and needs a laminated core.
+
+### `mains_supply_safety`
+
+Mains side of a power supply. Filter against disturbances, leakage current and insulation distances on the board.
+
+Inputs:
+
+- `f`: first disturbed frequency above 150 kHz, kHz (example: `180`)
+- `cm`: common noise measured or assumed, dBuV (example: `100`)
+- `dm`: differential noise, dBuV (example: `95`)
+- `lim`: limit of the standard, dBuV (example: `65`)
+- `Lc`: common mode choke, mH (example: `5`)
+- `Ls`: its stray inductance, uH (example: `22.2`)
+- `leak`: leakage allowed, mA (example: `0.75`)
+- `V`: working voltage between mains and output, V (example: `250`)
+- `cat`: overvoltage category: II for an appliance with a plug (example: `"II"`)
+- `have`: creepage on the board, mm (example: `8`)
+- `air`: clearance on the board, mm (example: `6`)
+
+Steps:
+
+1. `filter`, with `mains_filter`: capacitors X and Y, leakage, resistor
+2. `distance`, with `insulation_distance`: distances between mains and the side that people touch. Fixed: `mains_voltage = 230, insulation = "reinforced"`
+
+Rules for the shape:
+
+- A fuse and a varistor before the filter.
+- No copper, screw or label inside the insulation strip.
+- Mains voltage kills: a finished, certified module is the safer choice.
+
+Not computed: emissions: measured in a laboratory; dielectric strength test; transformer: flyback_converter.
+
+### `speaker_cabinet`
+
+Loudspeaker cabinet. Box, port, panels and crossover frequency from the data of the speaker.
+
+Inputs:
+
+- `fs`: resonance of the speaker, Hz (example: `38`)
+- `Qts`: total Q of the speaker (example: `0.33`)
+- `Vas`: equivalent volume, L (example: `45`)
+- `port`: diameter of the port, mm (example: `75`)
+- `Sd`: area of the cone, cm2 (example: `220`)
+- `xm`: travel of the cone, mm (example: `5`)
+- `extra`: volume of speaker, port and braces, L (example: `2.5`)
+- `wall`: thickness of the panels, mm (example: `18`)
+
+Steps:
+
+1. `sealed`, with `speaker_box`: sealed box, for comparison. Fixed: `type = "sealed"`
+2. `vented`, with `speaker_box`: vented box with the flattest bass. Fixed: `type = "vented"`
+3. `side`, with `math_eval`: inside width, mm, with sides 1 : 1.25 : 1.6. Formula: `1000*((v*1000+e)/1000/(1.6*1.25))^(1/3)`, v = `vented.volume`, e = `extra`
+4. `depth`, with `math_eval`: inside depth, mm. Formula: `1.25*w`, w = `side`
+5. `height`, with `math_eval`: inside height, mm. Formula: `1.6*w`, w = `side`
+6. `beam`, with `math_eval`: above this frequency the cone beams, Hz: crossover below it. Formula: `343.2/(pi*sqrt(4*s/10000/pi))`, s = `Sd`
+7. `panel`, with `math_eval`: area of the panels, m2. Formula: `2*((w+2*t)*(h+2*t)+(d)*(h+2*t)+(w)*(d))/1000000`, w = `side`, d = `depth`, h = `height`, t = `wall`
+
+Rules for the shape:
+
+- Glue and seal every joint: a leak ruins the tuning.
+- A brace between the largest panels.
+- Cut the port longer and shorten it while you measure the impedance.
+
+Not computed: crossover parts: rlc_filter; the room: room_modes.
+
+### `rocket_engine_study`
+
+Study of a small rocket engine. Nozzle, chamber, heat and flight on paper, from data of a combustion program.
+
+Inputs:
+
+- `F`: thrust, N (example: `1000`)
+- `pc`: chamber pressure, bar (example: `20`)
+- `Tc`: gas temperature, K (example: `2900`)
+- `g`: gamma of the gas (example: `1.22`)
+- `M`: molar mass of the gas, g/mol (example: `22`)
+- `mr`: oxidizer over fuel, by mass (example: `2.2`)
+- `Ls`: volume of the chamber over its throat, m (example: `1.1`)
+- `t`: burn time, s (example: `10`)
+- `dry`: mass without propellant, kg (example: `25`)
+- `d`: diameter of the rocket, m (example: `0.16`)
+- `S`: allowed stress of the hot chamber wall, MPa (example: `60`)
+
+Steps:
+
+1. `nozzle`, with `rocket_nozzle`: throat, exit, chamber and heat
+2. `prop`, with `math_eval`: propellant, kg. Formula: `m*t`, m = `nozzle.mass_flow`, t = `t`
+3. `wall`, with `math_eval`: least wall of the chamber, mm. Formula: `1000*p*0.1*d/(2*s)`, p = `pc`, d = `nozzle.chamber_diameter`, s = `S`
+4. `fly`, with `rocket_flight`: speed and height. Fixed: `Cd = 0.5`
+
+Rules for the shape:
+
+- Study only: pressure and oxidizers kill. Launches and tests need permits, a range and experts.
+- A throat with more than 5 MW/m2 melts bare steel in seconds: graphite, cooling or a very short burn.
+
+Not computed: combustion: gamma, temperature and molar mass from a program; injector, ignition, instability; cooling channels; tanks, valves, recovery.
+
+### `cycloidal_joint`
+
+Joint of a robot with a cycloidal reducer. Disc, pins and contact of a cycloidal reducer, and a strain wave gear as the alternative.
+
+Inputs:
+
+- `T`: torque at the joint, N m (example: `30`)
+- `n`: speed of the motor, rpm (example: `2000`)
+- `z`: pins of the ring (example: `16`)
+- `Dp`: circle of the pins, mm (example: `80`)
+- `dp`: diameter of the pins, mm (example: `6`)
+- `e`: eccentricity, mm (example: `1.5`)
+- `b`: thickness of a disc, mm (example: `8`)
+- `zo`: output pins (example: `6`)
+- `Do`: circle of the output pins, mm (example: `42`)
+- `do`: diameter of the output pins, mm (example: `6`)
+- `play`: factor for the play: not all the pins push (example: `1.7`)
+- `sH`: contact stress allowed, MPa (example: `1100`)
+- `Tr`: rated torque of the strain wave gear in the catalogue, N m (example: `39`)
+- `hours`: life wanted, h (example: `10000`)
+
+Steps:
+
+1. `load`, with `math_eval`: torque to design the contact for, N m. Formula: `t*k`, t = `T`, k = `play`
+2. `cyclo`, with `cycloidal_drive`: ratio, forces, contact
+3. `motor`, with `math_eval`: torque of the motor, N m. Formula: `t/r/0.85`, t = `T`, r = `cyclo.ratio`
+4. `out`, with `math_eval`: speed of the joint, rpm. Formula: `n/r`, n = `n`, r = `cyclo.ratio`
+5. `strain`, with `strain_wave_gear`: life of a strain wave gear with the same work
+
+Rules for the shape:
+
+- Two discs at 180 degrees, or it shakes.
+- Hardened steel for pins and discs; printed discs only for small torques.
+
+Not computed: play and its correction; bearing of the eccentric: bearing_life with eccentric_force; strain wave gears are made from ratio 30 up: below, two stages.
+
+### `carburettor_setup`
+
+Carburettor of a small engine. Venturi, main jet and air for full power, at home and in the mountains.
+
+Inputs:
+
+- `bore`: bore, mm (example: `52`)
+- `stroke`: stroke, mm (example: `58`)
+- `n`: speed at full power, rpm (example: `8000`)
+- `strokes`: 2 or 4 strokes (example: `4`)
+- `ve`: filling of the cylinder (example: `0.85`)
+- `v`: air speed wanted in the venturi, m/s (example: `75`)
+- `gain`: depression at the jet over that of the venturi: 1 if unknown (example: `2.5`)
+- `pulse`: highest flow over the mean: 2 to 3 for one cylinder, 1 for many (example: `2.5`)
+- `p`: air pressure in the mountains, Pa (example: `80000`)
+
+Steps:
+
+1. `size`, with `math_eval`: displacement, cm3. Formula: `pi*b^2/4*s/1000`, b = `bore`, s = `stroke`
+2. `home`, with `carburettor_jets`: venturi and main jet at sea level
+3. `high`, with `carburettor_jets`: main jet in the mountains, same venturi
+4. `change`, with `math_eval`: smaller jet in the mountains, %. Formula: `100*(1-b/a)`, a = `home.jet_diameter`, b = `high.jet_diameter`
+
+Rules for the shape:
+
+- Start 10 % larger and go down: a lean mixture melts the piston.
+- Change one thing at a time and write it down.
+
+Not computed: needle, idle circuit and air corrector; emissions and approval.
+
+### `disc_spring_stack`
+
+Stack of disc springs that keeps a clamp tight. Springs, number in the stack and travel for a clamp that must not loosen.
+
+Inputs:
+
+- `F`: clamping force, N (example: `12000`)
+- `De`: outside diameter, mm (example: `50`)
+- `Di`: inside diameter, mm (example: `25.4`)
+- `t`: thickness, mm (example: `3`)
+- `h0`: height of the cone, mm (example: `1.1`)
+- `lost`: travel that wear and settling take away, mm (example: `0.5`)
+
+Steps:
+
+1. `work`, with `math_eval`: working deflection of one spring, mm. Formula: `0.75*h`, h = `h0`
+2. `one`, with `disc_spring`: force and stress of one spring at 75 % of its travel
+3. `pairs`, with `math_eval`: springs in the same direction, to add their forces. Formula: `ceil(f/p)`, f = `F`, p = `one.force`
+4. `series`, with `math_eval`: groups one against the other, so that the travel lost is at most 20 %. Formula: `max(2,ceil(lost/(0.2*h)))`, lost = `lost`, h = `work`
+5. `number`, with `math_eval`: springs in all. Formula: `a*b`, a = `pairs`, b = `series`
+6. `left`, with `math_eval`: travel left after the wear, %. Formula: `100*(1-lost/(n*s))`, lost = `lost`, n = `series`, s = `work`
+
+Rules for the shape:
+
+- A hardened washer under the stack and a pin inside to guide it.
+- At most 3 springs in the same direction: friction grows.
+
+Not computed: fatigue when the force changes often; relaxation above 100 C.
+
+### `small_lathe_spindle`
+
+Spindle of a small lathe. Cut, stiffness, bearings and speed of a spindle to build.
+
+Inputs:
+
+- `Dw`: largest diameter to turn, mm (example: `60`)
+- `vc`: cutting speed, m/min (example: `120`)
+- `ap`: depth of cut, mm (example: `1`)
+- `f`: feed, mm/rev (example: `0.12`)
+- `kc`: cutting pressure of the material, MPa (example: `2200`)
+- `d`: spindle between the bearings, mm (example: `40`)
+- `span`: distance between the bearings, mm (example: `130`)
+- `a`: overhang of the nose, mm (example: `55`)
+- `kf`: stiffness of the front bearing, N/um (example: `250`)
+- `kr`: stiffness of the rear bearing, N/um (example: `150`)
+- `CA`: dynamic capacity of the front bearing, N (example: `30000`)
+- `CB`: dynamic capacity of the rear bearing, N (example: `25000`)
+- `Y`: axial factor Y of the bearings (example: `1.6`)
+
+Steps:
+
+1. `speed`, with `math_eval`: speed, rpm. Formula: `1000*v/(pi*d)`, v = `vc`, d = `Dw`
+2. `force`, with `math_eval`: cutting force, N. Formula: `k*a*f`, k = `kc`, a = `ap`, f = `f`
+3. `power`, with `math_eval`: power at the tool, W. Formula: `F*v/60`, F = `force`, v = `vc`
+4. `nose`, with `spindle_stiffness`: deflection at the nose and best distance between the bearings
+5. `front`, with `math_eval`: load on the front bearing, N. Formula: `F*(1+a/s)`, F = `force`, a = `a`, s = `span`
+6. `rear`, with `math_eval`: load on the rear bearing, N. Formula: `F*a/s`, F = `force`, a = `a`, s = `span`
+7. `axial`, with `math_eval`: feed force, about half of the cutting force, N. Formula: `0.5*F`, F = `force`
+8. `bearings`, with `bearing_pair`: life of the two bearings
+
+Rules for the shape:
+
+- The nose decides the finish: keep the overhang short.
+- Warm up at half speed, then set the preload again.
+
+Not computed: belt and motor: timing_belt, motor_selection; chatter: chatter_lobes; guard of the chuck.
+
+### `industrial_network`
+
+Network of a cell with more machines. Cycle time, cable and stop of machines on a serial bus.
+
+Inputs:
+
+- `baud`: speed of the bus, bit/s (example: `115200`)
+- `nodes`: devices on the bus (example: `12`)
+- `regs`: registers read from each device (example: `16`)
+- `len`: length of the cable, m (example: `80`)
+- `want`: cycle wanted, ms (example: `250`)
+- `v`: speed of the part that moves, m/s (example: `0.5`)
+- `plc`: cycle of the controller, ms (example: `10`)
+
+Steps:
+
+1. `bus`, with `field_bus`: cycle and limits of the bus
+2. `ms`, with `math_eval`: cycle of the bus, ms. Formula: `1000*c`, c = `bus.cycle_time`
+3. `spare`, with `math_eval`: time left over, %: at least 30. Formula: `100*(1-c/w)`, c = `ms`, w = `want`
+4. `react`, with `math_eval`: worst reaction of the cell, ms. Formula: `2*c+2*p`, c = `ms`, p = `plc`
+5. `travel`, with `math_eval`: what the part does before it reacts, mm. Formula: `v*t`, v = `v`, t = `react`
+
+Rules for the shape:
+
+- Emergency stop on its own wires or on a safety bus, never on this one.
+- 120 ohm at the two ends only, shield to earth at one end.
+
+Not computed: retries after errors; Ethernet: network_delay; safety: safety_stop.

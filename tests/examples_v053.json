@@ -1,0 +1,18 @@
+{
+ "turbine_stage": [{"power": [200, "kW"], "mass_flow": 1.2, "n": [40000, "rpm"], "mean_diameter": 0.18, "T0": [900, "C"], "p0": [4, "bar"], "strength": [350, "MPa"]}],
+ "radial_impeller": [{"flow": [60, "m3/h"], "head": 30, "n": [2900, "rpm"]}, {"machine": "compressor", "mass_flow": 0.1, "pressure_ratio": 2, "n": [90000, "rpm"], "hub_diameter": [15, "mm"]}],
+ "disc_stress": [{"n": [40000, "rpm"], "D": 0.15, "thickness": [15, "mm"], "rho": 8200, "blade_mass": [6, "g"], "blades": 50, "blade_radius": [90, "mm"], "delta_T": 100, "yield": [800, "MPa"], "ultimate": [1000, "MPa"], "design_stress": [400, "MPa"]}],
+ "rocket_nozzle": [{"thrust": 1000, "chamber_pressure": [20, "bar"], "chamber_temperature": [2900, "K"], "gamma": 1.22, "molar_mass": [22, "g/mol"], "mixture_ratio": 2.2, "L_star": 1.1}],
+ "vessel_head": [{"p": [10, "bar"], "D": 0.5, "S": [138, "MPa"], "thickness": [5, "mm"]}],
+ "vessel_opening": [{"p": [10, "bar"], "S": [138, "MPa"], "D": 0.5, "thickness": [5, "mm"], "opening": [80, "mm"], "neck_thickness": [4, "mm"], "weld_leg": [4, "mm"]}],
+ "shell_tube_exchanger": [{"tube": {"flow": 2, "T_in": 20, "T_out": 35, "rho": 996, "mu": 0.0009, "k": 0.61, "cp": 4180}, "shell": {"flow": 2.5, "T_in": 80, "rho": 840, "mu": 0.006, "k": 0.13, "cp": 2100}, "d_o": [19, "mm"], "wall": [1.65, "mm"], "length": 2.4, "passes": 4}],
+ "electromagnet": [{"force": 300, "pole_area": [4, "cm2"], "gap": [0.1, "mm"], "core_length": 0.15, "voltage": 24, "turn_length": 0.1, "window_area": [4, "cm2"], "cooling_area": [100, "cm2"]}],
+ "mains_filter": [{"frequency": [180, "kHz"], "noise_cm": 108, "noise_dm": 101, "limit": 65, "margin": 3, "L_cm": [3, "mH"], "L_dm": [22.2, "uH"]}],
+ "insulation_distance": [{"voltage": 250, "mains_voltage": 230, "available_creepage": [8, "mm"], "available_clearance": [6, "mm"]}],
+ "speaker_box": [{"f_s": 35, "Q_ts": 0.38, "V_as": [35, "L"]}, {"type": "vented", "f_s": 35, "Q_ts": 0.35, "V_as": [35, "L"], "port_diameter": [70, "mm"]}],
+ "carburettor_jets": [{"displacement": [125, "cm3"], "n": [8000, "rpm"], "venturi": [22, "mm"]}],
+ "cycloidal_drive": [{"pins": 12, "pin_circle": [80, "mm"], "pin_diameter": [8, "mm"], "eccentricity": [2, "mm"], "width": [10, "mm"], "torque": 50, "output_pins": 6, "output_circle": [45, "mm"], "output_pin_diameter": [6, "mm"], "n": [1500, "rpm"], "points": 12}],
+ "strain_wave_gear": [{"ratio": 120, "cycle": [[400, 7, 0.3], [320, 14, 3], [200, 7, 0.4]], "pause": 0.2, "rated_torque": 294}],
+ "cable_ampacity": [{"material": "aluminium", "current": 80, "breaker": 80, "method": "D1"}],
+ "track_impedance": [{"width": [0.3, "mm"], "height": [0.2, "mm"], "eps_r": 4.3, "Z_diff": 90}]
+}

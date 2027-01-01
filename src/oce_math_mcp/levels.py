@@ -154,7 +154,7 @@ LEVELS: tuple[Level, ...] = (
     Level(
         42,
         "bearings, bushings, shafts, screws and guides; gears, belts, chains, ropes, brakes",
-        ("bearings_drives", "gears_belts"),
+        ("bearings_drives", "gears_belts", "reducers"),
     ),
     Level(
         43,
@@ -174,12 +174,12 @@ LEVELS: tuple[Level, ...] = (
     Level(
         46,
         "piston engines: power, pressure, balance, valves; two-stroke ports, piston, rod, crankshaft, head, cooling",
-        ("piston_engines", "engine_design"),
+        ("piston_engines", "engine_design", "engine_mixture"),
     ),
     Level(
         47,
-        "boats, aircraft, drones and rockets: stability, resistance, propellers, anchoring, flight, hover, rocket flight",
-        ("boats_aircraft",),
+        "boats, aircraft, drones and rockets: stability, propellers, flight, hover; turbine stages, pump wheels, discs, nozzles",
+        ("boats_aircraft", "turbines_rockets"),
     ),
     Level(
         48,
@@ -198,12 +198,12 @@ LEVELS: tuple[Level, ...] = (
     ),
     Level(
         51,
-        "oil hydraulics: cylinders, cycle and accumulator, pump, tubes, hoses, tank, heating of the oil",
+        "oil hydraulics: cylinders, cycle and accumulator, pump, tubes, hoses, tank, heating of the oil; pressure vessels",
         ("oil_hydraulics", "hydraulic_systems"),
     ),
     Level(
         52,
-        "hydraulic parts and workshop: intensifiers, dampers, coolers, ports, blind holes, threads, lifting lugs",
+        "hydraulic parts: intensifiers, dampers, coolers and tube exchangers, ports, blind holes, threads, lugs",
         ("hydraulic_parts",),
     ),
     Level(

@@ -3,7 +3,7 @@
 The 10 computation tools of the contract (`tools.json`) stay as they are. The 4 largest ones
 (`eng_calc` 530 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
 drawers by subject: a drawer holds some operations of its parent tool and only the fields that
-these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 80 tools
+these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 83 tools
 (28 in D122, plus one drawer for each level added since D124)
 instead of 10, but no tool has more than 12 operations: the
 rule comes from an earlier assistant of the maintainer, where 167 flat tools made the local model
@@ -413,10 +413,10 @@ DRAWERS: tuple[Drawer, ...] = (
     Drawer(
         "eng_stress",
         "eng_calc",
-        "Stress, strain and materials: Von Mises and Tresca criteria, strain transformation and "
-        "strain-gauge rosettes, stress concentration at holes (Kirsch, Inglis), thermal "
-        "stresses, fatigue, Hertz contact, interference (press and shrink) fits, properties of "
-        "common materials (steels, aluminium, titanium, copper, concrete, wood, PLA, ABS).",
+        "Stress, strain and materials: Von Mises and Tresca criteria, strain transformation and strain-gauge "
+        "rosettes, stress concentration at holes (Kirsch, Inglis), thermal stresses, fatigue, Hertz contact, "
+        "interference (press and shrink) fits, properties of common materials (steels, aluminium, titanium, "
+        "copper, concrete, wood, PLA, ABS).",
         (
             "stress_criterion",
             "strain_analysis",
@@ -603,17 +603,16 @@ DRAWERS: tuple[Drawer, ...] = (
     Drawer(
         "eng_optics_waves",
         "eng_calc",
-        "Optics, acoustics and waves: Snell's law, thin lens, decibels and sound levels, inverse "
-        "square law; geometric optics (thick lenses, mirrors, refracting surfaces, lens pairs); "
-        "wave optics (Malus, Brewster, Fresnel, slits, gratings, thin films, Rayleigh); waves "
-        "(AM, FM and PM modulation, damped waves, superposition, standing waves, beats, phase "
-        "and group velocity, KdV soliton); electromagnetic radiation (Poynting vector, plane-wave "
-        "fields, intensity, radiation pressure); astronomical photometry (luminosity distance, "
-        "magnitudes, distance modulus, colour indices, bolometric correction)."
-        " camera_view: field, lens, pixel on the object, depth of field, exposure. camera_project: points [[X,"
-        " Y, Z], ...] to pixels and back, with distortion. stereo_depth: distance from two cameras. "
-        "color_convert: from hex, rgb, lab or xyz to the others; compare: another colour, CIEDE2000 and "
-        "contrast.",
+        "Optics, acoustics and waves: Snell's law, thin lens, decibels and sound levels, inverse square law; "
+        "geometric optics (thick lenses, mirrors, refracting surfaces, lens pairs); wave optics (Malus, Brewster,"
+        " Fresnel, slits, gratings, thin films, Rayleigh); waves (AM, FM and PM modulation, damped waves, "
+        "superposition, standing waves, beats, phase and group velocity, KdV soliton); electromagnetic radiation "
+        "(Poynting vector, plane-wave fields, intensity, radiation pressure); astronomical photometry (luminosity"
+        " distance, magnitudes, distance modulus, colour indices, bolometric correction). camera_view: field, "
+        "lens, pixel on the object, depth of field, exposure. camera_project: points [[X, Y, Z], ...] to pixels "
+        "and back, with distortion. stereo_depth: distance from two cameras. color_convert: from hex, rgb, lab or"
+        " xyz to the others; compare: another colour, CIEDE2000 and contrast. speaker_box: type sealed or vented,"
+        " f_s, Q_ts, V_as, volume, tuning, port_diameter: box, port, -3 dB.",
         (
             "optics_acoustics",
             "geometric_optics",
@@ -625,6 +624,7 @@ DRAWERS: tuple[Drawer, ...] = (
             "camera_project",
             "stereo_depth",
             "color_convert",
+            "speaker_box",
         ),
         fields=("params",),
     ),
@@ -951,7 +951,9 @@ DRAWERS: tuple[Drawer, ...] = (
         "downstream {In, curve or Im, delay, I2t, Icu, Is}, fault_current: which breaker opens. "
         "transformer_sizing: S or load, V1, V2, uk, P_cu, P_0, cos_phi: losses, voltage drop, inrush, short "
         "circuit of a real transformer. pv_dc_side: Isc, strings, fuse_max, V_oc_cold, length, I_mp, V_mp: string"
-        " fuses, cable, switch of solar panels.",
+        " fuses, cable, switch of solar panels. insulation_distance: voltage, mains_voltage, "
+        "overvoltage_category, pollution, material_group, insulation basic or reinforced: creepage, clearance, "
+        "tracks.",
         (
             "voltage_drop",
             "short_circuit",
@@ -963,6 +965,7 @@ DRAWERS: tuple[Drawer, ...] = (
             "breaker_selectivity",
             "transformer_sizing",
             "pv_dc_side",
+            "insulation_distance",
         ),
         fields=("params",),
     ),
@@ -1545,13 +1548,11 @@ DRAWERS: tuple[Drawer, ...] = (
         "eng_calc",
         "Gears, belts, chains, ropes and brakes (D182). gear_spur: m, z1, z2, b, T1 or P with n1, alpha_deg, "
         "beta_deg, Y: size, forces, bending stress of the teeth. gear_contact: m, z1, z2, b, T1, sigma_allow: "
-        "contact stress of the teeth (pitting). planetary_gear: N_s, N_r, two of omega_s, omega_r, omega_c: "
-        "speeds of the train; differential. worm_gear: m, z1, z2, d1, mu, T1 or P with n1: ratio, efficiency, "
-        "self-locking, forces, heat. bevel_gear: m, z1, z2, shaft_angle_deg, b, T1: cone angles and forces. "
-        "belt_drive: D, d, C, n, P, mu, groove_deg, m_l: length, wrap, tensions of flat and V belts. chain_drive:"
-        " pitch, z1, z2, n1, P, center, breaking_load: links, speed, pull, safety. rope_drum: load, parts (falls "
-        "of rope), rope_diameter, drum_diameter, breaking_load, speed, rope_length with drum_length. "
-        "brake_clutch: kind disc (r_o, r_i, faces, theory), band (wrap_deg, r) or block (r); mu, F or "
+        "contact stress of the teeth (pitting). bevel_gear: m, z1, z2, shaft_angle_deg, b, T1: cone angles and "
+        "forces. belt_drive: D, d, C, n, P, mu, groove_deg, m_l: length, wrap, tensions of flat and V belts. "
+        "chain_drive: pitch, z1, z2, n1, P, center, breaking_load: links, speed, pull, safety. rope_drum: load, "
+        "parts (falls of rope), rope_diameter, drum_diameter, breaking_load, speed, rope_length with drum_length."
+        " brake_clutch: kind disc (r_o, r_i, faces, theory), band (wrap_deg, r) or block (r); mu, F or "
         "torque_needed; inertia and omega: stop time and heat. gear_tooth: m, z1, z2, x1, x2, beta_deg, a, "
         "thinning, pin_d: profile shift, span over teeth, over pins, backlash. gear_strength: m, z1, z2, x1, x2, "
         "b, T1 or P with n1, K_A, K_V, K_beta, sigma_F_lim, sigma_H_lim: ISO 6336 safety of root and flank. "
@@ -1560,8 +1561,6 @@ DRAWERS: tuple[Drawer, ...] = (
         (
             "gear_spur",
             "gear_contact",
-            "planetary_gear",
-            "worm_gear",
             "bevel_gear",
             "belt_drive",
             "chain_drive",
@@ -1570,6 +1569,22 @@ DRAWERS: tuple[Drawer, ...] = (
             "gear_tooth",
             "gear_strength",
             "timing_belt",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "reducers",
+        "eng_calc",
+        "Compact reducers. worm_gear: m, z1, z2, d1, mu, T1 or P with n1: ratio, efficiency, self-locking, "
+        "forces, heat. cycloidal_drive: pins, pin_circle, pin_diameter, eccentricity, width, torque, output_pins,"
+        " output_circle, points: ratio, forces, lobe. strain_wave_gear: ratio or teeth, cycle [[torque, output "
+        "rpm, s]], pause, rated_torque, limits: mean torque, life. planetary_gear: N_s, N_r, two of omega_s, "
+        "omega_r, omega_c: speeds of the train; differential.",
+        (
+            "worm_gear",
+            "cycloidal_drive",
+            "strain_wave_gear",
+            "planetary_gear",
         ),
         fields=("params",),
     ),
@@ -1715,7 +1730,10 @@ DRAWERS: tuple[Drawer, ...] = (
         " steinmetz: turns, gap, losses. inductive_clamp: kind coil (L, R, V, V_clamp, rate) or fuse (I_load, C, "
         "V, R_inrush): diode or clamp of a relay, fuse against inrush. battery_runtime: capacity or energy, "
         "voltage, load, chemistry, temperature, ageing, resistance, time_needed: running time. field_bus: bus "
-        "modbus_rtu, rs485 or can, baud, length, nodes, registers, messages: length, cycle time, load.",
+        "modbus_rtu, rs485 or can, baud, length, nodes, registers, messages: length, cycle time, load. "
+        "electromagnet: force or turns and current, pole_area of one pole, gap, core_length, voltage, "
+        "turn_length, window_area: wire, turns, heat. mains_filter: frequency, noise_cm, noise_dm, limit, margin,"
+        " L_cm, L_dm: Cx, Cy, leakage, discharge resistor.",
         (
             "sampling",
             "linear_regulator",
@@ -1727,6 +1745,8 @@ DRAWERS: tuple[Drawer, ...] = (
             "inductive_clamp",
             "battery_runtime",
             "field_bus",
+            "electromagnet",
+            "mains_filter",
         ),
         fields=("params",),
     ),
@@ -1741,26 +1761,36 @@ DRAWERS: tuple[Drawer, ...] = (
         "force, flywheel. engine_balance: stroke, rod, n, reciprocating_mass, crank_angles [0, 180, ...], "
         "cylinder_spacing, balance_share: shaking forces and couples. valve_train: lift, duration_deg or "
         "open_btdc and close_abdc, n, valve_diameter, moving_mass, spring_rate, bore, stroke: passage, "
-        "acceleration, valve float. pipe_tuning: kind exhaust, intake_wave or intake_helmholtz; n or length: "
-        "tuned length or speed. fuel_mixture: atoms C, H, O of the fuel, lambda or dry_o2, exhaust_temperature "
-        "with lhv: air needed, exhaust gas, flue loss. engine_layout: rod, compression_height, deck_height, "
-        "skirt_below_pin, counterweight_radius, chamber_volume, valve lifts and timing: do the parts fit. "
-        "knock_margin: curve, octane, n. torsional_vibration: inertias, stiffness or d and L, n_max: critical "
-        "speeds. engine_oil: power, n, bearings: oil pump. turbocharger: power, displacement, n, ve, lambda, "
-        "T_in, eta_compressor, intercooler, T_exhaust: boost, air flow, turbine.",
+        "acceleration, valve float. engine_layout: rod, compression_height, deck_height, skirt_below_pin, "
+        "counterweight_radius, chamber_volume, valve lifts and timing: do the parts fit. torsional_vibration: "
+        "inertias, stiffness or d and L, n_max: critical speeds. engine_oil: power, n, bearings: oil pump. "
+        "turbocharger: power, displacement, n, ve, lambda, T_in, eta_compressor, intercooler, T_exhaust: boost, "
+        "air flow, turbine.",
         (
             "engine_power",
             "cylinder_pressure",
             "crank_torque",
             "engine_balance",
             "valve_train",
-            "pipe_tuning",
-            "fuel_mixture",
             "engine_layout",
-            "knock_margin",
             "torsional_vibration",
             "engine_oil",
             "turbocharger",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "engine_mixture",
+        "eng_calc",
+        "Mixture, pipes and knock of engines. fuel_mixture: atoms C, H, O of the fuel, lambda or dry_o2, exhaust_temperature "
+        "with lhv: air needed, exhaust gas, flue loss. carburettor_jets: displacement, n, strokes, venturi, afr, "
+        "signal_gain, T_air, p_air: main jet, air speed. pipe_tuning: kind exhaust, intake_wave or "
+        "intake_helmholtz; n or length: tuned length or speed. knock_margin: curve, octane, n.",
+        (
+            "fuel_mixture",
+            "carburettor_jets",
+            "pipe_tuning",
+            "knock_margin",
         ),
         fields=("params",),
     ),
@@ -1775,13 +1805,12 @@ DRAWERS: tuple[Drawer, ...] = (
         " wind_speed with wind_area, anchor_mass with holding_power: chain to let out. flight_performance: mass, "
         "S, span, Cd0, oswald, CL_max, speed, power, bank_deg, battery_energy or fuel_mass: glide, stall, power, "
         "climb, range. multirotor_hover: mass, payload, rotors, D, figure_of_merit, battery_energy, max_thrust of"
-        " a rotor: hover power and time. rocket_flight: dry_mass, propellant_mass, thrust with burn_time or isp, "
-        "Cd, diameter: speed and height; or stages [[m0, m1, isp], ...]. trailer_load: mass, cg_x and axles "
-        "(distances from the hook), tow_mass, grade, D_value, hook_mass_max: hook, axles, pull. wing_spar_loads: "
-        "mass, span, root_chord, tip_chord, n_max, gust, speed, CL_max, spar_height, cap_area, strength: shear, "
-        "moment, spar. aircraft_stability: wing_area, chord, span, tail_area, tail_span, tail_arm, parts [[name, "
-        "mass, x]] or cg: neutral point, static margin. propeller_match: power_curve [[rpm, W]], propeller_power "
-        "at propeller_rpm (or D, K_Q), reduction, rated_rpm, pitch, slip: engine speed, pitch, fuel.",
+        " a rotor: hover power and time. trailer_load: mass, cg_x and axles (distances from the hook), tow_mass, "
+        "grade, D_value, hook_mass_max: hook, axles, pull. wing_spar_loads: mass, span, root_chord, tip_chord, "
+        "n_max, gust, speed, CL_max, spar_height, cap_area, strength: shear, moment, spar. aircraft_stability: "
+        "wing_area, chord, span, tail_area, tail_span, tail_arm, parts [[name, mass, x]] or cg: neutral point, "
+        "static margin. propeller_match: power_curve [[rpm, W]], propeller_power at propeller_rpm (or D, K_Q), "
+        "reduction, rated_rpm, pitch, slip: engine speed, pitch, fuel.",
         (
             "hull_stability",
             "hull_resistance",
@@ -1789,11 +1818,30 @@ DRAWERS: tuple[Drawer, ...] = (
             "anchor_chain",
             "flight_performance",
             "multirotor_hover",
-            "rocket_flight",
             "trailer_load",
             "wing_spar_loads",
             "aircraft_stability",
             "propeller_match",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "turbines_rockets",
+        "eng_calc",
+        "Turbines, pump wheels, fast discs and rockets, first design. rocket_flight: dry_mass, propellant_mass, "
+        "thrust with burn_time or isp, Cd, diameter: speed and height; or stages [[m0, m1, isp], ...]. "
+        "turbine_stage: power, mass_flow, n, mean_diameter, T0 and p0 of the gas, flow_coefficient, reaction, "
+        "strength: angles, blades, pull at the root. radial_impeller: machine pump (flow, head) or compressor "
+        "(mass_flow, pressure_ratio), n, blade_angle, blades: diameters, width, angles, power. disc_stress: n, D,"
+        " thickness, bore D_i, rho, blade_mass, blades, delta_T of the rim, yield, ultimate: stress, growth, "
+        "burst speed. rocket_nozzle: thrust, chamber_pressure, chamber_temperature, gamma, molar_mass, "
+        "ambient_pressure, expansion_ratio, L_star: throat, exit, chamber, heat.",
+        (
+            "rocket_flight",
+            "turbine_stage",
+            "radial_impeller",
+            "disc_stress",
+            "rocket_nozzle",
         ),
         fields=("params",),
     ),
@@ -2004,7 +2052,10 @@ DRAWERS: tuple[Drawer, ...] = (
         "shortest ramp. load_sensing: users [{name, Q, p}], margin, p_max, efficiency: pump pressure, heat, "
         "saving against a fixed pump. hydrostatic_drive: V_pump, V_motor, n_pump, p, p_charge, gear, wheel_r: "
         "speed, torque, charge pump, heat of a closed loop. manifold_block: size, Re, channels [{name, line, "
-        "from, to, d, p, Q}]: walls between drilled channels, speeds.",
+        "from, to, d, p, Q}]: walls between drilled channels, speeds. vessel_head: type torispherical, "
+        "ellipsoidal, hemispherical or flat, p, D inside, S allowable, joint, corrosion: thickness, depth, "
+        "volume. vessel_opening: p, S, D, thickness, opening, neck_thickness, pad_width, pad_thickness: "
+        "reinforcement around a hole.",
         (
             "hydraulic_motor",
             "valve_cylinder",
@@ -2012,6 +2063,8 @@ DRAWERS: tuple[Drawer, ...] = (
             "load_sensing",
             "hydrostatic_drive",
             "manifold_block",
+            "vessel_head",
+            "vessel_opening",
         ),
         fields=("params",),
     ),
@@ -2033,7 +2086,8 @@ DRAWERS: tuple[Drawer, ...] = (
         "kind variable or fixed}], swing, tank, ambient, start, end, time, element_diameter, element_length: a "
         "whole power unit from the flow sucked by the pumps: oil and tank (5-6 times the flow of a minute), "
         "pipes, heat, cooler, heaters. hand_pump: volume to move, displacement of a stroke, strokes_per_minute, "
-        "p: strokes and time.",
+        "p: strokes and time. shell_tube_exchanger: tube and shell {flow, T_in, T_out, rho, mu, k, cp, fouling}, "
+        "d_o, wall, length, passes, tubes: size, U, pressure drop.",
         (
             "pressure_intensifier",
             "accumulator_damper",
@@ -2046,6 +2100,7 @@ DRAWERS: tuple[Drawer, ...] = (
             "wound_roll",
             "power_unit",
             "hand_pump",
+            "shell_tube_exchanger",
         ),
         fields=("params",),
     ),

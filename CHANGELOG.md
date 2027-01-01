@@ -2,6 +2,19 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.53.0 - 2027-01-01
+
+- **Turbines, vessels, exchangers and small parts (D193), 14 new operations**: `turbine_stage`, `radial_impeller`, `disc_stress`,
+  `rocket_nozzle`, `vessel_head`, `vessel_opening`, `shell_tube_exchanger`, `electromagnet`, `mains_filter`, `insulation_distance`,
+  `speaker_box`, `carburettor_jets`, `cycloidal_drive`, `strain_wave_gear`.
+- `cable_ampacity` takes `material` aluminium (two public tables that agree on the 55 values they share); `track_impedance` takes
+  `spacing` or `Z_diff` of a pair.
+- Three new drawers inside their levels: `turbines_rockets` (47), `reducers` (42), `engine_mixture` (46). `rocket_flight`, `worm_gear`,
+  `planetary_gear`, `fuel_mixture`, `pipe_tuning` and `knock_margin` moved there.
+- Thirteen guided projects: `gas_turbine_rotor`, `centrifugal_pump_wheel`, `shell_tube_cooler`, `pressure_vessel_heads`,
+  `lifting_electromagnet`, `mains_supply_safety`, `speaker_cabinet`, `rocket_engine_study`, `cycloidal_joint`, `carburettor_setup`,
+  `disc_spring_stack`, `small_lathe_spindle`, `industrial_network`.
+
 ## 0.52.3 - 2027-01-01
 
 - **Ignored inputs are named (D192)**: in the tools of geometry and robotics a key of `params` that the operation does not read now

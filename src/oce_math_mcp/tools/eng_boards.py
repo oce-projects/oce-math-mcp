@@ -304,7 +304,18 @@ def _stripline(u: float, er: float) -> tuple[float, float]:
 
 @op(
     "track_impedance",
-    ("type", "width", "height", "thickness", "eps_r", "Z0", "length", "rise_time"),
+    (
+        "type",
+        "width",
+        "height",
+        "thickness",
+        "eps_r",
+        "Z0",
+        "length",
+        "rise_time",
+        "spacing",
+        "Z_diff",
+    ),
 )
 def _impedance(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     from scipy.optimize import brentq
@@ -355,6 +366,29 @@ def _impedance(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     if p.get("rise_time") is not None:
         out["critical_length"] = need(p, "rise_time", "time") * speed / 6
         text += f"; a line longer than {fmt_sig(out['critical_length'] * 1e3)} mm needs its impedance matched"
+    if p.get("spacing") is not None or p.get("Z_diff") is not None:
+        if strip == "stripline":
+            raise _bad("A pair of tracks: only for microstrip, on the outside of the board.")
+        if p.get("spacing") is not None:
+            if p.get("Z_diff") is not None:
+                raise _bad("Give spacing, to know Z_diff, or Z_diff, to know the spacing.")
+            gap = need(p, "spacing", "length")
+        else:
+            share_left = (1 - need(p, "Z_diff", None) / (2 * z0)) / 0.48
+            if not 0 < share_left < 1:
+                raise _bad(
+                    f"With this width a pair goes from {2 * z0 * 0.52:.4g} to {2 * z0:.4g} ohm: a wider track lowers "
+                    ""
+                    ""
+                    "it, a narrower one raises it."
+                )
+            gap = -h * math.log(share_left) / 0.96
+        out |= {"spacing": gap, "Z_diff": 2 * z0 * (1 - 0.48 * math.exp(-0.96 * gap / h))}
+        text += f"; a pair {fmt_sig(gap * 1e3, 3)} mm apart: {fmt_sig(out['Z_diff'], 4)} ohm between the two"
+        ctx.warn(
+            "Pair: same length within a few mm, no gap in the plane below. USB 2.0 asks for 90 ohm, "
+            "Ethernet and HDMI for 100. Solder mask lowers it a little."
+        )
     if strip == "stripline" and t:
         ctx.warn(
             "Stripline with a thin conductor: its thickness is not used; height is the distance between the two planes."
@@ -367,10 +401,13 @@ def _impedance(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         "capacitance": "F/m",
         "inductance": "H/m",
         "critical_length": "m",
+        "spacing": "m",
+        "Z_diff": "ohm",
     }
     ctx.formula = (
         "microstrip: Hammerstad and Jensen, Z = 377 / (2 pi sqrt(e_eff)) ln(F h/w + sqrt(1 + (2 "
-        "h/w)^2)); stripline: Z = 377 / (4 sqrt(er)) K(k) / K(k'), k = sech(pi w / (2 b))"
+        "h/w)^2)); stripline: Z = 377 / (4 sqrt(er)) K(k) / K(k'), k = sech(pi w / (2 b)); pair (IPC-2141): "
+        "Z_diff = 2 Z (1 - 0.48 exp(-0.96 s/h))"
     )
     ctx.formatted = text + "."
     ctx.warn(
