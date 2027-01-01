@@ -343,6 +343,8 @@ def _asked_unit(i: dict[str, Any]) -> str | None:
 
 def _read(i: dict[str, Any], value: Any) -> Any:
     """One input in the unit in which the steps expect it: [196, "kN"] and "196 kN" are 196000 for "force, N"."""
+    if isinstance(i["example"], str) and isinstance(value, str):
+        return value  # a name, as "626" of a bearing
     pair = from_text(value)
     if isinstance(i["example"], list | str) or not isinstance(pair, list) or len(pair) != 2:
         return pair if isinstance(pair, int | float) and not isinstance(pair, bool) else value

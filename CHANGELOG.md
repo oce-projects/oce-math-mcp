@@ -2,6 +2,21 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.55.0 - 2027-01-01
+
+Two machines designed with this server only, a printer with printed supports and a printed planetary gearbox, showed what was missing (D196).
+
+- **Standard parts**: `motor_frame` (NEMA 8 to 42, IEC 56 to 200 with B3, B5 and B14), `screw_space` (heads, nuts, washers, clearance
+  holes, counterbores and room for the spanner, M2 to M36), `bearing_size` (77 ball bearings, 8 linear bushings), `lip_seal`; `key_joint`
+  chooses the key of DIN 6885; `circlip` works in printed plastic.
+- **Gearboxes**: `internal_gear`, `planetary_design`, `plastic_gear` (module, width, temperature and life from the power),
+  `gearbox_heat`, `gearbox_interface`.
+- **`solid_fem`**: finite elements of a solid part made of boxes and cylinders, with the strength across the printed layers.
+- **`print_material`**: 91 filaments of 12 makers from their data sheets; every `print_` operation and `plastic_gear` take the name of
+  a filament as `material`.
+- Three guided projects: `printed_motion_printer`, `printed_planetary_gearbox`, `plastic_gear_pair`.
+- New drawer `standard_parts` in level 53. An input of a project that is a name, as "626", stays a name.
+
 ## 0.54.0 - 2027-01-01
 
 - **Cranes and audio amplifiers (D195), 2 new operations**: `crane_tipping` (tipping and rated load, reactions, largest radius,

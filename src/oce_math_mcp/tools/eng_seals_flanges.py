@@ -387,7 +387,8 @@ def _oring_select(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         f"{fmt_sig(first['groove_diameter'] * 1000, 5)} mm"
     )
     ctx.formatted = (
-        f"O-ring {_say(first)}, {pick or 'no hardness holds'}; {where}, depth {fmt_sig(first['groove_depth'] * 1000, 3)} mm, "
+        f"O-ring {_say(first)}, {pick or 'no hardness holds'}; {where}, depth "
+        f"{fmt_sig(first['groove_depth'] * 1000, 3)} mm, "
         f"width {fmt_sig(first['groove_width'] * 1000, 3)} mm"
         + (f" with {backup} back-up ring{'s' if backup > 1 else ''}" if backup else "")
         + f"; squeeze {fmt_sig(first['squeeze'] * 100, 3)} %, fill {fmt_sig(first['fill'] * 100, 3)} %"
@@ -406,7 +407,8 @@ def _oring_select(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
             else "The ring would be pushed into the gap at this pressure: closer fit, or a special seal."
         )
     ctx.warn(
-        "groove_depth is measured from the other part (clearance included). D: bore for piston, rod diameter for rod, outer "
+        "groove_depth is measured from the other part (clearance included). D: bore for piston, rod diameter "
+        "for rod, outer "
         "diameter of the groove for face_internal, inner for face_external. Compound: oring_material."
     )
     return out
@@ -530,7 +532,8 @@ def _oring_material(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         + "."
     )
     ctx.warn(
-        "General guide: the maker of the seal has the last word on the compound and on the fluid with its additives. EPDM "
+        "General guide: the maker of the seal has the last word on the compound and on the fluid with its "
+        "additives. EPDM "
         "never with mineral oil or grease. PTFE is hard: only with an energised or back-up ring."
     )
     return {"good": good, "fair": fair, "compounds": rows}
@@ -590,8 +593,10 @@ def _flange_bolts(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     ctx.units = dict(_JOINT_UNITS)
     ctx.formula = "F = p pi/4 D^2; preload = share Re As; T = k d F; safety = n preload / F"
     ctx.formatted = (
-        f"The pressure opens the flange with {fmt_sig(force / 1000, 4)} kN, {fmt_sig(force / n / 1000, 4)} kN on each of {n} "
-        f"{p['bolt']} {name}; preload {fmt_sig(out['preload_each'] / 1000, 4)} kN with {fmt_sig(out['torque'], 3)} N m: "
+        f"The pressure opens the flange with {fmt_sig(force / 1000, 4)} kN, {fmt_sig(force / n / 1000, 4)} kN "
+        f"on each of {n} "
+        f"{p['bolt']} {name}; preload {fmt_sig(out['preload_each'] / 1000, 4)} kN with "
+        f"{fmt_sig(out['torque'], 3)} N m: "
         f"{fmt_sig(out['opening_safety'], 3)} times the opening force."
     )
     if out["opening_safety"] < 1.5:
@@ -599,7 +604,8 @@ def _flange_bolts(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
             "Less than 1.5: larger or stronger screws, or more of them. The tightening alone varies by 25-30 %."
         )
     ctx.warn(
-        "D_seal: outer diameter reached by the pressure (outside of the O-ring, not the bore). k 0.2 dry, about 0.14 oiled. "
+        "D_seal: outer diameter reached by the pressure (outside of the O-ring, not the bore). k 0.2 dry, "
+        "about 0.14 oiled. "
         "Pulses of pressure: check the fatigue of the screws."
     )
     return out
@@ -649,7 +655,8 @@ def _sae(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
             found.append((s, row))
     if not found:
         ctx.formatted = (
-            f"No SAE flange for {fmt_sig(bar)} bar at this size: series 6000 up to 414 bar and 3 inches; use two lines, or a "
+            f"No SAE flange for {fmt_sig(bar)} bar at this size: series 6000 up to 414 bar and 3 inches; use two "
+            "lines, or a "
             "square flange."
         )
         ctx.formula = "table of ISO 6162"
@@ -694,7 +701,8 @@ def _sae(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         + f"; {_bolt_text(ctx, joint)} ({name})."
     )
     ctx.warn(
-        "The pressure falls with the size in the series 3000: read largest_pressure. Older 6000 flanges of 1 1/4 have M14 "
+        "The pressure falls with the size in the series 3000: read largest_pressure. Older 6000 flanges of 1 "
+        "1/4 have M14 "
         "screws. O-ring of 90 Shore A. The maker of the flange gives the torque."
     )
     return out
@@ -754,7 +762,8 @@ def _square(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         + f", O-ring {out['oring']}, {torque} N m; {_bolt_text(ctx, joint)} ({cls})."
     )
     ctx.warn(
-        "The torque of the standard is for lubricated 8.8 screws. Larger flanges of the makers (5 to 10 inches) are not here."
+        "The torque of the standard is for lubricated 8.8 screws. Larger flanges of the makers (5 to 10 "
+        "inches) are not here."
     )
     return out
 
@@ -809,14 +818,16 @@ def _pn(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     ctx.formula = "table of EN 1092-1"
     same = [k for k, x in found if x[1:7] == r[1:7]]
     ctx.formatted = (
-        f"DN {dn} PN {pn}: outer diameter {r[2]} mm, {r[5]} {r[6]} on a circle of {r[3]} mm, holes {r[4]} mm, pipe {r[1]:g} mm"
+        f"DN {dn} PN {pn}: outer diameter {r[2]} mm, {r[5]} {r[6]} on a circle of {r[3]} mm, holes {r[4]} mm, "
+        f"pipe {r[1]:g} mm"
         + (f"; same holes as PN {', '.join(same[1:])}" if len(same) > 1 else "")
         + "."
     )
     if dn == 65 and pn in ("10", "16"):
         ctx.warn("DN 65 PN 10 and 16 are also made with 4 holes: look at the flange on the pipe.")
     ctx.warn(
-        "PN is the pressure in bar at room temperature: it falls with the heat and with the steel (tables of EN 1092-1)."
+        "PN is the pressure in bar at room temperature: it falls with the heat and with the steel (tables of "
+        "EN 1092-1)."
     )
     return {
         "PN": int(pn),
@@ -861,7 +872,7 @@ def _sleeve(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
 # ---------------------------------------------------------------- rings and eyes
 
 
-@op("circlip", ("shaft", "bore", "heavy", "Re", "F", "safety"))
+@op("circlip", ("shaft", "bore", "heavy", "Re", "F", "safety", "edge", "layers"))
 def _circlip(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     if (p.get("shaft") is None) == (p.get("bore") is None):
         raise _bad("Give shaft or bore, the diameter of the part.", '{"shaft": [30, "mm"]}')
@@ -875,10 +886,29 @@ def _circlip(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
             f"No circlip for {fmt_sig(d)} mm; the nearest are {', '.join(f'{r[0]:g}' for r in sorted(near))} mm."
         )
     re_, safety = _opt(p, "Re", "pressure", 200e6), _opt(p, "safety", None, 2.0)
-    if safety < 1 or not 5e7 <= re_ <= 3e9:
-        raise _bad('safety is 1 or more; Re is the yield of the part, as [355, "MPa"].')
+    if safety < 1 or not 2e6 <= re_ <= 3e9:
+        raise _bad(
+            'safety is 1 or more; Re is the yield of the part, as [355, "MPa"]; a printed plastic has 30 to 70 MPa.'
+        )
+    soft = re_ < 1e8 or p.get("layers") is not None  # layers says that the part is printed
     area = math.pi / 4 * abs(row[0] ** 2 - row[2] ** 2) / 1e6
     load = re_ * area / 1.2 / safety
+    # a plastic part also shears off: the collar between the groove and the end, on the circle of the groove
+    edge = (
+        _opt(p, "edge", "length", 0.0)
+        or (max(row[4], 2.0 * abs(row[0] - row[2])) if soft else row[4]) / 1000
+    )
+    if edge < row[4] / 1000 * (1 - 1e-9):
+        raise _bad(
+            f"params.edge: at least {row[4]:g} mm between the groove and the end of the part."
+        )
+    across = choice(p, "layers", ("along_axis", "flat"), "along_axis") == "along_axis"
+    if soft:
+        # printed with the axis upright the ring pulls the layers apart: half of the strength is left between them
+        collar = (
+            math.pi * row[2] / 1000 * edge * 0.577 * re_ * (0.5 if across else 1.0) / 2 / safety
+        )
+        load = min(load, collar)
     name = "DIN 471" if key == "shaft" else "DIN 472"
     out: dict[str, Any] = {
         "standard": name,
@@ -888,10 +918,14 @@ def _circlip(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         "edge_distance": row[4] / 1000,
         "groove_load": load,
     }
+    if soft:
+        out["edge"] = edge
     if p.get("F") is not None:
         out["ok"] = need(p, "F", "force") <= load * (1 + 1e-9)
         if not out["ok"]:
-            ctx.warn("The groove would give way: heavy series, stronger steel, or a shoulder.")
+            ctx.warn(
+                "The groove would give way: heavy series, a stronger part, a longer edge, or a shoulder."
+            )
     ctx.units = {
         "thickness": "m",
         "groove_diameter": "m",
@@ -899,14 +933,24 @@ def _circlip(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         "edge_distance": "m",
         "groove_load": "N",
     }
-    ctx.formula = "table; load of the groove F = Re pi/4 |d1^2 - d2^2| / (1.2 safety)"
+    if soft:
+        ctx.units["edge"] = "m"
+        ctx.warn(
+            "Plastic part: the smaller of the pressure in the groove and the shear of the collar, with half of "
+            "the strength between the "
+            "layers (layers flat when the axis lies on the bed) and the shear uneven by 2. For a load that stays "
+            "take a quarter of Re. "
+            "Put a steel washer under the ring."
+        )
+    ctx.formula = "table; load of the groove F = Re pi/4 |d1^2 - d2^2| / (1.2 safety); plastic: pi d2 edge 0.577 Re/(2 safety)"
     ctx.formatted = (
         f"{name} for {row[0]:g} mm: thickness {row[1]:g} mm, groove {row[2]:g} mm wide {row[3]:g} mm "
         f"(H13), at least {row[4]:g} mm "
         f"from the edge; the groove holds {fmt_sig(load / 1000, 3)} kN with safety {fmt_sig(safety)}."
     )
     ctx.warn(
-        "The load is for a part with a sharp edge: a rounded or chamfered part bends the ring and holds much less. The ring "
+        "The load is for a part with a sharp edge: a rounded or chamfered part bends the ring and holds much "
+        "less. The ring "
         "itself and the speed limit are in the tables of the maker."
     )
     return out
@@ -954,7 +998,8 @@ def _eye(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     if not ok:
         ctx.warn("Overloaded: a larger eye bolt.")
     ctx.warn(
-        "Eye bolts DIN 580 of C15E screwed down to the collar, pulled in the plane of the ring, never sideways. The load table "
+        "Eye bolts DIN 580 of C15E screwed down to the collar, pulled in the plane of the ring, never "
+        "sideways. The load table "
         "already holds the safety factor of the standard. Follow the rules on lifting."
     )
     return {

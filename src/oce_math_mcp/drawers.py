@@ -3,7 +3,7 @@
 The 10 computation tools of the contract (`tools.json`) stay as they are. The 4 largest ones
 (`eng_calc` 530 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
 drawers by subject: a drawer holds some operations of its parent tool and only the fields that
-these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 83 tools
+these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 84 tools
 (28 in D122, plus one drawer for each level added since D124)
 instead of 10, but no tool has more than 12 operations: the
 rule comes from an earlier assistant of the maintainer, where 167 flat tools made the local model
@@ -435,18 +435,18 @@ DRAWERS: tuple[Drawer, ...] = (
         "Machine elements. bolt_joint: size, grade, mu_thread, mu_head or K, P, Fv, Ft: preload, torque, tension,"
         " shear, slip. weld_fillet: a or z, L, F, steel, fu: stress of a fillet weld. spring_helical: d, D, Na, "
         "G, F, L0, ends: rate, stress, solid length; F_min, F_max, R_m (fatigue), F_initial (tension spring), "
-        "rho, excitation. key_joint: kind key (d, T, b, h, l) or spline (teeth, contact_height): pressure, shear,"
-        " length needed. Shafts and bearings are in bearings_drives; gears, belts and chains in gears_belts; "
-        "cutting in machine_tools. bolted_joint: size, grade, clamp_length, load_max, load_min, clamp_force or "
-        "shear_force with mu_slip, tightening_factor, embedding: preload, torque, fatigue (VDI 2230). bolt_group:"
-        " bolts [[x, y], ...], Fx, Fy, Fz, point x, y, z, Mx, My, Mz: force on every bolt. weld_group: welds "
-        "[[x1, y1, x2, y2], ...], a, load as bolt_group, steel: worst stress, throat needed. pin_joint: F, "
-        "t_middle, t_outer, gap, d, fy_pin, fu_pin, fy_plate, planes: shear, bearing, bending of a pin. "
-        "disc_spring: D_o, D_i, t, h0, deflection or F, parallel, series: force, stiffness, stress. "
-        "torsion_spring: kind helical (d, D, N, torque or angle_deg, arms) or leaf (L, b, t, leaves, F): rate, "
-        "stress. sling_load: mass, legs, angle_deg from the vertical or leg_length with spread, hitch, wll: force"
-        " in a sling. crane_tipping: parts [[mass, x], ...], load, radius, front and back supports, "
-        "counterweight_x, tip_height, slope_deg, wind_force: tipping load, rated load, reactions.",
+        "rho, excitation. key_joint: kind key (d, T; b and h from DIN 6885 when missing, l) or spline (teeth, "
+        "contact_height): size, pressure, shear, length. Shafts and bearings are in bearings_drives; gears, belts"
+        " and chains in gears_belts; cutting in machine_tools. bolted_joint: size, grade, clamp_length, load_max,"
+        " load_min, clamp_force or shear_force with mu_slip, tightening_factor, embedding: preload, torque, "
+        "fatigue (VDI 2230). bolt_group: bolts [[x, y], ...], Fx, Fy, Fz, point x, y, z, Mx, My, Mz: force on "
+        "every bolt. weld_group: welds [[x1, y1, x2, y2], ...], a, load as bolt_group, steel: worst stress, "
+        "throat needed. pin_joint: F, t_middle, t_outer, gap, d, fy_pin, fu_pin, fy_plate, planes: shear, "
+        "bearing, bending of a pin. disc_spring: D_o, D_i, t, h0, deflection or F, parallel, series: force, "
+        "stiffness, stress. torsion_spring: kind helical (d, D, N, torque or angle_deg, arms) or leaf (L, b, t, "
+        "leaves, F): rate, stress. sling_load: mass, legs, angle_deg from the vertical or leg_length with spread,"
+        " hitch, wll: force in a sling. crane_tipping: parts [[mass, x], ...], load, radius, front and back "
+        "supports, counterweight_x, tip_height, slope_deg, wind_force: tipping load, rated load, reactions.",
         (
             "bolt_joint",
             "weld_fillet",
@@ -1065,7 +1065,9 @@ DRAWERS: tuple[Drawer, ...] = (
         "sn_exponent, sn_reference [S, N]. solid_diffusion: diffusivity or d0 with activation_energy and "
         "temperature, surface_concentration, initial_concentration, time, depth, target_concentration. "
         "hydrogen_service: p, T, thickness (300-series steel), Rm, HRC, cycles: permeation of hydrogen, choice of"
-        " the steel.",
+        " the steel. solid_fem: shapes (box, cylinder, cut), fixed, loads, E, E_z, strength, strength_z, detail: "
+        "stress, layers, movement, safety. print_material: id of a filament, or family, maker, fibre, "
+        "temperature, strength_min, E_min, no_enclosure, sort: data sheets of 91 filaments.",
         (
             "composite_ply",
             "laminate_clt",
@@ -1076,6 +1078,8 @@ DRAWERS: tuple[Drawer, ...] = (
             "rainflow_count",
             "solid_diffusion",
             "hydrogen_service",
+            "solid_fem",
+            "print_material",
         ),
         fields=("params",),
     ),
@@ -1583,12 +1587,18 @@ DRAWERS: tuple[Drawer, ...] = (
         "forces, heat. cycloidal_drive: pins, pin_circle, pin_diameter, eccentricity, width, torque, output_pins,"
         " output_circle, points: ratio, forces, lobe. strain_wave_gear: ratio or teeth, cycle [[torque, output "
         "rpm, s]], pause, rated_torque, limits: mean torque, life. planetary_gear: N_s, N_r, two of omega_s, "
-        "omega_r, omega_c: speeds of the train; differential.",
+        "omega_r, omega_c: speeds of the train; differential. internal_gear: m, z1, z2, x1, x2, ring_tip: ring "
+        "and pinion, interferences. planetary_design: ratio or z_sun with z_planet, m, planets, ring_max, T_in, "
+        "n: teeth that assemble, forces, torque, efficiency. plastic_gear: P or T1, n1, ratio, material1, "
+        "material2, lubrication, hours; m, b, z1 to check: module, width, stress, temperature, safety.",
         (
             "worm_gear",
             "cycloidal_drive",
             "strain_wave_gear",
             "planetary_gear",
+            "internal_gear",
+            "planetary_design",
+            "plastic_gear",
         ),
         fields=("params",),
     ),
@@ -2111,21 +2121,20 @@ DRAWERS: tuple[Drawer, ...] = (
     Drawer(
         "seals_flanges",
         "eng_calc",
-        "O-rings, flanges and rings of machines, from tables of the standards. oring_size: dash (AS568 "
-        "number) or d1 inner diameter with d2 section, series as568 or metric, count: size of an O-ring, or "
-        "the nearest ones. oring_select: kind piston, rod, face_internal or face_external, D (bore, rod, or "
-        "groove of a face seal), p, moving, gap or hole and shaft zones, series, d2, both_sides: O-ring, "
-        "hardness for the pressure, back-up rings and groove. oring_gap: p, gap (bore minus piston), moving, "
-        "silicone: extrusion, that is the pressure held by 70 and 90 Shore and by a back-up ring. "
-        "oring_groove: dash or d1 and d2, kind, D, depth, width, moving, swell: check of a groove already "
-        "drawn (squeeze, fill, stretch). oring_material: fluid, t_min, t_max, moving: NBR, HNBR, FKM, EPDM, "
-        "VMQ, PTFE. sae_flange: size or Q with v_max, p, series 3000 or 6000: four-bolt flange of ISO 6162, "
-        "holes, screws, O-ring, opening force. square_flange: size or Q with v_max, p: square flange of ISO "
-        "6164, 250 and 400 bar. pn_flange: DN with PN, p, or a measured D or bolt_circle: pipe flange of EN "
-        "1092-1, PN 6 to 100. flange_bolts: p, D_seal, bolt, n, class: force that opens a flange or a cover, "
-        "preload and torque. threaded_sleeve: size, class 3000 or 6000: sleeve to weld, ASME B16.11. circlip:"
-        " shaft or bore, heavy, Re, F: ring and groove of DIN 471 and 472, load of the groove. eye_bolt: "
-        "mass, n, angle_deg from the vertical: eye bolt of DIN 580.",
+        "O-rings, flanges and rings of machines, from tables of the standards. oring_size: dash (AS568 number) or"
+        " d1 inner diameter with d2 section, series as568 or metric, count: size of an O-ring, or the nearest "
+        "ones. oring_select: kind piston, rod, face_internal or face_external, D (bore, rod, or groove of a face "
+        "seal), p, moving, gap or hole and shaft zones, series, d2, both_sides: O-ring, hardness for the "
+        "pressure, back-up rings and groove. oring_gap: p, gap (bore minus piston), moving, silicone: extrusion, "
+        "that is the pressure held by 70 and 90 Shore and by a back-up ring. oring_groove: dash or d1 and d2, "
+        "kind, D, depth, width, moving, swell: check of a groove already drawn (squeeze, fill, stretch). "
+        "oring_material: fluid, t_min, t_max, moving: NBR, HNBR, FKM, EPDM, VMQ, PTFE. sae_flange: size or Q with"
+        " v_max, p, series 3000 or 6000: four-bolt flange of ISO 6162, holes, screws, O-ring, opening force. "
+        "square_flange: size or Q with v_max, p: square flange of ISO 6164, 250 and 400 bar. pn_flange: DN with "
+        "PN, p, or a measured D or bolt_circle: pipe flange of EN 1092-1, PN 6 to 100. flange_bolts: p, D_seal, "
+        "bolt, n, class: force that opens a flange or a cover, preload and torque. threaded_sleeve: size, class "
+        "3000 or 6000: sleeve to weld, ASME B16.11. eye_bolt: mass, n, angle_deg from the vertical: eye bolt of "
+        "DIN 580. lip_seal: d of the shaft, n, material NBR or FKM, count: size ISO 6194, speed, friction.",
         (
             "oring_size",
             "oring_select",
@@ -2137,8 +2146,30 @@ DRAWERS: tuple[Drawer, ...] = (
             "pn_flange",
             "flange_bolts",
             "threaded_sleeve",
-            "circlip",
             "eye_bolt",
+            "lip_seal",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "standard_parts",
+        "eng_calc",
+        "Standard parts to design around (D196): sizes of ISO, IEC, DIN and NEMA. Put the inputs in params, SI or"
+        " [value, unit]. circlip: shaft or bore, heavy, Re (30 to 70 MPa for a printed plastic), edge, layers, F:"
+        " ring and groove of DIN 471 and 472, load of the groove. motor_frame: frame (NEMA17, NEMA23, IEC 80, PAM"
+        " 90), mount B5, B14 or B3, torque: pilot, bolt circle, holes, shaft, key. screw_space: size M2 to M36, "
+        "head hex, socket, countersunk, button or low_head, tool, material: head, nut, washer, holes, "
+        "counterbore, room for the spanner. bearing_size: designation (608, 6001, LM8UU) or d with D_max, "
+        "C_needed, type ball or linear: size and ratings. gearbox_heat: P_in, efficiency, area, wall, k_wall, "
+        "T_max, inner_volume, lubricant: temperature, oil or grease, pressure. gearbox_interface: size, ratios, "
+        "motor, motor_torque, output_shaft, output_frame, T_rated, service_factor: code, faces, key, checks.",
+        (
+            "circlip",
+            "motor_frame",
+            "screw_space",
+            "bearing_size",
+            "gearbox_heat",
+            "gearbox_interface",
         ),
         fields=("params",),
     ),

@@ -1,6 +1,6 @@
 # Guided projects
 
-182 chains of calculations, run by the tool `projects`. This page is written by
+185 chains of calculations, run by the tool `projects`. This page is written by
 `tools/docs/projects_page.py` from the data of the package: do not edit it by hand.
 
 The projects help and check a design. They do not replace the standards in force or a professional.
@@ -75,6 +75,8 @@ steps that it contains; it is named in their details. The others have no such co
 | [`centrifugal_pump_wheel`](#centrifugal_pump_wheel) | Centrifugal pump from flow and head | Wheel, shaft power and suction of a pump to build or to print. |
 | [`pressure_vessel_heads`](#pressure_vessel_heads) | Pressure vessel with heads and a pipe connection | Shell, dished ends, reinforcement of an opening and safety valve of an air receiver. |
 | [`disc_spring_stack`](#disc_spring_stack) | Stack of disc springs that keeps a clamp tight | Springs, number in the stack and travel for a clamp that must not loosen. |
+| [`printed_planetary_gearbox`](#printed_planetary_gearbox) | Printed planetary gearbox for a NEMA motor | From motor and ratio to teeth, strength at temperature, pins, bearings, shaft, key, seals, grease, heat, flange and the code of a modular series. |
+| [`plastic_gear_pair`](#plastic_gear_pair) | Pair of printed gears that holds a power | Module, teeth, width and plastic for a power, a speed, a ratio, a life and a temperature. |
 
 ## Electronics
 
@@ -169,6 +171,7 @@ steps that it contains; it is named in their details. The others have no such co
 | [`experiment_plan`](#experiment_plan) | Plan and read an experiment | Few runs that tell which factor matters, the best settings, and what the part is worth afterwards. |
 | [`small_lathe_spindle`](#small_lathe_spindle) | Spindle of a small lathe | Cut, stiffness, bearings and speed of a spindle to build. |
 | [`mobile_yard_crane`](#mobile_yard_crane) | Small mobile crane or engine hoist | Does it tip, how much counterweight does it need, and does the boom hold? |
+| [`printed_motion_printer`](#printed_motion_printer) | 3D printer with printed supports: round rods, ball screws, belts | Every part that moves and holds: linear bushings with their circlips, rods, printed housings checked with finite elements, belts for X and Y, ball screw for Z, motors, screws and tolerances. |
 
 ## Automation and robotics
 
@@ -5642,3 +5645,200 @@ Rules for the shape:
 - Fuse in every side of the supply, and a relay that disconnects the loudspeaker if the output has a direct voltage.
 
 Not computed: stability and distortion: data sheet of the amplifier; safe area of the output transistors with a real loudspeaker; box: guided project speaker_cabinet; mains side: guided project mains_supply_safety.
+
+### `printed_motion_printer`
+
+3D printer with printed supports: round rods, ball screws, belts. Every part that moves and holds: linear bushings with their circlips, rods, printed housings checked with finite elements, belts for X and Y, ball screw for Z, motors, screws and tolerances.
+
+Inputs:
+
+- `plastic`: filament of the supports, id of print_material (example: `"bambu_petg_basic"`)
+- `T`: air around the supports, C (example: `40`)
+- `bush`: linear bushing (example: `"LM12UU"`)
+- `span`: free length of a rod, mm (example: `420`)
+- `apart`: distance between the two bushings of a rod, mm (example: `60`)
+- `mx`: mass that the belts move, kg (example: `0.9`)
+- `a`: acceleration in X and Y, m/s2 (example: `5`)
+- `v`: speed in X and Y, m/s (example: `0.3`)
+- `teeth`: teeth of the belt pulley, pitch 2 mm (example: `20`)
+- `strand`: stiffness of the belt, N for a strain of 1, from its catalogue (example: `20000`)
+- `motor`: motors (example: `"NEMA23"`)
+- `hold`: holding torque of the motor, N m (example: `1.26`)
+- `I`: current of the motor, A peak (example: `1.8`)
+- `Rw`: resistance of a winding, ohm (example: `0.9`)
+- `Lw`: inductance of a winding, mH (example: `2.5`)
+- `U`: supply, V (example: `24`)
+- `Jm`: inertia of the rotor, kg cm2 (example: `0.3`)
+- `Lm`: length of the motor, mm (example: `56`)
+- `mz`: mass that the Z screws lift, kg (example: `4`)
+- `nz`: number of Z screws (example: `2`)
+- `lead`: lead of the ball screw, mm (example: `5`)
+- `ds`: root diameter of the screw, mm (example: `10`)
+- `Ls`: free length of the screw, mm (example: `380`)
+- `Cs`: dynamic rating of the screw, N (example: `3800`)
+- `wall`: plastic around the bushing, mm (example: `6`)
+- `foot`: thickness of the base of the support, mm (example: `8`)
+- `hole_error`: how much printed holes come out small, mm: measure it (example: `0.2`)
+
+Steps:
+
+1. `bearing`, with `bearing_size`: size and ratings of the bushing
+2. `plastic`, with `print_material`: strength in and across the layers
+3. `push`, with `math_eval`: force of the acceleration with half more for friction, N. Formula: `m*a*1.5`, m = `mx`, a = `a`
+4. `side`, with `math_eval`: load on the two rods, N. Formula: `sqrt((m*9.80665)^2+(m*a)^2)`, m = `mx`, a = `a`
+5. `rod`, with `shaft_guide`: bending of the rods, tilt and life of the bushings. Fixed: `shafts = 2, bushings_per_shaft = 2`
+6. `rod_fit`, with `math_eval`: rod: hardened and ground, tolerance h6, mm. Formula: `d*1000`, d = `bearing.d`
+7. `h6`, with `iso_fit`: limits of the rod and of its seats. Fixed: `hole = "H7", shaft = "h6"`
+8. `bore`, with `print_hole`: bore to draw for the bushing: it goes in by hand, never forced. Fixed: `fit = "snug", axis = "vertical"`
+9. `quarter`, with `math_eval`: strength left for a load that stays, Pa. Formula: `s/4`, s = `plastic.strength`
+10. `ring`, with `circlip`: circlip DIN 472 on both sides of the bushing and its groove in the plastic. Fixed: `edge = [3, "mm"], layers = "along_axis"`
+11. `long`, with `math_eval`: length of the housing, m: bushing, two rings, two collars. Formula: `w+2*(s+0.0002)+2*(g+e)`, w = `bearing.width`, s = `ring.thickness`, g = `0.0005`, e = `ring.edge`
+12. `wide`, with `math_eval`: outside of the housing, m. Formula: `d+2*w/1000`, d = `bearing.D`, w = `wall`
+13. `base`, with `math_eval`: width of the base with the two ears for the screws, m. Formula: `w+0.03`, w = `wide`
+14. `ear`, with `math_eval`: start of the housing on the base, m. Formula: `(b-w)/2`, b = `base`, w = `wide`
+15. `mid`, with `math_eval`: axis of the rod across, m. Formula: `b/2`, b = `base`
+16. `up`, with `math_eval`: axis of the rod above the base, m. Formula: `f/1000+w/2`, f = `foot`, w = `wide`
+17. `box`, with `math_eval`: height of the support, m. Formula: `f/1000+w`, f = `foot`, w = `wide`
+18. `deep`, with `math_eval`: thickness of the base, m. Formula: `f/1000`, f = `foot`
+19. `load`, with `math_eval`: load of one rod on its support with safety 3 for shocks, N. Formula: `-f/2*3`, f = `side`
+20. `right`, with `math_eval`: end of the housing on the base, m. Formula: `e+w`, e = `ear`, w = `wide`
+21. `fem`, with `solid_fem`: finite elements of the printed support, printed with the rod upright. Fixed: `detail = "medium", safety = 1`
+22. `screws`, with `screw_space`: holes, heads and room for the key on the ears. Fixed: `size = "M4", head = "socket", material = "plastic"`
+23. `insert`, with `print_screw`: brass inserts that hold the support. Fixed: `size = "M4", method = "insert", load_type = "sustained"`
+24. `grow`, with `print_size`: the plastic grows more than the metal it is screwed to: slots. Fixed: `T_min = 15`
+25. `belt`, with `timing_belt`: belt of X and Y: teeth, tension, stretch. Fixed: `pitch = [2, "mm"]`
+26. `pulley`, with `math_eval`: pitch diameter of the pulley, m. Formula: `z*0.002/pi`, z = `teeth`
+27. `xy`, with `axis_drive`: torque of the X and Y motors against lost steps. Fixed: `type = "belt", force = 2`
+28. `steps_xy`, with `steps_per_mm`: steps for a millimetre in X and Y. Fixed: `drive = "belt", belt_pitch = [2, "mm"]`
+29. `each`, with `math_eval`: load of one Z screw, N. Formula: `m*9.80665/n`, m = `mz`, n = `nz`
+30. `rpm`, with `math_eval`: speed of the screw at 10 mm/s, rpm. Formula: `0.01/(l/1000)*60`, l = `lead`
+31. `screw`, with `linear_motion`: ball screw: torque, life, buckling, critical speed. Fixed: `kind = "screw", support = "fixed_free"`
+32. `back`, with `math_eval`: torque with which the load turns a ball screw backwards when the power is off, N m. Formula: `f*l/1000/(2*pi)*0.9`, f = `each`, l = `lead`
+33. `stay`, with `math_eval`: torque of a motor without current (about 4 % of the holding torque) over it: below 1.5 the axis falls, use a brake or a counterweight. Formula: `0.04*h/t`, h = `hold`, t = `back`
+34. `zmass`, with `math_eval`: mass of one screw, kg. Formula: `m/n`, m = `mz`, n = `nz`
+35. `z`, with `axis_drive`: torque of the Z motors. Fixed: `type = "screw", vertical = "yes", speed = 0.01, acceleration = 0.2`
+36. `steps_z`, with `steps_per_mm`: steps for a millimetre in Z. Fixed: `drive = "leadscrew"`
+37. `face`, with `motor_frame`: face of the motors: pilot, holes, shaft
+38. `heat`, with `stepper_heat`: temperature of the motor
+39. `mount`, with `math_eval`: softening of the plastic less the temperature of the motor, C: 20 or more, or an aluminium plate between them. Formula: `s-t`, s = `plastic.softening`, t = `heat.case_temperature`
+40. `rods`, with `tolerance_stack`: distance between the two rods, mm: two printed supports and the plate that carries them. Fixed: `parts = [{"nominal": 100, "plus": 0.1, "minus": 0.1}, {"nominal": 100, "plus": 0.1, "minus": 0.1}, {"nominal": 200, "plus": 0.05, "minus": 0.05, "direction": -1}], lower = -0.2, upper = 0.2`
+
+Rules for the shape:
+
+- The mass of the parts from print_job and the whole machine (frame, bed, hot end, supply) are in the project printer_300_cube.
+- Fix one support and let the other float across: two rods that are not parallel jam the bushings.
+- Print the housing with the rod upright: round bore, and the load stays in the layers.
+- Steel washers under circlips and screw heads; never heat the plastic above 20 C below its softening.
+- Turn the current of the motors down until the case stays 20 C below the softening of the support.
+
+Not computed: shape of the finished support: fillets and lightening change the stresses, run solid_fem again with them; noise and real friction of the bushings; contact between bushing and plastic.
+
+### `printed_planetary_gearbox`
+
+Printed planetary gearbox for a NEMA motor. From motor and ratio to teeth, strength at temperature, pins, bearings, shaft, key, seals, grease, heat, flange and the code of a modular series.
+
+Inputs:
+
+- `motor`: motor (example: `"NEMA23"`)
+- `Tm`: torque of the motor at the working speed, N m (example: `0.7`)
+- `n`: speed of the motor, rpm (example: `300`)
+- `i`: ratio of the stage: 3 to 8 (example: `5`)
+- `planets`: planets (example: `3`)
+- `m`: module, mm (example: `1.5`)
+- `b`: width of the teeth, mm (example: `30`)
+- `plastic`: filament of the gears, id of print_material (example: `"bambu_pa6_cf"`)
+- `hours`: hours of work (example: `500`)
+- `grease`: dry, grease or oil (example: `"grease"`)
+- `T`: air, C (example: `25`)
+- `box`: outside surface of the gearbox, cm2 (example: `420`)
+- `volume`: free volume inside, cm3 (example: `150`)
+- `wall`: thickness of the walls, mm (example: `6`)
+- `shaft`: output shaft, mm (example: `14`)
+- `Sy`: allowable shear of the shaft, MPa (example: `60`)
+- `L`: distance from the outer bearing to the load on the shaft, mm (example: `30`)
+- `a`: distance between the two bearings of the output, mm (example: `30`)
+- `Fr`: radial load on the output shaft, N (example: `150`)
+- `out`: bearing of the output shaft (example: `"6002"`)
+- `pin_b`: bearing of the planets (example: `"626"`)
+- `face`: output flange (example: `"IEC 71"`)
+- `size`: outside size of the gearbox, mm (example: `120`)
+- `K`: service factor: 1 even, 1.5 shocks, 2 heavy shocks (example: `1.5`)
+
+Steps:
+
+1. `input`, with `motor_frame`: face, pilot and shaft of the motor
+2. `plastic`, with `print_material`: strength, modulus and softening of the plastic
+3. `teeth`, with `planetary_design`: teeth that assemble, torques, forces, efficiency. Fixed: `z_min = 17`
+4. `ring`, with `internal_gear`: ring with internal teeth, without interference
+5. `part`, with `math_eval`: torque that the sun gives to the worst planet, N m. Formula: `t*1.1/n`, t = `Tm`, n = `planets`
+6. `rel`, with `math_eval`: speed of the sun seen from the carrier, rpm. Formula: `n-c`, n = `n`, c = `teeth.carrier_speed`
+7. `turns`, with `math_eval`: contacts of a tooth of the sun in the life. Formula: `r*60*h*n`, r = `rel`, h = `hours`, n = `planets`
+8. `sun`, with `plastic_gear`: teeth of sun and planets: root, temperature, life; planets bend both ways. Fixed: `reversing = "yes", safety = 1.3`
+9. `play`, with `gear_tooth`: backlash and sizes to measure on the printed gears. Fixed: `thinning = [0.08, "mm"]`
+10. `pin_size`, with `bearing_size`: bearing in each planet
+11. `pin_life`, with `bearing_life`: life of the planet bearings. Fixed: `type = "ball"`
+12. `pin_hole`, with `print_press_fit`: bearing pressed in the planet: it must not split it. Fixed: `interference = [0.05, "mm"]`
+13. `code`, with `gearbox_interface`: code, faces, output shaft and its torque. Fixed: `type = "planetary", output_mount = "B14"`
+14. `key`, with `key_joint`: key DIN 6885 of the output
+15. `hub`, with `key_joint`: the same key in a printed hub: length needed, or a metal insert
+16. `zero`, with `math_eval`: position of the load, m. Formula: `-l/1000`, l = `L`
+17. `near`, with `math_eval`: position of the second bearing, m. Formula: `a/1000`, a = `a`
+18. `reactions`, with `shaft_reactions`: loads on the two output bearings. Fixed: `support_a = 0`
+19. `out_size`, with `bearing_size`: output bearing: bore as the shaft beside it
+20. `out_life`, with `bearing_life`: life of the output bearing. Fixed: `type = "ball"`
+21. `bend`, with `shaft_torsion_bending`: stress of the output shaft
+22. `hold`, with `circlip`: circlip DIN 471 that keeps the bearing on the shaft
+23. `hold_box`, with `circlip`: circlip DIN 472 that keeps the bearing in the printed box. Fixed: `layers = "along_axis"`
+24. `seal`, with `lip_seal`: lip seal on the output
+25. `cover`, with `math_eval`: diameter of the O-ring under the cover, mm. Formula: `d*1000+6`, d = `ring.df2`
+26. `oring`, with `oring_select`: O-ring of the cover and its groove. Fixed: `kind = "face_internal", p = [0.5, "bar"]`
+27. `power`, with `math_eval`: power of the motor, W. Formula: `t*n*pi/30`, t = `Tm`, n = `n`
+28. `warm`, with `gearbox_heat`: temperature, grease and pressure in the closed box. Fixed: `T_max = 60, lubricant = "grease"`
+29. `again`, with `math_eval`: softening of the plastic less the temperature inside, C: 20 or more. Formula: `s-t`, s = `plastic.softening`, t = `warm.T_inside`
+30. `bolts`, with `screw_space`: screws of ring and cover. Fixed: `size = "M4", head = "socket", material = "plastic"`
+31. `bolt_force`, with `math_eval`: force across each of 8 screws that hold the ring, N. Formula: `t/(8*(d/2+0.006))`, t = `teeth.T_ring`, d = `ring.df2`
+
+Rules for the shape:
+
+- For more ratio put a second stage behind: its motor is the carrier of the first, with the torque T_out and the speed of the carrier.
+- Keep the same faces, shafts and keys for all the sizes of a series: the code names them.
+- Steel for the sun when its teeth are the weak ones; steel pins and shaft always; the lip of the seal runs on ground steel.
+- A vent with a small filter, at least 4 perimeters or an epoxy coat inside against the oil.
+- Run the first one at 1.5 times the torque for some hours, open it and look at the teeth.
+
+Not computed: noise; creep of the teeth when the load stays with the motor still; shape of carrier and box: solid_fem with their real shapes; rules for machines, and for gearboxes that hold a load above people.
+
+### `plastic_gear_pair`
+
+Pair of printed gears that holds a power. Module, teeth, width and plastic for a power, a speed, a ratio, a life and a temperature.
+
+Inputs:
+
+- `P`: power, W (example: `20`)
+- `n`: speed of the pinion, rpm (example: `300`)
+- `i`: ratio (example: `3`)
+- `plastic`: filament, id of print_material (example: `"bambu_petg_basic"`)
+- `hours`: hours of work (example: `300`)
+- `grease`: dry, grease or oil (example: `"grease"`)
+- `T`: air around the gears, C (example: `25`)
+- `K`: shocks: 1 even, 1.25 light, 1.75 heavy (example: `1.25`)
+- `b`: largest width, mm (example: `30`)
+- `error`: how much a printed tooth comes out thick, mm: measure it (example: `0.1`)
+
+Steps:
+
+1. `plastic`, with `print_material`: strength and softening from the data sheet
+2. `choice`, with `plastic_gear`: smallest pair that holds: module, teeth, width
+3. `thin`, with `math_eval`: thickness to take off each tooth for 0.1 mm of play and the error, m. Formula: `(e+0.1)/2/1000`, e = `error`
+4. `sizes`, with `gear_tooth`: sizes to draw and to measure, backlash
+5. `steel`, with `gear_strength`: the same pair with the method for metals: stress of the flanks
+6. `push`, with `math_eval`: force that pushes the two shafts apart, N. Formula: `f*tan(20*pi/180)`, f = `choice.tangential_force`
+7. `output`, with `math_eval`: torque of the wheel, N m. Formula: `t*z2/z1*0.96`, t = `choice.T1`, z2 = `choice.z2`, z1 = `choice.z1`
+
+Rules for the shape:
+
+- Print the gears flat: the teeth bend in the layers.
+- Two different plastics wear less than the same one twice; nylon against PETG or steel runs best.
+- No fibre filament against a soft plastic without grease: it files the teeth.
+
+Not computed: wear: give wear_rate to plastic_gear if you measured it; noise; hub and shaft: guided project printed_shaft_joint.

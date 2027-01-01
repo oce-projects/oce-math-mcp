@@ -634,9 +634,36 @@ def _pitting(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     ),
 )
 def _key(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
-    d, t, length = need(p, "d", "length"), need(p, "T", "torque"), need(p, "l", "length")
+    d, t = need(p, "d", "length"), need(p, "T", "torque")
     f = 2 * t / d
     out: dict[str, Any] = {"tangential": f}
+    found = ""
+    if choice(p, "kind", ("key", "spline"), "key") == "key" and p.get("b") is None:
+        from .eng_standard_parts import key_for, parts
+
+        size = key_for(d)
+        if size is None or p.get("h") is not None:
+            raise _bad(
+                "Give b and h together; without them DIN 6885-1 is used, for shafts above 6 mm and up to 110 mm."
+            )
+        p = {**p, "b": size["b"], "h": size["h"]}
+        if p.get("contact_height") is None:  # what stands out of the shaft pushes the hub
+            p["contact_height"] = size["h"] - size["t1"]
+        out |= {**size, "shaft_over_key": d - size["t1"] + size["h"]}
+        found = (
+            f"Key {size['b'] * 1e3:g} x {size['h'] * 1e3:g} mm (DIN 6885-1), {size['t1'] * 1e3:g} mm deep in the shaft and "
+            f"{size['t2'] * 1e3:g} in the hub. "
+        )
+        if p.get("l") is None:
+            limit = number(p, "p_allow", "pressure", 100e6)
+            long = f / (p["contact_height"] * limit) + size["b"]  # round ends do not carry
+            p["l"] = next((x / 1e3 for x in parts()["key_lengths"] if x / 1e3 >= long), None)
+            if p["l"] is None:
+                raise _bad("No standard key is long enough: two keys, or a spline.")
+            out["key_length"] = p["l"]
+            found += f"Shortest standard length {p['l'] * 1e3:g} mm. "
+            p["l"] -= size["b"]
+    length = need(p, "l", "length")
     if choice(p, "kind", ("key", "spline"), "key") == "key":
         h = number(p, "contact_height", "length", need(p, "h", "length") / 2)
         out |= {
@@ -659,7 +686,7 @@ def _key(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
             limit = need(p, key, "pressure")
             out[f"length_for_{key}"] = length * out[value] / limit
             text += f"; {'within' if out[value] <= limit else 'ABOVE'} {key}"
-    ctx.units = {
+    ctx.units = {k: "m" for k in ("b", "h", "t1", "t2", "shaft_over_key", "key_length")} | {
         "tangential": "N",
         "bearing_pressure": "Pa",
         "shear_stress": "Pa",
@@ -670,7 +697,8 @@ def _key(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         "F = 2 T / d; p = F / (contact height x length), contact height h/2 for a key; tau = F / (b l); "
         "spline: 75 % of the teeth carry the load"
     )
-    ctx.formatted = text + "."
+    ctx.units = {k: u for k, u in ctx.units.items() if k in out}
+    ctx.formatted = found + text + "."
     return out
 
 

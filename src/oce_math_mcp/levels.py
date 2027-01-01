@@ -208,8 +208,11 @@ LEVELS: tuple[Level, ...] = (
     ),
     Level(
         53,
-        "seals, flanges and rings: O-rings with groove and pressure, SAE, square and PN flanges, sleeves, circlips, eye bolts",
-        ("seals_flanges",),
+        "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, lip seals, circlips, motor faces, screws, bearings",
+        (
+            "seals_flanges",
+            "standard_parts",
+        ),
     ),
     Level(
         54,

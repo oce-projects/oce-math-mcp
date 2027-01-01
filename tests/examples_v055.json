@@ -1,0 +1,15 @@
+{
+ "motor_frame": [{"frame": "NEMA23", "torque": 2}, {"frame": "IEC 80", "mount": "B14"}, {"frame": "90L", "mount": "B3"}],
+ "screw_space": [{"size": "M8", "head": "hex"}, {"size": "M5", "head": "socket", "material": "plastic"}],
+ "bearing_size": [{"designation": "LM12UU"}, {"d": [10, "mm"], "D_max": [30, "mm"]}],
+ "lip_seal": [{"d": [15, "mm"], "n": [300, "rpm"]}],
+ "internal_gear": [{"m": [3, "mm"], "z1": 16, "z2": 24, "x2": 0.5}],
+ "planetary_design": [{"ratio": 5, "m": [1, "mm"], "z_min": 17, "T_in": 1.2, "n": [600, "rpm"]}],
+ "plastic_gear": [{"T1": 0.5, "n1": [300, "rpm"], "ratio": 3, "material1": "PETG", "lubrication": "grease", "hours": 500}, {"T1": 0.42, "n1": [1176, "rpm"], "m": [1, "mm"], "b": [6, "mm"], "z1": 20, "z2": 20, "material1": "custom", "E1": [2.8, "GPa"], "strength1": [65, "MPa"], "softening1": 150, "lubrication": "dry", "mu": 0.28, "cycles": 1000000.0}],
+ "gearbox_heat": [{"P_in": 60, "efficiency": 0.9, "area": 0.02, "wall": [5, "mm"], "inner_volume": [120, "cm3"], "parts_volume": [60, "cm3"]}],
+ "gearbox_interface": [{"size": [60, "mm"], "ratios": [5, 5], "motor": "NEMA23", "motor_torque": 1.2, "output_shaft": [20, "mm"], "output_frame": "IEC 71", "T_rated": 50}],
+ "solid_fem": [{"shapes": [{"at": [0, 0, 0], "size": [0.06, 0.03, 0.008]}, {"at": [0, 0, 0.008], "size": [0.008, 0.03, 0.03]}], "fixed": [{"at": [0, 0, 0], "size": [0.06, 0.03, 0]}], "loads": [{"at": [0, 0, 0.033], "size": [0.008, 0.03, 0.005], "force": [30, 0, 0]}], "E": [2.1, "GPa"], "strength": [50, "MPa"], "strength_z": [25, "MPa"], "detail": "low"}],
+ "circlip": [{"bore": [21, "mm"], "Re": [45, "MPa"], "edge": [3, "mm"], "F": 100}],
+ "key_joint": [{"d": [19, "mm"], "T": 10}],
+ "print_material": [{"id": "bambu_petg_hf"}, {"temperature": 60, "no_enclosure": "no", "sort": "strength_z", "count": 5}]
+}

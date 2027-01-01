@@ -58,7 +58,55 @@ class Stock(NamedTuple):
     strength_z: float
 
 
+_NEAR = {"PLA": "PLA", "PET": "PETG", "PCT": "PETG", "ABS": "ABS", "ASA": "ASA", "PC": "PC"}
+
+
+def product(raw: Any) -> tuple[str, Plastic, float | None] | None:
+    """A filament of print_material: name, data of the sheet (the rest from the nearest family), strength across the layers."""
+    from .eng_filaments import filament, softening
+
+    x = filament(raw) if isinstance(raw, str) and raw not in _NAMES else None
+    if x is None:
+        return None
+    lack = [
+        n
+        for n, k in (("strength", "tensile_strength_xy_MPa"), ("E", "youngs_modulus_xy_MPa"))
+        if x.get(k) is None
+    ]
+    soft = softening(x)
+    if soft is None:
+        lack.append("softening temperature")
+    if lack or soft is None:
+        raise _bad(
+            f"The data sheet of {x['id']} does not give: {', '.join(lack)}. Use material custom with measured values.",
+            '{"material": "custom", "E": [1.8, "GPa"], "strength": [45, "MPa"], "strength_z": [20, "MPa"]}',
+        )
+    like = _PLASTICS[next((v for k, v in _NEAR.items() if x["family"].upper().startswith(k)), "PC")]
+    e, strength = x["youngs_modulus_xy_MPa"] * 1e6, x["tensile_strength_xy_MPa"] * 1e6
+    z = x.get("tensile_strength_z_MPa")
+    vicat = max(float(x.get("vicat_C") or 0.0), soft + 5)
+    data = like._replace(
+        E=e,
+        strength=strength,
+        yield_strain=min(like.yield_strain, strength / e * 1.2),
+        strain_z=min(like.strain_z, (z * 1e6 if z else 0.5 * strength) / e),
+        softening=soft,
+        vicat=vicat,
+    )
+    return x["id"], data, None if z is None else z * 1e6
+
+
 def _stock(p: dict[str, Any], ctx: Ctx, loaded: bool = True) -> Stock:
+    known = product(p.get("material"))
+    if known is not None:
+        name, d, z = known
+        s = number(p, "strength", "pressure", d.strength)
+        if z is not None and p.get("strength_z") is None:
+            p["strength_z"] = (
+                z  # so that the operation does not ask for a value that the sheet gives
+            )
+        sz = _LAYER_SHARE * s if p.get("strength_z") is None else need(p, "strength_z", "pressure")
+        return Stock(name, d, number(p, "E", "pressure", d.E), s, min(sz, s))
     name = choice(p, "material", _NAMES, "PLA")
     if name == "custom" and p.get("E") is None:
         raise _bad(
@@ -78,6 +126,22 @@ def _stock(p: dict[str, Any], ctx: Ctx, loaded: bool = True) -> Stock:
         if sz > s:
             ctx.warn("strength_z is larger than strength: check that they are not swapped.")
     return Stock(name, d, number(p, "E", "pressure", d.E), s, sz)
+
+
+def _family(p: dict[str, Any]) -> str:
+    """Family whose clearance and shrinkage are used: that of a product of print_material, when it is one of the five."""
+    from .eng_filaments import filament
+
+    raw = p.get("material")
+    x = filament(raw) if isinstance(raw, str) and raw not in _PLASTICS else None
+    if x is not None:
+        near = next((v for k, v in _NEAR.items() if x["family"].upper().startswith(k)), None)
+        if near is None:
+            raise _bad(
+                f"Shrinkage and clearance of {x['family']} are not known here: measure a test piece."
+            )
+        return near
+    return choice(p, "material", tuple(_PLASTICS), "PLA")
 
 
 def _layer_note(p: dict[str, Any], ctx: Ctx) -> None:
@@ -266,7 +330,7 @@ _MOVING = ("sliding", "free", "print_in_place")
 def _hole(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     d = need(p, "d", "length")
     fit = choice(p, "fit", tuple(_FIT), "sliding")
-    m = choice(p, "material", tuple(_PLASTICS), "PLA")
+    m = _family(p)
     extra = _PLASTICS[m].clearance if fit in _MOVING else 0.0
     gap = qty(p, "clearance", "length", need=False, positive=False)
     gap = _FIT[fit] + extra if gap is None else gap
@@ -1046,7 +1110,7 @@ def _press(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
 )
 def _dimension(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     size = need(p, "size", "length")
-    data = _PLASTICS[choice(p, "material", tuple(_PLASTICS), "PLA")]
+    data = _PLASTICS[_family(p)]
     if (p.get("drawn") is None) != (p.get("measured") is None):
         raise _bad("drawn and measured go together: a test piece of at least 100 mm.")
     if p.get("drawn") is not None:

@@ -27898,5 +27898,1589 @@
    "box: guided project speaker_cabinet",
    "mains side: guided project mains_supply_safety"
   ]
+ },
+ {
+  "id": "printed_motion_printer",
+  "title": "3D printer with printed supports: round rods, ball screws, belts",
+  "profession": "workshop",
+  "goal": "Every part that moves and holds: linear bushings with their circlips, rods, printed housings checked with finite elements, belts for X and Y, ball screw for Z, motors, screws and tolerances.",
+  "inputs": [
+   {
+    "name": "plastic",
+    "ask": "filament of the supports, id of print_material",
+    "example": "bambu_petg_basic"
+   },
+   {
+    "name": "T",
+    "ask": "air around the supports, C",
+    "example": 40
+   },
+   {
+    "name": "bush",
+    "ask": "linear bushing",
+    "example": "LM12UU"
+   },
+   {
+    "name": "span",
+    "ask": "free length of a rod, mm",
+    "example": 420
+   },
+   {
+    "name": "apart",
+    "ask": "distance between the two bushings of a rod, mm",
+    "example": 60
+   },
+   {
+    "name": "mx",
+    "ask": "mass that the belts move, kg",
+    "example": 0.9
+   },
+   {
+    "name": "a",
+    "ask": "acceleration in X and Y, m/s2",
+    "example": 5
+   },
+   {
+    "name": "v",
+    "ask": "speed in X and Y, m/s",
+    "example": 0.3
+   },
+   {
+    "name": "teeth",
+    "ask": "teeth of the belt pulley, pitch 2 mm",
+    "example": 20
+   },
+   {
+    "name": "strand",
+    "ask": "stiffness of the belt, N for a strain of 1, from its catalogue",
+    "example": 20000
+   },
+   {
+    "name": "motor",
+    "ask": "motors",
+    "example": "NEMA23"
+   },
+   {
+    "name": "hold",
+    "ask": "holding torque of the motor, N m",
+    "example": 1.26
+   },
+   {
+    "name": "I",
+    "ask": "current of the motor, A peak",
+    "example": 1.8
+   },
+   {
+    "name": "Rw",
+    "ask": "resistance of a winding, ohm",
+    "example": 0.9
+   },
+   {
+    "name": "Lw",
+    "ask": "inductance of a winding, mH",
+    "example": 2.5
+   },
+   {
+    "name": "U",
+    "ask": "supply, V",
+    "example": 24
+   },
+   {
+    "name": "Jm",
+    "ask": "inertia of the rotor, kg cm2",
+    "example": 0.3
+   },
+   {
+    "name": "Lm",
+    "ask": "length of the motor, mm",
+    "example": 56
+   },
+   {
+    "name": "mz",
+    "ask": "mass that the Z screws lift, kg",
+    "example": 4
+   },
+   {
+    "name": "nz",
+    "ask": "number of Z screws",
+    "example": 2
+   },
+   {
+    "name": "lead",
+    "ask": "lead of the ball screw, mm",
+    "example": 5
+   },
+   {
+    "name": "ds",
+    "ask": "root diameter of the screw, mm",
+    "example": 10
+   },
+   {
+    "name": "Ls",
+    "ask": "free length of the screw, mm",
+    "example": 380
+   },
+   {
+    "name": "Cs",
+    "ask": "dynamic rating of the screw, N",
+    "example": 3800
+   },
+   {
+    "name": "wall",
+    "ask": "plastic around the bushing, mm",
+    "example": 6
+   },
+   {
+    "name": "foot",
+    "ask": "thickness of the base of the support, mm",
+    "example": 8
+   },
+   {
+    "name": "hole_error",
+    "ask": "how much printed holes come out small, mm: measure it",
+    "example": 0.2
+   }
+  ],
+  "steps": [
+   {
+    "name": "bearing",
+    "operation": "bearing_size",
+    "params": {
+     "designation": "$in.bush"
+    },
+    "why": "size and ratings of the bushing"
+   },
+   {
+    "name": "plastic",
+    "operation": "print_material",
+    "params": {
+     "id": "$in.plastic"
+    },
+    "why": "strength in and across the layers"
+   },
+   {
+    "name": "push",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "m*a*1.5",
+     "variables": {
+      "m": "$in.mx",
+      "a": "$in.a"
+     },
+     "exact_mode": "float"
+    },
+    "why": "force of the acceleration with half more for friction, N"
+   },
+   {
+    "name": "side",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "sqrt((m*9.80665)^2+(m*a)^2)",
+     "variables": {
+      "m": "$in.mx",
+      "a": "$in.a"
+     },
+     "exact_mode": "float"
+    },
+    "why": "load on the two rods, N"
+   },
+   {
+    "name": "rod",
+    "operation": "shaft_guide",
+    "params": {
+     "force": "$side.float",
+     "span": [
+      "$in.span",
+      "mm"
+     ],
+     "d": "$bearing.d",
+     "shafts": 2,
+     "bushing_spacing": [
+      "$in.apart",
+      "mm"
+     ],
+     "bushings_per_shaft": 2,
+     "C": "$bearing.C"
+    },
+    "why": "bending of the rods, tilt and life of the bushings"
+   },
+   {
+    "name": "rod_fit",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "d*1000",
+     "variables": {
+      "d": "$bearing.d"
+     },
+     "exact_mode": "float"
+    },
+    "why": "rod: hardened and ground, tolerance h6, mm"
+   },
+   {
+    "name": "h6",
+    "operation": "iso_fit",
+    "params": {
+     "size": "$rod_fit.float",
+     "hole": "H7",
+     "shaft": "h6"
+    },
+    "why": "limits of the rod and of its seats"
+   },
+   {
+    "name": "bore",
+    "operation": "print_hole",
+    "params": {
+     "d": "$bearing.D",
+     "fit": "snug",
+     "hole_error": [
+      "$in.hole_error",
+      "mm"
+     ],
+     "axis": "vertical"
+    },
+    "why": "bore to draw for the bushing: it goes in by hand, never forced"
+   },
+   {
+    "name": "quarter",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "s/4",
+     "variables": {
+      "s": "$plastic.strength"
+     },
+     "exact_mode": "float"
+    },
+    "why": "strength left for a load that stays, Pa"
+   },
+   {
+    "name": "ring",
+    "operation": "circlip",
+    "params": {
+     "bore": "$bearing.D",
+     "F": "$push.float",
+     "Re": [
+      "$quarter.float",
+      "Pa"
+     ],
+     "edge": [
+      3,
+      "mm"
+     ],
+     "layers": "along_axis"
+    },
+    "why": "circlip DIN 472 on both sides of the bushing and its groove in the plastic"
+   },
+   {
+    "name": "long",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "w+2*(s+0.0002)+2*(g+e)",
+     "variables": {
+      "w": "$bearing.width",
+      "s": "$ring.thickness",
+      "g": 0.0005,
+      "e": "$ring.edge"
+     },
+     "exact_mode": "float"
+    },
+    "why": "length of the housing, m: bushing, two rings, two collars"
+   },
+   {
+    "name": "wide",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "d+2*w/1000",
+     "variables": {
+      "d": "$bearing.D",
+      "w": "$in.wall"
+     },
+     "exact_mode": "float"
+    },
+    "why": "outside of the housing, m"
+   },
+   {
+    "name": "base",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "w+0.03",
+     "variables": {
+      "w": "$wide.float"
+     },
+     "exact_mode": "float"
+    },
+    "why": "width of the base with the two ears for the screws, m"
+   },
+   {
+    "name": "ear",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "(b-w)/2",
+     "variables": {
+      "b": "$base.float",
+      "w": "$wide.float"
+     },
+     "exact_mode": "float"
+    },
+    "why": "start of the housing on the base, m"
+   },
+   {
+    "name": "mid",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "b/2",
+     "variables": {
+      "b": "$base.float"
+     },
+     "exact_mode": "float"
+    },
+    "why": "axis of the rod across, m"
+   },
+   {
+    "name": "up",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "f/1000+w/2",
+     "variables": {
+      "f": "$in.foot",
+      "w": "$wide.float"
+     },
+     "exact_mode": "float"
+    },
+    "why": "axis of the rod above the base, m"
+   },
+   {
+    "name": "box",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "f/1000+w",
+     "variables": {
+      "f": "$in.foot",
+      "w": "$wide.float"
+     },
+     "exact_mode": "float"
+    },
+    "why": "height of the support, m"
+   },
+   {
+    "name": "deep",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "f/1000",
+     "variables": {
+      "f": "$in.foot"
+     },
+     "exact_mode": "float"
+    },
+    "why": "thickness of the base, m"
+   },
+   {
+    "name": "load",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "-f/2*3",
+     "variables": {
+      "f": "$side.float"
+     },
+     "exact_mode": "float"
+    },
+    "why": "load of one rod on its support with safety 3 for shocks, N"
+   },
+   {
+    "name": "right",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "e+w",
+     "variables": {
+      "e": "$ear.float",
+      "w": "$wide.float"
+     },
+     "exact_mode": "float"
+    },
+    "why": "end of the housing on the base, m"
+   },
+   {
+    "name": "fem",
+    "operation": "solid_fem",
+    "params": {
+     "shapes": [
+      {
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        "$base.float",
+        "$deep.float",
+        "$long.float"
+       ]
+      },
+      {
+       "at": [
+        "$ear.float",
+        0,
+        0
+       ],
+       "size": [
+        "$wide.float",
+        "$box.float",
+        "$long.float"
+       ]
+      },
+      {
+       "shape": "cylinder",
+       "at": [
+        "$mid.float",
+        "$up.float",
+        0
+       ],
+       "axis": "z",
+       "d": "$bearing.D",
+       "length": "$long.float",
+       "cut": true
+      }
+     ],
+     "fixed": [
+      {
+       "at": [
+        0,
+        0,
+        0
+       ],
+       "size": [
+        "$ear.float",
+        0,
+        "$long.float"
+       ]
+      },
+      {
+       "at": [
+        "$right.float",
+        0,
+        0
+       ],
+       "size": [
+        "$ear.float",
+        0,
+        "$long.float"
+       ]
+      }
+     ],
+     "loads": [
+      {
+       "shape": "cylinder",
+       "at": [
+        "$mid.float",
+        "$up.float",
+        0
+       ],
+       "axis": "z",
+       "d": "$bearing.D",
+       "length": "$long.float",
+       "force": [
+        0,
+        "$load.float",
+        0
+       ]
+      }
+     ],
+     "E": "$plastic.E",
+     "strength": "$quarter.float",
+     "strength_z": "$plastic.strength_z",
+     "density": "$plastic.density",
+     "detail": "medium",
+     "safety": 1
+    },
+    "why": "finite elements of the printed support, printed with the rod upright"
+   },
+   {
+    "name": "screws",
+    "operation": "screw_space",
+    "params": {
+     "size": "M4",
+     "head": "socket",
+     "material": "plastic"
+    },
+    "why": "holes, heads and room for the key on the ears"
+   },
+   {
+    "name": "insert",
+    "operation": "print_screw",
+    "params": {
+     "size": "M4",
+     "method": "insert",
+     "material": "$in.plastic",
+     "force": "$side.float",
+     "load_type": "sustained"
+    },
+    "why": "brass inserts that hold the support"
+   },
+   {
+    "name": "grow",
+    "operation": "print_size",
+    "params": {
+     "size": "$base.float",
+     "material": "$in.plastic",
+     "T_min": 15,
+     "T_max": "$in.T"
+    },
+    "why": "the plastic grows more than the metal it is screwed to: slots"
+   },
+   {
+    "name": "belt",
+    "operation": "timing_belt",
+    "params": {
+     "pitch": [
+      2,
+      "mm"
+     ],
+     "z1": "$in.teeth",
+     "z2": "$in.teeth",
+     "center": [
+      "$in.span",
+      "mm"
+     ],
+     "force": "$push.float",
+     "strand_stiffness": "$in.strand"
+    },
+    "why": "belt of X and Y: teeth, tension, stretch"
+   },
+   {
+    "name": "pulley",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "z*0.002/pi",
+     "variables": {
+      "z": "$in.teeth"
+     },
+     "exact_mode": "float"
+    },
+    "why": "pitch diameter of the pulley, m"
+   },
+   {
+    "name": "xy",
+    "operation": "axis_drive",
+    "params": {
+     "type": "belt",
+     "mass": "$in.mx",
+     "speed": "$in.v",
+     "acceleration": "$in.a",
+     "pulley_d": "$pulley.float",
+     "force": 2,
+     "holding_torque": "$in.hold",
+     "motor_current": "$in.I",
+     "inductance": [
+      "$in.Lw",
+      "mH"
+     ],
+     "supply_voltage": "$in.U",
+     "motor_inertia": [
+      "$in.Jm",
+      "kg*cm2"
+     ]
+    },
+    "why": "torque of the X and Y motors against lost steps"
+   },
+   {
+    "name": "steps_xy",
+    "operation": "steps_per_mm",
+    "params": {
+     "drive": "belt",
+     "belt_pitch": [
+      2,
+      "mm"
+     ],
+     "pulley_teeth": "$in.teeth"
+    },
+    "why": "steps for a millimetre in X and Y"
+   },
+   {
+    "name": "each",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "m*9.80665/n",
+     "variables": {
+      "m": "$in.mz",
+      "n": "$in.nz"
+     },
+     "exact_mode": "float"
+    },
+    "why": "load of one Z screw, N"
+   },
+   {
+    "name": "rpm",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "0.01/(l/1000)*60",
+     "variables": {
+      "l": "$in.lead"
+     },
+     "exact_mode": "float"
+    },
+    "why": "speed of the screw at 10 mm/s, rpm"
+   },
+   {
+    "name": "screw",
+    "operation": "linear_motion",
+    "params": {
+     "kind": "screw",
+     "F": "$each.float",
+     "lead": [
+      "$in.lead",
+      "mm"
+     ],
+     "C": "$in.Cs",
+     "n": [
+      "$rpm.float",
+      "rpm"
+     ],
+     "root_diameter": [
+      "$in.ds",
+      "mm"
+     ],
+     "free_length": [
+      "$in.Ls",
+      "mm"
+     ],
+     "support": "fixed_free"
+    },
+    "why": "ball screw: torque, life, buckling, critical speed"
+   },
+   {
+    "name": "back",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "f*l/1000/(2*pi)*0.9",
+     "variables": {
+      "f": "$each.float",
+      "l": "$in.lead"
+     },
+     "exact_mode": "float"
+    },
+    "why": "torque with which the load turns a ball screw backwards when the power is off, N m"
+   },
+   {
+    "name": "stay",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "0.04*h/t",
+     "variables": {
+      "h": "$in.hold",
+      "t": "$back.float"
+     },
+     "exact_mode": "float"
+    },
+    "why": "torque of a motor without current (about 4 % of the holding torque) over it: below 1.5 the axis falls, use a brake or a counterweight"
+   },
+   {
+    "name": "zmass",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "m/n",
+     "variables": {
+      "m": "$in.mz",
+      "n": "$in.nz"
+     },
+     "exact_mode": "float"
+    },
+    "why": "mass of one screw, kg"
+   },
+   {
+    "name": "z",
+    "operation": "axis_drive",
+    "params": {
+     "type": "screw",
+     "vertical": "yes",
+     "mass": "$zmass.float",
+     "speed": 0.01,
+     "acceleration": 0.2,
+     "lead": [
+      "$in.lead",
+      "mm"
+     ],
+     "screw_d": [
+      "$in.ds",
+      "mm"
+     ],
+     "screw_length": [
+      "$in.Ls",
+      "mm"
+     ],
+     "holding_torque": "$in.hold",
+     "motor_current": "$in.I",
+     "inductance": [
+      "$in.Lw",
+      "mH"
+     ],
+     "supply_voltage": "$in.U",
+     "motor_inertia": [
+      "$in.Jm",
+      "kg*cm2"
+     ]
+    },
+    "why": "torque of the Z motors"
+   },
+   {
+    "name": "steps_z",
+    "operation": "steps_per_mm",
+    "params": {
+     "drive": "leadscrew",
+     "lead": [
+      "$in.lead",
+      "mm"
+     ]
+    },
+    "why": "steps for a millimetre in Z"
+   },
+   {
+    "name": "face",
+    "operation": "motor_frame",
+    "params": {
+     "frame": "$in.motor",
+     "torque": "$in.hold"
+    },
+    "why": "face of the motors: pilot, holes, shaft"
+   },
+   {
+    "name": "heat",
+    "operation": "stepper_heat",
+    "params": {
+     "current": "$in.I",
+     "resistance": "$in.Rw",
+     "size": "$in.motor",
+     "length": [
+      "$in.Lm",
+      "mm"
+     ],
+     "T_room": "$in.T"
+    },
+    "why": "temperature of the motor"
+   },
+   {
+    "name": "mount",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "s-t",
+     "variables": {
+      "s": "$plastic.softening",
+      "t": "$heat.case_temperature"
+     },
+     "exact_mode": "float"
+    },
+    "why": "softening of the plastic less the temperature of the motor, C: 20 or more, or an aluminium plate between them"
+   },
+   {
+    "name": "rods",
+    "operation": "tolerance_stack",
+    "params": {
+     "parts": [
+      {
+       "nominal": 100,
+       "plus": 0.1,
+       "minus": 0.1
+      },
+      {
+       "nominal": 100,
+       "plus": 0.1,
+       "minus": 0.1
+      },
+      {
+       "nominal": 200,
+       "plus": 0.05,
+       "minus": 0.05,
+       "direction": -1
+      }
+     ],
+     "lower": -0.2,
+     "upper": 0.2
+    },
+    "why": "distance between the two rods, mm: two printed supports and the plate that carries them"
+   }
+  ],
+  "design_rules": [
+   "The mass of the parts from print_job and the whole machine (frame, bed, hot end, supply) are in the project printer_300_cube.",
+   "Fix one support and let the other float across: two rods that are not parallel jam the bushings.",
+   "Print the housing with the rod upright: round bore, and the load stays in the layers.",
+   "Steel washers under circlips and screw heads; never heat the plastic above 20 C below its softening.",
+   "Turn the current of the motors down until the case stays 20 C below the softening of the support."
+  ],
+  "not_covered": [
+   "shape of the finished support: fillets and lightening change the stresses, run solid_fem again with them",
+   "noise and real friction of the bushings",
+   "contact between bushing and plastic"
+  ]
+ },
+ {
+  "id": "printed_planetary_gearbox",
+  "title": "Printed planetary gearbox for a NEMA motor",
+  "profession": "mechanical",
+  "goal": "From motor and ratio to teeth, strength at temperature, pins, bearings, shaft, key, seals, grease, heat, flange and the code of a modular series.",
+  "inputs": [
+   {
+    "name": "motor",
+    "ask": "motor",
+    "example": "NEMA23"
+   },
+   {
+    "name": "Tm",
+    "ask": "torque of the motor at the working speed, N m",
+    "example": 0.7
+   },
+   {
+    "name": "n",
+    "ask": "speed of the motor, rpm",
+    "example": 300
+   },
+   {
+    "name": "i",
+    "ask": "ratio of the stage: 3 to 8",
+    "example": 5
+   },
+   {
+    "name": "planets",
+    "ask": "planets",
+    "example": 3
+   },
+   {
+    "name": "m",
+    "ask": "module, mm",
+    "example": 1.5
+   },
+   {
+    "name": "b",
+    "ask": "width of the teeth, mm",
+    "example": 30
+   },
+   {
+    "name": "plastic",
+    "ask": "filament of the gears, id of print_material",
+    "example": "bambu_pa6_cf"
+   },
+   {
+    "name": "hours",
+    "ask": "hours of work",
+    "example": 500
+   },
+   {
+    "name": "grease",
+    "ask": "dry, grease or oil",
+    "example": "grease"
+   },
+   {
+    "name": "T",
+    "ask": "air, C",
+    "example": 25
+   },
+   {
+    "name": "box",
+    "ask": "outside surface of the gearbox, cm2",
+    "example": 420
+   },
+   {
+    "name": "volume",
+    "ask": "free volume inside, cm3",
+    "example": 150
+   },
+   {
+    "name": "wall",
+    "ask": "thickness of the walls, mm",
+    "example": 6
+   },
+   {
+    "name": "shaft",
+    "ask": "output shaft, mm",
+    "example": 14
+   },
+   {
+    "name": "Sy",
+    "ask": "allowable shear of the shaft, MPa",
+    "example": 60
+   },
+   {
+    "name": "L",
+    "ask": "distance from the outer bearing to the load on the shaft, mm",
+    "example": 30
+   },
+   {
+    "name": "a",
+    "ask": "distance between the two bearings of the output, mm",
+    "example": 30
+   },
+   {
+    "name": "Fr",
+    "ask": "radial load on the output shaft, N",
+    "example": 150
+   },
+   {
+    "name": "out",
+    "ask": "bearing of the output shaft",
+    "example": "6002"
+   },
+   {
+    "name": "pin_b",
+    "ask": "bearing of the planets",
+    "example": "626"
+   },
+   {
+    "name": "face",
+    "ask": "output flange",
+    "example": "IEC 71"
+   },
+   {
+    "name": "size",
+    "ask": "outside size of the gearbox, mm",
+    "example": 120
+   },
+   {
+    "name": "K",
+    "ask": "service factor: 1 even, 1.5 shocks, 2 heavy shocks",
+    "example": 1.5
+   }
+  ],
+  "steps": [
+   {
+    "name": "input",
+    "operation": "motor_frame",
+    "params": {
+     "frame": "$in.motor",
+     "torque": "$in.Tm"
+    },
+    "why": "face, pilot and shaft of the motor"
+   },
+   {
+    "name": "plastic",
+    "operation": "print_material",
+    "params": {
+     "id": "$in.plastic"
+    },
+    "why": "strength, modulus and softening of the plastic"
+   },
+   {
+    "name": "teeth",
+    "operation": "planetary_design",
+    "params": {
+     "ratio": "$in.i",
+     "m": [
+      "$in.m",
+      "mm"
+     ],
+     "planets": "$in.planets",
+     "z_min": 17,
+     "T_in": "$in.Tm",
+     "n": [
+      "$in.n",
+      "rpm"
+     ]
+    },
+    "why": "teeth that assemble, torques, forces, efficiency"
+   },
+   {
+    "name": "ring",
+    "operation": "internal_gear",
+    "params": {
+     "m": [
+      "$in.m",
+      "mm"
+     ],
+     "z1": "$teeth.z_planet",
+     "z2": "$teeth.z_ring",
+     "ring_tip": "$teeth.ring_addendum"
+    },
+    "why": "ring with internal teeth, without interference"
+   },
+   {
+    "name": "part",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "t*1.1/n",
+     "variables": {
+      "t": "$in.Tm",
+      "n": "$in.planets"
+     },
+     "exact_mode": "float"
+    },
+    "why": "torque that the sun gives to the worst planet, N m"
+   },
+   {
+    "name": "rel",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "n-c",
+     "variables": {
+      "n": "$in.n",
+      "c": "$teeth.carrier_speed"
+     },
+     "exact_mode": "float"
+    },
+    "why": "speed of the sun seen from the carrier, rpm"
+   },
+   {
+    "name": "turns",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "r*60*h*n",
+     "variables": {
+      "r": "$rel.float",
+      "h": "$in.hours",
+      "n": "$in.planets"
+     },
+     "exact_mode": "float"
+    },
+    "why": "contacts of a tooth of the sun in the life"
+   },
+   {
+    "name": "sun",
+    "operation": "plastic_gear",
+    "params": {
+     "T1": "$part.float",
+     "n1": [
+      "$rel.float",
+      "rpm"
+     ],
+     "z1": "$teeth.z_sun",
+     "z2": "$teeth.z_planet",
+     "m": [
+      "$in.m",
+      "mm"
+     ],
+     "b": [
+      "$in.b",
+      "mm"
+     ],
+     "material1": "$in.plastic",
+     "lubrication": "$in.grease",
+     "cycles": "$turns.float",
+     "ambient": "$in.T",
+     "K_A": "$in.K",
+     "reversing": "yes",
+     "safety": 1.3
+    },
+    "why": "teeth of sun and planets: root, temperature, life; planets bend both ways"
+   },
+   {
+    "name": "play",
+    "operation": "gear_tooth",
+    "params": {
+     "m": [
+      "$in.m",
+      "mm"
+     ],
+     "z1": "$teeth.z_sun",
+     "z2": "$teeth.z_planet",
+     "thinning": [
+      0.08,
+      "mm"
+     ]
+    },
+    "why": "backlash and sizes to measure on the printed gears"
+   },
+   {
+    "name": "pin_size",
+    "operation": "bearing_size",
+    "params": {
+     "designation": "$in.pin_b"
+    },
+    "why": "bearing in each planet"
+   },
+   {
+    "name": "pin_life",
+    "operation": "bearing_life",
+    "params": {
+     "C": "$pin_size.C",
+     "P": "$teeth.planet_pin_force",
+     "type": "ball",
+     "n": [
+      "$teeth.planet_speed",
+      "rpm"
+     ]
+    },
+    "why": "life of the planet bearings"
+   },
+   {
+    "name": "pin_hole",
+    "operation": "print_press_fit",
+    "params": {
+     "d": "$pin_size.D",
+     "D_o": "$ring.df1",
+     "L": "$pin_size.width",
+     "interference": [
+      0.05,
+      "mm"
+     ],
+     "material": "$in.plastic"
+    },
+    "why": "bearing pressed in the planet: it must not split it"
+   },
+   {
+    "name": "code",
+    "operation": "gearbox_interface",
+    "params": {
+     "type": "planetary",
+     "size": [
+      "$in.size",
+      "mm"
+     ],
+     "ratios": [
+      "$teeth.ratio"
+     ],
+     "motor": "$in.motor",
+     "motor_torque": "$in.Tm",
+     "output_shaft": [
+      "$in.shaft",
+      "mm"
+     ],
+     "output_frame": "$in.face",
+     "output_mount": "B14",
+     "efficiency": "$teeth.efficiency",
+     "service_factor": "$in.K",
+     "tau_allow": [
+      "$in.Sy",
+      "MPa"
+     ]
+    },
+    "why": "code, faces, output shaft and its torque"
+   },
+   {
+    "name": "key",
+    "operation": "key_joint",
+    "params": {
+     "d": [
+      "$in.shaft",
+      "mm"
+     ],
+     "T": "$code.T_needed"
+    },
+    "why": "key DIN 6885 of the output"
+   },
+   {
+    "name": "hub",
+    "operation": "key_joint",
+    "params": {
+     "d": [
+      "$in.shaft",
+      "mm"
+     ],
+     "T": "$code.T_needed",
+     "p_allow": "$plastic.strength"
+    },
+    "why": "the same key in a printed hub: length needed, or a metal insert"
+   },
+   {
+    "name": "zero",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "-l/1000",
+     "variables": {
+      "l": "$in.L"
+     },
+     "exact_mode": "float"
+    },
+    "why": "position of the load, m"
+   },
+   {
+    "name": "near",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "a/1000",
+     "variables": {
+      "a": "$in.a"
+     },
+     "exact_mode": "float"
+    },
+    "why": "position of the second bearing, m"
+   },
+   {
+    "name": "reactions",
+    "operation": "shaft_reactions",
+    "params": {
+     "support_a": 0,
+     "support_b": "$near.float",
+     "forces": [
+      {
+       "x": "$zero.float",
+       "y": "$in.Fr"
+      }
+     ]
+    },
+    "why": "loads on the two output bearings"
+   },
+   {
+    "name": "out_size",
+    "operation": "bearing_size",
+    "params": {
+     "designation": "$in.out"
+    },
+    "why": "output bearing: bore as the shaft beside it"
+   },
+   {
+    "name": "out_life",
+    "operation": "bearing_life",
+    "params": {
+     "C": "$out_size.C",
+     "P": "$reactions.reaction_a",
+     "type": "ball",
+     "n": [
+      "$teeth.carrier_speed",
+      "rpm"
+     ]
+    },
+    "why": "life of the output bearing"
+   },
+   {
+    "name": "bend",
+    "operation": "shaft_torsion_bending",
+    "params": {
+     "d": [
+      "$in.shaft",
+      "mm"
+     ],
+     "T": "$code.T_needed",
+     "M": "$reactions.bending_max"
+    },
+    "why": "stress of the output shaft"
+   },
+   {
+    "name": "hold",
+    "operation": "circlip",
+    "params": {
+     "shaft": "$out_size.d"
+    },
+    "why": "circlip DIN 471 that keeps the bearing on the shaft"
+   },
+   {
+    "name": "hold_box",
+    "operation": "circlip",
+    "params": {
+     "bore": "$out_size.D",
+     "Re": "$plastic.strength",
+     "F": "$in.Fr",
+     "layers": "along_axis"
+    },
+    "why": "circlip DIN 472 that keeps the bearing in the printed box"
+   },
+   {
+    "name": "seal",
+    "operation": "lip_seal",
+    "params": {
+     "d": "$out_size.d",
+     "n": [
+      "$teeth.carrier_speed",
+      "rpm"
+     ]
+    },
+    "why": "lip seal on the output"
+   },
+   {
+    "name": "cover",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "d*1000+6",
+     "variables": {
+      "d": "$ring.df2"
+     },
+     "exact_mode": "float"
+    },
+    "why": "diameter of the O-ring under the cover, mm"
+   },
+   {
+    "name": "oring",
+    "operation": "oring_select",
+    "params": {
+     "kind": "face_internal",
+     "D": [
+      "$cover.float",
+      "mm"
+     ],
+     "p": [
+      0.5,
+      "bar"
+     ]
+    },
+    "why": "O-ring of the cover and its groove"
+   },
+   {
+    "name": "power",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "t*n*pi/30",
+     "variables": {
+      "t": "$in.Tm",
+      "n": "$in.n"
+     },
+     "exact_mode": "float"
+    },
+    "why": "power of the motor, W"
+   },
+   {
+    "name": "warm",
+    "operation": "gearbox_heat",
+    "params": {
+     "P_in": "$power.float",
+     "efficiency": "$teeth.efficiency",
+     "extra_loss": "$seal.power_loss",
+     "area": [
+      "$in.box",
+      "cm2"
+     ],
+     "wall": [
+      "$in.wall",
+      "mm"
+     ],
+     "ambient": "$in.T",
+     "T_max": 60,
+     "inner_volume": [
+      "$in.volume",
+      "cm3"
+     ],
+     "lubricant": "grease"
+    },
+    "why": "temperature, grease and pressure in the closed box"
+   },
+   {
+    "name": "again",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "s-t",
+     "variables": {
+      "s": "$plastic.softening",
+      "t": "$warm.T_inside"
+     },
+     "exact_mode": "float"
+    },
+    "why": "softening of the plastic less the temperature inside, C: 20 or more"
+   },
+   {
+    "name": "bolts",
+    "operation": "screw_space",
+    "params": {
+     "size": "M4",
+     "head": "socket",
+     "material": "plastic"
+    },
+    "why": "screws of ring and cover"
+   },
+   {
+    "name": "bolt_force",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "t/(8*(d/2+0.006))",
+     "variables": {
+      "t": "$teeth.T_ring",
+      "d": "$ring.df2"
+     },
+     "exact_mode": "float"
+    },
+    "why": "force across each of 8 screws that hold the ring, N"
+   }
+  ],
+  "design_rules": [
+   "For more ratio put a second stage behind: its motor is the carrier of the first, with the torque T_out and the speed of the carrier.",
+   "Keep the same faces, shafts and keys for all the sizes of a series: the code names them.",
+   "Steel for the sun when its teeth are the weak ones; steel pins and shaft always; the lip of the seal runs on ground steel.",
+   "A vent with a small filter, at least 4 perimeters or an epoxy coat inside against the oil.",
+   "Run the first one at 1.5 times the torque for some hours, open it and look at the teeth."
+  ],
+  "not_covered": [
+   "noise",
+   "creep of the teeth when the load stays with the motor still",
+   "shape of carrier and box: solid_fem with their real shapes",
+   "rules for machines, and for gearboxes that hold a load above people"
+  ]
+ },
+ {
+  "id": "plastic_gear_pair",
+  "title": "Pair of printed gears that holds a power",
+  "profession": "mechanical",
+  "goal": "Module, teeth, width and plastic for a power, a speed, a ratio, a life and a temperature.",
+  "inputs": [
+   {
+    "name": "P",
+    "ask": "power, W",
+    "example": 20
+   },
+   {
+    "name": "n",
+    "ask": "speed of the pinion, rpm",
+    "example": 300
+   },
+   {
+    "name": "i",
+    "ask": "ratio",
+    "example": 3
+   },
+   {
+    "name": "plastic",
+    "ask": "filament, id of print_material",
+    "example": "bambu_petg_basic"
+   },
+   {
+    "name": "hours",
+    "ask": "hours of work",
+    "example": 300
+   },
+   {
+    "name": "grease",
+    "ask": "dry, grease or oil",
+    "example": "grease"
+   },
+   {
+    "name": "T",
+    "ask": "air around the gears, C",
+    "example": 25
+   },
+   {
+    "name": "K",
+    "ask": "shocks: 1 even, 1.25 light, 1.75 heavy",
+    "example": 1.25
+   },
+   {
+    "name": "b",
+    "ask": "largest width, mm",
+    "example": 30
+   },
+   {
+    "name": "error",
+    "ask": "how much a printed tooth comes out thick, mm: measure it",
+    "example": 0.1
+   }
+  ],
+  "steps": [
+   {
+    "name": "plastic",
+    "operation": "print_material",
+    "params": {
+     "id": "$in.plastic"
+    },
+    "why": "strength and softening from the data sheet"
+   },
+   {
+    "name": "choice",
+    "operation": "plastic_gear",
+    "params": {
+     "P": "$in.P",
+     "n1": [
+      "$in.n",
+      "rpm"
+     ],
+     "ratio": "$in.i",
+     "material1": "$in.plastic",
+     "lubrication": "$in.grease",
+     "hours": "$in.hours",
+     "ambient": "$in.T",
+     "K_A": "$in.K",
+     "b_max": [
+      "$in.b",
+      "mm"
+     ]
+    },
+    "why": "smallest pair that holds: module, teeth, width"
+   },
+   {
+    "name": "thin",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "(e+0.1)/2/1000",
+     "variables": {
+      "e": "$in.error"
+     },
+     "exact_mode": "float"
+    },
+    "why": "thickness to take off each tooth for 0.1 mm of play and the error, m"
+   },
+   {
+    "name": "sizes",
+    "operation": "gear_tooth",
+    "params": {
+     "m": "$choice.m",
+     "z1": "$choice.z1",
+     "z2": "$choice.z2",
+     "thinning": "$thin.float"
+    },
+    "why": "sizes to draw and to measure, backlash"
+   },
+   {
+    "name": "steel",
+    "operation": "gear_strength",
+    "params": {
+     "m": "$choice.m",
+     "z1": "$choice.z1",
+     "z2": "$choice.z2",
+     "b": "$choice.b",
+     "T1": "$choice.T1",
+     "E": "$plastic.E",
+     "K_A": "$in.K"
+    },
+    "why": "the same pair with the method for metals: stress of the flanks"
+   },
+   {
+    "name": "push",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "f*tan(20*pi/180)",
+     "variables": {
+      "f": "$choice.tangential_force"
+     },
+     "exact_mode": "float"
+    },
+    "why": "force that pushes the two shafts apart, N"
+   },
+   {
+    "name": "output",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "t*z2/z1*0.96",
+     "variables": {
+      "t": "$choice.T1",
+      "z2": "$choice.z2",
+      "z1": "$choice.z1"
+     },
+     "exact_mode": "float"
+    },
+    "why": "torque of the wheel, N m"
+   }
+  ],
+  "design_rules": [
+   "Print the gears flat: the teeth bend in the layers.",
+   "Two different plastics wear less than the same one twice; nylon against PETG or steel runs best.",
+   "No fibre filament against a soft plastic without grease: it files the teeth."
+  ],
+  "not_covered": [
+   "wear: give wear_rate to plastic_gear if you measured it",
+   "noise",
+   "hub and shaft: guided project printed_shaft_joint"
+  ]
  }
 ]

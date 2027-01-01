@@ -62,3 +62,10 @@ Properties of Water and Steam, https://iapws.org/technical-guidance/release/IF97
 
 atomic_weights.json contains the standard and abridged atomic weights published by the IUPAC
 Commission on Isotopic Abundances and Atomic Weights (CIAAW), https://www.ciaaw.org/ .
+
+standard_parts.json contains dimensions fixed by IEC 60072-1, NEMA ICS 16, ISO 15, 273, 2725-1, 4014, 4032, 4762, 6194-1, 7089, 7380,
+10642, DIN 6885-1, DIN 6912 and JIS B 1176, read on public pages and compared between two of them where possible. The texts of the
+standards are not included; the standards prevail. The load ratings are examples of catalogues.
+
+filaments.json contains numbers read on the technical data sheets that the makers publish; each product has the address of its
+sheet. Names of products and makers are trade marks of their owners, who do not endorse this project.
