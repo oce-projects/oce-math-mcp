@@ -29482,5 +29482,1894 @@
    "noise",
    "hub and shaft: guided project printed_shaft_joint"
   ]
+ },
+ {
+  "id": "inline_gearmotor",
+  "title": "Helical in-line gearmotor",
+  "profession": "mechanical",
+  "goal": "Motor and output on one line: two or three stages, the last two on the same centre distance.",
+  "inputs": [
+   {
+    "name": "motor",
+    "ask": "motor",
+    "example": "NEMA23"
+   },
+   {
+    "name": "Tm",
+    "ask": "torque of the motor at the working speed, N m",
+    "example": 0.7
+   },
+   {
+    "name": "n",
+    "ask": "speed of the motor, rpm",
+    "example": 300
+   },
+   {
+    "name": "i",
+    "ask": "ratio",
+    "example": 12
+   },
+   {
+    "name": "plastic",
+    "ask": "filament of the gears, id of print_material",
+    "example": "bambu_pa6_cf"
+   },
+   {
+    "name": "hours",
+    "ask": "hours of work",
+    "example": 300
+   },
+   {
+    "name": "T",
+    "ask": "air, C",
+    "example": 25
+   },
+   {
+    "name": "shaft",
+    "ask": "output shaft, mm",
+    "example": 20
+   },
+   {
+    "name": "brg",
+    "ask": "bearing of the output shaft",
+    "example": "6005"
+   },
+   {
+    "name": "D",
+    "ask": "diameter of the sprocket or pulley on the output, mm",
+    "example": 80
+   },
+   {
+    "name": "x",
+    "ask": "distance of its middle from the near bearing, mm",
+    "example": 25
+   },
+   {
+    "name": "span",
+    "ask": "distance between the two output bearings, mm",
+    "example": 40
+   },
+   {
+    "name": "edge",
+    "ask": "length of the joint around the case, mm",
+    "example": 420
+   },
+   {
+    "name": "screws",
+    "ask": "screws around the case",
+    "example": 16
+   }
+  ],
+  "steps": [
+   {
+    "name": "train",
+    "operation": "gear_train",
+    "params": {
+     "T1": "$in.Tm",
+     "n1": [
+      "$in.n",
+      "rpm"
+     ],
+     "ratio": "$in.i",
+     "layout": "inline",
+     "teeth": "herringbone",
+     "material1": "$in.plastic",
+     "hours": "$in.hours",
+     "ambient": "$in.T"
+    },
+    "why": "every stage: module, teeth, width, centre distances, play"
+   },
+   {
+    "name": "brg",
+    "operation": "bearing_size",
+    "params": {
+     "designation": "$in.brg"
+    },
+    "why": "output bearing"
+   },
+   {
+    "name": "load",
+    "operation": "overhung_load",
+    "params": {
+     "T": "$train.T_out",
+     "D": [
+      "$in.D",
+      "mm"
+     ],
+     "element": "chain",
+     "x": [
+      "$in.x",
+      "mm"
+     ],
+     "span": [
+      "$in.span",
+      "mm"
+     ],
+     "C": "$brg.C",
+     "n": [
+      "$train.n_out",
+      "rpm"
+     ],
+     "shaft": [
+      "$in.shaft",
+      "mm"
+     ]
+    },
+    "why": "radial load on the output shaft, life of its bearing, stress"
+   },
+   {
+    "name": "key",
+    "operation": "key_joint",
+    "params": {
+     "d": [
+      "$in.shaft",
+      "mm"
+     ],
+     "T": "$train.T_out"
+    },
+    "why": "key of the output"
+   },
+   {
+    "name": "seal",
+    "operation": "lip_seal",
+    "params": {
+     "d": "$brg.d",
+     "n": [
+      "$train.n_out",
+      "rpm"
+     ]
+    },
+    "why": "lip seal beside the bearing"
+   },
+   {
+    "name": "face",
+    "operation": "motor_frame",
+    "params": {
+     "frame": "$in.motor"
+    },
+    "why": "face of the motor"
+   },
+   {
+    "name": "gasket",
+    "operation": "case_gasket",
+    "params": {
+     "section": "round",
+     "height": [
+      3,
+      "mm"
+     ],
+     "hardness": 85,
+     "squeeze": 0.25,
+     "length": [
+      "$in.edge",
+      "mm"
+     ],
+     "screws": "$in.screws",
+     "flange_width": [
+      12,
+      "mm"
+     ],
+     "flange_thickness": [
+      8,
+      "mm"
+     ]
+    },
+    "why": "printed TPU gasket between the two halves of the case: groove, force, distance of the screws"
+   },
+   {
+    "name": "bolts",
+    "operation": "screw_space",
+    "params": {
+     "size": "M4",
+     "head": "socket",
+     "material": "plastic"
+    },
+    "why": "screws of the case and room for the key"
+   },
+   {
+    "name": "power",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "t*n*pi/30",
+     "variables": {
+      "t": "$in.Tm",
+      "n": "$in.n"
+     },
+     "exact_mode": "float"
+    },
+    "why": "power of the motor, W"
+   },
+   {
+    "name": "warm",
+    "operation": "gearbox_heat",
+    "params": {
+     "P_in": "$power.float",
+     "efficiency": "$train.efficiency",
+     "area": [
+      700,
+      "cm2"
+     ],
+     "wall": [
+      6,
+      "mm"
+     ],
+     "ambient": "$in.T",
+     "T_max": 60
+    },
+    "why": "temperature inside a box of 700 cm2"
+   }
+  ],
+  "design_rules": [
+   "Herringbone teeth, printed in one piece or as two mirrored halves, remove the axial thrust that plastic cases hate.",
+   "Split the case on the plane of the shafts: bearings, seals and gears drop in, the gasket runs in its groove inside the screws."
+  ],
+  "not_covered": [
+   "bearings of the inner shafts: shaft_reactions with the forces that plastic_gear gives for each stage",
+   "shape of the case: solid_fem",
+   "noise"
+  ]
+ },
+ {
+  "id": "parallel_shaft_gearmotor",
+  "title": "Parallel-shaft gearmotor with hollow shaft",
+  "profession": "mechanical",
+  "goal": "Flat gearbox that hangs on the machine shaft with a torque arm.",
+  "inputs": [
+   {
+    "name": "motor",
+    "ask": "motor",
+    "example": "NEMA23"
+   },
+   {
+    "name": "Tm",
+    "ask": "torque of the motor at the working speed, N m",
+    "example": 0.7
+   },
+   {
+    "name": "n",
+    "ask": "speed of the motor, rpm",
+    "example": 300
+   },
+   {
+    "name": "i",
+    "ask": "ratio",
+    "example": 20
+   },
+   {
+    "name": "plastic",
+    "ask": "filament of the gears, id of print_material",
+    "example": "bambu_pa6_cf"
+   },
+   {
+    "name": "hours",
+    "ask": "hours of work",
+    "example": 300
+   },
+   {
+    "name": "T",
+    "ask": "air, C",
+    "example": 25
+   },
+   {
+    "name": "shaft",
+    "ask": "output shaft, mm",
+    "example": 20
+   },
+   {
+    "name": "brg",
+    "ask": "bearing of the output shaft",
+    "example": "6005"
+   },
+   {
+    "name": "D",
+    "ask": "diameter of the sprocket or pulley on the output, mm",
+    "example": 80
+   },
+   {
+    "name": "x",
+    "ask": "distance of its middle from the near bearing, mm",
+    "example": 25
+   },
+   {
+    "name": "span",
+    "ask": "distance between the two output bearings, mm",
+    "example": 40
+   },
+   {
+    "name": "edge",
+    "ask": "length of the joint around the case, mm",
+    "example": 420
+   },
+   {
+    "name": "screws",
+    "ask": "screws around the case",
+    "example": 16
+   }
+  ],
+  "steps": [
+   {
+    "name": "train",
+    "operation": "gear_train",
+    "params": {
+     "T1": "$in.Tm",
+     "n1": [
+      "$in.n",
+      "rpm"
+     ],
+     "ratio": "$in.i",
+     "layout": "parallel",
+     "teeth": "spur",
+     "material1": "$in.plastic",
+     "hours": "$in.hours",
+     "ambient": "$in.T"
+    },
+    "why": "every stage: module, teeth, width, centre distances, play"
+   },
+   {
+    "name": "brg",
+    "operation": "bearing_size",
+    "params": {
+     "designation": "$in.brg"
+    },
+    "why": "output bearing"
+   },
+   {
+    "name": "load",
+    "operation": "overhung_load",
+    "params": {
+     "T": "$train.T_out",
+     "D": [
+      "$in.D",
+      "mm"
+     ],
+     "element": "chain",
+     "x": [
+      "$in.x",
+      "mm"
+     ],
+     "span": [
+      "$in.span",
+      "mm"
+     ],
+     "C": "$brg.C",
+     "n": [
+      "$train.n_out",
+      "rpm"
+     ],
+     "shaft": [
+      "$in.shaft",
+      "mm"
+     ]
+    },
+    "why": "radial load on the output shaft, life of its bearing, stress"
+   },
+   {
+    "name": "key",
+    "operation": "key_joint",
+    "params": {
+     "d": [
+      "$in.shaft",
+      "mm"
+     ],
+     "T": "$train.T_out"
+    },
+    "why": "key of the output"
+   },
+   {
+    "name": "seal",
+    "operation": "lip_seal",
+    "params": {
+     "d": "$brg.d",
+     "n": [
+      "$train.n_out",
+      "rpm"
+     ]
+    },
+    "why": "lip seal beside the bearing"
+   },
+   {
+    "name": "face",
+    "operation": "motor_frame",
+    "params": {
+     "frame": "$in.motor"
+    },
+    "why": "face of the motor"
+   },
+   {
+    "name": "arm",
+    "operation": "shaft_mounted",
+    "params": {
+     "T": "$train.T_out",
+     "arm": 0.12,
+     "d": [
+      "$in.shaft",
+      "mm"
+     ],
+     "D": [
+      35,
+      "mm"
+     ],
+     "length": [
+      60,
+      "mm"
+     ]
+    },
+    "why": "torque arm, key and hollow shaft"
+   },
+   {
+    "name": "gasket",
+    "operation": "case_gasket",
+    "params": {
+     "section": "round",
+     "height": [
+      3,
+      "mm"
+     ],
+     "hardness": 85,
+     "squeeze": 0.25,
+     "length": [
+      "$in.edge",
+      "mm"
+     ],
+     "screws": "$in.screws",
+     "flange_width": [
+      12,
+      "mm"
+     ],
+     "flange_thickness": [
+      8,
+      "mm"
+     ]
+    },
+    "why": "printed TPU gasket between the two halves of the case: groove, force, distance of the screws"
+   },
+   {
+    "name": "bolts",
+    "operation": "screw_space",
+    "params": {
+     "size": "M4",
+     "head": "socket",
+     "material": "plastic"
+    },
+    "why": "screws of the case and room for the key"
+   },
+   {
+    "name": "power",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "t*n*pi/30",
+     "variables": {
+      "t": "$in.Tm",
+      "n": "$in.n"
+     },
+     "exact_mode": "float"
+    },
+    "why": "power of the motor, W"
+   },
+   {
+    "name": "warm",
+    "operation": "gearbox_heat",
+    "params": {
+     "P_in": "$power.float",
+     "efficiency": "$train.efficiency",
+     "area": [
+      700,
+      "cm2"
+     ],
+     "wall": [
+      6,
+      "mm"
+     ],
+     "ambient": "$in.T",
+     "T_max": 60
+    },
+    "why": "temperature inside a box of 700 cm2"
+   }
+  ],
+  "design_rules": [
+   "The box is never bolted down: only the arm, with a rubber bush.",
+   "Split the case on the plane of the shafts: bearings, seals and gears drop in, the gasket runs in its groove inside the screws."
+  ],
+  "not_covered": [
+   "bearings of the inner shafts: shaft_reactions with the forces that plastic_gear gives for each stage",
+   "shape of the case: solid_fem",
+   "noise"
+  ]
+ },
+ {
+  "id": "bevel_helical_gearmotor",
+  "title": "Right-angle gearmotor: bevel and cylindrical gears",
+  "profession": "mechanical",
+  "goal": "Output at 90 degrees from the motor with a good efficiency.",
+  "inputs": [
+   {
+    "name": "motor",
+    "ask": "motor",
+    "example": "NEMA23"
+   },
+   {
+    "name": "Tm",
+    "ask": "torque of the motor at the working speed, N m",
+    "example": 0.7
+   },
+   {
+    "name": "n",
+    "ask": "speed of the motor, rpm",
+    "example": 300
+   },
+   {
+    "name": "i",
+    "ask": "ratio",
+    "example": 12
+   },
+   {
+    "name": "plastic",
+    "ask": "filament of the gears, id of print_material",
+    "example": "bambu_pa6_cf"
+   },
+   {
+    "name": "hours",
+    "ask": "hours of work",
+    "example": 300
+   },
+   {
+    "name": "T",
+    "ask": "air, C",
+    "example": 25
+   },
+   {
+    "name": "shaft",
+    "ask": "output shaft, mm",
+    "example": 20
+   },
+   {
+    "name": "brg",
+    "ask": "bearing of the output shaft",
+    "example": "6005"
+   },
+   {
+    "name": "D",
+    "ask": "diameter of the sprocket or pulley on the output, mm",
+    "example": 80
+   },
+   {
+    "name": "x",
+    "ask": "distance of its middle from the near bearing, mm",
+    "example": 25
+   },
+   {
+    "name": "span",
+    "ask": "distance between the two output bearings, mm",
+    "example": 40
+   },
+   {
+    "name": "edge",
+    "ask": "length of the joint around the case, mm",
+    "example": 420
+   },
+   {
+    "name": "screws",
+    "ask": "screws around the case",
+    "example": 16
+   }
+  ],
+  "steps": [
+   {
+    "name": "train",
+    "operation": "gear_train",
+    "params": {
+     "T1": "$in.Tm",
+     "n1": [
+      "$in.n",
+      "rpm"
+     ],
+     "ratio": "$in.i",
+     "layout": "right_angle",
+     "teeth": "spur",
+     "material1": "$in.plastic",
+     "hours": "$in.hours",
+     "ambient": "$in.T"
+    },
+    "why": "every stage: module, teeth, width, centre distances, play"
+   },
+   {
+    "name": "brg",
+    "operation": "bearing_size",
+    "params": {
+     "designation": "$in.brg"
+    },
+    "why": "output bearing"
+   },
+   {
+    "name": "load",
+    "operation": "overhung_load",
+    "params": {
+     "T": "$train.T_out",
+     "D": [
+      "$in.D",
+      "mm"
+     ],
+     "element": "chain",
+     "x": [
+      "$in.x",
+      "mm"
+     ],
+     "span": [
+      "$in.span",
+      "mm"
+     ],
+     "C": "$brg.C",
+     "n": [
+      "$train.n_out",
+      "rpm"
+     ],
+     "shaft": [
+      "$in.shaft",
+      "mm"
+     ]
+    },
+    "why": "radial load on the output shaft, life of its bearing, stress"
+   },
+   {
+    "name": "key",
+    "operation": "key_joint",
+    "params": {
+     "d": [
+      "$in.shaft",
+      "mm"
+     ],
+     "T": "$train.T_out"
+    },
+    "why": "key of the output"
+   },
+   {
+    "name": "seal",
+    "operation": "lip_seal",
+    "params": {
+     "d": "$brg.d",
+     "n": [
+      "$train.n_out",
+      "rpm"
+     ]
+    },
+    "why": "lip seal beside the bearing"
+   },
+   {
+    "name": "face",
+    "operation": "motor_frame",
+    "params": {
+     "frame": "$in.motor"
+    },
+    "why": "face of the motor"
+   },
+   {
+    "name": "gasket",
+    "operation": "case_gasket",
+    "params": {
+     "section": "round",
+     "height": [
+      3,
+      "mm"
+     ],
+     "hardness": 85,
+     "squeeze": 0.25,
+     "length": [
+      "$in.edge",
+      "mm"
+     ],
+     "screws": "$in.screws",
+     "flange_width": [
+      12,
+      "mm"
+     ],
+     "flange_thickness": [
+      8,
+      "mm"
+     ]
+    },
+    "why": "printed TPU gasket between the two halves of the case: groove, force, distance of the screws"
+   },
+   {
+    "name": "bolts",
+    "operation": "screw_space",
+    "params": {
+     "size": "M4",
+     "head": "socket",
+     "material": "plastic"
+    },
+    "why": "screws of the case and room for the key"
+   },
+   {
+    "name": "power",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "t*n*pi/30",
+     "variables": {
+      "t": "$in.Tm",
+      "n": "$in.n"
+     },
+     "exact_mode": "float"
+    },
+    "why": "power of the motor, W"
+   },
+   {
+    "name": "warm",
+    "operation": "gearbox_heat",
+    "params": {
+     "P_in": "$power.float",
+     "efficiency": "$train.efficiency",
+     "area": [
+      700,
+      "cm2"
+     ],
+     "wall": [
+      6,
+      "mm"
+     ],
+     "ambient": "$in.T",
+     "T_max": 60
+    },
+    "why": "temperature inside a box of 700 cm2"
+   }
+  ],
+  "design_rules": [
+   "Bevel gears need shims: print two or three thicknesses and choose by the marks of grease on the teeth.",
+   "Split the case on the plane of the shafts: bearings, seals and gears drop in, the gasket runs in its groove inside the screws."
+  ],
+  "not_covered": [
+   "bearings of the inner shafts: shaft_reactions with the forces that plastic_gear gives for each stage",
+   "shape of the case: solid_fem",
+   "noise"
+  ]
+ },
+ {
+  "id": "worm_gearmotor",
+  "title": "Worm gearmotor with a printed wheel",
+  "profession": "mechanical",
+  "goal": "Right angle, large ratio, quiet, perhaps self-locking: does the plastic wheel hold and stay cool?",
+  "inputs": [
+   {
+    "name": "T2",
+    "ask": "torque on the output, N m",
+    "example": 2
+   },
+   {
+    "name": "n",
+    "ask": "speed of the worm, rpm",
+    "example": 300
+   },
+   {
+    "name": "m",
+    "ask": "module, mm",
+    "example": 2.5
+   },
+   {
+    "name": "z1",
+    "ask": "starts of the worm",
+    "example": 2
+   },
+   {
+    "name": "z2",
+    "ask": "teeth of the wheel",
+    "example": 40
+   },
+   {
+    "name": "plastic",
+    "ask": "filament of the wheel, id of print_material",
+    "example": "bambu_pa6_cf"
+   },
+   {
+    "name": "grease",
+    "ask": "dry, grease or oil",
+    "example": "grease"
+   },
+   {
+    "name": "hours",
+    "ask": "hours of work",
+    "example": 200
+   },
+   {
+    "name": "T",
+    "ask": "air, C",
+    "example": 25
+   },
+   {
+    "name": "duty",
+    "ask": "share of the time it works",
+    "example": 0.5
+   },
+   {
+    "name": "motor",
+    "ask": "motor",
+    "example": "NEMA23"
+   },
+   {
+    "name": "Tm",
+    "ask": "torque of the motor at that speed, N m",
+    "example": 0.7
+   },
+   {
+    "name": "brg",
+    "ask": "bearings of the worm",
+    "example": "6001"
+   },
+   {
+    "name": "edge",
+    "ask": "length of the joint around the case, mm",
+    "example": 420
+   },
+   {
+    "name": "screws",
+    "ask": "screws around the case",
+    "example": 16
+   }
+  ],
+  "steps": [
+   {
+    "name": "pair",
+    "operation": "plastic_worm",
+    "params": {
+     "T2": "$in.T2",
+     "n1": [
+      "$in.n",
+      "rpm"
+     ],
+     "m": [
+      "$in.m",
+      "mm"
+     ],
+     "z1": "$in.z1",
+     "z2": "$in.z2",
+     "wheel": "$in.plastic",
+     "lubrication": "$in.grease",
+     "hours": "$in.hours",
+     "ambient": "$in.T",
+     "duty": "$in.duty"
+    },
+    "why": "efficiency, self-locking, strength and temperature of the wheel"
+   },
+   {
+    "name": "spare",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "a/b",
+     "variables": {
+      "a": "$in.Tm",
+      "b": "$pair.T1"
+     },
+     "exact_mode": "float"
+    },
+    "why": "torque of the motor over what the worm needs: 1.5 or more"
+   },
+   {
+    "name": "brg",
+    "operation": "bearing_size",
+    "params": {
+     "designation": "$in.brg"
+    },
+    "why": "bearing of the worm"
+   },
+   {
+    "name": "equal",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "0.56*r+1.5*a",
+     "variables": {
+      "r": "$pair.radial_force",
+      "a": "$pair.worm_axial_force"
+     },
+     "exact_mode": "float"
+    },
+    "why": "equivalent load: the whole axial force of the worm on one ball bearing, N"
+   },
+   {
+    "name": "life",
+    "operation": "bearing_life",
+    "params": {
+     "C": "$brg.C",
+     "P": "$equal.float",
+     "type": "ball",
+     "n": [
+      "$in.n",
+      "rpm"
+     ]
+    },
+    "why": "life of the worm bearing"
+   },
+   {
+    "name": "face",
+    "operation": "motor_frame",
+    "params": {
+     "frame": "$in.motor"
+    },
+    "why": "face of the motor"
+   },
+   {
+    "name": "gasket",
+    "operation": "case_gasket",
+    "params": {
+     "section": "round",
+     "height": [
+      3,
+      "mm"
+     ],
+     "hardness": 85,
+     "squeeze": 0.25,
+     "length": [
+      "$in.edge",
+      "mm"
+     ],
+     "screws": "$in.screws",
+     "flange_width": [
+      12,
+      "mm"
+     ],
+     "flange_thickness": [
+      8,
+      "mm"
+     ]
+    },
+    "why": "printed TPU gasket between the two halves of the case: groove, force, distance of the screws"
+   },
+   {
+    "name": "bolts",
+    "operation": "screw_space",
+    "params": {
+     "size": "M4",
+     "head": "socket",
+     "material": "plastic"
+    },
+    "why": "screws of the case and room for the key"
+   },
+   {
+    "name": "warm",
+    "operation": "gearbox_heat",
+    "params": {
+     "P_in": "$pair.P1",
+     "efficiency": "$pair.efficiency",
+     "area": [
+      500,
+      "cm2"
+     ],
+     "wall": [
+      6,
+      "mm"
+     ],
+     "ambient": "$in.T",
+     "duty": "$in.duty",
+     "T_max": 60
+    },
+    "why": "temperature of the case"
+   }
+  ],
+  "design_rules": [
+   "Steel worm, polished; the wheel printed flat with many perimeters.",
+   "Two or more starts for efficiency, one start to lock: never both.",
+   "A load that can fall needs a brake also with a self-locking worm."
+  ],
+  "not_covered": [
+   "shape of the globoid wheel: print it cylindrical and cut it with the worm itself as a tool",
+   "running in"
+  ]
+ },
+ {
+  "id": "two_stage_planetary",
+  "title": "Two-stage planetary gearbox",
+  "profession": "mechanical",
+  "goal": "Coaxial gearbox with a large ratio and torque: two planetary stages, the second wider.",
+  "inputs": [
+   {
+    "name": "motor",
+    "ask": "motor",
+    "example": "NEMA23"
+   },
+   {
+    "name": "Tm",
+    "ask": "torque of the motor at the working speed, N m",
+    "example": 0.7
+   },
+   {
+    "name": "n",
+    "ask": "speed of the motor, rpm",
+    "example": 300
+   },
+   {
+    "name": "i",
+    "ask": "ratio of each stage",
+    "example": 5
+   },
+   {
+    "name": "m",
+    "ask": "module, mm",
+    "example": 1.5
+   },
+   {
+    "name": "b1",
+    "ask": "width of the first stage, mm",
+    "example": 20
+   },
+   {
+    "name": "b2",
+    "ask": "width of the second stage, mm",
+    "example": 50
+   },
+   {
+    "name": "N1",
+    "ask": "planets of the first stage",
+    "example": 3
+   },
+   {
+    "name": "N2",
+    "ask": "planets of the second stage",
+    "example": 4
+   },
+   {
+    "name": "plastic",
+    "ask": "filament of the gears, id of print_material",
+    "example": "bambu_pa6_cf"
+   },
+   {
+    "name": "hours",
+    "ask": "hours of work",
+    "example": 300
+   },
+   {
+    "name": "shaft",
+    "ask": "output shaft, mm",
+    "example": 20
+   },
+   {
+    "name": "size",
+    "ask": "outside size, mm",
+    "example": 125
+   },
+   {
+    "name": "edge",
+    "ask": "length of the joint around the case, mm",
+    "example": 420
+   },
+   {
+    "name": "screws",
+    "ask": "screws around the case",
+    "example": 16
+   }
+  ],
+  "steps": [
+   {
+    "name": "first",
+    "operation": "planetary_design",
+    "params": {
+     "ratio": "$in.i",
+     "m": [
+      "$in.m",
+      "mm"
+     ],
+     "planets": "$in.N1",
+     "z_min": 17,
+     "T_in": "$in.Tm",
+     "n": [
+      "$in.n",
+      "rpm"
+     ],
+     "tolerance": 0.06
+    },
+    "why": "first stage"
+   },
+   {
+    "name": "second",
+    "operation": "planetary_design",
+    "params": {
+     "ratio": "$in.i",
+     "m": [
+      "$in.m",
+      "mm"
+     ],
+     "planets": "$in.N2",
+     "z_min": 17,
+     "T_in": "$first.T_out",
+     "n": [
+      "$first.carrier_speed",
+      "rpm"
+     ],
+     "tolerance": 0.06
+    },
+    "why": "second stage, moved by the carrier of the first"
+   },
+   {
+    "name": "t1",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "t*1.1/k",
+     "variables": {
+      "t": "$in.Tm",
+      "k": "$in.N1"
+     },
+     "exact_mode": "float"
+    },
+    "why": "torque of the sun for one planet, first stage, N m"
+   },
+   {
+    "name": "t2",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "t*1.25/k",
+     "variables": {
+      "t": "$first.T_out",
+      "k": "$in.N2"
+     },
+     "exact_mode": "float"
+    },
+    "why": "the same in the second stage, N m"
+   },
+   {
+    "name": "w1",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "a-b",
+     "variables": {
+      "a": "$in.n",
+      "b": "$first.carrier_speed"
+     },
+     "exact_mode": "float"
+    },
+    "why": "speed of the first sun from its carrier, rpm"
+   },
+   {
+    "name": "w2",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "a-b",
+     "variables": {
+      "a": "$first.carrier_speed",
+      "b": "$second.carrier_speed"
+     },
+     "exact_mode": "float"
+    },
+    "why": "speed of the second sun from its carrier, rpm"
+   },
+   {
+    "name": "teeth1",
+    "operation": "plastic_gear",
+    "params": {
+     "T1": "$t1.float",
+     "n1": [
+      "$w1.float",
+      "rpm"
+     ],
+     "z1": "$first.z_sun",
+     "z2": "$first.z_planet",
+     "m": [
+      "$in.m",
+      "mm"
+     ],
+     "b": [
+      "$in.b1",
+      "mm"
+     ],
+     "material1": "$in.plastic",
+     "hours": "$in.hours",
+     "reversing": "yes"
+    },
+    "why": "teeth of the first stage"
+   },
+   {
+    "name": "teeth2",
+    "operation": "plastic_gear",
+    "params": {
+     "T1": "$t2.float",
+     "n1": [
+      "$w2.float",
+      "rpm"
+     ],
+     "z1": "$second.z_sun",
+     "z2": "$second.z_planet",
+     "m": [
+      "$in.m",
+      "mm"
+     ],
+     "b": [
+      "$in.b2",
+      "mm"
+     ],
+     "material1": "$in.plastic",
+     "hours": "$in.hours",
+     "reversing": "yes"
+    },
+    "why": "teeth of the second stage"
+   },
+   {
+    "name": "eta",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "a*b",
+     "variables": {
+      "a": "$first.efficiency",
+      "b": "$second.efficiency"
+     },
+     "exact_mode": "float"
+    },
+    "why": "efficiency of the teeth"
+   },
+   {
+    "name": "code",
+    "operation": "gearbox_interface",
+    "params": {
+     "type": "planetary",
+     "size": [
+      "$in.size",
+      "mm"
+     ],
+     "ratios": [
+      "$first.ratio",
+      "$second.ratio"
+     ],
+     "motor": "$in.motor",
+     "motor_torque": "$in.Tm",
+     "output_shaft": [
+      "$in.shaft",
+      "mm"
+     ],
+     "efficiency": "$eta.float"
+    },
+    "why": "code, faces, output shaft"
+   },
+   {
+    "name": "key",
+    "operation": "key_joint",
+    "params": {
+     "d": [
+      "$in.shaft",
+      "mm"
+     ],
+     "T": "$code.T_needed"
+    },
+    "why": "key of the output"
+   },
+   {
+    "name": "gasket",
+    "operation": "case_gasket",
+    "params": {
+     "section": "round",
+     "height": [
+      3,
+      "mm"
+     ],
+     "hardness": 85,
+     "squeeze": 0.25,
+     "length": [
+      "$in.edge",
+      "mm"
+     ],
+     "screws": "$in.screws",
+     "flange_width": [
+      12,
+      "mm"
+     ],
+     "flange_thickness": [
+      8,
+      "mm"
+     ]
+    },
+    "why": "printed TPU gasket between the two halves of the case: groove, force, distance of the screws"
+   },
+   {
+    "name": "bolts",
+    "operation": "screw_space",
+    "params": {
+     "size": "M4",
+     "head": "socket",
+     "material": "plastic"
+    },
+    "why": "screws of the case and room for the key"
+   }
+  ],
+  "design_rules": [
+   "Same ring and module in both stages: one long ring, two widths of planets.",
+   "When the second stage is too weak: wider, four planets, or steel sun and planets."
+  ],
+  "not_covered": [
+   "pins and bearings of the planets: as in printed_planetary_gearbox",
+   "third stage: repeat the second"
+  ]
+ },
+ {
+  "id": "split_ring_gearbox",
+  "title": "Compound planetary gearbox with two rings",
+  "profession": "mechanical",
+  "goal": "Ratio of 40 to 200 in one flat printed stage.",
+  "inputs": [
+   {
+    "name": "zs",
+    "ask": "teeth of the sun",
+    "example": 12
+   },
+   {
+    "name": "zp",
+    "ask": "teeth of the planets",
+    "example": 18
+   },
+   {
+    "name": "z1",
+    "ask": "teeth of the fixed ring",
+    "example": 48
+   },
+   {
+    "name": "z2",
+    "ask": "teeth of the output ring",
+    "example": 51
+   },
+   {
+    "name": "N",
+    "ask": "planets",
+    "example": 3
+   },
+   {
+    "name": "m",
+    "ask": "module, mm",
+    "example": 2
+   },
+   {
+    "name": "mu",
+    "ask": "friction of the teeth: 0.08 with grease, 0.3 dry",
+    "example": 0.08
+   },
+   {
+    "name": "Tm",
+    "ask": "torque of the motor, N m",
+    "example": 0.1
+   },
+   {
+    "name": "n",
+    "ask": "speed of the motor, rpm",
+    "example": 300
+   },
+   {
+    "name": "b",
+    "ask": "width of the teeth on each ring, mm",
+    "example": 30
+   },
+   {
+    "name": "plastic",
+    "ask": "filament, id of print_material",
+    "example": "bambu_pa6_cf"
+   },
+   {
+    "name": "hours",
+    "ask": "hours of work",
+    "example": 200
+   }
+  ],
+  "steps": [
+   {
+    "name": "set",
+    "operation": "compound_planetary",
+    "params": {
+     "z_sun": "$in.zs",
+     "z_planet": "$in.zp",
+     "z_ring_fixed": "$in.z1",
+     "z_ring_out": "$in.z2",
+     "planets": "$in.N",
+     "mu": "$in.mu",
+     "T_in": "$in.Tm",
+     "n": [
+      "$in.n",
+      "rpm"
+     ],
+     "m": [
+      "$in.m",
+      "mm"
+     ]
+    },
+    "why": "ratio, assembly, efficiency forwards and backwards"
+   },
+   {
+    "name": "fixed",
+    "operation": "internal_gear",
+    "params": {
+     "m": [
+      "$in.m",
+      "mm"
+     ],
+     "z1": "$in.zp",
+     "z2": "$in.z1",
+     "ring_tip": 0.7
+    },
+    "why": "fixed ring"
+   },
+   {
+    "name": "need",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "(z2-z1)/2",
+     "variables": {
+      "z2": "$in.z2",
+      "z1": "$in.z1"
+     },
+     "exact_mode": "float"
+    },
+    "why": "difference that the shifts must make up, in modules of centre distance"
+   },
+   {
+    "name": "tp",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "f*m/1000*z/2",
+     "variables": {
+      "f": "$set.tooth_force_out",
+      "m": "$in.m",
+      "z": "$in.zp"
+     },
+     "exact_mode": "float"
+    },
+    "why": "torque on a planet from the output ring, N m"
+   },
+   {
+    "name": "np",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "abs(w)*z2/zp+0.001",
+     "variables": {
+      "w": "$set.output_speed",
+      "z2": "$in.z2",
+      "zp": "$in.zp"
+     },
+     "exact_mode": "float"
+    },
+    "why": "slowest speed of the planet on its axis, rpm"
+   },
+   {
+    "name": "teeth",
+    "operation": "plastic_gear",
+    "params": {
+     "T1": "$tp.float",
+     "n1": [
+      "$np.float",
+      "rpm"
+     ],
+     "z1": "$in.zp",
+     "z2": "$in.z2",
+     "m": [
+      "$in.m",
+      "mm"
+     ],
+     "b": [
+      "$in.b",
+      "mm"
+     ],
+     "material1": "$in.plastic",
+     "hours": "$in.hours"
+    },
+    "why": "teeth of the planets under the output torque: the weak point"
+   }
+  ],
+  "design_rules": [
+   "Herringbone teeth keep the planets in place without a carrier: the whole set can be printed in place.",
+   "The ratio promises more torque than the teeth can take: use the torque of the step teeth, not that of the ratio."
+  ],
+  "not_covered": [
+   "profile shifts of the two rings",
+   "heat when it works for long"
+  ]
+ },
+ {
+  "id": "friction_variator",
+  "title": "Mechanical speed variator with a friction wheel",
+  "profession": "mechanical",
+  "goal": "Speed changed by hand while it turns, and a gearbox behind it.",
+  "inputs": [
+   {
+    "name": "T",
+    "ask": "torque on the output of the variator, N m",
+    "example": 0.4
+   },
+   {
+    "name": "n",
+    "ask": "speed of the disc, rpm",
+    "example": 600
+   },
+   {
+    "name": "rw",
+    "ask": "radius of the wheel, mm",
+    "example": 25
+   },
+   {
+    "name": "r0",
+    "ask": "least radius on the disc, mm",
+    "example": 15
+   },
+   {
+    "name": "r1",
+    "ask": "largest radius on the disc, mm",
+    "example": 50
+   },
+   {
+    "name": "mu",
+    "ask": "friction of the wheel on the disc: rubber on dry steel 0.5",
+    "example": 0.5
+   },
+   {
+    "name": "b",
+    "ask": "width of the wheel, mm",
+    "example": 8
+   },
+   {
+    "name": "i",
+    "ask": "ratio of the gears behind",
+    "example": 3
+   },
+   {
+    "name": "plastic",
+    "ask": "filament of the gears",
+    "example": "bambu_petg_basic"
+   },
+   {
+    "name": "hours",
+    "ask": "hours of work",
+    "example": 200
+   },
+   {
+    "name": "d",
+    "ask": "wire of the spring, mm",
+    "example": 1.5
+   },
+   {
+    "name": "Ds",
+    "ask": "mean diameter of the spring, mm",
+    "example": 14
+   }
+  ],
+  "steps": [
+   {
+    "name": "pair",
+    "operation": "friction_drive",
+    "params": {
+     "T_out": "$in.T",
+     "r_out": [
+      "$in.rw",
+      "mm"
+     ],
+     "r_min": [
+      "$in.r0",
+      "mm"
+     ],
+     "r_max": [
+      "$in.r1",
+      "mm"
+     ],
+     "mu": "$in.mu",
+     "width": [
+      "$in.b",
+      "mm"
+     ],
+     "n1": [
+      "$in.n",
+      "rpm"
+     ]
+    },
+    "why": "pressing force, range of speed"
+   },
+   {
+    "name": "motor",
+    "tool": "math_eval",
+    "operation": null,
+    "params": {
+     "expr": "t*n*pi/30*1.15",
+     "variables": {
+      "t": "$pair.disc_torque_max",
+      "n": "$in.n"
+     },
+     "exact_mode": "float"
+    },
+    "why": "power of the motor at the fastest point, W"
+   },
+   {
+    "name": "gears",
+    "operation": "plastic_gear",
+    "params": {
+     "T1": "$in.T",
+     "n1": [
+      "$pair.n_fast",
+      "rpm"
+     ],
+     "ratio": "$in.i",
+     "material1": "$in.plastic",
+     "hours": "$in.hours"
+    },
+    "why": "gears behind the variator"
+   },
+   {
+    "name": "spring",
+    "operation": "spring_helical",
+    "params": {
+     "d": [
+      "$in.d",
+      "mm"
+     ],
+     "D": [
+      "$in.Ds",
+      "mm"
+     ],
+     "Na": 8,
+     "G": [
+      81,
+      "GPa"
+     ],
+     "F": "$pair.normal_force"
+    },
+    "why": "spring that presses the wheel"
+   }
+  ],
+  "design_rules": [
+   "Put the variator on the fast side, where the torque is small, and the gears after it.",
+   "Keep grease away from the disc."
+  ],
+  "not_covered": [
+   "wear of the rubber",
+   "belt variator with cones: belt_drive for every position"
+  ]
+ },
+ {
+  "id": "split_case_sealing",
+  "title": "Split case: gasket, screws and heat of the motor",
+  "profession": "mechanical",
+  "goal": "Two printed halves that close without leaks, and a motor that does not soften them.",
+  "inputs": [
+   {
+    "name": "edge",
+    "ask": "length of the joint, mm",
+    "example": 420
+   },
+   {
+    "name": "w",
+    "ask": "width of the gasket, mm",
+    "example": 2
+   },
+   {
+    "name": "h",
+    "ask": "height of the gasket, mm",
+    "example": 3
+   },
+   {
+    "name": "A",
+    "ask": "hardness of the printed TPU, Shore A",
+    "example": 85
+   },
+   {
+    "name": "c",
+    "ask": "squeeze, share of the height",
+    "example": 0.25
+   },
+   {
+    "name": "screws",
+    "ask": "screws",
+    "example": 16
+   },
+   {
+    "name": "t",
+    "ask": "thickness of the flange, mm",
+    "example": 8
+   },
+   {
+    "name": "wf",
+    "ask": "width of the flange, mm",
+    "example": 12
+   },
+   {
+    "name": "Ef",
+    "ask": "modulus of the plastic of the case, Pa",
+    "example": 2000000000.0
+   },
+   {
+    "name": "p",
+    "ask": "pressure inside, Pa",
+    "example": 5000
+   },
+   {
+    "name": "P",
+    "ask": "heat of the motor, W",
+    "example": 5
+   },
+   {
+    "name": "Rm",
+    "ask": "motor to the air, K/W: case temperature rise over the heat",
+    "example": 5.3
+   },
+   {
+    "name": "face",
+    "ask": "face of the motor in contact, cm2",
+    "example": 26
+   },
+   {
+    "name": "pad",
+    "ask": "thickness of the layer between motor and case, mm",
+    "example": 5
+   },
+   {
+    "name": "k",
+    "ask": "its conductivity across the layers, W/(m K): PETG 0.2, pad 3, aluminium 160",
+    "example": 0.2
+   },
+   {
+    "name": "Rc",
+    "ask": "case to the air, K/W",
+    "example": 3
+   },
+   {
+    "name": "soft",
+    "ask": "softening of the plastic of the case, C",
+    "example": 69
+   }
+  ],
+  "steps": [
+   {
+    "name": "gasket",
+    "operation": "case_gasket",
+    "params": {
+     "section": "rectangular",
+     "width": [
+      "$in.w",
+      "mm"
+     ],
+     "height": [
+      "$in.h",
+      "mm"
+     ],
+     "hardness": "$in.A",
+     "squeeze": "$in.c",
+     "length": [
+      "$in.edge",
+      "mm"
+     ],
+     "screws": "$in.screws",
+     "flange_thickness": [
+      "$in.t",
+      "mm"
+     ],
+     "flange_width": [
+      "$in.wf",
+      "mm"
+     ],
+     "flange_E": "$in.Ef",
+     "pressure": "$in.p"
+    },
+    "why": "printed rectangular gasket"
+   },
+   {
+    "name": "cord",
+    "operation": "case_gasket",
+    "params": {
+     "section": "round",
+     "height": [
+      "$in.h",
+      "mm"
+     ],
+     "hardness": "$in.A",
+     "squeeze": "$in.c",
+     "length": [
+      "$in.edge",
+      "mm"
+     ],
+     "screws": "$in.screws",
+     "flange_thickness": [
+      "$in.t",
+      "mm"
+     ],
+     "flange_width": [
+      "$in.wf",
+      "mm"
+     ],
+     "flange_E": "$in.Ef",
+     "pressure": "$in.p"
+    },
+    "why": "the same with a round section: much less force"
+   },
+   {
+    "name": "insert",
+    "operation": "print_screw",
+    "params": {
+     "size": "M4",
+     "method": "insert",
+     "material": "PETG",
+     "force": "$cord.force_per_screw",
+     "load_type": "sustained"
+    },
+    "why": "inserts that hold the screws"
+   },
+   {
+    "name": "space",
+    "operation": "screw_space",
+    "params": {
+     "size": "M4",
+     "head": "socket",
+     "material": "plastic"
+    },
+    "why": "room for the heads"
+   },
+   {
+    "name": "motor",
+    "operation": "motor_mount_heat",
+    "params": {
+     "P": "$in.P",
+     "R_motor_air": "$in.Rm",
+     "area": [
+      "$in.face",
+      "cm2"
+     ],
+     "layers": [
+      [
+       "$in.pad",
+       "$in.k",
+       "mount"
+      ]
+     ],
+     "R_case_air": "$in.Rc",
+     "softening": [
+      "$in.soft"
+     ]
+    },
+    "why": "motor, mount and case"
+   },
+   {
+    "name": "bypass",
+    "operation": "motor_mount_heat",
+    "params": {
+     "P": "$in.P",
+     "R_motor_air": "$in.Rm",
+     "area": [
+      "$in.face",
+      "cm2"
+     ],
+     "layers": [
+      [
+       5,
+       160,
+       "aluminium plate"
+      ]
+     ],
+     "R_case_air": 1.5
+    },
+    "why": "the same with an aluminium plate with fins in the air"
+   }
+  ],
+  "design_rules": [
+   "Screws pull the faces until they touch; the groove decides the squeeze.",
+   "Keep the motor outside the sealed room, its face on a metal plate with fins."
+  ],
+  "not_covered": [
+   "chemical resistance of the TPU: most resist mineral oil and grease, few hot water"
+  ]
  }
 ]

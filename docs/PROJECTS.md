@@ -1,6 +1,6 @@
 # Guided projects
 
-185 chains of calculations, run by the tool `projects`. This page is written by
+193 chains of calculations, run by the tool `projects`. This page is written by
 `tools/docs/projects_page.py` from the data of the package: do not edit it by hand.
 
 The projects help and check a design. They do not replace the standards in force or a professional.
@@ -77,6 +77,14 @@ steps that it contains; it is named in their details. The others have no such co
 | [`disc_spring_stack`](#disc_spring_stack) | Stack of disc springs that keeps a clamp tight | Springs, number in the stack and travel for a clamp that must not loosen. |
 | [`printed_planetary_gearbox`](#printed_planetary_gearbox) | Printed planetary gearbox for a NEMA motor | From motor and ratio to teeth, strength at temperature, pins, bearings, shaft, key, seals, grease, heat, flange and the code of a modular series. |
 | [`plastic_gear_pair`](#plastic_gear_pair) | Pair of printed gears that holds a power | Module, teeth, width and plastic for a power, a speed, a ratio, a life and a temperature. |
+| [`inline_gearmotor`](#inline_gearmotor) | Helical in-line gearmotor | Motor and output on one line: two or three stages, the last two on the same centre distance. |
+| [`parallel_shaft_gearmotor`](#parallel_shaft_gearmotor) | Parallel-shaft gearmotor with hollow shaft | Flat gearbox that hangs on the machine shaft with a torque arm. |
+| [`bevel_helical_gearmotor`](#bevel_helical_gearmotor) | Right-angle gearmotor: bevel and cylindrical gears | Output at 90 degrees from the motor with a good efficiency. |
+| [`worm_gearmotor`](#worm_gearmotor) | Worm gearmotor with a printed wheel | Right angle, large ratio, quiet, perhaps self-locking: does the plastic wheel hold and stay cool? |
+| [`two_stage_planetary`](#two_stage_planetary) | Two-stage planetary gearbox | Coaxial gearbox with a large ratio and torque: two planetary stages, the second wider. |
+| [`split_ring_gearbox`](#split_ring_gearbox) | Compound planetary gearbox with two rings | Ratio of 40 to 200 in one flat printed stage. |
+| [`friction_variator`](#friction_variator) | Mechanical speed variator with a friction wheel | Speed changed by hand while it turns, and a gearbox behind it. |
+| [`split_case_sealing`](#split_case_sealing) | Split case: gasket, screws and heat of the motor | Two printed halves that close without leaks, and a motor that does not soften them. |
 
 ## Electronics
 
@@ -5842,3 +5850,322 @@ Rules for the shape:
 - No fibre filament against a soft plastic without grease: it files the teeth.
 
 Not computed: wear: give wear_rate to plastic_gear if you measured it; noise; hub and shaft: guided project printed_shaft_joint.
+
+### `inline_gearmotor`
+
+Helical in-line gearmotor. Motor and output on one line: two or three stages, the last two on the same centre distance.
+
+Inputs:
+
+- `motor`: motor (example: `"NEMA23"`)
+- `Tm`: torque of the motor at the working speed, N m (example: `0.7`)
+- `n`: speed of the motor, rpm (example: `300`)
+- `i`: ratio (example: `12`)
+- `plastic`: filament of the gears, id of print_material (example: `"bambu_pa6_cf"`)
+- `hours`: hours of work (example: `300`)
+- `T`: air, C (example: `25`)
+- `shaft`: output shaft, mm (example: `20`)
+- `brg`: bearing of the output shaft (example: `"6005"`)
+- `D`: diameter of the sprocket or pulley on the output, mm (example: `80`)
+- `x`: distance of its middle from the near bearing, mm (example: `25`)
+- `span`: distance between the two output bearings, mm (example: `40`)
+- `edge`: length of the joint around the case, mm (example: `420`)
+- `screws`: screws around the case (example: `16`)
+
+Steps:
+
+1. `train`, with `gear_train`: every stage: module, teeth, width, centre distances, play. Fixed: `layout = "inline", teeth = "herringbone"`
+2. `brg`, with `bearing_size`: output bearing
+3. `load`, with `overhung_load`: radial load on the output shaft, life of its bearing, stress. Fixed: `element = "chain"`
+4. `key`, with `key_joint`: key of the output
+5. `seal`, with `lip_seal`: lip seal beside the bearing
+6. `face`, with `motor_frame`: face of the motor
+7. `gasket`, with `case_gasket`: printed TPU gasket between the two halves of the case: groove, force, distance of the screws. Fixed: `section = "round", height = [3, "mm"], hardness = 85, squeeze = 0.25, flange_width = [12, "mm"], flange_thickness = [8, "mm"]`
+8. `bolts`, with `screw_space`: screws of the case and room for the key. Fixed: `size = "M4", head = "socket", material = "plastic"`
+9. `power`, with `math_eval`: power of the motor, W. Formula: `t*n*pi/30`, t = `Tm`, n = `n`
+10. `warm`, with `gearbox_heat`: temperature inside a box of 700 cm2. Fixed: `area = [700, "cm2"], wall = [6, "mm"], T_max = 60`
+
+Rules for the shape:
+
+- Herringbone teeth, printed in one piece or as two mirrored halves, remove the axial thrust that plastic cases hate.
+- Split the case on the plane of the shafts: bearings, seals and gears drop in, the gasket runs in its groove inside the screws.
+
+Not computed: bearings of the inner shafts: shaft_reactions with the forces that plastic_gear gives for each stage; shape of the case: solid_fem; noise.
+
+### `parallel_shaft_gearmotor`
+
+Parallel-shaft gearmotor with hollow shaft. Flat gearbox that hangs on the machine shaft with a torque arm.
+
+Inputs:
+
+- `motor`: motor (example: `"NEMA23"`)
+- `Tm`: torque of the motor at the working speed, N m (example: `0.7`)
+- `n`: speed of the motor, rpm (example: `300`)
+- `i`: ratio (example: `20`)
+- `plastic`: filament of the gears, id of print_material (example: `"bambu_pa6_cf"`)
+- `hours`: hours of work (example: `300`)
+- `T`: air, C (example: `25`)
+- `shaft`: output shaft, mm (example: `20`)
+- `brg`: bearing of the output shaft (example: `"6005"`)
+- `D`: diameter of the sprocket or pulley on the output, mm (example: `80`)
+- `x`: distance of its middle from the near bearing, mm (example: `25`)
+- `span`: distance between the two output bearings, mm (example: `40`)
+- `edge`: length of the joint around the case, mm (example: `420`)
+- `screws`: screws around the case (example: `16`)
+
+Steps:
+
+1. `train`, with `gear_train`: every stage: module, teeth, width, centre distances, play. Fixed: `layout = "parallel", teeth = "spur"`
+2. `brg`, with `bearing_size`: output bearing
+3. `load`, with `overhung_load`: radial load on the output shaft, life of its bearing, stress. Fixed: `element = "chain"`
+4. `key`, with `key_joint`: key of the output
+5. `seal`, with `lip_seal`: lip seal beside the bearing
+6. `face`, with `motor_frame`: face of the motor
+7. `arm`, with `shaft_mounted`: torque arm, key and hollow shaft. Fixed: `arm = 0.12, D = [35, "mm"], length = [60, "mm"]`
+8. `gasket`, with `case_gasket`: printed TPU gasket between the two halves of the case: groove, force, distance of the screws. Fixed: `section = "round", height = [3, "mm"], hardness = 85, squeeze = 0.25, flange_width = [12, "mm"], flange_thickness = [8, "mm"]`
+9. `bolts`, with `screw_space`: screws of the case and room for the key. Fixed: `size = "M4", head = "socket", material = "plastic"`
+10. `power`, with `math_eval`: power of the motor, W. Formula: `t*n*pi/30`, t = `Tm`, n = `n`
+11. `warm`, with `gearbox_heat`: temperature inside a box of 700 cm2. Fixed: `area = [700, "cm2"], wall = [6, "mm"], T_max = 60`
+
+Rules for the shape:
+
+- The box is never bolted down: only the arm, with a rubber bush.
+- Split the case on the plane of the shafts: bearings, seals and gears drop in, the gasket runs in its groove inside the screws.
+
+Not computed: bearings of the inner shafts: shaft_reactions with the forces that plastic_gear gives for each stage; shape of the case: solid_fem; noise.
+
+### `bevel_helical_gearmotor`
+
+Right-angle gearmotor: bevel and cylindrical gears. Output at 90 degrees from the motor with a good efficiency.
+
+Inputs:
+
+- `motor`: motor (example: `"NEMA23"`)
+- `Tm`: torque of the motor at the working speed, N m (example: `0.7`)
+- `n`: speed of the motor, rpm (example: `300`)
+- `i`: ratio (example: `12`)
+- `plastic`: filament of the gears, id of print_material (example: `"bambu_pa6_cf"`)
+- `hours`: hours of work (example: `300`)
+- `T`: air, C (example: `25`)
+- `shaft`: output shaft, mm (example: `20`)
+- `brg`: bearing of the output shaft (example: `"6005"`)
+- `D`: diameter of the sprocket or pulley on the output, mm (example: `80`)
+- `x`: distance of its middle from the near bearing, mm (example: `25`)
+- `span`: distance between the two output bearings, mm (example: `40`)
+- `edge`: length of the joint around the case, mm (example: `420`)
+- `screws`: screws around the case (example: `16`)
+
+Steps:
+
+1. `train`, with `gear_train`: every stage: module, teeth, width, centre distances, play. Fixed: `layout = "right_angle", teeth = "spur"`
+2. `brg`, with `bearing_size`: output bearing
+3. `load`, with `overhung_load`: radial load on the output shaft, life of its bearing, stress. Fixed: `element = "chain"`
+4. `key`, with `key_joint`: key of the output
+5. `seal`, with `lip_seal`: lip seal beside the bearing
+6. `face`, with `motor_frame`: face of the motor
+7. `gasket`, with `case_gasket`: printed TPU gasket between the two halves of the case: groove, force, distance of the screws. Fixed: `section = "round", height = [3, "mm"], hardness = 85, squeeze = 0.25, flange_width = [12, "mm"], flange_thickness = [8, "mm"]`
+8. `bolts`, with `screw_space`: screws of the case and room for the key. Fixed: `size = "M4", head = "socket", material = "plastic"`
+9. `power`, with `math_eval`: power of the motor, W. Formula: `t*n*pi/30`, t = `Tm`, n = `n`
+10. `warm`, with `gearbox_heat`: temperature inside a box of 700 cm2. Fixed: `area = [700, "cm2"], wall = [6, "mm"], T_max = 60`
+
+Rules for the shape:
+
+- Bevel gears need shims: print two or three thicknesses and choose by the marks of grease on the teeth.
+- Split the case on the plane of the shafts: bearings, seals and gears drop in, the gasket runs in its groove inside the screws.
+
+Not computed: bearings of the inner shafts: shaft_reactions with the forces that plastic_gear gives for each stage; shape of the case: solid_fem; noise.
+
+### `worm_gearmotor`
+
+Worm gearmotor with a printed wheel. Right angle, large ratio, quiet, perhaps self-locking: does the plastic wheel hold and stay cool?
+
+Inputs:
+
+- `T2`: torque on the output, N m (example: `2`)
+- `n`: speed of the worm, rpm (example: `300`)
+- `m`: module, mm (example: `2.5`)
+- `z1`: starts of the worm (example: `2`)
+- `z2`: teeth of the wheel (example: `40`)
+- `plastic`: filament of the wheel, id of print_material (example: `"bambu_pa6_cf"`)
+- `grease`: dry, grease or oil (example: `"grease"`)
+- `hours`: hours of work (example: `200`)
+- `T`: air, C (example: `25`)
+- `duty`: share of the time it works (example: `0.5`)
+- `motor`: motor (example: `"NEMA23"`)
+- `Tm`: torque of the motor at that speed, N m (example: `0.7`)
+- `brg`: bearings of the worm (example: `"6001"`)
+- `edge`: length of the joint around the case, mm (example: `420`)
+- `screws`: screws around the case (example: `16`)
+
+Steps:
+
+1. `pair`, with `plastic_worm`: efficiency, self-locking, strength and temperature of the wheel
+2. `spare`, with `math_eval`: torque of the motor over what the worm needs: 1.5 or more. Formula: `a/b`, a = `Tm`, b = `pair.T1`
+3. `brg`, with `bearing_size`: bearing of the worm
+4. `equal`, with `math_eval`: equivalent load: the whole axial force of the worm on one ball bearing, N. Formula: `0.56*r+1.5*a`, r = `pair.radial_force`, a = `pair.worm_axial_force`
+5. `life`, with `bearing_life`: life of the worm bearing. Fixed: `type = "ball"`
+6. `face`, with `motor_frame`: face of the motor
+7. `gasket`, with `case_gasket`: printed TPU gasket between the two halves of the case: groove, force, distance of the screws. Fixed: `section = "round", height = [3, "mm"], hardness = 85, squeeze = 0.25, flange_width = [12, "mm"], flange_thickness = [8, "mm"]`
+8. `bolts`, with `screw_space`: screws of the case and room for the key. Fixed: `size = "M4", head = "socket", material = "plastic"`
+9. `warm`, with `gearbox_heat`: temperature of the case. Fixed: `area = [500, "cm2"], wall = [6, "mm"], T_max = 60`
+
+Rules for the shape:
+
+- Steel worm, polished; the wheel printed flat with many perimeters.
+- Two or more starts for efficiency, one start to lock: never both.
+- A load that can fall needs a brake also with a self-locking worm.
+
+Not computed: shape of the globoid wheel: print it cylindrical and cut it with the worm itself as a tool; running in.
+
+### `two_stage_planetary`
+
+Two-stage planetary gearbox. Coaxial gearbox with a large ratio and torque: two planetary stages, the second wider.
+
+Inputs:
+
+- `motor`: motor (example: `"NEMA23"`)
+- `Tm`: torque of the motor at the working speed, N m (example: `0.7`)
+- `n`: speed of the motor, rpm (example: `300`)
+- `i`: ratio of each stage (example: `5`)
+- `m`: module, mm (example: `1.5`)
+- `b1`: width of the first stage, mm (example: `20`)
+- `b2`: width of the second stage, mm (example: `50`)
+- `N1`: planets of the first stage (example: `3`)
+- `N2`: planets of the second stage (example: `4`)
+- `plastic`: filament of the gears, id of print_material (example: `"bambu_pa6_cf"`)
+- `hours`: hours of work (example: `300`)
+- `shaft`: output shaft, mm (example: `20`)
+- `size`: outside size, mm (example: `125`)
+- `edge`: length of the joint around the case, mm (example: `420`)
+- `screws`: screws around the case (example: `16`)
+
+Steps:
+
+1. `first`, with `planetary_design`: first stage. Fixed: `z_min = 17, tolerance = 0.06`
+2. `second`, with `planetary_design`: second stage, moved by the carrier of the first. Fixed: `z_min = 17, tolerance = 0.06`
+3. `t1`, with `math_eval`: torque of the sun for one planet, first stage, N m. Formula: `t*1.1/k`, t = `Tm`, k = `N1`
+4. `t2`, with `math_eval`: the same in the second stage, N m. Formula: `t*1.25/k`, t = `first.T_out`, k = `N2`
+5. `w1`, with `math_eval`: speed of the first sun from its carrier, rpm. Formula: `a-b`, a = `n`, b = `first.carrier_speed`
+6. `w2`, with `math_eval`: speed of the second sun from its carrier, rpm. Formula: `a-b`, a = `first.carrier_speed`, b = `second.carrier_speed`
+7. `teeth1`, with `plastic_gear`: teeth of the first stage. Fixed: `reversing = "yes"`
+8. `teeth2`, with `plastic_gear`: teeth of the second stage. Fixed: `reversing = "yes"`
+9. `eta`, with `math_eval`: efficiency of the teeth. Formula: `a*b`, a = `first.efficiency`, b = `second.efficiency`
+10. `code`, with `gearbox_interface`: code, faces, output shaft. Fixed: `type = "planetary"`
+11. `key`, with `key_joint`: key of the output
+12. `gasket`, with `case_gasket`: printed TPU gasket between the two halves of the case: groove, force, distance of the screws. Fixed: `section = "round", height = [3, "mm"], hardness = 85, squeeze = 0.25, flange_width = [12, "mm"], flange_thickness = [8, "mm"]`
+13. `bolts`, with `screw_space`: screws of the case and room for the key. Fixed: `size = "M4", head = "socket", material = "plastic"`
+
+Rules for the shape:
+
+- Same ring and module in both stages: one long ring, two widths of planets.
+- When the second stage is too weak: wider, four planets, or steel sun and planets.
+
+Not computed: pins and bearings of the planets: as in printed_planetary_gearbox; third stage: repeat the second.
+
+### `split_ring_gearbox`
+
+Compound planetary gearbox with two rings. Ratio of 40 to 200 in one flat printed stage.
+
+Inputs:
+
+- `zs`: teeth of the sun (example: `12`)
+- `zp`: teeth of the planets (example: `18`)
+- `z1`: teeth of the fixed ring (example: `48`)
+- `z2`: teeth of the output ring (example: `51`)
+- `N`: planets (example: `3`)
+- `m`: module, mm (example: `2`)
+- `mu`: friction of the teeth: 0.08 with grease, 0.3 dry (example: `0.08`)
+- `Tm`: torque of the motor, N m (example: `0.1`)
+- `n`: speed of the motor, rpm (example: `300`)
+- `b`: width of the teeth on each ring, mm (example: `30`)
+- `plastic`: filament, id of print_material (example: `"bambu_pa6_cf"`)
+- `hours`: hours of work (example: `200`)
+
+Steps:
+
+1. `set`, with `compound_planetary`: ratio, assembly, efficiency forwards and backwards
+2. `fixed`, with `internal_gear`: fixed ring. Fixed: `ring_tip = 0.7`
+3. `need`, with `math_eval`: difference that the shifts must make up, in modules of centre distance. Formula: `(z2-z1)/2`, z2 = `z2`, z1 = `z1`
+4. `tp`, with `math_eval`: torque on a planet from the output ring, N m. Formula: `f*m/1000*z/2`, f = `set.tooth_force_out`, m = `m`, z = `zp`
+5. `np`, with `math_eval`: slowest speed of the planet on its axis, rpm. Formula: `abs(w)*z2/zp+0.001`, w = `set.output_speed`, z2 = `z2`, zp = `zp`
+6. `teeth`, with `plastic_gear`: teeth of the planets under the output torque: the weak point
+
+Rules for the shape:
+
+- Herringbone teeth keep the planets in place without a carrier: the whole set can be printed in place.
+- The ratio promises more torque than the teeth can take: use the torque of the step teeth, not that of the ratio.
+
+Not computed: profile shifts of the two rings; heat when it works for long.
+
+### `friction_variator`
+
+Mechanical speed variator with a friction wheel. Speed changed by hand while it turns, and a gearbox behind it.
+
+Inputs:
+
+- `T`: torque on the output of the variator, N m (example: `0.4`)
+- `n`: speed of the disc, rpm (example: `600`)
+- `rw`: radius of the wheel, mm (example: `25`)
+- `r0`: least radius on the disc, mm (example: `15`)
+- `r1`: largest radius on the disc, mm (example: `50`)
+- `mu`: friction of the wheel on the disc: rubber on dry steel 0.5 (example: `0.5`)
+- `b`: width of the wheel, mm (example: `8`)
+- `i`: ratio of the gears behind (example: `3`)
+- `plastic`: filament of the gears (example: `"bambu_petg_basic"`)
+- `hours`: hours of work (example: `200`)
+- `d`: wire of the spring, mm (example: `1.5`)
+- `Ds`: mean diameter of the spring, mm (example: `14`)
+
+Steps:
+
+1. `pair`, with `friction_drive`: pressing force, range of speed
+2. `motor`, with `math_eval`: power of the motor at the fastest point, W. Formula: `t*n*pi/30*1.15`, t = `pair.disc_torque_max`, n = `n`
+3. `gears`, with `plastic_gear`: gears behind the variator
+4. `spring`, with `spring_helical`: spring that presses the wheel. Fixed: `Na = 8, G = [81, "GPa"]`
+
+Rules for the shape:
+
+- Put the variator on the fast side, where the torque is small, and the gears after it.
+- Keep grease away from the disc.
+
+Not computed: wear of the rubber; belt variator with cones: belt_drive for every position.
+
+### `split_case_sealing`
+
+Split case: gasket, screws and heat of the motor. Two printed halves that close without leaks, and a motor that does not soften them.
+
+Inputs:
+
+- `edge`: length of the joint, mm (example: `420`)
+- `w`: width of the gasket, mm (example: `2`)
+- `h`: height of the gasket, mm (example: `3`)
+- `A`: hardness of the printed TPU, Shore A (example: `85`)
+- `c`: squeeze, share of the height (example: `0.25`)
+- `screws`: screws (example: `16`)
+- `t`: thickness of the flange, mm (example: `8`)
+- `wf`: width of the flange, mm (example: `12`)
+- `Ef`: modulus of the plastic of the case, Pa (example: `2000000000.0`)
+- `p`: pressure inside, Pa (example: `5000`)
+- `P`: heat of the motor, W (example: `5`)
+- `Rm`: motor to the air, K/W: case temperature rise over the heat (example: `5.3`)
+- `face`: face of the motor in contact, cm2 (example: `26`)
+- `pad`: thickness of the layer between motor and case, mm (example: `5`)
+- `k`: its conductivity across the layers, W/(m K): PETG 0.2, pad 3, aluminium 160 (example: `0.2`)
+- `Rc`: case to the air, K/W (example: `3`)
+- `soft`: softening of the plastic of the case, C (example: `69`)
+
+Steps:
+
+1. `gasket`, with `case_gasket`: printed rectangular gasket. Fixed: `section = "rectangular"`
+2. `cord`, with `case_gasket`: the same with a round section: much less force. Fixed: `section = "round"`
+3. `insert`, with `print_screw`: inserts that hold the screws. Fixed: `size = "M4", method = "insert", material = "PETG", load_type = "sustained"`
+4. `space`, with `screw_space`: room for the heads. Fixed: `size = "M4", head = "socket", material = "plastic"`
+5. `motor`, with `motor_mount_heat`: motor, mount and case
+6. `bypass`, with `motor_mount_heat`: the same with an aluminium plate with fins in the air. Fixed: `layers = [[5, 160, "aluminium plate"]], R_case_air = 1.5`
+
+Rules for the shape:
+
+- Screws pull the faces until they touch; the groove decides the squeeze.
+- Keep the motor outside the sealed room, its face on a metal plate with fins.
+
+Not computed: chemical resistance of the TPU: most resist mineral oil and grease, few hot water.

@@ -3,7 +3,7 @@
 The 10 computation tools of the contract (`tools.json`) stay as they are. The 4 largest ones
 (`eng_calc` 530 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
 drawers by subject: a drawer holds some operations of its parent tool and only the fields that
-these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 84 tools
+these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 85 tools
 (28 in D122, plus one drawer for each level added since D124)
 instead of 10, but no tool has more than 12 operations: the
 rule comes from an earlier assistant of the maintainer, where 167 flat tools made the local model
@@ -1067,7 +1067,7 @@ DRAWERS: tuple[Drawer, ...] = (
         "hydrogen_service: p, T, thickness (300-series steel), Rm, HRC, cycles: permeation of hydrogen, choice of"
         " the steel. solid_fem: shapes (box, cylinder, cut), fixed, loads, E, E_z, strength, strength_z, detail: "
         "stress, layers, movement, safety. print_material: id of a filament, or family, maker, fibre, "
-        "temperature, strength_min, E_min, no_enclosure, sort: data sheets of 91 filaments.",
+        "temperature, strength_min, conductive, no_enclosure, sort: data sheets of 116 filaments.",
         (
             "composite_ply",
             "laminate_clt",
@@ -1589,8 +1589,9 @@ DRAWERS: tuple[Drawer, ...] = (
         "rpm, s]], pause, rated_torque, limits: mean torque, life. planetary_gear: N_s, N_r, two of omega_s, "
         "omega_r, omega_c: speeds of the train; differential. internal_gear: m, z1, z2, x1, x2, ring_tip: ring "
         "and pinion, interferences. planetary_design: ratio or z_sun with z_planet, m, planets, ring_max, T_in, "
-        "n: teeth that assemble, forces, torque, efficiency. plastic_gear: P or T1, n1, ratio, material1, "
-        "material2, lubrication, hours; m, b, z1 to check: module, width, stress, temperature, safety.",
+        "n: teeth that assemble, forces, torque, efficiency. plastic_gear: P or T1, n1, ratio, teeth spur, "
+        "helical, herringbone or bevel, material1, lubrication, hours; m, b, z1 to check: module, stress, "
+        "temperature, safety.",
         (
             "worm_gear",
             "cycloidal_drive",
@@ -2156,20 +2157,58 @@ DRAWERS: tuple[Drawer, ...] = (
         "eng_calc",
         "Standard parts to design around (D196): sizes of ISO, IEC, DIN and NEMA. Put the inputs in params, SI or"
         " [value, unit]. circlip: shaft or bore, heavy, Re (30 to 70 MPa for a printed plastic), edge, layers, F:"
-        " ring and groove of DIN 471 and 472, load of the groove. motor_frame: frame (NEMA17, NEMA23, IEC 80, PAM"
-        " 90), mount B5, B14 or B3, torque: pilot, bolt circle, holes, shaft, key. screw_space: size M2 to M36, "
-        "head hex, socket, countersunk, button or low_head, tool, material: head, nut, washer, holes, "
-        "counterbore, room for the spanner. bearing_size: designation (608, 6001, LM8UU) or d with D_max, "
-        "C_needed, type ball or linear: size and ratings. gearbox_heat: P_in, efficiency, area, wall, k_wall, "
-        "T_max, inner_volume, lubricant: temperature, oil or grease, pressure. gearbox_interface: size, ratios, "
-        "motor, motor_torque, output_shaft, output_frame, T_rated, service_factor: code, faces, key, checks.",
+        " ring and groove of DIN 471 and 472, load of the groove. motor_frame: frame NEMA23 or IEC80 to IEC315M, "
+        "mount B5, B14, B3, poles, torque: shaft, key, face, feet. screw_space: size M2 to M36, head hex, socket,"
+        " countersunk, button or low_head, tool, material: head, nut, washer, holes, counterbore, room for the "
+        "spanner. bearing_size: designation (608, 6001, LM8UU) or d with D_max, C_needed, type ball or linear: "
+        "size and ratings. gearbox_heat: P_in, efficiency, area, wall, k_wall, T_max, inner_volume, lubricant: "
+        "temperature, oil or grease, pressure. part_size: standard and size, or search (torx, flange, "
+        "self-locking, set): 200 standards of screws, nuts, washers, pins, plugs, springs, hydraulic and electric"
+        " parts. thread_size: size (M10 or M10x1), grade, force: coarse and fine pitches, drill, stress area, "
+        "strength. set_screw_hold: size, shaft, count, torque, seat, T_needed: torque held by set screws. "
+        "case_gasket: section round or rectangular, width, height, hardness, squeeze, length, screws: groove, "
+        "force, screw spacing. motor_mount_heat: P, R_motor_air, area, layers [[mm, W/(m K), name]], R_case_air: "
+        "temperatures.",
         (
             "circlip",
             "motor_frame",
             "screw_space",
             "bearing_size",
             "gearbox_heat",
+            "part_size",
+            "thread_size",
+            "set_screw_hold",
+            "case_gasket",
+            "motor_mount_heat",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "gear_units",
+        "eng_calc",
+        "Whole gear units of every family, metal or printed (D197). Put the inputs in params, SI or [value, "
+        "unit]. gearbox_interface: size, ratios, motor, motor_torque, output_shaft, output_frame, T_rated, "
+        "service_factor: code, faces, key, checks. gear_train: T1 or P, n1, ratio, layout parallel, inline or "
+        "right_angle, material1, hours: every stage, torque, play. plastic_worm: m, z1, z2, T2, n1, wheel, "
+        "lubrication, hours: efficiency, self-locking, stress, heat. compound_planetary: z_sun, z_planet, "
+        "z_ring_fixed, z_ring_out, z_planet_out, planets, T_in: ratio, assembly, efficiency both ways. "
+        "shaft_mounted: T, arm, d, D, length, mount key or shrink_disc: torque arm, key or clamp, hollow shaft. "
+        "overhung_load: T, D, element gear, chain, v_belt, x, span, C, n: radial load, bearings, life. "
+        "gearbox_selection: T_load, ratio, J_load, J_motor, hours_per_day, starts_per_hour: service factor. "
+        "friction_drive: T_out, r_out, r_min, r_max, mu, width: pressing force, range of ratios, sliding. "
+        "ratchet_pawl: T, D, teeth, b, material: stress of the teeth. rack_pinion: F or mass, m, z, v, b, "
+        "material1: torque, strength.",
+        (
             "gearbox_interface",
+            "gear_train",
+            "plastic_worm",
+            "compound_planetary",
+            "shaft_mounted",
+            "overhung_load",
+            "gearbox_selection",
+            "friction_drive",
+            "ratchet_pawl",
+            "rack_pinion",
         ),
         fields=("params",),
     ),

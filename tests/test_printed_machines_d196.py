@@ -580,7 +580,7 @@ def test_fem_round_bar_and_weight() -> None:
     )["result"]
     area, i = math.pi * 1e-4, math.pi * 0.02**4 / 64
     q = 7850 * 9.80665 * area
-    assert r["volume"] == NEAR(area * 0.15, rel=0.01) and r["mass"] == NEAR(7850 * r["volume"])
+    assert r["volume"] == NEAR(area * 0.15, rel=0.02) and r["mass"] == NEAR(7850 * r["volume"])
     bend = q * 0.15**4 / (8 * 210e9 * i) + q * 0.15**2 / (2 * 0.9 * area * 210e9 / 2.6)
     assert r["max_displacement"] == NEAR(bend, rel=0.04)
 

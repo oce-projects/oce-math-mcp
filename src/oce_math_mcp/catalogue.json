@@ -4968,9 +4968,9 @@
   "tool": "eng_calc",
   "subject": "materials",
   "title": "materials: composites, fracture mechanics, crack growth, creep, strain life, rainflow, diffusion",
-  "what": "filament for 3D printing: which filament resists heat, data sheets of PLA PETG ABS ASA nylon TPU carbon fibre filaments, strength, modulus, softening temperature, drying",
-  "about": "id of a filament, or family, maker, fibre, temperature, strength_min, E_min, no_enclosure, sort: data sheets of 91 filaments",
-  "keys": "E_min, count, density_max, elongation_min, family, fibre (none|carbon|glass|other), id, maker, no_enclosure, sort (strength|strength_z|E|temperature|elongation|impact), strength_min, strength_z_min, temperature",
+  "what": "filament for 3D printing: which filament resists heat, thermally conductive filament, data sheets of PLA PETG ABS ASA nylon TPU carbon fibre filaments, strength, modulus, softening temperature, drying",
+  "about": "id of a filament, or family, maker, fibre, temperature, strength_min, conductive, no_enclosure, sort: data sheets of 116 filaments",
+  "keys": "E_min, conductive, count, density_max, elongation_min, family, fibre (none|carbon|glass|other), id, maker, no_enclosure, sort (strength|strength_z|E|temperature|elongation|impact), strength_min, strength_z_min, temperature",
   "example": {
    "id": "bambu_petg_hf"
   }
@@ -7000,9 +7000,9 @@
   "tool": "eng_calc",
   "subject": "reducers",
   "title": "bearings, bushings, shafts, screws and guides; gears, belts, chains, ropes, brakes",
-  "what": "3D printed or plastic gear pair that holds a power: module, width, tooth stress, temperature, life, PLA PETG nylon",
-  "about": "P or T1, n1, ratio, material1, material2, lubrication, hours; m, b, z1 to check: module, width, stress, temperature, safety",
-  "keys": "E1, E2, K_A, P, T1, a, a_max, ambient, b, b_max, cycles, duty, hours, housing (open|vented|closed), housing_area, lubrication (dry|grease|oil), m, material1, material2, mu, n1, ratio, reversing, safety, sigma_F_lim, softening1, softening2, strength1, strength2, wear_rate, x1, x2, z1, z2",
+  "what": "3D printed or plastic gear pair that holds a power: spur, helical, herringbone or bevel, module, width, tooth stress, temperature, life, PLA PETG nylon",
+  "about": "P or T1, n1, ratio, teeth spur, helical, herringbone or bevel, material1, lubrication, hours; m, b, z1 to check: module, stress, temperature, safety",
+  "keys": "E1, E2, K_A, P, T1, a, a_max, ambient, b, b_max, beta_deg, cycles, duty, hours, housing (open|vented|closed), housing_area, lubrication (dry|grease|oil), m, material1, material2, mu, n1, ratio, reversing, safety, sigma_F_lim, softening1, softening2, strength1, strength2, teeth (spur|helical|herringbone|bevel), wear_rate, x1, x2, z1, z2",
   "example": {
    "T1": 0.5,
    "n1": [
@@ -11315,7 +11315,7 @@
  "oring_size": {
   "tool": "eng_calc",
   "subject": "seals_flanges",
-  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, lip seals, circlips, motor faces, screws, bearings",
+  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, motor faces, screws, bearings; gear units",
   "what": "size of a standard O-ring, AS568 dash number",
   "about": "dash (AS568 number) or d1 inner diameter with d2 section, series as568 or metric, count: size of an O-ring, or the nearest ones",
   "keys": "count, d1, d2, dash, series",
@@ -11334,7 +11334,7 @@
  "oring_select": {
   "tool": "eng_calc",
   "subject": "seals_flanges",
-  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, lip seals, circlips, motor faces, screws, bearings",
+  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, motor faces, screws, bearings; gear units",
   "what": "choose the O-ring for a cylinder, piston, rod or face seal from bore and pressure, back-up ring, groove",
   "about": "kind piston, rod, face_internal or face_external, D (bore, rod, or groove of a face seal), p, moving, gap or hole and shaft zones, series, d2, both_sides: O-ring, hardness for the pressure, back-up rings and groove",
   "keys": "D, both_sides, d2, gap, hole, kind (piston|rod|face_internal|face_external), moving, p, series, shaft",
@@ -11354,7 +11354,7 @@
  "oring_gap": {
   "tool": "eng_calc",
   "subject": "seals_flanges",
-  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, lip seals, circlips, motor faces, screws, bearings",
+  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, motor faces, screws, bearings; gear units",
   "what": "extrusion gap of an O-ring, pressure held",
   "about": "p, gap (bore minus piston), moving, silicone: extrusion, that is the pressure held by 70 and 90 Shore and by a back-up ring",
   "keys": "gap, moving, p, silicone",
@@ -11372,7 +11372,7 @@
  "oring_groove": {
   "tool": "eng_calc",
   "subject": "seals_flanges",
-  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, lip seals, circlips, motor faces, screws, bearings",
+  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, motor faces, screws, bearings; gear units",
   "what": "check of an O-ring groove, squeeze and fill",
   "about": "dash or d1 and d2, kind, D, depth, width, moving, swell: check of a groove already drawn (squeeze, fill, stretch)",
   "keys": "D, d1, d2, dash, depth, kind (piston|rod|face_internal|face_external), moving, swell, width",
@@ -11396,7 +11396,7 @@
  "oring_material": {
   "tool": "eng_calc",
   "subject": "seals_flanges",
-  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, lip seals, circlips, motor faces, screws, bearings",
+  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, motor faces, screws, bearings; gear units",
   "what": "O-ring material for a fluid and temperature, NBR FKM EPDM",
   "about": "fluid, t_min, t_max, moving: NBR, HNBR, FKM, EPDM, VMQ, PTFE",
   "keys": "fluid (mineral_oil|water|water_glycol|phosphate_ester|synthetic_ester|vegetable_oil|petrol|brake_fluid|air|steam), moving, t_max, t_min",
@@ -11409,7 +11409,7 @@
  "sae_flange": {
   "tool": "eng_calc",
   "subject": "seals_flanges",
-  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, lip seals, circlips, motor faces, screws, bearings",
+  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, motor faces, screws, bearings; gear units",
   "what": "SAE four bolt hydraulic flange 3000 and 6000 psi",
   "about": "size or Q with v_max, p, series 3000 or 6000: four-bolt flange of ISO 6162, holes, screws, O-ring, opening force",
   "keys": "Q, class, p, series, size, v_max",
@@ -11428,7 +11428,7 @@
  "square_flange": {
   "tool": "eng_calc",
   "subject": "seals_flanges",
-  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, lip seals, circlips, motor faces, screws, bearings",
+  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, motor faces, screws, bearings; gear units",
   "what": "square hydraulic flange ISO 6164",
   "about": "size or Q with v_max, p: square flange of ISO 6164, 250 and 400 bar",
   "keys": "Q, class, p, size, v_max",
@@ -11447,7 +11447,7 @@
  "pn_flange": {
   "tool": "eng_calc",
   "subject": "seals_flanges",
-  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, lip seals, circlips, motor faces, screws, bearings",
+  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, motor faces, screws, bearings; gear units",
   "what": "pipe flange EN 1092 PN 16, bolt circle, holes",
   "about": "DN with PN, p, or a measured D or bolt_circle: pipe flange of EN 1092-1, PN 6 to 100",
   "keys": "D, DN, PN, bolt_circle, p",
@@ -11462,7 +11462,7 @@
  "flange_bolts": {
   "tool": "eng_calc",
   "subject": "seals_flanges",
-  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, lip seals, circlips, motor faces, screws, bearings",
+  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, motor faces, screws, bearings; gear units",
   "what": "bolts of a flange or cover under pressure, opening force",
   "about": "p, D_seal, bolt, n, class: force that opens a flange or a cover, preload and torque",
   "keys": "D_seal, bolt, class, gasket_force, k, n, p, preload_share",
@@ -11482,7 +11482,7 @@
  "threaded_sleeve": {
   "tool": "eng_calc",
   "subject": "seals_flanges",
-  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, lip seals, circlips, motor faces, screws, bearings",
+  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, motor faces, screws, bearings; gear units",
   "what": "threaded sleeve to weld, ASME B16.11",
   "about": "size, class 3000 or 6000: sleeve to weld, ASME B16.11",
   "keys": "class (3000|6000), size",
@@ -11494,7 +11494,7 @@
  "eye_bolt": {
   "tool": "eng_calc",
   "subject": "seals_flanges",
-  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, lip seals, circlips, motor faces, screws, bearings",
+  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, motor faces, screws, bearings; gear units",
   "what": "eye bolt for lifting DIN 580",
   "about": "mass, n, angle_deg from the vertical: eye bolt of DIN 580",
   "keys": "angle_deg, mass, n, size",
@@ -11507,7 +11507,7 @@
  "lip_seal": {
   "tool": "eng_calc",
   "subject": "seals_flanges",
-  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, lip seals, circlips, motor faces, screws, bearings",
+  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, motor faces, screws, bearings; gear units",
   "what": "radial shaft seal, oil seal lip size, speed limit and friction of a gearbox shaft",
   "about": "d of the shaft, n, material NBR or FKM, count: size ISO 6194, speed, friction",
   "keys": "D, T_oil, count, d, lip_force, material (NBR|FKM), mu, n",
@@ -11525,7 +11525,7 @@
  "circlip": {
   "tool": "eng_calc",
   "subject": "standard_parts",
-  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, lip seals, circlips, motor faces, screws, bearings",
+  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, motor faces, screws, bearings; gear units",
   "what": "circlip, retaining ring Seeger DIN 471 472, groove in a steel or printed plastic part",
   "about": "shaft or bore, heavy, Re (30 to 70 MPa for a printed plastic), edge, layers, F: ring and groove of DIN 471 and 472, load of the groove",
   "keys": "F, Re, bore, edge, heavy, layers (along_axis|flat), safety, shaft",
@@ -11548,10 +11548,10 @@
  "motor_frame": {
   "tool": "eng_calc",
   "subject": "standard_parts",
-  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, lip seals, circlips, motor faces, screws, bearings",
+  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, motor faces, screws, bearings; gear units",
   "what": "motor flange and shaft dimensions, NEMA 17 23 34 stepper face, IEC frame PAM 71 80 90 B5 B14, pilot and bolt circle",
-  "about": "frame (NEMA17, NEMA23, IEC 80, PAM 90), mount B5, B14 or B3, torque: pilot, bolt circle, holes, shaft, key",
-  "keys": "frame, mount (B5|B14|B3), shaft, torque",
+  "about": "frame NEMA23 or IEC80 to IEC315M, mount B5, B14, B3, poles, torque: shaft, key, face, feet",
+  "keys": "frame, mount (B5|B14|B3), poles, shaft, torque",
   "example": {
    "frame": "NEMA23",
    "torque": 2
@@ -11560,7 +11560,7 @@
  "screw_space": {
   "tool": "eng_calc",
   "subject": "standard_parts",
-  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, lip seals, circlips, motor faces, screws, bearings",
+  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, motor faces, screws, bearings; gear units",
   "what": "screw, bolt, nut and washer dimensions ISO, clearance hole, counterbore, space for the wrench or spanner, distance from a wall",
   "about": "size M2 to M36, head hex, socket, countersunk, button or low_head, tool, material: head, nut, washer, holes, counterbore, room for the spanner",
   "keys": "fit (fine|medium|coarse), gap, head (hex|socket|countersunk|button|low_head), material (steel|cast_iron|aluminium|plastic), size, tool (socket|open|key)",
@@ -11572,7 +11572,7 @@
  "bearing_size": {
   "tool": "eng_calc",
   "subject": "standard_parts",
-  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, lip seals, circlips, motor faces, screws, bearings",
+  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, motor faces, screws, bearings; gear units",
   "what": "ball bearing dimensions table 608 6001 6204, linear bearing LM8UU LM12UU size, load rating",
   "about": "designation (608, 6001, LM8UU) or d with D_max, C_needed, type ball or linear: size and ratings",
   "keys": "C_needed, D_max, d, designation, type (ball|linear)",
@@ -11583,7 +11583,7 @@
  "gearbox_heat": {
   "tool": "eng_calc",
   "subject": "standard_parts",
-  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, lip seals, circlips, motor faces, screws, bearings",
+  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, motor faces, screws, bearings; gear units",
   "what": "temperature of a gearbox, heat loss of the housing, quantity of oil or grease, pressure in a sealed box",
   "about": "P_in, efficiency, area, wall, k_wall, T_max, inner_volume, lubricant: temperature, oil or grease, pressure",
   "keys": "P_in, T_max, ambient, area, assembly_temperature, duty, efficiency, extra_loss, fill, h, inner_volume, k_wall, lubricant (oil|grease), parts_volume, wall",
@@ -11605,10 +11605,116 @@
    ]
   }
  },
- "gearbox_interface": {
+ "part_size": {
   "tool": "eng_calc",
   "subject": "standard_parts",
-  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, lip seals, circlips, motor faces, screws, bearings",
+  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, motor faces, screws, bearings; gear units",
+  "what": "dimensions of screws, nuts, washers and pins by ISO, DIN or UNI standard: torx, cheese, pan, square and flange heads, shoulder screw, head across flats, nyloc self-locking nut, cap nut, T slot nut, set screw, spring washer, taper washer for UPN channels, dowel pin, split pin, E clip, tapping screw, plug; face of a CETOP hydraulic valve, mounting holes of an ISO 15552 pneumatic cylinder, ANSI flange bolt circle in inches, pump flange SAE pilot, cutting ring fitting, bonded washer, pipe clamp, cable gland, KF vacuum flange, profiled linear rail and block, thrust bearing, trapezoidal thread, 19 inch rack, holes of an axial fan, MIDI fuse, hose clamp, DIN rail, rod end, helicoil insert",
+  "about": "standard and size, or search (torx, flange, self-locking, set): 200 standards of screws, nuts, washers, pins, plugs, springs, hydraulic and electric parts",
+  "keys": "kind, search, size, standard",
+  "example": {
+   "standard": "ISO 14583",
+   "size": "M4"
+  }
+ },
+ "thread_size": {
+  "tool": "eng_calc",
+  "subject": "standard_parts",
+  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, motor faces, screws, bearings; gear units",
+  "what": "metric thread with coarse or fine pitch: stress area, tapping drill, list of fine pitches",
+  "about": "size (M10 or M10x1), grade, force: coarse and fine pitches, drill, stress area, strength",
+  "keys": "force, grade (4.6|4.8|5.6|5.8|6.8|8.8|10.9|12.9), pitch, safety, size",
+  "example": {
+   "size": "M10x1",
+   "grade": "8.8",
+   "force": [
+    20,
+    "kN"
+   ]
+  }
+ },
+ "set_screw_hold": {
+  "tool": "eng_calc",
+  "subject": "standard_parts",
+  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, motor faces, screws, bearings; gear units",
+  "what": "set screw or grub screw holding torque on a motor shaft",
+  "about": "size, shaft, count, torque, seat, T_needed: torque held by set screws",
+  "keys": "T_needed, count, grip, mu_point, safety, seat (round|flat|dimple), shaft, size, torque",
+  "example": {
+   "size": "M3",
+   "shaft": [
+    6.35,
+    "mm"
+   ],
+   "count": 2,
+   "T_needed": 0.5
+  }
+ },
+ "case_gasket": {
+  "tool": "eng_calc",
+  "subject": "standard_parts",
+  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, motor faces, screws, bearings; gear units",
+  "what": "gasket between two halves of a case, printed TPU gasket or cord: squeeze, groove, force, distance of the screws",
+  "about": "section round or rectangular, width, height, hardness, squeeze, length, screws: groove, force, screw spacing",
+  "keys": "E, flange_E, flange_thickness, flange_width, flatness, groove, hardness, height, length, pressure, printed, screw_force, screws, section (round|rectangular), set_share, squeeze, width",
+  "example": {
+   "section": "rectangular",
+   "width": [
+    2,
+    "mm"
+   ],
+   "height": [
+    2,
+    "mm"
+   ],
+   "hardness": 85,
+   "squeeze": 0.15,
+   "length": 0.36,
+   "screws": 12,
+   "flange_width": [
+    12,
+    "mm"
+   ],
+   "flange_thickness": [
+    8,
+    "mm"
+   ]
+  }
+ },
+ "motor_mount_heat": {
+  "tool": "eng_calc",
+  "subject": "standard_parts",
+  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, motor faces, screws, bearings; gear units",
+  "what": "heat from a motor through its mount: aluminium plate, thermal pad or conductive filament between stepper motor and plastic case",
+  "about": "P, R_motor_air, area, layers [[mm, W/(m K), name]], R_case_air: temperatures",
+  "keys": "P, R_case_air, R_motor_air, T_motor_max, ambient, area, layers, softening",
+  "example": {
+   "P": 9,
+   "R_motor_air": 5.3,
+   "area": [
+    26,
+    "cm2"
+   ],
+   "layers": [
+    [
+     1,
+     3,
+     "pad"
+    ],
+    [
+     5,
+     160,
+     "aluminium"
+    ]
+   ],
+   "R_case_air": 1.5,
+   "T_motor_max": 80
+  }
+ },
+ "gearbox_interface": {
+  "tool": "eng_calc",
+  "subject": "gear_units",
+  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, motor faces, screws, bearings; gear units",
   "what": "modular gear reducer with standard motor flange and output shaft, designation, service factor, input NEMA or IEC",
   "about": "size, ratios, motor, motor_torque, output_shaft, output_frame, T_rated, service_factor: code, faces, key, checks",
   "keys": "T_rated, efficiency, motor, motor_shaft, motor_torque, output_frame, output_mount (B5|B14), output_shaft, ratios, service_factor, size, tau_allow, type (planetary|helical|worm|cycloidal)",
@@ -11629,6 +11735,221 @@
    ],
    "output_frame": "IEC 71",
    "T_rated": 50
+  }
+ },
+ "gear_train": {
+  "tool": "eng_calc",
+  "subject": "gear_units",
+  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, motor faces, screws, bearings; gear units",
+  "what": "gearbox with several stages: split the ratio, teeth, module and centre distances of helical in-line, parallel shaft and bevel helical gearmotors",
+  "about": "T1 or P, n1, ratio, layout parallel, inline or right_angle, material1, hours: every stage, torque, play",
+  "keys": "E1, E2, K_A, P, T1, ambient, b_max, beta_deg, cycles, duty, hours, layout (parallel|inline|right_angle), lubrication, material1, material2, mu, n1, play, ratio, reversing, safety, softening1, softening2, stages, strength1, strength2, teeth, tolerance",
+  "example": {
+   "T1": 0.7,
+   "n1": [
+    300,
+    "rpm"
+   ],
+   "material1": "bambu_pa6_cf",
+   "hours": 300,
+   "ratio": 12
+  }
+ },
+ "plastic_worm": {
+  "tool": "eng_calc",
+  "subject": "gear_units",
+  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, motor faces, screws, bearings; gear units",
+  "what": "worm gearbox with a printed or plastic worm wheel: strength, heat, self-locking",
+  "about": "m, z1, z2, T2, n1, wheel, lubrication, hours: efficiency, self-locking, stress, heat",
+  "keys": "E2, K_A, T2, ambient, b2, d1, duty, h, hours, lubrication (dry|grease|oil), m, mu, n1, safety, sigma_F_lim, softening2, strength2, wheel, z1, z2",
+  "example": {
+   "m": [
+    2,
+    "mm"
+   ],
+   "z1": 2,
+   "z2": 40,
+   "T2": 3,
+   "n1": [
+    300,
+    "rpm"
+   ],
+   "wheel": "bambu_pa6_cf",
+   "hours": 100
+  }
+ },
+ "compound_planetary": {
+  "tool": "eng_calc",
+  "subject": "gear_units",
+  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, motor faces, screws, bearings; gear units",
+  "what": "compound planetary split ring gearbox, Wolfrom, very high ratio in one stage",
+  "about": "z_sun, z_planet, z_ring_fixed, z_ring_out, z_planet_out, planets, T_in: ratio, assembly, efficiency both ways",
+  "keys": "T_in, m, mu, n, planets, z_planet, z_planet_out, z_ring_fixed, z_ring_out, z_sun",
+  "example": {
+   "z_sun": 12,
+   "z_planet": 18,
+   "z_ring_fixed": 48,
+   "z_ring_out": 51,
+   "planets": 3,
+   "T_in": 0.4,
+   "m": [
+    1,
+    "mm"
+   ]
+  }
+ },
+ "shaft_mounted": {
+  "tool": "eng_calc",
+  "subject": "gear_units",
+  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, motor faces, screws, bearings; gear units",
+  "what": "shaft mounted gearbox with hollow shaft: torque arm reaction, shrink disc, key",
+  "about": "T, arm, d, D, length, mount key or shrink_disc: torque arm, key or clamp, hollow shaft",
+  "keys": "D, T, arm, d, length, mount (key|shrink_disc), mu, p_allow, p_max, safety, tau_allow, weight",
+  "example": {
+   "T": 30,
+   "arm": 0.12,
+   "d": [
+    20,
+    "mm"
+   ],
+   "D": [
+    35,
+    "mm"
+   ],
+   "length": [
+    60,
+    "mm"
+   ]
+  }
+ },
+ "overhung_load": {
+  "tool": "eng_calc",
+  "subject": "gear_units",
+  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, motor faces, screws, bearings; gear units",
+  "what": "overhung radial load on the output shaft of a gearbox from a chain, belt or pinion",
+  "about": "T, D, element gear, chain, v_belt, x, span, C, n: radial load, bearings, life",
+  "keys": "C, D, T, element (coupling|gear|chain|v_belt|timing_belt|flat_belt), factor, load_allowed, n, shaft, span, weight, x, x_allowed",
+  "example": {
+   "T": 20,
+   "D": [
+    60,
+    "mm"
+   ],
+   "element": "chain",
+   "x": [
+    30,
+    "mm"
+   ],
+   "span": [
+    35,
+    "mm"
+   ],
+   "C": 5590,
+   "n": [
+    60,
+    "rpm"
+   ],
+   "shaft": [
+    15,
+    "mm"
+   ]
+  }
+ },
+ "gearbox_selection": {
+  "tool": "eng_calc",
+  "subject": "gear_units",
+  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, motor faces, screws, bearings; gear units",
+  "what": "choose a gearbox or gearmotor: service factor, hours per day, starts per hour, inertia reflected to the motor",
+  "about": "T_load, ratio, J_load, J_motor, hours_per_day, starts_per_hour: service factor",
+  "keys": "J_load, J_motor, T_load, T_rated, efficiency, hours_per_day, load (uniform|moderate|heavy|extreme), n_out, ratio, starts_per_hour",
+  "example": {
+   "T_load": 10,
+   "J_load": 0.05,
+   "J_motor": 3e-05,
+   "ratio": 20,
+   "hours_per_day": 8,
+   "starts_per_hour": 5,
+   "T_rated": 18,
+   "n_out": [
+    30,
+    "rpm"
+   ]
+  }
+ },
+ "friction_drive": {
+  "tool": "eng_calc",
+  "subject": "gear_units",
+  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, motor faces, screws, bearings; gear units",
+  "what": "mechanical variator: friction wheel on a disc, speed range, pressing force",
+  "about": "T_out, r_out, r_min, r_max, mu, width: pressing force, range of ratios, sliding",
+  "keys": "T_out, line_load_max, mu, n1, r_max, r_min, r_out, safety, width",
+  "example": {
+   "T_out": 0.5,
+   "r_out": [
+    25,
+    "mm"
+   ],
+   "r_min": [
+    15,
+    "mm"
+   ],
+   "r_max": [
+    50,
+    "mm"
+   ],
+   "mu": 0.5,
+   "width": [
+    8,
+    "mm"
+   ],
+   "n1": [
+    300,
+    "rpm"
+   ]
+  }
+ },
+ "ratchet_pawl": {
+  "tool": "eng_calc",
+  "subject": "gear_units",
+  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, motor faces, screws, bearings; gear units",
+  "what": "ratchet and pawl, backstop that holds a load, strength of the teeth",
+  "about": "T, D, teeth, b, material: stress of the teeth",
+  "keys": "D, E, K_A, T, b, height, material, mu, pawls, root, safety, strength, strength_z, teeth",
+  "example": {
+   "T": 3,
+   "D": [
+    60,
+    "mm"
+   ],
+   "teeth": 18,
+   "b": [
+    12,
+    "mm"
+   ],
+   "material": "bambu_petg_basic"
+  }
+ },
+ "rack_pinion": {
+  "tool": "eng_calc",
+  "subject": "gear_units",
+  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, motor faces, screws, bearings; gear units",
+  "what": "rack and pinion drive: force, torque, travel for each turn",
+  "about": "F or mass, m, z, v, b, material1: torque, strength",
+  "keys": "F, acceleration, b, duty, efficiency, friction, hours, lubrication, m, mass, material1, material2, play, v, vertical, z",
+  "example": {
+   "mass": 10,
+   "acceleration": 1,
+   "m": [
+    1.5,
+    "mm"
+   ],
+   "z": 20,
+   "v": 0.3,
+   "b": [
+    15,
+    "mm"
+   ],
+   "material1": "bambu_pa6_cf"
   }
  },
  "line_shock": {

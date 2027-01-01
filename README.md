@@ -5,7 +5,7 @@
 
 ## Badges
 
-![Version](https://img.shields.io/badge/version-0.55.0-blue)
+![Version](https://img.shields.io/badge/version-0.56.0-blue)
 ![Python](https://img.shields.io/badge/python-3.12%2B-blue)
 ![Platform](https://img.shields.io/badge/platform-windows%20%7C%20linux-lightgrey)
 ![License](https://img.shields.io/badge/license-Apache--2.0-green)
@@ -13,20 +13,20 @@
 A mathematics MCP (Model Context Protocol) server for any language model that can call tools, local
 or hosted, through any MCP client. It lets the model work on calculations that it cannot do in its
 head: exact arithmetic, symbolic algebra, calculus, number theory, numerical methods, answer checking,
-the Italian calendar, 3D geometry for CAD/CNC, formal proofs in Lean 4 and 678 engineering, physics,
+the Italian calendar, 3D geometry for CAD/CNC, formal proofs in Lean 4 and 692 engineering, physics,
 chemistry and AI-model operations (memory and speed, hardware, quantization, architecture, training, search).
-It also holds 185 [guided projects](docs/PROJECTS.md), from a scaffold to a circuit board: it says what to ask, runs
+It also holds 193 [guided projects](docs/PROJECTS.md), from a scaffold to a circuit board: it says what to ask, runs
 every calculation in order and passes each result to the next one.
 
 Any AI with MCP access can use it, local or in the cloud: assistants such as Claude Code, Claude Desktop,
 OpenAI Codex and Gemini CLI, and local models run through an MCP client. A model without an MCP client
 can use the same tools as function definitions (step 4).
 
-**Status: version 0.55.0.** All 84 tools answer: the 10 computation tools, the 4 largest split into
+**Status: version 0.56.0.** All 85 tools answer: the 10 computation tools, the 4 largest split into
 drawers of at most 12 operations (decision D122), grouped into 55 numbered levels that a client can
 list one by one (decision D123, table in "Levels" below). Levels 16-55 were added one subject at a
-time (decisions D124-D196); level 10 has 2D and 3D frames (decision D126). The contract defines 809
-operations and all 809 are implemented (for `eng_calc` a test compares the contract with the code).
+time (decisions D124-D197); level 10 has 2D and 3D frames (decision D126). The contract defines 823
+operations and all 823 are implemented (for `eng_calc` a test compares the contract with the code).
 
 ## Quick start
 
@@ -138,19 +138,19 @@ calls with known answers. It prints a JSON report and exits with code 0 only if 
 ```json
 {
   "ok": true,
-  "server_version": "0.55.0",
+  "server_version": "0.56.0",
   "python": "3.12.13",
-  "tools": 84,
+  "tools": 85,
   "checks": [
     {
       "name": "initialize",
       "ok": true,
-      "detail": "oce-math-mcp 0.55.0"
+      "detail": "oce-math-mcp 0.56.0"
     },
     {
       "name": "tools/list",
       "ok": true,
-      "detail": "84 tools"
+      "detail": "85 tools"
     },
     {
       "name": "math_eval",
@@ -238,8 +238,8 @@ Only `lean_check` needs it. See [Lean 4 and Mathlib](#lean-4-and-mathlib).
 
 ### Platform
 
-Version 0.55.0 was tested on Ubuntu 22.04 (x86_64) with Python 3.12.13 (2026-12-31): `--self-check`
-passes and the test suite gives 4,993 passed and 9 skipped (Lean and `pyarrow` not installed). Earlier
+Version 0.56.0 was tested on Ubuntu 22.04 (x86_64) with Python 3.12.13 (2026-12-31): `--self-check`
+passes and the test suite gives 5,087 passed and 9 skipped (Lean and `pyarrow` not installed). Earlier
 versions were also tested on Windows 10 with Python 3.12.13 and 3.13.13; this one was not. On Linux the memory
 limit of the computing process is `RLIMIT_AS`: `/proc/<pid>/limits` of a worker shows 1,073,741,824
 bytes for `memory_mb = 1024`, and a 12.8 GB array is refused. Not tested: Lean on Linux, and macOS.
@@ -256,7 +256,7 @@ bytes for `memory_mb = 1024`, and a 12.8 GB array is refused. Not tested: Lean o
 
 ## Tools
 
-The server lists **84 tools**: the 10 computation tools, with the 4 largest split into drawers by
+The server lists **85 tools**: the 10 computation tools, with the 4 largest split into drawers by
 subject (decision D122). No tool has more than 12 operations, and a drawer shows only the fields
 that its operations use, so a model reads a short menu and does not invent names. An operation
 asked of the wrong drawer gets the name of the right one. `OCE_MATH_TOOLSET=classic` lists the 10
@@ -342,14 +342,15 @@ computation tools instead; every name of both sets can always be called.
 | `hydraulic_systems` | load sensing, hydrostatic drives, drilled blocks, hydraulic motors, cylinders on proportional valves and their natural frequency; heads and openings of pressure vessels | 8 |
 | `hydraulic_parts` | parts of hydraulic machines and their workshop: pressure intensifiers, accumulators against pressure shocks, oil coolers, ports and flanges, blind holes, stripping of threads, lifting lugs, thrust in bends, wound strips, a whole power unit from the flow of its pumps, hydraulic motors, hand pumps; shell-and-tube exchangers | 12 |
 | `seals_flanges` | O-rings chosen by diameter, pressure and gap, with groove and compound; SAE, square and EN 1092-1 flanges with their screws; threaded sleeves, eye bolts, lip seals | 12 |
-| `standard_parts` | sizes of ISO, IEC, DIN and NEMA: motor faces and shafts, screws, nuts, washers, holes and room for the spanner, ball and linear bearings, circlips also in printed plastic; gearboxes with standard faces, their heat and grease | 6 |
+| `standard_parts` | sizes of ISO, IEC, DIN and NEMA: motor faces and shafts, screws, nuts, washers, holes and room for the spanner, ball and linear bearings, circlips also in printed plastic; gearboxes with standard faces, their heat and grease | 10 |
+| `gear_units` | whole gear units, printed or in metal: trains in line, parallel or at a right angle, plastic worm wheels, split ring planetary sets, hollow shaft with torque arm, radial load, service factor, friction variator, ratchet, rack | 10 |
 | `hydraulic_limits` | pressure shock (water hammer) in oil and in water, oil closed and heated, cavitation of pumps and valves, multiplied pressure and runaway loads, cushions, regenerative circuit, proportional valves, oscillation, filters and cleanliness | 10 |
 | `hydrogen` | electrolyser, drying, compression, tank, four-stroke engine on 100 % hydrogen, injector, generator set, fuel cell, leaks and ventilation, energy that comes back, microturbine with five fuels | 12 |
 | `home_energy` | consumption and cost of a generator, energy that comes back in a closed loop, hydrogen from water or methane, cogeneration, cost of a kWh and payback, small water power, biogas, electricity from heat, months without enough energy, **photovoltaic simulator from latitude and longitude**, battery bank, direct-current cables | 12 |
 | `engine_design` | two-stroke ports and time-area, crankcase, expansion chamber, piston, pin, rings, connecting rod, crankshaft, flywheel, head and studs, cooling; injectors | 12 |
 | `shelter_water` | air, CO2 and heat of a closed shelter, over-pressure, activated carbon, filters and fan, fallout decay; rain water tank, disinfection, pressure tank; fan with its duct; hot water stores | 10 |
 
-The 54 drawers from `eng_structures` to `shelter_water` are computed by `eng_calc`: inputs in SI units (or `[value, "unit"]`),
+The 55 drawers from `eng_structures` to `shelter_water` are computed by `eng_calc`: inputs in SI units (or `[value, "unit"]`),
 results with units and the formula used. The description of each of these drawers lists the
 `params` keys of each of its operations. The drawers of `math_solve` (`math_algebra` to
 `math_physics`), `number_theory` (`number_*`) and `geom3d_calc` (`geom3d_*`, `robotics`, `cnc`) give the same results
@@ -363,7 +364,7 @@ The full contract (names, JSON schemas, examples) is in `docs/spec/SPEC_OCE_MATH
 ### Projects: from a formula to a whole design
 
 A design is a chain of calculations: which ones, in which order, and which result enters the next one. The tool
-`projects` (level 1) holds 185 guided projects for ten trades; the list is in [docs/PROJECTS.md](docs/PROJECTS.md).
+`projects` (level 1) holds 193 guided projects for ten trades; the list is in [docs/PROJECTS.md](docs/PROJECTS.md).
 
 | Operation | `params` | What it does |
 |---|---|---|
@@ -451,7 +452,7 @@ reading all their schemas. With `OCE_MATH_TOOLSET=auto` the server lists three t
 | Tool | What it does |
 |---|---|
 | `find_calculation` | the model says in a few words, in plain English, what it needs (it translates the words of its user); it gets the best operations with their keys and an example, and the guided projects for a whole machine |
-| `calculate` | runs any of the 809 operations |
+| `calculate` | runs any of the 823 operations |
 | `math_eval` | plain arithmetic |
 
 ```text
@@ -471,7 +472,7 @@ and `OCE_MATH_LEVELS` lists only the chosen ones:
 
 | Level | Subject | Tools |
 |---|---|---|
-| 0 | every level (also when the variable is not set) | all 84 |
+| 0 | every level (also when the variable is not set) | all 85 |
 | 1 | basic arithmetic and checking | `math_eval`, `math_verify`, `projects` |
 | 2 | dates and deadlines | `date_calc` |
 | 3 | algebra: equations, systems, matrices, polynomials | `math_algebra` |
@@ -524,7 +525,7 @@ and `OCE_MATH_LEVELS` lists only the chosen ones:
 | 50 | building services: heating, heat pumps, ducts, cooling, flues, water, sun, rain; shelter air, filters, disinfection | `building_services`, `water_sun`, `shelter_water` |
 | 51 | oil hydraulics: cylinders, cycle and accumulator, pump, tubes, hoses, tank, heating of the oil; pressure vessels | `oil_hydraulics`, `hydraulic_systems` |
 | 52 | hydraulic parts: intensifiers, dampers, coolers and tube exchangers, ports, blind holes, threads, lugs | `hydraulic_parts` |
-| 53 | seals, flanges, standard parts: O-rings, SAE, square and PN flanges, lip seals, circlips, motor faces, screws, bearings | `seals_flanges`, `standard_parts` |
+| 53 | seals, flanges, standard parts: O-rings, SAE, square and PN flanges, motor faces, screws, bearings; gear units | `seals_flanges`, `standard_parts`, `gear_units` |
 | 54 | limits of hydraulics: water and oil hammer, closed oil, pump cavitation, cushions, proportional valves, clean oil | `hydraulic_limits` |
 | 55 | energy for a house and hydrogen: costs, cogeneration, water, biogas; cell, tank, engine, fuel cell, microturbine | `home_energy`, `hydrogen` |
 
@@ -533,7 +534,7 @@ and `OCE_MATH_LEVELS` lists only the chosen ones:
 - A wrong value stops the server at start with a message that gives the valid levels.
 - The numbers never change once released: new levels are added at the end.
 
-Level 1 lists 3 tools in 3,890 characters of schema; all 84 drawers take 245,160. The size of every
+Level 1 lists 3 tools in 3,890 characters of schema; all 85 drawers take 249,394. The size of every
 level is in the spec (`docs/spec/SPEC_OCE_MATH_MCP_V3.md`, section "Levels").
 
 Levels 1-17 stay below 64,434 characters (OpenAI functions, compact JSON): the size of the tools of
@@ -580,7 +581,7 @@ The HTTP transport has no authentication. Keep the default host `127.0.0.1`; do 
 | Environment variable | Effect |
 |---|---|
 | `OCE_MATH_POOL_SIZE` | number of computing processes |
-| `OCE_MATH_TOOLSET` | `drawers` (default): list the 84 drawers; `classic`: list the 10 computation tools (decision D122); `auto`: list 3 tools and let the model search the others (decision D175) |
+| `OCE_MATH_TOOLSET` | `drawers` (default): list the 85 drawers; `classic`: list the 10 computation tools (decision D122); `auto`: list 3 tools and let the model search the others (decision D175) |
 | `OCE_MATH_LEVELS` | levels of drawers to list: `1,9`, `1-7` or `1,3-5,9`; `0` or unset: every level (decision D123) |
 | `OCE_MATH_ELAN_HOME` | elan folder (default `.lean-tools/elan` in the repo) |
 | `OCE_MATH_LEAN_PROJECT` | Lean project with Mathlib (default `lean/` in the repo) |
@@ -674,8 +675,8 @@ one scans the repo for personal data before publication.
 
 ## Documents
 
-- `docs/PROJECTS.md`: the 185 guided projects, with inputs, steps and what is not computed
-- `docs/spec/SPEC_OCE_MATH_MCP_V3.md`: contract of the 10 tools and table of the 84 drawers
+- `docs/PROJECTS.md`: the 193 guided projects, with inputs, steps and what is not computed
+- `docs/spec/SPEC_OCE_MATH_MCP_V3.md`: contract of the 10 tools and table of the 85 drawers
 - `docs/DECISIONS.md`: decision log (the D numbers quoted in the code)
 - `docs/BENCHMARK.md`: measured times
 - `CHANGELOG.md`: version history

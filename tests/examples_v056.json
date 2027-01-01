@@ -1,0 +1,16 @@
+{
+ "gear_train": [{"T1": 0.7, "n1": [300, "rpm"], "material1": "bambu_pa6_cf", "hours": 300, "ratio": 12}, {"T1": 0.7, "n1": [300, "rpm"], "material1": "bambu_pa6_cf", "hours": 300, "ratio": 12, "layout": "inline"}, {"T1": 0.7, "n1": [300, "rpm"], "material1": "bambu_pa6_cf", "hours": 300, "ratio": 12, "layout": "right_angle", "teeth": "herringbone"}],
+ "plastic_worm": [{"m": [2, "mm"], "z1": 2, "z2": 40, "T2": 3, "n1": [300, "rpm"], "wheel": "bambu_pa6_cf", "hours": 100}],
+ "compound_planetary": [{"z_sun": 12, "z_planet": 18, "z_ring_fixed": 48, "z_ring_out": 51, "planets": 3, "T_in": 0.4, "m": [1, "mm"]}],
+ "shaft_mounted": [{"T": 30, "arm": 0.12, "d": [20, "mm"], "D": [35, "mm"], "length": [60, "mm"]}, {"T": 30, "arm": 0.12, "d": [20, "mm"], "D": [35, "mm"], "length": [30, "mm"], "mount": "shrink_disc"}],
+ "overhung_load": [{"T": 20, "D": [60, "mm"], "element": "chain", "x": [30, "mm"], "span": [35, "mm"], "C": 5590, "n": [60, "rpm"], "shaft": [15, "mm"]}],
+ "gearbox_selection": [{"T_load": 10, "J_load": 0.05, "J_motor": 3e-05, "ratio": 20, "hours_per_day": 8, "starts_per_hour": 5, "T_rated": 18, "n_out": [30, "rpm"]}],
+ "friction_drive": [{"T_out": 0.5, "r_out": [25, "mm"], "r_min": [15, "mm"], "r_max": [50, "mm"], "mu": 0.5, "width": [8, "mm"], "n1": [300, "rpm"]}],
+ "ratchet_pawl": [{"T": 3, "D": [60, "mm"], "teeth": 18, "b": [12, "mm"], "material": "bambu_petg_basic"}],
+ "rack_pinion": [{"mass": 10, "acceleration": 1, "m": [1.5, "mm"], "z": 20, "v": 0.3, "b": [15, "mm"], "material1": "bambu_pa6_cf"}],
+ "part_size": [{"standard": "ISO 14583", "size": "M4"}, {"standard": "DIN 985", "size": "M5"}, {"search": "torx"}],
+ "thread_size": [{"size": "M10x1", "grade": "8.8", "force": [20, "kN"]}],
+ "set_screw_hold": [{"size": "M3", "shaft": [6.35, "mm"], "count": 2, "T_needed": 0.5}],
+ "case_gasket": [{"section": "rectangular", "width": [2, "mm"], "height": [2, "mm"], "hardness": 85, "squeeze": 0.15, "length": 0.36, "screws": 12, "flange_width": [12, "mm"], "flange_thickness": [8, "mm"]}, {"section": "round", "height": [2.5, "mm"], "hardness": 70, "length": 0.36, "printed": "no"}],
+ "motor_mount_heat": [{"P": 9, "R_motor_air": 5.3, "area": [26, "cm2"], "layers": [[1, 3, "pad"], [5, 160, "aluminium"]], "R_case_air": 1.5, "T_motor_max": 80}]
+}

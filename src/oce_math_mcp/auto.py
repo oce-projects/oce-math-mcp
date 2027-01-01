@@ -347,6 +347,27 @@ def _asks_conversion(query: str) -> bool:
     return len(names) >= 2 and len(names) * 3 >= len(words) and bool(verbs)
 
 
+def _names_table(query: str) -> str | None:
+    """Standard of part_size that the question names: "DIN 3015", "CETOP 3", "Tr30x6", "51104", "cable gland" (D197)."""
+    from .tools.eng_fasteners import standard_names, table_words
+
+    text = query.upper()
+    names = standard_names()
+    for m in re.finditer(
+        r"\b((?:DIN |EN )?(?:DIN|ISO|EN|UNI|ASME|ANSI|SAE|IEC|CETOP)) ?([A-Z]?\d[\d.-]*)", text
+    ):
+        want = re.sub(r"[^A-Z0-9-]", "", m[1].split(" ")[-1] + m[2].strip(".-"))
+        found = names.get(want) or names.get(want + "-1")
+        if found:
+            return found
+    if re.search(r"\bTR ?\d+ ?X ?\d", text):
+        return "DIN 103"
+    if re.search(r"\b51[12]\d\d\b", text):
+        return "ISO 104"
+    low = query.lower()
+    return next((k for w, k in table_words().items() if w in low), None)
+
+
 def find(args: dict[str, Any]) -> tuple[dict[str, Any], str, list[str]]:
     """Result, text and warnings of find_calculation."""
     count = args.get("count", 4)
@@ -380,6 +401,10 @@ def find(args: dict[str, Any]) -> tuple[dict[str, Any], str, list[str]]:
         ranked = [op for op, _ in _operations().rank(query)[:count]]
     if convert and exact not in table:
         ranked = ["math_eval", *(op for op in ranked if op != "math_eval")][:count]
+    named = None if exact in table else _names_table(query)
+    if named and "part_size" not in ranked[:2]:
+        rest = [op for op in ranked if op != "part_size"]
+        ranked = [*rest[:1], "part_size", *rest[1:]][:count]
     warnings: list[str] = []
     if not ranked:
         return (
@@ -403,6 +428,8 @@ def find(args: dict[str, Any]) -> tuple[dict[str, Any], str, list[str]]:
             f" For the whole job there is the guided project {plans[0]['id']}: calculate with operation project_guide and "
             f'params {{"id": "{plans[0]["id"]}"}}.'
         )
+    if named:
+        text += f" The sizes of {named} are in part_size."
     return {"operations": [_card(op) for op in ranked], "projects": plans}, text, warnings
 
 

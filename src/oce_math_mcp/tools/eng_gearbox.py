@@ -450,17 +450,35 @@ class _Try:
 
     def __init__(self, q: dict[str, Any], m: float, b: float, z1: int, z2: int) -> None:
         self.m, self.b, self.z = m, b, (z1, z2)
-        pair = {"m": m, "z1": z1, "z2": z2, "x1": q["x1"], "x2": q["x2"]}
+        self.cone = 0.0
+        slant = math.radians(q["beta"])
+        pair = {"m": m, "z1": z1, "z2": z2, "x1": q["x1"], "x2": q["x2"], "beta_deg": q["beta"]}
+        if (
+            q["teeth"] == "bevel"
+        ):  # equivalent spur gears at the middle of the face (Tredgold), shafts at 90 degrees
+            self.cone = m / 2 * math.hypot(z1, z2)
+            if b > self.cone / 3 * (1 + 1e-9):
+                raise _bad("params.b: a bevel gear is at most a third of its cone distance wide.")
+            self.lean = math.atan2(z1, z2)
+            m *= 1 - 0.5 * b / self.cone
+            pair |= {
+                "m": m,
+                "z1": round(z1 / math.cos(self.lean)),
+                "z2": round(z2 / math.sin(self.lean)),
+            }
         if q["a"]:
             pair["a"] = q["a"]
         self.g = g = _Pair(pair)
-        self.ft = 2 * q["T"] / g.d[0]
-        self.v = q["w"] * g.d[0] / 2
+        across = m * z1 if self.cone else g.d[0]
+        self.ft = 2 * q["T"] / across
+        self.v = q["w"] * across / 2
+        over = b * math.sin(slant) / (math.pi * m)
+        share_ = 1 - min(over, 1.0) * min(q["beta"], 30.0) / 120
         e = [
             (math.sqrt((da / 2) ** 2 - (db / 2) ** 2) - db / 2 * math.tan(g.aw)) / g.pbt
             for da, db in zip(g.da, g.db, strict=True)
         ]
-        self.hv = loss_factor(z1, z2, e[0], e[1])
+        self.hv = loss_factor(*g.z, e[0], e[1])
         self.lost = q["T"] * q["w"] * q["mu"] * self.hv
         box = q["house"] / q["area"] if q["area"] else 0.0
         speed = (self.v * m * 1e3) ** 0.75
@@ -474,8 +492,8 @@ class _Try:
             ]
             self.temps.append(hot[0])
             self.flanks.append(hot[1])
-            yf, ys, _ = root_factors(self.z[i], g.x[i], g.an, 0.0, g.da[i], m, g.eps, (1.25, 0.25))
-            s = self.ft * q["K"] / (b * m) * yf * ys
+            yf, ys, _ = root_factors(g.z[i], g.x[i], g.an, slant, g.da[i], m, g.eps, (1.25, 0.25))
+            s = self.ft * q["K"] / (b * m) * yf * ys * share_
             self.stress.append(s)
             cycles = q["cycles"] * (1 if i == 0 else z1 / z2)
             life = min(1.0, 0.1 * (2e6 / max(cycles, 1.0)) ** (1 / 5.5))
@@ -496,6 +514,90 @@ class _Try:
         self.worst = min(self.safety)
         self.cool = all(t <= x[3] - 10 for t, x in zip(self.flanks, q["mat"], strict=True))
         self.good = self.worst >= q["S"] and self.cool
+        self.bulk = (self.cone or g.a) ** 2 * b
+
+
+def size_pairs(
+    q: dict[str, Any],
+    second: Any,
+    starts: list[int],
+    wide: float,
+    far: float,
+    modules: tuple[float, ...] = _MODULES,
+) -> list[_Try]:
+    """Pairs that hold, the smallest first: for each module and number of teeth the narrowest width that is enough."""
+    table: list[_Try] = []
+    for m in modules:
+        for z1 in starts:
+            z2 = second(z1)
+            if z2 < 5 or m / 1e3 * (z1 + z2) / 2 > far:
+                continue
+            for k in (6, 8, 10, 12, 15):
+                if k * m / 1e3 > wide + 1e-12:
+                    break
+                try:
+                    t = _Try(q, m / 1e3, k * m / 1e3, z1, z2)
+                except ToolError:
+                    continue
+                if t.good:
+                    table.append(t)
+                    break
+    table.sort(key=lambda t: (t.bulk, t.m))
+    return table
+
+
+def load_case(p: dict[str, Any]) -> dict[str, Any]:
+    """Torque, speed, materials and life of a pair of plastic gears, shared by plastic_gear and gear_train."""
+    w = need(p, "n1", "angular_velocity")
+    if (p.get("P") is None) == (p.get("T1") is None):
+        raise _bad(
+            "Give P or T1, with n1.",
+            '{"T1": 0.5, "n1": [300, "rpm"], "ratio": 3, "material1": "PETG", "lubrication": "grease", "hours": 500}',
+        )
+    torque = need(p, "T1", "torque") if p.get("T1") is not None else need(p, "P", "power") / w
+    if p.get("cycles") is not None and p.get("hours") is not None:
+        raise _bad("Give hours or cycles (turns of the pinion), not both.")
+    hours = number(p, "hours", None, 500.0)
+    cycles = number(p, "cycles", None, w / (2 * math.pi) * 3600 * hours)
+    mats = (_plastic(p, "1"), _plastic(p, "2"))
+    if all(x[2] == math.inf for x in mats):
+        raise _bad("Two steel gears: gear_strength. Here at least one is plastic.")
+    oil = choice(p, "lubrication", tuple(_FRICTION), "grease")
+    house = choice(p, "housing", tuple(_HOUSE), "open")
+    if (house != "open") != (p.get("housing_area") is not None):
+        raise _bad(
+            "params.housing vented or closed needs housing_area (outside surface, m2), and the area needs them."
+        )
+    safety = number(p, "safety", None, 1.3)  # the fatigue curve already has 97.7 % of survival
+    teeth = choice(p, "teeth", ("spur", "helical", "herringbone", "bevel"), "spur")
+    beta = _opt(p, "beta_deg", None, 0.0 if teeth in ("spur", "bevel") else 20.0)
+    if (beta > 0) != (teeth in ("helical", "herringbone")) or beta > 35:
+        raise _bad(
+            "params.beta_deg, up to 35, is for teeth helical or herringbone; bevel gears here have straight teeth."
+        )
+    if teeth == "bevel" and p.get("a") is not None:
+        raise _bad("params.a: bevel gears have a cone distance, not a centre distance.")
+    return {
+        "oil": oil,
+        "teeth": teeth,
+        "beta": beta,
+        "T": torque,
+        "w": w,
+        "mat": mats,
+        "mu": number(p, "mu", None, _FRICTION[oil]),
+        "T0": celsius(p, "ambient", 23.0),
+        "duty": share(p, "duty", 1.0),
+        "K": number(p, "K_A", None, 1.25) * 1.2,  # 1.2: load not even along the width
+        "S": safety,
+        "house": _HOUSE[house],
+        "area": need(p, "housing_area", "area") if house != "open" else 0.0,
+        "cycles": cycles,
+        "turned": 0.7 if yes_no(p, "reversing") else 1.0,
+        "lim": _opt(p, "sigma_F_lim", "pressure", 0.0),
+        "x1": _signed(p, "x1"),
+        "x2": _signed(p, "x2"),
+        "a": _opt(p, "a", "length", 0.0),
+    }
 
 
 @op(
@@ -535,53 +637,18 @@ class _Try:
         "wear_rate",
         "b_max",
         "a_max",
+        "teeth",
+        "beta_deg",
     ),
 )
 def _plastic_gear(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
-    w = need(p, "n1", "angular_velocity")
-    if (p.get("P") is None) == (p.get("T1") is None):
-        raise _bad(
-            "Give P or T1, with n1.",
-            '{"T1": 0.5, "n1": [300, "rpm"], "ratio": 3, "material1": "PETG", "lubrication": "grease", "hours": 500}',
-        )
-    torque = need(p, "T1", "torque") if p.get("T1") is not None else need(p, "P", "power") / w
-    if p.get("cycles") is not None and p.get("hours") is not None:
-        raise _bad("Give hours or cycles (turns of the pinion), not both.")
-    hours = number(p, "hours", None, 500.0)
-    cycles = number(p, "cycles", None, w / (2 * math.pi) * 3600 * hours)
-    mats = (_plastic(p, "1"), _plastic(p, "2"))
-    if all(x[2] == math.inf for x in mats):
-        raise _bad("Two steel gears: gear_strength. Here at least one is plastic.")
-    oil = choice(p, "lubrication", tuple(_FRICTION), "grease")
-    house = choice(p, "housing", tuple(_HOUSE), "open")
-    if (house != "open") != (p.get("housing_area") is not None):
-        raise _bad(
-            "params.housing vented or closed needs housing_area (outside surface, m2), and the area needs them."
-        )
+    q = load_case(p)
+    torque, mats, cycles, oil = q["T"], q["mat"], q["cycles"], q["oil"]
     fixed = p.get("m") is not None
     if fixed and (p.get("b") is None or p.get("z1") is None):
         raise _bad("To check a pair give m, b, z1 and z2 (or ratio); to size it leave out m and b.")
     if not fixed and (p.get("b") is not None or p.get("a") is not None):
         raise _bad("params.b and a go with m: to size the pair give b_max and a_max.")
-    safety = number(p, "safety", None, 1.3)  # the fatigue curve already has 97.7 % of survival
-    q: dict[str, Any] = {
-        "T": torque,
-        "w": w,
-        "mat": mats,
-        "mu": number(p, "mu", None, _FRICTION[oil]),
-        "T0": celsius(p, "ambient", 23.0),
-        "duty": share(p, "duty", 1.0),
-        "K": number(p, "K_A", None, 1.25) * 1.2,  # 1.2: load not even along the width
-        "S": safety,
-        "house": _HOUSE[house],
-        "area": need(p, "housing_area", "area") if house != "open" else 0.0,
-        "cycles": cycles,
-        "turned": 0.7 if yes_no(p, "reversing") else 1.0,
-        "lim": _opt(p, "sigma_F_lim", "pressure", 0.0),
-        "x1": _signed(p, "x1"),
-        "x2": _signed(p, "x2"),
-        "a": _opt(p, "a", "length", 0.0),
-    }
     if (p.get("z2") is None) == (p.get("ratio") is None):
         raise _bad("Give z2 or ratio.")
 
@@ -597,39 +664,44 @@ def _plastic_gear(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     else:
         wide, far = number(p, "b_max", "length", 0.05), number(p, "a_max", "length", 1.0)
         starts = [integer(p, "z1", 5)] if p.get("z1") is not None else [17, 20, 24, 30, 36]
-        for m in _MODULES:
-            for z1 in starts:
-                z2 = second(z1)
-                if z2 < 5 or m / 1e3 * (z1 + z2) / 2 > far:
-                    continue
-                for k in (6, 8, 10, 12, 15):
-                    if k * m / 1e3 > wide + 1e-12:
-                        break
-                    try:
-                        t = _Try(q, m / 1e3, k * m / 1e3, z1, z2)
-                    except ToolError:
-                        continue
-                    if t.good:
-                        table.append(t)
-                        break
+        table = size_pairs(q, second, starts, wide, far)
         if not table:
             raise _bad(
                 "No pair up to module 5 mm holds within these limits: less torque or speed, grease or oil, a "
                 "stronger or hotter "
                 "plastic (print_material), two stages, or larger b_max and a_max."
             )
-        table.sort(key=lambda t: (t.g.a * t.g.a * t.b, t.m))
         best = table[0]
     g = best.g
+    oblique = math.tan(g.an) / math.cos(math.radians(q["beta"]))
+    if best.cone:
+        lean = best.lean
+        extra = {
+            "cone_distance": best.cone,
+            "cone_angle_1": math.degrees(lean),
+            "cone_angle_2": 90 - math.degrees(lean),
+            "d1": best.m * best.z[0],
+            "d2": best.m * best.z[1],
+            "radial_force": best.ft * oblique * math.cos(lean),
+            "axial_force": best.ft * oblique * math.sin(lean),
+        }
+    else:
+        push = 0.0 if q["teeth"] == "herringbone" else best.ft * math.tan(math.radians(q["beta"]))
+        extra = {
+            "a": g.a,
+            "da1": g.da[0],
+            "da2": g.da[1],
+            "radial_force": best.ft * oblique,
+            "axial_force": push,
+        }
     out: dict[str, Any] = {
         "m": best.m,
         "b": best.b,
         "z1": best.z[0],
         "z2": best.z[1],
         "ratio": best.z[1] / best.z[0],
-        "a": g.a,
-        "da1": g.da[0],
-        "da2": g.da[1],
+        "teeth": q["teeth"],
+        **extra,
         "T1": torque,
         "tangential_force": best.ft,
         "speed": best.v,
@@ -655,7 +727,7 @@ def _plastic_gear(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
                 "b_mm": t.b * 1e3,
                 "z1": t.z[0],
                 "z2": t.z[1],
-                "a_mm": round(t.g.a * 1e3, 4),
+                "a_mm": round((t.cone or t.g.a) * 1e3, 4),
                 "safety": round(t.worst, 3),
             }
             for t in table[1:6]
@@ -682,9 +754,9 @@ def _plastic_gear(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
             out["ok"] = False
     names = [x[0] for x in mats]
     words = [
-        f"module {fmt_sig(best.m * 1e3)} mm, {best.z[0]} and {best.z[1]} teeth, {fmt_sig(best.b * 1e3)} mm "
-        "wide, axes at "
-        f"{fmt_sig(g.a * 1e3, 5)} mm ({names[0]} and {names[1]})",
+        f"module {fmt_sig(best.m * 1e3)} mm, {best.z[0]} and {best.z[1]} teeth, {fmt_sig(best.b * 1e3)} mm wide, "
+        + ("cone distance " if best.cone else "axes at ")
+        + f"{fmt_sig((best.cone or g.a) * 1e3, 5)} mm ({names[0]} and {names[1]})",
         f"{fmt_sig(torque, 4)} N m: {fmt_sig(max(best.stress) / 1e6, 3)} MPa at the root, teeth at "
         f"{fmt_sig(max(best.temps), 3)} C and "
         f"flanks at {fmt_sig(max(best.flanks), 3)} C",
@@ -715,9 +787,10 @@ def _plastic_gear(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         ctx,
         out,
         {
-            "m b a da1 da2 tooth_deflection wear_1 wear_2": "m",
+            "m b a da1 da2 d1 d2 cone_distance tooth_deflection wear_1 wear_2": "m",
+            "cone_angle_1 cone_angle_2": "deg",
             "T1": "N*m",
-            "tangential_force": "N",
+            "tangential_force radial_force axial_force": "N",
             "speed": "m/s",
             "root_stress_1 root_stress_2 allowable_1 allowable_2": "Pa",
             "root_temperature_1 root_temperature_2 flank_temperature_1 flank_temperature_2": "C",

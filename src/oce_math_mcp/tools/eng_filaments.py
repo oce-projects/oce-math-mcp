@@ -50,7 +50,7 @@ def filament(name: Any) -> dict[str, Any] | None:
 
 def softening(x: dict[str, Any]) -> float | None:
     """Temperature at which it bends under a light load: HDT at 0.45 MPa, else the glass transition of an amorphous plastic."""
-    for key in ("hdt_0_45_C", "hdt_1_8_C"):
+    for key in ("hdt_0_45_C", "hdt_1_8_C", "hdt_unstated_C"):
         if x.get(key) is not None:
             return float(x[key])
     return None
@@ -72,6 +72,9 @@ _NUMBERS = {
     "impact_z_kJ_m2": ("impact_z", 1e3, "J/m2"),
     "hdt_0_45_C": ("hdt_0_45", 1.0, "C"),
     "hdt_1_8_C": ("hdt_1_8", 1.0, "C"),
+    "hdt_unstated_C": ("hdt_load_not_stated", 1.0, "C"),
+    "thermal_conductivity_W_mK": ("conductivity_across_layers", 1.0, "W/(m*K)"),
+    "thermal_conductivity_in_plane_W_mK": ("conductivity_in_layers", 1.0, "W/(m*K)"),
     "vicat_C": ("vicat", 1.0, "C"),
     "glass_transition_C": ("glass_transition", 1.0, "C"),
     "melting_C": ("melting", 1.0, "C"),
@@ -131,6 +134,7 @@ def _card(x: dict[str, Any]) -> dict[str, Any]:
         "elongation_min",
         "density_max",
         "no_enclosure",
+        "conductive",
         "sort",
         "count",
     ),
@@ -170,7 +174,7 @@ def _material(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         ]
         text = [
             f"{x['maker']} {x['product']} ({x['family']}): "
-            + (", ".join(bits) or "no strength in the data sheet")
+            + (", ".join(bits) or "the sheet gives no strength by direction, see note")
         ]
         if soft is not None:
             text.append(f"softens at {soft:g} C")
@@ -217,6 +221,14 @@ def _material(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         rows = [x for x in rows if x["family"] in found]
     if p.get("maker") is not None:
         want = _plain(str(p["maker"]))
+        if want == "sunlu":
+            raise _bad(
+                "SUNLU publishes no data sheet with values that could be read: its filaments are not in the table. "
+                "Take the family "
+                "(PLA, PETG, ...) of another maker as a guide and test a piece, or give measured values with "
+                "material custom.",
+                '{"family": "PETG"}',
+            )
         makers = sorted({x["maker"] for x in table.values()})
         rows = [x for x in rows if want in _plain(x["maker"])]
         if not any(want in _plain(m) for m in makers):
@@ -228,6 +240,13 @@ def _material(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
             for x in rows
             if (x.get("fibre") or "none") == kind
             or (kind == "other" and (x.get("fibre") or "none") not in ("none", "carbon", "glass"))
+        ]
+    if yes_no(p, "conductive"):
+        rows = [
+            x
+            for x in rows
+            if x.get("thermal_conductivity_W_mK") is not None
+            or x.get("thermal_conductivity_in_plane_W_mK") is not None
         ]
     if yes_no(p, "no_enclosure"):
         rows = [x for x in rows if x.get("enclosure") in (False,)]
@@ -280,6 +299,8 @@ def _material(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
                 "softening_C": softening(x),
                 "elongation_pct": x.get("elongation_break_xy_pct"),
                 "density_g_cm3": x.get("density_g_cm3"),
+                "conductivity_across": x.get("thermal_conductivity_W_mK"),
+                "conductivity_in_layers": x.get("thermal_conductivity_in_plane_W_mK"),
                 "enclosure": x.get("enclosure"),
             }.items()
             if v is not None

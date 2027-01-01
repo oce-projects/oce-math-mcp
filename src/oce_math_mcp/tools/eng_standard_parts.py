@@ -40,7 +40,7 @@ def key_for(d: float) -> dict[str, float] | None:
 # ------------------------------------------------------------------ motors
 
 
-@op("motor_frame", ("frame", "mount", "torque", "shaft"))
+@op("motor_frame", ("frame", "mount", "torque", "shaft", "poles"))
 def _frame(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     data = parts()
     text = str(p.get("frame", "")).upper().replace("-", "").replace(" ", "")
@@ -52,6 +52,8 @@ def _frame(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
             raise _bad(f"params.frame: NEMA {', '.join(data['nema'])}.", example)
         if p.get("mount") is not None:
             raise _bad("params.mount is for IEC motors: a NEMA stepper has one face.")
+        if p.get("poles") is not None:
+            raise _bad("params.poles is for IEC motors of frame 225 and more.")
         width, side, pilot, shaft, depth, hole = data["nema"][size]
         shaft = number(p, "shaft", "length", shaft / 1e3)
         out: dict[str, Any] = {
@@ -86,7 +88,11 @@ def _frame(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
             raise _bad("params.shaft: the shaft of an IEC frame is in the table.")
         row = data["iec"][number_]
         mount = choice(p, "mount", ("B5", "B14", "B3"), "B5")
-        d, e = row[0] / 1e3, row[1] / 1e3
+        poles = _count(p, "poles", 4)
+        if poles % 2:
+            raise _bad("params.poles: 2, 4, 6 or 8.")
+        end = data["iec_2_poles"].get(number_, row) if poles == 2 else row
+        d, e = end[0] / 1e3, end[1] / 1e3
         key = key_for(d)
         assert key is not None
         out = {
@@ -119,12 +125,13 @@ def _frame(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
             if not part:
                 raise _bad(f"IEC {size} has no B14 face in the table: B5.")
             circle, pilot, outside, hole, depth = part
+            bolts = 8 if mount == "B5" and int(number_) >= 225 else 4
             out |= {
                 "bolt_circle": circle / 1e3,
                 "pilot": pilot / 1e3,
                 "flange": outside / 1e3,
                 "pilot_depth": depth / 1e3,
-                "bolts": 4,
+                "bolts": bolts,
             }
             if mount == "B5":
                 out["hole"] = hole / 1e3
@@ -132,7 +139,7 @@ def _frame(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
                 out["thread"] = hole
             words.append(
                 f"{mount}: circle {circle:g} mm, pilot {pilot:g} mm (j6, hole H7) deep {depth:g} mm, flange "
-                f"{outside:g} mm, 4 "
+                f"{outside:g} mm, {bolts} "
                 + (f"holes of {hole:g} mm" if mount == "B5" else f"threads {hole}")
             )
             radius = out["bolt_circle"] / 2
@@ -143,7 +150,7 @@ def _frame(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     if p.get("torque") is not None:
         if radius is None:
             raise _bad("params.torque loads the bolts of a flange: B5, B14 or NEMA.")
-        out["bolt_force"] = need(p, "torque", "torque") / (4 * radius)
+        out["bolt_force"] = need(p, "torque", "torque") / (out["bolts"] * radius)
         words.append(f"each bolt takes {fmt_sig(out['bolt_force'], 4)} N across it")
     _set(ctx, out, {" ".join(k for k, v in out.items() if isinstance(v, float)): "m"})
     if "bolt_force" in out:

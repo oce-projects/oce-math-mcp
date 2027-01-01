@@ -2,6 +2,22 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.56.0 - 2027-01-01
+
+Every family of gearbox designed from start to end, and the standard parts that go with it (D197).
+
+- **New drawer `gear_units`** in level 53: `gear_train`, `plastic_worm`, `compound_planetary`, `shaft_mounted`, `overhung_load`,
+  `gearbox_selection`, `friction_drive`, `ratchet_pawl`, `rack_pinion`; `gearbox_interface` moved there.
+- **`part_size`**: 137 standards of fasteners (2318 sizes) and 39 tables of components (678 sizes), found by standard, by old DIN or UNI
+  name or by words. `thread_size` (coarse and fine pitch) and `set_screw_hold`.
+- **`case_gasket`**: groove, force and screw spacing of round and rectangular gaskets, printed or not. **`motor_mount_heat`**: motor,
+  mount and case temperatures through pads, plates and conductive filaments.
+- `plastic_gear` takes `teeth` spur, helical, herringbone or bevel. `motor_frame`: IEC 225 to 315 and `poles`.
+- `print_material`: 116 filaments, `conductive`, thermal conductivity; SUNLU is answered with the reason of its absence.
+- Eight guided projects: `inline_gearmotor`, `parallel_shaft_gearmotor`, `bevel_helical_gearmotor`, `worm_gearmotor`,
+  `two_stage_planetary`, `split_ring_gearbox`, `friction_variator`, `split_case_sealing`.
+- **Corrected**: height of the nut ISO 4032 M24 in `screw_space`, 21.5 mm and not 19.
+
 ## 0.55.0 - 2027-01-01
 
 Two machines designed with this server only, a printer with printed supports and a printed planetary gearbox, showed what was missing (D196).
