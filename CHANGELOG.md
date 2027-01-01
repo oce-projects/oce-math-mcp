@@ -2,6 +2,12 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.52.3 - 2027-01-01
+
+- **Ignored inputs are named (D192)**: in the tools of geometry and robotics a key of `params` that the operation does not read now
+  gives a warning. `robot_dynamics` with `gravity` outside `robot` gave torques of zero without a word.
+- Published examples: 81 tests on more than 80 operations; each of the 116 guided projects of 0.45.0 has at least one step compared.
+
 ## 0.52.2 - 2027-01-01
 
 - **More published examples (D191)**: 43 tests now compare 44 operations with pages of encyclopedias, universities and engineering

@@ -32,8 +32,79 @@ def op(name: str) -> Callable[[Op], Op]:
     return deco
 
 
+class _Seen(dict[str, Any]):
+    """An object of the request that remembers which keys were read (D192)."""
+
+    def __init__(self, raw: dict[str, Any]) -> None:
+        super().__init__({k: _watched(v) for k, v in raw.items()})
+        self.seen: set[str] = set()
+
+    def get(self, key: str, default: Any = None) -> Any:
+        self.seen.add(key)
+        return super().get(key, default)
+
+    def __getitem__(self, key: str) -> Any:
+        self.seen.add(key)
+        return super().__getitem__(key)
+
+    def __contains__(self, key: object) -> bool:
+        self.seen.add(str(key))
+        return super().__contains__(key)
+
+    def _all(self) -> None:
+        self.seen |= set(super().keys())
+
+    def __iter__(self) -> Any:
+        self._all()
+        return super().__iter__()
+
+    def keys(self) -> Any:
+        self._all()
+        return super().keys()
+
+    def items(self) -> Any:
+        self._all()
+        return super().items()
+
+    def unread(self, where: str) -> list[str]:
+        out = []
+        for k, v in super().items():
+            if k not in self.seen:
+                out.append(f"{where}.{k}")
+            else:
+                out += _unread(v, f"{where}.{k}")
+        return out
+
+
+def _watched(raw: Any) -> Any:
+    if isinstance(raw, dict):
+        return _Seen(raw)
+    if isinstance(raw, list) and any(isinstance(v, dict) for v in raw):
+        return [_watched(v) for v in raw]
+    return raw
+
+
+def _unread(raw: Any, where: str) -> list[str]:
+    if isinstance(raw, _Seen):
+        return raw.unread(where)
+    if isinstance(raw, list):
+        return [x for i, v in enumerate(raw) for x in _unread(v, f"{where}[{i}]")]
+    return []
+
+
 def handle(args: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
-    return clean(OPS[args["operation"]](args, ctx))
+    """Runs the operation; a key of params that nobody read is named in a warning, never ignored in silence (D192)."""
+    watched = _watched(args.get("params")) if isinstance(args.get("params"), dict) else None
+    out = clean(
+        OPS[args["operation"]](args if watched is None else args | {"params": watched}, ctx)
+    )
+    left = _unread(watched, "params")
+    if left:
+        ctx.warn(
+            f"Not used: {', '.join(left[:8])}. Check the name and the place of these inputs: the result does not "
+            f"include them."
+        )
+    return out
 
 
 # D181: small in SI units (a ball of 1 mm has 4e-13 kg m2), so rounded against their own size
