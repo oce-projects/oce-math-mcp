@@ -12,7 +12,7 @@ Ask these questions once, before any change:
 2. Whether you may install `uv` if it is missing (step 1). It installs into the user's profile.
 3. Whether they want Lean 4 for `lean_check` (step 6). It downloads about 10 GB and is optional.
 4. Which MCP client to register the server in (step 5).
-5. What they will use it for. All 97 tools make a long list: for a local model use the automatic mode, which lists only 3 (step 5).
+5. What they will use it for. All 100 tools make a long list: for a local model use the automatic mode, which lists only 3 (step 5).
 
 ## Step 1: tools
 
@@ -64,7 +64,7 @@ folder first (README, step 2).
 uv run --directory <REPO> oce-math-mcp --self-check
 ```
 
-Check: the exit code is 0 and the JSON report has `"ok": true` and `"tools": 97` (the drawers; 10 with
+Check: the exit code is 0 and the JSON report has `"ok": true` and `"tools": 100` (the drawers; 10 with
 `OCE_MATH_TOOLSET=classic`). The command starts the
 server over stdio exactly as an MCP client does, so a pass here means the server works.
 

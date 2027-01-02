@@ -2938,6 +2938,40 @@
     }
   },
   {
+    "name": "processes_plants",
+    "description": "Joints, processes and plants (D215). Params SI or [value, \"unit\"]. brazing: t, width or d, braze_strength, sheet_strength or F, gap: overlap, filler. water_jet: p, orifice_d, t, abrasive, nozzle_d, material: speed, water, power. spark_erosion: kind sinker (current, T_melt, volume) or wire (wire_d, t, area_speed, length): time, kerf. torque_converter: curve [[speed ratio, torque ratio, K], ...], engine [[n, T], ...], output_speed: stall, torque, heat. bucket_conveyor: kind bucket (height, bucket_volume, bucket_pitch) or drag (width, depth, length), rho, speed: capacity, power. smoke_layer: Q, clear_height, height, area, extraction: smoke, vents, filling time. escape_time: people, exits, distance, time_available: time. lubrication_system: points [{kind, ...}], interval, reservoir, line_d: oil. shell_edge: r, t, p, head (fixed, hemisphere, flat_plate, tank_bottom), yield: bending at the edge of a shell. heat_plate: width, height, k, left, right, bottom, top ({\"T\"}, {\"h\", \"T\"}, {\"q\"}), q_volume, hole, points: temperatures. cathodic_protection: area, current_density, life, anode, anode_mass: anodes. rolling_force: width, h1, h2, R, flow_stress, mu, n: force, torque, power. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: brazing: F, braze_strength, contact_deg, d, gap, overlap, rho, safety, sheet_strength, t, tension, width; water_jet: Cd, abrasive, abrasive_price, eta_pump, length, machinability, material (aluminium|mild_steel|stainless_steel|titanium|copper|glass|granite|acrylic), nozzle_d, orifice_d, p, quality, t; spark_erosion: T_melt, area, area_speed, current, depth, kind (sinker|wire), length, spark_gap, t, volume, wear_ratio, wire_d, wire_speed; torque_converter: T_engine, curve, engine, lockup (yes|no), output_speed; bucket_conveyor: bucket_pitch, bucket_volume, chain_mass, depth, efficiency, fill, flow, friction, head_d, height, kind (bucket|drag), length, rho, slope_deg, speed, width; smoke_layer: Q, T_ambient, area, clear_height, convective_share, extraction, growth, height, vent_Cd; escape_time: detect, distance, exits, flow_per_metre, margin, people, react, stairs_height, time_available, walk_speed; lubrication_system: film, interval, line_d, line_length, points, pulse_time, pump_stroke, reservoir, viscosity; shell_edge: E, head (fixed|hemisphere|flat_plate|tank_bottom), head_t, nu, p, r, rho, t, wall_height, yield; heat_plate: bottom, cells, depth, height, hole, k, left, points, q_volume, right, top, width; cathodic_protection: anode (zinc|aluminium|magnesium), anode_length, anode_mass, area, bare_share, capacity, current_density, life, resistivity, use; rolling_force: R, efficiency, flow_stress, h1, h2, mu, n, passes, width.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "brazing",
+            "water_jet",
+            "spark_erosion",
+            "torque_converter",
+            "bucket_conveyor",
+            "smoke_layer",
+            "escape_time",
+            "lubrication_system",
+            "shell_edge",
+            "heat_plate",
+            "cathodic_protection",
+            "rolling_force"
+          ]
+        },
+        "params": {
+          "type": "object",
+          "description": "Inputs of the operation: a number in the SI unit, or [value, \"unit\"]. The keys of every operation are in the tool description."
+        }
+      },
+      "required": [
+        "operation",
+        "params"
+      ]
+    }
+  },
+  {
     "name": "forming_molding",
     "description": "Sheet metal, casting, welding and heat treatment (D162). sheet_bend: t, angle_deg (how much the sheet turns), r, K, flanges [outer lengths], Rm with length (force), Re (springback): flat length, force, overbend. sheet_blanking: perimeter or shapes [[perimeter, number], ...], t, Rm: force, clearance. deep_drawing: d, h, t, first_ratio, next_ratio, Rm: blank, number of draws, force. casting: volume, surface, chvorinov (s/m2), shrinkage, head and gate_time: modulus, riser, solidification, gates. welding_heat: U, I, speed, efficiency, composition {C, Mn, Cr, Mo, V, Ni, Cu} in %, thickness, preheat, HD (hydrogen of the filler): heat input, carbon equivalent, t8/5, preheat needed. hardness_convert: one of HV, HB, HRC, Rm; or carbon (%): other scales, strength, hardness after quenching. adhesive_joint: force, width, overlap, t1, t2, E1, E2, G, bond, strength: glued lap joint. coating_thickness: metal or kind anodizing, current_density (A/m2), time or thickness, area, d: electroplating. temper_equivalent: T, time, T_new or time_new, curve [[T, hardness], ...], hardness: tempering of steel. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: sheet_bend: E, K, Re, Rm, angle_deg, die_width, flanges, legs_to (outer_corner|tangent), length, r, t; sheet_blanking: Rm, clearance_ratio, perimeter, shapes, shear_factor, strip_factor, t; deep_drawing: D, Rm, d, first_ratio, flange_trim, h, next_ratio, t; casting: chvorinov, density, discharge, exponent, gate_time, head, riser_ratio, shrinkage, surface, volume; welding_heat: HD, I, U, composition, efficiency, joint_factor, preheat, speed, thickness; hardness_convert: HB, HRC, HV, Rm, carbon; adhesive_joint: E1, E2, G, bond, force, overlap, safety, strength, t1, t2, width; coating_thickness: area, current_density, d, efficiency, kind (plating|anodizing), metal (zinc|nickel|copper_acid|copper_cyanide|chromium_hex|chromium_tri|tin|silver|gold), thickness, time; temper_equivalent: T, T_new, constant, curve, hardness, time, time_new.",
     "parameters": {
@@ -3479,6 +3513,39 @@
     }
   },
   {
+    "name": "drive_parts",
+    "description": "Bought parts of a machine (D213). Params SI or [value, \"unit\"]. flexure: kind leaf, cross_pivot, notch (r), parallel_guide (travel or force), E, b, t, length, angle_deg or moment, stress_allowed: stiffness, stress. locking_assembly: d, D, length, p_shaft or screws, screw_force, cone_deg; T, F_axial, hub_yield, hub_D: torque held, hub needed. bonded_hub: d, length, shear, gap, gap_factor, T_factor, moving, safety, T: torque held by a retaining compound. freewheel: T, rollers, roller_d, roller_length, ring_d, wedge_deg, mu, p_allowed: pressure, locking. coupling_choice: T or P with n, driver, driven, starts_per_hour, T_ambient, misalignment, backlash, torsion_soft: size and kind. ball_transfer: mass, length, width of the load, load_each, table_length, table_width, surface: pitch, load, number. rotary_actuator: kind rack (D, pinion_d) or vane (vane_d, shaft_d, vane_width), p, angle_deg, time, J, T, energy_allowed: torque, air, energy at the stop. positioning_error: travel, pitch_error (on 300 mm), backlash, encoder_step, abbe_offsets with angles_urad, dT, force with stiffness, allowed: error budget. trolley_drive: mass, speed, driven_share or pressed_force, mu, slope_percent, acceleration, wheel_d: pull, grip, power. bearing_grease: kind, d, D, B, n, T, vertical, dirty: interval, quantity. bearing_clearance: d, D, clearance_min, clearance_max, shaft_over_max, housing_over_max, dT: clearance at work. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: flexure: E, angle_deg, b, force, kind (leaf|cross_pivot|notch|parallel_guide), length, moment, r, stress_allowed, strips, t, travel; locking_assembly: D, F_axial, T, cone_deg, cones, d, hub_D, hub_factor, hub_yield, length, mu, mu_cone, p_shaft, screw_force, screws; bonded_hub: F_axial, T, T_factor, d, gap, gap_factor, length, moving (yes|no), safety, shear; freewheel: E, T, mu, p_allowed, ring_d, roller_d, roller_length, rollers, wedge_deg; coupling_choice: P, T, T_ambient, backlash, driven (uniform|light_shocks|moderate_shocks|heavy_shocks), driver (electric|hydraulic|engine_multi|engine_single), electric_insulation, misalignment (none|small|large|parallel|angle), n, overload, shaft_d, starts_per_hour, torsion_soft; ball_transfer: length, load_each, mass, pitch, speed, surface (hard_steel|steel|wood|cardboard), table_length, table_width, width; rotary_actuator: D, J, T, angle_deg, efficiency, energy_allowed, kind (rack|vane), p, pinion_d, racks, shaft_d, time, vane_d, vane_width, vanes; positioning_error: abbe_offsets, allowed, angles_urad, backlash, dT, encoder_step, expansion, force, pitch_error, squareness_urad, stiffness, travel, travel_y; trolley_drive: acceleration, driven_share, efficiency, mass, mu, pressed_force, rolling, safety, slope_percent, speed, wheel_d; bearing_grease: B, D, T, d, dirty, kind (ball|cylindrical_roller|needle|spherical_roller|tapered_roller), n, shocks, vertical; bearing_clearance: D, clearance_max, clearance_min, d, dT, expansion, hollow_d, housing_over_max, housing_over_min, shaft_over_max, shaft_over_min, wanted_min.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "flexure",
+            "locking_assembly",
+            "bonded_hub",
+            "freewheel",
+            "coupling_choice",
+            "ball_transfer",
+            "rotary_actuator",
+            "positioning_error",
+            "trolley_drive",
+            "bearing_grease",
+            "bearing_clearance"
+          ]
+        },
+        "params": {
+          "type": "object",
+          "description": "Inputs of the operation: a number in the SI unit, or [value, \"unit\"]. The keys of every operation are in the tool description."
+        }
+      },
+      "required": [
+        "operation",
+        "params"
+      ]
+    }
+  },
+  {
     "name": "thermal_plants",
     "description": "Thermal plants: combustion, furnaces, steam, cold, drying. fuel_analysis: C, H, O, N, S, moisture, ash (shares by mass), LHV, excess_air or O2_dry, T_gas: air, smoke, CO2, efficiency of a boiler. furnace_balance: charge_flow, cp, T_out, T_inside, walls [{area, layers [[thickness, k]]}], openings, fuel_efficiency: fuel power, wall faces. steam_line: flow, pressure (absolute), T, v or D, length, fittings, loss, pipe_mass: pipe, pressure drop, condensate, traps. flash_steam: flow, pressure, pressure_after (absolute), T: flash steam, condensate line, separator. cold_room: size, U, T_inside, T_outside, goods, T_goods, people, lights, fans, hours: refrigerating power of a cold store. cooling_tower: flow, T_hot, T_cold, T_wet, air_ratio, cycles: Merkel number, air, evaporation, make-up water. absorption_cooling: cooling, T_heat, T_cold, T_sink, COP: heat needed and rejected, ideal limit. dust_exhaust: distance, opening, capture_velocity or flow; duct_velocity, length, cyclone_d, particle_density: hood, duct, cyclone, fan. phase_change: mode plate, tube or boiling; T_sat, T_wall or heat_flux, length or d: coefficient, heat flux, condensate, critical flux. drying: area, T_air, RH, v, water; or dry_mass, moisture_start, moisture_critical, moisture_end: evaporation, drying time. exergy: stream heat, water or gas; T_heat and power, or pressure, T, flow; T_0: work that can be taken. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: fuel_analysis: C, CO_ppm, H, LHV, N, O, O2_dry, S, T_air, T_gas, ash, excess_air, fuel_flow, moisture, shell_loss, unburnt; furnace_balance: T_ambient, T_in, T_inside, T_out, charge_flow, cp, fuel_efficiency, h_charge, h_outside, latent, lining_start, mass, openings, surface, walls; steam_line: D, T, T_start, fittings, flow, length, loss, pipe_mass, pressure, roughness, v, warm_time; flash_steam: T, flow, pressure, pressure_after, v, v_liquid; cold_room: RH_inside, RH_outside, T_freeze, T_goods, T_inside, T_outside, U, air_changes, cp_above, cp_below, fans, goods, goods_time, hours, latent, lights, margin, people, respiration, size; cooling_tower: T_cold, T_dry, T_hot, T_wet, air_ratio, cycles, drift, flow; absorption_cooling: COP, T_cold, T_heat, T_sink, cooling, electric, share_of_ideal; dust_exhaust: capture_velocity, cyclone_d, distance, duct_velocity, fan_efficiency, filter_drop, fittings, flange, flow, hood_loss, length, opening, particle_d, particle_density, turns; phase_change: T_sat, T_wall, area, cp, d, h_fg, heat_flux, k, length, mode (plate|tube|boiling), mu, rho_l, rho_v, sigma, surface_constant, tubes_deep; drying: RH, T_air, area, dry_mass, h, length, moisture_balance, moisture_critical, moisture_end, moisture_start, v, water; exergy: R, T, T_0, T_heat, cp, flow, p_0, power, pressure, stream (heat|water|gas), x.",
     "parameters": {
@@ -3531,6 +3598,40 @@
             "machine_isolation",
             "mass_chain",
             "riveted_joint"
+          ]
+        },
+        "params": {
+          "type": "object",
+          "description": "Inputs of the operation: a number in the SI unit, or [value, \"unit\"]. The keys of every operation are in the tool description."
+        }
+      },
+      "required": [
+        "operation",
+        "params"
+      ]
+    }
+  },
+  {
+    "name": "gears_mechanisms",
+    "description": "Gears and mechanisms (D214). Params SI or [value, \"unit\"]. involute_function: angle_deg, or inv, or base_d with at_d; tooth_thickness at thickness_d. gear_accuracy: m, z, b, grade or v: tolerances of pitch, profile, helix, run-out. spiral_bevel: z1, z2, T, d_mean, spiral_deg, pinion_hand, gear_spiral_deg (hypoid): forces. face_gear: m, z1, z2, pressure_deg: inner and outer radius of the teeth. gear_differential: T, ratio, n, lock or bias, track, radius, grip_left, grip_right, wheel_r: wheels. intermittent_gear: teeth_full, teeth_cut or stops, z2, sectors, n1, J: step, stop, shock. ribbed_belt: profile PH to PM, P, n1, d1, d2, C, rib_force: ribs, length, load on shafts. belt_path: pulleys [[x, y, d, \"outside\"], ...] counterclockwise, length_wanted, move, direction_deg: length, wraps, tensioner. link_chain: d, grade 80 or 100, load, legs, angle_deg, pockets, T: working load, pocket wheel. toggle_linkage: a, b, angle_deg, F or F_out, mu, pin_d, area; or ratio with a (pantograph): gain, stroke. earth_data: latitude_deg, altitude: g, radii, length of a degree, mass, rotation. mixing: contents, wanted, amount, prices; or amounts: parts of a mixture. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: involute_function: angle_deg, at_d, base_d, inv, thickness_d, tooth_thickness; gear_accuracy: b, grade, m, v, z; spiral_bevel: T, d_mean, gear_spiral_deg, n1, pinion_hand (left|right), pinion_turns (clockwise|counterclockwise), pressure_deg, shaft_angle_deg, spiral_deg, z1, z2; face_gear: addendum, m, pressure_deg, z1, z2; gear_differential: T, bias, grip_left, grip_right, lock, n, radius, ratio, track, wheel_r; intermittent_gear: J, m, n1, sectors, stops, teeth_cut, teeth_full, z2; ribbed_belt: C, P, d1, d2, mass_per_rib, mu, n1, profile (PH|PJ|PK|PL|PM), rib_force, ribs, service; belt_path: direction_deg, length_wanted, move, pulleys, unit (mm|m|in); link_chain: T, angle_deg, d, grade (30|40|60|80|100|120), legs, length, load, pitch, pockets; toggle_linkage: E, F, F_out, a, angle_deg, area, arms, b, mu, pin_d, ratio; earth_data: altitude, latitude_deg; mixing: amount, amounts, contents, prices, wanted.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "involute_function",
+            "gear_accuracy",
+            "spiral_bevel",
+            "face_gear",
+            "gear_differential",
+            "intermittent_gear",
+            "ribbed_belt",
+            "belt_path",
+            "link_chain",
+            "toggle_linkage",
+            "earth_data",
+            "mixing"
           ]
         },
         "params": {

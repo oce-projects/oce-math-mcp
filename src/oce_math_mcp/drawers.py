@@ -3,7 +3,7 @@
 The 10 computation tools of the contract (`tools.json`) stay as they are. The 4 largest ones
 (`eng_calc` 530 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
 drawers by subject: a drawer holds some operations of its parent tool and only the fields that
-these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 97 tools
+these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 100 tools
 (28 in D122, plus one drawer for each level added since D124)
 instead of 10, but no tool has more than 12 operations: the
 rule comes from an earlier assistant of the maintainer, where 167 flat tools made the local model
@@ -1879,6 +1879,37 @@ DRAWERS: tuple[Drawer, ...] = (
         fields=("params",),
     ),
     Drawer(
+        "processes_plants",
+        "eng_calc",
+        'Joints, processes and plants (D215). Params SI or [value, "unit"]. brazing: t, width or d, '
+        "braze_strength, sheet_strength or F, gap: overlap, filler. water_jet: p, orifice_d, t, abrasive, "
+        "nozzle_d, material: speed, water, power. spark_erosion: kind sinker (current, T_melt, volume) or wire "
+        "(wire_d, t, area_speed, length): time, kerf. torque_converter: curve [[speed ratio, torque ratio, K], "
+        "...], engine [[n, T], ...], output_speed: stall, torque, heat. bucket_conveyor: kind bucket (height, "
+        "bucket_volume, bucket_pitch) or drag (width, depth, length), rho, speed: capacity, power. smoke_layer: "
+        "Q, clear_height, height, area, extraction: smoke, vents, filling time. escape_time: people, exits, "
+        "distance, time_available: time. lubrication_system: points [{kind, ...}], interval, reservoir, line_d: "
+        "oil. shell_edge: r, t, p, head (fixed, hemisphere, flat_plate, tank_bottom), yield: bending at the edge "
+        'of a shell. heat_plate: width, height, k, left, right, bottom, top ({"T"}, {"h", "T"}, {"q"}), q_volume,'
+        " hole, points: temperatures. cathodic_protection: area, current_density, life, anode, anode_mass: "
+        "anodes. rolling_force: width, h1, h2, R, flow_stress, mu, n: force, torque, power.",
+        (
+            "brazing",
+            "water_jet",
+            "spark_erosion",
+            "torque_converter",
+            "bucket_conveyor",
+            "smoke_layer",
+            "escape_time",
+            "lubrication_system",
+            "shell_edge",
+            "heat_plate",
+            "cathodic_protection",
+            "rolling_force",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
         "forming_molding",
         "eng_calc",
         "Sheet metal, casting, welding and heat treatment (D162). sheet_bend: t, angle_deg (how much the sheet "
@@ -2396,6 +2427,39 @@ DRAWERS: tuple[Drawer, ...] = (
         fields=("params",),
     ),
     Drawer(
+        "drive_parts",
+        "eng_calc",
+        'Bought parts of a machine (D213). Params SI or [value, "unit"]. flexure: kind leaf, cross_pivot, notch '
+        "(r), parallel_guide (travel or force), E, b, t, length, angle_deg or moment, stress_allowed: stiffness, "
+        "stress. locking_assembly: d, D, length, p_shaft or screws, screw_force, cone_deg; T, F_axial, hub_yield,"
+        " hub_D: torque held, hub needed. bonded_hub: d, length, shear, gap, gap_factor, T_factor, moving, "
+        "safety, T: torque held by a retaining compound. freewheel: T, rollers, roller_d, roller_length, ring_d, "
+        "wedge_deg, mu, p_allowed: pressure, locking. coupling_choice: T or P with n, driver, driven, "
+        "starts_per_hour, T_ambient, misalignment, backlash, torsion_soft: size and kind. ball_transfer: mass, "
+        "length, width of the load, load_each, table_length, table_width, surface: pitch, load, number. "
+        "rotary_actuator: kind rack (D, pinion_d) or vane (vane_d, shaft_d, vane_width), p, angle_deg, time, J, "
+        "T, energy_allowed: torque, air, energy at the stop. positioning_error: travel, pitch_error (on 300 mm), "
+        "backlash, encoder_step, abbe_offsets with angles_urad, dT, force with stiffness, allowed: error budget. "
+        "trolley_drive: mass, speed, driven_share or pressed_force, mu, slope_percent, acceleration, wheel_d: "
+        "pull, grip, power. bearing_grease: kind, d, D, B, n, T, vertical, dirty: interval, quantity. "
+        "bearing_clearance: d, D, clearance_min, clearance_max, shaft_over_max, housing_over_max, dT: clearance "
+        "at work.",
+        (
+            "flexure",
+            "locking_assembly",
+            "bonded_hub",
+            "freewheel",
+            "coupling_choice",
+            "ball_transfer",
+            "rotary_actuator",
+            "positioning_error",
+            "trolley_drive",
+            "bearing_grease",
+            "bearing_clearance",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
         "thermal_plants",
         "eng_calc",
         "Thermal plants: combustion, furnaces, steam, cold, drying. fuel_analysis: C, H, O, N, S, moisture, ash "
@@ -2455,6 +2519,37 @@ DRAWERS: tuple[Drawer, ...] = (
             "machine_isolation",
             "mass_chain",
             "riveted_joint",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "gears_mechanisms",
+        "eng_calc",
+        'Gears and mechanisms (D214). Params SI or [value, "unit"]. involute_function: angle_deg, or inv, or '
+        "base_d with at_d; tooth_thickness at thickness_d. gear_accuracy: m, z, b, grade or v: tolerances of "
+        "pitch, profile, helix, run-out. spiral_bevel: z1, z2, T, d_mean, spiral_deg, pinion_hand, "
+        "gear_spiral_deg (hypoid): forces. face_gear: m, z1, z2, pressure_deg: inner and outer radius of the "
+        "teeth. gear_differential: T, ratio, n, lock or bias, track, radius, grip_left, grip_right, wheel_r: "
+        "wheels. intermittent_gear: teeth_full, teeth_cut or stops, z2, sectors, n1, J: step, stop, shock. "
+        "ribbed_belt: profile PH to PM, P, n1, d1, d2, C, rib_force: ribs, length, load on shafts. belt_path: "
+        'pulleys [[x, y, d, "outside"], ...] counterclockwise, length_wanted, move, direction_deg: length, wraps,'
+        " tensioner. link_chain: d, grade 80 or 100, load, legs, angle_deg, pockets, T: working load, pocket "
+        "wheel. toggle_linkage: a, b, angle_deg, F or F_out, mu, pin_d, area; or ratio with a (pantograph): gain,"
+        " stroke. earth_data: latitude_deg, altitude: g, radii, length of a degree, mass, rotation. mixing: "
+        "contents, wanted, amount, prices; or amounts: parts of a mixture.",
+        (
+            "involute_function",
+            "gear_accuracy",
+            "spiral_bevel",
+            "face_gear",
+            "gear_differential",
+            "intermittent_gear",
+            "ribbed_belt",
+            "belt_path",
+            "link_chain",
+            "toggle_linkage",
+            "earth_data",
+            "mixing",
         ),
         fields=("params",),
     ),

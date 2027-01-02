@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import math
+from itertools import pairwise
 from typing import Any
 
 import pytest
@@ -275,7 +276,7 @@ def test_new_tables_of_parts() -> None:
         # the cone closes: large - small = length / ratio
         assert (r["large_d"] - r["small_d"]) * r["ratio"] == NEAR(r["taper_length"], rel=3e-3), k
     a = [run("part_size", standard="ISO 216", size=f"A{k}") for k in range(11)]
-    for big, small in zip(a, a[1:], strict=False):
+    for big, small in pairwise(a):
         assert (
             small["height"] == NEAR(big["width"])
             and abs(small["width"] - big["height"] / 2) <= 5.1e-4

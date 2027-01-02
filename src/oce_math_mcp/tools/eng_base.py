@@ -67,6 +67,7 @@ _EXTRA: dict[str, dict[str, float]] = {
         "kg/h": 1 / 3600,
         "t/h": 1000 / 3600,
         "kg/min": 1 / 60,
+        "g/min": 1e-3 / 60,
     },
     "flow_rate": {
         "m3/min": 1 / 60,

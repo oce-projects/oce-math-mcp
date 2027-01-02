@@ -1035,7 +1035,7 @@
  "tf_analysis": {
   "tool": "eng_calc",
   "subject": "control_signals",
-  "title": "control systems, signals and PLC timing; sealed devices, lean of a motorcycle",
+  "title": "control systems, signals, PLC timing; sealed devices, motorcycle lean; flexures, couplings, actuators, bearing grease",
   "what": "transfer function: poles, zeros, step response, stability",
   "about": "num, den, K, feedback none or unity (poles, zeros, step figures, error constants)",
   "keys": "K, den, feedback (none|unity), num"
@@ -1043,7 +1043,7 @@
  "frequency_response": {
   "tool": "eng_calc",
   "subject": "control_signals",
-  "title": "control systems, signals and PLC timing; sealed devices, lean of a motorcycle",
+  "title": "control systems, signals, PLC timing; sealed devices, motorcycle lean; flexures, couplings, actuators, bearing grease",
   "what": "Bode diagram, gain and phase margin",
   "about": "num, den, w (rad/s) or f (Hz)",
   "keys": "den, f, num, w"
@@ -1051,7 +1051,7 @@
  "routh_hurwitz": {
   "tool": "eng_calc",
   "subject": "control_signals",
-  "title": "control systems, signals and PLC timing; sealed devices, lean of a motorcycle",
+  "title": "control systems, signals, PLC timing; sealed devices, motorcycle lean; flexures, couplings, actuators, bearing grease",
   "what": "stability with Routh-Hurwitz",
   "about": "coefficients",
   "keys": "coefficients"
@@ -1059,7 +1059,7 @@
  "root_locus": {
   "tool": "eng_calc",
   "subject": "control_signals",
-  "title": "control systems, signals and PLC timing; sealed devices, lean of a motorcycle",
+  "title": "control systems, signals, PLC timing; sealed devices, motorcycle lean; flexures, couplings, actuators, bearing grease",
   "what": "root locus of a loop",
   "about": "num, den, K (list)",
   "keys": "K, den, num"
@@ -1067,7 +1067,7 @@
  "state_space": {
   "tool": "eng_calc",
   "subject": "control_signals",
-  "title": "control systems, signals and PLC timing; sealed devices, lean of a motorcycle",
+  "title": "control systems, signals, PLC timing; sealed devices, motorcycle lean; flexures, couplings, actuators, bearing grease",
   "what": "state space model, controllability, observability, pole placement",
   "about": "num and den, or A, B, C, D; poles, observer_poles",
   "keys": "A, B, C, D, den, num, observer_poles, poles"
@@ -1075,7 +1075,7 @@
  "discretize": {
   "tool": "eng_calc",
   "subject": "control_signals",
-  "title": "control systems, signals and PLC timing; sealed devices, lean of a motorcycle",
+  "title": "control systems, signals, PLC timing; sealed devices, motorcycle lean; flexures, couplings, actuators, bearing grease",
   "what": "discretize a continuous controller, sample time",
   "about": "num, den, Ts, method zoh, tustin, tustin_prewarp (w_prewarp), forward_euler, backward_euler",
   "keys": "Ts, den, method (zoh|tustin|tustin_prewarp|forward_euler|backward_euler), num, w_prewarp"
@@ -1083,7 +1083,7 @@
  "filter_design": {
   "tool": "eng_calc",
   "subject": "control_signals",
-  "title": "control systems, signals and PLC timing; sealed devices, lean of a motorcycle",
+  "title": "control systems, signals, PLC timing; sealed devices, motorcycle lean; flexures, couplings, actuators, bearing grease",
   "what": "digital filter design, Butterworth, FIR, IIR",
   "about": "family butterworth or chebyshev1, band lowpass or highpass, order and f_cut, or f_pass, f_stop, rp_dB, rs_dB; fs (Hz) for a digital filter",
   "keys": "band (lowpass|highpass), f_cut, f_pass, f_stop, family (butterworth|chebyshev1), fs, order, rp_dB, rs_dB"
@@ -1091,7 +1091,7 @@
  "plc_timing": {
   "tool": "eng_calc",
   "subject": "control_signals",
-  "title": "control systems, signals and PLC timing; sealed devices, lean of a motorcycle",
+  "title": "control systems, signals, PLC timing; sealed devices, motorcycle lean; flexures, couplings, actuators, bearing grease",
   "what": "PLC scan time, timers, encoder counts",
   "about": "mode response (scan_time, input_filter, output_delay), analog_scaling (raw or value, raw_min, raw_max, eng_min, eng_max) or pid (scan_time, Kp, Ti, Td). Results in SI units",
   "keys": "Kp, Td, Ti, eng_max, eng_min, input_filter, mode (response|analog_scaling|pid), output_delay, raw, raw_max, raw_min, scan_time, value"
@@ -1099,7 +1099,7 @@
  "kalman_filter": {
   "tool": "eng_calc",
   "subject": "control_signals",
-  "title": "control systems, signals and PLC timing; sealed devices, lean of a motorcycle",
+  "title": "control systems, signals, PLC timing; sealed devices, motorcycle lean; flexures, couplings, actuators, bearing grease",
   "what": "Kalman filter, estimate from noisy measures",
   "about": "F, H, Q, R, x0, P0, measurements (null when missing), B, u",
   "keys": "B, F, H, P0, Q, R, measurements, u, x0",
@@ -1161,7 +1161,7 @@
  "sensor_fusion": {
   "tool": "eng_calc",
   "subject": "control_signals",
-  "title": "control systems, signals and PLC timing; sealed devices, lean of a motorcycle",
+  "title": "control systems, signals, PLC timing; sealed devices, motorcycle lean; flexures, couplings, actuators, bearing grease",
   "what": "fusion of accelerometer and gyroscope, attitude, complementary filter",
   "about": "mode weighted (values, deviations) or complementary (rates, references, dt, tau)",
   "keys": "deviations, dt, mode (weighted|complementary), rates, references, start, tau, values",
@@ -1179,7 +1179,7 @@
  "spectrum": {
   "tool": "eng_calc",
   "subject": "control_signals",
-  "title": "control systems, signals and PLC timing; sealed devices, lean of a motorcycle",
+  "title": "control systems, signals, PLC timing; sealed devices, motorcycle lean; flexures, couplings, actuators, bearing grease",
   "what": "frequency spectrum of a signal, peaks, harmonics",
   "about": "samples, fs, window hann, rectangular or flattop, peaks",
   "keys": "fs, peaks, samples, window (hann|rectangular|flattop)",
@@ -1224,7 +1224,7 @@
  "pid_tuning": {
   "tool": "eng_calc",
   "subject": "control_signals",
-  "title": "control systems, signals and PLC timing; sealed devices, lean of a motorcycle",
+  "title": "control systems, signals, PLC timing; sealed devices, motorcycle lean; flexures, couplings, actuators, bearing grease",
   "what": "PID tuning from a step response, lambda tuning, SIMC, Cohen-Coon, anti-windup",
   "about": "K, T, L or times, values, step (test), method simc, imc, cohen_coon or ziegler_nichols, lambda, controller: PID and margins",
   "keys": "K, L, T, controller (PI|PID), lambda, method (simc|imc|cohen_coon|ziegler_nichols), step, times, values, y0",
@@ -1237,7 +1237,7 @@
  "lean_sensing": {
   "tool": "eng_calc",
   "subject": "outdoor_devices",
-  "title": "control systems, signals and PLC timing; sealed devices, lean of a motorcycle",
+  "title": "control systems, signals, PLC timing; sealed devices, motorcycle lean; flexures, couplings, actuators, bearing grease",
   "what": "lean angle of a motorcycle in a curve, what an accelerometer and a gyroscope (IMU) measure when it leans",
   "about": "speed, radius or lean_deg, tire_radius, cog_height, gyro_bias_deg: lean of a motorcycle and what accelerometer and gyroscope read",
   "keys": "cog_height, gyro_bias_deg, lean_deg, radius, speed, tire_radius",
@@ -1257,7 +1257,7 @@
  "lean_switch": {
   "tool": "eng_calc",
   "subject": "outdoor_devices",
-  "title": "control systems, signals and PLC timing; sealed devices, lean of a motorcycle",
+  "title": "control systems, signals, PLC timing; sealed devices, motorcycle lean; flexures, couplings, actuators, bearing grease",
   "what": "lights or relays switched by the lean of a motorcycle: cornering lights, threshold, hysteresis, filter, simulated ride",
   "about": "ride [{time, speed, lean_deg}] (right +, left -), on_deg, off_deg, method (gyro_ratio, complementary, accelerometer), delay, tau: simulated ride, lights on and off, delay",
   "keys": "delay, gyro_bias_deg, gyro_noise_deg, late_max, method (gyro_ratio|complementary|accelerometer), off_deg, on_deg, ride, roll_rate_deg, tau, turn_min_deg, vibration",
@@ -1313,7 +1313,7 @@
  "sealed_box": {
   "tool": "eng_calc",
   "subject": "outdoor_devices",
-  "title": "control systems, signals and PLC timing; sealed devices, lean of a motorcycle",
+  "title": "control systems, signals, PLC timing; sealed devices, motorcycle lean; flexures, couplings, actuators, bearing grease",
   "what": "waterproof box IP67 IP68 for electronics: wall thickness for water pressure, temperature inside, breather membrane, force on the lid",
   "about": "inside [x, y, z], material, depth, power, T_ambient, T_cold, screws, vent, parts_volume: watertight box, wall, temperature inside, pressure, water sucked by a leak",
   "keys": "E, T_ambient, T_cold, T_max, T_seal, deflection_max, depth, h, inside, k_wall, line_width, material, parts_volume, power, screws, strength, strength_z, vent, wall",
@@ -1342,7 +1342,7 @@
  "cable_seal": {
   "tool": "eng_calc",
   "subject": "outdoor_devices",
-  "title": "control systems, signals and PLC timing; sealed devices, lean of a motorcycle",
+  "title": "control systems, signals, PLC timing; sealed devices, motorcycle lean; flexures, couplings, actuators, bearing grease",
   "what": "watertight passage of cables potted with silicone or epoxy: hole, length, quantity of compound, pull",
   "about": "cables [diameters], bond, pull, pressure, gap: hole filled with silicone or resin, length, volume",
   "keys": "bond, cables, density, gap, hole, length, pressure, pull, safety",
@@ -8893,7 +8893,7 @@
  "hull_stability": {
   "tool": "eng_calc",
   "subject": "boats_aircraft",
-  "title": "boats, aircraft, drones and rockets: stability, propellers, flight, hover; turbine stages, pump wheels, discs, nozzles",
+  "title": "boats, aircraft, drones, rockets: stability, propellers, hover; turbines, nozzles; brazing, erosion, fire, conveyors",
   "what": "stability of a boat, metacentric height, heel",
   "about": "mass, waterplane_inertia or length and beam, draft or KB, KG, heel_deg, moved_mass with moved_distance: GM and righting moment",
   "keys": "KB, KG, beam, draft, free_surface_inertia, heel_deg, length, mass, moved_distance, moved_mass, rho, waterplane_coefficient, waterplane_inertia",
@@ -8911,7 +8911,7 @@
  "hull_resistance": {
   "tool": "eng_calc",
   "subject": "boats_aircraft",
-  "title": "boats, aircraft, drones and rockets: stability, propellers, flight, hover; turbine stages, pump wheels, discs, nozzles",
+  "title": "boats, aircraft, drones, rockets: stability, propellers, hover; turbines, nozzles; brazing, erosion, fire, conveyors",
   "what": "resistance and power of a boat hull, planing",
   "about": "mode displacement (speed, waterline_length, wetted_area, residuary_coefficient) or planing (mass, power or speed, crouch_c)",
   "keys": "crouch_c, mass, mode (displacement|planing), nu, power, propulsive_efficiency, residuary_coefficient, rho, roughness_allowance, speed, waterline_length, wetted_area",
@@ -8928,7 +8928,7 @@
  "propeller": {
   "tool": "eng_calc",
   "subject": "boats_aircraft",
-  "title": "boats, aircraft, drones and rockets: stability, propellers, flight, hover; turbine stages, pump wheels, discs, nozzles",
+  "title": "boats, aircraft, drones, rockets: stability, propellers, hover; turbines, nozzles; brazing, erosion, fire, conveyors",
   "what": "propeller of a boat or aircraft: thrust, diameter, pitch, slip",
   "about": "mode disc (thrust or power, D, v, rho), coefficients (K_T, K_Q, n, D) or pitch (n, slip, v or pitch)",
   "keys": "D, K_Q, K_T, mode (disc|coefficients|pitch), n, pitch, power, rho, slip, thrust, v",
@@ -8943,7 +8943,7 @@
  "anchor_chain": {
   "tool": "eng_calc",
   "subject": "boats_aircraft",
-  "title": "boats, aircraft, drones and rockets: stability, propellers, flight, hover; turbine stages, pump wheels, discs, nozzles",
+  "title": "boats, aircraft, drones, rockets: stability, propellers, hover; turbines, nozzles; brazing, erosion, fire, conveyors",
   "what": "anchor chain length and holding force",
   "about": "depth, weight_per_length (N/m in water), horizontal_force or wind_speed with wind_area, anchor_mass with holding_power: chain to let out",
   "keys": "anchor_mass, depth, drag_coefficient, holding_power, horizontal_force, weight_per_length, wind_area, wind_speed",
@@ -8959,7 +8959,7 @@
  "flight_performance": {
   "tool": "eng_calc",
   "subject": "boats_aircraft",
-  "title": "boats, aircraft, drones and rockets: stability, propellers, flight, hover; turbine stages, pump wheels, discs, nozzles",
+  "title": "boats, aircraft, drones, rockets: stability, propellers, hover; turbines, nozzles; brazing, erosion, fire, conveyors",
   "what": "aircraft: stall speed, range, climb, glide",
   "about": "mass, S, span, Cd0, oswald, CL_max, speed, power, bank_deg, battery_energy or fuel_mass: glide, stall, power, climb, range",
   "keys": "CL_max, Cd0, S, bank_deg, battery_energy, fuel_mass, mass, oswald, power, propeller_efficiency, rho, span, specific_consumption, speed",
@@ -8981,7 +8981,7 @@
  "multirotor_hover": {
   "tool": "eng_calc",
   "subject": "boats_aircraft",
-  "title": "boats, aircraft, drones and rockets: stability, propellers, flight, hover; turbine stages, pump wheels, discs, nozzles",
+  "title": "boats, aircraft, drones, rockets: stability, propellers, hover; turbines, nozzles; brazing, erosion, fire, conveyors",
   "what": "drone quadcopter: hover power, thrust, flight time",
   "about": "mass, payload, rotors, D, figure_of_merit, battery_energy, max_thrust of a rotor: hover power and time",
   "keys": "D, battery_energy, drive_efficiency, figure_of_merit, mass, max_thrust, payload, rho, rotors, usable_fraction",
@@ -8999,7 +8999,7 @@
  "trailer_load": {
   "tool": "eng_calc",
   "subject": "boats_aircraft",
-  "title": "boats, aircraft, drones and rockets: stability, propellers, flight, hover; turbine stages, pump wheels, discs, nozzles",
+  "title": "boats, aircraft, drones, rockets: stability, propellers, hover; turbines, nozzles; brazing, erosion, fire, conveyors",
   "what": "trailer: load on the tow hook, axle load, D value, sway",
   "about": "mass, cg_x and axles (distances from the hook), tow_mass, grade, D_value, hook_mass_max: hook, axles, pull",
   "keys": "D_value, acceleration, axles, cg_height, cg_x, grade, hook_mass_max, mass, tow_mass, tyre_load_max",
@@ -9017,7 +9017,7 @@
  "wing_spar_loads": {
   "tool": "eng_calc",
   "subject": "boats_aircraft",
-  "title": "boats, aircraft, drones and rockets: stability, propellers, flight, hover; turbine stages, pump wheels, discs, nozzles",
+  "title": "boats, aircraft, drones, rockets: stability, propellers, hover; turbines, nozzles; brazing, erosion, fire, conveyors",
   "what": "wing spar: lift distribution, bending moment, gust load factor, manoeuvre speed",
   "about": "mass, span, root_chord, tip_chord, n_max, gust, speed, CL_max, spar_height, cap_area, strength: shear, moment, spar",
   "keys": "CL_max, Cm, cap_area, cl_alpha, gust, mass, n_max, points, rho, root_chord, safety, shear_strength, span, spar_height, speed, strength, tip_chord, web_thickness, wing_mass",
@@ -9043,7 +9043,7 @@
  "aircraft_stability": {
   "tool": "eng_calc",
   "subject": "boats_aircraft",
-  "title": "boats, aircraft, drones and rockets: stability, propellers, flight, hover; turbine stages, pump wheels, discs, nozzles",
+  "title": "boats, aircraft, drones, rockets: stability, propellers, hover; turbines, nozzles; brazing, erosion, fire, conveyors",
   "what": "centre of gravity of an aeroplane or model, static margin, neutral point, tail volume",
   "about": "wing_area, chord, span, tail_area, tail_span, tail_arm, parts [[name, mass, x]] or cg: neutral point, static margin",
   "keys": "body_shift, cg, chord, fin_area, margin_max, margin_min, parts, span, tail_area, tail_arm, tail_efficiency, tail_span, wing_ac, wing_area",
@@ -9076,7 +9076,7 @@
  "propeller_match": {
   "tool": "eng_calc",
   "subject": "boats_aircraft",
-  "title": "boats, aircraft, drones and rockets: stability, propellers, flight, hover; turbine stages, pump wheels, discs, nozzles",
+  "title": "boats, aircraft, drones, rockets: stability, propellers, hover; turbines, nozzles; brazing, erosion, fire, conveyors",
   "what": "match a boat propeller to the engine, wide open throttle rpm, propeller pitch, fuel use",
   "about": "power_curve [[rpm, W]], propeller_power at propeller_rpm (or D, K_Q), reduction, rated_rpm, pitch, slip: engine speed, pitch, fuel",
   "keys": "D, K_Q, consumption, exponent, fuel_density, pitch, power_curve, propeller_power, propeller_rpm, rated_rpm, reduction, rho, slip",
@@ -9111,7 +9111,7 @@
  "rocket_flight": {
   "tool": "eng_calc",
   "subject": "turbines_rockets",
-  "title": "boats, aircraft, drones and rockets: stability, propellers, flight, hover; turbine stages, pump wheels, discs, nozzles",
+  "title": "boats, aircraft, drones, rockets: stability, propellers, hover; turbines, nozzles; brazing, erosion, fire, conveyors",
   "what": "rocket: thrust, delta v, altitude",
   "about": "dry_mass, propellant_mass, thrust with burn_time or isp, Cd, diameter: speed and height; or stages [[m0, m1, isp], ...]",
   "keys": "Cd, burn_time, diameter, dry_mass, ground_altitude, isp, launch_deg, propellant_mass, stages, thrust",
@@ -9127,7 +9127,7 @@
  "turbine_stage": {
   "tool": "eng_calc",
   "subject": "turbines_rockets",
-  "title": "boats, aircraft, drones and rockets: stability, propellers, flight, hover; turbine stages, pump wheels, discs, nozzles",
+  "title": "boats, aircraft, drones, rockets: stability, propellers, hover; turbines, nozzles; brazing, erosion, fire, conveyors",
   "what": "axial turbine stage: velocity triangles, blade angles, number and height of the blades, root stress",
   "about": "power, mass_flow, n, mean_diameter, T0 and p0 of the gas, flow_coefficient, reaction, strength: angles, blades, pull at the root",
   "keys": "T0, aspect_ratio, blade_density, efficiency, flow_coefficient, gamma, mass_flow, mean_diameter, molar_mass, n, nozzle_efficiency, p0, power, reaction, strength, taper, zweifel",
@@ -9159,7 +9159,7 @@
  "radial_impeller": {
   "tool": "eng_calc",
   "subject": "turbines_rockets",
-  "title": "boats, aircraft, drones and rockets: stability, propellers, flight, hover; turbine stages, pump wheels, discs, nozzles",
+  "title": "boats, aircraft, drones, rockets: stability, propellers, hover; turbines, nozzles; brazing, erosion, fire, conveyors",
   "what": "impeller of a centrifugal pump, fan or compressor: diameter, width, blade angle, slip",
   "about": "machine pump (flow, head) or compressor (mass_flow, pressure_ratio), n, blade_angle, blades: diameters, width, angles, power",
   "keys": "T_in, blade_angle, blades, blockage, efficiency, flow, flow_coefficient, gamma, head, hub_diameter, hydraulic_efficiency, machine (pump|compressor), mass_flow, molar_mass, n, p_in, pressure_ratio, rho, volumetric_efficiency",
@@ -9178,7 +9178,7 @@
  "disc_stress": {
   "tool": "eng_calc",
   "subject": "turbines_rockets",
-  "title": "boats, aircraft, drones and rockets: stability, propellers, flight, hover; turbine stages, pump wheels, discs, nozzles",
+  "title": "boats, aircraft, drones, rockets: stability, propellers, hover; turbines, nozzles; brazing, erosion, fire, conveyors",
   "what": "rotating disc of a turbine or a saw: centrifugal stress, blades on the rim, burst speed",
   "about": "n, D, thickness, bore D_i, rho, blade_mass, blades, delta_T of the rim, yield, ultimate: stress, growth, burst speed",
   "keys": "D, D_i, E, blade_mass, blade_radius, blades, delta_T, design_stress, expansion, n, poisson, rho, thickness, ultimate, yield",
@@ -9220,7 +9220,7 @@
  "rocket_nozzle": {
   "tool": "eng_calc",
   "subject": "turbines_rockets",
-  "title": "boats, aircraft, drones and rockets: stability, propellers, flight, hover; turbine stages, pump wheels, discs, nozzles",
+  "title": "boats, aircraft, drones, rockets: stability, propellers, hover; turbines, nozzles; brazing, erosion, fire, conveyors",
   "what": "rocket engine nozzle: throat, expansion ratio, specific impulse, heat at the throat",
   "about": "thrust, chamber_pressure, chamber_temperature, gamma, molar_mass, ambient_pressure, expansion_ratio, L_star: throat, exit, chamber, heat",
   "keys": "L_star, ambient_pressure, chamber_pressure, chamber_temperature, combustion_efficiency, contraction_ratio, exit_pressure, expansion_ratio, gamma, half_angle, mixture_ratio, molar_mass, nozzle_efficiency, thrust, wall_temperature",
@@ -9241,6 +9241,334 @@
    ],
    "mixture_ratio": 2.2,
    "L_star": 1.1
+  }
+ },
+ "brazing": {
+  "tool": "eng_calc",
+  "subject": "processes_plants",
+  "title": "boats, aircraft, drones, rockets: stability, propellers, hover; turbines, nozzles; brazing, erosion, fire, conveyors",
+  "what": "brazed or soldered joint: overlap, gap, filler",
+  "about": "t, width or d, braze_strength, sheet_strength or F, gap: overlap, filler",
+  "keys": "F, braze_strength, contact_deg, d, gap, overlap, rho, safety, sheet_strength, t, tension, width",
+  "example": {
+   "t": [
+    1,
+    "mm"
+   ],
+   "d": [
+    18,
+    "mm"
+   ],
+   "braze_strength": [
+    70,
+    "MPa"
+   ],
+   "sheet_strength": [
+    220,
+    "MPa"
+   ]
+  }
+ },
+ "water_jet": {
+  "tool": "eng_calc",
+  "subject": "processes_plants",
+  "title": "boats, aircraft, drones, rockets: stability, propellers, hover; turbines, nozzles; brazing, erosion, fire, conveyors",
+  "what": "abrasive water jet cutting speed",
+  "about": "p, orifice_d, t, abrasive, nozzle_d, material: speed, water, power",
+  "keys": "Cd, abrasive, abrasive_price, eta_pump, length, machinability, material (aluminium|mild_steel|stainless_steel|titanium|copper|glass|granite|acrylic), nozzle_d, orifice_d, p, quality, t",
+  "example": {
+   "p": [
+    380,
+    "MPa"
+   ],
+   "orifice_d": [
+    0.33,
+    "mm"
+   ],
+   "t": [
+    20,
+    "mm"
+   ],
+   "abrasive": [
+    450,
+    "g/min"
+   ],
+   "nozzle_d": [
+    1,
+    "mm"
+   ],
+   "material": "stainless_steel",
+   "length": 2
+  }
+ },
+ "spark_erosion": {
+  "tool": "eng_calc",
+  "subject": "processes_plants",
+  "title": "boats, aircraft, drones, rockets: stability, propellers, hover; turbines, nozzles; brazing, erosion, fire, conveyors",
+  "what": "electrical discharge machining EDM, wire cutting, sinker",
+  "about": "kind sinker (current, T_melt, volume) or wire (wire_d, t, area_speed, length): time, kerf",
+  "keys": "T_melt, area, area_speed, current, depth, kind (sinker|wire), length, spark_gap, t, volume, wear_ratio, wire_d, wire_speed",
+  "example": {
+   "current": 10,
+   "T_melt": [
+    1500,
+    "C"
+   ],
+   "volume": [
+    2000,
+    "mm3"
+   ]
+  }
+ },
+ "torque_converter": {
+  "tool": "eng_calc",
+  "subject": "processes_plants",
+  "title": "boats, aircraft, drones, rockets: stability, propellers, hover; turbines, nozzles; brazing, erosion, fire, conveyors",
+  "what": "hydrodynamic torque converter with an engine, stall speed",
+  "about": "curve [[speed ratio, torque ratio, K], ...], engine [[n, T], ...], output_speed: stall, torque, heat",
+  "keys": "T_engine, curve, engine, lockup (yes|no), output_speed",
+  "example": {
+   "curve": [
+    [
+     0,
+     2.2,
+     150
+    ],
+    [
+     0.5,
+     1.6,
+     155
+    ],
+    [
+     0.85,
+     1,
+     180
+    ],
+    [
+     0.97,
+     1,
+     350
+    ]
+   ],
+   "engine": [
+    [
+     [
+      800,
+      "rpm"
+     ],
+     150
+    ],
+    [
+     [
+      2500,
+      "rpm"
+     ],
+     260
+    ],
+    [
+     [
+      5500,
+      "rpm"
+     ],
+     220
+    ]
+   ],
+   "output_speed": [
+    1500,
+    "rpm"
+   ]
+  }
+ },
+ "bucket_conveyor": {
+  "tool": "eng_calc",
+  "subject": "processes_plants",
+  "title": "boats, aircraft, drones, rockets: stability, propellers, hover; turbines, nozzles; brazing, erosion, fire, conveyors",
+  "what": "bucket elevator, drag chain conveyor",
+  "about": "kind bucket (height, bucket_volume, bucket_pitch) or drag (width, depth, length), rho, speed: capacity, power",
+  "keys": "bucket_pitch, bucket_volume, chain_mass, depth, efficiency, fill, flow, friction, head_d, height, kind (bucket|drag), length, rho, slope_deg, speed, width",
+  "example": {
+   "kind": "bucket",
+   "rho": 750,
+   "height": 20,
+   "speed": 1.8,
+   "bucket_volume": [
+    3,
+    "L"
+   ],
+   "bucket_pitch": 0.25,
+   "flow": [
+    40,
+    "t/h"
+   ],
+   "head_d": 0.6
+  }
+ },
+ "smoke_layer": {
+  "tool": "eng_calc",
+  "subject": "processes_plants",
+  "title": "boats, aircraft, drones, rockets: stability, propellers, hover; turbines, nozzles; brazing, erosion, fire, conveyors",
+  "what": "smoke of a fire in a room, vents, extraction",
+  "about": "Q, clear_height, height, area, extraction: smoke, vents, filling time",
+  "keys": "Q, T_ambient, area, clear_height, convective_share, extraction, growth, height, vent_Cd",
+  "example": {
+   "Q": [
+    2,
+    "MW"
+   ],
+   "clear_height": 3,
+   "height": 6,
+   "area": 400
+  }
+ },
+ "escape_time": {
+  "tool": "eng_calc",
+  "subject": "processes_plants",
+  "title": "boats, aircraft, drones, rockets: stability, propellers, hover; turbines, nozzles; brazing, erosion, fire, conveyors",
+  "what": "evacuation escape time of a room, width of the exits",
+  "about": "people, exits, distance, time_available: time",
+  "keys": "detect, distance, exits, flow_per_metre, margin, people, react, stairs_height, time_available, walk_speed",
+  "example": {
+   "people": 200,
+   "exits": [
+    1.2,
+    1.2
+   ],
+   "distance": 30,
+   "time_available": 600
+  }
+ },
+ "lubrication_system": {
+  "tool": "eng_calc",
+  "subject": "processes_plants",
+  "title": "boats, aircraft, drones, rockets: stability, propellers, hover; turbines, nozzles; brazing, erosion, fire, conveyors",
+  "what": "central lubrication system, oil consumption of guides and bearings",
+  "about": "points [{kind, ...}], interval, reservoir, line_d: oil",
+  "keys": "film, interval, line_d, line_length, points, pulse_time, pump_stroke, reservoir, viscosity",
+  "example": {
+   "points": [
+    {
+     "kind": "slide",
+     "length": 0.4,
+     "width": 0.05,
+     "count": 4
+    },
+    {
+     "kind": "rolling",
+     "d": [
+      40,
+      "mm"
+     ],
+     "count": 4
+    }
+   ],
+   "interval": [
+    20,
+    "min"
+   ],
+   "reservoir": [
+    2,
+    "L"
+   ]
+  }
+ },
+ "shell_edge": {
+  "tool": "eng_calc",
+  "subject": "processes_plants",
+  "title": "boats, aircraft, drones, rockets: stability, propellers, hover; turbines, nozzles; brazing, erosion, fire, conveyors",
+  "what": "bending at the edge of a cylinder, junction of head and shell, foot of a tank wall",
+  "about": "r, t, p, head (fixed, hemisphere, flat_plate, tank_bottom), yield: bending at the edge of a shell",
+  "keys": "E, head (fixed|hemisphere|flat_plate|tank_bottom), head_t, nu, p, r, rho, t, wall_height, yield",
+  "example": {
+   "r": 0.5,
+   "t": [
+    8,
+    "mm"
+   ],
+   "p": [
+    10,
+    "bar"
+   ],
+   "head": "hemisphere",
+   "yield": [
+    235,
+    "MPa"
+   ]
+  }
+ },
+ "heat_plate": {
+  "tool": "eng_calc",
+  "subject": "processes_plants",
+  "title": "boats, aircraft, drones, rockets: stability, propellers, hover; turbines, nozzles; brazing, erosion, fire, conveyors",
+  "what": "two dimensional heat conduction by a grid, temperature in a plate section",
+  "about": "width, height, k, left, right, bottom, top ({\"T\"}, {\"h\", \"T\"}, {\"q\"}), q_volume, hole, points: temperatures",
+  "keys": "bottom, cells, depth, height, hole, k, left, points, q_volume, right, top, width",
+  "example": {
+   "width": 0.1,
+   "height": 0.05,
+   "k": 50,
+   "left": {
+    "T": 100
+   },
+   "right": {
+    "h": 25,
+    "T": 20
+   },
+   "points": [
+    [
+     0.05,
+     0.025
+    ]
+   ]
+  }
+ },
+ "cathodic_protection": {
+  "tool": "eng_calc",
+  "subject": "processes_plants",
+  "title": "boats, aircraft, drones, rockets: stability, propellers, hover; turbines, nozzles; brazing, erosion, fire, conveyors",
+  "what": "sacrificial anode, cathodic protection",
+  "about": "area, current_density, life, anode, anode_mass: anodes",
+  "keys": "anode (zinc|aluminium|magnesium), anode_length, anode_mass, area, bare_share, capacity, current_density, life, resistivity, use",
+  "example": {
+   "area": 50,
+   "current_density": 0.1,
+   "bare_share": 0.1,
+   "life": [
+    10,
+    "year"
+   ],
+   "anode": "zinc",
+   "anode_mass": 5,
+   "anode_length": 0.4,
+   "resistivity": 0.25
+  }
+ },
+ "rolling_force": {
+  "tool": "eng_calc",
+  "subject": "processes_plants",
+  "title": "boats, aircraft, drones, rockets: stability, propellers, hover; turbines, nozzles; brazing, erosion, fire, conveyors",
+  "what": "rolling of sheet and strip: force, bite, passes",
+  "about": "width, h1, h2, R, flow_stress, mu, n: force, torque, power",
+  "keys": "R, efficiency, flow_stress, h1, h2, mu, n, passes, width",
+  "example": {
+   "width": 0.5,
+   "h1": [
+    4,
+    "mm"
+   ],
+   "h2": [
+    3,
+    "mm"
+   ],
+   "R": 0.2,
+   "flow_stress": [
+    300,
+    "MPa"
+   ],
+   "mu": 0.1,
+   "n": [
+    60,
+    "rpm"
+   ]
   }
  },
  "sheet_bend": {
@@ -13373,6 +13701,310 @@
    ]
   }
  },
+ "flexure": {
+  "tool": "eng_calc",
+  "subject": "drive_parts",
+  "title": "control systems, signals, PLC timing; sealed devices, motorcycle lean; flexures, couplings, actuators, bearing grease",
+  "what": "flexure hinge, flexible pivot, elastic hinge, leaf spring guide",
+  "about": "kind leaf, cross_pivot, notch (r), parallel_guide (travel or force), E, b, t, length, angle_deg or moment, stress_allowed: stiffness, stress",
+  "keys": "E, angle_deg, b, force, kind (leaf|cross_pivot|notch|parallel_guide), length, moment, r, stress_allowed, strips, t, travel",
+  "example": {
+   "kind": "parallel_guide",
+   "E": [
+    200,
+    "GPa"
+   ],
+   "b": [
+    20,
+    "mm"
+   ],
+   "t": [
+    0.5,
+    "mm"
+   ],
+   "length": [
+    50,
+    "mm"
+   ],
+   "travel": [
+    1,
+    "mm"
+   ],
+   "stress_allowed": [
+    400,
+    "MPa"
+   ]
+  }
+ },
+ "locking_assembly": {
+  "tool": "eng_calc",
+  "subject": "drive_parts",
+  "title": "control systems, signals, PLC timing; sealed devices, motorcycle lean; flexures, couplings, actuators, bearing grease",
+  "what": "keyless locking ring, taper cone ring, clamping bush, expansion bushing",
+  "about": "d, D, length, p_shaft or screws, screw_force, cone_deg; T, F_axial, hub_yield, hub_D: torque held, hub needed",
+  "keys": "D, F_axial, T, cone_deg, cones, d, hub_D, hub_factor, hub_yield, length, mu, mu_cone, p_shaft, screw_force, screws",
+  "example": {
+   "d": [
+    40,
+    "mm"
+   ],
+   "D": [
+    65,
+    "mm"
+   ],
+   "length": [
+    25,
+    "mm"
+   ],
+   "p_shaft": [
+    180,
+    "MPa"
+   ],
+   "T": [
+    600,
+    "Nm"
+   ],
+   "hub_yield": [
+    355,
+    "MPa"
+   ]
+  }
+ },
+ "bonded_hub": {
+  "tool": "eng_calc",
+  "subject": "drive_parts",
+  "title": "control systems, signals, PLC timing; sealed devices, motorcycle lean; flexures, couplings, actuators, bearing grease",
+  "what": "retaining compound, threadlocker, bonded hub or bearing on a shaft",
+  "about": "d, length, shear, gap, gap_factor, T_factor, moving, safety, T: torque held by a retaining compound",
+  "keys": "F_axial, T, T_factor, d, gap, gap_factor, length, moving (yes|no), safety, shear",
+  "example": {
+   "d": [
+    25,
+    "mm"
+   ],
+   "length": [
+    25,
+    "mm"
+   ],
+   "shear": [
+    20,
+    "MPa"
+   ],
+   "T": [
+    80,
+    "Nm"
+   ]
+  }
+ },
+ "freewheel": {
+  "tool": "eng_calc",
+  "subject": "drive_parts",
+  "title": "control systems, signals, PLC timing; sealed devices, motorcycle lean; flexures, couplings, actuators, bearing grease",
+  "what": "roller freewheel, one way clutch, sprag, backstop",
+  "about": "T, rollers, roller_d, roller_length, ring_d, wedge_deg, mu, p_allowed: pressure, locking",
+  "keys": "E, T, mu, p_allowed, ring_d, roller_d, roller_length, rollers, wedge_deg",
+  "example": {
+   "T": [
+    50,
+    "Nm"
+   ],
+   "rollers": 8,
+   "roller_d": [
+    6,
+    "mm"
+   ],
+   "roller_length": [
+    15,
+    "mm"
+   ],
+   "ring_d": [
+    60,
+    "mm"
+   ],
+   "p_allowed": [
+    3500,
+    "MPa"
+   ]
+  }
+ },
+ "coupling_choice": {
+  "tool": "eng_calc",
+  "subject": "drive_parts",
+  "title": "control systems, signals, PLC timing; sealed devices, motorcycle lean; flexures, couplings, actuators, bearing grease",
+  "what": "choice of a shaft coupling, service factor, jaw, bellows, gear, disc coupling",
+  "about": "T or P with n, driver, driven, starts_per_hour, T_ambient, misalignment, backlash, torsion_soft: size and kind",
+  "keys": "P, T, T_ambient, backlash, driven (uniform|light_shocks|moderate_shocks|heavy_shocks), driver (electric|hydraulic|engine_multi|engine_single), electric_insulation, misalignment (none|small|large|parallel|angle), n, overload, shaft_d, starts_per_hour, torsion_soft",
+  "example": {
+   "P": [
+    5.5,
+    "kW"
+   ],
+   "n": [
+    1450,
+    "rpm"
+   ],
+   "driven": "moderate_shocks",
+   "misalignment": "small",
+   "backlash": "yes"
+  }
+ },
+ "ball_transfer": {
+  "tool": "eng_calc",
+  "subject": "drive_parts",
+  "title": "control systems, signals, PLC timing; sealed devices, motorcycle lean; flexures, couplings, actuators, bearing grease",
+  "what": "ball transfer unit table, pitch and number of balls",
+  "about": "mass, length, width of the load, load_each, table_length, table_width, surface: pitch, load, number",
+  "keys": "length, load_each, mass, pitch, speed, surface (hard_steel|steel|wood|cardboard), table_length, table_width, width",
+  "example": {
+   "mass": 300,
+   "length": 0.8,
+   "width": 0.5,
+   "load_each": 1500,
+   "table_length": 2,
+   "table_width": 1
+  }
+ },
+ "rotary_actuator": {
+  "tool": "eng_calc",
+  "subject": "drive_parts",
+  "title": "control systems, signals, PLC timing; sealed devices, motorcycle lean; flexures, couplings, actuators, bearing grease",
+  "what": "pneumatic rotary actuator, rack or vane, torque and energy at the end",
+  "about": "kind rack (D, pinion_d) or vane (vane_d, shaft_d, vane_width), p, angle_deg, time, J, T, energy_allowed: torque, air, energy at the stop",
+  "keys": "D, J, T, angle_deg, efficiency, energy_allowed, kind (rack|vane), p, pinion_d, racks, shaft_d, time, vane_d, vane_width, vanes",
+  "example": {
+   "kind": "rack",
+   "p": [
+    6,
+    "bar"
+   ],
+   "D": [
+    50,
+    "mm"
+   ],
+   "pinion_d": [
+    40,
+    "mm"
+   ],
+   "angle_deg": 90,
+   "time": 0.5,
+   "J": 0.05,
+   "T": [
+    5,
+    "Nm"
+   ],
+   "energy_allowed": 2
+  }
+ },
+ "positioning_error": {
+  "tool": "eng_calc",
+  "subject": "drive_parts",
+  "title": "control systems, signals, PLC timing; sealed devices, motorcycle lean; flexures, couplings, actuators, bearing grease",
+  "what": "accuracy of a positioning table or linear module, error budget, Abbe error",
+  "about": "travel, pitch_error (on 300 mm), backlash, encoder_step, abbe_offsets with angles_urad, dT, force with stiffness, allowed: error budget",
+  "keys": "abbe_offsets, allowed, angles_urad, backlash, dT, encoder_step, expansion, force, pitch_error, squareness_urad, stiffness, travel, travel_y",
+  "example": {
+   "travel": 0.5,
+   "pitch_error": [
+    23,
+    "um"
+   ],
+   "abbe_offsets": [
+    [
+     100,
+     "mm"
+    ]
+   ],
+   "angles_urad": [
+    50
+   ],
+   "dT": 2,
+   "allowed": [
+    0.06,
+    "mm"
+   ]
+  }
+ },
+ "trolley_drive": {
+  "tool": "eng_calc",
+  "subject": "drive_parts",
+  "title": "control systems, signals, PLC timing; sealed devices, motorcycle lean; flexures, couplings, actuators, bearing grease",
+  "what": "monorail trolley, friction wheel drive on a rail, slip, slope",
+  "about": "mass, speed, driven_share or pressed_force, mu, slope_percent, acceleration, wheel_d: pull, grip, power",
+  "keys": "acceleration, driven_share, efficiency, mass, mu, pressed_force, rolling, safety, slope_percent, speed, wheel_d",
+  "example": {
+   "mass": 800,
+   "speed": 0.5,
+   "slope_percent": 2,
+   "acceleration": 0.2,
+   "driven_share": 0.6,
+   "wheel_d": [
+    150,
+    "mm"
+   ]
+  }
+ },
+ "bearing_grease": {
+  "tool": "eng_calc",
+  "subject": "drive_parts",
+  "title": "control systems, signals, PLC timing; sealed devices, motorcycle lean; flexures, couplings, actuators, bearing grease",
+  "what": "grease for a bearing: how often, how much, relubrication interval",
+  "about": "kind, d, D, B, n, T, vertical, dirty: interval, quantity",
+  "keys": "B, D, T, d, dirty, kind (ball|cylindrical_roller|needle|spherical_roller|tapered_roller), n, shocks, vertical",
+  "example": {
+   "kind": "ball",
+   "d": [
+    50,
+    "mm"
+   ],
+   "D": [
+    90,
+    "mm"
+   ],
+   "B": [
+    20,
+    "mm"
+   ],
+   "n": [
+    1500,
+    "rpm"
+   ]
+  }
+ },
+ "bearing_clearance": {
+  "tool": "eng_calc",
+  "subject": "drive_parts",
+  "title": "control systems, signals, PLC timing; sealed devices, motorcycle lean; flexures, couplings, actuators, bearing grease",
+  "what": "internal clearance of a bearing C3 after the fit and the heat",
+  "about": "d, D, clearance_min, clearance_max, shaft_over_max, housing_over_max, dT: clearance at work",
+  "keys": "D, clearance_max, clearance_min, d, dT, expansion, hollow_d, housing_over_max, housing_over_min, shaft_over_max, shaft_over_min, wanted_min",
+  "example": {
+   "d": [
+    50,
+    "mm"
+   ],
+   "D": [
+    90,
+    "mm"
+   ],
+   "clearance_min": [
+    18,
+    "um"
+   ],
+   "clearance_max": [
+    36,
+    "um"
+   ],
+   "shaft_over_min": [
+    2,
+    "um"
+   ],
+   "shaft_over_max": [
+    18,
+    "um"
+   ],
+   "dT": 5
+  }
+ },
  "fuel_analysis": {
   "tool": "eng_calc",
   "subject": "thermal_plants",
@@ -13630,7 +14262,7 @@
  "curved_beam": {
   "tool": "eng_calc",
   "subject": "strength_vibration",
-  "title": "limits of hydraulics: hammer, closed oil, pump cavitation, cushions, proportional valves; buckling, vibration",
+  "title": "limits of hydraulics: hammer, cavitation, cushions, valves; buckling, vibration; gears, belts, chains, toggles",
   "what": "stress in a curved beam, hook, ring or C frame",
   "about": "shape, r_inner, h, b (or d; web, flange_h; b_outer), M or F with arm, strength: stress inside and outside the curve",
   "keys": "F, M, arm, b, b_outer, d, flange_h, h, r_inner, safety, shape (rectangle|circle|trapezoid|T), strength, web",
@@ -13662,7 +14294,7 @@
  "plate_buckling": {
   "tool": "eng_calc",
   "subject": "strength_vibration",
-  "title": "limits of hydraulics: hammer, closed oil, pump cavitation, cushions, proportional valves; buckling, vibration",
+  "title": "limits of hydraulics: hammer, cavitation, cushions, valves; buckling, vibration; gears, belts, chains, toggles",
   "what": "buckling of a thin plate or web pressed or in shear, effective width",
   "about": "a, b, t, E, edges, stress, shear, bending, yield: critical stresses, safety, effective width",
   "keys": "E, a, b, bending, edges (supported|one_free|clamped), nu, safety, shear, stress, t, yield",
@@ -13700,7 +14332,7 @@
  "cylinder_buckling": {
   "tool": "eng_calc",
   "subject": "strength_vibration",
-  "title": "limits of hydraulics: hammer, closed oil, pump cavitation, cushions, proportional valves; buckling, vibration",
+  "title": "limits of hydraulics: hammer, cavitation, cushions, valves; buckling, vibration; gears, belts, chains, toggles",
   "what": "buckling of a thin cylinder, tank or tube under axial force or external pressure, vacuum",
   "about": "D, t, length, E, F, M, p_external, T: loads at which a thin cylinder buckles",
   "keys": "D, E, F, M, T, knockdown, length, nu, p_external, safety, t, yield",
@@ -13725,7 +14357,7 @@
  "plastic_beam": {
   "tool": "eng_calc",
   "subject": "strength_vibration",
-  "title": "limits of hydraulics: hammer, closed oil, pump cavitation, cushions, proportional valves; buckling, vibration",
+  "title": "limits of hydraulics: hammer, cavitation, cushions, valves; buckling, vibration; gears, belts, chains, toggles",
   "what": "plastic hinge, plastic modulus, collapse load of a beam",
   "about": "shape, sizes, yield; length, support, load, F or q, a: plastic moment and collapse load",
   "keys": "F, a, b, d, d_inner, flange, h, length, load (point|distributed), q, safety, shape (rectangle|I|circle|tube), support (simple|propped|fixed|cantilever), web, yield",
@@ -13763,7 +14395,7 @@
  "weld_fatigue": {
   "tool": "eng_calc",
   "subject": "strength_vibration",
-  "title": "limits of hydraulics: hammer, closed oil, pump cavitation, cushions, proportional valves; buckling, vibration",
+  "title": "limits of hydraulics: hammer, cavitation, cushions, valves; buckling, vibration; gears, belts, chains, toggles",
   "what": "fatigue of a welded joint: detail class FAT, life, cumulative damage",
   "about": "FAT, stress_range with cycles or spectrum [[range, cycles]], thickness: damage, life, range allowed",
   "keys": "FAT, cycles, safety, shear (yes|no), spectrum, stress_range, t_ref, thickness, thickness_exponent",
@@ -13793,7 +14425,7 @@
  "tilting_pad": {
   "tool": "eng_calc",
   "subject": "strength_vibration",
-  "title": "limits of hydraulics: hammer, closed oil, pump cavitation, cushions, proportional valves; buckling, vibration",
+  "title": "limits of hydraulics: hammer, cavitation, cushions, valves; buckling, vibration; gears, belts, chains, toggles",
   "what": "thrust bearing with tilting pads (Michell, Kingsbury): oil film, load, friction",
   "about": "load, pads, length, width, speed, mu, pivot: oil film, friction, oil flow, warming",
   "keys": "h_min, length, load, mu, pads, pivot, roughness, speed, width",
@@ -13818,7 +14450,7 @@
  "pipe_flexibility": {
   "tool": "eng_calc",
   "subject": "strength_vibration",
-  "title": "limits of hydraulics: hammer, closed oil, pump cavitation, cushions, proportional valves; buckling, vibration",
+  "title": "limits of hydraulics: hammer, cavitation, cushions, valves; buckling, vibration; gears, belts, chains, toggles",
   "what": "thermal expansion of a pipe, expansion loop, L or Z bend, force on anchors",
   "about": "D, t, E, alpha, dT, length, shape L, Z or U, leg: expansion, leg needed, force on the anchors",
   "keys": "D, E, alpha, dT, leg, length, shape (L|Z|U), stress_allowed, t",
@@ -13844,7 +14476,7 @@
  "sandwich_panel": {
   "tool": "eng_calc",
   "subject": "strength_vibration",
-  "title": "limits of hydraulics: hammer, closed oil, pump cavitation, cushions, proportional valves; buckling, vibration",
+  "title": "limits of hydraulics: hammer, cavitation, cushions, valves; buckling, vibration; gears, belts, chains, toggles",
   "what": "sandwich panel with foam or honeycomb core: deflection, face stress, core shear, wrinkling",
   "about": "span, width, face_t, core_t, E_face, E_core, G_core, F or q, load, support: deflection, faces, core, wrinkling",
   "keys": "E_core, E_face, F, G_core, core_shear_strength, core_t, face_strength, face_t, load (point|distributed), q, safety, span, support (simple|fixed), width",
@@ -13886,7 +14518,7 @@
  "machine_isolation": {
   "tool": "eng_calc",
   "subject": "strength_vibration",
-  "title": "limits of hydraulics: hammer, closed oil, pump cavitation, cushions, proportional valves; buckling, vibration",
+  "title": "limits of hydraulics: hammer, cavitation, cushions, valves; buckling, vibration; gears, belts, chains, toggles",
   "what": "vibration isolation of a machine: anti vibration mounts, stiffness, transmissibility",
   "about": "mass, n, isolation or stiffness, mounts, damping, unbalance: rubber mounts, force passed, swing",
   "keys": "block_mass, damping, force, isolation, mass, mounts, n, stiffness, unbalance",
@@ -13906,7 +14538,7 @@
  "mass_chain": {
   "tool": "eng_calc",
   "subject": "strength_vibration",
-  "title": "limits of hydraulics: hammer, closed oil, pump cavitation, cushions, proportional valves; buckling, vibration",
+  "title": "limits of hydraulics: hammer, cavitation, cushions, valves; buckling, vibration; gears, belts, chains, toggles",
   "what": "natural frequencies and forced vibration of two or more masses with springs",
   "about": "masses, springs, dampers, forces, frequency: natural frequencies and forced vibration of several masses",
   "keys": "dampers, forces, frequency, masses, springs",
@@ -13935,7 +14567,7 @@
  "riveted_joint": {
   "tool": "eng_calc",
   "subject": "strength_vibration",
-  "title": "limits of hydraulics: hammer, closed oil, pump cavitation, cushions, proportional valves; buckling, vibration",
+  "title": "limits of hydraulics: hammer, cavitation, cushions, valves; buckling, vibration; gears, belts, chains, toggles",
   "what": "riveted joint: shear of rivets, bearing, net section, efficiency",
   "about": "F, d, rows, per_row, pitch, edge, t, rivet_shear, plate_strength, shear_planes: strength, weakest part, efficiency",
   "keys": "F, bearing_strength, cover_t, d, edge, hole, per_row, pitch, plate_strength, rivet_shear, rows, safety, shear_planes, t",
@@ -13963,6 +14595,242 @@
     300,
     "MPa"
    ]
+  }
+ },
+ "involute_function": {
+  "tool": "eng_calc",
+  "subject": "gears_mechanisms",
+  "title": "limits of hydraulics: hammer, cavitation, cushions, valves; buckling, vibration; gears, belts, chains, toggles",
+  "what": "involute function inv and its inverse, thickness of a tooth at a diameter",
+  "about": "angle_deg, or inv, or base_d with at_d; tooth_thickness at thickness_d",
+  "keys": "angle_deg, at_d, base_d, inv, thickness_d, tooth_thickness",
+  "example": {
+   "angle_deg": 20
+  }
+ },
+ "gear_accuracy": {
+  "tool": "eng_calc",
+  "subject": "gears_mechanisms",
+  "title": "limits of hydraulics: hammer, cavitation, cushions, valves; buckling, vibration; gears, belts, chains, toggles",
+  "what": "accuracy grade of a gear, ISO 1328, tolerances of pitch and profile",
+  "about": "m, z, b, grade or v: tolerances of pitch, profile, helix, run-out",
+  "keys": "b, grade, m, v, z",
+  "example": {
+   "m": [
+    3,
+    "mm"
+   ],
+   "z": 30,
+   "b": [
+    30,
+    "mm"
+   ],
+   "grade": 6
+  }
+ },
+ "spiral_bevel": {
+  "tool": "eng_calc",
+  "subject": "gears_mechanisms",
+  "title": "limits of hydraulics: hammer, cavitation, cushions, valves; buckling, vibration; gears, belts, chains, toggles",
+  "what": "spiral bevel gear and hypoid gear: axial and radial forces, sliding",
+  "about": "z1, z2, T, d_mean, spiral_deg, pinion_hand, gear_spiral_deg (hypoid): forces",
+  "keys": "T, d_mean, gear_spiral_deg, n1, pinion_hand (left|right), pinion_turns (clockwise|counterclockwise), pressure_deg, shaft_angle_deg, spiral_deg, z1, z2",
+  "example": {
+   "z1": 11,
+   "z2": 41,
+   "T": [
+    200,
+    "Nm"
+   ],
+   "d_mean": [
+    50,
+    "mm"
+   ],
+   "spiral_deg": 35
+  }
+ },
+ "face_gear": {
+  "tool": "eng_calc",
+  "subject": "gears_mechanisms",
+  "title": "limits of hydraulics: hammer, cavitation, cushions, valves; buckling, vibration; gears, belts, chains, toggles",
+  "what": "face gear, crown gear: limits of the width",
+  "about": "m, z1, z2, pressure_deg: inner and outer radius of the teeth",
+  "keys": "addendum, m, pressure_deg, z1, z2",
+  "example": {
+   "m": [
+    1,
+    "mm"
+   ],
+   "z1": 18,
+   "z2": 90
+  }
+ },
+ "gear_differential": {
+  "tool": "eng_calc",
+  "subject": "gears_mechanisms",
+  "title": "limits of hydraulics: hammer, cavitation, cushions, valves; buckling, vibration; gears, belts, chains, toggles",
+  "what": "differential gear of a vehicle, limited slip, torque split",
+  "about": "T, ratio, n, lock or bias, track, radius, grip_left, grip_right, wheel_r: wheels",
+  "keys": "T, bias, grip_left, grip_right, lock, n, radius, ratio, track, wheel_r",
+  "example": {
+   "T": [
+    300,
+    "Nm"
+   ],
+   "ratio": 4,
+   "n": [
+    1500,
+    "rpm"
+   ],
+   "track": 1.5,
+   "radius": 10,
+   "grip_left": 1000,
+   "grip_right": 5000,
+   "wheel_r": 0.3,
+   "bias": 2.5
+  }
+ },
+ "intermittent_gear": {
+  "tool": "eng_calc",
+  "subject": "gears_mechanisms",
+  "title": "limits of hydraulics: hammer, cavitation, cushions, valves; buckling, vibration; gears, belts, chains, toggles",
+  "what": "intermittent gear, mutilated gear, sector gear",
+  "about": "teeth_full, teeth_cut or stops, z2, sectors, n1, J: step, stop, shock",
+  "keys": "J, m, n1, sectors, stops, teeth_cut, teeth_full, z2",
+  "example": {
+   "teeth_full": 40,
+   "z2": 30,
+   "stops": 3,
+   "n1": [
+    30,
+    "rpm"
+   ],
+   "J": 0.001
+  }
+ },
+ "ribbed_belt": {
+  "tool": "eng_calc",
+  "subject": "gears_mechanisms",
+  "title": "limits of hydraulics: hammer, cavitation, cushions, valves; buckling, vibration; gears, belts, chains, toggles",
+  "what": "poly-V ribbed belt: number of ribs",
+  "about": "profile PH to PM, P, n1, d1, d2, C, rib_force: ribs, length, load on shafts",
+  "keys": "C, P, d1, d2, mass_per_rib, mu, n1, profile (PH|PJ|PK|PL|PM), rib_force, ribs, service",
+  "example": {
+   "profile": "PJ",
+   "P": [
+    2,
+    "kW"
+   ],
+   "n1": [
+    3000,
+    "rpm"
+   ],
+   "d1": [
+    60,
+    "mm"
+   ],
+   "d2": [
+    120,
+    "mm"
+   ],
+   "C": [
+    300,
+    "mm"
+   ],
+   "rib_force": 40
+  }
+ },
+ "belt_path": {
+  "tool": "eng_calc",
+  "subject": "gears_mechanisms",
+  "title": "limits of hydraulics: hammer, cavitation, cushions, valves; buckling, vibration; gears, belts, chains, toggles",
+  "what": "length of a belt or chain round several pulleys, idler, wrap angles",
+  "about": "pulleys [[x, y, d, \"outside\"], ...] counterclockwise, length_wanted, move, direction_deg: length, wraps, tensioner",
+  "keys": "direction_deg, length_wanted, move, pulleys, unit (mm|m|in)",
+  "example": {
+   "pulleys": [
+    [
+     0,
+     0,
+     60
+    ],
+    [
+     200,
+     0,
+     100
+    ],
+    [
+     100,
+     150,
+     40
+    ]
+   ]
+  }
+ },
+ "link_chain": {
+  "tool": "eng_calc",
+  "subject": "gears_mechanisms",
+  "title": "limits of hydraulics: hammer, cavitation, cushions, valves; buckling, vibration; gears, belts, chains, toggles",
+  "what": "round link lifting chain, grade 80, pocket wheel, hoist",
+  "about": "d, grade 80 or 100, load, legs, angle_deg, pockets, T: working load, pocket wheel",
+  "keys": "T, angle_deg, d, grade (30|40|60|80|100|120), legs, length, load, pitch, pockets",
+  "example": {
+   "d": [
+    10,
+    "mm"
+   ],
+   "load": 2000,
+   "legs": 2,
+   "angle_deg": 45,
+   "pockets": 6
+  }
+ },
+ "toggle_linkage": {
+  "tool": "eng_calc",
+  "subject": "gears_mechanisms",
+  "title": "limits of hydraulics: hammer, cavitation, cushions, valves; buckling, vibration; gears, belts, chains, toggles",
+  "what": "toggle joint, knee lever press, pantograph",
+  "about": "a, b, angle_deg, F or F_out, mu, pin_d, area; or ratio with a (pantograph): gain, stroke",
+  "keys": "E, F, F_out, a, angle_deg, area, arms, b, mu, pin_d, ratio",
+  "example": {
+   "a": [
+    100,
+    "mm"
+   ],
+   "b": [
+    100,
+    "mm"
+   ],
+   "angle_deg": 5,
+   "F": 500
+  }
+ },
+ "earth_data": {
+  "tool": "eng_calc",
+  "subject": "gears_mechanisms",
+  "title": "limits of hydraulics: hammer, cavitation, cushions, valves; buckling, vibration; gears, belts, chains, toggles",
+  "what": "data of the Earth, gravity at a latitude and altitude",
+  "about": "latitude_deg, altitude: g, radii, length of a degree, mass, rotation",
+  "keys": "altitude, latitude_deg",
+  "example": {
+   "latitude_deg": 45.5,
+   "altitude": 200
+  }
+ },
+ "mixing": {
+  "tool": "eng_calc",
+  "subject": "gears_mechanisms",
+  "title": "limits of hydraulics: hammer, cavitation, cushions, valves; buckling, vibration; gears, belts, chains, toggles",
+  "what": "alligation, mixture or alloy to a wanted content, cross rule, dilution",
+  "about": "contents, wanted, amount, prices; or amounts: parts of a mixture",
+  "keys": "amount, amounts, contents, prices, wanted",
+  "example": {
+   "contents": [
+    90,
+    30
+   ],
+   "wanted": 60,
+   "amount": 100
   }
  },
  "compressor_stages": {
@@ -14836,7 +15704,7 @@
  "line_shock": {
   "tool": "eng_calc",
   "subject": "hydraulic_limits",
-  "title": "limits of hydraulics: hammer, closed oil, pump cavitation, cushions, proportional valves; buckling, vibration",
+  "title": "limits of hydraulics: hammer, cavitation, cushions, valves; buckling, vibration; gears, belts, chains, toggles",
   "what": "water hammer, pressure shock in a hydraulic or water line when a valve closes",
   "about": "fluid (mineral_oil, water, water_glycol, oil_water_emulsion, synthetic), Q or v, D, t_wall, L, p, closing_time, p_limit, air: water hammer of oil or water, peak, closing time needed, broken column",
   "keys": "D, E, L, Q, air, bulk_modulus, closing_time, fluid (mineral_oil|water|water_glycol|oil_water_emulsion|synthetic), p, p_limit, rho, t_wall, temperature, v, wave_speed",
@@ -14869,7 +15737,7 @@
  "closed_oil": {
   "tool": "eng_calc",
   "subject": "hydraulic_limits",
-  "title": "limits of hydraulics: hammer, closed oil, pump cavitation, cushions, proportional valves; buckling, vibration",
+  "title": "limits of hydraulics: hammer, cavitation, cushions, valves; buckling, vibration; gears, belts, chains, toggles",
   "what": "pressure of trapped oil that is heated or pressed, compressibility",
   "about": "V, p0 with p1 (oil needed to press it, energy, flow in time) or dT (pressure of closed oil that is heated), air",
   "keys": "V, air, bulk_modulus, dT, expansion, fluid (mineral_oil|water|water_glycol|oil_water_emulsion|synthetic), p0, p1, p_limit, rho, time, wall_expansion",
@@ -14888,7 +15756,7 @@
  "pump_suction": {
   "tool": "eng_calc",
   "subject": "hydraulic_limits",
-  "title": "limits of hydraulics: hammer, closed oil, pump cavitation, cushions, proportional valves; buckling, vibration",
+  "title": "limits of hydraulics: hammer, cavitation, cushions, valves; buckling, vibration; gears, belts, chains, toggles",
   "what": "suction of a pump, cavitation, NPSH, inlet pressure",
   "about": "Q, D, L, nu, fittings, lift of the pump above the level, filter_dp, p_tank, altitude, temperature, p_min absolute: cavitation of the pump, air released, bore and largest lift",
   "keys": "D, L, Q, altitude, filter_dp, fittings, fluid (mineral_oil|water|water_glycol|oil_water_emulsion|synthetic), lift, nu, p_min, p_tank, rho, temperature",
@@ -14912,7 +15780,7 @@
  "valve_cavitation": {
   "tool": "eng_calc",
   "subject": "hydraulic_limits",
-  "title": "limits of hydraulics: hammer, closed oil, pump cavitation, cushions, proportional valves; buckling, vibration",
+  "title": "limits of hydraulics: hammer, cavitation, cushions, valves; buckling, vibration; gears, belts, chains, toggles",
   "what": "cavitation of a valve or orifice",
   "about": "p1, p2, fluid, temperature, sigma: cavitation of a valve or hole, back-pressure or steps needed",
   "keys": "bulk_modulus, fluid (mineral_oil|water|water_glycol|oil_water_emulsion|synthetic), p1, p2, rho, sigma, temperature",
@@ -14930,7 +15798,7 @@
  "cylinder_limits": {
   "tool": "eng_calc",
   "subject": "hydraulic_limits",
-  "title": "limits of hydraulics: hammer, closed oil, pump cavitation, cushions, proportional valves; buckling, vibration",
+  "title": "limits of hydraulics: hammer, cavitation, cushions, valves; buckling, vibration; gears, belts, chains, toggles",
   "what": "pressure multiplication on the rod side, load that runs away",
   "about": "D, d, p, pull, v, Q, p_limit: pressure multiplied on the closed rod side, empty space behind a load that runs away",
   "keys": "D, Q, d, p, p_limit, pull, v",
@@ -14962,7 +15830,7 @@
  "cylinder_cushion": {
   "tool": "eng_calc",
   "subject": "hydraulic_limits",
-  "title": "limits of hydraulics: hammer, closed oil, pump cavitation, cushions, proportional valves; buckling, vibration",
+  "title": "limits of hydraulics: hammer, cavitation, cushions, valves; buckling, vibration; gears, belts, chains, toggles",
   "what": "cushion at the end of the stroke of a cylinder, braking",
   "about": "m, v, length, area or D and d, p_drive, angle_deg, p_limit: braking at the end of the stroke",
   "keys": "A_drive, D, angle_deg, area, d, length, m, p_drive, p_limit, v",
@@ -14982,7 +15850,7 @@
  "cylinder_load": {
   "tool": "eng_calc",
   "subject": "hydraulic_limits",
-  "title": "limits of hydraulics: hammer, closed oil, pump cavitation, cushions, proportional valves; buckling, vibration",
+  "title": "limits of hydraulics: hammer, cavitation, cushions, valves; buckling, vibration; gears, belts, chains, toggles",
   "what": "force to push, lift or accelerate a load with a cylinder",
   "about": "m, angle_deg, friction, v with time or distance, F_extra, p: force to push, lift and accelerate, bore",
   "keys": "F_extra, angle_deg, distance, efficiency, friction, m, p, time, v",
@@ -15003,7 +15871,7 @@
  "regenerative_circuit": {
   "tool": "eng_calc",
   "subject": "hydraulic_limits",
-  "title": "limits of hydraulics: hammer, closed oil, pump cavitation, cushions, proportional valves; buckling, vibration",
+  "title": "limits of hydraulics: hammer, cavitation, cushions, valves; buckling, vibration; gears, belts, chains, toggles",
   "what": "regenerative circuit of a hydraulic cylinder, fast speed",
   "about": "D, d, Q, p, F: rod side joined to the piston side",
   "keys": "D, F, Q, d, p",
@@ -15029,7 +15897,7 @@
  "oil_cleanliness": {
   "tool": "eng_calc",
   "subject": "hydraulic_limits",
-  "title": "limits of hydraulics: hammer, closed oil, pump cavitation, cushions, proportional valves; buckling, vibration",
+  "title": "limits of hydraulics: hammer, cavitation, cushions, valves; buckling, vibration; gears, belts, chains, toggles",
   "what": "cleanliness of the oil ISO 4406, filtration",
   "about": "counts or code (ISO 4406), components with p, beta: class of the oil, target, filter",
   "keys": "beta, code, components, counts, p",
@@ -15051,7 +15919,7 @@
  "filter_select": {
   "tool": "eng_calc",
   "subject": "hydraulic_limits",
-  "title": "limits of hydraulics: hammer, closed oil, pump cavitation, cushions, proportional valves; buckling, vibration",
+  "title": "limits of hydraulics: hammer, cavitation, cushions, valves; buckling, vibration; gears, belts, chains, toggles",
   "what": "size of an oil filter",
   "about": "Q, place suction, return or pressure, area_ratio, nu, dp_housing, dp_element, care, surroundings: size of a filter and loss allowed",
   "keys": "Q, area_ratio, care (good|fair|poor), dp_element, dp_housing, nu, p, place (suction|return|pressure), rho, surroundings (clean|workshop|harsh)",

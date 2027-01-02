@@ -42,7 +42,8 @@ def density_of(name: str) -> tuple[float, str]:
 
 # shape -> keys it needs
 _STOCK = {
-    "round": "d", "square": "a", "hexagon": "a", "octagon": "a", "flat": "b t", "tube": "D t", "square_tube": "a t", "rectangular_tube": "a b t",
+    "round": "d", "square": "a", "hexagon": "a", "octagon": "a", "flat": "b t", "tube": "D t", "square_tube": "a t",
+    "rectangular_tube": "a b t",
     "angle": "a b t", "sheet": "width t", "disc": "D t", "ring": "D d t", "ball": "d",
 }  # fmt: skip
 
@@ -88,8 +89,10 @@ def _stock(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         raise _bad("params.d is the hole, smaller than D.")
     whole = shape in ("disc", "ring", "ball")
     area = {
-        "round": lambda: math.pi / 4 * v["d"] ** 2, "square": lambda: v["a"] ** 2, "hexagon": lambda: math.sqrt(3) / 2 * v["a"] ** 2,
-        "octagon": lambda: 2 * (math.sqrt(2) - 1) * v["a"] ** 2, "flat": lambda: v["b"] * t, "tube": lambda: math.pi * t * (v["D"] - t),
+        "round": lambda: math.pi / 4 * v["d"] ** 2, "square": lambda: v["a"] ** 2,
+        "hexagon": lambda: math.sqrt(3) / 2 * v["a"] ** 2,
+        "octagon": lambda: 2 * (math.sqrt(2) - 1) * v["a"] ** 2, "flat": lambda: v["b"] * t,
+        "tube": lambda: math.pi * t * (v["D"] - t),
         "square_tube": lambda: 4 * t * (v["a"] - t), "rectangular_tube": lambda: 2 * t * (v["a"] + v["b"] - 2 * t),
         "angle": lambda: t * (v["a"] + v["b"] - t), "sheet": lambda: v["width"] * t, "disc": lambda: math.pi / 4 * v["D"] ** 2,
         "ring": lambda: math.pi / 4 * (v["D"] ** 2 - v["d"] ** 2), "ball": lambda: 0.0,
@@ -140,7 +143,8 @@ def _stock(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         out["mass_to_buy"] = bars * bar * area * rho
         weight = out["mass_to_buy"]
         said.append(
-            f"{bars} bars of {fmt_sig(bar, 4)} m, {each} pieces each, {fmt_sig(weight, 4)} kg to buy, {fmt_sig(out['used_share'] * 100, 3)} % used"
+            f"{bars} bars of {fmt_sig(bar, 4)} m, {each} pieces each, {fmt_sig(weight, 4)} "
+            f"kg to buy, {fmt_sig(out['used_share'] * 100, 3)} % used"
         )
     elif p.get("kerf") is not None or p.get("clamp") is not None:
         raise _bad("params.kerf and clamp count with bar_length.")
@@ -181,7 +185,8 @@ def spline_sizes(reference: float, m: float, z: int) -> dict[str, float]:
     shift = (reference - m * z - 1.1 * m) / 2
     return {
         "pitch_d": m * z, "base_d": m * z * math.cos(math.radians(30)), "profile_shift": shift / m,
-        "shaft_outside": reference - 0.2 * m, "shaft_root": reference - 2.2 * m, "hub_inside": reference - 2 * m, "hub_root": reference,
+        "shaft_outside": reference - 0.2 * m, "shaft_root": reference - 2.2 * m, "hub_inside": reference - 2 * m,
+        "hub_root": reference,
         "tooth_thickness": m * math.pi / 2 + 2 * shift * math.tan(math.radians(30)),
     }  # fmt: skip
 
@@ -191,7 +196,7 @@ def over_pins(m: float, z: int, thick: float, pin: float) -> float:
     a, d = math.radians(30), m * z
     base = d * math.cos(a)
     want = thick / d + _inv(a) + pin / base - math.pi / z
-    b = brentq(lambda x: _inv(x) - want, 1e-9, 1.5)
+    b = float(brentq(lambda x: _inv(x) - want, 1e-9, 1.5))  # pyright: ignore[reportArgumentType]
     centre = base / math.cos(b)
     return pin + (centre if z % 2 == 0 else centre * math.cos(math.pi / 2 / z))
 
@@ -215,7 +220,8 @@ def _spline(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     s = spline_sizes(ref, m, z)
     if not -0.06 <= s["profile_shift"] <= 0.56:
         raise _bad(
-            f"With module {m:g} mm the teeth are {usual}, or one more or less: the profile shift of {z} is {s['profile_shift']:.2f}."
+            f"With module {m:g} mm the teeth are {usual}, or one more or "
+            f"less: the profile shift of {z} is {s['profile_shift']:.2f}."
         )
     out: dict[str, Any] = {
         "module": m / 1e3,
@@ -296,10 +302,12 @@ def _wire(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         said.append(f"{fmt_sig(tau / 1e6, 4)} MPa is {'allowed' if out['ok'] else 'TOO MUCH'}")
     if load == "dynamic":
         ctx.warn(
-            "For a spring that moves take SM or SH of the dynamic kind (DM, DH), shot peened, and check the fatigue with spring_helical."
+            "For a spring that moves take SM or SH of the dynamic kind (DM, "
+            "DH), shot peened, and check the fatigue with spring_helical."
         )
     ctx.warn(
-        "Least strength of patented cold drawn wire, up to about 80 C. Stainless and oil tempered wire have other tables: ask the maker."
+        "Least strength of patented cold drawn wire, up to about 80 C. "
+        "Stainless and oil tempered wire have other tables: ask the maker."
     )
     ctx.formula = "Rm = a - b log10(d); shear 0.5 Rm at rest (0.3 when it moves), 0.56 Rm with the coils closed"
     _set(ctx, out, {"Rm shear_allowed shear_at_solid": "Pa", "mass_per_metre": "kg/m"})

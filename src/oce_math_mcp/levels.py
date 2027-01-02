@@ -49,8 +49,8 @@ LEVELS: tuple[Level, ...] = (
     Level(17, "CNC: tool life, finish, arcs, offsets, threads, 5 axes", ("cnc",)),
     Level(
         18,
-        "control systems, signals and PLC timing; sealed devices, lean of a motorcycle",
-        ("control_signals", "outdoor_devices"),
+        "control systems, signals, PLC timing; sealed devices, motorcycle lean; flexures, couplings, actuators, bearing grease",
+        ("control_signals", "outdoor_devices", "drive_parts"),
     ),
     Level(19, "statistics: tests, intervals, regression, ANOVA, Bayes", ("statistics",)),
     Level(
@@ -186,8 +186,8 @@ LEVELS: tuple[Level, ...] = (
     ),
     Level(
         47,
-        "boats, aircraft, drones and rockets: stability, propellers, flight, hover; turbine stages, pump wheels, discs, nozzles",
-        ("boats_aircraft", "turbines_rockets"),
+        "boats, aircraft, drones, rockets: stability, propellers, hover; turbines, nozzles; brazing, erosion, fire, conveyors",
+        ("boats_aircraft", "turbines_rockets", "processes_plants"),
     ),
     Level(
         48,
@@ -221,8 +221,8 @@ LEVELS: tuple[Level, ...] = (
     ),
     Level(
         54,
-        "limits of hydraulics: hammer, closed oil, pump cavitation, cushions, proportional valves; buckling, vibration",
-        ("hydraulic_limits", "strength_vibration"),
+        "limits of hydraulics: hammer, cavitation, cushions, valves; buckling, vibration; gears, belts, chains, toggles",
+        ("hydraulic_limits", "strength_vibration", "gears_mechanisms"),
     ),
     Level(
         55,

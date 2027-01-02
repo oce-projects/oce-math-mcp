@@ -2,6 +2,18 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.65.0 - 2027-01-02
+
+Bought parts, mechanisms, processes (D213, D214, D215).
+
+- **New drawer `drive_parts`** in level 18: `flexure`, `locking_assembly`, `bonded_hub`, `freewheel`, `coupling_choice`, `ball_transfer`, `rotary_actuator`,
+  `positioning_error`, `trolley_drive`, `bearing_grease`, `bearing_clearance`.
+- **New drawer `gears_mechanisms`** in level 54: `involute_function`, `gear_accuracy`, `spiral_bevel`, `face_gear`, `gear_differential`, `intermittent_gear`,
+  `ribbed_belt`, `belt_path`, `link_chain`, `toggle_linkage`, `earth_data`, `mixing`.
+- **New drawer `processes_plants`** in level 47: `brazing`, `water_jet`, `spark_erosion`, `torque_converter`, `bucket_conveyor`, `smoke_layer`, `escape_time`,
+  `lubrication_system`, `shell_edge`, `heat_plate`, `cathodic_protection`, `rolling_force`.
+- New unit `g/min`.
+
 ## 0.64.0 - 2027-01-02
 
 Technical drawing, tolerances, semi-finished products (D211, D212).
