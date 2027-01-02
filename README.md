@@ -5,7 +5,7 @@
 
 ## Badges
 
-![Version](https://img.shields.io/badge/version-0.67.1-blue)
+![Version](https://img.shields.io/badge/version-0.68.0-blue)
 ![Python](https://img.shields.io/badge/python-3.12%2B-blue)
 ![Platform](https://img.shields.io/badge/platform-windows%20%7C%20linux-lightgrey)
 ![License](https://img.shields.io/badge/license-Apache--2.0-green)
@@ -23,10 +23,10 @@ Any AI with MCP access can use it, local or in the cloud: assistants such as Cla
 OpenAI Codex and Gemini CLI, and local models run through an MCP client. A model without an MCP client
 can use the same tools as function definitions (step 4).
 
-**Status: version 0.67.1.** All 101 tools answer: the 10 computation tools, the 4 largest split into
+**Status: version 0.68.0.** All 101 tools answer: the 10 computation tools, the 4 largest split into
 drawers of at most 12 operations (decision D122), grouped into 55 numbered levels that a client can
 list one by one (decision D123, table in "Levels" below). Levels 16-55 were added one subject at a
-time (decisions D124-D219); level 10 has 2D and 3D frames (decision D126). The contract defines 971
+time (decisions D124-D220); level 10 has 2D and 3D frames (decision D126). The contract defines 971
 operations and all 971 are implemented (for `eng_calc` a test compares the contract with the code).
 
 ## Quick start
@@ -51,24 +51,79 @@ The same command without `--self-check` is the server. In the configuration of a
 }
 ```
 
-With `OCE_MATH_TOOLSET=auto` the model sees three tools and searches the operation it needs; without it, it sees all 83. Then it can call:
+With `OCE_MATH_TOOLSET=auto` the model sees three tools and searches the operation it needs; without it, it sees all 101 tools. Then it can call:
 
 ```text
-{"name": "find_calculation", "arguments": {"query": "deflection of a beam"}}
+{"name": "find_calculation", "arguments": {"query": "area and inertia of a section"}}
 {"name": "calculate", "arguments": {"operation": "section_properties", "params": {"shape": "rectangle", "b": 0.1, "h": 0.2}}}
 -> A = 0.02, Ix = 6.66667e-05, in powers of the length unit of the inputs
 ```
+
+### One script that installs, checks and prints the configuration
+
+Linux and macOS, from a copy of the repo:
+
+```bash
+sh install.sh
+```
+
+Windows (PowerShell):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File install.ps1
+```
+
+| Option of `install.sh` | Option of `install.ps1` | Effect |
+|---|---|---|
+| `--ref v0.68.0` | `-Ref v0.68.0` | install that release instead of the latest code |
+| `--claude-code` | `-ClaudeCode` | also register the server in Claude Code |
+| `--all-tools` | `-AllTools` | list all the tools instead of the three of the automatic mode |
+| `--source FOLDER` | `-Source FOLDER` | install from a local copy |
+| `--uninstall` | `-Uninstall` | remove the command |
+
+To update, run the script again. It needs Git and uv, and it registers nothing if the check fails.
+
+### In a container
+
+```bash
+docker build -t oce-math-mcp .
+```
+
+```json
+{
+  "mcpServers": {
+    "oce-math": {
+      "command": "docker",
+      "args": ["run", "-i", "--rm", "--network", "none", "oce-math-mcp"]
+    }
+  }
+}
+```
+
+The container has no network and no Lean 4. It starts in the automatic mode; for all the tools add `"-e", "OCE_MATH_TOOLSET=drawers"`
+before the name of the image.
 
 To keep a copy on the disk, for Lean 4 or for the settings of each client, follow [Installation](#installation).
 
 ## Contents
 
-- [Quick start](#quick-start) and [why](#why)
+- [Quick start](#quick-start), [for AI agents](#for-ai-agents) and [why](#why)
 - [Installation](#installation) in five steps, and [common problems](#common-problems)
 - [Tools](#tools), [guided projects](#projects-from-a-formula-to-a-whole-design), [automatic mode](#automatic-mode-the-model-chooses-the-tools) and [levels](#levels-list-only-what-an-agent-needs)
 - [Running](#running) and [options](#options)
 - [Lean 4 and Mathlib](#lean-4-and-mathlib) (optional)
 - [Security](#security), [development](#development) and [documents](#documents)
+
+## For AI agents
+
+| You are an AI that must | Read |
+|---|---|
+| use these tools to answer a user | [`docs/AGENT_GUIDE.md`](docs/AGENT_GUIDE.md) |
+| install the server | [`llms-install.md`](llms-install.md) |
+| change this repo | [`AGENTS.md`](AGENTS.md) |
+| find any of these pages from a link | [`llms.txt`](llms.txt) |
+
+Every operation, with its keys and an example that runs, is in [`docs/operations/`](docs/operations/README.md).
 
 ## Why
 
@@ -139,14 +194,14 @@ calls with known answers. It prints a JSON report and exits with code 0 only if 
 ```json
 {
   "ok": true,
-  "server_version": "0.67.1",
+  "server_version": "0.68.0",
   "python": "3.12.13",
   "tools": 101,
   "checks": [
     {
       "name": "initialize",
       "ok": true,
-      "detail": "oce-math-mcp 0.67.1"
+      "detail": "oce-math-mcp 0.68.0"
     },
     {
       "name": "tools/list",
@@ -239,11 +294,12 @@ Only `lean_check` needs it. See [Lean 4 and Mathlib](#lean-4-and-mathlib).
 
 ### Platform
 
-Version 0.67.1 was tested on Ubuntu 22.04 (x86_64) with Python 3.12.13 (2026-12-31): `--self-check`
-passes and the test suite gives 5,728 passed and 9 skipped (Lean and `pyarrow` not installed). Earlier
+Version 0.68.0 was tested on Ubuntu 22.04 (x86_64) with Python 3.12.13 (2027-01-02): `--self-check`
+passes and the test suite gives 5,746 passed and 9 skipped (Lean and `pyarrow` not installed). Earlier
 versions were also tested on Windows 10 with Python 3.12.13 and 3.13.13; this one was not. On Linux the memory
 limit of the computing process is `RLIMIT_AS`: `/proc/<pid>/limits` of a worker shows 1,073,741,824
-bytes for `memory_mb = 1024`, and a 12.8 GB array is refused. Not tested: Lean on Linux, and macOS.
+bytes for `memory_mb = 1024`, and a 12.8 GB array is refused. `install.sh` was run on Ubuntu 22.04 and
+`install.ps1` in PowerShell on Linux, not on Windows; the container was built and answered without a network. Not tested: Lean on Linux, and macOS.
 
 ### Common problems
 
@@ -251,7 +307,7 @@ bytes for `memory_mb = 1024`, and a 12.8 GB array is refused. Not tested: Lean o
 |---|---|
 | `uv` is not found | open a new terminal after installing uv |
 | the client cannot start the server, but `--self-check` passes | desktop apps do not always see the terminal `PATH`: put the full path of `uv` in `command` (`where.exe uv` on Windows, `which uv` on macOS and Linux) |
-| the first call takes a few seconds | the server starts its computing processes: 3.603 s for one process, measured in `docs/BENCHMARK.md` |
+| the first call takes a few seconds | the server starts its computing processes: 1.5 s for one process, measured in `docs/BENCHMARK.md` |
 | the first `lean_check` takes about 20 s | the Lean REPL loads Mathlib once (16.16 s measured); the next checks take less than 0.1 s. `OCE_MATH_LEAN_REPL=warm` loads it when the server starts (see below) |
 | `uv sync` is slow or fails on a network drive | use a local environment with `UV_PROJECT_ENVIRONMENT` (step 2) |
 
@@ -477,7 +533,7 @@ reading all their schemas. With `OCE_MATH_TOOLSET=auto` the server lists three t
 {"name": "calculate", "arguments": {"operation": "connecting_rod", "params": {"bore": [54, "mm"], "p": [60, "bar"], "stroke": [54.5, "mm"], "rod": [105, "mm"], "n": [9000, "rpm"], "reciprocating_mass": 0.18}}}
 ```
 
-The schemas take 2,333 characters instead of 240,716, and an answer of the search about 2,000. On 40 questions never used to
+The schemas take 2,327 characters instead of 298,235, and an answer of the search about 2,500. On 40 questions never used to
 tune it, the search gave the right operation among the first four 38 times (33 times in the first place). It has not been tested yet
 with a model in the loop. The levels below do the same job by hand, when the subject is known before.
 
@@ -621,7 +677,7 @@ Mathlib and its precompiled files (`lake exe cache get`). Last it clones the
 version and builds it with `lake build repl` (27 s measured; `git` must be installed). Without Lean,
 `lean_check` answers with a clear error and the other tools keep working. After the installation
 `--self-check` reports `"lean": "installed"`. About 10 GB are needed: measured 3,287.2 MB for elan,
-6,993.7 MB for Mathlib and 11 MB for the REPL. Measured times: `docs/BENCHMARK.md`.
+6,993.7 MB for Mathlib and 11 MB for the REPL. Measured times: table below.
 
 If the repo is on a network drive, install Lean on a local drive (decision D37: on the network
 drive the installation failed 2 times out of 2). Give the same variables to the server:
@@ -692,6 +748,12 @@ one scans the repo for personal data before publication.
 
 ## Documents
 
+- `docs/AGENT_GUIDE.md`: how an AI uses the tools: search, units, errors, projects
+- `docs/operations/`: every operation, one page for each level, with keys and an example that runs
+- `docs/HANDBOOK.md`: plan of the mechanical handbooks, topics done and to do
+- `AGENTS.md`: instructions for the AI agents that change this repo (`CLAUDE.md` points to it)
+- `llms.txt`: index of the documents for a model that reads them from the web
+- `NOTICE`: origin of the data inside the package
 - `docs/PROJECTS.md`: the 197 guided projects, with inputs, steps and what is not computed
 - `docs/spec/SPEC_OCE_MATH_MCP_V3.md`: contract of the 10 tools and table of the 101 drawers
 - `docs/NAMING.md`: how to name products, parts, versions and files of a design, piece by piece

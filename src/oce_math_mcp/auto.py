@@ -33,7 +33,7 @@ TOOLS: tuple[dict[str, Any], ...] = (
     {
         "name": FIND,
         "description": (
-            "Finds the right calculation among more than 600: mathematics, mechanics, engines, structures, hydraulics, "
+            "Finds the right calculation among more than 950: mathematics, mechanics, engines, structures, hydraulics, "
             "electricity, electronics, energy, chemistry, physics, finance, AI. Say in a few English words "
             "what must be computed ('piston pin', 'transfer ports of a two-stroke engine', 'voltage drop of a cable'). "
             "Returns the best "
@@ -150,6 +150,8 @@ def build(spec: str, examples: dict[str, list[dict[str, Any]]]) -> dict[str, dic
             }
             if examples.get(op):
                 entry["example"] = examples[op][0]
+                if not entry["keys"]:
+                    entry["keys"] = ", ".join(examples[op][0])
             out[op] = entry
     return out
 

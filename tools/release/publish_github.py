@@ -1,14 +1,14 @@
 """Publish a release of oce-math-mcp on GitHub: push main and the new tags, update the About box
 and the topics, create the GitHub Release.
 
-Version 1.0.0 (2026-12-22). Changelog: 1.0.0 first version.
+Version 1.1.0 (2027-01-02). Changelog: 1.1.0 wheel and source attached to the Release; 1.0.0 first version.
 
 The About box (description, homepage, topics) lives in `docs/github_about.json`, so it is reviewed
 and tested like the code (`tests/test_release_publish.py`) and never forgotten. The release notes
 are `docs/releases/<version>.md` followed by every CHANGELOG section newer than the last published
 release.
 
-Needs `git` and `gh` (logged in with push rights). By default it only prints what it would do:
+Needs `uv`, `git` and `gh` (logged in with push rights). By default it only prints what it would do:
 
     python tools/release/publish_github.py               # dry run
     python tools/release/publish_github.py --execute     # do it
@@ -77,9 +77,16 @@ def tags_to_push(all_tags: list[str], since: str, version: str) -> list[str]:
 
 
 def plan(
-    version: str, since: str, tags: list[str], about: dict, repo: str, remote: str, notes_file: str
+    version: str,
+    since: str,
+    tags: list[str],
+    about: dict,
+    repo: str,
+    remote: str,
+    notes_file: str,
+    assets: tuple[str, ...] = (),
 ) -> list[list[str]]:
-    """The commands, in order. Topics are replaced as a whole set."""
+    """The commands, in order. Topics are replaced as a whole set; `assets` are attached to the Release."""
     cmds = [[*GIT, "push", remote, "main"]]
     if tags:
         cmds.append([*GIT, "push", remote, *tags])
@@ -99,12 +106,21 @@ def plan(
         ["gh", "api", "-X", "PUT", f"repos/{repo}/topics", "--input", "-"]
     )  # stdin: {"names": [...]}
     cmds.append(["gh", "release", "create", f"v{version}", "--repo", repo, "--title", f"oce-math-mcp {version}",
-                 "--notes-file", notes_file, "--verify-tag", "--latest"])  # fmt: skip
+                 "--notes-file", notes_file, "--verify-tag", "--latest", *assets])  # fmt: skip
     return cmds
 
 
 def _out(cmd: list[str]) -> str:
     return subprocess.run(cmd, cwd=ROOT, check=True, capture_output=True, text=True).stdout.strip()  # noqa: S603 - fixed argv lists, no shell
+
+
+def build(version: str, folder: Path) -> tuple[str, ...]:
+    """The package of the release, wheel and source, built before anything is pushed."""
+    _out(["uv", "build", "--out-dir", str(folder)])
+    found = tuple(sorted(str(f) for f in folder.iterdir() if f.suffix in (".whl", ".gz")))
+    if len(found) != 2 or not all(version in Path(f).name for f in found):
+        raise ValueError(f"wheel and source of {version} expected, found {found}")
+    return found
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -134,7 +150,8 @@ def main(argv: list[str] | None = None) -> int:
     notes = release_notes(ROOT, a.version, since)
     with tempfile.NamedTemporaryFile("w", suffix=".md", delete=False, encoding="utf-8") as fh:
         fh.write(notes)
-    cmds = plan(a.version, since, tags, about, a.repo, a.remote, fh.name)
+    assets = build(a.version, Path(tempfile.mkdtemp())) if a.execute else ("<wheel>", "<sdist>")
+    cmds = plan(a.version, since, tags, about, a.repo, a.remote, fh.name, assets)
     print(
         f"Release {a.version}, last on GitHub {since}; {len(tags)} tags; notes {len(notes)} characters in {fh.name}"
     )

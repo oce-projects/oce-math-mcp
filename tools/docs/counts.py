@@ -15,9 +15,10 @@ ROOT = Path(__file__).resolve().parents[2]
 SPEC = "docs/spec/SPEC_OCE_MATH_MCP_V3.md"
 DOCS = (
     "README.md",
-    "CLAUDE.md",
+    "AGENTS.md",
     "CONTRIBUTING.md",
     "llms-install.md",
+    "llms.txt",
     "CITATION.cff",
     "pyproject.toml",
     SPEC,
@@ -36,6 +37,7 @@ def main() -> None:
     projects = len(json.loads((ROOT / "src/oce_math_mcp/data/projects.json").read_text("utf-8")))
     chars = f"{levels.size(tuple(lv.number for lv in levels.LEVELS)):,}"
     operations = sum(sizes.values())
+    auto_chars = f"{sum(len(json.dumps(t, ensure_ascii=False)) for t in drawers.listed_tools('auto', None)):,}"
     texts = {name: (ROOT / name).read_text(encoding="utf-8") for name in DOCS}
     for name, text in texts.items():
         for pattern, value in (
@@ -45,6 +47,9 @@ def main() -> None:
             (r"(\*\*)\d+(?= tools\*\*)", tools),
             (r"(\")\d+(?= tools\")", tools),
             (r"(\bAll )\d{2,}(?= tools)", tools),
+            (r"(sees all )\d+(?= tools)", tools),
+            (r"(instead of )[\d,]+(?=, and an answer)", chars),
+            (r"(schemas take )\S+(?= characters instead)", auto_chars),
             (r"(contract defines )\d+", operations),
             (r"(operations and all )\d+(?= are implemented)", operations),
             (r"(Lean 4 and )\d+(?= engineering)", sizes["eng_calc"]),

@@ -68,7 +68,9 @@ An `eng_calc` operation (or another tool operation) is complete when it has:
 - a place in one drawer of `src/oce_math_mcp/drawers.py` (decision D122): the drawer of its subject,
   at most 12 operations per drawer, its fields in the drawer; then `oce-math-mcp --sync-spec` writes
   the drawer schemas (`tests/test_drawers_d122.py` checks it).
-- for a new subject, a new drawer and a new level at the end of `src/oce_math_mcp/levels.py`
+- an example that runs in `tests/examples_v*.json` and a plain phrase in `src/oce_math_mcp/data/about.json`; then
+  `tools/docs/operations_pages.py` writes its entry in `docs/operations/`;
+- for a new subject, a new drawer and, if no level suits it, a new level at the end of `src/oce_math_mcp/levels.py`
   (decision D123): released level numbers never change, and every level stays below 9,500
   characters of schema (`tests/test_drawers_d122.py`).
 

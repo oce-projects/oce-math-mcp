@@ -4,6 +4,24 @@ This file is for an AI agent (Claude Code, Cline, Cursor and similar) that insta
 user. Follow the steps in order. Every step has a check: do not go to the next step until the check passes.
 The human guide with the same steps is the Installation section of `README.md`.
 
+## The short way
+
+If the user does not need Lean 4 or a copy of the code to change, one script does steps 2 to 5: it installs the command, checks it
+and prints the entry for the MCP client with the right path. Ask first, then:
+
+```
+git clone https://github.com/oce-projects/oce-math-mcp.git
+sh oce-math-mcp/install.sh
+```
+
+On Windows: `powershell -ExecutionPolicy Bypass -File oce-math-mcp\install.ps1`. For Claude Code add `--claude-code` (`-ClaudeCode`):
+it also registers the server. Check: the script prints `the check passed`; any other end is a failure to report to the user.
+The clone can be deleted afterwards. To update run the script again, to remove the server use `--uninstall` (`-Uninstall`).
+
+Without a clone, a client can also start the server with `uvx` (Quick start of `README.md`) or from a container (`Dockerfile`).
+
+The long way, with a check after each step, follows.
+
 ## Before you start: ask the user
 
 Ask these questions once, before any change:
@@ -150,6 +168,9 @@ The first `lean_check` after a start takes about 20 s, because the Lean REPL loa
 ones take less than 0.1 s. If the first one answers `TIMEOUT` on a slow disk, run it again.
 
 ## After the installation
+
+Read [`docs/AGENT_GUIDE.md`](docs/AGENT_GUIDE.md): it says how to use the tools. Restart the client, then try one call: `math_eval` with
+`{"expr": "2**100 + 1/3"}` must give `3802951800684688204490109616129/3`.
 
 Tell the user what they can ask. For a whole design the tool `projects` has 197 guided projects
 (`docs/PROJECTS.md`): `project_list`, then `project_guide`, then `project_run` with the values given by the user.

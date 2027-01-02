@@ -80,5 +80,15 @@ slotted_profiles.json contains numbers of the catalogues of Bosch Rexroth (MGE 1
 10056-1, EN 10210-2 and EN 10219-2 as printed by steel makers and reference sites. No drawing or text of them is here; names are trade
 marks of their owners.
 
+engineering_materials.json, chemical_resistance.json and molding_plastics.json contain values of materials read on public pages and data
+sheets of makers, stockists and institutes; each row or table names its address in the field `sources`. bearings.json contains sizes and
+ratings of the catalogues named in its field `sources`, and the classes of internal clearance. drawing.json contains numbers fixed by the ISO
+standards named in it, read on public pages, and the meaning of the symbols in our own words. insulation.json contains distances fixed by
+IEC 60664-1 and IPC-2221. The texts and the drawings of the standards and of the makers are not included; the standards and the data sheet
+of the maker prevail. Names of products and makers are trade marks of their owners, who do not endorse this project.
+
+about.json, common_words.json and projects.json were written for this project. Eight projects name the published example with which they
+were compared.
+
 filaments.json contains numbers read on the technical data sheets that the makers publish; each product has the address of its
 sheet. Names of products and makers are trade marks of their owners, who do not endorse this project.

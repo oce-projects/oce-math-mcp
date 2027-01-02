@@ -2,6 +2,17 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.68.0 - 2027-01-02
+
+Documents for AI agents, installation package, an example for every operation (D220).
+
+- **For an AI that uses the server**: `docs/AGENT_GUIDE.md` (steps, units, the nine fields, every error code, guided projects) and `llms.txt`. The calls of the guide run in the tests.
+- **Every operation**: `docs/operations/`, one page for each level, with what it computes, its keys and an example that runs. Written by `tools/docs/operations_pages.py`.
+- **Examples**: 420 operations had none in the search; now only `lean_check` has none, because it needs Lean 4. The examples come from calls of the test suite, without warnings where possible. Operations of number theory now show their keys.
+- **Installation**: `install.sh` and `install.ps1` install, check and print the configuration (or register in Claude Code), update and uninstall; a `Dockerfile` without network; wheel and source attached to the GitHub Release.
+- **For an AI that changes the repo**: `AGENTS.md`, with a map and the commands; `CLAUDE.md` points to it.
+- **Corrected**: numbers of an older version in the README and in the search, date of the tests, benchmark measured again, origin of six data files missing from `NOTICE`.
+
 ## 0.67.1 - 2027-01-02
 
 - **Fixed**: `case_gasket` gave a groove without checking that it fits in the flange. Now it gives `flange_width_min`, and with `flange_width` it refuses a groove that leaves less than `lip` (1.2 mm) on each side. `sealed_box` takes `groove_width` and gives the flange and how much wider than the wall it is.

@@ -1,0 +1,25 @@
+# oce-math-mcp
+
+> Mathematics and engineering MCP server for any language model that can call tools: 971 deterministic operations in 55 levels and 197 guided projects. The model never computes: it searches a calculation, runs it and explains the result.
+
+## Use it
+
+- [Guide for the AI that uses the server](https://raw.githubusercontent.com/oce-projects/oce-math-mcp/main/docs/AGENT_GUIDE.md): which tool to call, units, errors, guided projects
+- [Every operation](https://raw.githubusercontent.com/oce-projects/oce-math-mcp/main/docs/operations/README.md): keys and an example that runs, one page for each level
+- [Guided projects](https://raw.githubusercontent.com/oce-projects/oce-math-mcp/main/docs/PROJECTS.md): inputs, steps, what is not computed
+
+## Install it
+
+- [Installation for AI agents](https://raw.githubusercontent.com/oce-projects/oce-math-mcp/main/llms-install.md): steps with a check after each one
+- [README](https://raw.githubusercontent.com/oce-projects/oce-math-mcp/main/README.md): installation for people, options, levels, security
+
+## Change it
+
+- [Instructions for coding agents](https://raw.githubusercontent.com/oce-projects/oce-math-mcp/main/AGENTS.md): map of the repo, rules, commands
+- [Contributing](https://raw.githubusercontent.com/oce-projects/oce-math-mcp/main/CONTRIBUTING.md): what a change must contain
+
+## Optional
+
+- [Contract](https://raw.githubusercontent.com/oce-projects/oce-math-mcp/main/docs/spec/SPEC_OCE_MATH_MCP_V3.md): JSON schemas
+- [Plan of the handbooks](https://raw.githubusercontent.com/oce-projects/oce-math-mcp/main/docs/HANDBOOK.md): topics done and to do
+- [Changelog](https://raw.githubusercontent.com/oce-projects/oce-math-mcp/main/CHANGELOG.md)

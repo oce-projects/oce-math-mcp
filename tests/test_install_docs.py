@@ -52,7 +52,11 @@ def test_documents_quote_only_real_options(capsys: pytest.CaptureFixture[str]) -
 
 def test_readme_options_table_is_complete(capsys: pytest.CaptureFixture[str]) -> None:
     options = _cli_options(capsys) - {"--help", "--version"}
-    rows = [r for r in _text("README.md").splitlines() if r.startswith("| `--")]
+    rows = [
+        r
+        for r in _text("README.md").split("\n## Options\n")[1].splitlines()
+        if r.startswith("| `--")
+    ]
     in_table = {o for r in rows for o in re.findall(r"--[a-z][a-z-]*", r.split("|")[1])}
     assert in_table == options, (sorted(options - in_table), sorted(in_table - options))
 

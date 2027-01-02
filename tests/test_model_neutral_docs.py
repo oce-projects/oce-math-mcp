@@ -17,7 +17,7 @@ from tests.conftest import ROOT
 
 MODEL_NAMES = re.compile(r"\b(qwen|llama|mistral|gemma|deepseek|gpt|claude)", re.IGNORECASE)
 ALLOWED_CONTEXT = ("for example", "such as", "benchmark")
-CURRENT_DOCS = ("README.md", "CLAUDE.md", "docs/spec/SPEC_OCE_MATH_MCP_V3.md")
+CURRENT_DOCS = ("README.md", "AGENTS.md", "docs/spec/SPEC_OCE_MATH_MCP_V3.md")
 
 
 def test_package_description_names_no_model() -> None:

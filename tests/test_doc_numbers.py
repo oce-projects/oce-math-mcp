@@ -11,7 +11,7 @@ from oce_math_mcp import drawers, levels
 from tests.conftest import ROOT
 
 SPEC = "docs/spec/SPEC_OCE_MATH_MCP_V3.md"
-DOCS = ("README.md", "CLAUDE.md", "CONTRIBUTING.md", "llms-install.md", SPEC)
+DOCS = ("README.md", "AGENTS.md", "CONTRIBUTING.md", "llms-install.md", SPEC)
 N_DRAWERS = len(drawers.DRAWERS)
 N_LEVELS = len(levels.LEVELS)
 
