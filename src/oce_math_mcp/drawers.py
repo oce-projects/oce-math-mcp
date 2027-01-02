@@ -3,7 +3,7 @@
 The 10 computation tools of the contract (`tools.json`) stay as they are. The 4 largest ones
 (`eng_calc` 530 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
 drawers by subject: a drawer holds some operations of its parent tool and only the fields that
-these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 95 tools
+these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 97 tools
 (28 in D122, plus one drawer for each level added since D124)
 instead of 10, but no tool has more than 12 operations: the
 rule comes from an earlier assistant of the maintainer, where 167 flat tools made the local model
@@ -2006,6 +2006,41 @@ DRAWERS: tuple[Drawer, ...] = (
         fields=("params",),
     ),
     Drawer(
+        "drawing_tolerances",
+        "eng_calc",
+        'Technical drawing and tolerances (D211). Params SI or [value, "unit"]. general_tolerance: kind (linear, '
+        "radius, angle, flatness, perpendicularity, symmetry, runout, rubber_fixed, rubber_closure, "
+        "die_cast_aluminium), class (m, K, M3), size. thread_limits: size M10 or M10x1, class 6g or 6H, "
+        "measured_mid: limits of the diameters, GO and NO GO. form_error: kind (straightness, flatness, "
+        "roundness, cylindricity, parallelism, perpendicularity, runout, total_runout), points, unit, "
+        "datum_points or datum_axis, tolerance: smallest zone. virtual_condition: hole_min, hole_max, "
+        "hole_tolerance, pin_min, pin_max, pin_tolerance, hole_actual, modifier: gauge size, bonus, whether pairs"
+        " always go together. fit_choice: use (running, sliding, location, transition, press, bearing_inner, "
+        "bearing_outer) or search, size, clearance_min, clearance_max: usual fits. drawing_sheet: length, width, "
+        'height of the part, views 1 to 3, scale "1:2", sheet, smallest: sheet, scale, widths of lines, height of'
+        " text. drawing_symbols: group (lines, dimensions, geometric, surface, welds, parts, hydraulic, electric,"
+        " piping) or search. safety_sign: kind (prohibition, warning, mandatory, safe_condition, fire), distance,"
+        " area: shape, colours, size. sheet_development: shape (cut_cylinder: D, h, angle_deg; cone: D, d, h; "
+        "elbow: D, R, angle_deg, pieces; square_to_round: a, b, d, h; tee: D, d, h, angle_deg, offset), t, count:"
+        " flat pattern. projection_views: points [[x, y, z], ...], view (isometric, dimetric, cavalier, cabinet, "
+        "front, top, left...), full_scale: points on paper, true lengths. roughness_process: Ra, or grade N7, or "
+        "process: who makes it, grade, microinches.",
+        (
+            "general_tolerance",
+            "thread_limits",
+            "form_error",
+            "virtual_condition",
+            "fit_choice",
+            "drawing_sheet",
+            "drawing_symbols",
+            "safety_sign",
+            "sheet_development",
+            "projection_views",
+            "roughness_process",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
         "reliability_production",
         "eng_calc",
         "Reliability, maintenance and production (D163). component_reliability: mtbf or shape and scale "
@@ -2259,6 +2294,26 @@ DRAWERS: tuple[Drawer, ...] = (
             "case_gasket",
             "motor_mount_heat",
             "seat_pressure",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "semifinished_parts",
+        "eng_calc",
+        'Semi-finished products and parts by standard (D212). Params SI or [value, "unit"]. stock_weight: shape '
+        "(round, hexagon, flat, tube, square_tube, angle, sheet, disc, ring...), its sizes, length, count, "
+        "material or density, bar_length, kerf, price: weight, bars to buy. involute_spline: reference_d, module,"
+        " teeth, T, length, p_allowed, pin: sizes of shaft and hub, size over pins, pressure. spring_wire: grade "
+        "SL, SM, SH, d, stress, load static or dynamic: strength of the wire, stress allowed. blind_rivet: d, "
+        "sheets [t, ...], F_shear, F_pull, shear_each, pull_each (sheet of the maker), safety, grip_max: number, "
+        "hole, grip, pitch. stainless_screw: size, class 50, 70 or 80, mu, use, F: torque and preload of A2 and "
+        "A4 screws.",
+        (
+            "stock_weight",
+            "involute_spline",
+            "spring_wire",
+            "blind_rivet",
+            "stainless_screw",
         ),
         fields=("params",),
     ),

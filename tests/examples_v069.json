@@ -1,0 +1,13 @@
+{
+ "general_tolerance": [{"size": [80, "mm"], "class": "m"}, {"kind": "flatness", "size": [200, "mm"], "class": "K"}, {"kind": "rubber_fixed", "size": [30, "mm"], "class": "M2"}],
+ "thread_limits": [{"size": "M10", "class": "6g"}, {"size": "M20x1.5", "class": "6H"}],
+ "form_error": [{"kind": "roundness", "points": [[25.01, 0.0], [21.6506, 12.5], [12.495, 21.642], [0.0, 25.0], [-12.505, 21.6593], [-21.6506, 12.5], [-24.99, 0.0], [-21.6506, -12.5], [-12.505, -21.6593], [-0.0, -25.0], [12.495, -21.642], [21.6506, -12.5]], "tolerance": [0.03, "mm"]}, {"kind": "flatness", "points": [[0, 0, 0], [100, 0, 0.02], [100, 100, 0], [0, 100, 0.02], [50, 50, 0.01]], "tolerance": [0.05, "mm"]}],
+ "virtual_condition": [{"hole_min": [10.2, "mm"], "hole_max": [10.4, "mm"], "hole_tolerance": [0.1, "mm"], "pin_min": [9.8, "mm"], "pin_max": [10, "mm"], "pin_tolerance": [0.05, "mm"], "hole_actual": [10.3, "mm"]}],
+ "fit_choice": [{"use": "sliding", "size": [30, "mm"]}, {"use": "bearing_inner"}],
+ "drawing_sheet": [{"length": [300, "mm"], "width": [120, "mm"], "height": [80, "mm"], "smallest": [2, "mm"]}],
+ "drawing_symbols": [{"group": "welds"}, {"search": "flatness"}],
+ "safety_sign": [{"kind": "warning", "distance": 20}],
+ "sheet_development": [{"shape": "elbow", "D": [300, "mm"], "t": [1, "mm"], "R": [450, "mm"], "angle_deg": 90, "pieces": 5}, {"shape": "cone", "D": [400, "mm"], "d": [200, "mm"], "h": [250, "mm"]}, {"shape": "square_to_round", "a": [400, "mm"], "d": [300, "mm"], "h": [250, "mm"]}, {"shape": "tee", "D": [200, "mm"], "d": [100, "mm"], "h": [250, "mm"], "angle_deg": 45}],
+ "projection_views": [{"points": [[0, 0, 0], [100, 0, 0], [100, 50, 0], [100, 50, 30]], "view": "isometric"}],
+ "roughness_process": [{"Ra": [1.6, "um"]}, {"process": "grinding"}]
+}

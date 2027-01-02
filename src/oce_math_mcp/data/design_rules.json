@@ -741,6 +741,221 @@
    "Steel is easy to take off and hard to put back; the shrinkage of a plastic is known only within a range.",
    "Cores a little large, cavities a little small; correct after the first parts.",
    "molded_part, injection_molding"
+  ],
+  [
+   [
+    "drawing"
+   ],
+   "Every size is written once, where the feature is seen best.",
+   "Two places that say the same size end up different.",
+   "Leave out what follows from other sizes, or put it in brackets.",
+   "drawing_symbols"
+  ],
+  [
+   [
+    "drawing"
+   ],
+   "Dimension from the surface that locates the part.",
+   "A chain of sizes adds its tolerances.",
+   "Start from one datum, or write the chain that the function asks.",
+   "tolerance_stack"
+  ],
+  [
+   [
+    "drawing"
+   ],
+   "Sizes go outside the view, the small ones nearest to it.",
+   "Lines that cross are misread.",
+   "First row 10 mm from the edge, the next ones 7 mm apart; never a size on a hidden edge.",
+   "drawing_sheet"
+  ],
+  [
+   [
+    "drawing"
+   ],
+   "A size is what the finished piece has, and the tool can make it.",
+   "A size to a point that does not exist cannot be measured.",
+   "Give the depth of the full thread and not of the cone of the drill; the diameter and not the radius of a hole.",
+   "blind_hole"
+  ],
+  [
+   [
+    "drawing"
+   ],
+   "Dimension in first angle or third angle, and say which.",
+   "The same view at the other side is a mirrored part.",
+   "Put the cone symbol in the title block: Europe uses the first angle, America the third.",
+   "projection_views"
+  ],
+  [
+   [
+    "drawing"
+   ],
+   "The fewest views that say all.",
+   "A round part needs one view with the diameters; a flat one a view and its thickness.",
+   "Front view with the most shape; a section where there are hidden edges to dimension.",
+   "drawing_sheet"
+  ],
+  [
+   [
+    "drawing"
+   ],
+   "Cut with a plane what is inside, not what is full.",
+   "Hatched screws, shafts and ribs hide the shape.",
+   "Do not hatch screws, shafts, keys, pins, balls and ribs cut lengthwise.",
+   "drawing_symbols"
+  ],
+  [
+   [
+    "drawing",
+    "screws"
+   ],
+   "A thread is a name, not a drawing.",
+   "M10 and M10x1 look the same.",
+   "Write M10-6g x 30, left hand LH, and the depth of the full thread.",
+   "thread_limits, thread_size"
+  ],
+  [
+   [
+    "drawing",
+    "gears"
+   ],
+   "A gear needs a table beside the view.",
+   "The outline says nothing of the teeth.",
+   "Write module, teeth, pressure angle, helix and hand, profile shift, span over k teeth with its limits, accuracy, mating gear and centre distance.",
+   "gear_tooth"
+  ],
+  [
+   [
+    "drawing",
+    "tolerances"
+   ],
+   "The title block says the general tolerance.",
+   "A size without limits is otherwise a quarrel.",
+   "Write the class, such as ISO 2768-m, and limits by hand only where parts fit.",
+   "general_tolerance"
+  ],
+  [
+   [
+    "tolerances"
+   ],
+   "A tolerance costs more the smaller it is.",
+   "From grade 7 to 5 the piece is ground instead of turned.",
+   "Ask the largest error that still works; check it with the stack.",
+   "tolerance_stack, iso_fit"
+  ],
+  [
+   [
+    "tolerances"
+   ],
+   "Choose as datum what touches in the machine.",
+   "A datum on a raw or a small surface moves.",
+   "First datum the largest face, 3 points; second 2 points; third 1 point.",
+   "form_error"
+  ],
+  [
+   [
+    "tolerances"
+   ],
+   "Form is within orientation, orientation within place.",
+   "A surface cannot be less flat than its parallelism allows.",
+   "Ask the finer one only if it has to be finer than the other.",
+   "form_error"
+  ],
+  [
+   [
+    "tolerances"
+   ],
+   "A size alone does not control the form.",
+   "By the independence rule a pin at its largest size can still be bent.",
+   "Where a pin must enter a hole add the envelope, E in a circle, or a straightness.",
+   "virtual_condition"
+  ],
+  [
+   [
+    "tolerances"
+   ],
+   "A part that is not rigid is measured as it is mounted.",
+   "Thin rings and sheets change shape by their weight.",
+   "Write ISO 10579-NR and how it is held; give the limits in the free state with F in a circle.",
+   "form_error"
+  ],
+  [
+   [
+    "tolerances",
+    "screws"
+   ],
+   "Holes for screws want position with maximum material.",
+   "The larger hole forgives more.",
+   "Position with M in a circle and check with a gauge.",
+   "position_tolerance, virtual_condition"
+  ],
+  [
+   [
+    "drawing",
+    "welding"
+   ],
+   "The weld symbol sits on the line, the arrow points to the joint.",
+   "A symbol on the dashed line means the other side.",
+   "Write a or z before the number: 5 alone is read in two ways; length and pitch after the symbol.",
+   "drawing_symbols, weld_fillet"
+  ],
+  [
+   [
+    "drawing",
+    "welding"
+   ],
+   "Steelwork: one drawing for the whole with the marks, one for each piece.",
+   "On the site parts are found by their mark.",
+   "Give axes, levels, size of the sections with their length, holes from one end, screws by name and class, welds of the site with the flag.",
+   "steel_profile, weld_group"
+  ],
+  [
+   [
+    "casting"
+   ],
+   "Walls of a casting are even and turn with a radius.",
+   "Thick places cool last and stay with holes inside.",
+   "Inner radius about half of the wall, ribs 0.6 to 0.8 of it, change of thickness with a slope 1 to 4.",
+   "casting"
+  ],
+  [
+   [
+    "casting"
+   ],
+   "A casting has draft, a parting plane and stock to remove.",
+   "Without them it does not leave the mould, or the machined face is black.",
+   "Draft 1 to 3 degrees, parting on one plane, 2 to 5 mm of stock where it is machined.",
+   "casting, general_tolerance"
+  ],
+  [
+   [
+    "stainless",
+    "materials"
+   ],
+   "Stainless steel: no crevices, no standing water, no iron tools.",
+   "Chlorides in a slot make pits even on 316.",
+   "Full welds ground and pickled, slopes that drain, closed joints; 316L near the sea, L grades where it is welded.",
+   "material_data, corrosion_rate"
+  ],
+  [
+   [
+    "stainless",
+    "screws"
+   ],
+   "Stainless on stainless seizes.",
+   "The oxide breaks and the threads weld cold.",
+   "Grease for stainless, a nut of another grade, low speed; the torque of 8.8 screws does not hold.",
+   "bolt_joint, part_size"
+  ],
+  [
+   [
+    "stainless"
+   ],
+   "Stainless steel expands half as much more and bends back more.",
+   "Long welds distort, sheets spring.",
+   "Less heat, more tacks, larger overbend; sliding supports for long pipes.",
+   "sheet_bend, pipe_flexibility"
   ]
  ]
 }

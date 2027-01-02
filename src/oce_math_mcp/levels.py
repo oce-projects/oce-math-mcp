@@ -55,8 +55,8 @@ LEVELS: tuple[Level, ...] = (
     Level(19, "statistics: tests, intervals, regression, ANOVA, Bayes", ("statistics",)),
     Level(
         20,
-        "optimization: networks, transport, knapsack, QP, CPM; materials: data, choice, names, corrosion, wear, tests",
-        ("optimization", "material_choice"),
+        "optimization: networks, knapsack, QP, CPM; materials: data, choice, tests; drawing, tolerances, flat patterns",
+        ("optimization", "material_choice", "drawing_tolerances"),
     ),
     Level(21, "finance: loans, bonds, options, cost of capital, appraisal", ("finance",)),
     Level(
@@ -216,8 +216,8 @@ LEVELS: tuple[Level, ...] = (
     ),
     Level(
         53,
-        "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, motor faces, screws, bearings",
-        ("seals_flanges", "standard_parts"),
+        "seals, flanges, standard parts: O-rings, SAE and PN flanges, motor faces, screws, bearings; bars, tubes, splines",
+        ("seals_flanges", "standard_parts", "semifinished_parts"),
     ),
     Level(
         54,

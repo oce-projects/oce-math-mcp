@@ -12,10 +12,10 @@ formulas are written anew, tables come from public sources named in the data fil
 
 | Handbook | Topics | Covered | Partial | Missing | Other tool |
 | --- | --- | --- | --- | --- | --- |
-| Handbook of tables for designers | 222 | 104 | 72 | 45 | 1 |
-| Draughtsman's handbook | 14 | 3 | 6 | 5 | 0 |
-| Mechanical engineer's handbook | 112 | 99 | 13 | 0 | 0 |
-| **All** | **348** | **206** | **91** | **50** | **1** |
+| Handbook of tables for designers | 222 | 135 | 62 | 24 | 1 |
+| Draughtsman's handbook | 14 | 11 | 3 | 0 | 0 |
+| Mechanical engineer's handbook | 112 | 100 | 12 | 0 | 0 |
+| **All** | **348** | **246** | **77** | **24** | **1** |
 
 ## Steps
 
@@ -24,8 +24,8 @@ Each step is one or more versions. A topic becomes *covered* only with its tests
 | Step | Content | To complete | To write |
 | --- | --- | --- | --- |
 | 2 | Materials and physical tables: steels, irons, light alloys, copper, plastics, rubbers, resistance, elements, choice | 17 | 4 |
-| 3 | Tolerances and technical drawing: general, geometric, castings, rubber, threads; lines, symbols, views, developments | 19 | 20 |
-| 4 | Standard parts and semi-finished products: stainless fasteners, rivets, splines, undercuts, tapers, tubes, sheets, bars | 14 | 12 |
+| 3 | Tolerances and technical drawing: general, geometric, castings, rubber, threads; lines, symbols, views, developments | 9 | 1 |
+| 4 | Standard parts and semi-finished products: stainless fasteners, rivets, splines, undercuts, tapers, tubes, sheets, bars | 10 | 5 |
 | 5 | Bearings and industrial products: sizes of every kind, clearance, grease, couplings, locking hubs, actuators, flexures | 17 | 8 |
 | 6 | What is left of mathematics, gears, belts, chains and strength: units, face and hypoid gears, ribbed belts, hooks | 15 | 6 |
 | 7 | Machines, energy, heat, transport, safety: conveyors, lifts, furnaces, steam, turbines, fire fighting, welds | 9 | 0 |
@@ -37,20 +37,20 @@ Each step is one or more versions. A topic becomes *covered* only with its tests
 |  | Topic | Operations | To do | Step |
 | --- | --- | --- | --- | --- |
 | [x] | Computer aided drawing |  | a drawing program; this server gives the numbers |  |
-| [ ] | Sheet sizes, scales, title block |  | table of sizes and scales | 3 |
-| [ ] | Types and widths of lines |  | table and rule | 3 |
-| [-] | Projections: orthographic, axonometric, perspective | `camera_project` | axonometric and orthographic views of points | 3 |
-| [ ] | Rules of dimensioning |  | rules in design_rules | 3 |
-| [-] | Tolerances written on drawings | `iso_fit`, `tolerance_stack` | how they are written | 3 |
-| [ ] | Symbols of welds |  | table of symbols with the throat they ask | 3 |
-| [ ] | Conventional drawing of threads, gears, bearings, seals, hatching |  | rules | 3 |
-| [ ] | Lettering |  | table of heights | 3 |
+| [x] | Sheet sizes, scales, title block | `drawing_sheet` |  |  |
+| [x] | Types and widths of lines | `drawing_symbols`, `drawing_sheet` |  |  |
+| [x] | Projections: orthographic, axonometric, perspective | `camera_project`, `projection_views` |  |  |
+| [x] | Rules of dimensioning | `design_rules`, `drawing_symbols` |  |  |
+| [x] | Tolerances written on drawings | `iso_fit`, `tolerance_stack`, `drawing_symbols`, `design_rules` |  |  |
+| [x] | Symbols of welds | `drawing_symbols` |  |  |
+| [x] | Conventional drawing of threads, gears, bearings, seals, hatching | `drawing_symbols` |  |  |
+| [x] | Lettering | `drawing_sheet` |  |  |
 | [-] | Numerical control, manual programming | `gcode_arc`, `five_axis` | cycles and codes as a table | 3 |
 | [-] | Numerical control, automatic programming | `toolpath_offset`, `machining_time` | a CAM program is another tool | 3 |
 | [x] | Method of mechanical design | `project_guide`, `design_rules`, `design_name` |  |  |
 | [-] | Worked designs: harmonic motion, encoder, accelerometer | `cam_profile`, `strain_wave_gear` | encoder and accelerometer | 3 |
-| [ ] | Design with stainless steel |  | rules, table of grades | 3 |
-| [ ] | Drawing of structural steelwork |  | rules and symbols | 3 |
+| [x] | Design with stainless steel | `design_rules`, `material_data` |  |  |
+| [x] | Drawing of structural steelwork | `design_rules`, `drawing_symbols` |  |  |
 
 ### Mathematics
 
@@ -156,7 +156,7 @@ Each step is one or more versions. A topic becomes *covered* only with its tests
 | [x] | Set screws | `part_size`, `set_screw_hold` |  |  |
 | [x] | Hexagon screws | `part_size` |  |  |
 | [-] | Ends, runout and undercut of threads | `thread_geometry` | runout and undercut sizes | 4 |
-| [ ] | Stainless steel fasteners |  | classes A2-50 to A4-80 and their torque | 4 |
+| [x] | Stainless steel fasteners | `stainless_screw` |  |  |
 | [x] | Square, knurled, wing screws | `part_size` |  |  |
 | [x] | Studs | `part_size` |  |  |
 | [-] | Self tapping and self drilling screws | `part_size` | holes by sheet thickness | 4 |
@@ -171,16 +171,16 @@ Each step is one or more versions. A topic becomes *covered* only with its tests
 | [x] | Retaining rings | `circlip`, `part_size` |  |  |
 | [x] | Pins | `part_size` |  |  |
 | [x] | Clevis pins, split pins, rivets | `part_size`, `pin_joint` |  |  |
-| [ ] | Blind and tubular rivets |  | sizes, hole, grip, strength | 4 |
+| [-] | Blind and tubular rivets | `blind_rivet`, `riveted_joint` | sizes and strength by maker | 4 |
 | [x] | Keys | `key_joint`, `key_strength` |  |  |
-| [-] | Splined shafts | `key_joint` | sizes of straight and involute splines | 4 |
+| [x] | Splined shafts | `key_joint`, `involute_spline`, `part_size` |  |  |
 | [ ] | Undercuts, centre holes, shaft ends |  | three tables | 4 |
-| [-] | Tool tapers, compound angles | `cone_taper` | table of Morse tapers | 4 |
+| [-] | Tool tapers, compound angles | `cone_taper`, `part_size` | tapers 7/24 | 4 |
 | [x] | Room for spanners | `screw_space` |  |  |
-| [ ] | Grease nipples |  | sizes | 4 |
-| [ ] | Handwheels and knobs |  | sizes and torque by hand | 4 |
+| [x] | Grease nipples | `part_size` |  |  |
+| [-] | Handwheels and knobs | `part_size` | knobs and levers | 4 |
 | [-] | Shaft heights | `motor_frame` | series by itself | 4 |
-| [-] | Comparison of ANSI and ISO roughness | `surface_finish` | grades N1 to N12 | 4 |
+| [x] | Comparison of ANSI and ISO roughness | `surface_finish`, `roughness_process` |  |  |
 | [x] | O-rings and shaft seals | `oring_select`, `lip_seal` |  |  |
 | [-] | Screws for fine mechanics | `thread_size` | below M1.6 | 4 |
 
@@ -245,39 +245,39 @@ Each step is one or more versions. A topic becomes *covered* only with its tests
 |  | Topic | Operations | To do | Step |
 | --- | --- | --- | --- | --- |
 | [x] | ISO system of limits and fits | `iso_fit`, `fit_limits` |  |  |
-| [-] | Choice of a fit | `iso_fit`, `interference_fit` | recommended pairs by use | 3 |
-| [-] | Tolerances of threads, gauges | `thread_geometry` | 6g, 6H limits; go and no-go gauges | 3 |
-| [ ] | General tolerances |  | ISO 2768 classes f m c v and H K L | 3 |
-| [-] | Geometric tolerances | `position_tolerance` | general table and zone of each kind | 3 |
-| [ ] | Parts that are not rigid |  | rule | 3 |
+| [x] | Choice of a fit | `iso_fit`, `interference_fit`, `fit_choice` |  |  |
+| [x] | Tolerances of threads, gauges | `thread_geometry`, `thread_limits` |  |  |
+| [x] | General tolerances | `general_tolerance` |  |  |
+| [x] | Geometric tolerances | `position_tolerance`, `form_error`, `general_tolerance`, `drawing_symbols` |  |  |
+| [x] | Parts that are not rigid | `design_rules`, `drawing_symbols` |  |  |
 | [x] | Maximum and least material | `position_tolerance` |  |  |
-| [ ] | Datum systems |  | rule | 3 |
-| [ ] | Envelope requirement |  | rule and check | 3 |
+| [x] | Datum systems | `design_rules`, `form_error` |  |  |
+| [x] | Envelope requirement | `virtual_condition` |  |  |
 | [ ] | Tolerances of castings |  | grades | 3 |
-| [ ] | Tolerances of die cast aluminium |  | everything | 3 |
-| [ ] | Tolerances of rubber parts |  | classes M1 to M4 | 3 |
+| [x] | Tolerances of die cast aluminium | `general_tolerance` |  |  |
+| [x] | Tolerances of rubber parts | `general_tolerance` |  |  |
 | [-] | Cones and their tolerances | `cone_taper` | tolerance classes of angles | 3 |
-| [-] | Surface texture and its symbols | `surface_finish` | values by process, symbols | 3 |
+| [x] | Surface texture and its symbols | `surface_finish`, `roughness_process`, `drawing_symbols` |  |  |
 
 ### Semi-finished products
 
 |  | Topic | Operations | To do | Step |
 | --- | --- | --- | --- | --- |
-| [-] | Bright bars | `steel_profile` | sizes and tolerances h9 h11 | 4 |
-| [-] | Spring wire | `spring_helical` | strength by diameter of each grade | 4 |
+| [x] | Bright bars | `steel_profile`, `stock_weight`, `iso_fit` |  |  |
+| [-] | Spring wire | `spring_helical`, `spring_wire` | oil tempered and stainless wire | 4 |
 | [x] | Hot rolled bars | `steel_profile` |  |  |
-| [ ] | Stainless semi-finished products |  | sizes | 4 |
+| [x] | Stainless semi-finished products | `stock_weight`, `material_data` |  |  |
 | [ ] | Sheets and strips |  | thickness series, tolerances | 4 |
-| [-] | Steel tubes | `tube_pressure`, `part_size` | series of diameters and walls | 4 |
+| [x] | Steel tubes | `tube_pressure`, `part_size`, `stock_weight` |  |  |
 | [x] | Hot rolled sections | `steel_profile` |  |  |
 | [ ] | Tolerances of sections and bars |  | everything | 4 |
 | [x] | Hollow sections | `steel_profile` |  |  |
-| [ ] | Titanium products |  | everything | 4 |
-| [-] | Aluminium products | `slotted_profile` | sheets, tubes, bars | 4 |
-| [-] | Weight of semi-finished products | `steel_profile`, `solid_properties` | any material by name | 4 |
+| [x] | Titanium products | `stock_weight`, `material_data` |  |  |
+| [x] | Aluminium products | `slotted_profile`, `stock_weight`, `material_data` |  |  |
+| [x] | Weight of semi-finished products | `steel_profile`, `solid_properties`, `stock_weight` |  |  |
 | [ ] | Special steel sections, hollow bars |  | series of hollow bars | 4 |
 | [ ] | Aluminium forgings, wire, extruded and drawn bars |  | sizes, tolerances, strength by temper | 4 |
-| [ ] | Zinc sheets |  | everything | 4 |
+| [x] | Zinc sheets | `stock_weight`, `material_data` |  |  |
 
 ### Materials
 
@@ -321,18 +321,18 @@ Each step is one or more versions. A topic becomes *covered* only with its tests
 |  | Topic | Operations | To do | Step |
 | --- | --- | --- | --- | --- |
 | [-] | Geometric constructions | `circle_3pts`, `arc_fillet`, `feature_points` | polygons, ovals, tangents by points | 3 |
-| [-] | Projections of points, lines, solids | `camera_project`, `transform_4x4` | orthographic and axonometric views | 3 |
-| [-] | Sections of solids, intersections | `line_plane_intersect` | curve of two cylinders, cone and plane | 3 |
-| [ ] | Developments of sheet shapes |  | cylinder cut, cone, elbow, transition | 3 |
+| [x] | Projections of points, lines, solids | `camera_project`, `transform_4x4`, `projection_views` |  |  |
+| [-] | Sections of solids, intersections | `line_plane_intersect`, `sheet_development` | cone with plane and with cylinder | 3 |
+| [x] | Developments of sheet shapes | `sheet_development` |  |  |
 
 ### Rules and tolerances
 
 |  | Topic | Operations | To do | Step |
 | --- | --- | --- | --- | --- |
-| [ ] | Rules of drawing |  | see technical drawing | 3 |
+| [x] | Rules of drawing | `design_rules`, `drawing_symbols` |  |  |
 | [x] | ISO tolerances of sizes | `iso_fit`, `fit_limits` |  |  |
-| [-] | Geometric tolerances: form, direction, place, run-out | `position_tolerance` | zone and check of each kind | 3 |
-| [-] | State of surfaces | `surface_finish` | symbols, values by process | 3 |
+| [x] | Geometric tolerances: form, direction, place, run-out | `position_tolerance`, `form_error` |  |  |
+| [x] | State of surfaces | `surface_finish`, `roughness_process`, `drawing_symbols` |  |  |
 | [x] | Normal numbers and nominal sizes | `preferred_value` |  |  |
 
 ### Parts of machines
@@ -345,9 +345,9 @@ Each step is one or more versions. A topic becomes *covered* only with its tests
 
 |  | Topic | Operations | To do | Step |
 | --- | --- | --- | --- | --- |
-| [ ] | Simplified drawing |  | rules | 3 |
-| [ ] | Schematic drawing: hydraulic, pneumatic, electric, piping |  | table of symbols | 3 |
-| [ ] | Safety signs |  | shape, colour, size by distance | 3 |
+| [x] | Simplified drawing | `drawing_symbols` |  |  |
+| [x] | Schematic drawing: hydraulic, pneumatic, electric, piping | `drawing_symbols` |  |  |
+| [x] | Safety signs | `safety_sign` |  |  |
 
 ### Appendices
 
@@ -410,7 +410,7 @@ Each step is one or more versions. A topic becomes *covered* only with its tests
 
 |  | Topic | Operations | To do | Step |
 | --- | --- | --- | --- | --- |
-| [-] | Drawing of machines and products | `design_rules`, `iso_fit` | see technical drawing | 3 |
+| [x] | Drawing of machines and products | `design_rules`, `iso_fit`, `drawing_symbols`, `drawing_sheet` |  |  |
 | [x] | Criteria of turning, milling, drilling | `cnc_machining`, `machining_time`, `drilling_tapping`, `tool_life` |  |  |
 | [x] | Grinding, broaching, gear cutting | `grinding`, `gear_cutting` |  |  |
 | [-] | Casting, forging, pressing, rolling | `casting`, `deep_drawing`, `rolling`, `sheet_bend`, `forging` | rolling force, design of cast parts | 3 |

@@ -37,7 +37,14 @@ _EXTRA: dict[str, dict[str, float]] = {
     "unbalance": {"kg*m": 1.0, "kg*mm": 1e-3, "g*mm": 1e-6},
     "thermal_insulance": {"m2*K/W": 1.0},
     "line_load": {"N/m": 1.0, "kN/m": 1e3, "N/mm": 1e3},
-    "angular_velocity": {"rad/s": 1.0, "rpm": 2 * math.pi / 60},
+    "angular_velocity": {
+        "rad/s": 1.0,
+        "rpm": 2 * math.pi / 60,
+        "deg/s": math.pi / 180,
+        "rev/s": 2 * math.pi,
+        "1/min": math.pi / 30,
+        "rev/min": math.pi / 30,
+    },
     "velocity": {
         "m/min": 1 / 60,
         "mm/min": 1 / 60000,
@@ -422,8 +429,11 @@ def from_text(raw: Any) -> Any:
 def factor(unit: str, kind: str, key: str) -> float:
     if unit not in _EXTRA.get(kind, {}) and unit_factor(unit) is None:
         plain = _plain_unit(unit)
-        if plain in _EXTRA.get(kind, {}) or unit_factor(plain) is not None:
-            unit = plain
+        # D212: N*m, N.m and kN*m, as the answers write them, are Nm and kNm
+        for text in (plain, plain.replace("*", "").replace("N.m", "Nm"), plain.replace("l/", "L/")):
+            if text in _EXTRA.get(kind, {}) or unit_factor(text) is not None:
+                unit = text
+                break
     if unit in _EXTRA.get(kind, {}):
         return _EXTRA[kind][unit]
     found = unit_factor(unit)

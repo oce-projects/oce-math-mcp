@@ -1,0 +1,7 @@
+{
+ "stock_weight": [{"shape": "tube", "D": [48.3, "mm"], "t": [3.2, "mm"], "length": 1.2, "count": 14, "bar_length": 6}, {"shape": "sheet", "width": 1, "t": [3, "mm"], "length": 2, "material": "5083"}, {"shape": "round", "d": [30, "mm"], "length": [200, "mm"]}],
+ "involute_spline": [{"reference_d": [30, "mm"], "module": [1.25, "mm"], "teeth": 22, "T": [200, "N*m"], "length": [25, "mm"], "p_allowed": [60, "MPa"]}],
+ "spring_wire": [{"grade": "SH", "d": [2, "mm"], "stress": [700, "MPa"]}],
+ "blind_rivet": [{"d": [4, "mm"], "sheets": [[1.5, "mm"], [2, "mm"]], "F_shear": 3000, "shear_each": 1500}],
+ "stainless_screw": [{"size": "M8", "mu": 0.2, "F": 5000, "class": "70"}]
+}

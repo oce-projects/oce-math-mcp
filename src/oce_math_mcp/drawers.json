@@ -3067,6 +3067,39 @@
     }
   },
   {
+    "name": "drawing_tolerances",
+    "description": "Technical drawing and tolerances (D211). Params SI or [value, \"unit\"]. general_tolerance: kind (linear, radius, angle, flatness, perpendicularity, symmetry, runout, rubber_fixed, rubber_closure, die_cast_aluminium), class (m, K, M3), size. thread_limits: size M10 or M10x1, class 6g or 6H, measured_mid: limits of the diameters, GO and NO GO. form_error: kind (straightness, flatness, roundness, cylindricity, parallelism, perpendicularity, runout, total_runout), points, unit, datum_points or datum_axis, tolerance: smallest zone. virtual_condition: hole_min, hole_max, hole_tolerance, pin_min, pin_max, pin_tolerance, hole_actual, modifier: gauge size, bonus, whether pairs always go together. fit_choice: use (running, sliding, location, transition, press, bearing_inner, bearing_outer) or search, size, clearance_min, clearance_max: usual fits. drawing_sheet: length, width, height of the part, views 1 to 3, scale \"1:2\", sheet, smallest: sheet, scale, widths of lines, height of text. drawing_symbols: group (lines, dimensions, geometric, surface, welds, parts, hydraulic, electric, piping) or search. safety_sign: kind (prohibition, warning, mandatory, safe_condition, fire), distance, area: shape, colours, size. sheet_development: shape (cut_cylinder: D, h, angle_deg; cone: D, d, h; elbow: D, R, angle_deg, pieces; square_to_round: a, b, d, h; tee: D, d, h, angle_deg, offset), t, count: flat pattern. projection_views: points [[x, y, z], ...], view (isometric, dimetric, cavalier, cabinet, front, top, left...), full_scale: points on paper, true lengths. roughness_process: Ra, or grade N7, or process: who makes it, grade, microinches. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: general_tolerance: class, kind (linear|radius|angle|straightness|flatness|perpendicularity|symmetry|runout|rubber_fixed|rubber_closure|die_cast_aluminium), size; thread_limits: class, measured_mid, pitch, size; form_error: datum_axis, datum_points, kind (straightness|flatness|roundness|cylindricity|parallelism|perpendicularity|runout|total_runout), points, tolerance, unit (mm|um|m|in); virtual_condition: hole_actual, hole_max, hole_min, hole_tolerance, modifier (maximum_material|none), pin_actual, pin_max, pin_min, pin_tolerance; fit_choice: clearance_max, clearance_min, count, search, size, use; drawing_sheet: gap, height, length, scale, sheet, smallest, views (3|2|1), width; drawing_symbols: group, search; safety_sign: area, distance, factor, kind (prohibition|warning|mandatory|safe_condition|fire); sheet_development: D, R, a, angle_deg, b, count, d, h, offset, pieces, shape (cut_cylinder|cone|elbow|square_to_round|tee), t; projection_views: full_scale (yes|no), points, unit (mm|um|m|in), view; roughness_process: Ra, grade, process.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "general_tolerance",
+            "thread_limits",
+            "form_error",
+            "virtual_condition",
+            "fit_choice",
+            "drawing_sheet",
+            "drawing_symbols",
+            "safety_sign",
+            "sheet_development",
+            "projection_views",
+            "roughness_process"
+          ]
+        },
+        "params": {
+          "type": "object",
+          "description": "Inputs of the operation: a number in the SI unit, or [value, \"unit\"]. The keys of every operation are in the tool description."
+        }
+      },
+      "required": [
+        "operation",
+        "params"
+      ]
+    }
+  },
+  {
     "name": "reliability_production",
     "description": "Reliability, maintenance and production (D163). component_reliability: mtbf or shape and scale (Weibull), time, target; or a test: hours, failures, confidence. system_reliability: block {\"series\": [0.99, {\"parallel\": [0.9, 0.9]}, {\"k\": 2, \"of\": [...]}]}, common_cause. availability: mtbf, mttr, logistic_delay, preventive_hours, target: downtime a year, copies needed. spare_parts: mtbf or failure_rate, units, period, service_level: spares to keep. replacement_age: shape, scale, cost_planned, cost_failure: when to change a part before it breaks. inventory_lot: demand a year, order_cost, unit_cost, holding_rate, lead_time, demand_deviation, service_level: lot and reorder point. line_cycle: available_time, demand, task_times: takt and stations; planned_time, downtime, ideal_cycle, pieces, good_pieces: OEE. safety_function: category B, 1, 2, 3 or 4, mttf_d (years, each channel), dc, ccf_score; or pfh_parts with pl_parts for the chain; required a to e: performance level (PL) and if it is reached. backup_plan: data, daily_change, keep_fulls, daily_kept, compression, rate, window, copies: space and time. gauge_rr: data [operator][part][reading], tolerance: repeatability and reproducibility of a gauge. length_measurement: length, T_part, T_scale (to 20 C); thread_d, P (three wires); sine_bar, angle_deg: corrected measures. safety_distance: device light_curtain, beams, mat, two_hand or guard, t_device, t_logic, t_machine, resolution, distance: ISO 13855. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: component_reliability: confidence, failures, hours, mtbf, scale, shape, target, time, units; system_reliability: block, common_cause; availability: logistic_delay, mtbf, mttr, period, preventive_hours, target; spare_parts: failure_rate, mtbf, period, service_level, units; replacement_age: cost_failure, cost_planned, scale, shape; inventory_lot: demand, demand_deviation, holding_rate, lead_time, order_cost, periods_per_year, service_level, unit_cost; line_cycle: available_time, demand, downtime, good_pieces, ideal_cycle, pieces, planned_time, task_times; safety_function: beta, category (B|1|2|3|4), ccf_score, channels, dc, mission_time, mttf_d, mttf_d_2, mttf_d_test, pfh_parts, pl_parts, required, test_interval; backup_plan: compression, copies, daily_change, daily_kept, data, keep_fulls, rate, restore_rate, window; gauge_rr: data, sigma, tolerance; length_measurement: P, T_part, T_scale, abbe_offset, alpha_part, alpha_scale, angle_deg, blocks, length, misalign_deg, sine_bar, thread_d, tilt_deg, wire_d; safety_distance: device (light_curtain|beams|mat|two_hand|guard), distance, guard_opening, height, margin, resolution, t_device, t_logic, t_machine.",
     "parameters": {
@@ -3314,6 +3347,33 @@
             "case_gasket",
             "motor_mount_heat",
             "seat_pressure"
+          ]
+        },
+        "params": {
+          "type": "object",
+          "description": "Inputs of the operation: a number in the SI unit, or [value, \"unit\"]. The keys of every operation are in the tool description."
+        }
+      },
+      "required": [
+        "operation",
+        "params"
+      ]
+    }
+  },
+  {
+    "name": "semifinished_parts",
+    "description": "Semi-finished products and parts by standard (D212). Params SI or [value, \"unit\"]. stock_weight: shape (round, hexagon, flat, tube, square_tube, angle, sheet, disc, ring...), its sizes, length, count, material or density, bar_length, kerf, price: weight, bars to buy. involute_spline: reference_d, module, teeth, T, length, p_allowed, pin: sizes of shaft and hub, size over pins, pressure. spring_wire: grade SL, SM, SH, d, stress, load static or dynamic: strength of the wire, stress allowed. blind_rivet: d, sheets [t, ...], F_shear, F_pull, shear_each, pull_each (sheet of the maker), safety, grip_max: number, hole, grip, pitch. stainless_screw: size, class 50, 70 or 80, mu, use, F: torque and preload of A2 and A4 screws. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: stock_weight: D, a, b, bar_length, clamp, count, d, density, kerf, length, material, price, shape (round|square|hexagon|octagon|flat|tube|square_tube|rectangular_tube|angle|sheet|disc|ring|ball), t, width; involute_spline: T, length, load_share, module, p_allowed, pin, reference_d, teeth; spring_wire: d, grade (SL|SM|SH), load (static|dynamic), stress; blind_rivet: F_pull, F_shear, d, grip_max, pull_each, safety, shear_each, sheet_strength, sheets; stainless_screw: F, class, head_d, mu, size, use.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "stock_weight",
+            "involute_spline",
+            "spring_wire",
+            "blind_rivet",
+            "stainless_screw"
           ]
         },
         "params": {

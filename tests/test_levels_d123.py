@@ -44,7 +44,7 @@ FROZEN = {
     17: ("cnc",),
     18: ("control_signals", "outdoor_devices"),
     19: ("statistics",),
-    20: ("optimization", "material_choice"),
+    20: ("optimization", "material_choice", "drawing_tolerances"),
     21: ("finance",),
     22: ("vehicle_energy", "conveying_lifting"),
     23: ("information_codes",),
@@ -77,7 +77,7 @@ FROZEN = {
     50: ("building_services", "water_sun", "shelter_water"),
     51: ("oil_hydraulics", "hydraulic_systems"),
     52: ("hydraulic_parts", "machine_elements"),
-    53: ("seals_flanges", "standard_parts"),
+    53: ("seals_flanges", "standard_parts", "semifinished_parts"),
     54: ("hydraulic_limits", "strength_vibration"),
     55: ("home_energy", "hydrogen"),
 }

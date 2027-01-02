@@ -2,6 +2,17 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.64.0 - 2027-01-02
+
+Technical drawing, tolerances, semi-finished products (D211, D212).
+
+- **New drawer `drawing_tolerances`** in level 20: `general_tolerance`, `thread_limits`, `form_error`, `virtual_condition`, `fit_choice`, `drawing_sheet`,
+  `drawing_symbols`, `safety_sign`, `sheet_development`, `projection_views`, `roughness_process`.
+- **New drawer `semifinished_parts`** in level 53: `stock_weight`, `involute_spline`, `spring_wire`, `blind_rivet`, `stainless_screw`.
+- `part_size`: Morse tapers, ER collets, HSK, straight splines, EN 10220 and EN 10255 tubes, grease nipples, handwheels, paper sizes.
+- `design_rules`: 23 rules on drawings, tolerances, castings, stainless steel.
+- Fixed: `N*m`, `N.m`, `l/min` are read as units in every operation; new `deg/s`, `rev/s`, `1/min`.
+
 ## 0.63.0 - 2027-01-02
 
 Materials: data, choice, names, tests (D210).

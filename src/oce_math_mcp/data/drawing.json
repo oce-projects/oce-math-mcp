@@ -1,0 +1,1216 @@
+{
+"note": "General tolerances and roughness: public tables of makers and technical sites, compared where more than one was found. Fits and symbols: common workshop use, written for this server.",
+"general": {
+"linear": [
+[
+3.0,
+0.05,
+0.1,
+0.2,
+null
+],
+[
+6.0,
+0.05,
+0.1,
+0.3,
+0.5
+],
+[
+30.0,
+0.1,
+0.2,
+0.5,
+1
+],
+[
+120.0,
+0.15,
+0.3,
+0.8,
+1.5
+],
+[
+400.0,
+0.2,
+0.5,
+1.2,
+2.5
+],
+[
+1000.0,
+0.3,
+0.8,
+2,
+4
+],
+[
+2000.0,
+0.5,
+1.2,
+3,
+6
+],
+[
+4000.0,
+null,
+2,
+4,
+8
+]
+],
+"radius": [
+[
+3.0,
+0.2,
+0.2,
+0.4,
+0.4
+],
+[
+6.0,
+0.5,
+0.5,
+1.0,
+1.0
+],
+[
+1000000000.0,
+1.0,
+1.0,
+2.0,
+2.0
+]
+],
+"angle": [
+[
+10.0,
+1,
+1,
+1.5,
+3
+],
+[
+50.0,
+0.5,
+0.5,
+1,
+2
+],
+[
+120.0,
+0.3333333333,
+0.3333333333,
+0.5,
+1
+],
+[
+400.0,
+0.1666666667,
+0.1666666667,
+0.25,
+0.5
+],
+[
+1000000000.0,
+0.0833333333,
+0.0833333333,
+0.1666666667,
+0.3333333333
+]
+],
+"flatness": [
+[
+10.0,
+0.02,
+0.05,
+0.1
+],
+[
+30.0,
+0.05,
+0.1,
+0.2
+],
+[
+100.0,
+0.1,
+0.2,
+0.4
+],
+[
+300.0,
+0.2,
+0.4,
+0.8
+],
+[
+1000.0,
+0.3,
+0.6,
+1.2
+],
+[
+3000.0,
+0.4,
+0.8,
+1.6
+]
+],
+"perpendicularity": [
+[
+100.0,
+0.2,
+0.4,
+0.6
+],
+[
+300.0,
+0.3,
+0.6,
+1.0
+],
+[
+1000.0,
+0.4,
+0.8,
+1.5
+],
+[
+3000.0,
+0.5,
+null,
+2.0
+]
+],
+"symmetry": [
+[
+100.0,
+0.5,
+0.6,
+0.6
+],
+[
+300.0,
+0.5,
+0.6,
+1.0
+],
+[
+1000.0,
+0.5,
+0.8,
+1.5
+],
+[
+3000.0,
+0.5,
+1.0,
+2.0
+]
+],
+"rubber_fixed": [
+[
+4.0,
+0.08,
+0.1,
+0.25,
+0.5
+],
+[
+6.3,
+0.1,
+0.15,
+0.25,
+0.5
+],
+[
+10.0,
+0.1,
+0.2,
+0.3,
+0.7
+],
+[
+16.0,
+0.15,
+0.2,
+0.4,
+0.8
+],
+[
+25.0,
+0.2,
+0.25,
+0.5,
+1.0
+],
+[
+40.0,
+0.2,
+0.35,
+0.6,
+1.3
+],
+[
+63.0,
+0.25,
+0.4,
+0.8,
+1.6
+],
+[
+100.0,
+0.35,
+0.5,
+1.0,
+2.0
+],
+[
+160.0,
+0.4,
+0.7,
+1.3,
+2.5
+]
+],
+"rubber_closure": [
+[
+4.0,
+0.1,
+0.15,
+0.4,
+0.5
+],
+[
+6.3,
+0.12,
+0.2,
+0.4,
+0.5
+],
+[
+10.0,
+0.15,
+0.2,
+0.5,
+0.7
+],
+[
+16.0,
+0.2,
+0.25,
+0.6,
+0.8
+],
+[
+25.0,
+0.2,
+0.35,
+0.8,
+1.0
+],
+[
+40.0,
+0.25,
+0.4,
+1.0,
+1.3
+],
+[
+63.0,
+0.35,
+0.5,
+1.3,
+1.6
+],
+[
+100.0,
+0.4,
+0.7,
+1.6,
+2.0
+],
+[
+160.0,
+0.5,
+0.8,
+2.0,
+2.5
+]
+]
+},
+"roughness": [
+[
+"sand casting, hot rolling, flame cutting",
+12.5,
+25
+],
+[
+"forging",
+3.2,
+12.5
+],
+[
+"sawing, planing, shaping, permanent mould casting, investment casting, chemical milling, EDM",
+1.6,
+25
+],
+[
+"milling, broaching, reaming, die casting, extruding, cold rolling, drawing, laser cutting",
+0.8,
+6.3
+],
+[
+"boring, turning",
+0.4,
+6.3
+],
+[
+"barrel finishing, electrolytic grinding, roller burnishing",
+0.2,
+0.8
+],
+[
+"grinding, polishing, honing, electropolishing",
+0.1,
+1.6
+],
+[
+"lapping",
+0.05,
+0.4
+],
+[
+"superfinishing",
+0.025,
+0.2
+]
+],
+"fits": [
+[
+"H11",
+"c11",
+"running",
+"loose running, dirt, heat, farm machines"
+],
+[
+"H9",
+"d9",
+"running",
+"free running, large speed or change of temperature, long shafts"
+],
+[
+"H8",
+"e8",
+"running",
+"easy running, shafts on several bearings"
+],
+[
+"H8",
+"f7",
+"running",
+"running with oil film, plain bearings, gearboxes"
+],
+[
+"H7",
+"f6",
+"running",
+"close running, accurate shafts with oil"
+],
+[
+"H7",
+"g6",
+"sliding",
+"sliding and turning without play that is felt, spools, guides, clutch"
+],
+[
+"H8",
+"h9",
+"sliding",
+"slides by hand, spacers, pulleys with key"
+],
+[
+"H7",
+"h6",
+"location",
+"location with hand assembly, parts often taken apart, spigots"
+],
+[
+"H8",
+"h7",
+"location",
+"location of large parts, covers, flanges"
+],
+[
+"H11",
+"h11",
+"location",
+"rough parts, welded frames, spacers"
+],
+[
+"H7",
+"js6",
+"transition",
+"light taps, parts often taken apart, pulleys, wheels"
+],
+[
+"H7",
+"k6",
+"transition",
+"wooden mallet, gears and couplings with key, pins"
+],
+[
+"H7",
+"m6",
+"transition",
+"hammer, dowel pins, parts seldom taken apart, with key"
+],
+[
+"H7",
+"n6",
+"transition",
+"press by hand, bushes, gears with key under shocks"
+],
+[
+"H7",
+"p6",
+"press",
+"light press for location, bronze bushes in a housing"
+],
+[
+"H7",
+"r6",
+"press",
+"medium press, bushes in steel and iron"
+],
+[
+"H7",
+"s6",
+"press",
+"hard press or heat, hubs without key for small torque"
+],
+[
+"H8",
+"u8",
+"press",
+"shrink fit, heat the hub, large torque without key"
+],
+[
+null,
+"k6 shaft",
+"bearing_inner",
+"ball bearing, shaft turns, normal load, up to 100 mm"
+],
+[
+null,
+"k5 shaft",
+"bearing_inner",
+"ball bearing, shaft turns, light load and accuracy, up to 40 mm j6"
+],
+[
+null,
+"m6 shaft",
+"bearing_inner",
+"roller bearing, shaft turns, normal and heavy load"
+],
+[
+null,
+"n6 shaft",
+"bearing_inner",
+"roller bearing, shaft turns, heavy load and shocks, clearance C3"
+],
+[
+null,
+"g6 shaft",
+"bearing_inner",
+"shaft stands, ring free to slide, wheel on a fixed axle"
+],
+[
+null,
+"h6 shaft",
+"bearing_inner",
+"shaft stands, tension pulleys"
+],
+[
+null,
+"H7 housing",
+"bearing_outer",
+"housing stands, normal load, ring free to slide with heat"
+],
+[
+null,
+"J7 housing",
+"bearing_outer",
+"housing stands, better guide, ring that can hardly slide"
+],
+[
+null,
+"M7 housing",
+"bearing_outer",
+"housing turns, light load, tension pulleys"
+],
+[
+null,
+"N7 housing",
+"bearing_outer",
+"housing turns, normal load, wheel hubs with ball bearings"
+],
+[
+null,
+"P7 housing",
+"bearing_outer",
+"housing turns, heavy load, thin housing, wheel hubs with roller bearings"
+]
+],
+"symbols": {
+"lines": [
+[
+"continuous wide",
+"solid line, 0.5 or 0.7 mm",
+"edges and outlines that are seen"
+],
+[
+"continuous narrow",
+"solid line, half as wide",
+"dimension lines, extension lines, leaders, hatching, root of a thread"
+],
+[
+"freehand or zigzag narrow",
+"wavy or with zigzag",
+"end of a part that is cut or broken off"
+],
+[
+"dashed narrow",
+"short dashes",
+"edges that are hidden"
+],
+[
+"chain narrow",
+"long dash, dot",
+"centre lines, axes, pitch circle of gears and holes"
+],
+[
+"chain wide",
+"long dash, dot, wide",
+"a surface with a special treatment or requirement"
+],
+[
+"chain narrow with wide ends",
+"long dash, dot, thick at the ends and at the turns",
+"place of a cutting plane, with letters and arrows of the view"
+],
+[
+"chain double dot narrow",
+"long dash, two dots",
+"parts beside, extreme places of a moving part, shape before forming, centre of gravity"
+]
+],
+"dimensions": [
+[
+"diameter",
+"circle with a slanted bar before the number",
+"the size is a diameter"
+],
+[
+"R",
+"letter R before the number",
+"radius, drawn from the centre"
+],
+[
+"S with diameter or R",
+"S before the diameter or the R",
+"sphere"
+],
+[
+"square",
+"small square before the number",
+"side of a square section"
+],
+[
+"t",
+"t= before the number",
+"thickness of a flat part shown in one view"
+],
+[
+"C or 45 degrees",
+"2x45 or C2",
+"chamfer, size by angle"
+],
+[
+"number in brackets",
+"(50)",
+"auxiliary size, only for information, not checked"
+],
+[
+"number in a box",
+"50 in a rectangle",
+"theoretically exact size: its tolerance is in the geometric frame"
+],
+[
+"number underlined",
+"line under the number",
+"size not in scale"
+],
+[
+"number in an oval",
+"rounded frame round the number",
+"size checked with special care by who receives the piece"
+],
+[
+"4x",
+"number of times before the size",
+"the same feature repeated"
+],
+[
+"arc",
+"small arc over or before the number",
+"length along an arc"
+],
+[
+"depth, counterbore, countersink",
+"arrow down on a line, square bracket, V",
+"depth of a hole, flat bottomed seat, conical seat"
+]
+],
+"geometric": [
+[
+"straightness",
+"a horizontal line",
+"every line stays between two parallel lines; no datum"
+],
+[
+"flatness",
+"a parallelogram",
+"the surface stays between two parallel planes; no datum"
+],
+[
+"circularity",
+"a circle",
+"every section stays between two circles with one centre; no datum"
+],
+[
+"cylindricity",
+"a circle between two slanted lines",
+"the surface stays between two cylinders with one axis; no datum"
+],
+[
+"profile of a line",
+"an open arc",
+"every line stays in a band round its true shape, with or without datum"
+],
+[
+"profile of a surface",
+"a half circle closed below",
+"the surface stays in a band round its true shape, with or without datum"
+],
+[
+"parallelism",
+"two slanted lines",
+"zone parallel to the datum"
+],
+[
+"perpendicularity",
+"an upside down T",
+"zone at 90 degrees to the datum"
+],
+[
+"angularity",
+"an acute angle",
+"zone at the angle in the box from the datum"
+],
+[
+"position",
+"a circle with a cross",
+"centre within a zone round its exact place; write the diameter sign for a round zone"
+],
+[
+"concentricity, coaxiality",
+"two circles one in the other",
+"axis within a cylinder round the datum axis"
+],
+[
+"symmetry",
+"three lines, the middle one longer",
+"middle plane within a zone round the datum plane"
+],
+[
+"circular run-out",
+"a slanted arrow",
+"dial gauge at one place, one turn on the datum axis"
+],
+[
+"total run-out",
+"two slanted arrows joined",
+"dial gauge moved along while the part turns"
+],
+[
+"datum",
+"a triangle on the surface with a letter in a box",
+"surface or axis from which the others are measured; beside a dimension line it is the axis"
+],
+[
+"M in a circle",
+"after the tolerance or the datum",
+"maximum material: the tolerance grows when the hole is larger or the pin smaller"
+],
+[
+"L in a circle",
+"after the tolerance",
+"least material: keeps a wall thick enough"
+],
+[
+"E in a circle",
+"after a size",
+"envelope: perfect form at the maximum material"
+],
+[
+"P in a circle",
+"after the tolerance",
+"zone outside the part, for the length of a pin or a screw"
+],
+[
+"F in a circle",
+"after the tolerance",
+"free state of a part that is not rigid"
+],
+[
+"CZ",
+"after the tolerance",
+"one zone for several surfaces"
+]
+],
+"surface": [
+[
+"open tick",
+"a tick with two legs",
+"any process is allowed"
+],
+[
+"closed tick",
+"a tick with a bar that closes the top",
+"material must be removed: turned, milled, ground"
+],
+[
+"tick with circle",
+"a tick with a circle inside",
+"material must not be removed: as cast, as rolled"
+],
+[
+"Ra 1.6",
+"number after the tick",
+"largest mean roughness in micrometres"
+],
+[
+"U and L",
+"before the number",
+"upper and lower limit"
+],
+[
+"= in the symbol",
+"lay",
+"marks of the tool parallel to the view plane"
+],
+[
+"perpendicular sign",
+"lay",
+"marks at right angles to the view plane"
+],
+[
+"X",
+"lay",
+"marks crossed in two directions, honing"
+],
+[
+"M",
+"lay",
+"marks in many directions"
+],
+[
+"C",
+"lay",
+"circles round the centre, facing"
+],
+[
+"R lay",
+"lay",
+"rays from the centre"
+],
+[
+"tick with a circle at the corner",
+"all round",
+"the same for all the surfaces of the outline"
+]
+],
+"welds": [
+[
+"fillet",
+"a right triangle",
+"fillet weld; a is the throat, z the leg, z = 1.414 a"
+],
+[
+"square butt",
+"two parallel lines",
+"butt weld on straight edges, thin sheet, one side to 3 or 4 mm"
+],
+[
+"single V",
+"a V",
+"butt weld with two slanted edges, from about 3 to 10 mm"
+],
+[
+"double V",
+"an X",
+"both sides, for thick plate, less distortion"
+],
+[
+"single bevel",
+"a V with one side straight",
+"one slanted edge, T and corner joints"
+],
+[
+"single V with broad root face",
+"a Y",
+"partly slanted edges, not full penetration if not asked"
+],
+[
+"U",
+"a U",
+"thick plate, less filler, machined edges"
+],
+[
+"J",
+"a J",
+"as U with one edge"
+],
+[
+"backing run",
+"a half circle below",
+"run on the back of the root"
+],
+[
+"plug",
+"a rectangle open below",
+"hole in the upper plate filled with weld"
+],
+[
+"spot",
+"a circle",
+"resistance spot weld on the line; projection weld if it is on one side"
+],
+[
+"seam",
+"a circle with two lines across",
+"line of welded spots that seals"
+],
+[
+"dashed line beside the solid",
+"a second line, dashed",
+"symbol on the solid line: weld on the arrow side; on the dashed one: other side"
+],
+[
+"circle at the elbow",
+"a circle where the arrow bends",
+"weld all round"
+],
+[
+"flag",
+"a flag at the elbow",
+"weld made on site"
+],
+[
+"a5",
+"letter and number before the symbol",
+"throat 5 mm"
+],
+[
+"z7",
+"letter and number before the symbol",
+"leg 7 mm"
+],
+[
+"5x50 (100)",
+"after the symbol",
+"5 pieces 50 mm long, 100 mm between them"
+],
+[
+"number after the fork",
+"111, 135, 141",
+"process: 111 stick, 135 MAG, 141 TIG"
+],
+[
+"flat, convex, concave",
+"a line, an arc up, an arc down on the symbol",
+"finish of the face of the weld"
+]
+],
+"parts": [
+[
+"thread outside",
+"wide line at the crest, narrow line at the root, three quarters of a circle in the end view",
+"screw: the hatching reaches the wide line"
+],
+[
+"thread inside",
+"wide line at the bore, narrow line at the outside, three quarters of a circle",
+"nut: the hatching crosses the narrow line to the bore"
+],
+[
+"gear",
+"outline at the tip, chain line at the pitch circle, root only in section",
+"teeth are never drawn nor cut lengthwise"
+],
+[
+"bearing",
+"a square outline with a cross in the middle",
+"any rolling bearing, simplified"
+],
+[
+"seal",
+"outline with a slanted line in the direction that seals",
+"lip seal, simplified"
+],
+[
+"spring",
+"a zigzag line",
+"any coil spring, simplified"
+],
+[
+"spline",
+"outline at the tip, narrow line at the root",
+"shaft with splines, with its name by standard"
+],
+[
+"knurl",
+"a few crossed lines at the edge",
+"knurled surface, RAA straight, RGE crossed"
+],
+[
+"hatching",
+"narrow lines at 45 degrees",
+"cut surface: one direction for a part, the opposite for the next one"
+],
+[
+"black section",
+"filled",
+"thin sections such as sheets and gaskets"
+],
+[
+"not cut lengthwise",
+"no hatching",
+"screws, nuts, washers, pins, keys, shafts, balls, ribs, spokes"
+]
+],
+"hydraulic": [
+[
+"pump",
+"a circle with a full triangle that points out",
+"a second triangle inward: pump and motor; an arrow across: variable"
+],
+[
+"hydraulic motor",
+"a circle with a full triangle that points in",
+"turns with oil"
+],
+[
+"compressor",
+"a circle with an empty triangle that points out",
+"empty triangle: air, full triangle: oil"
+],
+[
+"cylinder",
+"a rectangle with a piston and a rod",
+"double acting with two ports, single acting with one port and a spring"
+],
+[
+"relief valve",
+"a square with an arrow beside the line, spring, dashed pilot from the inlet",
+"closed at rest, opens with the pressure of the inlet"
+],
+[
+"pressure reducer",
+"a square with an arrow on the line, pilot from the outlet",
+"open at rest, keeps the pressure of the outlet"
+],
+[
+"check valve",
+"a ball on a seat V",
+"free in one way"
+],
+[
+"pilot check valve",
+"check valve with a dashed line",
+"opens backwards with a pilot"
+],
+[
+"throttle",
+"two arcs that narrow the line",
+"an arrow across: adjustable"
+],
+[
+"directional valve 4/3",
+"three squares side by side, arrows inside",
+"4 ports P T A B, 3 places; the middle one is the rest"
+],
+[
+"filter",
+"a diamond with a dashed line",
+"oil or air filter"
+],
+[
+"cooler",
+"a diamond with two arrows out",
+"arrows inward: heater"
+],
+[
+"accumulator",
+"an oval with a line across",
+"triangle empty: gas"
+],
+[
+"tank",
+"an open rectangle",
+"return above or below the level"
+],
+[
+"solenoid",
+"a small rectangle with a slanted line",
+"moves the valve with current"
+],
+[
+"gauge",
+"a circle with a hand",
+"pressure gauge"
+],
+[
+"working line, pilot line",
+"solid, dashed",
+"a dash and dot line goes round the parts of one block"
+]
+],
+"electric": [
+[
+"resistor",
+"a rectangle",
+"in the American way a zigzag"
+],
+[
+"capacitor",
+"two parallel lines",
+"one curved or with +: electrolytic"
+],
+[
+"inductor",
+"half circles in a row or a full rectangle",
+"two of them with a line: transformer"
+],
+[
+"diode",
+"a triangle against a bar",
+"current goes as the triangle points; arrows out: LED"
+],
+[
+"fuse",
+"a rectangle with a line through",
+"protects the cable"
+],
+[
+"battery",
+"a long and a short line",
+"long line is the plus"
+],
+[
+"earth",
+"three lines one shorter than the other",
+"protective earth, in a circle PE"
+],
+[
+"contact NO",
+"a line open from the other",
+"closes when it works; 13-14"
+],
+[
+"contact NC",
+"a line that touches and passes the other",
+"opens when it works; 11-12 or 21-22"
+],
+[
+"relay coil",
+"a rectangle with A1 and A2",
+"K in the name"
+],
+[
+"motor",
+"a circle with M",
+"3 and ~ below: three phase"
+],
+[
+"lamp",
+"a circle with a cross",
+"signal lamp, H in the name"
+],
+[
+"circuit breaker",
+"a contact with a cross and two curves",
+"thermal and magnetic"
+],
+[
+"residual current device",
+"a contact with a ring round the wires",
+"trips with a leak to earth"
+]
+],
+"piping": [
+[
+"valve",
+"two triangles point to point",
+"full ball in the middle: ball valve; a bar: gate; filled: closed at rest"
+],
+[
+"check valve pipe",
+"two triangles, one filled, or a slanted line with a dot",
+"flow in one way"
+],
+[
+"three way valve",
+"three triangles point to point",
+"mixes or shares"
+],
+[
+"safety valve",
+"a valve at an angle with a spring",
+"opens at its set pressure"
+],
+[
+"actuator M, S, diaphragm",
+"a circle with M, a square with S, a dome on the stem",
+"motor, solenoid, air"
+],
+[
+"instrument",
+"a circle with letters",
+"first letter what is measured: P pressure, T temperature, F flow, L level; then I shows, C controls, R records, S switches, A alarm, T sends"
+],
+[
+"centrifugal pump",
+"a circle with a tangent outlet",
+"pump"
+],
+[
+"heat exchanger",
+"a circle or a rectangle with a zigzag",
+"exchanger"
+],
+[
+"reducer",
+"a trapezoid",
+"change of diameter"
+],
+[
+"flange, weld, screwed",
+"two lines, a dot, one line",
+"kind of the joint"
+]
+]
+}
+}

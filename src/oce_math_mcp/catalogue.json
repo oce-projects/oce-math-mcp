@@ -3193,7 +3193,7 @@
  "transportation": {
   "tool": "eng_calc",
   "subject": "optimization",
-  "title": "optimization: networks, transport, knapsack, QP, CPM; materials: data, choice, names, corrosion, wear, tests",
+  "title": "optimization: networks, knapsack, QP, CPM; materials: data, choice, tests; drawing, tolerances, flat patterns",
   "what": "transport of goods from depots to customers at least cost",
   "about": "supply, demand, cost (rows x columns), maximize",
   "keys": "cost, demand, maximize, supply"
@@ -3201,7 +3201,7 @@
  "assignment": {
   "tool": "eng_calc",
   "subject": "optimization",
-  "title": "optimization: networks, transport, knapsack, QP, CPM; materials: data, choice, names, corrosion, wear, tests",
+  "title": "optimization: networks, knapsack, QP, CPM; materials: data, choice, tests; drawing, tolerances, flat patterns",
   "what": "assign jobs to workers at least cost",
   "about": "cost matrix, maximize. Graphs: edges [[from, to, weight or capacity]], nodes are numbers or names",
   "keys": "cost, maximize"
@@ -3209,7 +3209,7 @@
  "shortest_path": {
   "tool": "eng_calc",
   "subject": "optimization",
-  "title": "optimization: networks, transport, knapsack, QP, CPM; materials: data, choice, names, corrosion, wear, tests",
+  "title": "optimization: networks, knapsack, QP, CPM; materials: data, choice, tests; drawing, tolerances, flat patterns",
   "what": "shortest path in a graph, route",
   "about": "edges, source, target, directed (default true; negative weights by Bellman-Ford)",
   "keys": "directed, edges, source, target"
@@ -3217,7 +3217,7 @@
  "max_flow": {
   "tool": "eng_calc",
   "subject": "optimization",
-  "title": "optimization: networks, transport, knapsack, QP, CPM; materials: data, choice, names, corrosion, wear, tests",
+  "title": "optimization: networks, knapsack, QP, CPM; materials: data, choice, tests; drawing, tolerances, flat patterns",
   "what": "maximum flow in a network",
   "about": "edges, source, sink (min cut too)",
   "keys": "edges, sink, source"
@@ -3225,7 +3225,7 @@
  "min_spanning_tree": {
   "tool": "eng_calc",
   "subject": "optimization",
-  "title": "optimization: networks, transport, knapsack, QP, CPM; materials: data, choice, names, corrosion, wear, tests",
+  "title": "optimization: networks, knapsack, QP, CPM; materials: data, choice, tests; drawing, tolerances, flat patterns",
   "what": "minimum spanning tree, shortest cabling that joins all points",
   "about": "edges, maximize",
   "keys": "edges, maximize"
@@ -3233,7 +3233,7 @@
  "knapsack": {
   "tool": "eng_calc",
   "subject": "optimization",
-  "title": "optimization: networks, transport, knapsack, QP, CPM; materials: data, choice, names, corrosion, wear, tests",
+  "title": "optimization: networks, knapsack, QP, CPM; materials: data, choice, tests; drawing, tolerances, flat patterns",
   "what": "knapsack, choose items within a budget or weight",
   "about": "values, weights (integers), capacity, kind zero_one, bounded (counts) or unbounded",
   "keys": "capacity, counts, kind (zero_one|bounded|unbounded), values, weights"
@@ -3241,7 +3241,7 @@
  "quadratic_program": {
   "tool": "eng_calc",
   "subject": "optimization",
-  "title": "optimization: networks, transport, knapsack, QP, CPM; materials: data, choice, names, corrosion, wear, tests",
+  "title": "optimization: networks, knapsack, QP, CPM; materials: data, choice, tests; drawing, tolerances, flat patterns",
   "what": "quadratic programming",
   "about": "Q, c, A_eq, b_eq, A_ub, b_ub (convex, KKT multipliers)",
   "keys": "A_eq, A_ub, Q, b_eq, b_ub, c"
@@ -3249,7 +3249,7 @@
  "critical_path": {
   "tool": "eng_calc",
   "subject": "optimization",
-  "title": "optimization: networks, transport, knapsack, QP, CPM; materials: data, choice, names, corrosion, wear, tests",
+  "title": "optimization: networks, knapsack, QP, CPM; materials: data, choice, tests; drawing, tolerances, flat patterns",
   "what": "project schedule, critical path, duration of activities, PERT",
   "about": "activities [{name, duration or optimistic, most_likely, pessimistic, after}]. General LP and MILP: math_numeric linprog",
   "keys": "activities"
@@ -3257,7 +3257,7 @@
  "game_matrix": {
   "tool": "eng_calc",
   "subject": "optimization",
-  "title": "optimization: networks, transport, knapsack, QP, CPM; materials: data, choice, names, corrosion, wear, tests",
+  "title": "optimization: networks, knapsack, QP, CPM; materials: data, choice, tests; drawing, tolerances, flat patterns",
   "what": "matrix game, Nash strategy",
   "about": "payoff of the row player, payoff_column when the game is not zero-sum, rows, columns: equilibria and mixed strategies",
   "keys": "columns, payoff, payoff_column, rows",
@@ -3284,7 +3284,7 @@
  "cutting_stock": {
   "tool": "eng_calc",
   "subject": "optimization",
-  "title": "optimization: networks, transport, knapsack, QP, CPM; materials: data, choice, names, corrosion, wear, tests",
+  "title": "optimization: networks, knapsack, QP, CPM; materials: data, choice, tests; drawing, tolerances, flat patterns",
   "what": "cut list: bars, planks, plywood panels and sheets needed, cutting plan, waste, nesting",
   "about": "pieces [[length, number], ...] with stock a length, or [[width, height, number], ...] with stock [width, height], kerf, price: bars or sheets needed, cutting patterns",
   "keys": "kerf, pieces, price, rotate (yes|no), stock",
@@ -3311,7 +3311,7 @@
  "pareto_front": {
   "tool": "eng_calc",
   "subject": "optimization",
-  "title": "optimization: networks, transport, knapsack, QP, CPM; materials: data, choice, names, corrosion, wear, tests",
+  "title": "optimization: networks, knapsack, QP, CPM; materials: data, choice, tests; drawing, tolerances, flat patterns",
   "what": "compare options with several goals, Pareto front, trade-off, best compromise",
   "about": "options {name: [values]}, goals [min, max], weights: options that no other beats",
   "keys": "goals, options, weights",
@@ -3339,7 +3339,7 @@
  "buy_or_rent": {
   "tool": "eng_calc",
   "subject": "optimization",
-  "title": "optimization: networks, transport, knapsack, QP, CPM; materials: data, choice, names, corrosion, wear, tests",
+  "title": "optimization: networks, knapsack, QP, CPM; materials: data, choice, tests; drawing, tolerances, flat patterns",
   "what": "buy or rent, lease or purchase, life cycle cost, break-even years",
   "about": "price, residual, upkeep, rent, years, rate, inflation: cheaper choice",
   "keys": "energy_buy, energy_rent, inflation, price, rate, rent, residual, upkeep, years",
@@ -10130,7 +10130,7 @@
  "material_data": {
   "tool": "eng_calc",
   "subject": "material_choice",
-  "title": "optimization: networks, transport, knapsack, QP, CPM; materials: data, choice, names, corrosion, wear, tests",
+  "title": "optimization: networks, knapsack, QP, CPM; materials: data, choice, tests; drawing, tolerances, flat patterns",
   "what": "data of a material: tensile and yield strength, density, equivalent name of a steel, stainless, cast iron, aluminium, copper, titanium, plastic, rubber; heating value of a gas or fuel, density and speed of sound of a substance, Mohs hardness",
   "about": "name (S355J2, 1.4301, 42CrMo4, 6082, POM, NBR, copper) or group, with size, condition: strength, E, density, expansion, conductivity, service temperature, source",
   "keys": "condition, count, group, name, size",
@@ -10145,7 +10145,7 @@
  "material_select": {
   "tool": "eng_calc",
   "subject": "material_choice",
-  "title": "optimization: networks, transport, knapsack, QP, CPM; materials: data, choice, names, corrosion, wear, tests",
+  "title": "optimization: networks, knapsack, QP, CPM; materials: data, choice, tests; drawing, tolerances, flat patterns",
   "what": "choice of a material by index of merit, light and strong or stiff, spring, cheap",
   "about": "goal (light_strong_beam, light_stiff_panel, spring, flexure, heat_sink, ...), groups, size, yield_min, E_min, density_max, T_service, magnetic, prices: the best of the table",
   "keys": "E_min, T_service, conductivity_min, count, density_max, elongation_min, goal (light_strong_tie|light_strong_beam|light_strong_panel|light_stiff_tie|light_stiff_beam|light_stiff_panel|spring|flexure|heat_sink|still_with_heat|least_thermal_stress), groups, magnetic (yes|no), prices, size, tensile_min, yield_min",
@@ -10169,7 +10169,7 @@
  "material_name": {
   "tool": "eng_calc",
   "subject": "material_choice",
-  "title": "optimization: networks, transport, knapsack, QP, CPM; materials: data, choice, names, corrosion, wear, tests",
+  "title": "optimization: networks, knapsack, QP, CPM; materials: data, choice, tests; drawing, tolerances, flat patterns",
   "what": "meaning of the name of a steel or an alloy: what the letters and numbers mean, EN 10027, temper, treatment",
   "about": "name: what the name of a steel, cast iron, aluminium or copper alloy says",
   "keys": "name",
@@ -10180,7 +10180,7 @@
  "chemical_resistance": {
   "tool": "eng_calc",
   "subject": "material_choice",
-  "title": "optimization: networks, transport, knapsack, QP, CPM; materials: data, choice, names, corrosion, wear, tests",
+  "title": "optimization: networks, knapsack, QP, CPM; materials: data, choice, tests; drawing, tolerances, flat patterns",
   "what": "which rubber or plastic is resistant to an acid, oil, fuel, solvent: chemical resistance of NBR, EPDM, FKM, PVC, PP",
   "about": "medium, material, T: which rubbers and plastics resist",
   "keys": "T, material, medium",
@@ -10192,7 +10192,7 @@
  "corrosion_rate": {
   "tool": "eng_calc",
   "subject": "material_choice",
-  "title": "optimization: networks, transport, knapsack, QP, CPM; materials: data, choice, names, corrosion, wear, tests",
+  "title": "optimization: networks, knapsack, QP, CPM; materials: data, choice, tests; drawing, tolerances, flat patterns",
   "what": "corrosion in a year, allowance of thickness, galvanic couple",
   "about": "mass_loss with area, time, density; or current_density with M, electrons, cathode_ratio; or rate; thickness, life: loss in a year, allowance",
   "keys": "M, area, cathode_ratio, current_density, density, electrons, life, mass_loss, rate, thickness, time",
@@ -10223,7 +10223,7 @@
  "wear_rate": {
   "tool": "eng_calc",
   "subject": "material_choice",
-  "title": "optimization: networks, transport, knapsack, QP, CPM; materials: data, choice, names, corrosion, wear, tests",
+  "title": "optimization: networks, knapsack, QP, CPM; materials: data, choice, tests; drawing, tolerances, flat patterns",
   "what": "wear by sliding, Archard, abrasion, wear factor from a test",
   "about": "F, K with hardness or k or volume (test), distance or speed with time, area, depth_max: volume, depth, distance allowed",
   "keys": "F, K, area, depth_max, distance, duty, hardness, k, speed, time, volume",
@@ -10251,7 +10251,7 @@
  "tensile_test": {
   "tool": "eng_calc",
   "subject": "material_choice",
-  "title": "optimization: networks, transport, knapsack, QP, CPM; materials: data, choice, names, corrosion, wear, tests",
+  "title": "optimization: networks, knapsack, QP, CPM; materials: data, choice, tests; drawing, tolerances, flat patterns",
   "what": "evaluation of a tensile test, proof stress, hardening exponent",
   "about": "d or b, t, L0, forces [[extension, force], ...] or F_yield, F_max; or curve [[strain, stress], ...]; L_end, d_end: Rm, Rp0.2, E, elongation, reduction, hardening",
   "keys": "E, F_max, F_yield, L0, L_end, area_end, b, curve, d, d_end, forces, offset, t",
@@ -10285,7 +10285,7 @@
  "impact_transition": {
   "tool": "eng_calc",
   "subject": "material_choice",
-  "title": "optimization: networks, transport, knapsack, QP, CPM; materials: data, choice, names, corrosion, wear, tests",
+  "title": "optimization: networks, knapsack, QP, CPM; materials: data, choice, tests; drawing, tolerances, flat patterns",
   "what": "Charpy impact tests, ductile to brittle transition temperature",
   "about": "points [[T, J], ...], energy, T_service: transition temperature of Charpy tests",
   "keys": "T_service, energy, lower, points",
@@ -10322,7 +10322,7 @@
  "steel_phases": {
   "tool": "eng_calc",
   "subject": "material_choice",
-  "title": "optimization: networks, transport, knapsack, QP, CPM; materials: data, choice, names, corrosion, wear, tests",
+  "title": "optimization: networks, knapsack, QP, CPM; materials: data, choice, tests; drawing, tolerances, flat patterns",
   "what": "transformation temperatures of a steel, iron-carbon, hardenability, martensite",
   "about": "composition, cooling_rate (K/s), T_austenite, hold: Ac1, Ac3, Ms, pearlite, critical cooling rate, hardness",
   "keys": "T_austenite, composition, cooling_rate, hold",
@@ -10340,7 +10340,7 @@
  "sliding_material": {
   "tool": "eng_calc",
   "subject": "material_choice",
-  "title": "optimization: networks, transport, knapsack, QP, CPM; materials: data, choice, names, corrosion, wear, tests",
+  "title": "optimization: networks, knapsack, QP, CPM; materials: data, choice, tests; drawing, tolerances, flat patterns",
   "what": "plain bearing material for dry sliding, pv limit of PTFE, POM, nylon, porous bronze, graphite",
   "about": "F with area or p, speed, T, material, depth_max: which dry sliding materials hold, wear in a km",
   "keys": "F, T, area, depth_max, material, p, speed",
@@ -10360,7 +10360,7 @@
  "galvanic_pair": {
   "tool": "eng_calc",
   "subject": "material_choice",
-  "title": "optimization: networks, transport, knapsack, QP, CPM; materials: data, choice, names, corrosion, wear, tests",
+  "title": "optimization: networks, knapsack, QP, CPM; materials: data, choice, tests; drawing, tolerances, flat patterns",
   "what": "two metals in contact, galvanic series, which one corrodes",
   "about": "metals: which one corrodes when they touch in the wet",
   "keys": "metals",
@@ -10368,6 +10368,272 @@
    "metals": [
     "steel",
     "copper"
+   ]
+  }
+ },
+ "general_tolerance": {
+  "tool": "eng_calc",
+  "subject": "drawing_tolerances",
+  "title": "optimization: networks, knapsack, QP, CPM; materials: data, choice, tests; drawing, tolerances, flat patterns",
+  "what": "tolerance of a size without limits, ISO 2768 m K, tolerances of rubber parts and die castings",
+  "about": "kind (linear, radius, angle, flatness, perpendicularity, symmetry, runout, rubber_fixed, rubber_closure, die_cast_aluminium), class (m, K, M3), size",
+  "keys": "class, kind (linear|radius|angle|straightness|flatness|perpendicularity|symmetry|runout|rubber_fixed|rubber_closure|die_cast_aluminium), size",
+  "example": {
+   "size": [
+    80,
+    "mm"
+   ],
+   "class": "m"
+  }
+ },
+ "thread_limits": {
+  "tool": "eng_calc",
+  "subject": "drawing_tolerances",
+  "title": "optimization: networks, knapsack, QP, CPM; materials: data, choice, tests; drawing, tolerances, flat patterns",
+  "what": "tolerance limits of a metric thread 6g 6H, go and no-go gauge, pitch diameter",
+  "about": "size M10 or M10x1, class 6g or 6H, measured_mid: limits of the diameters, GO and NO GO",
+  "keys": "class, measured_mid, pitch, size",
+  "example": {
+   "size": "M10",
+   "class": "6g"
+  }
+ },
+ "form_error": {
+  "tool": "eng_calc",
+  "subject": "drawing_tolerances",
+  "title": "optimization: networks, knapsack, QP, CPM; materials: data, choice, tests; drawing, tolerances, flat patterns",
+  "what": "form error from measured points: flatness, roundness, straightness, cylindricity, run-out, coordinate measuring",
+  "about": "kind (straightness, flatness, roundness, cylindricity, parallelism, perpendicularity, runout, total_runout), points, unit, datum_points or datum_axis, tolerance: smallest zone",
+  "keys": "datum_axis, datum_points, kind (straightness|flatness|roundness|cylindricity|parallelism|perpendicularity|runout|total_runout), points, tolerance, unit (mm|um|m|in)",
+  "example": {
+   "kind": "roundness",
+   "points": [
+    [
+     25.01,
+     0.0
+    ],
+    [
+     21.6506,
+     12.5
+    ],
+    [
+     12.495,
+     21.642
+    ],
+    [
+     0.0,
+     25.0
+    ],
+    [
+     -12.505,
+     21.6593
+    ],
+    [
+     -21.6506,
+     12.5
+    ],
+    [
+     -24.99,
+     0.0
+    ],
+    [
+     -21.6506,
+     -12.5
+    ],
+    [
+     -12.505,
+     -21.6593
+    ],
+    [
+     -0.0,
+     -25.0
+    ],
+    [
+     12.495,
+     -21.642
+    ],
+    [
+     21.6506,
+     -12.5
+    ]
+   ],
+   "tolerance": [
+    0.03,
+    "mm"
+   ]
+  }
+ },
+ "virtual_condition": {
+  "tool": "eng_calc",
+  "subject": "drawing_tolerances",
+  "title": "optimization: networks, knapsack, QP, CPM; materials: data, choice, tests; drawing, tolerances, flat patterns",
+  "what": "virtual condition, maximum material, envelope requirement, functional gauge",
+  "about": "hole_min, hole_max, hole_tolerance, pin_min, pin_max, pin_tolerance, hole_actual, modifier: gauge size, bonus, whether pairs always go together",
+  "keys": "hole_actual, hole_max, hole_min, hole_tolerance, modifier (maximum_material|none), pin_actual, pin_max, pin_min, pin_tolerance",
+  "example": {
+   "hole_min": [
+    10.2,
+    "mm"
+   ],
+   "hole_max": [
+    10.4,
+    "mm"
+   ],
+   "hole_tolerance": [
+    0.1,
+    "mm"
+   ],
+   "pin_min": [
+    9.8,
+    "mm"
+   ],
+   "pin_max": [
+    10,
+    "mm"
+   ],
+   "pin_tolerance": [
+    0.05,
+    "mm"
+   ],
+   "hole_actual": [
+    10.3,
+    "mm"
+   ]
+  }
+ },
+ "fit_choice": {
+  "tool": "eng_calc",
+  "subject": "drawing_tolerances",
+  "title": "optimization: networks, knapsack, QP, CPM; materials: data, choice, tests; drawing, tolerances, flat patterns",
+  "what": "choice of a fit by its use: running, sliding, press, fit of a ball bearing on shaft and housing",
+  "about": "use (running, sliding, location, transition, press, bearing_inner, bearing_outer) or search, size, clearance_min, clearance_max: usual fits",
+  "keys": "clearance_max, clearance_min, count, search, size, use",
+  "example": {
+   "use": "sliding",
+   "size": [
+    30,
+    "mm"
+   ]
+  }
+ },
+ "drawing_sheet": {
+  "tool": "eng_calc",
+  "subject": "drawing_tolerances",
+  "title": "optimization: networks, knapsack, QP, CPM; materials: data, choice, tests; drawing, tolerances, flat patterns",
+  "what": "sheet size A3 and scale of a drawing, line widths, lettering",
+  "about": "length, width, height of the part, views 1 to 3, scale \"1:2\", sheet, smallest: sheet, scale, widths of lines, height of text",
+  "keys": "gap, height, length, scale, sheet, smallest, views (3|2|1), width",
+  "example": {
+   "length": [
+    300,
+    "mm"
+   ],
+   "width": [
+    120,
+    "mm"
+   ],
+   "height": [
+    80,
+    "mm"
+   ],
+   "smallest": [
+    2,
+    "mm"
+   ]
+  }
+ },
+ "drawing_symbols": {
+  "tool": "eng_calc",
+  "subject": "drawing_tolerances",
+  "title": "optimization: networks, knapsack, QP, CPM; materials: data, choice, tests; drawing, tolerances, flat patterns",
+  "what": "symbols of drawings: welds, geometric tolerances, surface, lines, threads, hydraulic, electric, piping diagram",
+  "about": "group (lines, dimensions, geometric, surface, welds, parts, hydraulic, electric, piping) or search",
+  "keys": "group, search",
+  "example": {
+   "group": "welds"
+  }
+ },
+ "safety_sign": {
+  "tool": "eng_calc",
+  "subject": "drawing_tolerances",
+  "title": "optimization: networks, knapsack, QP, CPM; materials: data, choice, tests; drawing, tolerances, flat patterns",
+  "what": "safety sign: size for the distance, shape and colour",
+  "about": "kind (prohibition, warning, mandatory, safe_condition, fire), distance, area: shape, colours, size",
+  "keys": "area, distance, factor, kind (prohibition|warning|mandatory|safe_condition|fire)",
+  "example": {
+   "kind": "warning",
+   "distance": 20
+  }
+ },
+ "sheet_development": {
+  "tool": "eng_calc",
+  "subject": "drawing_tolerances",
+  "title": "optimization: networks, knapsack, QP, CPM; materials: data, choice, tests; drawing, tolerances, flat patterns",
+  "what": "development of sheet metal: cone, elbow in segments, cut cylinder, square to round, tee branch, flat pattern",
+  "about": "shape (cut_cylinder: D, h, angle_deg",
+  "keys": "D, R, a, angle_deg, b, count, d, h, offset, pieces, shape (cut_cylinder|cone|elbow|square_to_round|tee), t",
+  "example": {
+   "shape": "elbow",
+   "D": [
+    300,
+    "mm"
+   ],
+   "t": [
+    1,
+    "mm"
+   ],
+   "R": [
+    450,
+    "mm"
+   ],
+   "angle_deg": 90,
+   "pieces": 5
+  }
+ },
+ "projection_views": {
+  "tool": "eng_calc",
+  "subject": "drawing_tolerances",
+  "title": "optimization: networks, knapsack, QP, CPM; materials: data, choice, tests; drawing, tolerances, flat patterns",
+  "what": "isometric axonometric orthographic view of points, true length of a line",
+  "about": "points [[x, y, z], ...], view (isometric, dimetric, cavalier, cabinet, front, top, left...), full_scale: points on paper, true lengths",
+  "keys": "full_scale (yes|no), points, unit (mm|um|m|in), view",
+  "example": {
+   "points": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     100,
+     0,
+     0
+    ],
+    [
+     100,
+     50,
+     0
+    ],
+    [
+     100,
+     50,
+     30
+    ]
+   ],
+   "view": "isometric"
+  }
+ },
+ "roughness_process": {
+  "tool": "eng_calc",
+  "subject": "drawing_tolerances",
+  "title": "optimization: networks, knapsack, QP, CPM; materials: data, choice, tests; drawing, tolerances, flat patterns",
+  "what": "roughness Ra by process, N grades, microinch",
+  "about": "Ra, or grade N7, or process: who makes it, grade, microinches",
+  "keys": "Ra, grade, process",
+  "example": {
+   "Ra": [
+    1.6,
+    "um"
    ]
   }
  },
@@ -11995,7 +12261,7 @@
  "oring_size": {
   "tool": "eng_calc",
   "subject": "seals_flanges",
-  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, motor faces, screws, bearings",
+  "title": "seals, flanges, standard parts: O-rings, SAE and PN flanges, motor faces, screws, bearings; bars, tubes, splines",
   "what": "size of a standard O-ring, AS568 dash number",
   "about": "dash (AS568 number) or d1 inner diameter with d2 section, series as568 or metric, count: size of an O-ring, or the nearest ones",
   "keys": "count, d1, d2, dash, series",
@@ -12014,7 +12280,7 @@
  "oring_select": {
   "tool": "eng_calc",
   "subject": "seals_flanges",
-  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, motor faces, screws, bearings",
+  "title": "seals, flanges, standard parts: O-rings, SAE and PN flanges, motor faces, screws, bearings; bars, tubes, splines",
   "what": "choose the O-ring for a cylinder, piston, rod or face seal from bore and pressure, back-up ring, groove",
   "about": "kind piston, rod, face_internal or face_external, D (bore, rod, or groove of a face seal), p, moving, gap or hole and shaft zones, series, d2, both_sides: O-ring, hardness for the pressure, back-up rings and groove",
   "keys": "D, both_sides, d2, gap, hole, kind (piston|rod|face_internal|face_external), moving, p, series, shaft",
@@ -12034,7 +12300,7 @@
  "oring_gap": {
   "tool": "eng_calc",
   "subject": "seals_flanges",
-  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, motor faces, screws, bearings",
+  "title": "seals, flanges, standard parts: O-rings, SAE and PN flanges, motor faces, screws, bearings; bars, tubes, splines",
   "what": "extrusion gap of an O-ring, pressure held",
   "about": "p, gap (bore minus piston), moving, silicone: extrusion, that is the pressure held by 70 and 90 Shore and by a back-up ring",
   "keys": "gap, moving, p, silicone",
@@ -12052,7 +12318,7 @@
  "oring_groove": {
   "tool": "eng_calc",
   "subject": "seals_flanges",
-  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, motor faces, screws, bearings",
+  "title": "seals, flanges, standard parts: O-rings, SAE and PN flanges, motor faces, screws, bearings; bars, tubes, splines",
   "what": "check of an O-ring groove, squeeze and fill",
   "about": "dash or d1 and d2, kind, D, depth, width, moving, swell: check of a groove already drawn (squeeze, fill, stretch)",
   "keys": "D, d1, d2, dash, depth, kind (piston|rod|face_internal|face_external), moving, swell, width",
@@ -12076,7 +12342,7 @@
  "oring_material": {
   "tool": "eng_calc",
   "subject": "seals_flanges",
-  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, motor faces, screws, bearings",
+  "title": "seals, flanges, standard parts: O-rings, SAE and PN flanges, motor faces, screws, bearings; bars, tubes, splines",
   "what": "O-ring material for a fluid and temperature, NBR FKM EPDM",
   "about": "fluid, t_min, t_max, moving: NBR, HNBR, FKM, EPDM, VMQ, PTFE",
   "keys": "fluid (mineral_oil|water|water_glycol|phosphate_ester|synthetic_ester|vegetable_oil|petrol|brake_fluid|air|steam), moving, t_max, t_min",
@@ -12089,7 +12355,7 @@
  "sae_flange": {
   "tool": "eng_calc",
   "subject": "seals_flanges",
-  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, motor faces, screws, bearings",
+  "title": "seals, flanges, standard parts: O-rings, SAE and PN flanges, motor faces, screws, bearings; bars, tubes, splines",
   "what": "SAE four bolt hydraulic flange 3000 and 6000 psi",
   "about": "size or Q with v_max, p, series 3000 or 6000: four-bolt flange of ISO 6162, holes, screws, O-ring, opening force",
   "keys": "Q, class, p, series, size, v_max",
@@ -12108,7 +12374,7 @@
  "square_flange": {
   "tool": "eng_calc",
   "subject": "seals_flanges",
-  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, motor faces, screws, bearings",
+  "title": "seals, flanges, standard parts: O-rings, SAE and PN flanges, motor faces, screws, bearings; bars, tubes, splines",
   "what": "square hydraulic flange ISO 6164",
   "about": "size or Q with v_max, p: square flange of ISO 6164, 250 and 400 bar",
   "keys": "Q, class, p, size, v_max",
@@ -12127,7 +12393,7 @@
  "pn_flange": {
   "tool": "eng_calc",
   "subject": "seals_flanges",
-  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, motor faces, screws, bearings",
+  "title": "seals, flanges, standard parts: O-rings, SAE and PN flanges, motor faces, screws, bearings; bars, tubes, splines",
   "what": "pipe flange EN 1092 PN 16, bolt circle, holes",
   "about": "DN with PN, p, or a measured D or bolt_circle: pipe flange of EN 1092-1, PN 6 to 100",
   "keys": "D, DN, PN, bolt_circle, p",
@@ -12142,7 +12408,7 @@
  "flange_bolts": {
   "tool": "eng_calc",
   "subject": "seals_flanges",
-  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, motor faces, screws, bearings",
+  "title": "seals, flanges, standard parts: O-rings, SAE and PN flanges, motor faces, screws, bearings; bars, tubes, splines",
   "what": "bolts of a flange or cover under pressure, opening force",
   "about": "p, D_seal, bolt, n, class: force that opens a flange or a cover, preload and torque",
   "keys": "D_seal, bolt, class, gasket_force, k, n, p, preload_share",
@@ -12162,7 +12428,7 @@
  "threaded_sleeve": {
   "tool": "eng_calc",
   "subject": "seals_flanges",
-  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, motor faces, screws, bearings",
+  "title": "seals, flanges, standard parts: O-rings, SAE and PN flanges, motor faces, screws, bearings; bars, tubes, splines",
   "what": "threaded sleeve to weld, ASME B16.11",
   "about": "size, class 3000 or 6000: sleeve to weld, ASME B16.11",
   "keys": "class (3000|6000), size",
@@ -12174,7 +12440,7 @@
  "eye_bolt": {
   "tool": "eng_calc",
   "subject": "seals_flanges",
-  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, motor faces, screws, bearings",
+  "title": "seals, flanges, standard parts: O-rings, SAE and PN flanges, motor faces, screws, bearings; bars, tubes, splines",
   "what": "eye bolt for lifting DIN 580",
   "about": "mass, n, angle_deg from the vertical: eye bolt of DIN 580",
   "keys": "angle_deg, mass, n, size",
@@ -12187,7 +12453,7 @@
  "lip_seal": {
   "tool": "eng_calc",
   "subject": "seals_flanges",
-  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, motor faces, screws, bearings",
+  "title": "seals, flanges, standard parts: O-rings, SAE and PN flanges, motor faces, screws, bearings; bars, tubes, splines",
   "what": "radial shaft seal, oil seal lip size, speed limit and friction of a gearbox shaft",
   "about": "d of the shaft, n, material NBR or FKM, count: size ISO 6194, speed, friction",
   "keys": "D, T_oil, count, d, lip_force, material (NBR|FKM), mu, n",
@@ -12205,7 +12471,7 @@
  "circlip": {
   "tool": "eng_calc",
   "subject": "standard_parts",
-  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, motor faces, screws, bearings",
+  "title": "seals, flanges, standard parts: O-rings, SAE and PN flanges, motor faces, screws, bearings; bars, tubes, splines",
   "what": "circlip, retaining ring Seeger DIN 471 472, groove in a steel or printed plastic part",
   "about": "shaft or bore, heavy, Re (30 to 70 MPa for a printed plastic), edge, layers, F: ring and groove of DIN 471 and 472, load of the groove",
   "keys": "F, Re, bore, edge, heavy, layers (along_axis|flat), safety, shaft",
@@ -12228,7 +12494,7 @@
  "motor_frame": {
   "tool": "eng_calc",
   "subject": "standard_parts",
-  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, motor faces, screws, bearings",
+  "title": "seals, flanges, standard parts: O-rings, SAE and PN flanges, motor faces, screws, bearings; bars, tubes, splines",
   "what": "motor flange and shaft dimensions, NEMA 17 23 34 stepper face, IEC frame PAM 71 80 90 B5 B14, pilot and bolt circle",
   "about": "frame NEMA23 or IEC80 to IEC315M, mount B5, B14, B3, poles, torque: shaft, key, face, feet",
   "keys": "frame, mount (B5|B14|B3), poles, shaft, torque",
@@ -12240,7 +12506,7 @@
  "screw_space": {
   "tool": "eng_calc",
   "subject": "standard_parts",
-  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, motor faces, screws, bearings",
+  "title": "seals, flanges, standard parts: O-rings, SAE and PN flanges, motor faces, screws, bearings; bars, tubes, splines",
   "what": "screw, bolt, nut and washer dimensions ISO, clearance hole, counterbore, space for the wrench or spanner, distance from a wall",
   "about": "size M2 to M36, head hex, socket, countersunk, button or low_head, tool, material: head, nut, washer, holes, counterbore, room for the spanner",
   "keys": "fit (fine|medium|coarse), gap, head (hex|socket|countersunk|button|low_head), material (steel|cast_iron|aluminium|plastic), size, tool (socket|open|key)",
@@ -12252,7 +12518,7 @@
  "bearing_size": {
   "tool": "eng_calc",
   "subject": "standard_parts",
-  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, motor faces, screws, bearings",
+  "title": "seals, flanges, standard parts: O-rings, SAE and PN flanges, motor faces, screws, bearings; bars, tubes, splines",
   "what": "ball bearing dimensions table 608 6001 6204, linear bearing LM8UU LM12UU size, load rating",
   "about": "designation (608, 6001, LM8UU) or d with D_max, C_needed, type ball or linear: size and ratings",
   "keys": "C_needed, D_max, d, designation, type (ball|linear)",
@@ -12263,7 +12529,7 @@
  "gearbox_heat": {
   "tool": "eng_calc",
   "subject": "standard_parts",
-  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, motor faces, screws, bearings",
+  "title": "seals, flanges, standard parts: O-rings, SAE and PN flanges, motor faces, screws, bearings; bars, tubes, splines",
   "what": "temperature of a gearbox, heat loss of the housing, quantity of oil or grease, pressure in a sealed box",
   "about": "P_in, efficiency, area, wall, k_wall, T_max, inner_volume, lubricant: temperature, oil or grease, pressure",
   "keys": "P_in, T_max, ambient, area, assembly_temperature, duty, efficiency, extra_loss, fill, h, inner_volume, k_wall, lubricant (oil|grease), parts_volume, wall",
@@ -12288,7 +12554,7 @@
  "part_size": {
   "tool": "eng_calc",
   "subject": "standard_parts",
-  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, motor faces, screws, bearings",
+  "title": "seals, flanges, standard parts: O-rings, SAE and PN flanges, motor faces, screws, bearings; bars, tubes, splines",
   "what": "dimensions of screws, nuts, washers and pins by ISO, DIN or UNI standard: torx, cheese, pan, square and flange heads, shoulder screw, head across flats, nyloc self-locking nut, cap nut, T slot nut, set screw, spring washer, taper washer for UPN channels, dowel pin, split pin, E clip, tapping screw, plug; face of a CETOP hydraulic valve, mounting holes of an ISO 15552 pneumatic cylinder, ANSI flange bolt circle in inches, pump flange SAE pilot, cutting ring fitting, bonded washer, pipe clamp, cable gland, KF vacuum flange, profiled linear rail and block, thrust bearing, trapezoidal thread, 19 inch rack, holes of an axial fan, MIDI fuse, hose clamp, DIN rail, rod end, helicoil insert",
   "about": "standard and size, or search (torx, flange, self-locking, set): 200 standards of screws, nuts, washers, pins, plugs, springs, hydraulic and electric parts",
   "keys": "kind, search, size, standard",
@@ -12300,7 +12566,7 @@
  "thread_size": {
   "tool": "eng_calc",
   "subject": "standard_parts",
-  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, motor faces, screws, bearings",
+  "title": "seals, flanges, standard parts: O-rings, SAE and PN flanges, motor faces, screws, bearings; bars, tubes, splines",
   "what": "metric thread with coarse or fine pitch: stress area, tapping drill, list of fine pitches",
   "about": "size (M10 or M10x1), grade, force: coarse and fine pitches, drill, stress area, strength",
   "keys": "force, grade (4.6|4.8|5.6|5.8|6.8|8.8|10.9|12.9), pitch, safety, size",
@@ -12316,7 +12582,7 @@
  "set_screw_hold": {
   "tool": "eng_calc",
   "subject": "standard_parts",
-  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, motor faces, screws, bearings",
+  "title": "seals, flanges, standard parts: O-rings, SAE and PN flanges, motor faces, screws, bearings; bars, tubes, splines",
   "what": "set screw or grub screw holding torque on a motor shaft",
   "about": "size, shaft, count, torque, seat, T_needed: torque held by set screws",
   "keys": "T_needed, count, grip, mu_point, safety, seat (round|flat|dimple), shaft, size, torque",
@@ -12333,7 +12599,7 @@
  "case_gasket": {
   "tool": "eng_calc",
   "subject": "standard_parts",
-  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, motor faces, screws, bearings",
+  "title": "seals, flanges, standard parts: O-rings, SAE and PN flanges, motor faces, screws, bearings; bars, tubes, splines",
   "what": "gasket between two halves of a case, printed TPU gasket or cord: squeeze, groove, force, distance of the screws",
   "about": "section round or rectangular, width, height, hardness, squeeze, length, screws: groove, force, screw spacing",
   "keys": "E, flange_E, flange_thickness, flange_width, flatness, groove, hardness, height, length, pressure, printed, screw_force, screws, section (round|rectangular), set_share, squeeze, width",
@@ -12364,7 +12630,7 @@
  "motor_mount_heat": {
   "tool": "eng_calc",
   "subject": "standard_parts",
-  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, motor faces, screws, bearings",
+  "title": "seals, flanges, standard parts: O-rings, SAE and PN flanges, motor faces, screws, bearings; bars, tubes, splines",
   "what": "heat from a motor through its mount: aluminium plate, thermal pad or conductive filament between stepper motor and plastic case",
   "about": "P, R_motor_air, area, layers [[mm, W/(m K), name]], R_case_air: temperatures",
   "keys": "P, R_case_air, R_motor_air, T_motor_max, ambient, area, layers, softening",
@@ -12394,7 +12660,7 @@
  "seat_pressure": {
   "tool": "eng_calc",
   "subject": "standard_parts",
-  "title": "seals, flanges, standard parts: O-rings, SAE, square and PN flanges, motor faces, screws, bearings",
+  "title": "seals, flanges, standard parts: O-rings, SAE and PN flanges, motor faces, screws, bearings; bars, tubes, splines",
   "what": "pressure under a screw head or nut, is a washer needed, large washer on plastic",
   "about": "size, head, washer normal, large or none, count, F or torque, material or p_allow: pressure under the head",
   "keys": "E, F, count, head, hole, k, load_type (sustained|short), material, p_allow, safety, size, strength, strength_z, torque, washer (normal|large|none)",
@@ -12403,6 +12669,118 @@
    "F": 800,
    "washer": "large",
    "material": "PETG"
+  }
+ },
+ "stock_weight": {
+  "tool": "eng_calc",
+  "subject": "semifinished_parts",
+  "title": "seals, flanges, standard parts: O-rings, SAE and PN flanges, motor faces, screws, bearings; bars, tubes, splines",
+  "what": "weight of a bar, tube, sheet or plate; bars to buy, cutting, offcut, cost",
+  "about": "shape (round, hexagon, flat, tube, square_tube, angle, sheet, disc, ring...), its sizes, length, count, material or density, bar_length, kerf, price: weight, bars to buy",
+  "keys": "D, a, b, bar_length, clamp, count, d, density, kerf, length, material, price, shape (round|square|hexagon|octagon|flat|tube|square_tube|rectangular_tube|angle|sheet|disc|ring|ball), t, width",
+  "example": {
+   "shape": "tube",
+   "D": [
+    48.3,
+    "mm"
+   ],
+   "t": [
+    3.2,
+    "mm"
+   ],
+   "length": 1.2,
+   "count": 14,
+   "bar_length": 6
+  }
+ },
+ "involute_spline": {
+  "tool": "eng_calc",
+  "subject": "semifinished_parts",
+  "title": "seals, flanges, standard parts: O-rings, SAE and PN flanges, motor faces, screws, bearings; bars, tubes, splines",
+  "what": "involute spline DIN 5480 W 30x1.25x22, serration, size over pins",
+  "about": "reference_d, module, teeth, T, length, p_allowed, pin: sizes of shaft and hub, size over pins, pressure",
+  "keys": "T, length, load_share, module, p_allowed, pin, reference_d, teeth",
+  "example": {
+   "reference_d": [
+    30,
+    "mm"
+   ],
+   "module": [
+    1.25,
+    "mm"
+   ],
+   "teeth": 22,
+   "T": [
+    200,
+    "N*m"
+   ],
+   "length": [
+    25,
+    "mm"
+   ],
+   "p_allowed": [
+    60,
+    "MPa"
+   ]
+  }
+ },
+ "spring_wire": {
+  "tool": "eng_calc",
+  "subject": "semifinished_parts",
+  "title": "seals, flanges, standard parts: O-rings, SAE and PN flanges, motor faces, screws, bearings; bars, tubes, splines",
+  "what": "tensile strength of spring wire by diameter, music wire",
+  "about": "grade SL, SM, SH, d, stress, load static or dynamic: strength of the wire, stress allowed",
+  "keys": "d, grade (SL|SM|SH), load (static|dynamic), stress",
+  "example": {
+   "grade": "SH",
+   "d": [
+    2,
+    "mm"
+   ],
+   "stress": [
+    700,
+    "MPa"
+   ]
+  }
+ },
+ "blind_rivet": {
+  "tool": "eng_calc",
+  "subject": "semifinished_parts",
+  "title": "seals, flanges, standard parts: O-rings, SAE and PN flanges, motor faces, screws, bearings; bars, tubes, splines",
+  "what": "blind pop rivet: hole, grip, number",
+  "about": "d, sheets [t, ...], F_shear, F_pull, shear_each, pull_each (sheet of the maker), safety, grip_max: number, hole, grip, pitch",
+  "keys": "F_pull, F_shear, d, grip_max, pull_each, safety, shear_each, sheet_strength, sheets",
+  "example": {
+   "d": [
+    4,
+    "mm"
+   ],
+   "sheets": [
+    [
+     1.5,
+     "mm"
+    ],
+    [
+     2,
+     "mm"
+    ]
+   ],
+   "F_shear": 3000,
+   "shear_each": 1500
+  }
+ },
+ "stainless_screw": {
+  "tool": "eng_calc",
+  "subject": "semifinished_parts",
+  "title": "seals, flanges, standard parts: O-rings, SAE and PN flanges, motor faces, screws, bearings; bars, tubes, splines",
+  "what": "tightening torque of stainless steel screws A2-70 A4-80",
+  "about": "size, class 50, 70 or 80, mu, use, F: torque and preload of A2 and A4 screws",
+  "keys": "F, class, head_d, mu, size, use",
+  "example": {
+   "size": "M8",
+   "mu": 0.2,
+   "F": 5000,
+   "class": "70"
   }
  },
  "gearbox_interface": {
