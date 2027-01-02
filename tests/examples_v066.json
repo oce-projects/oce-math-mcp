@@ -1,0 +1,22 @@
+{
+ "belt_conveyor": [{"flow": [300, "t/h"], "v": 1.6, "length": 200, "lift": 15, "density": 1500, "width": [800, "mm"], "belt_strength": [400, "N/mm"]}],
+ "screw_conveyor": [{"density": 750, "D": [250, "mm"], "n": [60, "rpm"], "length": 6, "lift": 1}],
+ "roller_conveyor": [{"item_mass": 20, "item_length": [400, "mm"], "roller_pitch": [100, "mm"], "roller_d": [50, "mm"], "roller_mass": 0.8, "slope_deg": 4, "length": 10, "v": 0.5, "spacing": [600, "mm"]}],
+ "pneumatic_conveying": [{"flow": [2, "t/h"], "D": [100, "mm"], "length": 40, "lift": 8, "bends": 3, "particle_d": [3, "mm"], "particle_density": 900}],
+ "lift_hoist": [{"car_mass": 900, "load": 630, "v": 1, "travel": 20, "ropes": 5, "rope_force": [38, "kN"], "sheave_d": [400, "mm"], "rope_mass": 1.5}],
+ "crane_drives": [{"load": 10000, "hook_mass": 300, "v_hoist": 0.1, "falls": 4, "drum_d": [300, "mm"], "crane_mass": 8000, "v_travel": 0.5, "wheels": 4, "driven": 2, "wheel_d": [315, "mm"], "rail_width": [40, "mm"]}],
+ "train_run": [{"mass": 400000, "v": [120, "km/h"], "gradient": 10, "curve_radius": 800, "driven_mass": 84000}],
+ "fire_water": [{"density": [5, "mm/min"], "area": 144, "head_area": 12, "height": 8, "pipe_length": 60, "pipe_d": [80, "mm"]}],
+ "fire_load": [{"materials": [{"mass": 800, "LHV": [17.5, "MJ/kg"], "burning": 0.8}, {"mass": 100, "LHV": [40, "MJ/kg"]}], "area": 60, "openings": 4, "height": 2}],
+ "fuel_analysis": [{"C": 0.4, "H": 0.05, "O": 0.35, "moisture": 0.19, "ash": 0.01, "O2_dry": 0.08, "T_gas": 170, "fuel_flow": [20, "kg/h"]}],
+ "furnace_balance": [{"charge_flow": [500, "kg/h"], "cp": 650, "T_out": [850, "C"], "T_inside": [950, "C"], "walls": [{"area": 12, "layers": [[[230, "mm"], 1.4, 2000000.0], [[115, "mm"], 0.25, 600000.0]]}], "openings": 0.05}],
+ "steam_line": [{"flow": [2000, "kg/h"], "pressure": [9, "bar"], "length": 80, "fittings": 8, "loss": 60, "pipe_mass": 900, "warm_time": 1800}],
+ "flash_steam": [{"flow": [1000, "kg/h"], "pressure": [8, "bar"], "pressure_after": [1.5, "bar"]}],
+ "cold_room": [{"size": [4, 3, 2.5], "U": 0.25, "T_inside": 2, "T_outside": 30, "goods": 500, "T_goods": 20, "people": 2, "lights": 100, "fans": 150}],
+ "cooling_tower": [{"flow": 20, "T_hot": 35, "T_cold": 28, "T_wet": 22, "air_ratio": 1.1}],
+ "absorption_cooling": [{"cooling": [200, "kW"], "T_heat": 90, "T_cold": 5, "T_sink": 40, "COP": 0.7}],
+ "dust_exhaust": [{"distance": [200, "mm"], "opening": 0.04, "capture_velocity": 2, "length": 10, "fittings": 1, "cyclone_d": [650, "mm"], "particle_density": 700, "particle_d": [20, "um"]}],
+ "phase_change": [{"mode": "tube", "T_sat": 100, "T_wall": 80, "d": [25, "mm"], "area": 5}, {"mode": "boiling", "T_sat": 100, "T_wall": 110}],
+ "drying": [{"area": 10, "T_air": 60, "RH": 0.1, "v": 2, "length": 1, "dry_mass": 50, "moisture_start": 0.5, "moisture_critical": 0.2, "moisture_end": 0.08, "moisture_balance": 0.03}],
+ "exergy": [{"stream": "water", "pressure": [60, "bar"], "T": [450, "C"], "flow": 10}, {"stream": "heat", "T_heat": 90, "power": [100, "kW"]}]
+}

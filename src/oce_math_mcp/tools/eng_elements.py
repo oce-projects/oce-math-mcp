@@ -550,7 +550,7 @@ def _linear(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         out |= {"current_peak": peak / k, "current_rms": rms / k}
         words.append(f"{fmt_sig(peak / k, 3)} A peak and {fmt_sig(rms / k, 3)} A rms")
         if p.get("R") is not None:
-            loss = 1.5 * need(p, "R", "resistance") * (rms / k) ** 2
+            loss = 1.5 * need(p, "R", "electrical_resistance") * (rms / k) ** 2
             out["copper_loss"] = loss
             if p.get("R_th") is not None:
                 out["T_coil"] = number(p, "ambient", None, 25.0) + loss * number(

@@ -31,6 +31,11 @@ OPS: dict[str, tuple[Op, frozenset[str]]] = {}
 
 _EXTRA: dict[str, dict[str, float]] = {
     "area_moment": {"m4": 1.0, "cm4": 1e-8, "mm4": 1e-12, "in4": 0.0254**4},
+    "surface_tension": {"N/m": 1.0, "mN/m": 1e-3, "J/m2": 1.0},
+    "heat_flux": {"W/m2": 1.0, "kW/m2": 1e3, "MW/m2": 1e6, "W/cm2": 1e4},
+    "power_per_length": {"W/m": 1.0, "kW/m": 1e3},
+    "unbalance": {"kg*m": 1.0, "kg*mm": 1e-3, "g*mm": 1e-6},
+    "thermal_insulance": {"m2*K/W": 1.0},
     "line_load": {"N/m": 1.0, "kN/m": 1e3, "N/mm": 1e3},
     "angular_velocity": {"rad/s": 1.0, "rpm": 2 * math.pi / 60},
     "velocity": {"m/min": 1 / 60, "mm/min": 1 / 60000, "mm/s": 1e-3, "km/s": 1e3},
@@ -50,7 +55,13 @@ _EXTRA: dict[str, dict[str, float]] = {
         "t/h": 1000 / 3600,
         "kg/min": 1 / 60,
     },
-    "flow_rate": {"L/h": 1e-3 / 3600, "mL/min": 1e-6 / 60, "cm3/s": 1e-6, "mm3/s": 1e-9},
+    "flow_rate": {
+        "m3/min": 1 / 60,
+        "L/h": 1e-3 / 3600,
+        "mL/min": 1e-6 / 60,
+        "cm3/s": 1e-6,
+        "mm3/s": 1e-9,
+    },
     "dynamic_viscosity": {"Pa*s": 1.0, "Pas": 1.0, "mPa*s": 1e-3, "cP": 1e-3, "P": 0.1},
     "kinematic_viscosity": {"m2/s": 1.0, "mm2/s": 1e-6, "cSt": 1e-6, "St": 1e-4},
     "diffusivity": {"m2/s": 1.0, "cm2/s": 1e-4, "mm2/s": 1e-6},  # D116, Fick's law
@@ -217,6 +228,11 @@ _KIND: dict[str, tuple[str, str, str]] = {
     "apparent_power": ("an apparent power", "VA", "kVA"),
     "reactive_power": ("a reactive power", "var", "kvar"),
     "area_moment": ("a second moment of area", "m4", "cm4"),
+    "surface_tension": ("a surface tension", "N/m", "mN/m"),
+    "heat_flux": ("a heat flux", "W/m2", "kW/m2"),
+    "power_per_length": ("a power per metre", "W/m", "W/m"),
+    "unbalance": ("an unbalance, mass times radius", "kg*m", "g*mm"),
+    "thermal_insulance": ("a thermal resistance of one square metre", "m2*K/W", "m2*K/W"),
     "line_load": ("a distributed load", "N/m", "kN/m"),
     "angular_velocity": ("an angular velocity", "rad/s", "rpm"),
     "velocity": ("a velocity", "m/s", "m/min"),

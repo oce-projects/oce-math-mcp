@@ -2,6 +2,20 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.62.0 - 2027-01-02
+
+Conveyors, lifts, thermal plants and fire (D208).
+
+- **New drawer `conveying_lifting`** in level 22: `belt_conveyor`, `screw_conveyor`, `roller_conveyor`, `pneumatic_conveying`, `lift_hoist`,
+  `crane_drives`, `train_run`, `fire_water`, `fire_load`.
+- **New drawer `thermal_plants`** in level 27: `fuel_analysis`, `furnace_balance`, `steam_line`, `flash_steam`, `cold_room`, `cooling_tower`,
+  `absorption_cooling`, `dust_exhaust`, `phase_change`, `drying`, `exergy`.
+- **New drawer `strength_vibration`** in level 54: `curved_beam`, `plate_buckling`, `cylinder_buckling`, `plastic_beam`, `weld_fatigue`, `tilting_pad`,
+  `pipe_flexibility`, `sandwich_panel`, `machine_isolation`, `mass_chain`, `riveted_joint` (D209).
+- **New drawer `machines_processes`** in level 44: `compressor_stages`, `fan_laws`, `water_turbine`, `fluid_coupling`, `piston_pump`, `grinding`,
+  `forging`, `gear_cutting`, `control_chart`, `acceptance_sampling`, `steam_cycle`.
+- Fixed: thermal insulance, resistance of a linear motor and viscosity of an oil seal can be written with their unit. New unit `m3/min`.
+
 ## 0.61.0 - 2027-01-02
 
 The plan of the mechanical handbooks, and machine elements that were lacking (D207).

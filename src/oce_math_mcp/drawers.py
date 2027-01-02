@@ -3,7 +3,7 @@
 The 10 computation tools of the contract (`tools.json`) stay as they are. The 4 largest ones
 (`eng_calc` 530 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
 drawers by subject: a drawer holds some operations of its parent tool and only the fields that
-these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 90 tools
+these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 94 tools
 (28 in D122, plus one drawer for each level added since D124)
 instead of 10, but no tool has more than 12 operations: the
 rule comes from an earlier assistant of the maintainer, where 167 flat tools made the local model
@@ -2303,6 +2303,127 @@ DRAWERS: tuple[Drawer, ...] = (
             "face_seal",
             "slewing_ring",
             "cone_taper",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "thermal_plants",
+        "eng_calc",
+        "Thermal plants: combustion, furnaces, steam, cold, drying. fuel_analysis: C, H, O, N, S, moisture, ash "
+        "(shares by mass), LHV, excess_air or O2_dry, T_gas: air, smoke, CO2, efficiency of a boiler. "
+        "furnace_balance: charge_flow, cp, T_out, T_inside, walls [{area, layers [[thickness, k]]}], openings, "
+        "fuel_efficiency: fuel power, wall faces. steam_line: flow, pressure (absolute), T, v or D, length, "
+        "fittings, loss, pipe_mass: pipe, pressure drop, condensate, traps. flash_steam: flow, pressure, "
+        "pressure_after (absolute), T: flash steam, condensate line, separator. cold_room: size, U, T_inside, "
+        "T_outside, goods, T_goods, people, lights, fans, hours: refrigerating power of a cold store. "
+        "cooling_tower: flow, T_hot, T_cold, T_wet, air_ratio, cycles: Merkel number, air, evaporation, make-up "
+        "water. absorption_cooling: cooling, T_heat, T_cold, T_sink, COP: heat needed and rejected, ideal limit. "
+        "dust_exhaust: distance, opening, capture_velocity or flow; duct_velocity, length, cyclone_d, "
+        "particle_density: hood, duct, cyclone, fan. phase_change: mode plate, tube or boiling; T_sat, T_wall or "
+        "heat_flux, length or d: coefficient, heat flux, condensate, critical flux. drying: area, T_air, RH, v, "
+        "water; or dry_mass, moisture_start, moisture_critical, moisture_end: evaporation, drying time. exergy: "
+        "stream heat, water or gas; T_heat and power, or pressure, T, flow; T_0: work that can be taken.",
+        (
+            "fuel_analysis",
+            "furnace_balance",
+            "steam_line",
+            "flash_steam",
+            "cold_room",
+            "cooling_tower",
+            "absorption_cooling",
+            "dust_exhaust",
+            "phase_change",
+            "drying",
+            "exergy",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "strength_vibration",
+        "eng_calc",
+        "Strength and vibration beyond the simple beam. curved_beam: shape, r_inner, h, b (or d; web, flange_h; "
+        "b_outer), M or F with arm, strength: stress inside and outside the curve. plate_buckling: a, b, t, E, "
+        "edges, stress, shear, bending, yield: critical stresses, safety, effective width. cylinder_buckling: D, "
+        "t, length, E, F, M, p_external, T: loads at which a thin cylinder buckles. plastic_beam: shape, sizes, "
+        "yield; length, support, load, F or q, a: plastic moment and collapse load. weld_fatigue: FAT, "
+        "stress_range with cycles or spectrum [[range, cycles]], thickness: damage, life, range allowed. "
+        "tilting_pad: load, pads, length, width, speed, mu, pivot: oil film, friction, oil flow, warming. "
+        "pipe_flexibility: D, t, E, alpha, dT, length, shape L, Z or U, leg: expansion, leg needed, force on the "
+        "anchors. sandwich_panel: span, width, face_t, core_t, E_face, E_core, G_core, F or q, load, support: "
+        "deflection, faces, core, wrinkling. machine_isolation: mass, n, isolation or stiffness, mounts, damping,"
+        " unbalance: rubber mounts, force passed, swing. mass_chain: masses, springs, dampers, forces, frequency:"
+        " natural frequencies and forced vibration of several masses. riveted_joint: F, d, rows, per_row, pitch, "
+        "edge, t, rivet_shear, plate_strength, shear_planes: strength, weakest part, efficiency.",
+        (
+            "curved_beam",
+            "plate_buckling",
+            "cylinder_buckling",
+            "plastic_beam",
+            "weld_fatigue",
+            "tilting_pad",
+            "pipe_flexibility",
+            "sandwich_panel",
+            "machine_isolation",
+            "mass_chain",
+            "riveted_joint",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "machines_processes",
+        "eng_calc",
+        "Machines, processes and quality of production. compressor_stages: flow, p1, p2, T1, T_max, stages, "
+        "clearance, speed: stages, power, temperatures, cylinder. fan_laws: flow, pressure, n, D; n2, D2, "
+        "density2: type of fan, power, new point, noise. water_turbine: head, flow, n, jets, suction_head: "
+        "Pelton, Francis or Kaplan, wheel, jets, cavitation, runaway. fluid_coupling: power, n1, slip, D, J, "
+        "start_load: size, slip, heat, start. piston_pump: cylinders, bore, stroke, n, pressure, suction_length, "
+        "suction_d: flow, ripple, air vessel, suction. grinding: type, wheel_d, wheel_b, wheel_n, work_d, "
+        "work_length, work_v, depth, stock: power, force, heat, time. forging: type upset, strip or die; d, h, "
+        "h_end, flow_stress, friction, ram_mass: force, work, blows. gear_cutting: process hobbing, shaping or "
+        "broaching; m, z, b, hob_d, v, feed; pitch, rise, teeth_cut, length: time, force. control_chart: data, "
+        "type xbar_r, individuals, p or c, sizes, low, high: limits, signals, Cpk. acceptance_sampling: AQL, "
+        "LTPD, alpha, beta, lot; or n and c: sampling plan, chance to accept. steam_cycle: p_boiler, T_boiler, "
+        "p_condenser, p_reheat, p_bleed, power, gas_power: efficiency, steam, fuel, combined cycle.",
+        (
+            "compressor_stages",
+            "fan_laws",
+            "water_turbine",
+            "fluid_coupling",
+            "piston_pump",
+            "grinding",
+            "forging",
+            "gear_cutting",
+            "control_chart",
+            "acceptance_sampling",
+            "steam_cycle",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "conveying_lifting",
+        "eng_calc",
+        "Machines that move goods and people; water and load of a fire. belt_conveyor: flow, v, length, lift, "
+        "density, width, trough_deg, belt_strength: section, filling, pull, power. screw_conveyor: density, D, "
+        "pitch, n, filling, length, lift, resistance: flow, power, torque, largest speed. roller_conveyor: "
+        "item_mass, item_length, roller_pitch, roller_d, slope_deg; v, length, spacing: rollers, slope by "
+        "gravity, motor. pneumatic_conveying: flow, D, length, lift, bends, particle_d, particle_density, "
+        "air_velocity: air speed, pressure, blower. lift_hoist: car_mass, load, v, balance, wrap_deg, "
+        "groove_friction, ropes, rope_force, sheave_d: counterweight, traction, motor. crane_drives: load, "
+        "v_hoist, falls, drum_d; crane_mass, v_travel, wheels, driven, wheel_d, rail_width: motors, drum, wheels "
+        "on the rail. train_run: mass, v, gradient (per mille), curve_radius, A, B, C, driven_mass: resistance, "
+        "pull, power, adhesion. fire_water: density (mm/min), area, head_area, K; hydrants; height, pipe_length, "
+        "pipe_d, duration: sprinklers, pump, tank. fire_load: materials [{mass, LHV, burning}], area, risk, "
+        "protection, openings, height: fire load, wood equivalent, power.",
+        (
+            "belt_conveyor",
+            "screw_conveyor",
+            "roller_conveyor",
+            "pneumatic_conveying",
+            "lift_hoist",
+            "crane_drives",
+            "train_run",
+            "fire_water",
+            "fire_load",
         ),
         fields=("params",),
     ),

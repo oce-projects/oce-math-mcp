@@ -339,7 +339,11 @@ def _print_seal(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         if head:
             push = number(p, "density", "density", 900.0) * 9.80665 * head
             out["leak"] = (
-                math.pi * d * gap**3 * push / (12 * number(p, "viscosity", "viscosity", 0.2) * long)
+                math.pi
+                * d
+                * gap**3
+                * push
+                / (12 * number(p, "viscosity", "dynamic_viscosity", 0.2) * long)
             )
         out["ok"] = out["gap_left"] >= 1e-4 and not head
         words = [

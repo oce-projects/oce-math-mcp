@@ -57,8 +57,8 @@ LEVELS: tuple[Level, ...] = (
     Level(21, "finance: loans, bonds, options, cost of capital, appraisal", ("finance",)),
     Level(
         22,
-        "vehicle and energy: road load, EV range, batteries, PV, wind, gear motors, storage",
-        ("vehicle_energy",),
+        "vehicle and energy: road load, EV range, batteries, PV, wind, gear motors; conveyors, lifts, cranes, trains, fire",
+        ("vehicle_energy", "conveying_lifting"),
     ),
     Level(
         23,
@@ -82,8 +82,8 @@ LEVELS: tuple[Level, ...] = (
     ),
     Level(
         27,
-        "acoustics and building physics: reverberation, sound insulation, noise, room modes, U-value, Glaser",
-        ("acoustics_building",),
+        "acoustics and building physics: reverberation, insulation, noise, U-value, Glaser; furnaces, steam, cold rooms, drying",
+        ("acoustics_building", "thermal_plants"),
     ),
     Level(
         28,
@@ -167,8 +167,8 @@ LEVELS: tuple[Level, ...] = (
     ),
     Level(
         44,
-        "surveying and maps: distances on the Earth, UTM, traverses, earthwork, weighted areas, altitude, tides",
-        ("surveying",),
+        "surveying and maps: distances, UTM, traverses, earthwork, altitude, tides; compressors, turbines, quality",
+        ("surveying", "machines_processes"),
     ),
     Level(
         45,
@@ -217,8 +217,8 @@ LEVELS: tuple[Level, ...] = (
     ),
     Level(
         54,
-        "limits of hydraulics: water and oil hammer, closed oil, pump cavitation, cushions, proportional valves, clean oil",
-        ("hydraulic_limits",),
+        "limits of hydraulics: hammer, closed oil, pump cavitation, cushions, proportional valves; buckling, vibration",
+        ("hydraulic_limits", "strength_vibration"),
     ),
     Level(
         55,

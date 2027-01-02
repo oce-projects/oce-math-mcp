@@ -3386,6 +3386,136 @@
     }
   },
   {
+    "name": "thermal_plants",
+    "description": "Thermal plants: combustion, furnaces, steam, cold, drying. fuel_analysis: C, H, O, N, S, moisture, ash (shares by mass), LHV, excess_air or O2_dry, T_gas: air, smoke, CO2, efficiency of a boiler. furnace_balance: charge_flow, cp, T_out, T_inside, walls [{area, layers [[thickness, k]]}], openings, fuel_efficiency: fuel power, wall faces. steam_line: flow, pressure (absolute), T, v or D, length, fittings, loss, pipe_mass: pipe, pressure drop, condensate, traps. flash_steam: flow, pressure, pressure_after (absolute), T: flash steam, condensate line, separator. cold_room: size, U, T_inside, T_outside, goods, T_goods, people, lights, fans, hours: refrigerating power of a cold store. cooling_tower: flow, T_hot, T_cold, T_wet, air_ratio, cycles: Merkel number, air, evaporation, make-up water. absorption_cooling: cooling, T_heat, T_cold, T_sink, COP: heat needed and rejected, ideal limit. dust_exhaust: distance, opening, capture_velocity or flow; duct_velocity, length, cyclone_d, particle_density: hood, duct, cyclone, fan. phase_change: mode plate, tube or boiling; T_sat, T_wall or heat_flux, length or d: coefficient, heat flux, condensate, critical flux. drying: area, T_air, RH, v, water; or dry_mass, moisture_start, moisture_critical, moisture_end: evaporation, drying time. exergy: stream heat, water or gas; T_heat and power, or pressure, T, flow; T_0: work that can be taken. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: fuel_analysis: C, CO_ppm, H, LHV, N, O, O2_dry, S, T_air, T_gas, ash, excess_air, fuel_flow, moisture, shell_loss, unburnt; furnace_balance: T_ambient, T_in, T_inside, T_out, charge_flow, cp, fuel_efficiency, h_charge, h_outside, latent, lining_start, mass, openings, surface, walls; steam_line: D, T, T_start, fittings, flow, length, loss, pipe_mass, pressure, roughness, v, warm_time; flash_steam: T, flow, pressure, pressure_after, v, v_liquid; cold_room: RH_inside, RH_outside, T_freeze, T_goods, T_inside, T_outside, U, air_changes, cp_above, cp_below, fans, goods, goods_time, hours, latent, lights, margin, people, respiration, size; cooling_tower: T_cold, T_dry, T_hot, T_wet, air_ratio, cycles, drift, flow; absorption_cooling: COP, T_cold, T_heat, T_sink, cooling, electric, share_of_ideal; dust_exhaust: capture_velocity, cyclone_d, distance, duct_velocity, fan_efficiency, filter_drop, fittings, flange, flow, hood_loss, length, opening, particle_d, particle_density, turns; phase_change: T_sat, T_wall, area, cp, d, h_fg, heat_flux, k, length, mode (plate|tube|boiling), mu, rho_l, rho_v, sigma, surface_constant, tubes_deep; drying: RH, T_air, area, dry_mass, h, length, moisture_balance, moisture_critical, moisture_end, moisture_start, v, water; exergy: R, T, T_0, T_heat, cp, flow, p_0, power, pressure, stream (heat|water|gas), x.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "fuel_analysis",
+            "furnace_balance",
+            "steam_line",
+            "flash_steam",
+            "cold_room",
+            "cooling_tower",
+            "absorption_cooling",
+            "dust_exhaust",
+            "phase_change",
+            "drying",
+            "exergy"
+          ]
+        },
+        "params": {
+          "type": "object",
+          "description": "Inputs of the operation: a number in the SI unit, or [value, \"unit\"]. The keys of every operation are in the tool description."
+        }
+      },
+      "required": [
+        "operation",
+        "params"
+      ]
+    }
+  },
+  {
+    "name": "strength_vibration",
+    "description": "Strength and vibration beyond the simple beam. curved_beam: shape, r_inner, h, b (or d; web, flange_h; b_outer), M or F with arm, strength: stress inside and outside the curve. plate_buckling: a, b, t, E, edges, stress, shear, bending, yield: critical stresses, safety, effective width. cylinder_buckling: D, t, length, E, F, M, p_external, T: loads at which a thin cylinder buckles. plastic_beam: shape, sizes, yield; length, support, load, F or q, a: plastic moment and collapse load. weld_fatigue: FAT, stress_range with cycles or spectrum [[range, cycles]], thickness: damage, life, range allowed. tilting_pad: load, pads, length, width, speed, mu, pivot: oil film, friction, oil flow, warming. pipe_flexibility: D, t, E, alpha, dT, length, shape L, Z or U, leg: expansion, leg needed, force on the anchors. sandwich_panel: span, width, face_t, core_t, E_face, E_core, G_core, F or q, load, support: deflection, faces, core, wrinkling. machine_isolation: mass, n, isolation or stiffness, mounts, damping, unbalance: rubber mounts, force passed, swing. mass_chain: masses, springs, dampers, forces, frequency: natural frequencies and forced vibration of several masses. riveted_joint: F, d, rows, per_row, pitch, edge, t, rivet_shear, plate_strength, shear_planes: strength, weakest part, efficiency. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: curved_beam: F, M, arm, b, b_outer, d, flange_h, h, r_inner, safety, shape (rectangle|circle|trapezoid|T), strength, web; plate_buckling: E, a, b, bending, edges (supported|one_free|clamped), nu, safety, shear, stress, t, yield; cylinder_buckling: D, E, F, M, T, knockdown, length, nu, p_external, safety, t, yield; plastic_beam: F, a, b, d, d_inner, flange, h, length, load (point|distributed), q, safety, shape (rectangle|I|circle|tube), support (simple|propped|fixed|cantilever), web, yield; weld_fatigue: FAT, cycles, safety, shear (yes|no), spectrum, stress_range, t_ref, thickness, thickness_exponent; tilting_pad: h_min, length, load, mu, pads, pivot, roughness, speed, width; pipe_flexibility: D, E, alpha, dT, leg, length, shape (L|Z|U), stress_allowed, t; sandwich_panel: E_core, E_face, F, G_core, core_shear_strength, core_t, face_strength, face_t, load (point|distributed), q, safety, span, support (simple|fixed), width; machine_isolation: block_mass, damping, force, isolation, mass, mounts, n, stiffness, unbalance; mass_chain: dampers, forces, frequency, masses, springs; riveted_joint: F, bearing_strength, cover_t, d, edge, hole, per_row, pitch, plate_strength, rivet_shear, rows, safety, shear_planes, t.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "curved_beam",
+            "plate_buckling",
+            "cylinder_buckling",
+            "plastic_beam",
+            "weld_fatigue",
+            "tilting_pad",
+            "pipe_flexibility",
+            "sandwich_panel",
+            "machine_isolation",
+            "mass_chain",
+            "riveted_joint"
+          ]
+        },
+        "params": {
+          "type": "object",
+          "description": "Inputs of the operation: a number in the SI unit, or [value, \"unit\"]. The keys of every operation are in the tool description."
+        }
+      },
+      "required": [
+        "operation",
+        "params"
+      ]
+    }
+  },
+  {
+    "name": "machines_processes",
+    "description": "Machines, processes and quality of production. compressor_stages: flow, p1, p2, T1, T_max, stages, clearance, speed: stages, power, temperatures, cylinder. fan_laws: flow, pressure, n, D; n2, D2, density2: type of fan, power, new point, noise. water_turbine: head, flow, n, jets, suction_head: Pelton, Francis or Kaplan, wheel, jets, cavitation, runaway. fluid_coupling: power, n1, slip, D, J, start_load: size, slip, heat, start. piston_pump: cylinders, bore, stroke, n, pressure, suction_length, suction_d: flow, ripple, air vessel, suction. grinding: type, wheel_d, wheel_b, wheel_n, work_d, work_length, work_v, depth, stock: power, force, heat, time. forging: type upset, strip or die; d, h, h_end, flow_stress, friction, ram_mass: force, work, blows. gear_cutting: process hobbing, shaping or broaching; m, z, b, hob_d, v, feed; pitch, rise, teeth_cut, length: time, force. control_chart: data, type xbar_r, individuals, p or c, sizes, low, high: limits, signals, Cpk. acceptance_sampling: AQL, LTPD, alpha, beta, lot; or n and c: sampling plan, chance to accept. steam_cycle: p_boiler, T_boiler, p_condenser, p_reheat, p_bleed, power, gas_power: efficiency, steam, fuel, combined cycle. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: compressor_stages: R, T1, T_cooled, T_max, clearance, efficiency, flow, kappa, n_poly, p1, p2, speed, stages; fan_laws: D, D2, density, density2, efficiency, flow, n, n2, power, pressure; water_turbine: T, altitude, efficiency, flow, head, jets, n, suction_head; fluid_coupling: D, J, density, k_torque, n1, power, slip, start_load, start_ratio; piston_pump: T, bore, cylinders, double_acting (yes|no), n, pressure, ripple, rod_d, rod_ratio, stroke, suction_d, suction_height, suction_length; grinding: depth, efficiency, feed, sparkout, specific_energy, stock, type (surface|cylindrical|plunge), wheel_b, wheel_d, wheel_n, work_d, work_length, work_v; forging: b, d, efficiency, flow_stress, friction, h, h_end, projected_area, ram_mass, shape_factor, speed, type (upset|strip|die); gear_cutting: approach, b, feed, helix_deg, hob_d, length, m, passes, pitch, process (hobbing|shaping|broaching), rise, specific_force, starts, teeth_cut, v, z; control_chart: data, high, low, mean, sigma, sizes, type (xbar_r|individuals|p|c); acceptance_sampling: AQL, LTPD, alpha, beta, c, lot, n, p_defective; steam_cycle: T_boiler, T_reheat, boiler_efficiency, eta_pump, eta_turbine, gas_efficiency, gas_power, p_bleed, p_boiler, p_condenser, p_reheat, power, stack_share.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "compressor_stages",
+            "fan_laws",
+            "water_turbine",
+            "fluid_coupling",
+            "piston_pump",
+            "grinding",
+            "forging",
+            "gear_cutting",
+            "control_chart",
+            "acceptance_sampling",
+            "steam_cycle"
+          ]
+        },
+        "params": {
+          "type": "object",
+          "description": "Inputs of the operation: a number in the SI unit, or [value, \"unit\"]. The keys of every operation are in the tool description."
+        }
+      },
+      "required": [
+        "operation",
+        "params"
+      ]
+    }
+  },
+  {
+    "name": "conveying_lifting",
+    "description": "Machines that move goods and people; water and load of a fire. belt_conveyor: flow, v, length, lift, density, width, trough_deg, belt_strength: section, filling, pull, power. screw_conveyor: density, D, pitch, n, filling, length, lift, resistance: flow, power, torque, largest speed. roller_conveyor: item_mass, item_length, roller_pitch, roller_d, slope_deg; v, length, spacing: rollers, slope by gravity, motor. pneumatic_conveying: flow, D, length, lift, bends, particle_d, particle_density, air_velocity: air speed, pressure, blower. lift_hoist: car_mass, load, v, balance, wrap_deg, groove_friction, ropes, rope_force, sheave_d: counterweight, traction, motor. crane_drives: load, v_hoist, falls, drum_d; crane_mass, v_travel, wheels, driven, wheel_d, rail_width: motors, drum, wheels on the rail. train_run: mass, v, gradient (per mille), curve_radius, A, B, C, driven_mass: resistance, pull, power, adhesion. fire_water: density (mm/min), area, head_area, K; hydrants; height, pipe_length, pipe_d, duration: sprinklers, pump, tank. fire_load: materials [{mass, LHV, burning}], area, risk, protection, openings, height: fire load, wood equivalent, power. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: belt_conveyor: belt_mass, belt_strength, density, drive_friction, efficiency, flow, friction, idler_pitch, length, lift, resistance_factor, roller_length, roller_mass, safety, sag, surcharge_deg, trough_deg, v, width, wrap_deg; screw_conveyor: D, density, efficiency, filling, flow, length, lift, n, pitch, resistance, speed_factor; roller_conveyor: axle_d, bearing_friction, efficiency, item_length, item_mass, length, roller_d, roller_load_max, roller_mass, roller_pitch, rolling_arm, slope_deg, spacing, v; pneumatic_conveying: D, T, air_velocity, bends, fan_efficiency, flow, length, lift, margin, particle_d, particle_density, pressure, solid_friction, wall_friction; lift_hoist: a, balance, car_mass, efficiency, friction_share, groove_friction, load, rope_force, rope_mass, ropes, roping (1:1|2:1), sheave_d, travel, v, wrap_deg; crane_drives: a, adhesion, axle_d, bearing_friction, crane_mass, driven, drum_d, efficiency, falls, flange_factor, hook_mass, load, pressure_max, rail_width, reeving_efficiency, rolling_arm, slope, v_hoist, v_travel, wheel_d, wheels, wind_force; train_run: A, B, C, a, adhesion, curve_radius, driven_mass, efficiency, gradient, mass, rotating, v; fire_water: C, K, area, density, duration, head_area, height, hydrant_flow, hydrants, pipe_d, pipe_length, pressure_min, pump_efficiency; fire_load: area, height, materials, openings, protection, risk.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "belt_conveyor",
+            "screw_conveyor",
+            "roller_conveyor",
+            "pneumatic_conveying",
+            "lift_hoist",
+            "crane_drives",
+            "train_run",
+            "fire_water",
+            "fire_load"
+          ]
+        },
+        "params": {
+          "type": "object",
+          "description": "Inputs of the operation: a number in the SI unit, or [value, \"unit\"]. The keys of every operation are in the tool description."
+        }
+      },
+      "required": [
+        "operation",
+        "params"
+      ]
+    }
+  },
+  {
     "name": "printed_gearboxes",
     "description": "Printed gearboxes as a product line (D200). Put the inputs in params, SI or [value, unit].  gearbox_series: a and b (centre distances and widths of 1 or 2 stages), ratios, n1, motor_torque, material1, teeth, hours: teeth and torque of every ratio in one housing. right_angle_series: space, ratios, n1, motor_torque, material1, shaft1, shaft2, bearing2, span2, overhang2: bevel teeth, torque, radial load of each ratio. print_shaft: d, section round, D, hex, square, T, M or F with arm, n, joint_length, print_axis, material: safety. cross_pin: T, shaft_d, shaft_bore, pin_d, hub_d, hub (filament): pin through shaft and gear, weakest part. print_seal: kind lip or labyrinth, d, n, interference, lip_thickness; gap, length, oil_head: friction, leak. oil_fill: box, wheels [{at, axis, d, b}], openings {name: {at, d}}, positions B3 to V6: level, volume. design_name: product (R80) and parts [{group, name, material, ratio, variant, quantity}], version: codes and file names; or code: its meaning. ribbed_wall: a, b, F with patch or q, edges, material, deflection_max, load_type, rib_share (0.5 if moulded), fill, shell: lightest wall, with or without ribs. housing_ribs: inside [x, y, z], base, seats [{wall (x-, y+ ...), at, d, force}], material, deflection_max; print_axis, fill, shell: lightest gearbox housing, wall and ribs by the bearing loads, printed without supports. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: gearbox_series: K_A, a, ambient, b, duty, hours, layer_share, lubrication, material1, material2, motor_torque, n1, print_axis, ratios, reversing, safety, teeth (spur|herringbone), tolerance; right_angle_series: K_A, ambient, bearing2, duty, hours, housing, layer_share, lubrication, material1, material2, motor_torque, n1, overhang2, print_axis, ratios, safety, shaft1, shaft2, shaft2_bore, shaft2_material, sigma_allow, space, span2, tolerance; print_shaft: E, F, M, T, arm, bore, d, flat, hours, joint_length, length, material, n, print_axis (vertical|horizontal), safety, section (round|D|hex|square), strength, strength_z; cross_pin: K_A, T, edge, hub, hub_d, pin_d, pin_fy, safety, shaft_bore, shaft_d, shaft_fy, shaft_material, stress_factor; print_seal: E, d, density, gap, hardness, interference, kind (lip|labyrinth), length, lip_length, lip_thickness, mu, n, oil_head, runout, viscosity; oil_fill: box, dip, openings, positions, wheels; design_name: code, family, parts, product, size, version; ribbed_wall: E, F, a, b, creep, deflection_max, density, edges (clamped|supported), fill, load_type (sustained|short), material, patch, q, rib_max, rib_share, ribs_max, safety, shell, strength, strength_z, wall_max, wall_min; housing_ribs: E, E_z, base (x-|x+|y-|y+|z-|z+), creep, deflection_max, density, fill, inside, load_type (sustained|short), material, print_axis, rib_height, ribs_max, safety, seats, shell, strength, strength_z, supports, wall_max, wall_min.",
     "parameters": {

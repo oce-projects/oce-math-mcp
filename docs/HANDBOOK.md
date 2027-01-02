@@ -12,10 +12,10 @@ formulas are written anew, tables come from public sources named in the data fil
 
 | Handbook | Topics | Covered | Partial | Missing | Other tool |
 | --- | --- | --- | --- | --- | --- |
-| Handbook of tables for designers | 222 | 83 | 76 | 62 | 1 |
+| Handbook of tables for designers | 222 | 84 | 75 | 62 | 1 |
 | Draughtsman's handbook | 14 | 3 | 6 | 5 | 0 |
-| Mechanical engineer's handbook | 112 | 61 | 29 | 22 | 0 |
-| **All** | **348** | **147** | **111** | **89** | **1** |
+| Mechanical engineer's handbook | 112 | 95 | 16 | 1 | 0 |
+| **All** | **348** | **182** | **97** | **68** | **1** |
 
 ## Steps
 
@@ -23,12 +23,12 @@ Each step is one or more versions. A topic becomes *covered* only with its tests
 
 | Step | Content | To complete | To write |
 | --- | --- | --- | --- |
-| 2 | Materials and physical tables: steels, irons, light alloys, copper, plastics, rubbers, resistance, elements, choice | 24 | 22 |
-| 3 | Tolerances and technical drawing: general, geometric, castings, rubber, threads; lines, symbols, views, developments | 19 | 21 |
+| 2 | Materials and physical tables: steels, irons, light alloys, copper, plastics, rubbers, resistance, elements, choice | 23 | 22 |
+| 3 | Tolerances and technical drawing: general, geometric, castings, rubber, threads; lines, symbols, views, developments | 19 | 20 |
 | 4 | Standard parts and semi-finished products: stainless fasteners, rivets, splines, undercuts, tapers, tubes, sheets, bars | 14 | 12 |
-| 5 | Bearings and industrial products: sizes of every kind, clearance, grease, couplings, locking hubs, actuators, flexures | 18 | 8 |
+| 5 | Bearings and industrial products: sizes of every kind, clearance, grease, couplings, locking hubs, actuators, flexures | 17 | 8 |
 | 6 | What is left of mathematics, gears, belts, chains and strength: units, face and hypoid gears, ribbed belts, hooks | 15 | 6 |
-| 7 | Machines, energy, heat, transport, safety: conveyors, lifts, furnaces, steam, turbines, fire fighting, welds | 21 | 20 |
+| 7 | Machines, energy, heat, transport, safety: conveyors, lifts, furnaces, steam, turbines, fire fighting, welds | 9 | 0 |
 
 ## Handbook of tables for designers
 
@@ -199,7 +199,7 @@ Each step is one or more versions. A topic becomes *covered* only with its tests
 | [-] | Threadlockers and retaining compounds | `adhesive_joint` | strength and gap by type | 5 |
 | [-] | Seals for pistons and rods | `oring_select` | lip and composite seals | 5 |
 | [x] | Mechanical face seals | `face_seal` |  |  |
-| [-] | Vibration mounts | `vibration_1dof` | choice of a mount | 5 |
+| [x] | Vibration mounts | `vibration_1dof`, `machine_isolation` |  |  |
 | [x] | Industrial shock absorbers | `shock_absorber` |  |  |
 | [x] | Geneva movement | `geneva_wheel` |  |  |
 | [x] | Ball and roller screws | `linear_motion`, `axis_drive` |  |  |
@@ -378,7 +378,7 @@ Each step is one or more versions. A topic becomes *covered* only with its tests
 | [x] | Statics and equilibrium | `truss`, `frame`, `shaft_reactions` |  |  |
 | [x] | Kinematics and dynamics of rigid bodies | `kinematics_dynamics`, `linkage`, `lagrangian` |  |  |
 | [x] | Moments of inertia of bodies | `solid_properties`, `mesh_properties` |  |  |
-| [-] | Vibrations of one and more masses | `vibration_1dof`, `frame_vibration`, `torsional_vibration` | forced vibration of several masses, isolation of a machine | 7 |
+| [x] | Vibrations of one and more masses | `vibration_1dof`, `frame_vibration`, `torsional_vibration`, `mass_chain`, `machine_isolation` |  |  |
 | [x] | Balance of rotors and critical speeds | `rotor_balance`, `critical_speed` |  |  |
 | [x] | Fluids at rest | `hydrostatics` |  |  |
 | [x] | Flow in pipes, losses, networks | `fluid_pipe`, `local_loss`, `pipe_network` |  |  |
@@ -388,8 +388,8 @@ Each step is one or more versions. A topic becomes *covered* only with its tests
 | [x] | Laws of thermodynamics, gas mixtures | `ideal_gas`, `entropy`, `thermo_relations` |  |  |
 | [x] | Steam, moist air | `water_steam`, `psychrometrics` |  |  |
 | [x] | Conduction, convection, radiation | `heat_transfer`, `convection_correlation`, `radiation_exchange` |  |  |
-| [ ] | Boiling and condensation |  | heat transfer with change of phase | 7 |
-| [-] | Mass transfer, evaporation, drying | `solid_diffusion` | evaporation from a surface, drying time | 7 |
+| [x] | Boiling and condensation | `phase_change` |  |  |
+| [x] | Mass transfer, evaporation, drying | `solid_diffusion`, `drying` |  |  |
 | [x] | Electricity and electric machines | `circuit_ac_dc`, `electric_machine`, `motor_selection` |  |  |
 
 ### Structures
@@ -398,11 +398,11 @@ Each step is one or more versions. A topic becomes *covered* only with its tests
 | --- | --- | --- | --- | --- |
 | [x] | Beams, frames, trusses | `beam_calc`, `continuous_beam`, `frame`, `truss` |  |  |
 | [x] | Stress and strain, Mohr circle, criteria | `strain_analysis`, `stress_criterion` |  |  |
-| [ ] | Curved beams, rings, hooks |  | stress in strongly curved bars | 7 |
-| [-] | Plates and shells | `plate_bending`, `pressure_vessel` | cylinders and cones with bending at the edges | 7 |
-| [ ] | Stability of plates and shells |  | buckling of plates and of cylinders under load | 7 |
+| [x] | Curved beams, rings, hooks | `curved_beam` |  |  |
+| [-] | Plates and shells | `plate_bending`, `pressure_vessel`, `cylinder_buckling` | bending at the edges of cylinders and cones | 7 |
+| [x] | Stability of plates and shells | `plate_buckling`, `cylinder_buckling` |  |  |
 | [-] | Energy methods, influence of movements | `frame`, `truss` | by name | 7 |
-| [ ] | Plastic design of beams |  | plastic hinges and collapse load | 7 |
+| [x] | Plastic design of beams | `plastic_beam` |  |  |
 | [x] | Contact stresses | `contact_hertz` |  |  |
 | [x] | Finite elements | `solid_fem` |  |  |
 
@@ -412,8 +412,8 @@ Each step is one or more versions. A topic becomes *covered* only with its tests
 | --- | --- | --- | --- | --- |
 | [-] | Drawing of machines and products | `design_rules`, `iso_fit` | see technical drawing | 3 |
 | [x] | Criteria of turning, milling, drilling | `cnc_machining`, `machining_time`, `drilling_tapping`, `tool_life` |  |  |
-| [ ] | Grinding, broaching, gear cutting |  | power, time and finish | 3 |
-| [-] | Casting, forging, pressing, rolling | `casting`, `deep_drawing`, `rolling`, `sheet_bend` | forging and open die pressing | 3 |
+| [x] | Grinding, broaching, gear cutting | `grinding`, `gear_cutting` |  |  |
+| [-] | Casting, forging, pressing, rolling | `casting`, `deep_drawing`, `rolling`, `sheet_bend`, `forging` | rolling force, design of cast parts | 3 |
 | [-] | Spark erosion, laser, water jet | `laser_spot` | wire and sinker erosion, water jet | 3 |
 | [x] | Additive manufacturing | `print_job`, `print_strength`, `print_orientation` |  |  |
 
@@ -428,15 +428,15 @@ Each step is one or more versions. A topic becomes *covered* only with its tests
 | [x] | Creep and high temperature | `creep` |  |  |
 | [-] | Wear | `bushing_wear` | metals, abrasive wear | 2 |
 | [-] | Corrosion and protection | `electrochemistry`, `coating_thickness` | galvanic pairs, corrosion rate, cathodic protection | 2 |
-| [-] | Composites, sandwich panels | `laminate_clt`, `composite_properties` | sandwich panels | 2 |
+| [x] | Composites, sandwich panels | `laminate_clt`, `composite_properties`, `sandwich_panel` |  |  |
 
 ### Joints
 
 |  | Topic | Operations | To do | Step |
 | --- | --- | --- | --- | --- |
 | [x] | Welded joints | `weld_fillet`, `weld_group`, `welding_heat` |  |  |
-| [ ] | Fatigue of welds |  | classes of details and life | 7 |
-| [-] | Riveted joints | `bolt_group`, `pin_joint` | by name, with the net section | 7 |
+| [x] | Fatigue of welds | `weld_fatigue` |  |  |
+| [x] | Riveted joints | `bolt_group`, `pin_joint`, `riveted_joint` |  |  |
 | [-] | Glued and soldered joints | `adhesive_joint` | brazing and soldering | 7 |
 | [x] | Press, shrink and cone fits | `interference_fit`, `cone_taper` |  |  |
 | [x] | Bolted joints | `bolt_joint`, `bolted_joint`, `flange_bolts` |  |  |
@@ -448,7 +448,7 @@ Each step is one or more versions. A topic becomes *covered* only with its tests
 | --- | --- | --- | --- | --- |
 | [x] | Rolling bearings | `bearing_life`, `bearing_size`, `bearing_pair` |  |  |
 | [x] | Plain bearings | `journal_bearing`, `bushing_wear` |  |  |
-| [ ] | Thrust bearings with tilting pads |  | load, film, heat | 7 |
+| [x] | Thrust bearings with tilting pads | `tilting_pad` |  |  |
 | [x] | Ball screws, ball joints | `linear_motion`, `part_size` |  |  |
 | [x] | Lubricants, grades, viscosity | `oil_viscosity`, `oil_film` |  |  |
 | [-] | Lubricating systems | `oil_fill`, `engine_oil` | flow of a central system, grease | 7 |
@@ -462,20 +462,20 @@ Each step is one or more versions. A topic becomes *covered* only with its tests
 | [x] | Couplings, clutches, brakes | `shaft_coupling`, `brake_clutch`, `universal_joint` |  |  |
 | [x] | Springs and elastic elements | `spring_helical`, `disc_spring`, `leaf_spring` |  |  |
 | [x] | Hydraulic transmission | `hydrostatic_drive`, `hydraulic_pump`, `hydraulic_motor` |  |  |
-| [ ] | Fluid couplings and torque converters |  | torque, slip, heat | 7 |
+| [-] | Fluid couplings and torque converters | `fluid_coupling` | converters with a fixed wheel | 7 |
 | [x] | Pneumatic drives | `pneumatic_cylinder`, `compressed_air` |  |  |
 
 ### Machines
 
 |  | Topic | Operations | To do | Step |
 | --- | --- | --- | --- | --- |
-| [-] | Piston pumps | `hand_pump`, `hydraulic_pump` | flow ripple, air vessel | 7 |
-| [-] | Reciprocating and rotary compressors | `compressed_air`, `hydrogen_compression` | volumetric efficiency, stages, valves | 7 |
+| [x] | Piston pumps | `hand_pump`, `hydraulic_pump`, `piston_pump` |  |  |
+| [x] | Reciprocating and rotary compressors | `compressed_air`, `hydrogen_compression`, `compressor_stages` |  |  |
 | [x] | Piston engines | `engine_power`, `line_cycle`, `crank_torque` |  |  |
 | [x] | Centrifugal and axial pumps | `pump_system`, `radial_impeller`, `pump_suction` |  |  |
-| [-] | Fans | `fan_duct` | similarity laws, specific speed | 7 |
-| [-] | Water turbines | `micro_hydro` | choice and sizes of Pelton, Francis, Kaplan | 7 |
-| [-] | Steam and gas turbines | `turbine_stage`, `microturbine`, `thermo_cycle` | steam expansion line, several stages | 7 |
+| [x] | Fans | `fan_duct`, `fan_laws` |  |  |
+| [x] | Water turbines | `micro_hydro`, `water_turbine` |  |  |
+| [x] | Steam and gas turbines | `turbine_stage`, `microturbine`, `thermo_cycle`, `steam_cycle` |  |  |
 | [x] | Wind turbines | `wind_turbine` |  |  |
 
 ### Energy
@@ -483,29 +483,29 @@ Each step is one or more versions. A topic becomes *covered* only with its tests
 |  | Topic | Operations | To do | Step |
 | --- | --- | --- | --- | --- |
 | [x] | Energy sources and balances | `energy_balance`, `energy_cost`, `pv_simulation` |  |  |
-| [-] | Steam power plants, combined cycles | `thermo_cycle` | reheat, bleeding, combined cycle | 7 |
+| [x] | Steam power plants, combined cycles | `thermo_cycle`, `steam_cycle` |  |  |
 | [x] | Cogeneration | `cogeneration` |  |  |
 | [x] | Energy audit, economics | `energy_cost`, `investment_appraisal` |  |  |
-| [ ] | Exergy |  | exergy balance | 7 |
+| [x] | Exergy | `exergy` |  |  |
 
 ### Heat engineering
 
 |  | Topic | Operations | To do | Step |
 | --- | --- | --- | --- | --- |
-| [-] | Fuels and combustion | `fuel_mixture` | solid and liquid fuels, excess air from the analysis of the smoke | 7 |
-| [-] | Burners, boilers, chimneys | `chimney_draft`, `wood_stove` | efficiency of a boiler by its losses, burner | 7 |
-| [ ] | Industrial furnaces |  | heat balance, lining of several layers, heating time | 7 |
+| [x] | Fuels and combustion | `fuel_mixture`, `fuel_analysis` |  |  |
+| [x] | Burners, boilers, chimneys | `chimney_draft`, `wood_stove`, `fuel_analysis` |  |  |
+| [x] | Industrial furnaces | `furnace_balance` |  |  |
 | [x] | Pressure vessels | `pressure_vessel`, `vessel_head`, `vessel_opening` |  |  |
-| [-] | Piping under pressure, expansion loops | `tube_pressure`, `bend_thrust` | flexibility of a pipe, supports | 7 |
+| [x] | Piping under pressure, expansion loops | `tube_pressure`, `bend_thrust`, `pipe_flexibility` |  |  |
 | [x] | Safety valves | `relief_valve`, `overpressure_valve` |  |  |
-| [ ] | Steam systems, condensate, traps |  | pipe size, flash steam, trap | 7 |
+| [x] | Steam systems, condensate, traps | `steam_line`, `flash_steam` |  |  |
 | [x] | Heat exchangers | `shell_tube_exchanger`, `plate_exchanger`, `heat_exchanger_ntu` |  |  |
 | [x] | Refrigeration, heat pumps | `refrigeration_cycle`, `heat_pump` |  |  |
-| [ ] | Absorption and multipurpose units |  | absorption cycle | 7 |
-| [ ] | Cold rooms |  | load of a cold room | 7 |
-| [ ] | Cooling towers |  | Merkel number, water lost | 7 |
+| [x] | Absorption and multipurpose units | `absorption_cooling` |  |  |
+| [x] | Cold rooms | `cold_room` |  |  |
+| [x] | Cooling towers | `cooling_tower` |  |  |
 | [x] | Air treatment | `psychrometrics`, `cooling_load`, `air_duct` |  |  |
-| [ ] | Dust removal, industrial exhaust |  | hoods, cyclones, filters | 7 |
+| [x] | Dust removal, industrial exhaust | `dust_exhaust` |  |  |
 
 ### Production
 
@@ -513,7 +513,7 @@ Each step is one or more versions. A topic becomes *covered* only with its tests
 | --- | --- | --- | --- | --- |
 | [x] | Time, cost, layout of production | `machining_time`, `part_cost`, `line_cycle` |  |  |
 | [x] | Stocks, planning, reliability | `inventory_lot`, `critical_path`, `availability` |  |  |
-| [-] | Statistical quality control | `process_capability`, `gauge_rr` | control charts, acceptance sampling | 7 |
+| [x] | Statistical quality control | `process_capability`, `gauge_rr`, `control_chart`, `acceptance_sampling` |  |  |
 | [x] | Automation and robots | `plc_timing`, `robot_dynamics`, `pid_tuning` |  |  |
 | [x] | Jigs and fixtures | `workholding_force`, `kinematic_coupling` |  |  |
 
@@ -521,12 +521,12 @@ Each step is one or more versions. A topic becomes *covered* only with its tests
 
 |  | Topic | Operations | To do | Step |
 | --- | --- | --- | --- | --- |
-| [-] | Cranes and lifting | `crane_tipping`, `sling_load`, `rope_drum` | lift motor, wheel and rail, hoist class | 7 |
-| [ ] | Belt conveyors |  | power, belt pull, flow | 7 |
-| [ ] | Roller, chain and screw conveyors |  | power and flow | 7 |
-| [ ] | Pneumatic conveying |  | speed, pressure, flow | 7 |
-| [ ] | Lifts and hoists |  | traction, counterweight, motor | 7 |
-| [-] | Road and rail vehicles | `road_load`, `vehicle_braking`, `vehicle_cornering` | trains: adhesion and resistance | 7 |
+| [x] | Cranes and lifting | `crane_tipping`, `sling_load`, `rope_drum`, `crane_drives` |  |  |
+| [x] | Belt conveyors | `belt_conveyor` |  |  |
+| [-] | Roller, chain and screw conveyors | `roller_conveyor`, `screw_conveyor` | chain and bucket conveyors | 7 |
+| [x] | Pneumatic conveying | `pneumatic_conveying` |  |  |
+| [x] | Lifts and hoists | `lift_hoist` |  |  |
+| [x] | Road and rail vehicles | `road_load`, `vehicle_braking`, `vehicle_cornering`, `train_run` |  |  |
 
 ### Measurement and safety
 
@@ -534,7 +534,7 @@ Each step is one or more versions. A topic becomes *covered* only with its tests
 | --- | --- | --- | --- | --- |
 | [x] | Measurement of length, force, flow, temperature | `length_measurement`, `strain_bridge`, `flow_meter`, `temperature_probe` |  |  |
 | [x] | Uncertainty | `uncertainty_budget`, `uncertainty_monte_carlo` |  |  |
-| [ ] | Fire fighting: sprinklers, hydrants, extinguishers |  | flow, tank, pump | 7 |
-| [ ] | Fire load, smoke, escape |  | everything | 7 |
+| [x] | Fire fighting: sprinklers, hydrants, extinguishers | `fire_water` |  |  |
+| [-] | Fire load, smoke, escape | `fire_load` | smoke and escape | 7 |
 | [x] | Safety of machines, noise | `safety_function`, `safety_distance`, `noise_levels` |  |  |
 | [-] | Units of measure | `check_units`, `math_eval` | conversion by name of any two units | 7 |

@@ -3523,7 +3523,7 @@
  "road_load": {
   "tool": "eng_calc",
   "subject": "vehicle_energy",
-  "title": "vehicle and energy: road load, EV range, batteries, PV, wind, gear motors, storage",
+  "title": "vehicle and energy: road load, EV range, batteries, PV, wind, gear motors; conveyors, lifts, cranes, trains, fire",
   "what": "power to move a car or bike: aerodynamic drag, rolling resistance, slope, top speed",
   "about": "mass, cd, frontal_area, crr, grade (rise/run), speed, acceleration, rotational_mass_factor, or power (top speed)",
   "keys": "acceleration, air_density, cd, crr, efficiency, frontal_area, grade, mass, power, rotational_mass_factor, speed"
@@ -3531,7 +3531,7 @@
  "ev_range": {
   "tool": "eng_calc",
   "subject": "vehicle_energy",
-  "title": "vehicle and energy: road load, EV range, batteries, PV, wind, gear motors, storage",
+  "title": "vehicle and energy: road load, EV range, batteries, PV, wind, gear motors; conveyors, lifts, cranes, trains, fire",
   "what": "range of an electric vehicle or e-bike",
   "about": "battery_energy, usable_fraction, mass, cd, frontal_area, speed, drivetrain_efficiency, auxiliary_power, or consumption (J/m)",
   "keys": "air_density, auxiliary_power, battery_energy, cd, consumption, crr, drivetrain_efficiency, frontal_area, grade, mass, speed, usable_fraction"
@@ -3539,7 +3539,7 @@
  "battery_pack": {
   "tool": "eng_calc",
   "subject": "vehicle_energy",
-  "title": "vehicle and energy: road load, EV range, batteries, PV, wind, gear motors, storage",
+  "title": "vehicle and energy: road load, EV range, batteries, PV, wind, gear motors; conveyors, lifts, cranes, trains, fire",
   "what": "battery pack: cells in series and parallel, capacity, energy, how long it lasts, autonomy",
   "about": "cell_voltage, cell_capacity (Ah), series, parallel, cell_mass, cell_resistance, c_rate or current, peukert",
   "keys": "c_rate, cell_capacity, cell_mass, cell_resistance, cell_voltage, current, parallel, peukert, rated_hours, series"
@@ -3547,7 +3547,7 @@
  "solar_pv": {
   "tool": "eng_calc",
   "subject": "vehicle_energy",
-  "title": "vehicle and energy: road load, EV range, batteries, PV, wind, gear motors, storage",
+  "title": "vehicle and energy: road load, EV range, batteries, PV, wind, gear motors; conveyors, lifts, cranes, trains, fire",
   "what": "photovoltaic panel power, daily energy, position of the sun",
   "about": "mode sun_position (latitude, day_of_year, solar_time), module (p_stc, gamma, noct, irradiance, ambient), daily_energy",
   "keys": "ambient, area, day_of_year, gamma, irradiance, latitude, mode (sun_position|module|daily_energy), noct, p_stc, peak_sun_hours, performance_ratio, solar_time"
@@ -3555,7 +3555,7 @@
  "wind_turbine": {
   "tool": "eng_calc",
   "subject": "vehicle_energy",
-  "title": "vehicle and energy: road load, EV range, batteries, PV, wind, gear motors, storage",
+  "title": "vehicle and energy: road load, EV range, batteries, PV, wind, gear motors; conveyors, lifts, cranes, trains, fire",
   "what": "wind turbine power, energy of the wind in a year",
   "about": "diameter, wind_speed, cp (<= 16/27), rpm, weibull_k and weibull_c, altitude",
   "keys": "air_density, altitude, cp, diameter, rpm, temperature, weibull_c, weibull_k, wind_speed"
@@ -3563,7 +3563,7 @@
  "gear_motor": {
   "tool": "eng_calc",
   "subject": "vehicle_energy",
-  "title": "vehicle and energy: road load, EV range, batteries, PV, wind, gear motors, storage",
+  "title": "vehicle and energy: road load, EV range, batteries, PV, wind, gear motors; conveyors, lifts, cranes, trains, fire",
   "what": "motor with gearbox: ratio, output torque and speed",
   "about": "stall_torque, no_load_speed, ratio, efficiency, load_torque, or motor_inertia and load_inertia",
   "keys": "efficiency, load_inertia, load_torque, motor_inertia, no_load_speed, ratio, stall_torque"
@@ -3571,7 +3571,7 @@
  "energy_storage": {
   "tool": "eng_calc",
   "subject": "vehicle_energy",
-  "title": "vehicle and energy: road load, EV range, batteries, PV, wind, gear motors, storage",
+  "title": "vehicle and energy: road load, EV range, batteries, PV, wind, gear motors; conveyors, lifts, cranes, trains, fire",
   "what": "energy stored in a flywheel, capacitor, pumped water, compressed air",
   "about": "kind flywheel, pumped_hydro, capacitor, compressed_air",
   "keys": "capacitance, density, efficiency, head, inertia, kind (flywheel|pumped_hydro|capacitor|compressed_air), mass, pressure, pressure_min, radius, shape (disc|ring), speed_max, speed_min, voltage_max, voltage_min, volume"
@@ -3579,7 +3579,7 @@
  "charging": {
   "tool": "eng_calc",
   "subject": "vehicle_energy",
-  "title": "vehicle and energy: road load, EV range, batteries, PV, wind, gear motors, storage",
+  "title": "vehicle and energy: road load, EV range, batteries, PV, wind, gear motors; conveyors, lifts, cranes, trains, fire",
   "what": "time and cost to charge a battery",
   "about": "energy, power, efficiency, soc_start, soc_end, price per kWh",
   "keys": "efficiency, energy, power, price, soc_end, soc_start"
@@ -3587,7 +3587,7 @@
  "drive_cycle": {
   "tool": "eng_calc",
   "subject": "vehicle_energy",
-  "title": "vehicle and energy: road load, EV range, batteries, PV, wind, gear motors, storage",
+  "title": "vehicle and energy: road load, EV range, batteries, PV, wind, gear motors; conveyors, lifts, cranes, trains, fire",
   "what": "consumption of a vehicle over a drive cycle, regeneration",
   "about": "speeds (m/s) every step s, mass, cd, frontal_area, crr, efficiency, regeneration, auxiliary_power, battery_energy: consumption and range",
   "keys": "air_density, auxiliary_power, battery_energy, cd, crr, efficiency, frontal_area, fuel_lhv, grade, mass, regeneration, rotational_mass_factor, speeds, step",
@@ -3620,7 +3620,7 @@
  "vehicle_braking": {
   "tool": "eng_calc",
   "subject": "vehicle_energy",
-  "title": "vehicle and energy: road load, EV range, batteries, PV, wind, gear motors, storage",
+  "title": "vehicle and energy: road load, EV range, batteries, PV, wind, gear motors; conveyors, lifts, cranes, trains, fire",
   "what": "braking distance of a vehicle, brake force, heat of the discs",
   "about": "speed, mu, wheelbase, cg_height, front_share, brake_front_share, mass, disc_mass, reaction_time, grade",
   "keys": "brake_front_share, cg_height, cp, deceleration, disc_mass, discs, front_share, grade, mass, mu, reaction_time, speed, wheelbase",
@@ -3638,7 +3638,7 @@
  "vehicle_cornering": {
   "tool": "eng_calc",
   "subject": "vehicle_energy",
-  "title": "vehicle and energy: road load, EV range, batteries, PV, wind, gear motors, storage",
+  "title": "vehicle and energy: road load, EV range, batteries, PV, wind, gear motors; conveyors, lifts, cranes, trains, fire",
   "what": "cornering speed of a vehicle, rollover, load transfer",
   "about": "radius, mu, speed, track, cg_height, bank_deg, wheelbase, stiffness_front, stiffness_rear, mass",
   "keys": "bank_deg, cg_height, front_share, mass, mu, radius, speed, stiffness_front, stiffness_rear, track, wheelbase",
@@ -3658,7 +3658,7 @@
  "gear_ratios": {
   "tool": "eng_calc",
   "subject": "vehicle_energy",
-  "title": "vehicle and energy: road load, EV range, batteries, PV, wind, gear motors, storage",
+  "title": "vehicle and energy: road load, EV range, batteries, PV, wind, gear motors; conveyors, lifts, cranes, trains, fire",
   "what": "gearbox ratios, final drive, top speed in each gear, gradeability, centrifugal clutch",
   "about": "torque_curve [[rpm, N m]], ratios (or gears, first, last), final, primary, wheel_radius, mass, cd_area, grade, clutch: speed in each gear, change points",
   "keys": "air_density, cd_area, clutch, crr, efficiency, final, first, gears, grade, last, mass, primary, ratios, torque_curve, wheel_radius",
@@ -4764,7 +4764,7 @@
  "reverberation_time": {
   "tool": "eng_calc",
   "subject": "acoustics_building",
-  "title": "acoustics and building physics: reverberation, sound insulation, noise, room modes, U-value, Glaser",
+  "title": "acoustics and building physics: reverberation, insulation, noise, U-value, Glaser; furnaces, steam, cold rooms, drying",
   "what": "reverberation time of a room, Sabine",
   "about": "volume, surfaces [[area, alpha], ...], air_absorption, sound_power_level with distance and directivity",
   "keys": "air_absorption, air_temperature, directivity, distance, sound_power_level, speed_of_sound, surfaces, volume"
@@ -4772,7 +4772,7 @@
  "sound_insulation": {
   "tool": "eng_calc",
   "subject": "acoustics_building",
-  "title": "acoustics and building physics: reverberation, sound insulation, noise, room modes, U-value, Glaser",
+  "title": "acoustics and building physics: reverberation, insulation, noise, U-value, Glaser; furnaces, steam, cold rooms, drying",
   "what": "sound insulation of a wall",
   "about": "surface_mass with frequency (mass law) or mass_2 and cavity (double wall), thickness, youngs_modulus, density (coincidence), elements [[area, R dB], ...] with partition_area, receiving_volume, receiving_t",
   "keys": "cavity, density, elements, frequency, mass_2, partition_area, poisson, receiving_t, receiving_volume, source_level, speed_of_sound, surface_mass, thickness, youngs_modulus"
@@ -4780,7 +4780,7 @@
  "noise_levels": {
   "tool": "eng_calc",
   "subject": "acoustics_building",
-  "title": "acoustics and building physics: reverberation, sound insulation, noise, room modes, U-value, Glaser",
+  "title": "acoustics and building physics: reverberation, insulation, noise, U-value, Glaser; furnaces, steam, cold rooms, drying",
   "what": "sum of noise levels in decibel, distance from the source",
   "about": "mode a_weighting (band_levels, bands), leq (segments [[dB, hours], ...]), free_field (sound_power_level, distance, source point, point_on_ground or line), barrier (path_difference, frequency)",
   "keys": "band_levels, bands, directivity_db, distance, frequency, mode (a_weighting|leq|free_field|barrier), path_difference, segments, sound_power_level, source (point|point_on_ground|line), speed_of_sound"
@@ -4788,7 +4788,7 @@
  "room_modes": {
   "tool": "eng_calc",
   "subject": "acoustics_building",
-  "title": "acoustics and building physics: reverberation, sound insulation, noise, room modes, U-value, Glaser",
+  "title": "acoustics and building physics: reverberation, insulation, noise, U-value, Glaser; furnaces, steam, cold rooms, drying",
   "what": "acoustic modes of a room",
   "about": "length, width, height, max_frequency, reverberation",
   "keys": "air_temperature, height, length, max_frequency, reverberation, speed_of_sound, width"
@@ -4796,7 +4796,7 @@
  "resonant_absorber": {
   "tool": "eng_calc",
   "subject": "acoustics_building",
-  "title": "acoustics and building physics: reverberation, sound insulation, noise, room modes, U-value, Glaser",
+  "title": "acoustics and building physics: reverberation, insulation, noise, U-value, Glaser; furnaces, steam, cold rooms, drying",
   "what": "acoustic absorber, Helmholtz resonator, panel",
   "about": "kind helmholtz (neck_radius, neck_length, cavity_volume), panel (panel_mass, air_gap) or perforated",
   "keys": "air_gap, cavity_volume, flanged, hole_diameter, kind (helmholtz|panel|perforated), neck_area, neck_length, neck_radius, panel_mass, plate_thickness, porosity, speed_of_sound"
@@ -4804,7 +4804,7 @@
  "u_value": {
   "tool": "eng_calc",
   "subject": "acoustics_building",
-  "title": "acoustics and building physics: reverberation, sound insulation, noise, room modes, U-value, Glaser",
+  "title": "acoustics and building physics: reverberation, insulation, noise, U-value, Glaser; furnaces, steam, cold rooms, drying",
   "what": "thermal transmittance U of a wall, roof or window, insulation thickness, layers",
   "about": "layers [[thickness m, lambda], ...], heat_flow, inside, outside, area",
   "keys": "area, heat_flow (horizontal|upward|downward), inside, layers, outside, rse, rsi"
@@ -4812,7 +4812,7 @@
  "glaser_condensation": {
   "tool": "eng_calc",
   "subject": "acoustics_building",
-  "title": "acoustics and building physics: reverberation, sound insulation, noise, room modes, U-value, Glaser",
+  "title": "acoustics and building physics: reverberation, insulation, noise, U-value, Glaser; furnaces, steam, cold rooms, drying",
   "what": "condensation inside a wall, Glaser, vapour, mould",
   "about": "layers [[thickness, lambda, mu], ...] inside to outside, inside, outside, inside_rh, outside_rh",
   "keys": "inside, inside_rh, layers, outside, outside_rh, rse, rsi"
@@ -4820,7 +4820,7 @@
  "building_heat_load": {
   "tool": "eng_calc",
   "subject": "acoustics_building",
-  "title": "acoustics and building physics: reverberation, sound insulation, noise, room modes, U-value, Glaser",
+  "title": "acoustics and building physics: reverberation, insulation, noise, U-value, Glaser; furnaces, steam, cold rooms, drying",
   "what": "heat load of a building in winter, power of the boiler, heat losses of a house",
   "about": "elements [[area, U]], bridges [[length, psi]], air_changes, volume, inside, outside, degree_days; ground {area, perimeter, R}, recovery",
   "keys": "air_changes, bridges, degree_days, elements, ground, inside, outside, recovery, volume",
@@ -4849,7 +4849,7 @@
  "roof_geometry": {
   "tool": "eng_calc",
   "subject": "acoustics_building",
-  "title": "acoustics and building physics: reverberation, sound insulation, noise, room modes, U-value, Glaser",
+  "title": "acoustics and building physics: reverberation, insulation, noise, U-value, Glaser; furnaces, steam, cold rooms, drying",
   "what": "roof area, rafters, ridge, number of tiles, battens, gutter and downpipe size",
   "about": "kind gable, hip or shed, length, width, pitch_deg, overhang, per_m2, gauge, rain, downpipes",
   "keys": "downpipes, gauge, gutter_d, kind (gable|hip|shed), length, overhang, per_m2, pitch_deg, rain, waste, width",
@@ -4867,7 +4867,7 @@
  "floor_heating": {
   "tool": "eng_calc",
   "subject": "acoustics_building",
-  "title": "acoustics and building physics: reverberation, sound insulation, noise, room modes, U-value, Glaser",
+  "title": "acoustics and building physics: reverberation, insulation, noise, U-value, Glaser; furnaces, steam, cold rooms, drying",
   "what": "radiant floor heating: pipe spacing, loops, supply temperature",
   "about": "area, heat, pitch, d, cover, R_cover, dT: water temperature, loops, flow, pressure drop",
   "keys": "R_cover, R_down, area, bathroom (yes|no), cover, d, dT, heat, inside, k_pipe, k_screed, loop_max, pitch, supply_line, wall",
@@ -4881,7 +4881,7 @@
  "greenhouse_heat": {
   "tool": "eng_calc",
   "subject": "acoustics_building",
-  "title": "acoustics and building physics: reverberation, sound insulation, noise, room modes, U-value, Glaser",
+  "title": "acoustics and building physics: reverberation, insulation, noise, U-value, Glaser; furnaces, steam, cold rooms, drying",
   "what": "greenhouse heating power and ventilation in the sun",
   "about": "floor, cover_area, volume, cover, inside, outside, solar, dT_max: heating and ventilation",
   "keys": "U, cover, cover_area, dT_max, degree_hours, efficiency, evaporation, floor, inside, outside, shade, solar, transmittance, volume, wind_leak",
@@ -4904,7 +4904,7 @@
  "duct_network": {
   "tool": "eng_calc",
   "subject": "acoustics_building",
-  "title": "acoustics and building physics: reverberation, sound insulation, noise, room modes, U-value, Glaser",
+  "title": "acoustics and building physics: reverberation, insulation, noise, U-value, Glaser; furnaces, steam, cold rooms, drying",
   "what": "network of air ducts with branches, balancing dampers, fan pressure, throw of a grille",
   "about": "sections [{id, after, D, L, K, Q, dp}], outlet: fan, dampers, throw",
   "keys": "K_throw, density, fan_efficiency, outlet, roughness, sections, v_terminal, wall_distance",
@@ -7601,7 +7601,7 @@
  "geodesic": {
   "tool": "eng_calc",
   "subject": "surveying",
-  "title": "surveying and maps: distances on the Earth, UTM, traverses, earthwork, weighted areas, altitude, tides",
+  "title": "surveying and maps: distances, UTM, traverses, earthwork, altitude, tides; compressors, turbines, quality",
   "what": "distance and bearing between two points on Earth, GPS",
   "about": "from, to or waypoints",
   "keys": "from, speed, to, waypoints",
@@ -7623,7 +7623,7 @@
  "map_projection": {
   "tool": "eng_calc",
   "subject": "surveying",
-  "title": "surveying and maps: distances on the Earth, UTM, traverses, earthwork, weighted areas, altitude, tides",
+  "title": "surveying and maps: distances, UTM, traverses, earthwork, altitude, tides; compressors, turbines, quality",
   "what": "map projection UTM, coordinates conversion",
   "about": "point to UTM, or zone, easting, northing, hemisphere back",
   "keys": "easting, hemisphere (north|south), northing, point, zone",
@@ -7637,7 +7637,7 @@
  "traverse": {
   "tool": "eng_calc",
   "subject": "surveying",
-  "title": "surveying and maps: distances on the Earth, UTM, traverses, earthwork, weighted areas, altitude, tides",
+  "title": "surveying and maps: distances, UTM, traverses, earthwork, altitude, tides; compressors, turbines, quality",
   "what": "survey traverse, closure",
   "about": "legs [[length, azimuth from north], ...], start, end, angle_unit deg or gon: misclosure, adjusted points, area",
   "keys": "angle_unit (deg|gon), end, legs, start",
@@ -7665,7 +7665,7 @@
  "earthwork": {
   "tool": "eng_calc",
   "subject": "surveying",
-  "title": "surveying and maps: distances on the Earth, UTM, traverses, earthwork, weighted areas, altitude, tides",
+  "title": "surveying and maps: distances, UTM, traverses, earthwork, altitude, tides; compressors, turbines, quality",
   "what": "earthwork volume, excavation, cut and fill",
   "about": "sections [[distance, cut area, fill area], ...] or grid of heights with cell_x, cell_y, level; swell, truck_volume",
   "keys": "cell_x, cell_y, grid, level, sections, swell, truck_volume",
@@ -7693,7 +7693,7 @@
  "weighted_area": {
   "tool": "eng_calc",
   "subject": "surveying",
-  "title": "surveying and maps: distances on the Earth, UTM, traverses, earthwork, weighted areas, altitude, tides",
+  "title": "surveying and maps: distances, UTM, traverses, earthwork, altitude, tides; compressors, turbines, quality",
   "what": "weighted mean over areas",
   "about": "rooms [[name, area, weight], ...], price_per_area: commercial area of a property",
   "keys": "price_per_area, rooms",
@@ -7721,7 +7721,7 @@
  "standard_atmosphere": {
   "tool": "eng_calc",
   "subject": "surveying",
-  "title": "surveying and maps: distances on the Earth, UTM, traverses, earthwork, weighted areas, altitude, tides",
+  "title": "surveying and maps: distances, UTM, traverses, earthwork, altitude, tides; compressors, turbines, quality",
   "what": "air pressure, density and temperature at an altitude",
   "about": "altitude or pressure, sea_level_pressure, temperature: pressure, density, height",
   "keys": "altitude, pressure, sea_level_pressure, temperature",
@@ -7732,7 +7732,7 @@
  "tide_height": {
   "tool": "eng_calc",
   "subject": "surveying",
-  "title": "surveying and maps: distances on the Earth, UTM, traverses, earthwork, weighted areas, altitude, tides",
+  "title": "surveying and maps: distances, UTM, traverses, earthwork, altitude, tides; compressors, turbines, quality",
   "what": "height of the tide at a time",
   "about": "mean_level, constituents [[amplitude, period, phase deg], ...], time, hours, chart_depth with depth_needed",
   "keys": "chart_depth, constituents, depth_needed, hours, mean_level, time",
@@ -7767,7 +7767,7 @@
  "well_drawdown": {
   "tool": "eng_calc",
   "subject": "surveying",
-  "title": "surveying and maps: distances on the Earth, UTM, traverses, earthwork, weighted areas, altitude, tides",
+  "title": "surveying and maps: distances, UTM, traverses, earthwork, altitude, tides; compressors, turbines, quality",
   "what": "water well: drawdown, pumping test, transmissivity, Theis, dynamic level",
   "about": "Q, T or test_times with test_drawdowns, S, r_well, time or R, static_level, available: level of a pumped well",
   "keys": "Q, R, S, T, aquifer, available, k, loss_C, r, r_well, static_level, test_drawdowns, test_times, time",
@@ -7790,7 +7790,7 @@
  "irrigation_design": {
   "tool": "eng_calc",
   "subject": "surveying",
-  "title": "surveying and maps: distances on the Earth, UTM, traverses, earthwork, weighted areas, altitude, tides",
+  "title": "surveying and maps: distances, UTM, traverses, earthwork, altitude, tides; compressors, turbines, quality",
   "what": "irrigation: water needed by a field or vegetable garden, evapotranspiration, drip line uniformity, watering interval",
   "about": "T_min, T_max, latitude_deg, day, Kc, rain, area; drip line: emitter_flow, spacing, line_length, line_d",
   "keys": "C, ET0, Kc, T_max, T_min, area, day, depletion, efficiency, emitter_flow, emitter_pressure, emitter_x, hours, latitude_deg, line_d, line_length, rain, roots, slope, spacing, water_capacity",
@@ -7825,7 +7825,7 @@
  "stormwater_storage": {
   "tool": "eng_calc",
   "subject": "surveying",
-  "title": "surveying and maps: distances on the Earth, UTM, traverses, earthwork, weighted areas, altitude, tides",
+  "title": "surveying and maps: distances, UTM, traverses, earthwork, altitude, tides; compressors, turbines, quality",
   "what": "rainwater detention tank, soakaway, infiltration trench or well",
   "about": "area, runoff, idf_a, idf_n, outflow or permeability, width, depth: tank, trench or soakaway",
   "keys": "area, depth, duration_max, idf_a, idf_n, kind (trench|well), length, outflow, permeability, runoff, safety, void, width",
@@ -7842,7 +7842,7 @@
  "levelling": {
   "tool": "eng_calc",
   "subject": "surveying",
-  "title": "surveying and maps: distances on the Earth, UTM, traverses, earthwork, weighted areas, altitude, tides",
+  "title": "surveying and maps: distances, UTM, traverses, earthwork, altitude, tides; compressors, turbines, quality",
   "what": "levelling with a level and staff, closing error, heights",
   "about": "readings [back, fore], start, end, length: heights and closing error",
   "keys": "end, length, readings, start, tolerance",
@@ -7869,7 +7869,7 @@
  "curve_setting_out": {
   "tool": "eng_calc",
   "subject": "surveying",
-  "title": "surveying and maps: distances on the Earth, UTM, traverses, earthwork, weighted areas, altitude, tides",
+  "title": "surveying and maps: distances, UTM, traverses, earthwork, altitude, tides; compressors, turbines, quality",
   "what": "road or path curve: tangent, stakes, deflection angles, vertical curve, clothoid",
   "about": "kind circle (R, angle_deg, stake, speed, transition) or vertical (g1, g2, L)",
   "keys": "K, L, R, angle_deg, bank, friction, g1, g2, kind (circle|vertical), speed, stake, transition",
@@ -12751,6 +12751,1128 @@
    ]
   }
  },
+ "fuel_analysis": {
+  "tool": "eng_calc",
+  "subject": "thermal_plants",
+  "title": "acoustics and building physics: reverberation, insulation, noise, U-value, Glaser; furnaces, steam, cold rooms, drying",
+  "what": "combustion of wood, coal or oil from its analysis: air, smoke, heating value, boiler losses and efficiency",
+  "about": "C, H, O, N, S, moisture, ash (shares by mass), LHV, excess_air or O2_dry, T_gas: air, smoke, CO2, efficiency of a boiler",
+  "keys": "C, CO_ppm, H, LHV, N, O, O2_dry, S, T_air, T_gas, ash, excess_air, fuel_flow, moisture, shell_loss, unburnt",
+  "example": {
+   "C": 0.4,
+   "H": 0.05,
+   "O": 0.35,
+   "moisture": 0.19,
+   "ash": 0.01,
+   "O2_dry": 0.08,
+   "T_gas": 170,
+   "fuel_flow": [
+    20,
+    "kg/h"
+   ]
+  }
+ },
+ "furnace_balance": {
+  "tool": "eng_calc",
+  "subject": "thermal_plants",
+  "title": "acoustics and building physics: reverberation, insulation, noise, U-value, Glaser; furnaces, steam, cold rooms, drying",
+  "what": "industrial furnace: heat balance, lining of several layers, fuel power, heating time",
+  "about": "charge_flow, cp, T_out, T_inside, walls [{area, layers [[thickness, k]]}], openings, fuel_efficiency: fuel power, wall faces",
+  "keys": "T_ambient, T_in, T_inside, T_out, charge_flow, cp, fuel_efficiency, h_charge, h_outside, latent, lining_start, mass, openings, surface, walls",
+  "example": {
+   "charge_flow": [
+    500,
+    "kg/h"
+   ],
+   "cp": 650,
+   "T_out": [
+    850,
+    "C"
+   ],
+   "T_inside": [
+    950,
+    "C"
+   ],
+   "walls": [
+    {
+     "area": 12,
+     "layers": [
+      [
+       [
+        230,
+        "mm"
+       ],
+       1.4,
+       2000000.0
+      ],
+      [
+       [
+        115,
+        "mm"
+       ],
+       0.25,
+       600000.0
+      ]
+     ]
+    }
+   ],
+   "openings": 0.05
+  }
+ },
+ "steam_line": {
+  "tool": "eng_calc",
+  "subject": "thermal_plants",
+  "title": "acoustics and building physics: reverberation, insulation, noise, U-value, Glaser; furnaces, steam, cold rooms, drying",
+  "what": "steam pipe size, pressure drop, condensate, steam traps",
+  "about": "flow, pressure (absolute), T, v or D, length, fittings, loss, pipe_mass: pipe, pressure drop, condensate, traps",
+  "keys": "D, T, T_start, fittings, flow, length, loss, pipe_mass, pressure, roughness, v, warm_time",
+  "example": {
+   "flow": [
+    2000,
+    "kg/h"
+   ],
+   "pressure": [
+    9,
+    "bar"
+   ],
+   "length": 80,
+   "fittings": 8,
+   "loss": 60,
+   "pipe_mass": 900,
+   "warm_time": 1800
+  }
+ },
+ "flash_steam": {
+  "tool": "eng_calc",
+  "subject": "thermal_plants",
+  "title": "acoustics and building physics: reverberation, insulation, noise, U-value, Glaser; furnaces, steam, cold rooms, drying",
+  "what": "flash steam from condensate, size of the condensate return line",
+  "about": "flow, pressure, pressure_after (absolute), T: flash steam, condensate line, separator",
+  "keys": "T, flow, pressure, pressure_after, v, v_liquid",
+  "example": {
+   "flow": [
+    1000,
+    "kg/h"
+   ],
+   "pressure": [
+    8,
+    "bar"
+   ],
+   "pressure_after": [
+    1.5,
+    "bar"
+   ]
+  }
+ },
+ "cold_room": {
+  "tool": "eng_calc",
+  "subject": "thermal_plants",
+  "title": "acoustics and building physics: reverberation, insulation, noise, U-value, Glaser; furnaces, steam, cold rooms, drying",
+  "what": "cold room or freezer store: refrigeration load, goods, air changes, power of the machine",
+  "about": "size, U, T_inside, T_outside, goods, T_goods, people, lights, fans, hours: refrigerating power of a cold store",
+  "keys": "RH_inside, RH_outside, T_freeze, T_goods, T_inside, T_outside, U, air_changes, cp_above, cp_below, fans, goods, goods_time, hours, latent, lights, margin, people, respiration, size",
+  "example": {
+   "size": [
+    4,
+    3,
+    2.5
+   ],
+   "U": 0.25,
+   "T_inside": 2,
+   "T_outside": 30,
+   "goods": 500,
+   "T_goods": 20,
+   "people": 2,
+   "lights": 100,
+   "fans": 150
+  }
+ },
+ "cooling_tower": {
+  "tool": "eng_calc",
+  "subject": "thermal_plants",
+  "title": "acoustics and building physics: reverberation, insulation, noise, U-value, Glaser; furnaces, steam, cold rooms, drying",
+  "what": "cooling tower: approach, Merkel number, air flow, evaporated water, blowdown",
+  "about": "flow, T_hot, T_cold, T_wet, air_ratio, cycles: Merkel number, air, evaporation, make-up water",
+  "keys": "T_cold, T_dry, T_hot, T_wet, air_ratio, cycles, drift, flow",
+  "example": {
+   "flow": 20,
+   "T_hot": 35,
+   "T_cold": 28,
+   "T_wet": 22,
+   "air_ratio": 1.1
+  }
+ },
+ "absorption_cooling": {
+  "tool": "eng_calc",
+  "subject": "thermal_plants",
+  "title": "acoustics and building physics: reverberation, insulation, noise, U-value, Glaser; furnaces, steam, cold rooms, drying",
+  "what": "absorption chiller: COP, heat needed, heat to reject",
+  "about": "cooling, T_heat, T_cold, T_sink, COP: heat needed and rejected, ideal limit",
+  "keys": "COP, T_cold, T_heat, T_sink, cooling, electric, share_of_ideal",
+  "example": {
+   "cooling": [
+    200,
+    "kW"
+   ],
+   "T_heat": 90,
+   "T_cold": 5,
+   "T_sink": 40,
+   "COP": 0.7
+  }
+ },
+ "dust_exhaust": {
+  "tool": "eng_calc",
+  "subject": "thermal_plants",
+  "title": "acoustics and building physics: reverberation, insulation, noise, U-value, Glaser; furnaces, steam, cold rooms, drying",
+  "what": "dust extraction: hood, duct, cyclone cut size, fan for a workshop",
+  "about": "distance, opening, capture_velocity or flow; duct_velocity, length, cyclone_d, particle_density: hood, duct, cyclone, fan",
+  "keys": "capture_velocity, cyclone_d, distance, duct_velocity, fan_efficiency, filter_drop, fittings, flange, flow, hood_loss, length, opening, particle_d, particle_density, turns",
+  "example": {
+   "distance": [
+    200,
+    "mm"
+   ],
+   "opening": 0.04,
+   "capture_velocity": 2,
+   "length": 10,
+   "fittings": 1,
+   "cyclone_d": [
+    650,
+    "mm"
+   ],
+   "particle_density": 700,
+   "particle_d": [
+    20,
+    "um"
+   ]
+  }
+ },
+ "phase_change": {
+  "tool": "eng_calc",
+  "subject": "thermal_plants",
+  "title": "acoustics and building physics: reverberation, insulation, noise, U-value, Glaser; furnaces, steam, cold rooms, drying",
+  "what": "condensation of steam and boiling: heat transfer coefficient, critical heat flux",
+  "about": "mode plate, tube or boiling; T_sat, T_wall or heat_flux, length or d: coefficient, heat flux, condensate, critical flux",
+  "keys": "T_sat, T_wall, area, cp, d, h_fg, heat_flux, k, length, mode (plate|tube|boiling), mu, rho_l, rho_v, sigma, surface_constant, tubes_deep",
+  "example": {
+   "mode": "tube",
+   "T_sat": 100,
+   "T_wall": 80,
+   "d": [
+    25,
+    "mm"
+   ],
+   "area": 5
+  }
+ },
+ "drying": {
+  "tool": "eng_calc",
+  "subject": "thermal_plants",
+  "title": "acoustics and building physics: reverberation, insulation, noise, U-value, Glaser; furnaces, steam, cold rooms, drying",
+  "what": "drying time, evaporation of water from a wet surface, drier",
+  "about": "area, T_air, RH, v, water; or dry_mass, moisture_start, moisture_critical, moisture_end: evaporation, drying time",
+  "keys": "RH, T_air, area, dry_mass, h, length, moisture_balance, moisture_critical, moisture_end, moisture_start, v, water",
+  "example": {
+   "area": 10,
+   "T_air": 60,
+   "RH": 0.1,
+   "v": 2,
+   "length": 1,
+   "dry_mass": 50,
+   "moisture_start": 0.5,
+   "moisture_critical": 0.2,
+   "moisture_end": 0.08,
+   "moisture_balance": 0.03
+  }
+ },
+ "exergy": {
+  "tool": "eng_calc",
+  "subject": "thermal_plants",
+  "title": "acoustics and building physics: reverberation, insulation, noise, U-value, Glaser; furnaces, steam, cold rooms, drying",
+  "what": "exergy of heat, steam or hot gas: the most work that can be taken",
+  "about": "stream heat, water or gas; T_heat and power, or pressure, T, flow; T_0: work that can be taken",
+  "keys": "R, T, T_0, T_heat, cp, flow, p_0, power, pressure, stream (heat|water|gas), x",
+  "example": {
+   "stream": "water",
+   "pressure": [
+    60,
+    "bar"
+   ],
+   "T": [
+    450,
+    "C"
+   ],
+   "flow": 10
+  }
+ },
+ "curved_beam": {
+  "tool": "eng_calc",
+  "subject": "strength_vibration",
+  "title": "limits of hydraulics: hammer, closed oil, pump cavitation, cushions, proportional valves; buckling, vibration",
+  "what": "stress in a curved beam, hook, ring or C frame",
+  "about": "shape, r_inner, h, b (or d; web, flange_h; b_outer), M or F with arm, strength: stress inside and outside the curve",
+  "keys": "F, M, arm, b, b_outer, d, flange_h, h, r_inner, safety, shape (rectangle|circle|trapezoid|T), strength, web",
+  "example": {
+   "shape": "trapezoid",
+   "r_inner": [
+    40,
+    "mm"
+   ],
+   "h": [
+    60,
+    "mm"
+   ],
+   "b": [
+    45,
+    "mm"
+   ],
+   "b_outer": [
+    20,
+    "mm"
+   ],
+   "F": 10000,
+   "strength": [
+    600,
+    "MPa"
+   ]
+  }
+ },
+ "plate_buckling": {
+  "tool": "eng_calc",
+  "subject": "strength_vibration",
+  "title": "limits of hydraulics: hammer, closed oil, pump cavitation, cushions, proportional valves; buckling, vibration",
+  "what": "buckling of a thin plate or web pressed or in shear, effective width",
+  "about": "a, b, t, E, edges, stress, shear, bending, yield: critical stresses, safety, effective width",
+  "keys": "E, a, b, bending, edges (supported|one_free|clamped), nu, safety, shear, stress, t, yield",
+  "example": {
+   "a": [
+    600,
+    "mm"
+   ],
+   "b": [
+    300,
+    "mm"
+   ],
+   "t": [
+    4,
+    "mm"
+   ],
+   "E": [
+    210,
+    "GPa"
+   ],
+   "stress": [
+    60,
+    "MPa"
+   ],
+   "shear": [
+    30,
+    "MPa"
+   ],
+   "yield": [
+    235,
+    "MPa"
+   ]
+  }
+ },
+ "cylinder_buckling": {
+  "tool": "eng_calc",
+  "subject": "strength_vibration",
+  "title": "limits of hydraulics: hammer, closed oil, pump cavitation, cushions, proportional valves; buckling, vibration",
+  "what": "buckling of a thin cylinder, tank or tube under axial force or external pressure, vacuum",
+  "about": "D, t, length, E, F, M, p_external, T: loads at which a thin cylinder buckles",
+  "keys": "D, E, F, M, T, knockdown, length, nu, p_external, safety, t, yield",
+  "example": {
+   "D": 1.0,
+   "t": [
+    5,
+    "mm"
+   ],
+   "length": 2.0,
+   "E": [
+    210,
+    "GPa"
+   ],
+   "p_external": [
+    1,
+    "bar"
+   ],
+   "F": 50000
+  }
+ },
+ "plastic_beam": {
+  "tool": "eng_calc",
+  "subject": "strength_vibration",
+  "title": "limits of hydraulics: hammer, closed oil, pump cavitation, cushions, proportional valves; buckling, vibration",
+  "what": "plastic hinge, plastic modulus, collapse load of a beam",
+  "about": "shape, sizes, yield; length, support, load, F or q, a: plastic moment and collapse load",
+  "keys": "F, a, b, d, d_inner, flange, h, length, load (point|distributed), q, safety, shape (rectangle|I|circle|tube), support (simple|propped|fixed|cantilever), web, yield",
+  "example": {
+   "shape": "I",
+   "b": [
+    100,
+    "mm"
+   ],
+   "h": [
+    200,
+    "mm"
+   ],
+   "web": [
+    5.6,
+    "mm"
+   ],
+   "flange": [
+    8.5,
+    "mm"
+   ],
+   "length": 4,
+   "support": "fixed",
+   "load": "distributed",
+   "q": [
+    20,
+    "kN/m"
+   ],
+   "yield": [
+    235,
+    "MPa"
+   ]
+  }
+ },
+ "weld_fatigue": {
+  "tool": "eng_calc",
+  "subject": "strength_vibration",
+  "title": "limits of hydraulics: hammer, closed oil, pump cavitation, cushions, proportional valves; buckling, vibration",
+  "what": "fatigue of a welded joint: detail class FAT, life, cumulative damage",
+  "about": "FAT, stress_range with cycles or spectrum [[range, cycles]], thickness: damage, life, range allowed",
+  "keys": "FAT, cycles, safety, shear (yes|no), spectrum, stress_range, t_ref, thickness, thickness_exponent",
+  "example": {
+   "FAT": [
+    71,
+    "MPa"
+   ],
+   "spectrum": [
+    [
+     [
+      80,
+      "MPa"
+     ],
+     200000
+    ],
+    [
+     [
+      40,
+      "MPa"
+     ],
+     1000000
+    ]
+   ]
+  }
+ },
+ "tilting_pad": {
+  "tool": "eng_calc",
+  "subject": "strength_vibration",
+  "title": "limits of hydraulics: hammer, closed oil, pump cavitation, cushions, proportional valves; buckling, vibration",
+  "what": "thrust bearing with tilting pads (Michell, Kingsbury): oil film, load, friction",
+  "about": "load, pads, length, width, speed, mu, pivot: oil film, friction, oil flow, warming",
+  "keys": "h_min, length, load, mu, pads, pivot, roughness, speed, width",
+  "example": {
+   "load": [
+    100,
+    "kN"
+   ],
+   "pads": 8,
+   "length": [
+    80,
+    "mm"
+   ],
+   "width": [
+    80,
+    "mm"
+   ],
+   "speed": 12,
+   "mu": 0.025
+  }
+ },
+ "pipe_flexibility": {
+  "tool": "eng_calc",
+  "subject": "strength_vibration",
+  "title": "limits of hydraulics: hammer, closed oil, pump cavitation, cushions, proportional valves; buckling, vibration",
+  "what": "thermal expansion of a pipe, expansion loop, L or Z bend, force on anchors",
+  "about": "D, t, E, alpha, dT, length, shape L, Z or U, leg: expansion, leg needed, force on the anchors",
+  "keys": "D, E, alpha, dT, leg, length, shape (L|Z|U), stress_allowed, t",
+  "example": {
+   "D": [
+    114.3,
+    "mm"
+   ],
+   "t": [
+    4,
+    "mm"
+   ],
+   "E": [
+    200,
+    "GPa"
+   ],
+   "alpha": 1.2e-05,
+   "dT": 130,
+   "length": 30,
+   "shape": "U"
+  }
+ },
+ "sandwich_panel": {
+  "tool": "eng_calc",
+  "subject": "strength_vibration",
+  "title": "limits of hydraulics: hammer, closed oil, pump cavitation, cushions, proportional valves; buckling, vibration",
+  "what": "sandwich panel with foam or honeycomb core: deflection, face stress, core shear, wrinkling",
+  "about": "span, width, face_t, core_t, E_face, E_core, G_core, F or q, load, support: deflection, faces, core, wrinkling",
+  "keys": "E_core, E_face, F, G_core, core_shear_strength, core_t, face_strength, face_t, load (point|distributed), q, safety, span, support (simple|fixed), width",
+  "example": {
+   "span": 1.5,
+   "width": 0.6,
+   "face_t": [
+    1,
+    "mm"
+   ],
+   "core_t": [
+    30,
+    "mm"
+   ],
+   "E_face": [
+    70,
+    "GPa"
+   ],
+   "E_core": [
+    80,
+    "MPa"
+   ],
+   "G_core": [
+    25,
+    "MPa"
+   ],
+   "load": "distributed",
+   "q": 2000,
+   "face_strength": [
+    180,
+    "MPa"
+   ],
+   "core_shear_strength": [
+    1,
+    "MPa"
+   ]
+  }
+ },
+ "machine_isolation": {
+  "tool": "eng_calc",
+  "subject": "strength_vibration",
+  "title": "limits of hydraulics: hammer, closed oil, pump cavitation, cushions, proportional valves; buckling, vibration",
+  "what": "vibration isolation of a machine: anti vibration mounts, stiffness, transmissibility",
+  "about": "mass, n, isolation or stiffness, mounts, damping, unbalance: rubber mounts, force passed, swing",
+  "keys": "block_mass, damping, force, isolation, mass, mounts, n, stiffness, unbalance",
+  "example": {
+   "mass": 300,
+   "n": [
+    1450,
+    "rpm"
+   ],
+   "isolation": 0.9,
+   "unbalance": [
+    0.02,
+    "kg*m"
+   ]
+  }
+ },
+ "mass_chain": {
+  "tool": "eng_calc",
+  "subject": "strength_vibration",
+  "title": "limits of hydraulics: hammer, closed oil, pump cavitation, cushions, proportional valves; buckling, vibration",
+  "what": "natural frequencies and forced vibration of two or more masses with springs",
+  "about": "masses, springs, dampers, forces, frequency: natural frequencies and forced vibration of several masses",
+  "keys": "dampers, forces, frequency, masses, springs",
+  "example": {
+   "masses": [
+    10,
+    5
+   ],
+   "springs": [
+    [
+     10000,
+     "N/m"
+    ],
+    [
+     5000,
+     "N/m"
+    ]
+   ],
+   "forces": [
+    0,
+    10
+   ],
+   "frequency": 3
+  }
+ },
+ "riveted_joint": {
+  "tool": "eng_calc",
+  "subject": "strength_vibration",
+  "title": "limits of hydraulics: hammer, closed oil, pump cavitation, cushions, proportional valves; buckling, vibration",
+  "what": "riveted joint: shear of rivets, bearing, net section, efficiency",
+  "about": "F, d, rows, per_row, pitch, edge, t, rivet_shear, plate_strength, shear_planes: strength, weakest part, efficiency",
+  "keys": "F, bearing_strength, cover_t, d, edge, hole, per_row, pitch, plate_strength, rivet_shear, rows, safety, shear_planes, t",
+  "example": {
+   "F": 10000,
+   "d": [
+    6,
+    "mm"
+   ],
+   "rows": 2,
+   "per_row": 4,
+   "pitch": [
+    25,
+    "mm"
+   ],
+   "t": [
+    3,
+    "mm"
+   ],
+   "rivet_shear": [
+    200,
+    "MPa"
+   ],
+   "plate_strength": [
+    300,
+    "MPa"
+   ]
+  }
+ },
+ "compressor_stages": {
+  "tool": "eng_calc",
+  "subject": "machines_processes",
+  "title": "surveying and maps: distances, UTM, traverses, earthwork, altitude, tides; compressors, turbines, quality",
+  "what": "piston compressor in stages: number of stages, power, discharge temperature, displacement",
+  "about": "flow, p1, p2, T1, T_max, stages, clearance, speed: stages, power, temperatures, cylinder",
+  "keys": "R, T1, T_cooled, T_max, clearance, efficiency, flow, kappa, n_poly, p1, p2, speed, stages",
+  "example": {
+   "flow": [
+    10,
+    "m3/min"
+   ],
+   "p1": [
+    1,
+    "bar"
+   ],
+   "p2": [
+    31,
+    "bar"
+   ],
+   "speed": [
+    900,
+    "rpm"
+   ]
+  }
+ },
+ "fan_laws": {
+  "tool": "eng_calc",
+  "subject": "machines_processes",
+  "title": "surveying and maps: distances, UTM, traverses, earthwork, altitude, tides; compressors, turbines, quality",
+  "what": "fan laws: change of speed, diameter or density, type of fan by specific speed",
+  "about": "flow, pressure, n, D; n2, D2, density2: type of fan, power, new point, noise",
+  "keys": "D, D2, density, density2, efficiency, flow, n, n2, power, pressure",
+  "example": {
+   "flow": 2,
+   "pressure": 800,
+   "n": [
+    1450,
+    "rpm"
+   ],
+   "D": [
+    500,
+    "mm"
+   ],
+   "n2": [
+    1740,
+    "rpm"
+   ]
+  }
+ },
+ "water_turbine": {
+  "tool": "eng_calc",
+  "subject": "machines_processes",
+  "title": "surveying and maps: distances, UTM, traverses, earthwork, altitude, tides; compressors, turbines, quality",
+  "what": "choice and size of a water turbine: Pelton, Francis, Kaplan, specific speed",
+  "about": "head, flow, n, jets, suction_head: Pelton, Francis or Kaplan, wheel, jets, cavitation, runaway",
+  "keys": "T, altitude, efficiency, flow, head, jets, n, suction_head",
+  "example": {
+   "head": 300,
+   "flow": 0.5,
+   "n": [
+    750,
+    "rpm"
+   ]
+  }
+ },
+ "fluid_coupling": {
+  "tool": "eng_calc",
+  "subject": "machines_processes",
+  "title": "surveying and maps: distances, UTM, traverses, earthwork, altitude, tides; compressors, turbines, quality",
+  "what": "fluid coupling, hydraulic coupling: diameter, slip, heat, starting time",
+  "about": "power, n1, slip, D, J, start_load: size, slip, heat, start",
+  "keys": "D, J, density, k_torque, n1, power, slip, start_load, start_ratio",
+  "example": {
+   "power": [
+    45,
+    "kW"
+   ],
+   "n1": [
+    1470,
+    "rpm"
+   ],
+   "J": 12,
+   "start_load": 150
+  }
+ },
+ "piston_pump": {
+  "tool": "eng_calc",
+  "subject": "machines_processes",
+  "title": "surveying and maps: distances, UTM, traverses, earthwork, altitude, tides; compressors, turbines, quality",
+  "what": "reciprocating piston or plunger pump, duplex or triplex: pulsation and ripple of the flow, air vessel, suction",
+  "about": "cylinders, bore, stroke, n, pressure, suction_length, suction_d: flow, ripple, air vessel, suction",
+  "keys": "T, bore, cylinders, double_acting (yes|no), n, pressure, ripple, rod_d, rod_ratio, stroke, suction_d, suction_height, suction_length",
+  "example": {
+   "cylinders": 3,
+   "bore": [
+    50,
+    "mm"
+   ],
+   "stroke": [
+    60,
+    "mm"
+   ],
+   "n": [
+    200,
+    "rpm"
+   ],
+   "pressure": [
+    40,
+    "bar"
+   ],
+   "suction_length": 2,
+   "suction_d": [
+    50,
+    "mm"
+   ],
+   "suction_height": 1
+  }
+ },
+ "grinding": {
+  "tool": "eng_calc",
+  "subject": "machines_processes",
+  "title": "surveying and maps: distances, UTM, traverses, earthwork, altitude, tides; compressors, turbines, quality",
+  "what": "grinding: wheel speed, power, force, time",
+  "about": "type, wheel_d, wheel_b, wheel_n, work_d, work_length, work_v, depth, stock: power, force, heat, time",
+  "keys": "depth, efficiency, feed, sparkout, specific_energy, stock, type (surface|cylindrical|plunge), wheel_b, wheel_d, wheel_n, work_d, work_length, work_v",
+  "example": {
+   "type": "cylindrical",
+   "wheel_d": [
+    400,
+    "mm"
+   ],
+   "wheel_b": [
+    50,
+    "mm"
+   ],
+   "wheel_n": [
+    1450,
+    "rpm"
+   ],
+   "work_d": [
+    50,
+    "mm"
+   ],
+   "work_length": [
+    300,
+    "mm"
+   ],
+   "work_v": 0.3,
+   "depth": [
+    0.01,
+    "mm"
+   ],
+   "stock": [
+    0.3,
+    "mm"
+   ]
+  }
+ },
+ "forging": {
+  "tool": "eng_calc",
+  "subject": "machines_processes",
+  "title": "surveying and maps: distances, UTM, traverses, earthwork, altitude, tides; compressors, turbines, quality",
+  "what": "forging force, upsetting, press or hammer size",
+  "about": "type upset, strip or die; d, h, h_end, flow_stress, friction, ram_mass: force, work, blows",
+  "keys": "b, d, efficiency, flow_stress, friction, h, h_end, projected_area, ram_mass, shape_factor, speed, type (upset|strip|die)",
+  "example": {
+   "d": [
+    100,
+    "mm"
+   ],
+   "h": [
+    150,
+    "mm"
+   ],
+   "h_end": [
+    60,
+    "mm"
+   ],
+   "flow_stress": [
+    80,
+    "MPa"
+   ],
+   "ram_mass": 1000,
+   "speed": 5
+  }
+ },
+ "gear_cutting": {
+  "tool": "eng_calc",
+  "subject": "machines_processes",
+  "title": "surveying and maps: distances, UTM, traverses, earthwork, altitude, tides; compressors, turbines, quality",
+  "what": "hobbing, gear shaping and broaching: time, force, pitch of the broach",
+  "about": "process hobbing, shaping or broaching; m, z, b, hob_d, v, feed; pitch, rise, teeth_cut, length: time, force",
+  "keys": "approach, b, feed, helix_deg, hob_d, length, m, passes, pitch, process (hobbing|shaping|broaching), rise, specific_force, starts, teeth_cut, v, z",
+  "example": {
+   "m": [
+    3,
+    "mm"
+   ],
+   "z": 40,
+   "b": [
+    30,
+    "mm"
+   ],
+   "hob_d": [
+    80,
+    "mm"
+   ],
+   "v": [
+    80,
+    "m/min"
+   ],
+   "feed": [
+    2,
+    "mm"
+   ]
+  }
+ },
+ "control_chart": {
+  "tool": "eng_calc",
+  "subject": "machines_processes",
+  "title": "surveying and maps: distances, UTM, traverses, earthwork, altitude, tides; compressors, turbines, quality",
+  "what": "control chart, statistical process control, Xbar R, p chart, c chart",
+  "about": "data, type xbar_r, individuals, p or c, sizes, low, high: limits, signals, Cpk",
+  "keys": "data, high, low, mean, sigma, sizes, type (xbar_r|individuals|p|c)",
+  "example": {
+   "data": [
+    [
+     10.1,
+     9.9,
+     10.0
+    ],
+    [
+     10.2,
+     10.0,
+     9.8
+    ],
+    [
+     10.0,
+     10.1,
+     9.9
+    ],
+    [
+     9.9,
+     10.0,
+     10.1
+    ]
+   ],
+   "low": 9.5,
+   "high": 10.5
+  }
+ },
+ "acceptance_sampling": {
+  "tool": "eng_calc",
+  "subject": "machines_processes",
+  "title": "surveying and maps: distances, UTM, traverses, earthwork, altitude, tides; compressors, turbines, quality",
+  "what": "acceptance sampling plan: sample size, acceptance number, operating curve",
+  "about": "AQL, LTPD, alpha, beta, lot; or n and c: sampling plan, chance to accept",
+  "keys": "AQL, LTPD, alpha, beta, c, lot, n, p_defective",
+  "example": {
+   "AQL": 0.01,
+   "LTPD": 0.05
+  }
+ },
+ "steam_cycle": {
+  "tool": "eng_calc",
+  "subject": "machines_processes",
+  "title": "surveying and maps: distances, UTM, traverses, earthwork, altitude, tides; compressors, turbines, quality",
+  "what": "steam power plant with reheat and feed water heater, combined cycle",
+  "about": "p_boiler, T_boiler, p_condenser, p_reheat, p_bleed, power, gas_power: efficiency, steam, fuel, combined cycle",
+  "keys": "T_boiler, T_reheat, boiler_efficiency, eta_pump, eta_turbine, gas_efficiency, gas_power, p_bleed, p_boiler, p_condenser, p_reheat, power, stack_share",
+  "example": {
+   "p_boiler": [
+    150,
+    "bar"
+   ],
+   "T_boiler": [
+    540,
+    "C"
+   ],
+   "p_condenser": [
+    0.05,
+    "bar"
+   ],
+   "p_reheat": [
+    35,
+    "bar"
+   ],
+   "p_bleed": [
+    5,
+    "bar"
+   ],
+   "power": [
+    100,
+    "MW"
+   ],
+   "gas_power": [
+    200,
+    "MW"
+   ]
+  }
+ },
+ "belt_conveyor": {
+  "tool": "eng_calc",
+  "subject": "conveying_lifting",
+  "title": "vehicle and energy: road load, EV range, batteries, PV, wind, gear motors; conveyors, lifts, cranes, trains, fire",
+  "what": "belt conveyor: capacity, width, belt pull, drum force, motor power",
+  "about": "flow, v, length, lift, density, width, trough_deg, belt_strength: section, filling, pull, power",
+  "keys": "belt_mass, belt_strength, density, drive_friction, efficiency, flow, friction, idler_pitch, length, lift, resistance_factor, roller_length, roller_mass, safety, sag, surcharge_deg, trough_deg, v, width, wrap_deg",
+  "example": {
+   "flow": [
+    300,
+    "t/h"
+   ],
+   "v": 1.6,
+   "length": 200,
+   "lift": 15,
+   "density": 1500,
+   "width": [
+    800,
+    "mm"
+   ],
+   "belt_strength": [
+    400,
+    "N/mm"
+   ]
+  }
+ },
+ "screw_conveyor": {
+  "tool": "eng_calc",
+  "subject": "conveying_lifting",
+  "title": "vehicle and energy: road load, EV range, batteries, PV, wind, gear motors; conveyors, lifts, cranes, trains, fire",
+  "what": "screw conveyor or auger: flow, power, torque, speed",
+  "about": "density, D, pitch, n, filling, length, lift, resistance: flow, power, torque, largest speed",
+  "keys": "D, density, efficiency, filling, flow, length, lift, n, pitch, resistance, speed_factor",
+  "example": {
+   "density": 750,
+   "D": [
+    250,
+    "mm"
+   ],
+   "n": [
+    60,
+    "rpm"
+   ],
+   "length": 6,
+   "lift": 1
+  }
+ },
+ "roller_conveyor": {
+  "tool": "eng_calc",
+  "subject": "conveying_lifting",
+  "title": "vehicle and energy: road load, EV range, batteries, PV, wind, gear motors; conveyors, lifts, cranes, trains, fire",
+  "what": "roller conveyor, gravity or driven: pitch of the rollers, slope, load, power",
+  "about": "item_mass, item_length, roller_pitch, roller_d, slope_deg; v, length, spacing: rollers, slope by gravity, motor",
+  "keys": "axle_d, bearing_friction, efficiency, item_length, item_mass, length, roller_d, roller_load_max, roller_mass, roller_pitch, rolling_arm, slope_deg, spacing, v",
+  "example": {
+   "item_mass": 20,
+   "item_length": [
+    400,
+    "mm"
+   ],
+   "roller_pitch": [
+    100,
+    "mm"
+   ],
+   "roller_d": [
+    50,
+    "mm"
+   ],
+   "roller_mass": 0.8,
+   "slope_deg": 4,
+   "length": 10,
+   "v": 0.5,
+   "spacing": [
+    600,
+    "mm"
+   ]
+  }
+ },
+ "pneumatic_conveying": {
+  "tool": "eng_calc",
+  "subject": "conveying_lifting",
+  "title": "vehicle and energy: road load, EV range, batteries, PV, wind, gear motors; conveyors, lifts, cranes, trains, fire",
+  "what": "pneumatic conveying of grain or powder in a pipe: air velocity, pressure, blower",
+  "about": "flow, D, length, lift, bends, particle_d, particle_density, air_velocity: air speed, pressure, blower",
+  "keys": "D, T, air_velocity, bends, fan_efficiency, flow, length, lift, margin, particle_d, particle_density, pressure, solid_friction, wall_friction",
+  "example": {
+   "flow": [
+    2,
+    "t/h"
+   ],
+   "D": [
+    100,
+    "mm"
+   ],
+   "length": 40,
+   "lift": 8,
+   "bends": 3,
+   "particle_d": [
+    3,
+    "mm"
+   ],
+   "particle_density": 900
+  }
+ },
+ "lift_hoist": {
+  "tool": "eng_calc",
+  "subject": "conveying_lifting",
+  "title": "vehicle and energy: road load, EV range, batteries, PV, wind, gear motors; conveyors, lifts, cranes, trains, fire",
+  "what": "lift or elevator with counterweight: traction of the ropes, motor power, rope safety",
+  "about": "car_mass, load, v, balance, wrap_deg, groove_friction, ropes, rope_force, sheave_d: counterweight, traction, motor",
+  "keys": "a, balance, car_mass, efficiency, friction_share, groove_friction, load, rope_force, rope_mass, ropes, roping (1:1|2:1), sheave_d, travel, v, wrap_deg",
+  "example": {
+   "car_mass": 900,
+   "load": 630,
+   "v": 1,
+   "travel": 20,
+   "ropes": 5,
+   "rope_force": [
+    38,
+    "kN"
+   ],
+   "sheave_d": [
+    400,
+    "mm"
+   ],
+   "rope_mass": 1.5
+  }
+ },
+ "crane_drives": {
+  "tool": "eng_calc",
+  "subject": "conveying_lifting",
+  "title": "vehicle and energy: road load, EV range, batteries, PV, wind, gear motors; conveyors, lifts, cranes, trains, fire",
+  "what": "motors of an overhead crane: hoist power, travel power, wheel slip, wheel on the rail",
+  "about": "load, v_hoist, falls, drum_d; crane_mass, v_travel, wheels, driven, wheel_d, rail_width: motors, drum, wheels on the rail",
+  "keys": "a, adhesion, axle_d, bearing_friction, crane_mass, driven, drum_d, efficiency, falls, flange_factor, hook_mass, load, pressure_max, rail_width, reeving_efficiency, rolling_arm, slope, v_hoist, v_travel, wheel_d, wheels, wind_force",
+  "example": {
+   "load": 10000,
+   "hook_mass": 300,
+   "v_hoist": 0.1,
+   "falls": 4,
+   "drum_d": [
+    300,
+    "mm"
+   ],
+   "crane_mass": 8000,
+   "v_travel": 0.5,
+   "wheels": 4,
+   "driven": 2,
+   "wheel_d": [
+    315,
+    "mm"
+   ],
+   "rail_width": [
+    40,
+    "mm"
+   ]
+  }
+ },
+ "train_run": {
+  "tool": "eng_calc",
+  "subject": "conveying_lifting",
+  "title": "vehicle and energy: road load, EV range, batteries, PV, wind, gear motors; conveyors, lifts, cranes, trains, fire",
+  "what": "train resistance on a gradient and a curve, tractive force, adhesion of a locomotive",
+  "about": "mass, v, gradient (per mille), curve_radius, A, B, C, driven_mass: resistance, pull, power, adhesion",
+  "keys": "A, B, C, a, adhesion, curve_radius, driven_mass, efficiency, gradient, mass, rotating, v",
+  "example": {
+   "mass": 400000,
+   "v": [
+    120,
+    "km/h"
+   ],
+   "gradient": 10,
+   "curve_radius": 800,
+   "driven_mass": 84000
+  }
+ },
+ "fire_water": {
+  "tool": "eng_calc",
+  "subject": "conveying_lifting",
+  "title": "vehicle and energy: road load, EV range, batteries, PV, wind, gear motors; conveyors, lifts, cranes, trains, fire",
+  "what": "sprinkler and hydrant system: flow, pump, water tank for fire fighting",
+  "about": "density (mm/min), area, head_area, K; hydrants; height, pipe_length, pipe_d, duration: sprinklers, pump, tank",
+  "keys": "C, K, area, density, duration, head_area, height, hydrant_flow, hydrants, pipe_d, pipe_length, pressure_min, pump_efficiency",
+  "example": {
+   "density": [
+    5,
+    "mm/min"
+   ],
+   "area": 144,
+   "head_area": 12,
+   "height": 8,
+   "pipe_length": 60,
+   "pipe_d": [
+    80,
+    "mm"
+   ]
+  }
+ },
+ "fire_load": {
+  "tool": "eng_calc",
+  "subject": "conveying_lifting",
+  "title": "vehicle and energy: road load, EV range, batteries, PV, wind, gear motors; conveyors, lifts, cranes, trains, fire",
+  "what": "fire load of a room, wood equivalent, burning time",
+  "about": "materials [{mass, LHV, burning}], area, risk, protection, openings, height: fire load, wood equivalent, power",
+  "keys": "area, height, materials, openings, protection, risk",
+  "example": {
+   "materials": [
+    {
+     "mass": 800,
+     "LHV": [
+      17.5,
+      "MJ/kg"
+     ],
+     "burning": 0.8
+    },
+    {
+     "mass": 100,
+     "LHV": [
+      40,
+      "MJ/kg"
+     ]
+    }
+   ],
+   "area": 60,
+   "openings": 4,
+   "height": 2
+  }
+ },
  "gearbox_series": {
   "tool": "eng_calc",
   "subject": "printed_gearboxes",
@@ -13092,7 +14214,7 @@
  "line_shock": {
   "tool": "eng_calc",
   "subject": "hydraulic_limits",
-  "title": "limits of hydraulics: water and oil hammer, closed oil, pump cavitation, cushions, proportional valves, clean oil",
+  "title": "limits of hydraulics: hammer, closed oil, pump cavitation, cushions, proportional valves; buckling, vibration",
   "what": "water hammer, pressure shock in a hydraulic or water line when a valve closes",
   "about": "fluid (mineral_oil, water, water_glycol, oil_water_emulsion, synthetic), Q or v, D, t_wall, L, p, closing_time, p_limit, air: water hammer of oil or water, peak, closing time needed, broken column",
   "keys": "D, E, L, Q, air, bulk_modulus, closing_time, fluid (mineral_oil|water|water_glycol|oil_water_emulsion|synthetic), p, p_limit, rho, t_wall, temperature, v, wave_speed",
@@ -13125,7 +14247,7 @@
  "closed_oil": {
   "tool": "eng_calc",
   "subject": "hydraulic_limits",
-  "title": "limits of hydraulics: water and oil hammer, closed oil, pump cavitation, cushions, proportional valves, clean oil",
+  "title": "limits of hydraulics: hammer, closed oil, pump cavitation, cushions, proportional valves; buckling, vibration",
   "what": "pressure of trapped oil that is heated or pressed, compressibility",
   "about": "V, p0 with p1 (oil needed to press it, energy, flow in time) or dT (pressure of closed oil that is heated), air",
   "keys": "V, air, bulk_modulus, dT, expansion, fluid (mineral_oil|water|water_glycol|oil_water_emulsion|synthetic), p0, p1, p_limit, rho, time, wall_expansion",
@@ -13144,7 +14266,7 @@
  "pump_suction": {
   "tool": "eng_calc",
   "subject": "hydraulic_limits",
-  "title": "limits of hydraulics: water and oil hammer, closed oil, pump cavitation, cushions, proportional valves, clean oil",
+  "title": "limits of hydraulics: hammer, closed oil, pump cavitation, cushions, proportional valves; buckling, vibration",
   "what": "suction of a pump, cavitation, NPSH, inlet pressure",
   "about": "Q, D, L, nu, fittings, lift of the pump above the level, filter_dp, p_tank, altitude, temperature, p_min absolute: cavitation of the pump, air released, bore and largest lift",
   "keys": "D, L, Q, altitude, filter_dp, fittings, fluid (mineral_oil|water|water_glycol|oil_water_emulsion|synthetic), lift, nu, p_min, p_tank, rho, temperature",
@@ -13168,7 +14290,7 @@
  "valve_cavitation": {
   "tool": "eng_calc",
   "subject": "hydraulic_limits",
-  "title": "limits of hydraulics: water and oil hammer, closed oil, pump cavitation, cushions, proportional valves, clean oil",
+  "title": "limits of hydraulics: hammer, closed oil, pump cavitation, cushions, proportional valves; buckling, vibration",
   "what": "cavitation of a valve or orifice",
   "about": "p1, p2, fluid, temperature, sigma: cavitation of a valve or hole, back-pressure or steps needed",
   "keys": "bulk_modulus, fluid (mineral_oil|water|water_glycol|oil_water_emulsion|synthetic), p1, p2, rho, sigma, temperature",
@@ -13186,7 +14308,7 @@
  "cylinder_limits": {
   "tool": "eng_calc",
   "subject": "hydraulic_limits",
-  "title": "limits of hydraulics: water and oil hammer, closed oil, pump cavitation, cushions, proportional valves, clean oil",
+  "title": "limits of hydraulics: hammer, closed oil, pump cavitation, cushions, proportional valves; buckling, vibration",
   "what": "pressure multiplication on the rod side, load that runs away",
   "about": "D, d, p, pull, v, Q, p_limit: pressure multiplied on the closed rod side, empty space behind a load that runs away",
   "keys": "D, Q, d, p, p_limit, pull, v",
@@ -13218,7 +14340,7 @@
  "cylinder_cushion": {
   "tool": "eng_calc",
   "subject": "hydraulic_limits",
-  "title": "limits of hydraulics: water and oil hammer, closed oil, pump cavitation, cushions, proportional valves, clean oil",
+  "title": "limits of hydraulics: hammer, closed oil, pump cavitation, cushions, proportional valves; buckling, vibration",
   "what": "cushion at the end of the stroke of a cylinder, braking",
   "about": "m, v, length, area or D and d, p_drive, angle_deg, p_limit: braking at the end of the stroke",
   "keys": "A_drive, D, angle_deg, area, d, length, m, p_drive, p_limit, v",
@@ -13238,7 +14360,7 @@
  "cylinder_load": {
   "tool": "eng_calc",
   "subject": "hydraulic_limits",
-  "title": "limits of hydraulics: water and oil hammer, closed oil, pump cavitation, cushions, proportional valves, clean oil",
+  "title": "limits of hydraulics: hammer, closed oil, pump cavitation, cushions, proportional valves; buckling, vibration",
   "what": "force to push, lift or accelerate a load with a cylinder",
   "about": "m, angle_deg, friction, v with time or distance, F_extra, p: force to push, lift and accelerate, bore",
   "keys": "F_extra, angle_deg, distance, efficiency, friction, m, p, time, v",
@@ -13259,7 +14381,7 @@
  "regenerative_circuit": {
   "tool": "eng_calc",
   "subject": "hydraulic_limits",
-  "title": "limits of hydraulics: water and oil hammer, closed oil, pump cavitation, cushions, proportional valves, clean oil",
+  "title": "limits of hydraulics: hammer, closed oil, pump cavitation, cushions, proportional valves; buckling, vibration",
   "what": "regenerative circuit of a hydraulic cylinder, fast speed",
   "about": "D, d, Q, p, F: rod side joined to the piston side",
   "keys": "D, F, Q, d, p",
@@ -13285,7 +14407,7 @@
  "oil_cleanliness": {
   "tool": "eng_calc",
   "subject": "hydraulic_limits",
-  "title": "limits of hydraulics: water and oil hammer, closed oil, pump cavitation, cushions, proportional valves, clean oil",
+  "title": "limits of hydraulics: hammer, closed oil, pump cavitation, cushions, proportional valves; buckling, vibration",
   "what": "cleanliness of the oil ISO 4406, filtration",
   "about": "counts or code (ISO 4406), components with p, beta: class of the oil, target, filter",
   "keys": "beta, code, components, counts, p",
@@ -13307,7 +14429,7 @@
  "filter_select": {
   "tool": "eng_calc",
   "subject": "hydraulic_limits",
-  "title": "limits of hydraulics: water and oil hammer, closed oil, pump cavitation, cushions, proportional valves, clean oil",
+  "title": "limits of hydraulics: hammer, closed oil, pump cavitation, cushions, proportional valves; buckling, vibration",
   "what": "size of an oil filter",
   "about": "Q, place suction, return or pressure, area_ratio, nu, dp_housing, dp_element, care, surroundings: size of a filter and loss allowed",
   "keys": "Q, area_ratio, care (good|fair|poor), dp_element, dp_housing, nu, p, place (suction|return|pressure), rho, surroundings (clean|workshop|harsh)",
