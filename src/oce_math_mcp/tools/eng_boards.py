@@ -22,6 +22,52 @@ from .eng_design import number, op, share
 from .eng_llm import _bad, _opt
 
 _K = 1.380649e-23
+_R40 = (
+    *(
+        1.0,
+        1.06,
+        1.12,
+        1.18,
+        1.25,
+        1.32,
+        1.4,
+        1.5,
+        1.6,
+        1.7,
+        1.8,
+        1.9,
+        2.0,
+        2.12,
+        2.24,
+        2.36,
+        2.5,
+        2.65,
+        2.8,
+        3.0,
+    ),
+    *(
+        3.15,
+        3.35,
+        3.55,
+        3.75,
+        4.0,
+        4.25,
+        4.5,
+        4.75,
+        5.0,
+        5.3,
+        5.6,
+        6.0,
+        6.3,
+        6.7,
+        7.1,
+        7.5,
+        8.0,
+        8.5,
+        9.0,
+        9.5,
+    ),
+)
 _E24 = (
     1.0,
     1.1,
@@ -425,9 +471,12 @@ def _impedance(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     ),
 )
 def _preferred(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
-    name = choice(p, "series", ("E6", "E12", "E24", "E48", "E96"), "E24")
+    name = choice(p, "series", ("E6", "E12", "E24", "E48", "E96", "R5", "R10", "R20", "R40"), "E24")
     n = int(name[1:])
-    base = list(_E24[:: 24 // n]) if n <= 24 else [round(10 ** (k / n), 2) for k in range(n)]
+    if name[0] == "R":
+        base = list(_R40[:: 40 // n])
+    else:
+        base = list(_E24[:: 24 // n]) if n <= 24 else [round(10 ** (k / n), 2) for k in range(n)]
     many = [b * 10.0**d for d in range(-1, 2) for b in base]
 
     def near(v: float) -> tuple[float, float, float]:
@@ -440,7 +489,8 @@ def _preferred(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         )
 
     ctx.formula = (
-        "E6 to E24: the rounded lists of IEC 60063; E48 and E96: 10^(k/n) to three figures"
+        "E6 to E24: the rounded lists of IEC 60063; E48 and E96: 10^(k/n) to three figures; "
+        "R5 to R40: the rounded Renard numbers of ISO 3"
     )
     if p.get("ratio") is not None:
         r = need(p, "ratio", None)

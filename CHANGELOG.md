@@ -2,6 +2,15 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.61.0 - 2027-01-02
+
+The plan of the mechanical handbooks, and machine elements that were lacking (D207).
+
+- **`docs/HANDBOOK.md`**: 348 topics of three handbooks, with what is done, what is to do and in which step; kept up to date by a test.
+- **New drawer `machine_elements`** in level 52: `universal_joint`, `geneva_wheel`, `shock_absorber`, `gas_spring`, `leaf_spring`, `linear_motor`,
+  `hydrostatic_pad`, `magnetic_bearing`, `face_seal`, `slewing_ring`, `cone_taper`.
+- `preferred_value`: Renard series R5, R10, R20, R40.
+
 ## 0.60.0 - 2027-01-01
 
 Housings optimised for printing, and a device for a motorcycle (D205, D206).

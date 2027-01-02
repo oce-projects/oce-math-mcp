@@ -1,0 +1,13 @@
+{
+ "universal_joint": [{"angle_deg": 20, "n": [1000, "rpm"], "T": 50, "J": 0.01}, {"angle_deg": 20, "angle2_deg": 20, "n": [1000, "rpm"]}],
+ "geneva_wheel": [{"slots": 6, "centre": [100, "mm"], "n": [60, "rpm"], "J": 0.01}],
+ "shock_absorber": [{"mass": 100, "v": 1.5, "force": 500, "stroke": [50, "mm"], "per_hour": 600}, {"mass": 10, "drop": 0.5, "deceleration_max": 200}],
+ "gas_spring": [{"mass": 12, "cog": [[300, "mm"], 0], "lid_point": [[200, "mm"], 0], "frame_point": [[40, "mm"], [-180, "mm"]], "open_deg": 90, "handle": [600, "mm"]}],
+ "leaf_spring": [{"F": 200, "length": [300, "mm"], "b": [40, "mm"], "t": [4, "mm"], "leaves": 5, "strength": [900, "MPa"]}],
+ "linear_motor": [{"mass": 10, "stroke": 0.5, "v": 2, "a": 20, "dwell": 0.2, "k_force": 60, "R": 2, "R_th": 0.3}],
+ "hydrostatic_pad": [{"load": 20000, "R": [60, "mm"], "r": [30, "mm"], "supply": [6, "MPa"], "mu": 0.03, "gap": [0.05, "mm"], "n": [300, "rpm"]}],
+ "magnetic_bearing": [{"turns": 200, "bias": 2, "pole_area": [4, "cm2"], "gap": [0.5, "mm"], "load": 100, "mass": 5}],
+ "face_seal": [{"d_out": [60, "mm"], "d_in": [50, "mm"], "d_balance": [52, "mm"], "pressure": [1, "MPa"], "n": [3000, "rpm"], "pv_max": 20000000.0}],
+ "slewing_ring": [{"F_axial": 5000, "M": 8000, "d": [500, "mm"], "balls": 60, "bolts": 24, "bolt_circle": [560, "mm"], "C0": 400000}],
+ "cone_taper": [{"taper": "7/24", "D": [44.45, "mm"], "length": [65.4, "mm"], "F": 10000, "sine_bar": [100, "mm"]}, {"tilt1_deg": 10, "tilt2_deg": 20}]
+}

@@ -3,7 +3,7 @@
 The 10 computation tools of the contract (`tools.json`) stay as they are. The 4 largest ones
 (`eng_calc` 530 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
 drawers by subject: a drawer holds some operations of its parent tool and only the fields that
-these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 89 tools
+these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 90 tools
 (28 in D122, plus one drawer for each level added since D124)
 instead of 10, but no tool has more than 12 operations: the
 rule comes from an earlier assistant of the maintainer, where 167 flat tools made the local model
@@ -1723,7 +1723,7 @@ DRAWERS: tuple[Drawer, ...] = (
         "mosfet_losses: V, I, R_ds_on, duty, f, t_rise, t_fall, Q_g, V_gate, R_th, ambient: losses and junction "
         "temperature. pcb_track: I, dT, layer outer or inner, thickness, width, length, via_drill: width, "
         "heating, drop, vias. track_impedance: type microstrip or stripline, height, eps_r, width or Z0, "
-        "rise_time. preferred_value: value or ratio, series E6, E12, E24, E48, E96. circuit_solve: elements "
+        "rise_time. preferred_value: value or ratio, series E6 to E96, R5 to R40. circuit_solve: elements "
         '[{type R, C, L, V, I, opamp or vcvs, nodes, value, name}], ground "0", f: voltages and currents of any '
         "linear circuit. amplifier_noise: R_source, R_feedback, R_ground, e_n (nV/sqrt(Hz)), i_n (pA/sqrt(Hz)), "
         "bandwidth, signal. active_filter: f_cut, Q, C or C_1 and C_2: Sallen-Key low-pass. digital_line: mode "
@@ -2271,6 +2271,38 @@ DRAWERS: tuple[Drawer, ...] = (
             "timing_belt_select",
             "v_belt_select",
             "chain_drive",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "machine_elements",
+        "eng_calc",
+        "Machine elements of the handbooks. universal_joint: angle_deg, n, T, J; angle2_deg and yokes for two "
+        "joints: ripple of speed, torque, bending moment. geneva_wheel: slots, centre, n, J, T_load, pin_d: "
+        "sizes, time of turn and rest, acceleration, force on the pin. shock_absorber: mass, v (or drop; or J, "
+        "omega, radius), force, stroke or deceleration_max, per_hour: energy, force, effective mass. gas_spring: "
+        "mass, cog, lid_point, frame_point [x, y] from the hinge, open_deg, handle, springs, force: gas spring of"
+        " a lid, force of the hand. leaf_spring: F or deflection, length, b, t, leaves, full_leaves, type, "
+        "strength: deflection, stiffness, stress. linear_motor: mass, stroke, v, a, dwell, force, incline_deg, "
+        "k_force, R, R_th: thrust, rms, current, heat. hydrostatic_pad: load, R, r, supply, mu, gap, n: recess "
+        "pressure, oil flow, stiffness, power. magnetic_bearing: turns, pole_area, gap, current or bias, load, "
+        "mass: force, N/A, negative stiffness, saturation. face_seal: d_out, d_in, d_balance, pressure, n, "
+        "spring_pressure, pv_max, flow: balance, face pressure, pv, heat. slewing_ring: F_axial, F_radial, M, d, "
+        "balls, contact_deg, C0, bolts, bolt_circle: worst ball, static safety, bolts, torque. cone_taper: two of"
+        " D, d, length with taper (1:20, 7/24) or angle_deg; F; sine_bar; or tilt1_deg, tilt2_deg: cone, sine "
+        "bar, compound angle.",
+        (
+            "universal_joint",
+            "geneva_wheel",
+            "shock_absorber",
+            "gas_spring",
+            "leaf_spring",
+            "linear_motor",
+            "hydrostatic_pad",
+            "magnetic_bearing",
+            "face_seal",
+            "slewing_ring",
+            "cone_taper",
         ),
         fields=("params",),
     ),

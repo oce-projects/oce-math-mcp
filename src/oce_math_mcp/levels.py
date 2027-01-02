@@ -207,8 +207,8 @@ LEVELS: tuple[Level, ...] = (
     ),
     Level(
         52,
-        "hydraulic parts: intensifiers, dampers, coolers and tube exchangers, ports, blind holes, threads, lugs",
-        ("hydraulic_parts",),
+        "hydraulic parts: intensifiers, dampers, coolers, tube exchangers, ports, blind holes, threads, lugs; machine elements",
+        ("hydraulic_parts", "machine_elements"),
     ),
     Level(
         53,

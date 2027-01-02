@@ -1,0 +1,540 @@
+# Plan: every topic of the mechanical handbooks
+
+Goal of this server: every topic of three classic handbooks of mechanics, as a calculation or a table with its source.
+This page is the full list, with what is done and what is to do. It is written by `tools/docs/handbook_page.py` from
+`docs/handbook_topics.json`; a test checks that it is up to date and that the named operations exist.
+The chapters are those of the handbooks, the division in topics is ours. Nothing is copied from a handbook:
+formulas are written anew, tables come from public sources named in the data files. Shared topics are in both.
+
+- **covered** `[x]`: the usual question has an answer
+- **partial** `[-]`: some of it; the column *To do* says what is lacking
+- **missing** `[ ]`: to write
+
+| Handbook | Topics | Covered | Partial | Missing | Other tool |
+| --- | --- | --- | --- | --- | --- |
+| Handbook of tables for designers | 222 | 83 | 76 | 62 | 1 |
+| Draughtsman's handbook | 14 | 3 | 6 | 5 | 0 |
+| Mechanical engineer's handbook | 112 | 61 | 29 | 22 | 0 |
+| **All** | **348** | **147** | **111** | **89** | **1** |
+
+## Steps
+
+Each step is one or more versions. A topic becomes *covered* only with its tests and, for a table, with its source.
+
+| Step | Content | To complete | To write |
+| --- | --- | --- | --- |
+| 2 | Materials and physical tables: steels, irons, light alloys, copper, plastics, rubbers, resistance, elements, choice | 24 | 22 |
+| 3 | Tolerances and technical drawing: general, geometric, castings, rubber, threads; lines, symbols, views, developments | 19 | 21 |
+| 4 | Standard parts and semi-finished products: stainless fasteners, rivets, splines, undercuts, tapers, tubes, sheets, bars | 14 | 12 |
+| 5 | Bearings and industrial products: sizes of every kind, clearance, grease, couplings, locking hubs, actuators, flexures | 18 | 8 |
+| 6 | What is left of mathematics, gears, belts, chains and strength: units, face and hypoid gears, ribbed belts, hooks | 15 | 6 |
+| 7 | Machines, energy, heat, transport, safety: conveyors, lifts, furnaces, steam, turbines, fire fighting, welds | 21 | 20 |
+
+## Handbook of tables for designers
+
+### Technical drawing
+
+|  | Topic | Operations | To do | Step |
+| --- | --- | --- | --- | --- |
+| [x] | Computer aided drawing |  | a drawing program; this server gives the numbers |  |
+| [ ] | Sheet sizes, scales, title block |  | table of sizes and scales | 3 |
+| [ ] | Types and widths of lines |  | table and rule | 3 |
+| [-] | Projections: orthographic, axonometric, perspective | `camera_project` | axonometric and orthographic views of points | 3 |
+| [ ] | Rules of dimensioning |  | rules in design_rules | 3 |
+| [-] | Tolerances written on drawings | `iso_fit`, `tolerance_stack` | how they are written | 3 |
+| [ ] | Symbols of welds |  | table of symbols with the throat they ask | 3 |
+| [ ] | Conventional drawing of threads, gears, bearings, seals, hatching |  | rules | 3 |
+| [ ] | Lettering |  | table of heights | 3 |
+| [-] | Numerical control, manual programming | `gcode_arc`, `five_axis` | cycles and codes as a table | 3 |
+| [-] | Numerical control, automatic programming | `toolpath_offset`, `machining_time` | a CAM program is another tool | 3 |
+| [x] | Method of mechanical design | `project_guide`, `design_rules`, `design_name` |  |  |
+| [-] | Worked designs: harmonic motion, encoder, accelerometer | `cam_profile`, `strain_wave_gear` | encoder and accelerometer | 3 |
+| [ ] | Design with stainless steel |  | rules, table of grades | 3 |
+| [ ] | Drawing of structural steelwork |  | rules and symbols | 3 |
+
+### Mathematics
+
+|  | Topic | Operations | To do | Step |
+| --- | --- | --- | --- | --- |
+| [x] | Prime numbers and factors | `factorint`, `is_prime` |  |  |
+| [x] | Trigonometric functions | `math_eval` |  |  |
+| [x] | Triangles | `triangle_solve` |  |  |
+| [x] | Areas of plane figures | `polygon_2d`, `section_properties` |  |  |
+| [x] | Surface and volume of solids | `solid_properties` |  |  |
+| [x] | Angles and their units | `math_eval` |  |  |
+| [-] | Involute function | `curve_points` | inv(a) and its inverse by name | 6 |
+| [-] | SI units, inches, English units | `check_units`, `math_eval` | conversion by name of any two units | 6 |
+| [x] | Algebra, proportions, powers, roots | `simplify`, `solve` |  |  |
+| [-] | Alligation (mixing to a wanted content) | `linprog`, `solve_system` | by name | 6 |
+| [x] | Equations | `solve`, `solve_system` |  |  |
+| [x] | Preferred numbers | `preferred_value` |  |  |
+| [x] | Coordinates of holes on a circle | `pcd_holes` |  |  |
+| [x] | Calendars | `weekday`, `month_calendar` |  |  |
+| [ ] | Data of the Earth |  | table | 6 |
+
+### Physics
+
+|  | Topic | Operations | To do | Step |
+| --- | --- | --- | --- | --- |
+| [-] | Chemical elements | `molar_mass` | density, melting point and the rest by element | 2 |
+| [ ] | Density of solids, liquids and gases |  | table | 2 |
+| [ ] | Speed of sound in materials |  | table | 2 |
+| [ ] | Specific heat, melting temperature |  | table | 2 |
+| [-] | Shrinkage of castings | `casting` | table by alloy | 2 |
+| [ ] | Thermal conductivity |  | table | 2 |
+| [-] | Water with temperature, freezing mixtures | `water_steam` | freezing mixtures | 2 |
+| [-] | Heating values | `fuel_mixture` | table of solid, liquid and gaseous fuels | 2 |
+| [-] | Thermal expansion | `thermal_stress` | table | 2 |
+| [-] | Temperature scales, Mohs hardness | `hardness_convert` | Mohs scale | 2 |
+
+### Gears
+
+|  | Topic | Operations | To do | Step |
+| --- | --- | --- | --- | --- |
+| [x] | Modules, ratios, basic rack | `gear_spur`, `rack_pinion` |  |  |
+| [x] | Spur gears | `gear_spur`, `gear_contact`, `gear_strength` |  |  |
+| [ ] | Face gears |  | geometry and limits of the tooth | 6 |
+| [ ] | Intermittent gears |  | everything | 6 |
+| [x] | Helical gears | `gear_train`, `gear_strength` |  |  |
+| [ ] | Accuracy grades of gears |  | tolerances by grade | 6 |
+| [x] | Worm gears | `worm_gear`, `plastic_worm` |  |  |
+| [x] | Bevel gears | `bevel_gear`, `right_angle_series` |  |  |
+| [x] | Plastic gears | `plastic_gear` |  |  |
+| [-] | Spiral bevel and hypoid gears | `bevel_gear` | spiral teeth and hypoid offset | 6 |
+| [-] | Cast gears, cycloidal teeth | `cycloidal_drive` | old clock and cast profiles | 6 |
+| [-] | Differentials | `planetary_gear` | by name, with torque split | 6 |
+| [x] | Planetary gear trains | `planetary_gear`, `planetary_design`, `compound_planetary` |  |  |
+| [-] | Materials for gears | `gear_strength`, `material_lookup` | table of allowable stress | 6 |
+| [x] | Forces on the shafts | `bevel_gear`, `worm_gear`, `shaft_reactions` |  |  |
+| [x] | Ratios by change gears | `gear_ratios` |  |  |
+| [-] | Gears of rail vehicles | `gear_strength` | worked case of a traction drive | 6 |
+
+### Mechanics and transmissions
+
+|  | Topic | Operations | To do | Step |
+| --- | --- | --- | --- | --- |
+| [x] | Formulas of mechanics | `kinematics_dynamics`, `energy_balance` |  |  |
+| [x] | Lever, pulley, screw, friction, brakes | `friction`, `brake_clutch`, `rope_drum` |  |  |
+| [-] | Simple mechanisms | `linkage`, `cam_profile`, `geneva_wheel` | toggle and pantograph | 6 |
+| [x] | V belts | `v_belt_select` |  |  |
+| [x] | Timing belts | `timing_belt`, `timing_belt_select` |  |  |
+| [-] | Flat belts | `belt_drive` | choice by table | 6 |
+| [ ] | Ribbed belts |  | ratings and grooves PH to PM | 6 |
+| [-] | Centre distance, several pulleys | `belt_drive`, `v_belt_select` | length round several pulleys | 6 |
+| [x] | Polyurethane timing belts T and AT | `timing_belt_select` |  |  |
+| [x] | Roller chains | `chain_drive`, `part_size` |  |  |
+| [-] | Link chains, pocket wheels, hooks | `sling_load`, `eye_bolt` | chain sizes, pocket wheels, hooks | 6 |
+| [-] | High strength chains | `sling_load` | table by grade | 6 |
+| [ ] | Silent chains |  | everything | 6 |
+
+### Strength of materials
+
+|  | Topic | Operations | To do | Step |
+| --- | --- | --- | --- | --- |
+| [-] | Mechanical properties | `material_lookup` | only 13 materials | 6 |
+| [x] | Allowable and concentrated stresses | `stress_concentration`, `stress_criterion` |  |  |
+| [x] | Elastic moduli, tension and compression | `hooke_elastic`, `material_lookup` |  |  |
+| [x] | Inertia and section modulus | `section_properties`, `steel_profile` |  |  |
+| [x] | Bending and deflection of beams | `beam_calc`, `continuous_beam` |  |  |
+| [x] | Torsion | `torsion_section`, `shaft_torsion_bending` |  |  |
+| [x] | Shear and combined stresses | `stress_criterion`, `shaft_torsion_bending` |  |  |
+| [x] | Buckling | `euler_buckling`, `steel_member` |  |  |
+| [x] | Plates, pipes, vessels | `plate_bending`, `tube_pressure`, `pressure_vessel` |  |  |
+| [x] | Comparison of hardness scales | `hardness_convert` |  |  |
+| [x] | Coil springs | `spring_helical` |  |  |
+| [x] | Torsion and leaf springs, torsion bars | `torsion_spring`, `leaf_spring` |  |  |
+| [x] | Disc springs | `disc_spring`, `part_size` |  |  |
+| [-] | Shape and stress of parts, castings | `solid_fem`, `design_rules` | rules of cast parts | 6 |
+
+### Standard parts
+
+|  | Topic | Operations | To do | Step |
+| --- | --- | --- | --- | --- |
+| [x] | Slotted and cross recessed screws | `part_size` |  |  |
+| [x] | Hexagon socket screws | `part_size`, `screw_space` |  |  |
+| [x] | Hexalobular socket screws | `part_size` |  |  |
+| [x] | Set screws | `part_size`, `set_screw_hold` |  |  |
+| [x] | Hexagon screws | `part_size` |  |  |
+| [-] | Ends, runout and undercut of threads | `thread_geometry` | runout and undercut sizes | 4 |
+| [ ] | Stainless steel fasteners |  | classes A2-50 to A4-80 and their torque | 4 |
+| [x] | Square, knurled, wing screws | `part_size` |  |  |
+| [x] | Studs | `part_size` |  |  |
+| [-] | Self tapping and self drilling screws | `part_size` | holes by sheet thickness | 4 |
+| [-] | Plastic screws and nuts | `print_screw`, `print_thread` | strength of bought polyamide screws | 4 |
+| [x] | Nuts, lifting eyes, turnbuckles | `part_size`, `eye_bolt` |  |  |
+| [x] | Strength classes of steel screws | `bolt_joint`, `bolted_joint` |  |  |
+| [x] | ISO metric and Whitworth threads | `thread_geometry`, `thread_size` |  |  |
+| [-] | Pipe threads, round, BA threads | `threaded_sleeve` | round Rd and BA | 4 |
+| [x] | Trapezoidal threads | `part_size` |  |  |
+| [x] | Unified threads | `thread_geometry` |  |  |
+| [x] | Washers | `part_size` |  |  |
+| [x] | Retaining rings | `circlip`, `part_size` |  |  |
+| [x] | Pins | `part_size` |  |  |
+| [x] | Clevis pins, split pins, rivets | `part_size`, `pin_joint` |  |  |
+| [ ] | Blind and tubular rivets |  | sizes, hole, grip, strength | 4 |
+| [x] | Keys | `key_joint`, `key_strength` |  |  |
+| [-] | Splined shafts | `key_joint` | sizes of straight and involute splines | 4 |
+| [ ] | Undercuts, centre holes, shaft ends |  | three tables | 4 |
+| [-] | Tool tapers, compound angles | `cone_taper` | table of Morse tapers | 4 |
+| [x] | Room for spanners | `screw_space` |  |  |
+| [ ] | Grease nipples |  | sizes | 4 |
+| [ ] | Handwheels and knobs |  | sizes and torque by hand | 4 |
+| [-] | Shaft heights | `motor_frame` | series by itself | 4 |
+| [-] | Comparison of ANSI and ISO roughness | `surface_finish` | grades N1 to N12 | 4 |
+| [x] | O-rings and shaft seals | `oring_select`, `lip_seal` |  |  |
+| [-] | Screws for fine mechanics | `thread_size` | below M1.6 | 4 |
+
+### Industrial products
+
+|  | Topic | Operations | To do | Step |
+| --- | --- | --- | --- | --- |
+| [-] | Self locking nuts, quick release fasteners | `part_size` | quarter turn fasteners | 5 |
+| [x] | Threaded inserts | `part_size`, `print_screw` |  |  |
+| [x] | Universal joints | `universal_joint` |  |  |
+| [-] | Friction hubs and locking assemblies | `interference_fit`, `shaft_mounted` | sizes and torque of cone rings | 5 |
+| [x] | Variators, gear motors, reducers | `gearbox_selection`, `friction_drive`, `gearbox_series` |  |  |
+| [-] | Shaft couplings | `shaft_coupling` | choice with service factors by type | 5 |
+| [-] | Freewheels and torque limiters | `brake_clutch`, `ratchet_pawl` | sprag and roller freewheels | 5 |
+| [x] | Guiding systems | `rail_load`, `shaft_guide`, `linear_motion` |  |  |
+| [-] | Threadlockers and retaining compounds | `adhesive_joint` | strength and gap by type | 5 |
+| [-] | Seals for pistons and rods | `oring_select` | lip and composite seals | 5 |
+| [x] | Mechanical face seals | `face_seal` |  |  |
+| [-] | Vibration mounts | `vibration_1dof` | choice of a mount | 5 |
+| [x] | Industrial shock absorbers | `shock_absorber` |  |  |
+| [x] | Geneva movement | `geneva_wheel` |  |  |
+| [x] | Ball and roller screws | `linear_motion`, `axis_drive` |  |  |
+| [x] | Instruments for quality control | `gauge_rr`, `length_measurement`, `uncertainty_budget` |  |  |
+| [x] | Ball and roller rails | `rail_load`, `part_size` |  |  |
+| [-] | Linear actuators and modules | `axis_drive`, `linear_motion` | choice of a module | 5 |
+| [x] | Gas springs | `gas_spring` |  |  |
+| [x] | Machining spindles | `spindle_stiffness`, `cnc_machining` |  |  |
+| [x] | Linear motors | `linear_motor` |  |  |
+| [ ] | Ball transfer units |  | load and number | 5 |
+| [x] | Self lubricating bushings | `bushing_wear` |  |  |
+| [-] | Rotary actuators | `pneumatic_cylinder`, `slewing_ring` | torque and time of a rotary actuator | 5 |
+| [-] | Positioning tables and guides with built-in measuring | `axis_drive`, `linear_motion` | choice and error budget of a table | 5 |
+| [ ] | Flexible pivots and elastic hinges |  | stiffness, angle and stress of a flexure | 5 |
+| [-] | Friction drives of monorails | `friction_drive` | by name, with slope and slip | 5 |
+| [ ] | Expansion bushings |  | torque and pressure of a split cone bush | 5 |
+
+### Bearings
+
+|  | Topic | Operations | To do | Step |
+| --- | --- | --- | --- | --- |
+| [x] | Life and load of rolling bearings | `bearing_life`, `bearing_spectrum` |  |  |
+| [-] | Fits and internal clearance | `iso_fit` | clearance classes C2 to C5, choice of the fit | 5 |
+| [-] | Lubrication | `oil_film`, `oil_fill` | grease interval and quantity | 5 |
+| [-] | Ball bearings, rigid and self aligning | `bearing_size` | self aligning | 5 |
+| [-] | Four point and crossed roller bearings | `bearing_size` | sizes | 5 |
+| [-] | Angular contact and cylindrical roller bearings | `bearing_size`, `bearing_pair` | sizes of cylindrical ones | 5 |
+| [-] | Spherical and tapered roller bearings | `bearing_size`, `bearing_pair` | sizes of spherical ones | 5 |
+| [ ] | Toroidal roller bearings |  | everything | 5 |
+| [x] | Hydrostatic bearings | `hydrostatic_pad` |  |  |
+| [ ] | Bearing units |  | sizes | 5 |
+| [x] | Balls, rollers, shaft nuts | `part_size` |  |  |
+| [ ] | Bearings with sensors, hub units |  | everything | 5 |
+| [-] | Bearings for machine tools | `spindle_stiffness`, `bearing_pair` | preload by class | 5 |
+| [x] | Active magnetic bearings | `magnetic_bearing` |  |  |
+| [ ] | Needle bearings |  | sizes | 5 |
+| [ ] | Instrument and thin section bearings |  | sizes | 5 |
+| [x] | Rod ends and spherical plain bearings | `part_size` |  |  |
+| [x] | Slewing rings | `slewing_ring` |  |  |
+
+### Tolerances
+
+|  | Topic | Operations | To do | Step |
+| --- | --- | --- | --- | --- |
+| [x] | ISO system of limits and fits | `iso_fit`, `fit_limits` |  |  |
+| [-] | Choice of a fit | `iso_fit`, `interference_fit` | recommended pairs by use | 3 |
+| [-] | Tolerances of threads, gauges | `thread_geometry` | 6g, 6H limits; go and no-go gauges | 3 |
+| [ ] | General tolerances |  | ISO 2768 classes f m c v and H K L | 3 |
+| [-] | Geometric tolerances | `position_tolerance` | general table and zone of each kind | 3 |
+| [ ] | Parts that are not rigid |  | rule | 3 |
+| [x] | Maximum and least material | `position_tolerance` |  |  |
+| [ ] | Datum systems |  | rule | 3 |
+| [ ] | Envelope requirement |  | rule and check | 3 |
+| [ ] | Tolerances of castings |  | grades | 3 |
+| [ ] | Tolerances of die cast aluminium |  | everything | 3 |
+| [ ] | Tolerances of rubber parts |  | classes M1 to M4 | 3 |
+| [-] | Cones and their tolerances | `cone_taper` | tolerance classes of angles | 3 |
+| [-] | Surface texture and its symbols | `surface_finish` | values by process, symbols | 3 |
+
+### Semi-finished products
+
+|  | Topic | Operations | To do | Step |
+| --- | --- | --- | --- | --- |
+| [-] | Bright bars | `steel_profile` | sizes and tolerances h9 h11 | 4 |
+| [-] | Spring wire | `spring_helical` | strength by diameter of each grade | 4 |
+| [x] | Hot rolled bars | `steel_profile` |  |  |
+| [ ] | Stainless semi-finished products |  | sizes | 4 |
+| [ ] | Sheets and strips |  | thickness series, tolerances | 4 |
+| [-] | Steel tubes | `tube_pressure`, `part_size` | series of diameters and walls | 4 |
+| [x] | Hot rolled sections | `steel_profile` |  |  |
+| [ ] | Tolerances of sections and bars |  | everything | 4 |
+| [x] | Hollow sections | `steel_profile` |  |  |
+| [ ] | Titanium products |  | everything | 4 |
+| [-] | Aluminium products | `slotted_profile` | sheets, tubes, bars | 4 |
+| [-] | Weight of semi-finished products | `steel_profile`, `solid_properties` | any material by name | 4 |
+| [ ] | Special steel sections, hollow bars |  | series of hollow bars | 4 |
+| [ ] | Aluminium forgings, wire, extruded and drawn bars |  | sizes, tolerances, strength by temper | 4 |
+| [ ] | Zinc sheets |  | everything | 4 |
+
+### Materials
+
+|  | Topic | Operations | To do | Step |
+| --- | --- | --- | --- | --- |
+| [ ] | Designation of steels |  | reader of EN 10027 names | 2 |
+| [-] | Mechanical tests | `hardness_convert` | tensile curve, impact, fatigue tests | 2 |
+| [-] | Structural steels | `material_lookup` | three grades only | 2 |
+| [-] | Quenched and tempered steels | `material_lookup` | C45 only | 2 |
+| [ ] | Case hardening, nitriding, free cutting steels |  | everything | 2 |
+| [ ] | Spring, tool, bearing steels |  | everything | 2 |
+| [ ] | Steels for pressure |  | everything | 2 |
+| [-] | Stainless steels | `material_lookup` | one grade only | 2 |
+| [-] | Coated sheets | `coating_thickness` | grades and coating masses of galvanized sheet | 2 |
+| [ ] | Cemented carbides |  | everything | 2 |
+| [ ] | Cast irons |  | everything | 2 |
+| [ ] | Nickel and its alloys |  | everything | 2 |
+| [ ] | Equivalent names of steels |  | everything | 2 |
+| [-] | Aluminium alloys and tempers | `material_lookup` | one alloy only | 2 |
+| [-] | Copper alloys | `material_lookup` | pure copper only | 2 |
+| [-] | Titanium, beryllium copper | `material_lookup` | one alloy only | 2 |
+| [ ] | Magnesium and zinc alloys, solders |  | everything | 2 |
+| [ ] | Bearing metals |  | everything | 2 |
+| [-] | Surface treatments | `coating_thickness` | choice of a treatment | 2 |
+| [-] | Engineering plastics | `print_material`, `material_lookup` | bars and moulded grades | 2 |
+| [ ] | Phenolic, melamine, laminates |  | everything | 2 |
+| [-] | High performance fibres and elastomers | `composite_ply`, `oring_material` | table of properties | 2 |
+| [-] | Rubbers | `oring_material` | table of properties | 2 |
+| [ ] | Chemical resistance |  | everything | 2 |
+| [ ] | Machining of plastics |  | speeds and angles | 2 |
+| [-] | Sliding plastics | `bushing_wear` | table of pv and friction | 2 |
+| [ ] | Steels for forgings and drop forgings |  | everything | 2 |
+| [ ] | PTFE compounds |  | table by filler | 2 |
+| [ ] | Acrylic sheet and its composites |  | everything | 2 |
+| [ ] | Alloys for special uses |  | memory, soft magnetic, low melting alloys | 2 |
+
+## Draughtsman's handbook
+
+### Geometry
+
+|  | Topic | Operations | To do | Step |
+| --- | --- | --- | --- | --- |
+| [-] | Geometric constructions | `circle_3pts`, `arc_fillet`, `feature_points` | polygons, ovals, tangents by points | 3 |
+| [-] | Projections of points, lines, solids | `camera_project`, `transform_4x4` | orthographic and axonometric views | 3 |
+| [-] | Sections of solids, intersections | `line_plane_intersect` | curve of two cylinders, cone and plane | 3 |
+| [ ] | Developments of sheet shapes |  | cylinder cut, cone, elbow, transition | 3 |
+
+### Rules and tolerances
+
+|  | Topic | Operations | To do | Step |
+| --- | --- | --- | --- | --- |
+| [ ] | Rules of drawing |  | see technical drawing | 3 |
+| [x] | ISO tolerances of sizes | `iso_fit`, `fit_limits` |  |  |
+| [-] | Geometric tolerances: form, direction, place, run-out | `position_tolerance` | zone and check of each kind | 3 |
+| [-] | State of surfaces | `surface_finish` | symbols, values by process | 3 |
+| [x] | Normal numbers and nominal sizes | `preferred_value` |  |  |
+
+### Parts of machines
+
+|  | Topic | Operations | To do | Step |
+| --- | --- | --- | --- | --- |
+| [x] | Basics of construction, machine parts, transmissions | `design_rules`, `part_size`, `gear_train` |  |  |
+
+### Symbols
+
+|  | Topic | Operations | To do | Step |
+| --- | --- | --- | --- | --- |
+| [ ] | Simplified drawing |  | rules | 3 |
+| [ ] | Schematic drawing: hydraulic, pneumatic, electric, piping |  | table of symbols | 3 |
+| [ ] | Safety signs |  | shape, colour, size by distance | 3 |
+
+### Appendices
+
+|  | Topic | Operations | To do | Step |
+| --- | --- | --- | --- | --- |
+| [-] | Materials, sections, areas, triangles, moments, units | `steel_profile`, `section_properties`, `triangle_solve` | see materials and units | 3 |
+
+## Mechanical engineer's handbook
+
+### Mathematics
+
+|  | Topic | Operations | To do | Step |
+| --- | --- | --- | --- | --- |
+| [x] | Algebra, sets, functions | `simplify`, `solve`, `boolean_logic` |  |  |
+| [x] | Plane, solid and analytic geometry | `polygon_2d`, `intersect`, `line_plane_intersect`, `coord_convert` |  |  |
+| [x] | Limits, derivatives, integrals, series | `limit`, `diff`, `integrate`, `series` |  |  |
+| [x] | Differential equations | `ode`, `ode_ivp` |  |  |
+| [x] | Matrices and vectors | `matrix`, `vec_ops` |  |  |
+| [x] | Transforms of Laplace and Fourier | `laplace`, `inv_laplace`, `fourier_fft` |  |  |
+| [-] | Partial differential equations: heat, waves, diffusion | `transient_slab`, `solid_diffusion` | two dimensions by a grid | 7 |
+| [x] | Statistics and probability | `hypothesis_test`, `regression`, `confidence_interval`, `distribution_fit` |  |  |
+| [x] | Numerical methods | `nsum`, `quad`, `interpolate`, `optimize_num` |  |  |
+
+### Applied physics
+
+|  | Topic | Operations | To do | Step |
+| --- | --- | --- | --- | --- |
+| [x] | Statics and equilibrium | `truss`, `frame`, `shaft_reactions` |  |  |
+| [x] | Kinematics and dynamics of rigid bodies | `kinematics_dynamics`, `linkage`, `lagrangian` |  |  |
+| [x] | Moments of inertia of bodies | `solid_properties`, `mesh_properties` |  |  |
+| [-] | Vibrations of one and more masses | `vibration_1dof`, `frame_vibration`, `torsional_vibration` | forced vibration of several masses, isolation of a machine | 7 |
+| [x] | Balance of rotors and critical speeds | `rotor_balance`, `critical_speed` |  |  |
+| [x] | Fluids at rest | `hydrostatics` |  |  |
+| [x] | Flow in pipes, losses, networks | `fluid_pipe`, `local_loss`, `pipe_network` |  |  |
+| [x] | Compressible flow | `compressible_flow` |  |  |
+| [x] | Drag and lift of bodies | `aero_hydro_force` |  |  |
+| [x] | Flow through orifices, nozzles, weirs | `orifice_flow`, `open_channel`, `flow_meter` |  |  |
+| [x] | Laws of thermodynamics, gas mixtures | `ideal_gas`, `entropy`, `thermo_relations` |  |  |
+| [x] | Steam, moist air | `water_steam`, `psychrometrics` |  |  |
+| [x] | Conduction, convection, radiation | `heat_transfer`, `convection_correlation`, `radiation_exchange` |  |  |
+| [ ] | Boiling and condensation |  | heat transfer with change of phase | 7 |
+| [-] | Mass transfer, evaporation, drying | `solid_diffusion` | evaporation from a surface, drying time | 7 |
+| [x] | Electricity and electric machines | `circuit_ac_dc`, `electric_machine`, `motor_selection` |  |  |
+
+### Structures
+
+|  | Topic | Operations | To do | Step |
+| --- | --- | --- | --- | --- |
+| [x] | Beams, frames, trusses | `beam_calc`, `continuous_beam`, `frame`, `truss` |  |  |
+| [x] | Stress and strain, Mohr circle, criteria | `strain_analysis`, `stress_criterion` |  |  |
+| [ ] | Curved beams, rings, hooks |  | stress in strongly curved bars | 7 |
+| [-] | Plates and shells | `plate_bending`, `pressure_vessel` | cylinders and cones with bending at the edges | 7 |
+| [ ] | Stability of plates and shells |  | buckling of plates and of cylinders under load | 7 |
+| [-] | Energy methods, influence of movements | `frame`, `truss` | by name | 7 |
+| [ ] | Plastic design of beams |  | plastic hinges and collapse load | 7 |
+| [x] | Contact stresses | `contact_hertz` |  |  |
+| [x] | Finite elements | `solid_fem` |  |  |
+
+### Industrial drawing
+
+|  | Topic | Operations | To do | Step |
+| --- | --- | --- | --- | --- |
+| [-] | Drawing of machines and products | `design_rules`, `iso_fit` | see technical drawing | 3 |
+| [x] | Criteria of turning, milling, drilling | `cnc_machining`, `machining_time`, `drilling_tapping`, `tool_life` |  |  |
+| [ ] | Grinding, broaching, gear cutting |  | power, time and finish | 3 |
+| [-] | Casting, forging, pressing, rolling | `casting`, `deep_drawing`, `rolling`, `sheet_bend` | forging and open die pressing | 3 |
+| [-] | Spark erosion, laser, water jet | `laser_spot` | wire and sinker erosion, water jet | 3 |
+| [x] | Additive manufacturing | `print_job`, `print_strength`, `print_orientation` |  |  |
+
+### Materials
+
+|  | Topic | Operations | To do | Step |
+| --- | --- | --- | --- | --- |
+| [ ] | Choice of materials, indices of merit |  | comparison by weight, stiffness, cost | 2 |
+| [-] | Phase diagrams, heat treatment of steels | `temper_equivalent`, `hardness_convert` | iron-carbon diagram, hardenability, quench | 2 |
+| [-] | Static strength and toughness | `fracture_mechanics`, `material_lookup` | transition temperature, table | 2 |
+| [x] | Fatigue | `fatigue_life`, `strain_life`, `rainflow_count` |  |  |
+| [x] | Creep and high temperature | `creep` |  |  |
+| [-] | Wear | `bushing_wear` | metals, abrasive wear | 2 |
+| [-] | Corrosion and protection | `electrochemistry`, `coating_thickness` | galvanic pairs, corrosion rate, cathodic protection | 2 |
+| [-] | Composites, sandwich panels | `laminate_clt`, `composite_properties` | sandwich panels | 2 |
+
+### Joints
+
+|  | Topic | Operations | To do | Step |
+| --- | --- | --- | --- | --- |
+| [x] | Welded joints | `weld_fillet`, `weld_group`, `welding_heat` |  |  |
+| [ ] | Fatigue of welds |  | classes of details and life | 7 |
+| [-] | Riveted joints | `bolt_group`, `pin_joint` | by name, with the net section | 7 |
+| [-] | Glued and soldered joints | `adhesive_joint` | brazing and soldering | 7 |
+| [x] | Press, shrink and cone fits | `interference_fit`, `cone_taper` |  |  |
+| [x] | Bolted joints | `bolt_joint`, `bolted_joint`, `flange_bolts` |  |  |
+| [x] | Keys, splines, pins | `key_strength`, `cross_pin`, `pin_joint` |  |  |
+
+### Bearings and lubrication
+
+|  | Topic | Operations | To do | Step |
+| --- | --- | --- | --- | --- |
+| [x] | Rolling bearings | `bearing_life`, `bearing_size`, `bearing_pair` |  |  |
+| [x] | Plain bearings | `journal_bearing`, `bushing_wear` |  |  |
+| [ ] | Thrust bearings with tilting pads |  | load, film, heat | 7 |
+| [x] | Ball screws, ball joints | `linear_motion`, `part_size` |  |  |
+| [x] | Lubricants, grades, viscosity | `oil_viscosity`, `oil_film` |  |  |
+| [-] | Lubricating systems | `oil_fill`, `engine_oil` | flow of a central system, grease | 7 |
+
+### Transmissions
+
+|  | Topic | Operations | To do | Step |
+| --- | --- | --- | --- | --- |
+| [x] | Belts, chains, ropes | `v_belt_select`, `timing_belt_select`, `chain_drive`, `rope_drum` |  |  |
+| [x] | Gears | `gear_strength`, `gear_contact`, `gear_train` |  |  |
+| [x] | Couplings, clutches, brakes | `shaft_coupling`, `brake_clutch`, `universal_joint` |  |  |
+| [x] | Springs and elastic elements | `spring_helical`, `disc_spring`, `leaf_spring` |  |  |
+| [x] | Hydraulic transmission | `hydrostatic_drive`, `hydraulic_pump`, `hydraulic_motor` |  |  |
+| [ ] | Fluid couplings and torque converters |  | torque, slip, heat | 7 |
+| [x] | Pneumatic drives | `pneumatic_cylinder`, `compressed_air` |  |  |
+
+### Machines
+
+|  | Topic | Operations | To do | Step |
+| --- | --- | --- | --- | --- |
+| [-] | Piston pumps | `hand_pump`, `hydraulic_pump` | flow ripple, air vessel | 7 |
+| [-] | Reciprocating and rotary compressors | `compressed_air`, `hydrogen_compression` | volumetric efficiency, stages, valves | 7 |
+| [x] | Piston engines | `engine_power`, `line_cycle`, `crank_torque` |  |  |
+| [x] | Centrifugal and axial pumps | `pump_system`, `radial_impeller`, `pump_suction` |  |  |
+| [-] | Fans | `fan_duct` | similarity laws, specific speed | 7 |
+| [-] | Water turbines | `micro_hydro` | choice and sizes of Pelton, Francis, Kaplan | 7 |
+| [-] | Steam and gas turbines | `turbine_stage`, `microturbine`, `thermo_cycle` | steam expansion line, several stages | 7 |
+| [x] | Wind turbines | `wind_turbine` |  |  |
+
+### Energy
+
+|  | Topic | Operations | To do | Step |
+| --- | --- | --- | --- | --- |
+| [x] | Energy sources and balances | `energy_balance`, `energy_cost`, `pv_simulation` |  |  |
+| [-] | Steam power plants, combined cycles | `thermo_cycle` | reheat, bleeding, combined cycle | 7 |
+| [x] | Cogeneration | `cogeneration` |  |  |
+| [x] | Energy audit, economics | `energy_cost`, `investment_appraisal` |  |  |
+| [ ] | Exergy |  | exergy balance | 7 |
+
+### Heat engineering
+
+|  | Topic | Operations | To do | Step |
+| --- | --- | --- | --- | --- |
+| [-] | Fuels and combustion | `fuel_mixture` | solid and liquid fuels, excess air from the analysis of the smoke | 7 |
+| [-] | Burners, boilers, chimneys | `chimney_draft`, `wood_stove` | efficiency of a boiler by its losses, burner | 7 |
+| [ ] | Industrial furnaces |  | heat balance, lining of several layers, heating time | 7 |
+| [x] | Pressure vessels | `pressure_vessel`, `vessel_head`, `vessel_opening` |  |  |
+| [-] | Piping under pressure, expansion loops | `tube_pressure`, `bend_thrust` | flexibility of a pipe, supports | 7 |
+| [x] | Safety valves | `relief_valve`, `overpressure_valve` |  |  |
+| [ ] | Steam systems, condensate, traps |  | pipe size, flash steam, trap | 7 |
+| [x] | Heat exchangers | `shell_tube_exchanger`, `plate_exchanger`, `heat_exchanger_ntu` |  |  |
+| [x] | Refrigeration, heat pumps | `refrigeration_cycle`, `heat_pump` |  |  |
+| [ ] | Absorption and multipurpose units |  | absorption cycle | 7 |
+| [ ] | Cold rooms |  | load of a cold room | 7 |
+| [ ] | Cooling towers |  | Merkel number, water lost | 7 |
+| [x] | Air treatment | `psychrometrics`, `cooling_load`, `air_duct` |  |  |
+| [ ] | Dust removal, industrial exhaust |  | hoods, cyclones, filters | 7 |
+
+### Production
+
+|  | Topic | Operations | To do | Step |
+| --- | --- | --- | --- | --- |
+| [x] | Time, cost, layout of production | `machining_time`, `part_cost`, `line_cycle` |  |  |
+| [x] | Stocks, planning, reliability | `inventory_lot`, `critical_path`, `availability` |  |  |
+| [-] | Statistical quality control | `process_capability`, `gauge_rr` | control charts, acceptance sampling | 7 |
+| [x] | Automation and robots | `plc_timing`, `robot_dynamics`, `pid_tuning` |  |  |
+| [x] | Jigs and fixtures | `workholding_force`, `kinematic_coupling` |  |  |
+
+### Transport
+
+|  | Topic | Operations | To do | Step |
+| --- | --- | --- | --- | --- |
+| [-] | Cranes and lifting | `crane_tipping`, `sling_load`, `rope_drum` | lift motor, wheel and rail, hoist class | 7 |
+| [ ] | Belt conveyors |  | power, belt pull, flow | 7 |
+| [ ] | Roller, chain and screw conveyors |  | power and flow | 7 |
+| [ ] | Pneumatic conveying |  | speed, pressure, flow | 7 |
+| [ ] | Lifts and hoists |  | traction, counterweight, motor | 7 |
+| [-] | Road and rail vehicles | `road_load`, `vehicle_braking`, `vehicle_cornering` | trains: adhesion and resistance | 7 |
+
+### Measurement and safety
+
+|  | Topic | Operations | To do | Step |
+| --- | --- | --- | --- | --- |
+| [x] | Measurement of length, force, flow, temperature | `length_measurement`, `strain_bridge`, `flow_meter`, `temperature_probe` |  |  |
+| [x] | Uncertainty | `uncertainty_budget`, `uncertainty_monte_carlo` |  |  |
+| [ ] | Fire fighting: sprinklers, hydrants, extinguishers |  | flow, tank, pump | 7 |
+| [ ] | Fire load, smoke, escape |  | everything | 7 |
+| [x] | Safety of machines, noise | `safety_function`, `safety_distance`, `noise_levels` |  |  |
+| [-] | Units of measure | `check_units`, `math_eval` | conversion by name of any two units | 7 |

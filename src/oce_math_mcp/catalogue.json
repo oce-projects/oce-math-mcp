@@ -7959,9 +7959,9 @@
   "tool": "eng_calc",
   "subject": "power_boards",
   "title": "power electronics and circuit boards: converters, MOSFET, tracks, impedance, circuits, noise, filters, antennas",
-  "what": "nearest standard resistor or capacitor value, E12 E24 E96, divider",
-  "about": "value or ratio, series E6, E12, E24, E48, E96",
-  "keys": "ratio, series (E6|E12|E24|E48|E96), value",
+  "what": "nearest standard value of a series E6 to E96 for resistors and capacitors, preferred numbers of Renard R5 to R40",
+  "about": "value or ratio, series E6 to E96, R5 to R40",
+  "keys": "ratio, series (E6|E12|E24|E48|E96|R5|R10|R20|R40), value",
   "example": {
    "value": 4870,
    "series": "E24"
@@ -11427,7 +11427,7 @@
  "pressure_intensifier": {
   "tool": "eng_calc",
   "subject": "hydraulic_parts",
-  "title": "hydraulic parts: intensifiers, dampers, coolers and tube exchangers, ports, blind holes, threads, lugs",
+  "title": "hydraulic parts: intensifiers, dampers, coolers, tube exchangers, ports, blind holes, threads, lugs; machine elements",
   "what": "pressure intensifier, multiplier",
   "about": "D piston, d plunger, stroke, p_out, volume to press, air share, time: ratio, stroke needed to compress oil and air, flows",
   "keys": "D, air, bulk_modulus, d, efficiency, p_out, stroke, time, volume",
@@ -11459,7 +11459,7 @@
  "accumulator_damper": {
   "tool": "eng_calc",
   "subject": "hydraulic_parts",
-  "title": "hydraulic parts: intensifiers, dampers, coolers and tube exchangers, ports, blind holes, threads, lugs",
+  "title": "hydraulic parts: intensifiers, dampers, coolers, tube exchangers, ports, blind holes, threads, lugs; machine elements",
   "what": "accumulator that damps the shock of a valve",
   "about": "Q, D bore, L of the pipe, p1 working, p2 allowed (gauge), source open or closed: accumulator that stops the shock of a closing valve",
   "keys": "D, L, Q, p0, p1, p2, rho, source (open|closed)",
@@ -11486,7 +11486,7 @@
  "oil_cooler": {
   "tool": "eng_calc",
   "subject": "hydraulic_parts",
-  "title": "hydraulic parts: intensifiers, dampers, coolers and tube exchangers, ports, blind holes, threads, lugs",
+  "title": "hydraulic parts: intensifiers, dampers, coolers, tube exchangers, ports, blind holes, threads, lugs; machine elements",
   "what": "oil cooler, heat exchanger of a hydraulic unit",
   "about": "power or pump_power with heat_share, oil_flow, oil_in, water_flow, water_in (C), U: heat, temperatures, UA and surface",
   "keys": "U, c, heat_share, oil_flow, oil_in, power, pump_power, rho, water_flow, water_in",
@@ -11509,7 +11509,7 @@
  "port_select": {
   "tool": "eng_calc",
   "subject": "hydraulic_parts",
-  "title": "hydraulic parts: intensifiers, dampers, coolers and tube exchangers, ports, blind holes, threads, lugs",
+  "title": "hydraulic parts: intensifiers, dampers, coolers, tube exchangers, ports, blind holes, threads, lugs; machine elements",
   "what": "threaded port and fitting size for a flow, BSP",
   "about": "Q, v_max, kinds G, SAE, square250, square400: smallest threaded port or flange",
   "keys": "Q, kinds, v_max",
@@ -11524,7 +11524,7 @@
  "blind_hole": {
   "tool": "eng_calc",
   "subject": "hydraulic_parts",
-  "title": "hydraulic parts: intensifiers, dampers, coolers and tube exchangers, ports, blind holes, threads, lugs",
+  "title": "hydraulic parts: intensifiers, dampers, coolers, tube exchangers, ports, blind holes, threads, lugs; machine elements",
   "what": "depth of a blind tapped hole",
   "about": "size (M10, M10x1 or G 1/2), length of thread, thickness: drill, depth of the hole and of the point, metal left",
   "keys": "length, point_deg, runout_pitches, size, thickness",
@@ -11543,7 +11543,7 @@
  "thread_shear": {
   "tool": "eng_calc",
   "subject": "hydraulic_parts",
-  "title": "hydraulic parts: intensifiers, dampers, coolers and tube exchangers, ports, blind holes, threads, lugs",
+  "title": "hydraulic parts: intensifiers, dampers, coolers, tube exchangers, ports, blind holes, threads, lugs; machine elements",
   "what": "stripping of a thread, engaged length, pull-out",
   "about": "size, length of thread, Rm_screw, Rm_hole, F: stripping of the thread against the strength of the screw, length needed",
   "keys": "F, Rm_hole, Rm_screw, length, safety, shear_ratio, size",
@@ -11567,7 +11567,7 @@
  "lifting_lug": {
   "tool": "eng_calc",
   "subject": "hydraulic_parts",
-  "title": "hydraulic parts: intensifiers, dampers, coolers and tube exchangers, ports, blind holes, threads, lugs",
+  "title": "hydraulic parts: intensifiers, dampers, coolers, tube exchangers, ports, blind holes, threads, lugs; machine elements",
   "what": "lifting lug, eye plate, shackle",
   "about": "F on one lug, t, width, hole, edge (centre to rim), pin, Rm, safety, height, angle_in, angle_out, weld throat: weakest section and allowed load",
   "keys": "F, Rm, angle_in, angle_out, edge, height, hole, pin, safety, t, weld, width",
@@ -11611,7 +11611,7 @@
  "bend_thrust": {
   "tool": "eng_calc",
   "subject": "hydraulic_parts",
-  "title": "hydraulic parts: intensifiers, dampers, coolers and tube exchangers, ports, blind holes, threads, lugs",
+  "title": "hydraulic parts: intensifiers, dampers, coolers, tube exchangers, ports, blind holes, threads, lugs; machine elements",
   "what": "thrust of a pressurised pipe at an elbow",
   "about": "p, D bore, angle_deg, Q: force of the pressure on a bend or on a hose joint",
   "keys": "D, Q, angle_deg, p, rho",
@@ -11630,7 +11630,7 @@
  "wound_roll": {
   "tool": "eng_calc",
   "subject": "hydraulic_parts",
-  "title": "hydraulic parts: intensifiers, dampers, coolers and tube exchangers, ports, blind holes, threads, lugs",
+  "title": "hydraulic parts: intensifiers, dampers, coolers, tube exchangers, ports, blind holes, threads, lugs; machine elements",
   "what": "length and diameter of a wound roll of sheet or film",
   "about": "core, thickness and one of turns, outer, length: strip, hose or tape wound in a spiral",
   "keys": "core, length, outer, thickness, turns",
@@ -11649,7 +11649,7 @@
  "power_unit": {
   "tool": "eng_calc",
   "subject": "hydraulic_parts",
-  "title": "hydraulic parts: intensifiers, dampers, coolers and tube exchangers, ports, blind holes, threads, lugs",
+  "title": "hydraulic parts: intensifiers, dampers, coolers, tube exchangers, ports, blind holes, threads, lugs; machine elements",
   "what": "complete hydraulic power unit: pump, motor, tank, pipes",
   "about": "pumps [{name, flow, p, kind variable or fixed}], swing, tank, ambient, start, end, time, element_diameter, element_length: a whole power unit from the flow sucked by the pumps: oil and tank (5-6 times the flow of a minute), pipes, heat, cooler, heaters",
   "keys": "ambient, element_diameter, element_length, end, k, level, oil_temperature, pumps, start, swing, tank, time, times_flow",
@@ -11692,7 +11692,7 @@
  "hand_pump": {
   "tool": "eng_calc",
   "subject": "hydraulic_parts",
-  "title": "hydraulic parts: intensifiers, dampers, coolers and tube exchangers, ports, blind holes, threads, lugs",
+  "title": "hydraulic parts: intensifiers, dampers, coolers, tube exchangers, ports, blind holes, threads, lugs; machine elements",
   "what": "hand pump: strokes and lever force",
   "about": "volume to move, displacement of a stroke, strokes_per_minute, p: strokes and time",
   "keys": "displacement, p, strokes_per_minute, volume",
@@ -11714,7 +11714,7 @@
  "shell_tube_exchanger": {
   "tool": "eng_calc",
   "subject": "hydraulic_parts",
-  "title": "hydraulic parts: intensifiers, dampers, coolers and tube exchangers, ports, blind holes, threads, lugs",
+  "title": "hydraulic parts: intensifiers, dampers, coolers, tube exchangers, ports, blind holes, threads, lugs; machine elements",
   "what": "shell and tube heat exchanger: number of tubes, shell diameter, baffles, LMTD correction",
   "about": "tube and shell {flow, T_in, T_out, rho, mu, k, cp, fouling}, d_o, wall, length, passes, tubes: size, U, pressure drop",
   "keys": "baffle_spacing, d_o, k_wall, layout (triangular|square), length, passes, pitch, shell, shell_diameter, tube, tubes, wall",
@@ -12476,6 +12476,279 @@
    "P": 2000,
    "center": 0.4,
    "breaking_load": 18000
+  }
+ },
+ "universal_joint": {
+  "tool": "eng_calc",
+  "subject": "machine_elements",
+  "title": "hydraulic parts: intensifiers, dampers, coolers, tube exchangers, ports, blind holes, threads, lugs; machine elements",
+  "what": "universal joint, cardan or Hooke joint: uneven speed, angle, two joints with a middle shaft",
+  "about": "angle_deg, n, T, J; angle2_deg and yokes for two joints: ripple of speed, torque, bending moment",
+  "keys": "J, T, angle2_deg, angle_deg, n, yokes (aligned|crossed)",
+  "example": {
+   "angle_deg": 20,
+   "n": [
+    1000,
+    "rpm"
+   ],
+   "T": 50,
+   "J": 0.01
+  }
+ },
+ "geneva_wheel": {
+  "tool": "eng_calc",
+  "subject": "machine_elements",
+  "title": "hydraulic parts: intensifiers, dampers, coolers, tube exchangers, ports, blind holes, threads, lugs; machine elements",
+  "what": "Geneva wheel, Maltese cross, intermittent motion: sizes, dwell, acceleration",
+  "about": "slots, centre, n, J, T_load, pin_d: sizes, time of turn and rest, acceleration, force on the pin",
+  "keys": "J, T_load, centre, clearance, n, pin_d, slots",
+  "example": {
+   "slots": 6,
+   "centre": [
+    100,
+    "mm"
+   ],
+   "n": [
+    60,
+    "rpm"
+   ],
+   "J": 0.01
+  }
+ },
+ "shock_absorber": {
+  "tool": "eng_calc",
+  "subject": "machine_elements",
+  "title": "hydraulic parts: intensifiers, dampers, coolers, tube exchangers, ports, blind holes, threads, lugs; machine elements",
+  "what": "industrial shock absorber or bumper to stop a mass: stroke, energy, effective mass, deceleration",
+  "about": "mass, v (or drop; or J, omega, radius), force, stroke or deceleration_max, per_hour: energy, force, effective mass",
+  "keys": "J, deceleration_max, drop, efficiency, force, mass, omega, per_hour, radius, stroke, v",
+  "example": {
+   "mass": 100,
+   "v": 1.5,
+   "force": 500,
+   "stroke": [
+    50,
+    "mm"
+   ],
+   "per_hour": 600
+  }
+ },
+ "gas_spring": {
+  "tool": "eng_calc",
+  "subject": "machine_elements",
+  "title": "hydraulic parts: intensifiers, dampers, coolers, tube exchangers, ports, blind holes, threads, lugs; machine elements",
+  "what": "gas spring or gas strut for a lid, hatch or door: force, length, stroke, places of the ends",
+  "about": "mass, cog, lid_point, frame_point [x, y] from the hinge, open_deg, handle, springs, force: gas spring of a lid, force of the hand",
+  "keys": "T_cold, T_hot, cog, force, frame_point, handle, hold_from_deg, lid_point, margin, mass, open_deg, progression, springs",
+  "example": {
+   "mass": 12,
+   "cog": [
+    [
+     300,
+     "mm"
+    ],
+    0
+   ],
+   "lid_point": [
+    [
+     200,
+     "mm"
+    ],
+    0
+   ],
+   "frame_point": [
+    [
+     40,
+     "mm"
+    ],
+    [
+     -180,
+     "mm"
+    ]
+   ],
+   "open_deg": 90,
+   "handle": [
+    600,
+    "mm"
+   ]
+  }
+ },
+ "leaf_spring": {
+  "tool": "eng_calc",
+  "subject": "machine_elements",
+  "title": "hydraulic parts: intensifiers, dampers, coolers, tube exchangers, ports, blind holes, threads, lugs; machine elements",
+  "what": "leaf spring, laminated spring, flat strip spring: stiffness, stress, number of leaves",
+  "about": "F or deflection, length, b, t, leaves, full_leaves, type, strength: deflection, stiffness, stress",
+  "keys": "E, F, b, deflection, full_leaves, leaves, length, safety, strength, t, type (cantilever|semi_elliptic)",
+  "example": {
+   "F": 200,
+   "length": [
+    300,
+    "mm"
+   ],
+   "b": [
+    40,
+    "mm"
+   ],
+   "t": [
+    4,
+    "mm"
+   ],
+   "leaves": 5,
+   "strength": [
+    900,
+    "MPa"
+   ]
+  }
+ },
+ "linear_motor": {
+  "tool": "eng_calc",
+  "subject": "machine_elements",
+  "title": "hydraulic parts: intensifiers, dampers, coolers, tube exchangers, ports, blind holes, threads, lugs; machine elements",
+  "what": "linear motor: thrust at the peak and rms, current, coil temperature for a move",
+  "about": "mass, stroke, v, a, dwell, force, incline_deg, k_force, R, R_th: thrust, rms, current, heat",
+  "keys": "R, R_th, T_max, a, ambient, attraction, dwell, force, friction, incline_deg, k_force, mass, stroke, v",
+  "example": {
+   "mass": 10,
+   "stroke": 0.5,
+   "v": 2,
+   "a": 20,
+   "dwell": 0.2,
+   "k_force": 60,
+   "R": 2,
+   "R_th": 0.3
+  }
+ },
+ "hydrostatic_pad": {
+  "tool": "eng_calc",
+  "subject": "machine_elements",
+  "title": "hydraulic parts: intensifiers, dampers, coolers, tube exchangers, ports, blind holes, threads, lugs; machine elements",
+  "what": "hydrostatic bearing pad: pressure, oil flow, gap, stiffness, pump power",
+  "about": "load, R, r, supply, mu, gap, n: recess pressure, oil flow, stiffness, power",
+  "keys": "R, gap, load, mu, n, r, ratio, supply",
+  "example": {
+   "load": 20000,
+   "R": [
+    60,
+    "mm"
+   ],
+   "r": [
+    30,
+    "mm"
+   ],
+   "supply": [
+    6,
+    "MPa"
+   ],
+   "mu": 0.03,
+   "gap": [
+    0.05,
+    "mm"
+   ],
+   "n": [
+    300,
+    "rpm"
+   ]
+  }
+ },
+ "magnetic_bearing": {
+  "tool": "eng_calc",
+  "subject": "machine_elements",
+  "title": "hydraulic parts: intensifiers, dampers, coolers, tube exchangers, ports, blind holes, threads, lugs; machine elements",
+  "what": "active magnetic bearing, electromagnet that holds a shaft: force, stiffness, saturation",
+  "about": "turns, pole_area, gap, current or bias, load, mass: force, N/A, negative stiffness, saturation",
+  "keys": "B_max, angle_deg, bias, current, gap, load, mass, pole_area, turns",
+  "example": {
+   "turns": 200,
+   "bias": 2,
+   "pole_area": [
+    4,
+    "cm2"
+   ],
+   "gap": [
+    0.5,
+    "mm"
+   ],
+   "load": 100,
+   "mass": 5
+  }
+ },
+ "face_seal": {
+  "tool": "eng_calc",
+  "subject": "machine_elements",
+  "title": "hydraulic parts: intensifiers, dampers, coolers, tube exchangers, ports, blind holes, threads, lugs; machine elements",
+  "what": "mechanical face seal of a pump: balance ratio, pv, heat of the faces",
+  "about": "d_out, d_in, d_balance, pressure, n, spring_pressure, pv_max, flow: balance, face pressure, pv, heat",
+  "keys": "cp_rho, d_balance, d_in, d_out, flow, friction, n, pressure, pressure_shape, pv_max, spring_pressure",
+  "example": {
+   "d_out": [
+    60,
+    "mm"
+   ],
+   "d_in": [
+    50,
+    "mm"
+   ],
+   "d_balance": [
+    52,
+    "mm"
+   ],
+   "pressure": [
+    1,
+    "MPa"
+   ],
+   "n": [
+    3000,
+    "rpm"
+   ],
+   "pv_max": 20000000.0
+  }
+ },
+ "slewing_ring": {
+  "tool": "eng_calc",
+  "subject": "machine_elements",
+  "title": "hydraulic parts: intensifiers, dampers, coolers, tube exchangers, ports, blind holes, threads, lugs; machine elements",
+  "what": "slewing ring, turntable bearing of a crane: moment, axial load, balls, bolts",
+  "about": "F_axial, F_radial, M, d, balls, contact_deg, C0, bolts, bolt_circle: worst ball, static safety, bolts, torque",
+  "keys": "C0, F_axial, F_radial, M, ball_max, balls, bolt_circle, bolt_force, bolts, contact_deg, d, friction",
+  "example": {
+   "F_axial": 5000,
+   "M": 8000,
+   "d": [
+    500,
+    "mm"
+   ],
+   "balls": 60,
+   "bolts": 24,
+   "bolt_circle": [
+    560,
+    "mm"
+   ],
+   "C0": 400000
+  }
+ },
+ "cone_taper": {
+  "tool": "eng_calc",
+  "subject": "machine_elements",
+  "title": "hydraulic parts: intensifiers, dampers, coolers, tube exchangers, ports, blind holes, threads, lugs; machine elements",
+  "what": "cone and taper 1:20 or 7/24: angle, diameters, sine bar, compound angle of two tilts, torque held by a cone",
+  "about": "two of D, d, length with taper (1:20, 7/24) or angle_deg; F; sine_bar; or tilt1_deg, tilt2_deg: cone, sine bar, compound angle",
+  "keys": "D, F, angle_deg, d, friction, length, sine_bar, taper, tilt1_deg, tilt2_deg, tolerance_deg",
+  "example": {
+   "taper": "7/24",
+   "D": [
+    44.45,
+    "mm"
+   ],
+   "length": [
+    65.4,
+    "mm"
+   ],
+   "F": 10000,
+   "sine_bar": [
+    100,
+    "mm"
+   ]
   }
  },
  "gearbox_series": {
