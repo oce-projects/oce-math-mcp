@@ -368,6 +368,23 @@ def _names_table(query: str) -> str | None:
     return next((k for w, k in table_words().items() if w in low), None)
 
 
+_GRADE = re.compile(
+    r"\b(?:S\d{3}[JKNMQW][A-Z0-9+]*|X\d+Cr\w*(?:-\d+)*|\d{1,3}(?:Cr|Mn|Ni|Si|S|Mo)[A-Z]?[A-Za-z]*\d[\d-]*|1\.[0-4]\d{3}"
+    r"|EN-GJ[LSMV]\S+|GGG?-\d+|St ?\d\d(?:-\d)?|CuZn\w+|CuSn\d+|EN AW-\d{4})(?![a-z])"
+)
+
+
+def _names_grade(query: str) -> str | None:
+    """Grade of a metal that the question names, and the operation for it: its data, or what its name says (D210)."""
+    if re.search(r"\bheating value|\bmohs\b|\bspeed of sound\b", query.lower()):
+        return "material_data"
+    if not _GRADE.search(query):
+        return None
+    return (
+        "material_name" if re.search(r"\bmean|\bstands? for\b", query.lower()) else "material_data"
+    )
+
+
 def find(args: dict[str, Any]) -> tuple[dict[str, Any], str, list[str]]:
     """Result, text and warnings of find_calculation."""
     count = args.get("count", 4)
@@ -405,6 +422,10 @@ def find(args: dict[str, Any]) -> tuple[dict[str, Any], str, list[str]]:
     if named and "part_size" not in ranked[:2]:
         rest = [op for op in ranked if op != "part_size"]
         ranked = [*rest[:1], "part_size", *rest[1:]][:count]
+    grade = None if exact in table else _names_grade(query)
+    if grade and grade not in ranked[:2]:
+        rest = [op for op in ranked if op != grade]
+        ranked = [*rest[:1], grade, *rest[1:]][:count]
     warnings: list[str] = []
     if not ranked:
         return (

@@ -1,0 +1,13 @@
+{
+ "material_data": [{"name": "42CrMo4", "size": [30, "mm"]}, {"name": "POM"}, {"group": "fuel", "count": 3}],
+ "material_select": [{"goal": "light_strong_beam", "groups": ["aluminium", "structural steel", "stainless steel"], "size": [10, "mm"], "yield_min": [200, "MPa"]}],
+ "material_name": [{"name": "S355J2+N"}, {"name": "X5CrNiMo17-12-2"}, {"name": "42CrMo4+QT"}],
+ "chemical_resistance": [{"medium": "acetone", "material": "NBR"}, {"medium": "acetic acid"}],
+ "corrosion_rate": [{"mass_loss": [3, "g"], "area": [0.02, "m2"], "time": [90, "day"], "density": 7850, "thickness": [6, "mm"], "life": [20, "year"]}],
+ "wear_rate": [{"F": 200, "K": 1e-05, "hardness": [2000, "MPa"], "distance": [50, "km"], "area": [4, "cm2"], "depth_max": [0.5, "mm"]}],
+ "tensile_test": [{"d": [10, "mm"], "L0": [50, "mm"], "F_yield": [28.5, "kN"], "F_max": [41, "kN"], "L_end": [63, "mm"], "d_end": [6.3, "mm"]}],
+ "impact_transition": [{"points": [[-60, 8], [-40, 15], [-20, 45], [0, 95], [20, 120], [40, 125]], "T_service": -10}],
+ "steel_phases": [{"composition": {"C": 0.42, "Si": 0.25, "Mn": 0.75, "Cr": 1.05, "Mo": 0.22}, "cooling_rate": 30}],
+ "sliding_material": [{"F": 300, "area": [6, "cm2"], "speed": 0.2, "depth_max": [0.3, "mm"]}],
+ "galvanic_pair": [{"metals": ["steel", "copper"]}]
+}

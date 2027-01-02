@@ -12,10 +12,10 @@ formulas are written anew, tables come from public sources named in the data fil
 
 | Handbook | Topics | Covered | Partial | Missing | Other tool |
 | --- | --- | --- | --- | --- | --- |
-| Handbook of tables for designers | 222 | 84 | 75 | 62 | 1 |
+| Handbook of tables for designers | 222 | 104 | 72 | 45 | 1 |
 | Draughtsman's handbook | 14 | 3 | 6 | 5 | 0 |
-| Mechanical engineer's handbook | 112 | 95 | 16 | 1 | 0 |
-| **All** | **348** | **182** | **97** | **68** | **1** |
+| Mechanical engineer's handbook | 112 | 99 | 13 | 0 | 0 |
+| **All** | **348** | **206** | **91** | **50** | **1** |
 
 ## Steps
 
@@ -23,7 +23,7 @@ Each step is one or more versions. A topic becomes *covered* only with its tests
 
 | Step | Content | To complete | To write |
 | --- | --- | --- | --- |
-| 2 | Materials and physical tables: steels, irons, light alloys, copper, plastics, rubbers, resistance, elements, choice | 23 | 22 |
+| 2 | Materials and physical tables: steels, irons, light alloys, copper, plastics, rubbers, resistance, elements, choice | 17 | 4 |
 | 3 | Tolerances and technical drawing: general, geometric, castings, rubber, threads; lines, symbols, views, developments | 19 | 20 |
 | 4 | Standard parts and semi-finished products: stainless fasteners, rivets, splines, undercuts, tapers, tubes, sheets, bars | 14 | 12 |
 | 5 | Bearings and industrial products: sizes of every kind, clearance, grease, couplings, locking hubs, actuators, flexures | 17 | 8 |
@@ -76,16 +76,16 @@ Each step is one or more versions. A topic becomes *covered* only with its tests
 
 |  | Topic | Operations | To do | Step |
 | --- | --- | --- | --- | --- |
-| [-] | Chemical elements | `molar_mass` | density, melting point and the rest by element | 2 |
-| [ ] | Density of solids, liquids and gases |  | table | 2 |
-| [ ] | Speed of sound in materials |  | table | 2 |
-| [ ] | Specific heat, melting temperature |  | table | 2 |
-| [-] | Shrinkage of castings | `casting` | table by alloy | 2 |
-| [ ] | Thermal conductivity |  | table | 2 |
+| [-] | Chemical elements | `molar_mass`, `material_data` | boiling point and the rest of the elements | 2 |
+| [x] | Density of solids, liquids and gases | `material_data` |  |  |
+| [x] | Speed of sound in materials | `material_data` |  |  |
+| [x] | Specific heat, melting temperature | `material_data` |  |  |
+| [-] | Shrinkage of castings | `casting`, `material_data` | table by alloy, found only for zinc | 2 |
+| [x] | Thermal conductivity | `material_data` |  |  |
 | [-] | Water with temperature, freezing mixtures | `water_steam` | freezing mixtures | 2 |
-| [-] | Heating values | `fuel_mixture` | table of solid, liquid and gaseous fuels | 2 |
-| [-] | Thermal expansion | `thermal_stress` | table | 2 |
-| [-] | Temperature scales, Mohs hardness | `hardness_convert` | Mohs scale | 2 |
+| [x] | Heating values | `fuel_mixture`, `material_data`, `fuel_analysis` |  |  |
+| [x] | Thermal expansion | `thermal_stress`, `material_data` |  |  |
+| [x] | Temperature scales, Mohs hardness | `hardness_convert`, `material_data`, `math_eval` |  |  |
 
 ### Gears
 
@@ -283,36 +283,36 @@ Each step is one or more versions. A topic becomes *covered* only with its tests
 
 |  | Topic | Operations | To do | Step |
 | --- | --- | --- | --- | --- |
-| [ ] | Designation of steels |  | reader of EN 10027 names | 2 |
-| [-] | Mechanical tests | `hardness_convert` | tensile curve, impact, fatigue tests | 2 |
-| [-] | Structural steels | `material_lookup` | three grades only | 2 |
-| [-] | Quenched and tempered steels | `material_lookup` | C45 only | 2 |
-| [ ] | Case hardening, nitriding, free cutting steels |  | everything | 2 |
-| [ ] | Spring, tool, bearing steels |  | everything | 2 |
+| [x] | Designation of steels | `material_name` |  |  |
+| [-] | Mechanical tests | `hardness_convert`, `tensile_test`, `impact_transition` | fatigue and creep tests | 2 |
+| [x] | Structural steels | `material_lookup`, `material_data` |  |  |
+| [x] | Quenched and tempered steels | `material_lookup`, `material_data` |  |  |
+| [x] | Case hardening, nitriding, free cutting steels | `material_data` |  |  |
+| [x] | Spring, tool, bearing steels | `material_data` |  |  |
 | [ ] | Steels for pressure |  | everything | 2 |
-| [-] | Stainless steels | `material_lookup` | one grade only | 2 |
+| [x] | Stainless steels | `material_lookup`, `material_data` |  |  |
 | [-] | Coated sheets | `coating_thickness` | grades and coating masses of galvanized sheet | 2 |
-| [ ] | Cemented carbides |  | everything | 2 |
-| [ ] | Cast irons |  | everything | 2 |
-| [ ] | Nickel and its alloys |  | everything | 2 |
-| [ ] | Equivalent names of steels |  | everything | 2 |
-| [-] | Aluminium alloys and tempers | `material_lookup` | one alloy only | 2 |
-| [-] | Copper alloys | `material_lookup` | pure copper only | 2 |
-| [-] | Titanium, beryllium copper | `material_lookup` | one alloy only | 2 |
-| [ ] | Magnesium and zinc alloys, solders |  | everything | 2 |
+| [-] | Cemented carbides | `material_data` | by cobalt content | 2 |
+| [-] | Cast irons | `material_data` | hardness of ductile irons, austempered grades | 2 |
+| [x] | Nickel and its alloys | `material_data` |  |  |
+| [x] | Equivalent names of steels | `material_data` |  |  |
+| [-] | Aluminium alloys and tempers | `material_lookup`, `material_data`, `material_name` | cast alloys | 2 |
+| [x] | Copper alloys | `material_lookup`, `material_data`, `material_name` |  |  |
+| [x] | Titanium, beryllium copper | `material_lookup`, `material_data` |  |  |
+| [-] | Magnesium and zinc alloys, solders | `material_data` | AZ91, AM60, silver brazing alloys | 2 |
 | [ ] | Bearing metals |  | everything | 2 |
 | [-] | Surface treatments | `coating_thickness` | choice of a treatment | 2 |
-| [-] | Engineering plastics | `print_material`, `material_lookup` | bars and moulded grades | 2 |
-| [ ] | Phenolic, melamine, laminates |  | everything | 2 |
-| [-] | High performance fibres and elastomers | `composite_ply`, `oring_material` | table of properties | 2 |
-| [-] | Rubbers | `oring_material` | table of properties | 2 |
-| [ ] | Chemical resistance |  | everything | 2 |
+| [x] | Engineering plastics | `print_material`, `material_lookup`, `material_data` |  |  |
+| [-] | Phenolic, melamine, laminates | `material_data` | melamine, paper laminates | 2 |
+| [-] | High performance fibres and elastomers | `composite_ply`, `oring_material`, `material_data` | table of fibres | 2 |
+| [x] | Rubbers | `oring_material`, `material_data` |  |  |
+| [-] | Chemical resistance | `chemical_resistance` | metals, PA, POM, PEEK | 2 |
 | [ ] | Machining of plastics |  | speeds and angles | 2 |
-| [-] | Sliding plastics | `bushing_wear` | table of pv and friction | 2 |
+| [x] | Sliding plastics | `bushing_wear`, `sliding_material` |  |  |
 | [ ] | Steels for forgings and drop forgings |  | everything | 2 |
-| [ ] | PTFE compounds |  | table by filler | 2 |
-| [ ] | Acrylic sheet and its composites |  | everything | 2 |
-| [ ] | Alloys for special uses |  | memory, soft magnetic, low melting alloys | 2 |
+| [-] | PTFE compounds | `material_data`, `sliding_material` | bronze and graphite fillers | 2 |
+| [-] | Acrylic sheet and its composites | `material_data` | composite panels | 2 |
+| [-] | Alloys for special uses | `material_data` | soft magnetic and low melting alloys | 2 |
 
 ## Draughtsman's handbook
 
@@ -421,13 +421,13 @@ Each step is one or more versions. A topic becomes *covered* only with its tests
 
 |  | Topic | Operations | To do | Step |
 | --- | --- | --- | --- | --- |
-| [ ] | Choice of materials, indices of merit |  | comparison by weight, stiffness, cost | 2 |
-| [-] | Phase diagrams, heat treatment of steels | `temper_equivalent`, `hardness_convert` | iron-carbon diagram, hardenability, quench | 2 |
-| [-] | Static strength and toughness | `fracture_mechanics`, `material_lookup` | transition temperature, table | 2 |
+| [x] | Choice of materials, indices of merit | `material_select` |  |  |
+| [x] | Phase diagrams, heat treatment of steels | `temper_equivalent`, `hardness_convert`, `steel_phases` |  |  |
+| [x] | Static strength and toughness | `fracture_mechanics`, `material_lookup`, `impact_transition` |  |  |
 | [x] | Fatigue | `fatigue_life`, `strain_life`, `rainflow_count` |  |  |
 | [x] | Creep and high temperature | `creep` |  |  |
-| [-] | Wear | `bushing_wear` | metals, abrasive wear | 2 |
-| [-] | Corrosion and protection | `electrochemistry`, `coating_thickness` | galvanic pairs, corrosion rate, cathodic protection | 2 |
+| [x] | Wear | `bushing_wear`, `wear_rate` |  |  |
+| [-] | Corrosion and protection | `electrochemistry`, `coating_thickness`, `corrosion_rate`, `galvanic_pair` | cathodic protection | 2 |
 | [x] | Composites, sandwich panels | `laminate_clt`, `composite_properties`, `sandwich_panel` |  |  |
 
 ### Joints

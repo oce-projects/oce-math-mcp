@@ -3034,6 +3034,39 @@
     }
   },
   {
+    "name": "material_choice",
+    "description": "Choice and tests of materials (D210). Params SI or [value, \"unit\"], temperatures in C. material_data: name (S355J2, 1.4301, 42CrMo4, 6082, POM, NBR, copper) or group, with size, condition: strength, E, density, expansion, conductivity, service temperature, source. material_select: goal (light_strong_beam, light_stiff_panel, spring, flexure, heat_sink, ...), groups, size, yield_min, E_min, density_max, T_service, magnetic, prices: the best of the table. material_name: name: what the name of a steel, cast iron, aluminium or copper alloy says. chemical_resistance: medium, material, T: which rubbers and plastics resist. corrosion_rate: mass_loss with area, time, density; or current_density with M, electrons, cathode_ratio; or rate; thickness, life: loss in a year, allowance. wear_rate: F, K with hardness or k or volume (test), distance or speed with time, area, depth_max: volume, depth, distance allowed. tensile_test: d or b, t, L0, forces [[extension, force], ...] or F_yield, F_max; or curve [[strain, stress], ...]; L_end, d_end: Rm, Rp0.2, E, elongation, reduction, hardening. impact_transition: points [[T, J], ...], energy, T_service: transition temperature of Charpy tests. steel_phases: composition, cooling_rate (K/s), T_austenite, hold: Ac1, Ac3, Ms, pearlite, critical cooling rate, hardness. sliding_material: F with area or p, speed, T, material, depth_max: which dry sliding materials hold, wear in a km. galvanic_pair: metals: which one corrodes when they touch in the wet. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: material_data: condition, count, group, name, size; material_select: E_min, T_service, conductivity_min, count, density_max, elongation_min, goal (light_strong_tie|light_strong_beam|light_strong_panel|light_stiff_tie|light_stiff_beam|light_stiff_panel|spring|flexure|heat_sink|still_with_heat|least_thermal_stress), groups, magnetic (yes|no), prices, size, tensile_min, yield_min; material_name: name; chemical_resistance: T, material, medium; corrosion_rate: M, area, cathode_ratio, current_density, density, electrons, life, mass_loss, rate, thickness, time; wear_rate: F, K, area, depth_max, distance, duty, hardness, k, speed, time, volume; tensile_test: E, F_max, F_yield, L0, L_end, area_end, b, curve, d, d_end, forces, offset, t; impact_transition: T_service, energy, lower, points; steel_phases: T_austenite, composition, cooling_rate, hold; sliding_material: F, T, area, depth_max, material, p, speed; galvanic_pair: metals.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "material_data",
+            "material_select",
+            "material_name",
+            "chemical_resistance",
+            "corrosion_rate",
+            "wear_rate",
+            "tensile_test",
+            "impact_transition",
+            "steel_phases",
+            "sliding_material",
+            "galvanic_pair"
+          ]
+        },
+        "params": {
+          "type": "object",
+          "description": "Inputs of the operation: a number in the SI unit, or [value, \"unit\"]. The keys of every operation are in the tool description."
+        }
+      },
+      "required": [
+        "operation",
+        "params"
+      ]
+    }
+  },
+  {
     "name": "reliability_production",
     "description": "Reliability, maintenance and production (D163). component_reliability: mtbf or shape and scale (Weibull), time, target; or a test: hours, failures, confidence. system_reliability: block {\"series\": [0.99, {\"parallel\": [0.9, 0.9]}, {\"k\": 2, \"of\": [...]}]}, common_cause. availability: mtbf, mttr, logistic_delay, preventive_hours, target: downtime a year, copies needed. spare_parts: mtbf or failure_rate, units, period, service_level: spares to keep. replacement_age: shape, scale, cost_planned, cost_failure: when to change a part before it breaks. inventory_lot: demand a year, order_cost, unit_cost, holding_rate, lead_time, demand_deviation, service_level: lot and reorder point. line_cycle: available_time, demand, task_times: takt and stations; planned_time, downtime, ideal_cycle, pieces, good_pieces: OEE. safety_function: category B, 1, 2, 3 or 4, mttf_d (years, each channel), dc, ccf_score; or pfh_parts with pl_parts for the chain; required a to e: performance level (PL) and if it is reached. backup_plan: data, daily_change, keep_fulls, daily_kept, compression, rate, window, copies: space and time. gauge_rr: data [operator][part][reading], tolerance: repeatability and reproducibility of a gauge. length_measurement: length, T_part, T_scale (to 20 C); thread_d, P (three wires); sine_bar, angle_deg: corrected measures. safety_distance: device light_curtain, beams, mat, two_hand or guard, t_device, t_logic, t_machine, resolution, distance: ISO 13855. Put the inputs in params: a number is in the SI unit of the quantity; otherwise [value, \"unit\"]. Small numbers as decimals: 0.000018. Results are in SI units, with the formula used. Keys of params by operation, with the values allowed for a text: component_reliability: confidence, failures, hours, mtbf, scale, shape, target, time, units; system_reliability: block, common_cause; availability: logistic_delay, mtbf, mttr, period, preventive_hours, target; spare_parts: failure_rate, mtbf, period, service_level, units; replacement_age: cost_failure, cost_planned, scale, shape; inventory_lot: demand, demand_deviation, holding_rate, lead_time, order_cost, periods_per_year, service_level, unit_cost; line_cycle: available_time, demand, downtime, good_pieces, ideal_cycle, pieces, planned_time, task_times; safety_function: beta, category (B|1|2|3|4), ccf_score, channels, dc, mission_time, mttf_d, mttf_d_2, mttf_d_test, pfh_parts, pl_parts, required, test_interval; backup_plan: compression, copies, daily_change, daily_kept, data, keep_fulls, rate, restore_rate, window; gauge_rr: data, sigma, tolerance; length_measurement: P, T_part, T_scale, abbe_offset, alpha_part, alpha_scale, angle_deg, blocks, length, misalign_deg, sine_bar, thread_d, tilt_deg, wire_d; safety_distance: device (light_curtain|beams|mat|two_hand|guard), distance, guard_opening, height, margin, resolution, t_device, t_logic, t_machine.",
     "parameters": {

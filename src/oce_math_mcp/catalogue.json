@@ -3193,7 +3193,7 @@
  "transportation": {
   "tool": "eng_calc",
   "subject": "optimization",
-  "title": "optimization: networks, transport, knapsack, QP, CPM",
+  "title": "optimization: networks, transport, knapsack, QP, CPM; materials: data, choice, names, corrosion, wear, tests",
   "what": "transport of goods from depots to customers at least cost",
   "about": "supply, demand, cost (rows x columns), maximize",
   "keys": "cost, demand, maximize, supply"
@@ -3201,7 +3201,7 @@
  "assignment": {
   "tool": "eng_calc",
   "subject": "optimization",
-  "title": "optimization: networks, transport, knapsack, QP, CPM",
+  "title": "optimization: networks, transport, knapsack, QP, CPM; materials: data, choice, names, corrosion, wear, tests",
   "what": "assign jobs to workers at least cost",
   "about": "cost matrix, maximize. Graphs: edges [[from, to, weight or capacity]], nodes are numbers or names",
   "keys": "cost, maximize"
@@ -3209,7 +3209,7 @@
  "shortest_path": {
   "tool": "eng_calc",
   "subject": "optimization",
-  "title": "optimization: networks, transport, knapsack, QP, CPM",
+  "title": "optimization: networks, transport, knapsack, QP, CPM; materials: data, choice, names, corrosion, wear, tests",
   "what": "shortest path in a graph, route",
   "about": "edges, source, target, directed (default true; negative weights by Bellman-Ford)",
   "keys": "directed, edges, source, target"
@@ -3217,7 +3217,7 @@
  "max_flow": {
   "tool": "eng_calc",
   "subject": "optimization",
-  "title": "optimization: networks, transport, knapsack, QP, CPM",
+  "title": "optimization: networks, transport, knapsack, QP, CPM; materials: data, choice, names, corrosion, wear, tests",
   "what": "maximum flow in a network",
   "about": "edges, source, sink (min cut too)",
   "keys": "edges, sink, source"
@@ -3225,7 +3225,7 @@
  "min_spanning_tree": {
   "tool": "eng_calc",
   "subject": "optimization",
-  "title": "optimization: networks, transport, knapsack, QP, CPM",
+  "title": "optimization: networks, transport, knapsack, QP, CPM; materials: data, choice, names, corrosion, wear, tests",
   "what": "minimum spanning tree, shortest cabling that joins all points",
   "about": "edges, maximize",
   "keys": "edges, maximize"
@@ -3233,7 +3233,7 @@
  "knapsack": {
   "tool": "eng_calc",
   "subject": "optimization",
-  "title": "optimization: networks, transport, knapsack, QP, CPM",
+  "title": "optimization: networks, transport, knapsack, QP, CPM; materials: data, choice, names, corrosion, wear, tests",
   "what": "knapsack, choose items within a budget or weight",
   "about": "values, weights (integers), capacity, kind zero_one, bounded (counts) or unbounded",
   "keys": "capacity, counts, kind (zero_one|bounded|unbounded), values, weights"
@@ -3241,7 +3241,7 @@
  "quadratic_program": {
   "tool": "eng_calc",
   "subject": "optimization",
-  "title": "optimization: networks, transport, knapsack, QP, CPM",
+  "title": "optimization: networks, transport, knapsack, QP, CPM; materials: data, choice, names, corrosion, wear, tests",
   "what": "quadratic programming",
   "about": "Q, c, A_eq, b_eq, A_ub, b_ub (convex, KKT multipliers)",
   "keys": "A_eq, A_ub, Q, b_eq, b_ub, c"
@@ -3249,7 +3249,7 @@
  "critical_path": {
   "tool": "eng_calc",
   "subject": "optimization",
-  "title": "optimization: networks, transport, knapsack, QP, CPM",
+  "title": "optimization: networks, transport, knapsack, QP, CPM; materials: data, choice, names, corrosion, wear, tests",
   "what": "project schedule, critical path, duration of activities, PERT",
   "about": "activities [{name, duration or optimistic, most_likely, pessimistic, after}]. General LP and MILP: math_numeric linprog",
   "keys": "activities"
@@ -3257,7 +3257,7 @@
  "game_matrix": {
   "tool": "eng_calc",
   "subject": "optimization",
-  "title": "optimization: networks, transport, knapsack, QP, CPM",
+  "title": "optimization: networks, transport, knapsack, QP, CPM; materials: data, choice, names, corrosion, wear, tests",
   "what": "matrix game, Nash strategy",
   "about": "payoff of the row player, payoff_column when the game is not zero-sum, rows, columns: equilibria and mixed strategies",
   "keys": "columns, payoff, payoff_column, rows",
@@ -3284,7 +3284,7 @@
  "cutting_stock": {
   "tool": "eng_calc",
   "subject": "optimization",
-  "title": "optimization: networks, transport, knapsack, QP, CPM",
+  "title": "optimization: networks, transport, knapsack, QP, CPM; materials: data, choice, names, corrosion, wear, tests",
   "what": "cut list: bars, planks, plywood panels and sheets needed, cutting plan, waste, nesting",
   "about": "pieces [[length, number], ...] with stock a length, or [[width, height, number], ...] with stock [width, height], kerf, price: bars or sheets needed, cutting patterns",
   "keys": "kerf, pieces, price, rotate (yes|no), stock",
@@ -3311,7 +3311,7 @@
  "pareto_front": {
   "tool": "eng_calc",
   "subject": "optimization",
-  "title": "optimization: networks, transport, knapsack, QP, CPM",
+  "title": "optimization: networks, transport, knapsack, QP, CPM; materials: data, choice, names, corrosion, wear, tests",
   "what": "compare options with several goals, Pareto front, trade-off, best compromise",
   "about": "options {name: [values]}, goals [min, max], weights: options that no other beats",
   "keys": "goals, options, weights",
@@ -3339,7 +3339,7 @@
  "buy_or_rent": {
   "tool": "eng_calc",
   "subject": "optimization",
-  "title": "optimization: networks, transport, knapsack, QP, CPM",
+  "title": "optimization: networks, transport, knapsack, QP, CPM; materials: data, choice, names, corrosion, wear, tests",
   "what": "buy or rent, lease or purchase, life cycle cost, break-even years",
   "about": "price, residual, upkeep, rent, years, rate, inflation: cheaper choice",
   "keys": "energy_buy, energy_rent, inflation, price, rate, rent, residual, upkeep, years",
@@ -10125,6 +10125,250 @@
    "inductance": 0.003,
    "supply_voltage": 36,
    "motor_inertia": 3e-05
+  }
+ },
+ "material_data": {
+  "tool": "eng_calc",
+  "subject": "material_choice",
+  "title": "optimization: networks, transport, knapsack, QP, CPM; materials: data, choice, names, corrosion, wear, tests",
+  "what": "data of a material: tensile and yield strength, density, equivalent name of a steel, stainless, cast iron, aluminium, copper, titanium, plastic, rubber; heating value of a gas or fuel, density and speed of sound of a substance, Mohs hardness",
+  "about": "name (S355J2, 1.4301, 42CrMo4, 6082, POM, NBR, copper) or group, with size, condition: strength, E, density, expansion, conductivity, service temperature, source",
+  "keys": "condition, count, group, name, size",
+  "example": {
+   "name": "42CrMo4",
+   "size": [
+    30,
+    "mm"
+   ]
+  }
+ },
+ "material_select": {
+  "tool": "eng_calc",
+  "subject": "material_choice",
+  "title": "optimization: networks, transport, knapsack, QP, CPM; materials: data, choice, names, corrosion, wear, tests",
+  "what": "choice of a material by index of merit, light and strong or stiff, spring, cheap",
+  "about": "goal (light_strong_beam, light_stiff_panel, spring, flexure, heat_sink, ...), groups, size, yield_min, E_min, density_max, T_service, magnetic, prices: the best of the table",
+  "keys": "E_min, T_service, conductivity_min, count, density_max, elongation_min, goal (light_strong_tie|light_strong_beam|light_strong_panel|light_stiff_tie|light_stiff_beam|light_stiff_panel|spring|flexure|heat_sink|still_with_heat|least_thermal_stress), groups, magnetic (yes|no), prices, size, tensile_min, yield_min",
+  "example": {
+   "goal": "light_strong_beam",
+   "groups": [
+    "aluminium",
+    "structural steel",
+    "stainless steel"
+   ],
+   "size": [
+    10,
+    "mm"
+   ],
+   "yield_min": [
+    200,
+    "MPa"
+   ]
+  }
+ },
+ "material_name": {
+  "tool": "eng_calc",
+  "subject": "material_choice",
+  "title": "optimization: networks, transport, knapsack, QP, CPM; materials: data, choice, names, corrosion, wear, tests",
+  "what": "meaning of the name of a steel or an alloy: what the letters and numbers mean, EN 10027, temper, treatment",
+  "about": "name: what the name of a steel, cast iron, aluminium or copper alloy says",
+  "keys": "name",
+  "example": {
+   "name": "S355J2+N"
+  }
+ },
+ "chemical_resistance": {
+  "tool": "eng_calc",
+  "subject": "material_choice",
+  "title": "optimization: networks, transport, knapsack, QP, CPM; materials: data, choice, names, corrosion, wear, tests",
+  "what": "which rubber or plastic is resistant to an acid, oil, fuel, solvent: chemical resistance of NBR, EPDM, FKM, PVC, PP",
+  "about": "medium, material, T: which rubbers and plastics resist",
+  "keys": "T, material, medium",
+  "example": {
+   "medium": "acetone",
+   "material": "NBR"
+  }
+ },
+ "corrosion_rate": {
+  "tool": "eng_calc",
+  "subject": "material_choice",
+  "title": "optimization: networks, transport, knapsack, QP, CPM; materials: data, choice, names, corrosion, wear, tests",
+  "what": "corrosion in a year, allowance of thickness, galvanic couple",
+  "about": "mass_loss with area, time, density; or current_density with M, electrons, cathode_ratio; or rate; thickness, life: loss in a year, allowance",
+  "keys": "M, area, cathode_ratio, current_density, density, electrons, life, mass_loss, rate, thickness, time",
+  "example": {
+   "mass_loss": [
+    3,
+    "g"
+   ],
+   "area": [
+    0.02,
+    "m2"
+   ],
+   "time": [
+    90,
+    "day"
+   ],
+   "density": 7850,
+   "thickness": [
+    6,
+    "mm"
+   ],
+   "life": [
+    20,
+    "year"
+   ]
+  }
+ },
+ "wear_rate": {
+  "tool": "eng_calc",
+  "subject": "material_choice",
+  "title": "optimization: networks, transport, knapsack, QP, CPM; materials: data, choice, names, corrosion, wear, tests",
+  "what": "wear by sliding, Archard, abrasion, wear factor from a test",
+  "about": "F, K with hardness or k or volume (test), distance or speed with time, area, depth_max: volume, depth, distance allowed",
+  "keys": "F, K, area, depth_max, distance, duty, hardness, k, speed, time, volume",
+  "example": {
+   "F": 200,
+   "K": 1e-05,
+   "hardness": [
+    2000,
+    "MPa"
+   ],
+   "distance": [
+    50,
+    "km"
+   ],
+   "area": [
+    4,
+    "cm2"
+   ],
+   "depth_max": [
+    0.5,
+    "mm"
+   ]
+  }
+ },
+ "tensile_test": {
+  "tool": "eng_calc",
+  "subject": "material_choice",
+  "title": "optimization: networks, transport, knapsack, QP, CPM; materials: data, choice, names, corrosion, wear, tests",
+  "what": "evaluation of a tensile test, proof stress, hardening exponent",
+  "about": "d or b, t, L0, forces [[extension, force], ...] or F_yield, F_max; or curve [[strain, stress], ...]; L_end, d_end: Rm, Rp0.2, E, elongation, reduction, hardening",
+  "keys": "E, F_max, F_yield, L0, L_end, area_end, b, curve, d, d_end, forces, offset, t",
+  "example": {
+   "d": [
+    10,
+    "mm"
+   ],
+   "L0": [
+    50,
+    "mm"
+   ],
+   "F_yield": [
+    28.5,
+    "kN"
+   ],
+   "F_max": [
+    41,
+    "kN"
+   ],
+   "L_end": [
+    63,
+    "mm"
+   ],
+   "d_end": [
+    6.3,
+    "mm"
+   ]
+  }
+ },
+ "impact_transition": {
+  "tool": "eng_calc",
+  "subject": "material_choice",
+  "title": "optimization: networks, transport, knapsack, QP, CPM; materials: data, choice, names, corrosion, wear, tests",
+  "what": "Charpy impact tests, ductile to brittle transition temperature",
+  "about": "points [[T, J], ...], energy, T_service: transition temperature of Charpy tests",
+  "keys": "T_service, energy, lower, points",
+  "example": {
+   "points": [
+    [
+     -60,
+     8
+    ],
+    [
+     -40,
+     15
+    ],
+    [
+     -20,
+     45
+    ],
+    [
+     0,
+     95
+    ],
+    [
+     20,
+     120
+    ],
+    [
+     40,
+     125
+    ]
+   ],
+   "T_service": -10
+  }
+ },
+ "steel_phases": {
+  "tool": "eng_calc",
+  "subject": "material_choice",
+  "title": "optimization: networks, transport, knapsack, QP, CPM; materials: data, choice, names, corrosion, wear, tests",
+  "what": "transformation temperatures of a steel, iron-carbon, hardenability, martensite",
+  "about": "composition, cooling_rate (K/s), T_austenite, hold: Ac1, Ac3, Ms, pearlite, critical cooling rate, hardness",
+  "keys": "T_austenite, composition, cooling_rate, hold",
+  "example": {
+   "composition": {
+    "C": 0.42,
+    "Si": 0.25,
+    "Mn": 0.75,
+    "Cr": 1.05,
+    "Mo": 0.22
+   },
+   "cooling_rate": 30
+  }
+ },
+ "sliding_material": {
+  "tool": "eng_calc",
+  "subject": "material_choice",
+  "title": "optimization: networks, transport, knapsack, QP, CPM; materials: data, choice, names, corrosion, wear, tests",
+  "what": "plain bearing material for dry sliding, pv limit of PTFE, POM, nylon, porous bronze, graphite",
+  "about": "F with area or p, speed, T, material, depth_max: which dry sliding materials hold, wear in a km",
+  "keys": "F, T, area, depth_max, material, p, speed",
+  "example": {
+   "F": 300,
+   "area": [
+    6,
+    "cm2"
+   ],
+   "speed": 0.2,
+   "depth_max": [
+    0.3,
+    "mm"
+   ]
+  }
+ },
+ "galvanic_pair": {
+  "tool": "eng_calc",
+  "subject": "material_choice",
+  "title": "optimization: networks, transport, knapsack, QP, CPM; materials: data, choice, names, corrosion, wear, tests",
+  "what": "two metals in contact, galvanic series, which one corrodes",
+  "about": "metals: which one corrodes when they touch in the wet",
+  "keys": "metals",
+  "example": {
+   "metals": [
+    "steel",
+    "copper"
+   ]
   }
  },
  "component_reliability": {

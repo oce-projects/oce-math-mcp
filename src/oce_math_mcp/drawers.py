@@ -3,7 +3,7 @@
 The 10 computation tools of the contract (`tools.json`) stay as they are. The 4 largest ones
 (`eng_calc` 530 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
 drawers by subject: a drawer holds some operations of its parent tool and only the fields that
-these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 94 tools
+these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 95 tools
 (28 in D122, plus one drawer for each level added since D124)
 instead of 10, but no tool has more than 12 operations: the
 rule comes from an earlier assistant of the maintainer, where 167 flat tools made the local model
@@ -1968,6 +1968,40 @@ DRAWERS: tuple[Drawer, ...] = (
             "drilling_tapping",
             "chatter_lobes",
             "axis_drive",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "material_choice",
+        "eng_calc",
+        'Choice and tests of materials (D210). Params SI or [value, "unit"], temperatures in C. material_data: '
+        "name (S355J2, 1.4301, 42CrMo4, 6082, POM, NBR, copper) or group, with size, condition: strength, E, "
+        "density, expansion, conductivity, service temperature, source. material_select: goal (light_strong_beam,"
+        " light_stiff_panel, spring, flexure, heat_sink, ...), groups, size, yield_min, E_min, density_max, "
+        "T_service, magnetic, prices: the best of the table. material_name: name: what the name of a steel, cast "
+        "iron, aluminium or copper alloy says. chemical_resistance: medium, material, T: which rubbers and "
+        "plastics resist. corrosion_rate: mass_loss with area, time, density; or current_density with M, "
+        "electrons, cathode_ratio; or rate; thickness, life: loss in a year, allowance. wear_rate: F, K with "
+        "hardness or k or volume (test), distance or speed with time, area, depth_max: volume, depth, distance "
+        "allowed. tensile_test: d or b, t, L0, forces [[extension, force], ...] or F_yield, F_max; or curve "
+        "[[strain, stress], ...]; L_end, d_end: Rm, Rp0.2, E, elongation, reduction, hardening. "
+        "impact_transition: points [[T, J], ...], energy, T_service: transition temperature of Charpy tests. "
+        "steel_phases: composition, cooling_rate (K/s), T_austenite, hold: Ac1, Ac3, Ms, pearlite, critical "
+        "cooling rate, hardness. sliding_material: F with area or p, speed, T, material, depth_max: which dry "
+        "sliding materials hold, wear in a km. galvanic_pair: metals: which one corrodes when they touch in the "
+        "wet.",
+        (
+            "material_data",
+            "material_select",
+            "material_name",
+            "chemical_resistance",
+            "corrosion_rate",
+            "wear_rate",
+            "tensile_test",
+            "impact_transition",
+            "steel_phases",
+            "sliding_material",
+            "galvanic_pair",
         ),
         fields=("params",),
     ),

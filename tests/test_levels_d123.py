@@ -44,7 +44,7 @@ FROZEN = {
     17: ("cnc",),
     18: ("control_signals", "outdoor_devices"),
     19: ("statistics",),
-    20: ("optimization",),
+    20: ("optimization", "material_choice"),
     21: ("finance",),
     22: ("vehicle_energy", "conveying_lifting"),
     23: ("information_codes",),

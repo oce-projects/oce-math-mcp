@@ -2,6 +2,15 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.63.0 - 2027-01-02
+
+Materials: data, choice, names, tests (D210).
+
+- **New drawer `material_choice`** in level 20: `material_data`, `material_select`, `material_name`, `chemical_resistance`, `corrosion_rate`, `wear_rate`,
+  `sliding_material`, `galvanic_pair`, `tensile_test`, `impact_transition`, `steel_phases`.
+- New data: `engineering_materials.json` (rows with condition, size and source) and `chemical_resistance.json` (1,077 media).
+- `find_calculation` recognises the name of a grade (S355J2, 42CrMo4, 1.4301). New unit `mm/year`.
+
 ## 0.62.0 - 2027-01-02
 
 Conveyors, lifts, thermal plants and fire (D208).
