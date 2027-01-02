@@ -12,10 +12,10 @@ formulas are written anew, tables come from public sources named in the data fil
 
 | Handbook | Topics | Covered | Partial | Missing | Other tool |
 | --- | --- | --- | --- | --- | --- |
-| Handbook of tables for designers | 222 | 164 | 41 | 16 | 1 |
-| Draughtsman's handbook | 14 | 11 | 3 | 0 | 0 |
+| Handbook of tables for designers | 222 | 184 | 29 | 8 | 1 |
+| Draughtsman's handbook | 14 | 13 | 1 | 0 | 0 |
 | Mechanical engineer's handbook | 112 | 111 | 1 | 0 | 0 |
-| **All** | **348** | **286** | **45** | **16** | **1** |
+| **All** | **348** | **308** | **31** | **8** | **1** |
 
 ## Steps
 
@@ -23,11 +23,11 @@ Each step is one or more versions. A topic becomes *covered* only with its tests
 
 | Step | Content | To complete | To write |
 | --- | --- | --- | --- |
-| 2 | Materials and physical tables: steels, irons, light alloys, copper, plastics, rubbers, resistance, elements, choice | 16 | 4 |
-| 3 | Tolerances and technical drawing: general, geometric, castings, rubber, threads; lines, symbols, views, developments | 7 | 1 |
-| 4 | Standard parts and semi-finished products: stainless fasteners, rivets, splines, undercuts, tapers, tubes, sheets, bars | 10 | 5 |
-| 5 | Bearings and industrial products: sizes of every kind, clearance, grease, couplings, locking hubs, actuators, flexures | 8 | 5 |
-| 6 | What is left of mathematics, gears, belts, chains and strength: units, face and hypoid gears, ribbed belts, hooks | 3 | 1 |
+| 2 | Materials and physical tables: steels, irons, light alloys, copper, plastics, rubbers, resistance, elements, choice | 14 | 3 |
+| 3 | Tolerances and technical drawing: general, geometric, castings, rubber, threads; lines, symbols, views, developments | 4 | 0 |
+| 4 | Standard parts and semi-finished products: stainless fasteners, rivets, splines, undercuts, tapers, tubes, sheets, bars | 7 | 4 |
+| 5 | Bearings and industrial products: sizes of every kind, clearance, grease, couplings, locking hubs, actuators, flexures | 3 | 1 |
+| 6 | What is left of mathematics, gears, belts, chains and strength: units, face and hypoid gears, ribbed belts, hooks | 2 | 0 |
 | 7 | Machines, energy, heat, transport, safety: conveyors, lifts, furnaces, steam, turbines, fire fighting, welds | 1 | 0 |
 
 ## Handbook of tables for designers
@@ -48,7 +48,7 @@ Each step is one or more versions. A topic becomes *covered* only with its tests
 | [-] | Numerical control, manual programming | `gcode_arc`, `five_axis` | cycles and codes as a table | 3 |
 | [-] | Numerical control, automatic programming | `toolpath_offset`, `machining_time` | a CAM program is another tool | 3 |
 | [x] | Method of mechanical design | `project_guide`, `design_rules`, `design_name` |  |  |
-| [-] | Worked designs: harmonic motion, encoder, accelerometer | `cam_profile`, `strain_wave_gear` | encoder and accelerometer | 3 |
+| [x] | Worked designs: harmonic motion, encoder, accelerometer | `cam_profile`, `strain_wave_gear`, `encoder`, `lean_sensing` |  |  |
 | [x] | Design with stainless steel | `design_rules`, `material_data` |  |  |
 | [x] | Drawing of structural steelwork | `design_rules`, `drawing_symbols` |  |  |
 
@@ -80,7 +80,7 @@ Each step is one or more versions. A topic becomes *covered* only with its tests
 | [x] | Density of solids, liquids and gases | `material_data` |  |  |
 | [x] | Speed of sound in materials | `material_data` |  |  |
 | [x] | Specific heat, melting temperature | `material_data` |  |  |
-| [-] | Shrinkage of castings | `casting`, `material_data` | table by alloy, found only for zinc | 2 |
+| [-] | Shrinkage of castings | `casting`, `material_data` | table by alloy, found only for zinc and stainless steels | 2 |
 | [x] | Thermal conductivity | `material_data` |  |  |
 | [-] | Water with temperature, freezing mixtures | `water_steam` | freezing mixtures | 2 |
 | [x] | Heating values | `fuel_mixture`, `material_data`, `fuel_analysis` |  |  |
@@ -118,14 +118,14 @@ Each step is one or more versions. A topic becomes *covered* only with its tests
 | [x] | Simple mechanisms | `linkage`, `cam_profile`, `geneva_wheel`, `toggle_linkage` |  |  |
 | [x] | V belts | `v_belt_select` |  |  |
 | [x] | Timing belts | `timing_belt`, `timing_belt_select` |  |  |
-| [-] | Flat belts | `belt_drive` | choice by table | 6 |
+| [x] | Flat belts | `belt_drive`, `flat_belt` |  |  |
 | [x] | Ribbed belts | `ribbed_belt` |  |  |
 | [x] | Centre distance, several pulleys | `belt_drive`, `v_belt_select`, `belt_path` |  |  |
 | [x] | Polyurethane timing belts T and AT | `timing_belt_select` |  |  |
 | [x] | Roller chains | `chain_drive`, `part_size` |  |  |
 | [x] | Link chains, pocket wheels, hooks | `sling_load`, `eye_bolt`, `link_chain`, `curved_beam` |  |  |
 | [x] | High strength chains | `sling_load`, `link_chain` |  |  |
-| [ ] | Silent chains |  | everything | 6 |
+| [x] | Silent chains | `silent_chain` |  |  |
 
 ### Strength of materials
 
@@ -155,11 +155,11 @@ Each step is one or more versions. A topic becomes *covered* only with its tests
 | [x] | Hexalobular socket screws | `part_size` |  |  |
 | [x] | Set screws | `part_size`, `set_screw_hold` |  |  |
 | [x] | Hexagon screws | `part_size` |  |  |
-| [-] | Ends, runout and undercut of threads | `thread_geometry` | runout and undercut sizes | 4 |
+| [-] | Ends, runout and undercut of threads | `thread_geometry`, `part_size` | runout and undercut of the thread | 4 |
 | [x] | Stainless steel fasteners | `stainless_screw` |  |  |
 | [x] | Square, knurled, wing screws | `part_size` |  |  |
 | [x] | Studs | `part_size` |  |  |
-| [-] | Self tapping and self drilling screws | `part_size` | holes by sheet thickness | 4 |
+| [x] | Self tapping and self drilling screws | `part_size` |  |  |
 | [-] | Plastic screws and nuts | `print_screw`, `print_thread` | strength of bought polyamide screws | 4 |
 | [x] | Nuts, lifting eyes, turnbuckles | `part_size`, `eye_bolt` |  |  |
 | [x] | Strength classes of steel screws | `bolt_joint`, `bolted_joint` |  |  |
@@ -174,12 +174,12 @@ Each step is one or more versions. A topic becomes *covered* only with its tests
 | [-] | Blind and tubular rivets | `blind_rivet`, `riveted_joint` | sizes and strength by maker | 4 |
 | [x] | Keys | `key_joint`, `key_strength` |  |  |
 | [x] | Splined shafts | `key_joint`, `involute_spline`, `part_size` |  |  |
-| [ ] | Undercuts, centre holes, shaft ends |  | three tables | 4 |
-| [-] | Tool tapers, compound angles | `cone_taper`, `part_size` | tapers 7/24 | 4 |
+| [x] | Undercuts, centre holes, shaft ends | `part_size`, `motor_frame` |  |  |
+| [x] | Tool tapers, compound angles | `cone_taper`, `part_size` |  |  |
 | [x] | Room for spanners | `screw_space` |  |  |
 | [x] | Grease nipples | `part_size` |  |  |
 | [-] | Handwheels and knobs | `part_size` | knobs and levers | 4 |
-| [-] | Shaft heights | `motor_frame` | series by itself | 4 |
+| [x] | Shaft heights | `motor_frame`, `part_size` |  |  |
 | [x] | Comparison of ANSI and ISO roughness | `surface_finish`, `roughness_process` |  |  |
 | [x] | O-rings and shaft seals | `oring_select`, `lip_seal` |  |  |
 | [-] | Screws for fine mechanics | `thread_size` | below M1.6 | 4 |
@@ -222,21 +222,21 @@ Each step is one or more versions. A topic becomes *covered* only with its tests
 |  | Topic | Operations | To do | Step |
 | --- | --- | --- | --- | --- |
 | [x] | Life and load of rolling bearings | `bearing_life`, `bearing_spectrum` |  |  |
-| [-] | Fits and internal clearance | `iso_fit`, `fit_choice`, `bearing_clearance` | micrometres of the classes C2 to C5 | 5 |
+| [x] | Fits and internal clearance | `iso_fit`, `fit_choice`, `bearing_clearance` |  |  |
 | [x] | Lubrication | `oil_film`, `oil_fill`, `bearing_grease` |  |  |
-| [-] | Ball bearings, rigid and self aligning | `bearing_size` | self aligning | 5 |
-| [-] | Four point and crossed roller bearings | `bearing_size` | sizes | 5 |
-| [-] | Angular contact and cylindrical roller bearings | `bearing_size`, `bearing_pair` | sizes of cylindrical ones | 5 |
-| [-] | Spherical and tapered roller bearings | `bearing_size`, `bearing_pair` | sizes of spherical ones | 5 |
-| [ ] | Toroidal roller bearings |  | everything | 5 |
+| [x] | Ball bearings, rigid and self aligning | `bearing_size` |  |  |
+| [x] | Four point and crossed roller bearings | `bearing_size`, `slewing_ring` |  |  |
+| [x] | Angular contact and cylindrical roller bearings | `bearing_size`, `bearing_pair` |  |  |
+| [x] | Spherical and tapered roller bearings | `bearing_size`, `bearing_pair` |  |  |
+| [x] | Toroidal roller bearings | `bearing_size` |  |  |
 | [x] | Hydrostatic bearings | `hydrostatic_pad` |  |  |
-| [ ] | Bearing units |  | sizes | 5 |
+| [x] | Bearing units | `part_size`, `bearing_size` |  |  |
 | [x] | Balls, rollers, shaft nuts | `part_size` |  |  |
 | [ ] | Bearings with sensors, hub units |  | everything | 5 |
 | [-] | Bearings for machine tools | `spindle_stiffness`, `bearing_pair` | preload by class | 5 |
 | [x] | Active magnetic bearings | `magnetic_bearing` |  |  |
-| [ ] | Needle bearings |  | sizes | 5 |
-| [ ] | Instrument and thin section bearings |  | sizes | 5 |
+| [x] | Needle bearings | `bearing_size` |  |  |
+| [x] | Instrument and thin section bearings | `bearing_size` |  |  |
 | [x] | Rod ends and spherical plain bearings | `part_size` |  |  |
 | [x] | Slewing rings | `slewing_ring` |  |  |
 
@@ -253,7 +253,7 @@ Each step is one or more versions. A topic becomes *covered* only with its tests
 | [x] | Maximum and least material | `position_tolerance` |  |  |
 | [x] | Datum systems | `design_rules`, `form_error` |  |  |
 | [x] | Envelope requirement | `virtual_condition` |  |  |
-| [ ] | Tolerances of castings |  | grades | 3 |
+| [x] | Tolerances of castings | `general_tolerance` |  |  |
 | [x] | Tolerances of die cast aluminium | `general_tolerance` |  |  |
 | [x] | Tolerances of rubber parts | `general_tolerance` |  |  |
 | [-] | Cones and their tolerances | `cone_taper` | tolerance classes of angles | 3 |
@@ -284,7 +284,7 @@ Each step is one or more versions. A topic becomes *covered* only with its tests
 |  | Topic | Operations | To do | Step |
 | --- | --- | --- | --- | --- |
 | [x] | Designation of steels | `material_name` |  |  |
-| [-] | Mechanical tests | `hardness_convert`, `tensile_test`, `impact_transition` | fatigue and creep tests | 2 |
+| [x] | Mechanical tests | `hardness_convert`, `tensile_test`, `impact_transition`, `fatigue_test`, `creep` |  |  |
 | [x] | Structural steels | `material_lookup`, `material_data` |  |  |
 | [x] | Quenched and tempered steels | `material_lookup`, `material_data` |  |  |
 | [x] | Case hardening, nitriding, free cutting steels | `material_data` |  |  |
@@ -296,7 +296,7 @@ Each step is one or more versions. A topic becomes *covered* only with its tests
 | [-] | Cast irons | `material_data` | hardness of ductile irons, austempered grades | 2 |
 | [x] | Nickel and its alloys | `material_data` |  |  |
 | [x] | Equivalent names of steels | `material_data` |  |  |
-| [-] | Aluminium alloys and tempers | `material_lookup`, `material_data`, `material_name` | cast alloys | 2 |
+| [x] | Aluminium alloys and tempers | `material_lookup`, `material_data`, `material_name` |  |  |
 | [x] | Copper alloys | `material_lookup`, `material_data`, `material_name` |  |  |
 | [x] | Titanium, beryllium copper | `material_lookup`, `material_data` |  |  |
 | [-] | Magnesium and zinc alloys, solders | `material_data` | AZ91, AM60, silver brazing alloys | 2 |
@@ -306,8 +306,8 @@ Each step is one or more versions. A topic becomes *covered* only with its tests
 | [-] | Phenolic, melamine, laminates | `material_data` | melamine, paper laminates | 2 |
 | [-] | High performance fibres and elastomers | `composite_ply`, `oring_material`, `material_data` | table of fibres | 2 |
 | [x] | Rubbers | `oring_material`, `material_data` |  |  |
-| [-] | Chemical resistance | `chemical_resistance` | metals, PA, POM, PEEK | 2 |
-| [ ] | Machining of plastics |  | speeds and angles | 2 |
+| [-] | Chemical resistance | `chemical_resistance` | aluminium, PA, POM | 2 |
+| [x] | Machining of plastics | `plastic_cutting` |  |  |
 | [x] | Sliding plastics | `bushing_wear`, `sliding_material` |  |  |
 | [ ] | Steels for forgings and drop forgings |  | everything | 2 |
 | [-] | PTFE compounds | `material_data`, `sliding_material` | bronze and graphite fillers | 2 |
@@ -320,9 +320,9 @@ Each step is one or more versions. A topic becomes *covered* only with its tests
 
 |  | Topic | Operations | To do | Step |
 | --- | --- | --- | --- | --- |
-| [-] | Geometric constructions | `circle_3pts`, `arc_fillet`, `feature_points` | polygons, ovals, tangents by points | 3 |
+| [x] | Geometric constructions | `circle_3pts`, `arc_fillet`, `feature_points`, `construct_points` |  |  |
 | [x] | Projections of points, lines, solids | `camera_project`, `transform_4x4`, `projection_views` |  |  |
-| [-] | Sections of solids, intersections | `line_plane_intersect`, `sheet_development` | cone with plane and with cylinder | 3 |
+| [x] | Sections of solids, intersections | `line_plane_intersect`, `sheet_development`, `plane_section` |  |  |
 | [x] | Developments of sheet shapes | `sheet_development` |  |  |
 
 ### Rules and tolerances

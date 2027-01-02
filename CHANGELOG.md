@@ -2,6 +2,16 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.66.0 - 2027-01-02
+
+Sizes of bearings, constructions, tests (D216, D217).
+
+- **New drawer `shapes_tests`** in level 19: `construct_points`, `plane_section`, `fatigue_test`, `encoder`, `flat_belt`, `silent_chain`, `plastic_cutting`.
+- `bearing_size`: 586 more bearings (cylindrical, spherical and toroidal rollers, self-aligning, needle, drawn cup, crossed rollers, thin, miniature).
+- `bearing_clearance`: the classes C2 to C5 by name. `general_tolerance`: castings CT4 to CT12, welded structures A to H.
+- `part_size`: pillow blocks UCP, centre holes, undercuts, SK tapers, sheet metal screws and their holes.
+- `material_data`: cast aluminium alloys. `chemical_resistance`: stainless steel 304 and 316, PTFE, PEEK.
+
 ## 0.65.0 - 2027-01-02
 
 Bought parts, mechanisms, processes (D213, D214, D215).

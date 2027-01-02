@@ -165,6 +165,10 @@
 "https://en.wikipedia.org/wiki/Tungsten_carbide",
 "https://phelpsgaskets.com/useful-resources/general-properties-of-elastomers",
 "https://www.harkesh.com/materials/",
+"https://www.rauleder.com/pdf/legierungen.pdf",
+"https://www.pflitsch-druckguss.de/wp-content/uploads/2020/07/aluminum_en.pdf",
+"https://jus-spanntechnik.de/ratgeber/aluminium-sandguss-legierungen/",
+"https://kurtfoundry.com/blog/metal-casting-shrinkage/",
 "https://en.wikipedia.org/wiki/Density",
 "https://www.engineeringtoolbox.com/sound-speed-solids-d_713.html",
 "https://www.engineeringtoolbox.com/sound-speed-liquids-d_715.html",
@@ -7826,7 +7830,11 @@
 "elongation_pct": 2,
 "hardness_HB": 45,
 "guaranteed": true,
-"source": 85
+"source": 85,
+"density_kg_m3": 2660.0,
+"borrowed": [
+"density_kg_m3"
+]
 },
 {
 "name": "EN AC-42100 (AlSi7Mg0,3) sand cast T6, minima",
@@ -7837,7 +7845,11 @@
 "elongation_pct": 2,
 "hardness_HB": 75,
 "guaranteed": true,
-"source": 85
+"source": 85,
+"density_kg_m3": 2660.0,
+"borrowed": [
+"density_kg_m3"
+]
 },
 {
 "name": "EN AC-42100 sand cast F, manufacturer range",
@@ -7850,7 +7862,11 @@
 "hardness_HB": 45,
 "hardness_max_HB": 60,
 "guaranteed": true,
-"source": 84
+"source": 84,
+"density_kg_m3": 2660.0,
+"borrowed": [
+"density_kg_m3"
+]
 },
 {
 "name": "EN AC-42100 sand cast T6, manufacturer range",
@@ -7863,7 +7879,11 @@
 "hardness_HB": 80,
 "hardness_max_HB": 110,
 "guaranteed": true,
-"source": 84
+"source": 84,
+"density_kg_m3": 2660.0,
+"borrowed": [
+"density_kg_m3"
+]
 },
 {
 "name": "EN AC-43000 (AlSi10Mg(a)) sand cast F, minima",
@@ -7874,7 +7894,11 @@
 "elongation_pct": 2,
 "hardness_HB": 50,
 "guaranteed": true,
-"source": 87
+"source": 87,
+"density_kg_m3": 2660.0,
+"borrowed": [
+"density_kg_m3"
+]
 },
 {
 "name": "EN AC-43000 (AlSi10Mg(a)) sand cast T6, minima",
@@ -7885,7 +7909,11 @@
 "elongation_pct": 1,
 "hardness_HB": 75,
 "guaranteed": true,
-"source": 87
+"source": 87,
+"density_kg_m3": 2660.0,
+"borrowed": [
+"density_kg_m3"
+]
 },
 {
 "name": "EN AC-43000 sand cast F, manufacturer range",
@@ -7898,7 +7926,11 @@
 "hardness_HB": 50,
 "hardness_max_HB": 70,
 "guaranteed": true,
-"source": 86
+"source": 86,
+"density_kg_m3": 2660.0,
+"borrowed": [
+"density_kg_m3"
+]
 },
 {
 "name": "EN AC-43000 sand cast T6, manufacturer range",
@@ -7911,7 +7943,11 @@
 "hardness_HB": 80,
 "hardness_max_HB": 115,
 "guaranteed": true,
-"source": 86
+"source": 86,
+"density_kg_m3": 2660.0,
+"borrowed": [
+"density_kg_m3"
+]
 },
 {
 "name": "Cu-ETP (CW004A)",
@@ -11162,39 +11198,217 @@
 "source": 162
 },
 {
+"name": "EN AC-42100 sand T6",
+"group": "cast aluminium",
+"condition": "sand cast, T6",
+"guaranteed": true,
+"yield_MPa": 190,
+"tensile_MPa": 230,
+"elongation_pct": 2,
+"hardness_HB": 75,
+"density_kg_m3": 2660.0,
+"source": 164
+},
+{
+"name": "EN AC-42100 permanent mould T6",
+"group": "cast aluminium",
+"condition": "permanent mould, T6",
+"guaranteed": true,
+"yield_MPa": 210,
+"tensile_MPa": 290,
+"elongation_pct": 4,
+"hardness_HB": 90,
+"density_kg_m3": 2660.0,
+"source": 164
+},
+{
+"name": "EN AC-43000 sand F",
+"group": "cast aluminium",
+"condition": "sand cast, as cast F",
+"guaranteed": true,
+"yield_MPa": 80,
+"tensile_MPa": 150,
+"elongation_pct": 2,
+"hardness_HB": 50,
+"density_kg_m3": 2680.0,
+"source": 164
+},
+{
+"name": "EN AC-43000 sand T6",
+"group": "cast aluminium",
+"condition": "sand cast, T6",
+"guaranteed": true,
+"yield_MPa": 180,
+"tensile_MPa": 220,
+"elongation_pct": 1,
+"hardness_HB": 75,
+"density_kg_m3": 2680.0,
+"source": 164
+},
+{
+"name": "EN AC-43000 permanent mould F",
+"group": "cast aluminium",
+"condition": "permanent mould, F",
+"guaranteed": true,
+"yield_MPa": 90,
+"tensile_MPa": 180,
+"elongation_pct": 2.5,
+"hardness_HB": 55,
+"density_kg_m3": 2680.0,
+"source": 164
+},
+{
+"name": "EN AC-43000 permanent mould T6",
+"group": "cast aluminium",
+"condition": "permanent mould, T6",
+"guaranteed": true,
+"yield_MPa": 220,
+"tensile_MPa": 260,
+"elongation_pct": 1,
+"hardness_HB": 90,
+"density_kg_m3": 2680.0,
+"source": 164
+},
+{
+"name": "EN AB-44200 sand F (no 44100 found)",
+"group": "cast aluminium",
+"condition": "sand cast, F; alloy is EN AB-44200 AlSi12, NOT 44100",
+"guaranteed": true,
+"yield_MPa": 70,
+"tensile_MPa": 150,
+"elongation_pct": 5,
+"hardness_HB": 50,
+"density_kg_m3": 2650.0,
+"source": 164
+},
+{
+"name": "EN AC-44300 die cast",
+"group": "cast aluminium",
+"condition": "die cast, as cast (alloy 44300, not 44100)",
+"guaranteed": false,
+"yield_MPa": 130,
+"tensile_MPa": 240,
+"tensile_max_MPa": 280,
+"elongation_pct": 1.0,
+"hardness_HB": 60,
+"density_kg_m3": 2650.0,
+"source": 165
+},
+{
+"name": "EN AC-46000 die cast",
+"group": "cast aluminium",
+"condition": "die cast, as cast",
+"guaranteed": false,
+"yield_MPa": 140,
+"tensile_MPa": 240,
+"tensile_max_MPa": 310,
+"elongation_pct": 0.5,
+"hardness_HB": 80,
+"density_kg_m3": 2750.0,
+"source": 165
+},
+{
+"name": "EN AC-47100 die cast",
+"group": "cast aluminium",
+"condition": "die cast, as cast",
+"guaranteed": false,
+"yield_MPa": 140,
+"tensile_MPa": 240,
+"tensile_max_MPa": 300,
+"elongation_pct": 1.0,
+"hardness_HB": 70,
+"density_kg_m3": 2650.0,
+"source": 165
+},
+{
+"name": "EN AC-51300 sand cast (indicative)",
+"group": "cast aluminium",
+"condition": "sand cast, as cast (guide values)",
+"guaranteed": false,
+"yield_MPa": 90,
+"tensile_MPa": 140,
+"tensile_max_MPa": 180,
+"elongation_pct": 3,
+"source": 166,
+"density_kg_m3": 2660.0,
+"borrowed": [
+"density_kg_m3"
+]
+},
+{
+"name": "cast steel HC ferritic 26-30Cr (UNS S92605)",
+"group": "casting shrinkage",
+"guaranteed": false,
+"shrinkage_min_pct": 1.82,
+"shrinkage_max_pct": 1.82,
+"source": 167
+},
+{
+"name": "cast steel HA 9Cr-1Mo (A217 C12)",
+"group": "casting shrinkage",
+"guaranteed": false,
+"shrinkage_min_pct": 2.08,
+"shrinkage_max_pct": 2.08,
+"source": 167
+},
+{
+"name": "cast steel CA15 12Cr martensitic (UNS J91150)",
+"group": "casting shrinkage",
+"guaranteed": false,
+"shrinkage_min_pct": 2.08,
+"shrinkage_max_pct": 2.08,
+"source": 167
+},
+{
+"name": "cast steel CE30 austenitic (UNS J93423)",
+"group": "casting shrinkage",
+"guaranteed": false,
+"shrinkage_min_pct": 2.6,
+"shrinkage_max_pct": 2.6,
+"source": 167
+},
+{
+"name": "cast steel CF3 304L-type (UNS J92500)",
+"group": "casting shrinkage",
+"guaranteed": false,
+"shrinkage_min_pct": 2.6,
+"shrinkage_max_pct": 2.6,
+"source": 167
+},
+{
 "name": "Hydrogen",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 0.0898,
-"source": 164
+"source": 168
 },
 {
 "name": "Helium",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 0.179,
-"source": 164
+"source": 168
 },
 {
 "name": "Aerographite",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 0.2,
-"source": 164
+"source": 168
 },
 {
 "name": "Metallic microlattice",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 0.9,
-"source": 164
+"source": 168
 },
 {
 "name": "Aerogel",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 1.0,
-"source": 164
+"source": 168
 },
 {
 "name": "Air",
@@ -11202,7 +11416,7 @@
 "guaranteed": false,
 "condition": "At sea level",
 "density_kg_m3": 1.2,
-"source": 164
+"source": 168
 },
 {
 "name": "Tungsten hexafluoride",
@@ -11210,7 +11424,7 @@
 "guaranteed": false,
 "condition": "One of the heaviest known gases at standard conditions",
 "density_kg_m3": 12.4,
-"source": 164
+"source": 168
 },
 {
 "name": "Styrofoam",
@@ -11218,7 +11432,7 @@
 "guaranteed": false,
 "condition": "Approximate",
 "density_kg_m3": 75.0,
-"source": 164
+"source": 168
 },
 {
 "name": "Cork",
@@ -11226,14 +11440,14 @@
 "guaranteed": false,
 "condition": "Approximate",
 "density_kg_m3": 240.0,
-"source": 164
+"source": 168
 },
 {
 "name": "Pine",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 373.0,
-"source": 164
+"source": 168
 },
 {
 "name": "Lithium",
@@ -11241,7 +11455,7 @@
 "guaranteed": false,
 "condition": "Least dense metal",
 "density_kg_m3": 535.0,
-"source": 164
+"source": 168
 },
 {
 "name": "Wood",
@@ -11249,21 +11463,21 @@
 "guaranteed": false,
 "condition": "Seasoned, typical",
 "density_kg_m3": 700.0,
-"source": 164
+"source": 168
 },
 {
 "name": "Oak",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 710.0,
-"source": 164
+"source": 168
 },
 {
 "name": "Potassium",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 860.0,
-"source": 164
+"source": 168
 },
 {
 "name": "Ice",
@@ -11271,21 +11485,21 @@
 "guaranteed": false,
 "condition": "At temperature <   0   °C",
 "density_kg_m3": 916.7,
-"source": 164
+"source": 168
 },
 {
 "name": "Cooking oil",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 910.0,
-"source": 164
+"source": 168
 },
 {
 "name": "Sodium",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 970.0,
-"source": 164
+"source": 168
 },
 {
 "name": "Water (fresh)",
@@ -11293,7 +11507,7 @@
 "guaranteed": false,
 "condition": "Maximum, occurs at approximately 4   °C",
 "density_kg_m3": 1000.0,
-"source": 164
+"source": 168
 },
 {
 "name": "Water (salt)",
@@ -11301,7 +11515,7 @@
 "guaranteed": false,
 "condition": "Salinity of 3%",
 "density_kg_m3": 1030.0,
-"source": 164
+"source": 168
 },
 {
 "name": "Liquid oxygen",
@@ -11309,14 +11523,14 @@
 "guaranteed": false,
 "condition": "At approximately −219   °C",
 "density_kg_m3": 1141.0,
-"source": 164
+"source": 168
 },
 {
 "name": "Nylon",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 1150.0,
-"source": 164
+"source": 168
 },
 {
 "name": "Plastics",
@@ -11324,21 +11538,21 @@
 "guaranteed": false,
 "condition": "Approximate; for polypropylene and PETE / PVC",
 "density_kg_m3": 1175.0,
-"source": 164
+"source": 168
 },
 {
 "name": "Glycerol",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 1261.0,
-"source": 164
+"source": 168
 },
 {
 "name": "Tetrachloroethene",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 1622.0,
-"source": 164
+"source": 168
 },
 {
 "name": "Sand",
@@ -11346,49 +11560,49 @@
 "guaranteed": false,
 "condition": "Between 1,600 and 2,000",
 "density_kg_m3": 1600.0,
-"source": 164
+"source": 168
 },
 {
 "name": "Beryllium",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 1850.0,
-"source": 164
+"source": 168
 },
 {
 "name": "Concrete",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 2400.0,
-"source": 164
+"source": 168
 },
 {
 "name": "Glass",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 2500.0,
-"source": 164
+"source": 168
 },
 {
 "name": "Quartzite",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 2600.0,
-"source": 164
+"source": 168
 },
 {
 "name": "Granite",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 2700.0,
-"source": 164
+"source": 168
 },
 {
 "name": "Gneiss",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 2700.0,
-"source": 164
+"source": 168
 },
 {
 "name": "Limestone",
@@ -11396,14 +11610,14 @@
 "guaranteed": false,
 "condition": "Compact",
 "density_kg_m3": 2750.0,
-"source": 164
+"source": 168
 },
 {
 "name": "Basalt",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 3000.0,
-"source": 164
+"source": 168
 },
 {
 "name": "Diiodomethane",
@@ -11411,35 +11625,35 @@
 "guaranteed": false,
 "condition": "Liquid at room temperature",
 "density_kg_m3": 3325.0,
-"source": 164
+"source": 168
 },
 {
 "name": "Selenium",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 4800.0,
-"source": 164
+"source": 168
 },
 {
 "name": "Vanadium",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 6100.0,
-"source": 164
+"source": 168
 },
 {
 "name": "Antimony",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 6690.0,
-"source": 164
+"source": 168
 },
 {
 "name": "Tin",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 7310.0,
-"source": 164
+"source": 168
 },
 {
 "name": "Manganese",
@@ -11447,119 +11661,119 @@
 "guaranteed": false,
 "condition": "Approximate",
 "density_kg_m3": 7325.0,
-"source": 164
+"source": 168
 },
 {
 "name": "Mild steel",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 7850.0,
-"source": 164
+"source": 168
 },
 {
 "name": "Niobium",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 8570.0,
-"source": 164
+"source": 168
 },
 {
 "name": "Brass",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 8600.0,
-"source": 164
+"source": 168
 },
 {
 "name": "Cadmium",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 8650.0,
-"source": 164
+"source": 168
 },
 {
 "name": "Cobalt",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 8900.0,
-"source": 164
+"source": 168
 },
 {
 "name": "Bismuth",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 9750.0,
-"source": 164
+"source": 168
 },
 {
 "name": "Molybdenum",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 10220.0,
-"source": 164
+"source": 168
 },
 {
 "name": "Silver",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 10500.0,
-"source": 164
+"source": 168
 },
 {
 "name": "Thorium",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 11700.0,
-"source": 164
+"source": 168
 },
 {
 "name": "Rhodium",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 12410.0,
-"source": 164
+"source": 168
 },
 {
 "name": "Tantalum",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 16600.0,
-"source": 164
+"source": 168
 },
 {
 "name": "Uranium",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 19100.0,
-"source": 164
+"source": 168
 },
 {
 "name": "Tungsten",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 19300.0,
-"source": 164
+"source": 168
 },
 {
 "name": "Plutonium",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 19840.0,
-"source": 164
+"source": 168
 },
 {
 "name": "Rhenium",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 21020.0,
-"source": 164
+"source": 168
 },
 {
 "name": "Iridium",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 22420.0,
-"source": 164
+"source": 168
 },
 {
 "name": "Osmium",
@@ -11567,7 +11781,7 @@
 "guaranteed": false,
 "condition": "Densest natural element on Earth",
 "density_kg_m3": 22570.0,
-"source": 164
+"source": 168
 },
 {
 "name": "Aluminum, rolled",
@@ -11575,7 +11789,7 @@
 "guaranteed": false,
 "sound_m_s": 6420.0,
 "bar_sound_m_s": 5000.0,
-"source": 165
+"source": 169
 },
 {
 "name": "Antimony",
@@ -11583,7 +11797,7 @@
 "guaranteed": false,
 "condition": "along a thin bar",
 "sound_m_s": 3400.0,
-"source": 165
+"source": 169
 },
 {
 "name": "Beryllium",
@@ -11591,7 +11805,7 @@
 "guaranteed": false,
 "sound_m_s": 12890.0,
 "bar_sound_m_s": 12870.0,
-"source": 165
+"source": 169
 },
 {
 "name": "Bismut",
@@ -11599,7 +11813,7 @@
 "guaranteed": false,
 "sound_m_s": 2180.0,
 "bar_sound_m_s": 1790.0,
-"source": 165
+"source": 169
 },
 {
 "name": "Brass (70% Cu, 30% Zn)",
@@ -11607,14 +11821,14 @@
 "guaranteed": false,
 "sound_m_s": 4700.0,
 "bar_sound_m_s": 3480.0,
-"source": 165
+"source": 169
 },
 {
 "name": "Brick",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 4200.0,
-"source": 165
+"source": 169
 },
 {
 "name": "Cadmium",
@@ -11622,14 +11836,14 @@
 "guaranteed": false,
 "sound_m_s": 2780.0,
 "bar_sound_m_s": 2400.0,
-"source": 165
+"source": 169
 },
 {
 "name": "Concrete",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 3700.0,
-"source": 165
+"source": 169
 },
 {
 "name": "Constantan",
@@ -11637,7 +11851,7 @@
 "guaranteed": false,
 "sound_m_s": 5177.0,
 "bar_sound_m_s": 4270.0,
-"source": 165
+"source": 169
 },
 {
 "name": "Copper, annealed",
@@ -11645,7 +11859,7 @@
 "guaranteed": false,
 "sound_m_s": 4760.0,
 "bar_sound_m_s": 3810.0,
-"source": 165
+"source": 169
 },
 {
 "name": "Copper, rolled",
@@ -11653,21 +11867,21 @@
 "guaranteed": false,
 "sound_m_s": 5010.0,
 "bar_sound_m_s": 3750.0,
-"source": 165
+"source": 169
 },
 {
 "name": "Cork",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 518.0,
-"source": 165
+"source": 169
 },
 {
 "name": "Diamond",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 12000.0,
-"source": 165
+"source": 169
 },
 {
 "name": "Duralumin",
@@ -11675,7 +11889,7 @@
 "guaranteed": false,
 "sound_m_s": 6320.0,
 "bar_sound_m_s": 5150.0,
-"source": 165
+"source": 169
 },
 {
 "name": "Glass, heavy silicate flint",
@@ -11683,7 +11897,7 @@
 "guaranteed": false,
 "sound_m_s": 3980.0,
 "bar_sound_m_s": 3720.0,
-"source": 165
+"source": 169
 },
 {
 "name": "Glass, light borate crown",
@@ -11691,7 +11905,7 @@
 "guaranteed": false,
 "sound_m_s": 5100.0,
 "bar_sound_m_s": 4540.0,
-"source": 165
+"source": 169
 },
 {
 "name": "Glass, pyrex",
@@ -11699,7 +11913,7 @@
 "guaranteed": false,
 "sound_m_s": 5640.0,
 "bar_sound_m_s": 5140.0,
-"source": 165
+"source": 169
 },
 {
 "name": "Gold, hard drawn",
@@ -11707,14 +11921,14 @@
 "guaranteed": false,
 "sound_m_s": 3240.0,
 "bar_sound_m_s": 2030.0,
-"source": 165
+"source": 169
 },
 {
 "name": "Granite",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 5950.0,
-"source": 165
+"source": 169
 },
 {
 "name": "Iridium",
@@ -11722,7 +11936,7 @@
 "guaranteed": false,
 "condition": "along a thin bar",
 "sound_m_s": 4790.0,
-"source": 165
+"source": 169
 },
 {
 "name": "Iron, cast",
@@ -11730,7 +11944,7 @@
 "guaranteed": false,
 "sound_m_s": 4994.0,
 "bar_sound_m_s": 4480.0,
-"source": 165
+"source": 169
 },
 {
 "name": "Iron, electrolytic",
@@ -11738,7 +11952,7 @@
 "guaranteed": false,
 "sound_m_s": 5950.0,
 "bar_sound_m_s": 5120.0,
-"source": 165
+"source": 169
 },
 {
 "name": "Ivory",
@@ -11746,7 +11960,7 @@
 "guaranteed": false,
 "condition": "along a thin bar",
 "sound_m_s": 3010.0,
-"source": 165
+"source": 169
 },
 {
 "name": "Lead, annealed",
@@ -11754,7 +11968,7 @@
 "guaranteed": false,
 "sound_m_s": 2160.0,
 "bar_sound_m_s": 1190.0,
-"source": 165
+"source": 169
 },
 {
 "name": "Lead, rolled",
@@ -11762,7 +11976,7 @@
 "guaranteed": false,
 "sound_m_s": 1960.0,
 "bar_sound_m_s": 1210.0,
-"source": 165
+"source": 169
 },
 {
 "name": "Lucite",
@@ -11770,7 +11984,7 @@
 "guaranteed": false,
 "sound_m_s": 2680.0,
 "bar_sound_m_s": 1840.0,
-"source": 165
+"source": 169
 },
 {
 "name": "Magnesium, annealed",
@@ -11778,7 +11992,7 @@
 "guaranteed": false,
 "sound_m_s": 5770.0,
 "bar_sound_m_s": 4940.0,
-"source": 165
+"source": 169
 },
 {
 "name": "Manganese",
@@ -11786,7 +12000,7 @@
 "guaranteed": false,
 "sound_m_s": 4660.0,
 "bar_sound_m_s": 3830.0,
-"source": 165
+"source": 169
 },
 {
 "name": "Marble",
@@ -11794,7 +12008,7 @@
 "guaranteed": false,
 "condition": "along a thin bar",
 "sound_m_s": 3810.0,
-"source": 165
+"source": 169
 },
 {
 "name": "Molybdenum",
@@ -11802,7 +12016,7 @@
 "guaranteed": false,
 "sound_m_s": 6250.0,
 "bar_sound_m_s": 5400.0,
-"source": 165
+"source": 169
 },
 {
 "name": "Monel",
@@ -11810,7 +12024,7 @@
 "guaranteed": false,
 "sound_m_s": 5350.0,
 "bar_sound_m_s": 4400.0,
-"source": 165
+"source": 169
 },
 {
 "name": "Nickel",
@@ -11818,7 +12032,7 @@
 "guaranteed": false,
 "sound_m_s": 6040.0,
 "bar_sound_m_s": 4900.0,
-"source": 165
+"source": 169
 },
 {
 "name": "Nylon 6/6",
@@ -11826,7 +12040,7 @@
 "guaranteed": false,
 "sound_m_s": 2620.0,
 "bar_sound_m_s": 1800.0,
-"source": 165
+"source": 169
 },
 {
 "name": "Platinum",
@@ -11834,7 +12048,7 @@
 "guaranteed": false,
 "sound_m_s": 3260.0,
 "bar_sound_m_s": 2800.0,
-"source": 165
+"source": 169
 },
 {
 "name": "Polyethylene",
@@ -11842,7 +12056,7 @@
 "guaranteed": false,
 "sound_m_s": 1950.0,
 "bar_sound_m_s": 920.0,
-"source": 165
+"source": 169
 },
 {
 "name": "Polystyrene",
@@ -11850,28 +12064,28 @@
 "guaranteed": false,
 "sound_m_s": 2350.0,
 "bar_sound_m_s": 1840.0,
-"source": 165
+"source": 169
 },
 {
 "name": "Rubber, butyl",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 1830.0,
-"source": 165
+"source": 169
 },
 {
 "name": "Rubber, gum",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 1550.0,
-"source": 165
+"source": 169
 },
 {
 "name": "Rubber, neoprene",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 1600.0,
-"source": 165
+"source": 169
 },
 {
 "name": "Silica, fused",
@@ -11879,7 +12093,7 @@
 "guaranteed": false,
 "sound_m_s": 5968.0,
 "bar_sound_m_s": 5760.0,
-"source": 165
+"source": 169
 },
 {
 "name": "Silver",
@@ -11887,7 +12101,7 @@
 "guaranteed": false,
 "sound_m_s": 3650.0,
 "bar_sound_m_s": 2680.0,
-"source": 165
+"source": 169
 },
 {
 "name": "Slate",
@@ -11895,7 +12109,7 @@
 "guaranteed": false,
 "condition": "along a thin bar",
 "sound_m_s": 4510.0,
-"source": 165
+"source": 169
 },
 {
 "name": "Steel (1% C)",
@@ -11903,7 +12117,7 @@
 "guaranteed": false,
 "sound_m_s": 5940.0,
 "bar_sound_m_s": 5180.0,
-"source": 165
+"source": 169
 },
 {
 "name": "Steel, stainless",
@@ -11911,7 +12125,7 @@
 "guaranteed": false,
 "sound_m_s": 5790.0,
 "bar_sound_m_s": 5000.0,
-"source": 165
+"source": 169
 },
 {
 "name": "Tantalium",
@@ -11919,7 +12133,7 @@
 "guaranteed": false,
 "condition": "along a thin bar",
 "sound_m_s": 3350.0,
-"source": 165
+"source": 169
 },
 {
 "name": "Tin, rolled",
@@ -11927,7 +12141,7 @@
 "guaranteed": false,
 "sound_m_s": 3320.0,
 "bar_sound_m_s": 2730.0,
-"source": 165
+"source": 169
 },
 {
 "name": "Titanium",
@@ -11935,7 +12149,7 @@
 "guaranteed": false,
 "sound_m_s": 6070.0,
 "bar_sound_m_s": 5090.0,
-"source": 165
+"source": 169
 },
 {
 "name": "Tungsten, annealed",
@@ -11943,7 +12157,7 @@
 "guaranteed": false,
 "sound_m_s": 5220.0,
 "bar_sound_m_s": 4620.0,
-"source": 165
+"source": 169
 },
 {
 "name": "Tungsten, drawn",
@@ -11951,7 +12165,7 @@
 "guaranteed": false,
 "sound_m_s": 5410.0,
 "bar_sound_m_s": 4320.0,
-"source": 165
+"source": 169
 },
 {
 "name": "Tungsten carbide",
@@ -11959,14 +12173,14 @@
 "guaranteed": false,
 "sound_m_s": 6655.0,
 "bar_sound_m_s": 6220.0,
-"source": 165
+"source": 169
 },
 {
 "name": "Wood (hard)",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 3960.0,
-"source": 165
+"source": 169
 },
 {
 "name": "Acetic acid",
@@ -11974,7 +12188,7 @@
 "guaranteed": false,
 "condition": "at 19.6 C",
 "sound_m_s": 1173.0,
-"source": 166
+"source": 170
 },
 {
 "name": "Acetone",
@@ -11982,7 +12196,7 @@
 "guaranteed": false,
 "condition": "at 25 C",
 "sound_m_s": 1170.0,
-"source": 166
+"source": 170
 },
 {
 "name": "Alcohol, ethyl (ethanol)",
@@ -11990,7 +12204,7 @@
 "guaranteed": false,
 "condition": "at 25 C",
 "sound_m_s": 1144.0,
-"source": 166
+"source": 170
 },
 {
 "name": "Alcohol, methyl",
@@ -11998,14 +12212,14 @@
 "guaranteed": false,
 "condition": "at 25 C",
 "sound_m_s": 1103.0,
-"source": 166
+"source": 170
 },
 {
 "name": "Alcohol, propyl",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 1205.0,
-"source": 166
+"source": 170
 },
 {
 "name": "Aniline",
@@ -12013,14 +12227,14 @@
 "guaranteed": false,
 "condition": "at 25 C",
 "sound_m_s": 1640.0,
-"source": 166
+"source": 170
 },
 {
 "name": "Argon (-243 o C)",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 840.0,
-"source": 166
+"source": 170
 },
 {
 "name": "Benzene",
@@ -12028,7 +12242,7 @@
 "guaranteed": false,
 "condition": "at 25 C",
 "sound_m_s": 1298.0,
-"source": 166
+"source": 170
 },
 {
 "name": "Bromobenzene",
@@ -12036,7 +12250,7 @@
 "guaranteed": false,
 "condition": "at 20 C",
 "sound_m_s": 1169.0,
-"source": 166
+"source": 170
 },
 {
 "name": "Bismuth",
@@ -12044,14 +12258,14 @@
 "guaranteed": false,
 "condition": "at 280 C",
 "sound_m_s": 1651.0,
-"source": 166
+"source": 170
 },
 {
 "name": "Butane (-0.5 o C)",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 1038.0,
-"source": 166
+"source": 170
 },
 {
 "name": "1-Butanol",
@@ -12059,7 +12273,7 @@
 "guaranteed": false,
 "condition": "at 20 C",
 "sound_m_s": 1262.0,
-"source": 166
+"source": 170
 },
 {
 "name": "Caesium",
@@ -12067,14 +12281,14 @@
 "guaranteed": false,
 "condition": "at 40 C",
 "sound_m_s": 980.0,
-"source": 166
+"source": 170
 },
 {
 "name": "Carbon bisulfide",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 1160.0,
-"source": 166
+"source": 170
 },
 {
 "name": "Carbon disulfide",
@@ -12082,7 +12296,7 @@
 "guaranteed": false,
 "condition": "at 25 C",
 "sound_m_s": 1242.0,
-"source": 166
+"source": 170
 },
 {
 "name": "Carbon tetrachloride (Tetrachloromethane)",
@@ -12090,14 +12304,14 @@
 "guaranteed": false,
 "condition": "at 25 C",
 "sound_m_s": 930.0,
-"source": 166
+"source": 170
 },
 {
 "name": "Castor oil",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 1474.0,
-"source": 166
+"source": 170
 },
 {
 "name": "Chloroform",
@@ -12105,7 +12319,7 @@
 "guaranteed": false,
 "condition": "at 25 C",
 "sound_m_s": 984.0,
-"source": 166
+"source": 170
 },
 {
 "name": "Chlorobenzene",
@@ -12113,7 +12327,7 @@
 "guaranteed": false,
 "condition": "at 25 C",
 "sound_m_s": 1270.0,
-"source": 166
+"source": 170
 },
 {
 "name": "Cyclohexane",
@@ -12121,7 +12335,7 @@
 "guaranteed": false,
 "condition": "at 20 C",
 "sound_m_s": 1280.0,
-"source": 166
+"source": 170
 },
 {
 "name": "Cyclohexanol",
@@ -12129,7 +12343,7 @@
 "guaranteed": false,
 "condition": "at 25 C",
 "sound_m_s": 1465.0,
-"source": 166
+"source": 170
 },
 {
 "name": "1-Decene",
@@ -12137,7 +12351,7 @@
 "guaranteed": false,
 "condition": "at 20 C",
 "sound_m_s": 1250.0,
-"source": 166
+"source": 170
 },
 {
 "name": "Diethyl-ether",
@@ -12145,14 +12359,14 @@
 "guaranteed": false,
 "condition": "at 25 C",
 "sound_m_s": 951.0,
-"source": 166
+"source": 170
 },
 {
 "name": "Ethane (-88.6 o C)",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 1316.0,
-"source": 166
+"source": 170
 },
 {
 "name": "Ethanol",
@@ -12160,21 +12374,21 @@
 "guaranteed": false,
 "condition": "at 20 C",
 "sound_m_s": 1159.0,
-"source": 166
+"source": 170
 },
 {
 "name": "Ether",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 985.0,
-"source": 166
+"source": 170
 },
 {
 "name": "Ethylene (-103.8 o C)",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 1307.0,
-"source": 166
+"source": 170
 },
 {
 "name": "Ethylene glycol",
@@ -12182,7 +12396,7 @@
 "guaranteed": false,
 "condition": "at 25 C",
 "sound_m_s": 1660.0,
-"source": 166
+"source": 170
 },
 {
 "name": "Fluorbenzene",
@@ -12190,14 +12404,14 @@
 "guaranteed": false,
 "condition": "at 20 C",
 "sound_m_s": 1183.0,
-"source": 166
+"source": 170
 },
 {
 "name": "Glycerine",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 1920.0,
-"source": 166
+"source": 170
 },
 {
 "name": "Glycerol (glycerine)",
@@ -12205,28 +12419,28 @@
 "guaranteed": false,
 "condition": "at 25 C",
 "sound_m_s": 1920.0,
-"source": 166
+"source": 170
 },
 {
 "name": "Helium (-269 o C)",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 180.0,
-"source": 166
+"source": 170
 },
 {
 "name": "Heptane",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 1138.0,
-"source": 166
+"source": 170
 },
 {
 "name": "Hexane",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 1203.0,
-"source": 166
+"source": 170
 },
 {
 "name": "n-Hexanol",
@@ -12234,14 +12448,14 @@
 "guaranteed": false,
 "condition": "at 25 C",
 "sound_m_s": 1303.0,
-"source": 166
+"source": 170
 },
 {
 "name": "Hydrogen (-255 o C)",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 1246.0,
-"source": 166
+"source": 170
 },
 {
 "name": "Indium",
@@ -12249,7 +12463,7 @@
 "guaranteed": false,
 "condition": "at 160 C",
 "sound_m_s": 2313.0,
-"source": 166
+"source": 170
 },
 {
 "name": "Iodobenzne",
@@ -12257,14 +12471,14 @@
 "guaranteed": false,
 "condition": "at 20 C",
 "sound_m_s": 1114.0,
-"source": 166
+"source": 170
 },
 {
 "name": "Kerosene",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 1324.0,
-"source": 166
+"source": 170
 },
 {
 "name": "Lead",
@@ -12272,7 +12486,7 @@
 "guaranteed": false,
 "condition": "at 340 C",
 "sound_m_s": 1766.0,
-"source": 166
+"source": 170
 },
 {
 "name": "Mercury",
@@ -12280,14 +12494,14 @@
 "guaranteed": false,
 "condition": "at 25 C",
 "sound_m_s": 1450.0,
-"source": 166
+"source": 170
 },
 {
 "name": "Methane (-170 o C)",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 1420.0,
-"source": 166
+"source": 170
 },
 {
 "name": "Methanol",
@@ -12295,7 +12509,7 @@
 "guaranteed": false,
 "condition": "at 20 C",
 "sound_m_s": 1116.0,
-"source": 166
+"source": 170
 },
 {
 "name": "Napthalene",
@@ -12303,14 +12517,14 @@
 "guaranteed": false,
 "condition": "at 100 C",
 "sound_m_s": 1248.0,
-"source": 166
+"source": 170
 },
 {
 "name": "Neon (-243 o C)",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 540.0,
-"source": 166
+"source": 170
 },
 {
 "name": "Nitrobenzene",
@@ -12318,21 +12532,21 @@
 "guaranteed": false,
 "condition": "at 25 C",
 "sound_m_s": 1463.0,
-"source": 166
+"source": 170
 },
 {
 "name": "Nitrogen (-195.8 o C)",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 851.0,
-"source": 166
+"source": 170
 },
 {
 "name": "Octane",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 1171.0,
-"source": 166
+"source": 170
 },
 {
 "name": "Oil (castor)",
@@ -12340,7 +12554,7 @@
 "guaranteed": false,
 "condition": "at 25 C",
 "sound_m_s": 1490.0,
-"source": 166
+"source": 170
 },
 {
 "name": "Oil (lubricating)",
@@ -12348,14 +12562,14 @@
 "guaranteed": false,
 "condition": "at 25 C",
 "sound_m_s": 1461.0,
-"source": 166
+"source": 170
 },
 {
 "name": "Oxygen (-202 o C)",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 1056.0,
-"source": 166
+"source": 170
 },
 {
 "name": "Pentane",
@@ -12363,14 +12577,14 @@
 "guaranteed": false,
 "condition": "at 20 C",
 "sound_m_s": 1036.0,
-"source": 166
+"source": 170
 },
 {
 "name": "Petroleum",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 1330.0,
-"source": 166
+"source": 170
 },
 {
 "name": "Potassium",
@@ -12378,7 +12592,7 @@
 "guaranteed": false,
 "condition": "at 80 C",
 "sound_m_s": 1869.0,
-"source": 166
+"source": 170
 },
 {
 "name": "n-Pentanol",
@@ -12386,21 +12600,21 @@
 "guaranteed": false,
 "condition": "at 25 C",
 "sound_m_s": 1277.0,
-"source": 166
+"source": 170
 },
 {
 "name": "Phenol",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 1274.0,
-"source": 166
+"source": 170
 },
 {
 "name": "Propane (-42.1 o C)",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 1161.0,
-"source": 166
+"source": 170
 },
 {
 "name": "n-Propanol",
@@ -12408,7 +12622,7 @@
 "guaranteed": false,
 "condition": "at 25 C",
 "sound_m_s": 1207.0,
-"source": 166
+"source": 170
 },
 {
 "name": "Pyridine",
@@ -12416,7 +12630,7 @@
 "guaranteed": false,
 "condition": "at 25 C",
 "sound_m_s": 1417.0,
-"source": 166
+"source": 170
 },
 {
 "name": "Rubidium",
@@ -12424,7 +12638,7 @@
 "guaranteed": false,
 "condition": "at 50 C",
 "sound_m_s": 1247.0,
-"source": 166
+"source": 170
 },
 {
 "name": "Sodium",
@@ -12432,7 +12646,7 @@
 "guaranteed": false,
 "condition": "at 110 C",
 "sound_m_s": 2520.0,
-"source": 166
+"source": 170
 },
 {
 "name": "Tin",
@@ -12440,7 +12654,7 @@
 "guaranteed": false,
 "condition": "at 240 C",
 "sound_m_s": 2471.0,
-"source": 166
+"source": 170
 },
 {
 "name": "Toluene",
@@ -12448,49 +12662,49 @@
 "guaranteed": false,
 "condition": "at 25 C",
 "sound_m_s": 1306.0,
-"source": 166
+"source": 170
 },
 {
 "name": "Turpentine",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 1240.0,
-"source": 166
+"source": 170
 },
 {
 "name": "Water",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 1493.0,
-"source": 166
+"source": 170
 },
 {
 "name": "Water, 0 o C",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 1402.0,
-"source": 166
+"source": 170
 },
 {
 "name": "Water, 20 o C",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 1482.0,
-"source": 166
+"source": 170
 },
 {
 "name": "Water, sea with 3.5% salinity",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 1533.0,
-"source": 166
+"source": 170
 },
 {
 "name": "Water, sea with 3.5% salinity , 20 o C",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 1522.0,
-"source": 166
+"source": 170
 },
 {
 "name": "Zinc",
@@ -12498,14 +12712,14 @@
 "guaranteed": false,
 "condition": "at 450 C",
 "sound_m_s": 2780.0,
-"source": 166
+"source": 170
 },
 {
 "name": "Anthracite coal",
 "group": "fuel",
 "guaranteed": false,
 "HHV_MJ_kg": 32.6,
-"source": 167
+"source": 171
 },
 {
 "name": "Bituminous coal",
@@ -12513,14 +12727,14 @@
 "guaranteed": false,
 "LHV_MJ_kg": 29.0,
 "HHV_MJ_kg": 30.2,
-"source": 167
+"source": 171
 },
 {
 "name": "Carbon",
 "group": "fuel",
 "guaranteed": false,
 "HHV_MJ_kg": 32.8,
-"source": 167
+"source": 171
 },
 {
 "name": "Charcoal",
@@ -12528,42 +12742,42 @@
 "guaranteed": false,
 "LHV_MJ_kg": 28.4,
 "HHV_MJ_kg": 29.6,
-"source": 167
+"source": 171
 },
 {
 "name": "Coke",
 "group": "fuel",
 "guaranteed": false,
 "HHV_MJ_kg": 26.0,
-"source": 167
+"source": 171
 },
 {
 "name": "Lignite (brown coal)",
 "group": "fuel",
 "guaranteed": false,
 "HHV_MJ_kg": 14.0,
-"source": 167
+"source": 171
 },
 {
 "name": "Peat",
 "group": "fuel",
 "guaranteed": false,
 "HHV_MJ_kg": 17.0,
-"source": 167
+"source": 171
 },
 {
 "name": "Semi anthracite",
 "group": "fuel",
 "guaranteed": false,
 "HHV_MJ_kg": 29.5,
-"source": 167
+"source": 171
 },
 {
 "name": "Sub-Bituminous coal",
 "group": "fuel",
 "guaranteed": false,
 "HHV_MJ_kg": 24.4,
-"source": 167
+"source": 171
 },
 {
 "name": "Sulfur (s)",
@@ -12571,7 +12785,7 @@
 "guaranteed": false,
 "LHV_MJ_kg": 9.2,
 "HHV_MJ_kg": 9.2,
-"source": 167
+"source": 171
 },
 {
 "name": "Wood (dry)",
@@ -12580,7 +12794,7 @@
 "LHV_MJ_kg": 15.4,
 "HHV_MJ_kg": 16.2,
 "density_kg_m3": 701.0,
-"source": 167
+"source": 171
 },
 {
 "name": "Diesel fuel",
@@ -12589,161 +12803,161 @@
 "LHV_MJ_kg": 42.6,
 "HHV_MJ_kg": 45.6,
 "density_kg_m3": 846.0,
-"source": 167
+"source": 171
 },
 {
 "name": "Potassium",
 "group": "mineral",
 "guaranteed": false,
 "mohs": 0.2,
-"source": 168
+"source": 172
 },
 {
 "name": "Lithium",
 "group": "mineral",
 "guaranteed": false,
 "mohs": 0.5,
-"source": 168
+"source": 172
 },
 {
 "name": "Hardwood",
 "group": "mineral",
 "guaranteed": false,
 "mohs": 2.0,
-"source": 168
+"source": 172
 },
 {
 "name": "Plastic",
 "group": "mineral",
 "guaranteed": false,
 "mohs": 2.0,
-"source": 168
+"source": 172
 },
 {
 "name": "Brass",
 "group": "mineral",
 "guaranteed": false,
 "mohs": 3.0,
-"source": 168
+"source": 172
 },
 {
 "name": "Adamite",
 "group": "mineral",
 "guaranteed": false,
 "mohs": 3.5,
-"source": 168
+"source": 172
 },
 {
 "name": "Sphalerite",
 "group": "mineral",
 "guaranteed": false,
 "mohs": 3.5,
-"source": 168
+"source": 172
 },
 {
 "name": "Ordinary steel",
 "group": "mineral",
 "guaranteed": false,
 "mohs": 4.0,
-"source": 168
+"source": 172
 },
 {
 "name": "Colemanite",
 "group": "mineral",
 "guaranteed": false,
 "mohs": 4.5,
-"source": 168
+"source": 172
 },
 {
 "name": "Goethite",
 "group": "mineral",
 "guaranteed": false,
 "mohs": 5.0,
-"source": 168
+"source": 172
 },
 {
 "name": "Glass",
 "group": "mineral",
 "guaranteed": false,
 "mohs": 5.5,
-"source": 168
+"source": 172
 },
 {
 "name": "Opal",
 "group": "mineral",
 "guaranteed": false,
 "mohs": 5.5,
-"source": 168
+"source": 172
 },
 {
 "name": "Rhodium",
 "group": "mineral",
 "guaranteed": false,
 "mohs": 6.0,
-"source": 168
+"source": 172
 },
 {
 "name": "Rutile",
 "group": "mineral",
 "guaranteed": false,
 "mohs": 6.0,
-"source": 168
+"source": 172
 },
 {
 "name": "Jadeite",
 "group": "mineral",
 "guaranteed": false,
 "mohs": 6.5,
-"source": 168
+"source": 172
 },
 {
 "name": "Porcelain",
 "group": "mineral",
 "guaranteed": false,
 "mohs": 7.0,
-"source": 168
+"source": 172
 },
 {
 "name": "Garnet",
 "group": "mineral",
 "guaranteed": false,
 "mohs": 7.0,
-"source": 168
+"source": 172
 },
 {
 "name": "Tungsten",
 "group": "mineral",
 "guaranteed": false,
 "mohs": 7.5,
-"source": 168
+"source": 172
 },
 {
 "name": "Emerald",
 "group": "mineral",
 "guaranteed": false,
 "mohs": 7.5,
-"source": 168
+"source": 172
 },
 {
 "name": "Sapphire",
 "group": "mineral",
 "guaranteed": false,
 "mohs": 9.0,
-"source": 168
+"source": 172
 },
 {
 "name": "Moissanite",
 "group": "mineral",
 "guaranteed": false,
 "mohs": 9.0,
-"source": 168
+"source": 172
 },
 {
 "name": "Boron",
 "group": "mineral",
 "guaranteed": false,
 "mohs": 9.5,
-"source": 168
+"source": 172
 }
 ],
 "sliding": {

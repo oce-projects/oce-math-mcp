@@ -52,7 +52,11 @@ LEVELS: tuple[Level, ...] = (
         "control systems, signals, PLC timing; sealed devices, motorcycle lean; flexures, couplings, actuators, bearing grease",
         ("control_signals", "outdoor_devices", "drive_parts"),
     ),
-    Level(19, "statistics: tests, intervals, regression, ANOVA, Bayes", ("statistics",)),
+    Level(
+        19,
+        "statistics: tests, intervals, regression, ANOVA, Bayes; geometry, sections, fatigue tests, encoders, plastics",
+        ("statistics", "shapes_tests"),
+    ),
     Level(
         20,
         "optimization: networks, knapsack, QP, CPM; materials: data, choice, tests; drawing, tolerances, flat patterns",

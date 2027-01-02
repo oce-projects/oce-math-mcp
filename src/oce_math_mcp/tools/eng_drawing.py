@@ -47,6 +47,7 @@ _CLASSES = {
     "symmetry": ("H", "K", "L"), "runout": ("H", "K", "L"),
     "rubber_fixed": ("M1", "M2", "M3", "M4"), "rubber_closure": ("M1", "M2", "M3", "M4"),
     "die_cast_aluminium": ("precision", "standard"),
+    "casting": tuple(f"CT{i}" for i in range(4, 13)), "weld_linear": ("A", "B", "C", "D"), "weld_flat": ("E", "F", "G", "H"),
 }  # fmt: skip
 
 
@@ -54,7 +55,15 @@ _CLASSES = {
 def _general(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     kind = choice(p, "kind", tuple(_CLASSES), "linear")
     names = _CLASSES[kind]
-    usual = {"f": "m", "H": "K", "M1": "M3", "precision": "standard"}[names[0]]
+    usual = {
+        "f": "m",
+        "H": "K",
+        "M1": "M3",
+        "precision": "standard",
+        "CT4": "CT9",
+        "A": "B",
+        "E": "F",
+    }[names[0]]
     grade = choice(p, "class", names, usual)
     place = names.index(grade) + 1
     unit = "degrees" if kind == "angle" else "mm"
@@ -63,7 +72,7 @@ def _general(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         size = None
     else:
         size = need(p, "size", "length") * 1e3
-        zone = kind in ("straightness", "flatness", "perpendicularity", "symmetry")
+        zone = kind in ("straightness", "flatness", "perpendicularity", "symmetry", "weld_flat")
         if kind == "die_cast_aluminium":
             value = {"precision": 0.05, "standard": 0.25}[grade] + 0.025 * max(0.0, size / 25.4 - 1)
         else:
@@ -88,6 +97,8 @@ def _general(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
                 )
             else:
                 value = row[place]
+                if kind == "casting" and value is not None:
+                    value /= 2  # the table gives the whole band
             if value is None:
                 raise _bad(
                     f"params.class {grade} has no value for {size:g} mm: choose the next class, or write the tolerance."
@@ -105,7 +116,16 @@ def _general(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
             said.append(f"from {size - value:g} to {size + value:g} mm")
     if kind == "angle":
         ctx.warn("params.size is the shorter side of the angle.")
-    if zone:
+    if kind == "casting":
+        ctx.warn(
+            "ISO 8062-3 writes the grade as DCTG 9. Sand by hand gives 11 to 13, by machine 8 to 10, gravity die 7 to 9, "
+            "lost wax 4 to 6. Add the stock where it is machined."
+        )
+    elif kind.startswith("weld"):
+        ctx.warn(
+            "It holds only if the drawing says it: ISO 13920-BF, class of the lengths and class of the flatness."
+        )
+    elif zone:
         ctx.warn(
             "ISO 2768-2 is withdrawn, ISO 22081 took its place: write the zone you need on a new drawing."
         )
@@ -1083,6 +1103,71 @@ def _views(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     )
     ctx.formula = "drawn = M (x, y, z); isometric: the three axes at 120 degrees, each 0.816 of the true length"
     _set(ctx, out, {"points true_lengths drawn_lengths": "m"})
+    ctx.formatted = sentence(said)
+    return out
+
+
+@op("plastic_cutting", ("material", "process", "d", "n_max", "length"))
+def _plastic(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
+    rows = _data()["plastics"]["rows"]
+    name = choice(p, "material", tuple(rows))
+    how = choice(p, "process", ("turning", "milling", "drilling"), "turning")
+    short = {"turning": "turn", "milling": "mill", "drilling": "drill"}[how]
+    row = rows[name]
+    speed, feed = row[f"{short}_speed"], row[f"{short}_feed"]
+    if speed is None or feed is None:
+        raise _bad(f"The table has no {how} for {name}: ask the maker of the plastic.")
+    out: dict[str, Any] = {
+        "v_min": speed[0] / 60,
+        "v_max": speed[1] / 60,
+        "feed_min": feed[0] / 1e3,
+        "feed_max": feed[1] / 1e3,
+    }
+    each = "tooth" if how == "milling" else "turn"
+    said = [
+        f"{name}, {how}: {speed[0]:g} to {speed[1]:g} m/min, {feed[0]:g} to {feed[1]:g} mm a {each}"
+    ]
+    if how == "turning":
+        out |= {"rake_deg": row["turn_rake"], "clearance_deg": row["turn_clearance"]}
+        said.append(
+            "rake {:g} to {:g}, clearance {:g} to {:g} degrees".format(
+                *row["turn_rake"], *row["turn_clearance"]
+            )
+        )
+    if p.get("d") is not None:
+        d = need(p, "d", "length")
+        top = need(p, "n_max", "angular_velocity") if p.get("n_max") is not None else math.inf
+        turn = [min(2 * v / 60 / d, top) for v in speed]
+        out["n"] = turn
+        rpm = [w * 30 / math.pi for w in turn]
+        said.append(f"{rpm[0]:.0f} to {rpm[1]:.0f} rpm on {_mm(d)} mm")
+        if p.get("length") is not None and how != "milling":
+            out["time"] = need(p, "length", "length") / (
+                sum(feed) / 2e3 * sum(turn) / 2 / (2 * math.pi)
+            )
+            said.append(f"about {fmt_sig(out['time'], 3)} s")
+    elif p.get("n_max") is not None or p.get("length") is not None:
+        raise _bad("params.n_max and length need d, the diameter of the piece or of the tool.")
+    ctx.warn(
+        "Sharp tools never used on metal. The heat stays in the piece: "
+        "blow air, take the drill out often, measure when it is cold."
+    )
+    if name in ("PC", "ABS", "PSU", "PPSU", "PES", "PEI", "PPE"):
+        ctx.warn(
+            "An amorphous plastic cracks with oily coolants and with stress: cool with air or clean water, and anneal it."
+        )
+    ctx.formula = "table of a maker of plastic bars; n = v / (pi d)"
+    _set(
+        ctx,
+        out,
+        {
+            "v_min v_max": "m/s",
+            "feed_min feed_max": "m",
+            "n": "rad/s",
+            "time": "s",
+            "rake_deg clearance_deg": "deg",
+        },
+    )
     ctx.formatted = sentence(said)
     return out
 

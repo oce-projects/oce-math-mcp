@@ -1,0 +1,12 @@
+{
+ "construct_points": [{"kind": "polygon", "sides": 6, "d_in": [30, "mm"]}, {"kind": "oval", "a": [60, "mm"], "b": [35, "mm"]}, {"kind": "tangents", "centre": [0, 0], "r": [20, "mm"], "centre2": [[100, "mm"], 0], "r2": [40, "mm"]}],
+ "plane_section": [{"solid": "cone", "d": [100, "mm"], "h": [150, "mm"], "cut_height": [60, "mm"], "cut_deg": 30}],
+ "fatigue_test": [{"points": [[[400, "MPa"], 45000], [[400, "MPa"], 61000], [[350, "MPa"], 130000], [[350, "MPa"], 98000], [[300, "MPa"], 310000], [[300, "MPa"], 420000]], "N": 300000.0}],
+ "encoder": [{"resolution": [5, "um"], "lead": [10, "mm"], "n_max": [3000, "rpm"], "f_max": [200, "kHz"]}],
+ "flat_belt": [{"P": [5, "kW"], "n1": [1450, "rpm"], "d1": [160, "mm"], "d2": [400, "mm"], "C": 1.2, "pull_per_width": [10, "N/mm"]}],
+ "silent_chain": [{"P": [30, "kW"], "n1": [3000, "rpm"], "z1": 23, "z2": 46, "pitch": [12.7, "mm"], "C": 0.4, "pull_per_width": [60, "N/mm"]}],
+ "plastic_cutting": [{"material": "POM", "process": "turning", "d": [40, "mm"], "length": [100, "mm"]}],
+ "bearing_size": [{"designation": "NU210"}, {"type": "needle", "d": [20, "mm"]}],
+ "bearing_clearance": [{"d": [50, "mm"], "D": [90, "mm"], "class": "C3", "shaft_over_min": [2, "um"], "shaft_over_max": [12, "um"], "dT": 5}],
+ "general_tolerance": [{"kind": "casting", "class": "CT8", "size": [120, "mm"]}, {"kind": "weld_linear", "class": "B", "size": 1.5}]
+}

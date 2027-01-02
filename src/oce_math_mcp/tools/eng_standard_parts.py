@@ -271,18 +271,107 @@ def _screw(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
 # ------------------------------------------------------------------ bearings
 
 
+@cache
+def more_bearings() -> dict[str, Any]:
+    """Roller, needle, thin and miniature bearings, and the clearance of the classes C2 to C5 (D217)."""
+    at = files("oce_math_mcp").joinpath("data", "bearings.json")
+    return json.loads(at.read_text(encoding="utf-8"))
+
+
+def _rpm(row: list[float]) -> str:
+    return ", ".join(
+        f"{v:g} rpm with {w}" for v, w in zip(row[5:7], ("grease", "oil"), strict=False) if v
+    )
+
+
+_TURNS = {
+    "cylindrical_roller": "No axial load (NU): it lets the shaft grow with the heat. One other bearing holds the shaft along.",
+    "spherical_roller": "It follows a shaft that bends or a housing out of line by 1 to 2 degrees.",
+    "self_aligning_ball": "It follows a misalignment of about 2 to 3 degrees, with a light load.",
+    "needle": "Radial load only, in a low space. The inner ring may be left out: shaft 58 HRC and ground.",
+    "drawn_cup": "d is the shaft: hardened to 58 HRC and ground, h6. Press it by the side with the mark, bore N6 in steel.",
+    "crossed_roller": "One bearing takes radial, axial and tilting loads: robots and turntables. A flange holds its split ring.",
+    "toroidal_roller": "It follows misalignment and the growth of the shaft together: the free side of a long shaft.",
+    "thin_ball": "Thin rings take the shape of their seat: round seats, light fits.",
+    "miniature_ball": "Small rings break with a hard press: push only on the ring that is fitted.",
+}
+
+
+def _other_bearing(
+    p: dict[str, Any], ctx: Ctx, kind: str | None, name: str | None
+) -> dict[str, Any]:
+    data = more_bearings()
+    if name is not None:
+        kind = next(k for k, t in data["bearings"].items() if name in t)
+        rows = {name: data["bearings"][kind][name]}
+    else:
+        assert kind is not None
+        table = data["bearings"][kind]
+        d = need(p, "d", "length") * 1e3
+        top, load = number(p, "D_max", "length", 10.0) * 1e3, _opt(p, "C_needed", "force", 0.0)
+        rows = {
+            k: v
+            for k, v in table.items()
+            if abs(v[0] - d) < 1e-6 and v[1] <= top + 1e-9 and v[3] >= load
+        }
+        if not rows:
+            bores = sorted({v[0] for v in table.values()})
+            raise _bad(
+                f"No {kind.replace('_', ' ')} bearing of the table fits. Bores in mm: {', '.join(f'{x:g}' for x in bores)}."
+            )
+        rows = dict(sorted(rows.items(), key=lambda r: (r[1][1], r[1][2])))
+    first = next(iter(rows))
+    row = rows[first]
+    out: dict[str, Any] = {
+        "designation": first, "type": kind, "d": row[0] / 1e3, "D": row[1] / 1e3, "width": row[2] / 1e3, "C": row[3],
+        "C0": row[4],
+        "rpm_grease": row[5], "rpm_oil": row[6],
+    }  # fmt: skip
+    said = [
+        f"{first}: {row[0]:g} x {row[1]:g} x {row[2]:g} mm, C {row[3]:g} N, C0 {row[4]:g} N"
+        + (f", {_rpm(row)}" if _rpm(row) else "")
+    ]
+    if len(rows) > 1:
+        out["others"] = {k: v[:5] for k, v in list(rows.items())[1:8]}
+        said.append(
+            "also " + ", ".join(f"{k} ({v[1]:g} x {v[2]:g})" for k, v in list(rows.items())[1:8])
+        )
+    _set(ctx, out, {"d D width": "m", "C C0": "N", "rpm_grease rpm_oil": "rpm"})
+    ctx.formula = "sizes, ratings and speeds of the catalogue of one maker"
+    ctx.formatted = sentence(said)
+    ctx.warn(_TURNS[str(kind)])
+    ctx.warn("Ratings and letters after the number change from maker to maker.")
+    return out
+
+
 @op("bearing_size", ("designation", "d", "D_max", "C_needed", "type"))
 def _bearing(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     data = parts()
-    kind = choice(p, "type", ("ball", "linear"), "ball")
+    kind = choice(p, "type", ("ball", "linear", *_TURNS), "ball")
+    if kind in _TURNS and p.get("designation") is None:
+        return _other_bearing(p, ctx, kind, None)
     table: dict[str, list[float]] = data["bearings" if kind == "ball" else "linear"]
     if p.get("designation") is not None:
         name = str(p["designation"]).upper().removesuffix(".0").replace(" ", "").split("-")[0]
         both = data["bearings"] | data["linear"]
         name = next((k for k in both if name in (k, k.removesuffix("UU"))), name)
         if name not in both:
+            every = [k for t in more_bearings()["bearings"].values() for k in t]
+            # NU210 finds NU210E, 22210 finds 22210EAW33: the letters after the number are the maker's
+            hit = next((k for k in every if k == name), None) or next(
+                (
+                    k
+                    for k in every
+                    if k.startswith(name) and not k[len(name) : len(name) + 1].isdigit()
+                ),
+                None,
+            )
+            if hit:
+                return _other_bearing(p, ctx, None, hit)
+        if name not in both:
             raise _bad(
-                f"params.designation: {name[:20]} is not in the table. Ball: 604 to 6312 and 6800 to 6912; linear: "
+                f"params.designation: {name[:20]} is not in the table. Ball: 604 to 6312 "
+                "and 6800 to 6912; NU, 222, 12, NA49, HK, RB, C22, 618: see type; linear: "
                 f"{', '.join(data['linear'])}.",
                 '{"designation": "6001"}',
             )

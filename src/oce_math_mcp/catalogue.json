@@ -3007,7 +3007,7 @@
  "hypothesis_test": {
   "tool": "eng_calc",
   "subject": "statistics",
-  "title": "statistics: tests, intervals, regression, ANOVA, Bayes",
+  "title": "statistics: tests, intervals, regression, ANOVA, Bayes; geometry, sections, fatigue tests, encoders, plastics",
   "what": "hypothesis test, t test, z test, p value",
   "about": "kind z_mean, t_one_sample, t_two_sample, t_paired, proportion, two_proportions, variance, two_variances, mann_whitney or wilcoxon; data x, y or summaries mean, sd, n (mean1, sd1, n1, ...); mu0, sigma, delta0, p0, sigma0, equal_var, alternative two-sided, less or greater, alpha",
   "keys": "alpha, alternative (two-sided|less|greater), delta0, equal_var, kind (z_mean|t_one_sample|t_two_sample|t_paired|proportion|two_proportions|variance|two_variances|mann_whitney|wilcoxon), mean, mean1, mean2, mu0, n, n1, n2, p0, sd, sd1, sd2, sigma, sigma0, successes, successes1, successes2, x, y"
@@ -3015,7 +3015,7 @@
  "confidence_interval": {
   "tool": "eng_calc",
   "subject": "statistics",
-  "title": "statistics: tests, intervals, regression, ANOVA, Bayes",
+  "title": "statistics: tests, intervals, regression, ANOVA, Bayes; geometry, sections, fatigue tests, encoders, plastics",
   "what": "confidence interval of a mean or a proportion",
   "about": "kind mean, proportion (method wilson, wald, clopper_pearson), variance, mean_difference; confidence",
   "keys": "confidence, equal_var, kind (mean|proportion|variance|mean_difference), mean, mean1, mean2, method (wilson|wald|clopper_pearson), n, n1, n2, sd, sd1, sd2, sigma, successes, x, y"
@@ -3023,7 +3023,7 @@
  "regression": {
   "tool": "eng_calc",
   "subject": "statistics",
-  "title": "statistics: tests, intervals, regression, ANOVA, Bayes",
+  "title": "statistics: tests, intervals, regression, ANOVA, Bayes; geometry, sections, fatigue tests, encoders, plastics",
   "what": "linear regression, best line, polynomial fit, R squared",
   "about": "x (list or rows of predictors), y, x0, intercept, confidence",
   "keys": "confidence, intercept, x, x0, y"
@@ -3031,7 +3031,7 @@
  "anova": {
   "tool": "eng_calc",
   "subject": "statistics",
-  "title": "statistics: tests, intervals, regression, ANOVA, Bayes",
+  "title": "statistics: tests, intervals, regression, ANOVA, Bayes; geometry, sections, fatigue tests, encoders, plastics",
   "what": "analysis of variance between groups",
   "about": "groups, tukey, alpha",
   "keys": "alpha, groups, tukey"
@@ -3039,7 +3039,7 @@
  "chi_square": {
   "tool": "eng_calc",
   "subject": "statistics",
-  "title": "statistics: tests, intervals, regression, ANOVA, Bayes",
+  "title": "statistics: tests, intervals, regression, ANOVA, Bayes; geometry, sections, fatigue tests, encoders, plastics",
   "what": "chi-square test of independence or fit",
   "about": "table (independence, yates) or observed with expected or probabilities",
   "keys": "alpha, expected, observed, probabilities, table, yates"
@@ -3047,7 +3047,7 @@
  "sample_size": {
   "tool": "eng_calc",
   "subject": "statistics",
-  "title": "statistics: tests, intervals, regression, ANOVA, Bayes",
+  "title": "statistics: tests, intervals, regression, ANOVA, Bayes; geometry, sections, fatigue tests, encoders, plastics",
   "what": "sample size for a survey or a test, power",
   "about": "kind mean, proportion (margin, population), two_means (sigma, delta), two_proportions (p1, p2); power, alpha, alternative",
   "keys": "alpha, alternative (two-sided|one-sided), confidence, delta, kind (mean|proportion|two_means|two_proportions), margin, p, p1, p2, population, power, sigma"
@@ -3055,7 +3055,7 @@
  "bayes_conjugate": {
   "tool": "eng_calc",
   "subject": "statistics",
-  "title": "statistics: tests, intervals, regression, ANOVA, Bayes",
+  "title": "statistics: tests, intervals, regression, ANOVA, Bayes; geometry, sections, fatigue tests, encoders, plastics",
   "what": "Bayes, posterior probability, diagnostic test",
   "about": "kind beta_binomial, normal_known_variance, gamma_poisson, diagnostic_test (sensitivity, specificity, prevalence)",
   "keys": "a, b, counts, credible, exposure, kind (beta_binomial|normal_known_variance|gamma_poisson|diagnostic_test), mean, mu0, n, prevalence, sensitivity, sigma, specificity, successes, tau0, total, x"
@@ -3063,7 +3063,7 @@
  "correlation": {
   "tool": "eng_calc",
   "subject": "statistics",
-  "title": "statistics: tests, intervals, regression, ANOVA, Bayes",
+  "title": "statistics: tests, intervals, regression, ANOVA, Bayes; geometry, sections, fatigue tests, encoders, plastics",
   "what": "correlation coefficient of Pearson and Spearman",
   "about": "x, y, method pearson, spearman or kendall",
   "keys": "alternative (two-sided|less|greater), confidence, method (pearson|spearman|kendall), x, y"
@@ -3071,7 +3071,7 @@
  "markov_chain": {
   "tool": "eng_calc",
   "subject": "statistics",
-  "title": "statistics: tests, intervals, regression, ANOVA, Bayes",
+  "title": "statistics: tests, intervals, regression, ANOVA, Bayes; geometry, sections, fatigue tests, encoders, plastics",
   "what": "Markov chain, steady state, transition probabilities",
   "about": "P (rows add up to 1), states, start, steps, target: long run, distribution, mean time",
   "keys": "P, start, states, steps, target",
@@ -3106,7 +3106,7 @@
  "interpolate": {
   "tool": "eng_calc",
   "subject": "statistics",
-  "title": "statistics: tests, intervals, regression, ANOVA, Bayes",
+  "title": "statistics: tests, intervals, regression, ANOVA, Bayes; geometry, sections, fatigue tests, encoders, plastics",
   "what": "interpolate between the values of a table, spline",
   "about": "x, y, at, method pchip, linear, cubic_spline, akima or polynomial, derivative",
   "keys": "at, derivative (yes|no), method (linear|pchip|cubic_spline|akima|polynomial), x, y",
@@ -3134,7 +3134,7 @@
  "doe_design": {
   "tool": "eng_calc",
   "subject": "statistics",
-  "title": "statistics: tests, intervals, regression, ANOVA, Bayes",
+  "title": "statistics: tests, intervals, regression, ANOVA, Bayes; geometry, sections, fatigue tests, encoders, plastics",
   "what": "design of experiments: factorial plan, fractional, response surface, effects of factors, optimum",
   "about": "factors {name: [low, high]}, kind full, fractional (runs or generators), levels, box_behnken, central_composite; results of the runs: effects, best settings",
   "keys": "alpha, centre, factors, generators, goal (max|min), kind (full|fractional|levels|box_behnken|central_composite), results, runs, seed",
@@ -3168,7 +3168,7 @@
  "distribution_fit": {
   "tool": "eng_calc",
   "subject": "statistics",
-  "title": "statistics: tests, intervals, regression, ANOVA, Bayes",
+  "title": "statistics: tests, intervals, regression, ANOVA, Bayes; geometry, sections, fatigue tests, encoders, plastics",
   "what": "fit a distribution to data, normality test, outlier, return period, Weibull",
   "about": "data, kind best, normal, lognormal, weibull, gamma, exponential or gumbel, return_period, limit: fit, normality, outlier",
   "keys": "data, kind, limit, probability, return_period",
@@ -3188,6 +3188,207 @@
     46
    ],
    "return_period": 50
+  }
+ },
+ "construct_points": {
+  "tool": "eng_calc",
+  "subject": "shapes_tests",
+  "title": "statistics: tests, intervals, regression, ANOVA, Bayes; geometry, sections, fatigue tests, encoders, plastics",
+  "what": "geometric construction: regular polygon, oval with four arcs, ellipse, tangent lines to circles, golden section, spiral",
+  "about": "kind polygon (sides, d_out, d_in or side), oval (a, b), ellipse (a, b), tangents (centre, r, point or centre2, r2), golden (a), spiral (r, pitch, turns), divide (point, point2, parts): points",
+  "keys": "a, b, centre, centre2, count, d_in, d_out, kind (polygon|oval|ellipse|tangents|golden|spiral|divide), parts, pitch, point, point2, r, r2, side, sides, turned_deg, turns",
+  "example": {
+   "kind": "polygon",
+   "sides": 6,
+   "d_in": [
+    30,
+    "mm"
+   ]
+  }
+ },
+ "plane_section": {
+  "tool": "eng_calc",
+  "subject": "shapes_tests",
+  "title": "statistics: tests, intervals, regression, ANOVA, Bayes; geometry, sections, fatigue tests, encoders, plastics",
+  "what": "section of a cone, cylinder or sphere by a plane, conic section, true shape",
+  "about": "solid cone (d, h, d_top), cylinder or sphere, cut_height on the axis, cut_deg: curve, axes, true shape",
+  "keys": "count, cut_deg, cut_height, d, d_top, h, solid (cone|cylinder|sphere)",
+  "example": {
+   "solid": "cone",
+   "d": [
+    100,
+    "mm"
+   ],
+   "h": [
+    150,
+    "mm"
+   ],
+   "cut_height": [
+    60,
+    "mm"
+   ],
+   "cut_deg": 30
+  }
+ },
+ "fatigue_test": {
+  "tool": "eng_calc",
+  "subject": "shapes_tests",
+  "title": "statistics: tests, intervals, regression, ANOVA, Bayes; geometry, sections, fatigue tests, encoders, plastics",
+  "what": "evaluation of fatigue tests, S-N regression, staircase method, survival",
+  "about": "points [[stress, cycles], ...] with N, or staircase [[stress, \"fail\" or \"run\"], ...] with step; survival, confidence: stress allowed",
+  "keys": "N, confidence, points, staircase, step, survival",
+  "example": {
+   "points": [
+    [
+     [
+      400,
+      "MPa"
+     ],
+     45000
+    ],
+    [
+     [
+      400,
+      "MPa"
+     ],
+     61000
+    ],
+    [
+     [
+      350,
+      "MPa"
+     ],
+     130000
+    ],
+    [
+     [
+      350,
+      "MPa"
+     ],
+     98000
+    ],
+    [
+     [
+      300,
+      "MPa"
+     ],
+     310000
+    ],
+    [
+     [
+      300,
+      "MPa"
+     ],
+     420000
+    ]
+   ],
+   "N": 300000.0
+  }
+ },
+ "encoder": {
+  "tool": "eng_calc",
+  "subject": "shapes_tests",
+  "title": "statistics: tests, intervals, regression, ANOVA, Bayes; geometry, sections, fatigue tests, encoders, plastics",
+  "what": "choice of an encoder: pulses per revolution, resolution, frequency",
+  "about": "pulses or bits or resolution, lead or wheel_d, gear_ratio, n_max, f_max, sample_time: step, frequency",
+  "keys": "bits, channels (1|2), f_max, gear_ratio, lead, n_max, pulses, resolution, sample_time, wheel_d",
+  "example": {
+   "resolution": [
+    5,
+    "um"
+   ],
+   "lead": [
+    10,
+    "mm"
+   ],
+   "n_max": [
+    3000,
+    "rpm"
+   ],
+   "f_max": [
+    200,
+    "kHz"
+   ]
+  }
+ },
+ "flat_belt": {
+  "tool": "eng_calc",
+  "subject": "shapes_tests",
+  "title": "statistics: tests, intervals, regression, ANOVA, Bayes; geometry, sections, fatigue tests, encoders, plastics",
+  "what": "flat belt drive, width, crossed belt",
+  "about": "P, n1, d1, d2, C, mu, pull_per_width or width, crossed: width, length, tensions",
+  "keys": "C, E_belt, P, crossed (yes|no), d1, d2, mass_per_area, mu, n1, pull_per_width, service, thickness, width",
+  "example": {
+   "P": [
+    5,
+    "kW"
+   ],
+   "n1": [
+    1450,
+    "rpm"
+   ],
+   "d1": [
+    160,
+    "mm"
+   ],
+   "d2": [
+    400,
+    "mm"
+   ],
+   "C": 1.2,
+   "pull_per_width": [
+    10,
+    "N/mm"
+   ]
+  }
+ },
+ "silent_chain": {
+  "tool": "eng_calc",
+  "subject": "shapes_tests",
+  "title": "statistics: tests, intervals, regression, ANOVA, Bayes; geometry, sections, fatigue tests, encoders, plastics",
+  "what": "silent chain, inverted tooth chain",
+  "about": "P, n1, z1, z2, pitch, C, pull_per_width: wheels, links, width",
+  "keys": "C, P, n1, pitch, pull_per_width, service, width, z1, z2",
+  "example": {
+   "P": [
+    30,
+    "kW"
+   ],
+   "n1": [
+    3000,
+    "rpm"
+   ],
+   "z1": 23,
+   "z2": 46,
+   "pitch": [
+    12.7,
+    "mm"
+   ],
+   "C": 0.4,
+   "pull_per_width": [
+    60,
+    "N/mm"
+   ]
+  }
+ },
+ "plastic_cutting": {
+  "tool": "eng_calc",
+  "subject": "shapes_tests",
+  "title": "statistics: tests, intervals, regression, ANOVA, Bayes; geometry, sections, fatigue tests, encoders, plastics",
+  "what": "machining of plastics: cutting speed, feed, rake angle for POM, PA, PE, PC, PEEK",
+  "about": "material (POM, PA, PE, PC, PEEK, PTFE...), process turning, milling, drilling, d, length: speed, feed, angles",
+  "keys": "d, length, material, n_max, process (turning|milling|drilling)",
+  "example": {
+   "material": "POM",
+   "process": "turning",
+   "d": [
+    40,
+    "mm"
+   ],
+   "length": [
+    100,
+    "mm"
+   ]
   }
  },
  "transportation": {
@@ -10703,15 +10904,16 @@
   "tool": "eng_calc",
   "subject": "drawing_tolerances",
   "title": "optimization: networks, knapsack, QP, CPM; materials: data, choice, tests; drawing, tolerances, flat patterns",
-  "what": "tolerance of a size without limits, ISO 2768 m K, tolerances of rubber parts and die castings",
-  "about": "kind (linear, radius, angle, flatness, perpendicularity, symmetry, runout, rubber_fixed, rubber_closure, die_cast_aluminium), class (m, K, M3), size",
-  "keys": "class, kind (linear|radius|angle|straightness|flatness|perpendicularity|symmetry|runout|rubber_fixed|rubber_closure|die_cast_aluminium), size",
+  "what": "tolerance of a size without limits, ISO 2768 m K, tolerances of castings CT, welded structures ISO 13920, rubber parts and die castings",
+  "about": "kind (linear, radius, angle, flatness, perpendicularity, symmetry, runout, rubber_fixed, rubber_closure, die_cast_aluminium, casting, weld_linear, weld_flat), class (m, K, M3, CT9, B, F), size",
+  "keys": "class, kind (linear|radius|angle|straightness|flatness|perpendicularity|symmetry|runout|rubber_fixed|rubber_closure|die_cast_aluminium|casting|weld_linear|weld_flat), size",
   "example": {
+   "kind": "casting",
+   "class": "CT8",
    "size": [
-    80,
+    120,
     "mm"
-   ],
-   "class": "m"
+   ]
   }
  },
  "thread_limits": {
@@ -12847,11 +13049,11 @@
   "tool": "eng_calc",
   "subject": "standard_parts",
   "title": "seals, flanges, standard parts: O-rings, SAE and PN flanges, motor faces, screws, bearings; bars, tubes, splines",
-  "what": "ball bearing dimensions table 608 6001 6204, linear bearing LM8UU LM12UU size, load rating",
-  "about": "designation (608, 6001, LM8UU) or d with D_max, C_needed, type ball or linear: size and ratings",
-  "keys": "C_needed, D_max, d, designation, type (ball|linear)",
+  "what": "bearing dimensions table 608 6001 6204 NU210 22210, needle, cylindrical roller, spherical roller, self aligning, crossed roller, thin section, miniature, linear bearing LM8UU, load rating and speed",
+  "about": "designation (6204, NU210, 22210, HK2020), or d with D_max, C_needed and type (ball, linear, cylindrical_roller, spherical_roller, self_aligning_ball, needle, drawn_cup, crossed_roller, toroidal_roller, thin_ball, miniature_ball)",
+  "keys": "C_needed, D_max, d, designation, type",
   "example": {
-   "designation": "LM12UU"
+   "designation": "NU210"
   }
  },
  "gearbox_heat": {
@@ -13975,8 +14177,8 @@
   "subject": "drive_parts",
   "title": "control systems, signals, PLC timing; sealed devices, motorcycle lean; flexures, couplings, actuators, bearing grease",
   "what": "internal clearance of a bearing C3 after the fit and the heat",
-  "about": "d, D, clearance_min, clearance_max, shaft_over_max, housing_over_max, dT: clearance at work",
-  "keys": "D, clearance_max, clearance_min, d, dT, expansion, hollow_d, housing_over_max, housing_over_min, shaft_over_max, shaft_over_min, wanted_min",
+  "about": "d, D, class C3 (kind ball or cylindrical_roller) or clearance_min, clearance_max; shaft_over_max, housing_over_max, dT: clearance at work",
+  "keys": "D, class, clearance_max, clearance_min, d, dT, expansion, hollow_d, housing_over_max, housing_over_min, kind (ball|cylindrical_roller), shaft_over_max, shaft_over_min, wanted_min",
   "example": {
    "d": [
     50,
@@ -13986,20 +14188,13 @@
     90,
     "mm"
    ],
-   "clearance_min": [
-    18,
-    "um"
-   ],
-   "clearance_max": [
-    36,
-    "um"
-   ],
+   "class": "C3",
    "shaft_over_min": [
     2,
     "um"
    ],
    "shaft_over_max": [
-    18,
+    12,
     "um"
    ],
    "dT": 5

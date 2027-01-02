@@ -14,6 +14,7 @@ from .eng_base import celsius, choice, fmt_sig, need
 from .eng_design import number, op, sentence, share
 from .eng_heat_safety import _set  # pyright: ignore[reportPrivateUsage]
 from .eng_llm import _bad, _count, _opt
+from .eng_standard_parts import more_bearings
 
 _G = 9.80665
 
@@ -836,6 +837,8 @@ def _grease(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         "D",
         "clearance_min",
         "clearance_max",
+        "class",
+        "kind",
         "shaft_over_min",
         "shaft_over_max",
         "housing_over_min",
@@ -850,10 +853,24 @@ def _clearance(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     d, big = need(p, "d", "length"), need(p, "D", "length")
     if big <= d:
         raise _bad("params.D is the outside of the bearing, larger than d.")
-    low, high = (
-        need(p, "clearance_min", "length", positive=False),
-        need(p, "clearance_max", "length"),
-    )
+    if p.get("class") is not None:
+        if p.get("clearance_min") is not None or p.get("clearance_max") is not None:
+            raise _bad("Give class, or clearance_min with clearance_max.")
+        names = ("C2", "CN", "C3", "C4", "C5")
+        grade = choice(p, "class", names)
+        rows = more_bearings()["clearance"][
+            choice(p, "kind", ("ball", "cylindrical_roller"), "ball")
+        ]
+        row = next((r for r in rows if d * 1e3 <= r[0] + 1e-9), None)
+        pair = row[1 + names.index(grade)] if row else None
+        if pair is None:
+            raise _bad(f"The table has no {grade} for a bore of {_mm(d)} mm.")
+        low, high = pair[0] * 1e-6, pair[1] * 1e-6
+    else:
+        if p.get("kind") is not None:
+            raise _bad("params.kind counts with class.")
+        low = need(p, "clearance_min", "length", positive=False)
+        high = need(p, "clearance_max", "length")
     if low > high:
         raise _bad("params.clearance_min is above clearance_max.")
     zero = lambda k: need(p, k, "length", positive=False) if p.get(k) is not None else 0.0  # noqa: E731
@@ -896,7 +913,7 @@ def _clearance(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     if least < 0:
         ctx.warn("Below zero the bearing runs in preload: heat grows and can make it seize.")
     ctx.warn(
-        "The classes C2, CN, C3, C4 have their own micrometres by bore: read them in the catalogue of the bearing."
+        "Class C2 to C5 from the table of one maker for ball and cylindrical roller bearings; the other kinds have their own."
     )
     ctx.formula = (
         "working = clearance - interference x ring factor (shaft d / F, housing E / D) - a dT (d + D) / 2; "

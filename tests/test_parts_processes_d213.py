@@ -1447,3 +1447,255 @@ def test_heat_plate() -> None:
         ),
     ):
         assert word in bad("heat_plate", width=0.1, height=0.1, k=1, **p), p
+
+
+# ------------------------------------------------------------------ smaller results
+
+
+def said(op: str, **p: Any) -> str:
+    r = full(op, **p)
+    return r["formatted"] + " ".join(r["warnings"])
+
+
+def test_parts_smaller_results() -> None:
+    g = dict(kind="leaf", E=200e9, b=mm(20), t=mm(0.5), length=mm(50), angle_deg=2)
+    exact = run("flexure", **g)["stress"]
+    assert (
+        run("flexure", stress_allowed=exact, **g)["ok"]
+        and not run("flexure", stress_allowed=exact * 0.999, **g)["ok"]
+    )
+    assert "about 1.5 d" in said(
+        "bonded_hub", d=mm(20), length=mm(31), shear=MPa(20)
+    ) and "about 1.5 d" not in said("bonded_hub", d=mm(20), length=mm(30), shear=MPa(20))
+    f = dict(T=50, roller_d=mm(6), roller_length=mm(15), ring_d=mm(60))
+    assert run("freewheel", rollers=28, **f)["friction_needed"] == NEAR(
+        math.tan(math.radians(3))
+    ) and "no room" in bad("freewheel", rollers=29, **f)
+    assert "above its yield" in bad(
+        "locking_assembly",
+        d=mm(40),
+        D=mm(80),
+        length=mm(25),
+        p_shaft=MPa(200),
+        hub_yield=MPa(150),
+        hub_factor=1.6,
+    ) and run(
+        "locking_assembly",
+        d=mm(40),
+        D=mm(80),
+        length=mm(25),
+        p_shaft=MPa(200),
+        hub_yield=MPa(150),
+        hub_factor=1.4,
+    )
+    assert (
+        run("ball_transfer", mass=10, length=0.6, width=0.3, pitch=0.1)["balls_under_load"] == 18
+        and "1.5 m/s" in said("ball_transfer", mass=10, length=0.6, width=0.3, speed=2)
+        and "1.5 m/s" not in said("ball_transfer", mass=10, length=0.6, width=0.3, speed=1)
+    )
+    b = dict(d=mm(50), D=mm(90), B=mm(20))
+    assert (
+        "30,000 h" in said("bearing_grease", n=rpm(300), **b)
+        and "30,000 h" not in said("bearing_grease", n=rpm(1500), **b)
+        and "Above 110 C" in said("bearing_grease", n=rpm(1500), T=[120, "C"], **b)
+        and "Above 110 C" not in said("bearing_grease", n=rpm(1500), T=110, **b)
+    )
+    c = dict(d=mm(50), D=mm(90), clearance_min=[20, "um"], clearance_max=[40, "um"])
+    both = run("bearing_clearance", housing_over_min=[4, "um"], housing_over_max=[8, "um"], **c)
+    assert (
+        both["working_max"] == NEAR(40e-6 - 4e-6 * 90 / 92 * 8 / 9)
+        and "runs in preload" not in said("bearing_clearance", **c)
+        and "runs in preload" in said("bearing_clearance", shaft_over_max=[40, "um"], **c)
+    )
+
+
+def test_mechanisms_smaller_results() -> None:
+    assert "pointed there" in said(
+        "involute_function",
+        base_d=mm(37.588),
+        at_d=mm(52),
+        thickness_d=mm(40),
+        tooth_thickness=mm(math.pi),
+    ) and "thick there" in said(
+        "involute_function",
+        base_d=mm(37.588),
+        at_d=mm(44),
+        thickness_d=mm(40),
+        tooth_thickness=mm(math.pi),
+    )
+    texts = [said("gear_accuracy", m=mm(3), z=30, b=mm(30), grade=g) for g in (10, 8, 9, 6)]
+    assert (
+        "cast or moulded" in texts[0]
+        and "usually hobbed." in texts[1]
+        and "usually hobbed." in texts[2]
+        and "ground" in texts[3]
+        and run("gear_accuracy", m=mm(3), z=30, b=mm(30), grade=6)["d"] == NEAR(0.09)
+    )
+    s = dict(z1=11, z2=41, T=200, d_mean=mm(50))
+    assert (
+        "pulled towards" in said("spiral_bevel", pinion_hand="right", **s)
+        and "pulled towards" not in said("spiral_bevel", **s)
+        and run("spiral_bevel", n1=[100, "rad/s"], **s)["v"] == NEAR(2.5)
+    )
+    assert (
+        run("gear_differential", T=1, lock=0.5)["bias"] == NEAR(3)
+        and "wheel in the air"
+        in said("gear_differential", T=1, grip_left=0, grip_right=5, wheel_r=1)
+        and "wheel in the air"
+        not in said("gear_differential", T=1, grip_left=1, grip_right=5, wheel_r=1)
+    )
+    assert "fewer than those" in bad(
+        "intermittent_gear", teeth_full=12, z2=30, teeth_cut=4, sectors=3
+    ) and run("intermittent_gear", teeth_full=13, z2=30, teeth_cut=4, sectors=3)
+    p = dict(profile="PJ", P=2000, n1=rpm(3000), d1=mm(60), d2=mm(120), C=mm(300), rib_force=40)
+    need_ribs = run("ribbed_belt", **p)["ribs_needed"]
+    assert (
+        "too few" not in said("ribbed_belt", ribs=need_ribs, **p)
+        and "too few" in said("ribbed_belt", ribs=need_ribs - 1, **p)
+        and "TOO SMALL" in said("ribbed_belt", **{**p, "profile": "PL"})
+        and "TOO SMALL" not in said("ribbed_belt", **p)
+    )
+    light, heavy = (
+        run("ribbed_belt", ribs=9, **p),
+        run("ribbed_belt", ribs=9, mass_per_rib=0.01, **p),
+    )
+    assert heavy["tension_still"] - light["tension_still"] == NEAR(9 * 0.01 * light["v"] ** 2)
+    assert "60 degrees" in said(
+        "belt_path", pulleys=[[0, 0, 60], [200, 0, 60], [100, 20, 40, "outside"]]
+    ) and "60 degrees" not in said("belt_path", pulleys=[[0, 0, 60], [200, 0, 60]])
+    assert run("link_chain", d=mm(10), pockets=6)["ripple"] == NEAR(
+        1 - math.cos(math.pi / 12)
+    ) and run("toggle_linkage", a=mm(100), b=mm(140), angle_deg=6, F=500, arms=2)[
+        "thrust_on_an_arm"
+    ] == NEAR(
+        run("toggle_linkage", a=mm(100), b=mm(140), angle_deg=6, F=500)["thrust_on_an_arm"] / 2
+    )
+    e = run("earth_data", latitude_deg=0, altitude=10000)
+    # at the equator: attraction of the ellipsoid less the turning, both followed upwards
+    gm, a, j2, w = 3.986004418e14, 6378137.0, 1.08262982e-3, 7.292115e-5
+    r = a + 10000
+    assert (
+        e["g"]
+        == NEAR(gm / r**2 * (1 + 1.5 * j2 * (a / r) ** 2 + 15 / 8 * 2.37e-6) - w * w * r, rel=2e-6)
+        and e["radius_mean"] == NEAR(6371008.77)
+        and e["speed_of_the_ground"] == NEAR(w * r)
+    )
+    assert "20 km" in said("earth_data", altitude=30000) and "20 km" not in said(
+        "earth_data", altitude=20000
+    )
+
+
+def test_processes_smaller_results() -> None:
+    b = run(
+        "brazing",
+        t=mm(2),
+        width=mm(30),
+        braze_strength=MPa(60),
+        sheet_strength=MPa(200),
+        overlap=mm(4),
+        tension=0.5,
+        rho=8000,
+    )
+    assert (
+        b["efficiency"] == NEAR(60 * 4 / (200 * 2))
+        and b["rise"] == NEAR(2 * 0.5 * math.cos(math.radians(20)) / (8000 * G * 1e-4))
+        and "4 to 5 times"
+        in said("brazing", t=mm(1), width=1, braze_strength=1, F=1, overlap=mm(5.1))
+        and "4 to 5 times"
+        not in said("brazing", t=mm(1), width=1, braze_strength=1, F=1, overlap=mm(5))
+    )
+    j = run("water_jet", p=MPa(300), orifice_d=mm(0.3), Cd=0.7)
+    assert j["flow"] == NEAR(0.7 * math.pi * 0.15e-3**2 * j["v"])
+    two = run(
+        "water_jet",
+        p=MPa(300),
+        orifice_d=mm(0.3),
+        t=mm(10),
+        abrasive=[300, "g/min"],
+        nozzle_d=mm(0.8),
+        material="aluminium",
+        quality=2,
+    )
+    assert two["cutting_speed"] * 6e4 == NEAR(
+        (213 * 300**1.594 * 0.3**1.374 * 300**0.343 / (788 * 2 * 10 * 0.8**0.618)) ** 1.15
+    )
+    assert run("spark_erosion", kind="wire", wire_d=mm(0.25), t=mm(40), area_speed=2e-6, length=1)[
+        "inner_radius_least"
+    ] == NEAR(0.15e-3)
+    c = run(
+        "torque_converter",
+        curve=[[0, 2.2, 150], [0.8, 1.2, 170], [0.97, 1, 350]],
+        T_engine=200,
+        output_speed=rpm(1200),
+    )
+    given = 200 * c["engine_speed"]
+    assert (
+        c["efficiency"] * given == NEAR(c["T_output"] * 1200 * math.pi / 30)
+        and c["heat"] == NEAR(given * (1 - c["efficiency"]))
+        and c["T_output"] == NEAR(200 * np.interp(c["speed_ratio"], [0, 0.8, 0.97], [2.2, 1.2, 1]))
+    )
+    d = dict(kind="drag", rho=750, speed=0.3, width=0.3, depth=0.2, length=15)
+    most = run("bucket_conveyor", **d)["flow_most"]
+    assert run("bucket_conveyor", flow=most, **d)["ok"]
+    from scipy.integrate import solve_ivp
+
+    f = run("smoke_layer", Q=[1, "MW"], clear_height=4, height=7, area=400, growth=0.05)
+    heat = lambda t: min(1000.0, 0.05 * t * t)  # noqa: E731
+    low = solve_ivp(
+        lambda t, z: (
+            -(0.071 * (0.7 * heat(t)) ** (1 / 3) * z ** (5 / 3) / (353 / 293.15) + heat(t) / 355)
+            / 400
+        ),
+        (0, 400),
+        [7],
+        max_step=0.5,
+        dense_output=True,
+    )
+    assert low.sol(f["time_to_fill"])[0] == NEAR(4, abs=0.02)
+    beta = (3 * 0.91) ** 0.25 / math.sqrt(0.05)
+    tank = run("shell_edge", r=5, t=mm(10), head="tank_bottom", wall_height=6)
+    assert (
+        tank["decay_length"] == NEAR(1 / beta)
+        and tank["distance_to_forget"] == NEAR(math.pi / beta)
+        and tank["shear_edge"] == NEAR(1000 * G * (6 / beta - 1 / (2 * beta**2)))
+    )
+    h = run(
+        "heat_plate",
+        width=0.2,
+        height=0.2,
+        k=1,
+        left={"T": 0},
+        right={"T": 0},
+        bottom={"T": 0},
+        top={"T": 0},
+        hole={"x": 0.05, "y": 0.05, "width": 0.1, "height": 0.1, "T": 100},
+        q_volume=1000,
+        depth=0.5,
+    )
+    none = run(
+        "heat_plate",
+        width=0.2,
+        height=0.2,
+        k=1,
+        left={"T": 0},
+        right={"T": 0},
+        bottom={"T": 0},
+        top={"T": 0},
+        hole={"x": 0.05, "y": 0.05, "width": 0.1, "height": 0.1, "T": 100},
+        depth=0.5,
+    )
+    made = 1000 * (0.04 - 0.01) * 0.5
+    assert (
+        h["heat_from_hole"] + made == NEAR(-sum(h["heat_in"].values()))
+        and h["heat_from_hole"] < none["heat_from_hole"]
+    )
+    a = dict(area=10, current_density=0.1, bare_share=1, life=[1, "year"], anode="zinc", use=1)
+    mass = run("cathodic_protection", **a)["mass"]
+    assert run("cathodic_protection", anode_mass=mass / 4, **a)["anodes"] == 4
+    r = dict(h1=mm(4), h2=mm(2), R=0.2, flow_stress=MPa(300), mu=0.2)
+    assert (
+        "narrow bar" in said("rolling_force", width=mm(14), **r)
+        and "narrow bar" not in said("rolling_force", width=mm(16), **r)
+        and run("rolling_force", width=0.1, n=rpm(60), efficiency=0.5, **r)["power"]
+        == NEAR(2 * run("rolling_force", width=0.1, n=rpm(60), efficiency=1, **r)["power"])
+    )

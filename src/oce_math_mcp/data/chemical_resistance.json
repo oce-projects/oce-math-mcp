@@ -2,7 +2,8 @@
 "note": "A good, B little attack, C limited, D not suitable. Rubbers: mostly at room temperature; plastics at 20 and 50 C. Guides of two makers.",
 "sources": [
 "https://www.trelleborg.com/medical/-/media/tss-media-repository/healthcare-and-medical/pdfs/mat_chem_comp_gb_en.pdf",
-"https://www.simona-america.com/fileadmin/user_upload/USA/Downloads/SAI_Chemical_compatibility_guide.pdf"
+"https://www.simona-america.com/fileadmin/user_upload/USA/Downloads/SAI_Chemical_compatibility_guide.pdf",
+"https://www.liquiflo.com//v2/files/pdf/lit/Chemical_Resistance_Chart.pdf (Liquiflo pump maker, Engineering Chemical Data; room temperature, chemical at 100 % unless stated)"
 ],
 "media": {
 "(o)-Chlorophenol": {
@@ -223,7 +224,11 @@
 "FKM special": "C",
 "FVMQ": "D",
 "HNBR": "D",
-"NBR": "D"
+"NBR": "D",
+"304": "A",
+"316": "A",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Acetamide": {
 "CR": "A",
@@ -247,7 +252,11 @@
 "FVMQ": "C",
 "HNBR": "C",
 "NBR": "C",
-"VMQ": "B"
+"VMQ": "B",
+"304": "B",
+"316": "A",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Acetic Acid Chloride": {
 "ACM": "D",
@@ -348,7 +357,11 @@
 "FVMQ": "D",
 "HNBR": "D",
 "NBR": "D",
-"VMQ": "D"
+"VMQ": "D",
+"304": "A",
+"316": "A",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Acetone, pure": {
 "HDPE 20 C": "D",
@@ -367,6 +380,12 @@
 "ETFE 50 C": "D",
 "PVDF 20 C": "D",
 "PVDF 50 C": "D"
+},
+"Acetonitrile": {
+"304": "A",
+"316": "A",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Acetonitrile, pure": {
 "HDPE 20 C": "A",
@@ -772,6 +791,12 @@
 "NBR": "D",
 "VMQ": "B"
 },
+"Alum. Potass. Sulfate, 10%": {
+"304": "A",
+"316": "A",
+"PTFE": "A",
+"PEEK": "A"
+},
 "Aluminium Acetat": {
 "ACM": "D",
 "AU": "D",
@@ -866,6 +891,12 @@
 "NBR": "A",
 "VMQ": "B"
 },
+"Aluminum Chloride, 20%": {
+"304": "D",
+"316": "C",
+"PTFE": "A",
+"PEEK": "A"
+},
 "Aluminum Chloride, pure": {
 "HDPE 20 C": "A",
 "HDPE 50 C": "A",
@@ -932,6 +963,12 @@
 "ETFE 50 C": "A",
 "PVDF 20 C": "A",
 "PVDF 50 C": "A"
+},
+"Aluminum Sulfate": {
+"304": "A",
+"316": "A",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Aluminum Sulphate Solution": {
 "ACM": "D",
@@ -1077,7 +1114,11 @@
 "FVMQ": "D",
 "HNBR": "A",
 "NBR": "A",
-"VMQ": "B"
+"VMQ": "B",
+"304": "A",
+"316": "A",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Ammonia, aqueous Solution": {
 "ACM": "D",
@@ -1216,7 +1257,11 @@
 "FVMQ": "A",
 "HNBR": "A",
 "NBR": "A",
-"VMQ": "A"
+"VMQ": "A",
+"304": "D",
+"316": "B",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Ammonium Chloride Solution": {
 "CR": "A",
@@ -1284,7 +1329,11 @@
 "FKM": "D",
 "FKM special": "A",
 "HNBR": "D",
-"NBR": "D"
+"NBR": "D",
+"304": "A",
+"316": "A",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Ammonium Hydroxide Solution": {
 "ACM": "D",
@@ -1296,6 +1345,12 @@
 "FKM special": "A",
 "HNBR": "D",
 "NBR": "D"
+},
+"Ammonium Nitrate": {
+"304": "A",
+"316": "A",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Ammonium Nitrate Solution": {
 "ACM": "D",
@@ -1351,6 +1406,12 @@
 "PVDF 20 C": "A",
 "PVDF 50 C": "A"
 },
+"Ammonium Sulfate": {
+"304": "C",
+"316": "B",
+"PTFE": "A",
+"PEEK": "A"
+},
 "Ammonium Sulfate Solution": {
 "ACM": "D",
 "AU": "D",
@@ -1397,7 +1458,11 @@
 "FVMQ": "D",
 "HNBR": "D",
 "NBR": "D",
-"VMQ": "D"
+"VMQ": "D",
+"304": "A",
+"316": "A",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Amyl Alcohol": {
 "ACM": "D",
@@ -1495,6 +1560,12 @@
 "NBR": "A",
 "VMQ": "D"
 },
+"Aniline": {
+"304": "A",
+"316": "A",
+"PTFE": "A",
+"PEEK": "A"
+},
 "Aniline Chlorohydrate": {
 "ACM": "D",
 "AU": "D",
@@ -1591,6 +1662,12 @@
 "NBR": "A",
 "VMQ": "A"
 },
+"Aqua Regia 1": {
+"304": "D",
+"316": "D",
+"PTFE": "A",
+"PEEK": "D"
+},
 "Aqua Regia, pure": {
 "HDPE 20 C": "D",
 "HDPE 50 C": "D",
@@ -1679,6 +1756,12 @@
 "PVDF 20 C": "A",
 "PVDF 50 C": "A"
 },
+"Asphalt": {
+"304": "A",
+"316": "A",
+"PTFE": "A",
+"PEEK": "A"
+},
 "Asphalt, Emulsion": {
 "ACM": "B",
 "AU": "B",
@@ -1741,6 +1824,11 @@
 "HNBR": "A",
 "NBR": "A",
 "VMQ": "A"
+},
+"Barium Hydroxide": {
+"304": "B",
+"316": "A",
+"PTFE": "A"
 },
 "Barium Hydroxide Solution": {
 "ACM": "D",
@@ -2001,6 +2089,12 @@
 "NBR": "B",
 "VMQ": "D"
 },
+"Benzoic Acid": {
+"304": "B",
+"316": "B",
+"PTFE": "A",
+"PEEK": "A"
+},
 "Benzoic Acid, Solution": {
 "ACM": "B",
 "AU": "D",
@@ -2155,7 +2249,11 @@
 "FVMQ": "A",
 "HNBR": "D",
 "NBR": "D",
-"VMQ": "D"
+"VMQ": "D",
+"304": "A",
+"316": "A",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Black Liquor": {
 "ACM": "D",
@@ -2270,7 +2368,11 @@
 "FVMQ": "A",
 "HNBR": "A",
 "NBR": "A",
-"VMQ": "A"
+"VMQ": "A",
+"304": "B",
+"316": "A",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Boric Acid, pure": {
 "HDPE 20 C": "A",
@@ -2311,6 +2413,12 @@
 "FKM special": "A",
 "HNBR": "A",
 "NBR": "A"
+},
+"Brine (NaCl & Water)": {
+"304": "B",
+"316": "B",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Bromine": {
 "ACM": "D",
@@ -2455,7 +2563,10 @@
 "FVMQ": "B",
 "HNBR": "D",
 "NBR": "D",
-"VMQ": "D"
+"VMQ": "D",
+"304": "A",
+"316": "A",
+"PTFE": "A"
 },
 "Butadiene, pure": {
 "HDPE 20 C": "C",
@@ -2498,7 +2609,11 @@
 "FVMQ": "A",
 "HNBR": "A",
 "NBR": "A",
-"VMQ": "D"
+"VMQ": "D",
+"304": "A",
+"316": "A",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Butanole": {
 "ACM": "D",
@@ -2587,7 +2702,11 @@
 "FVMQ": "D",
 "HNBR": "D",
 "NBR": "D",
-"VMQ": "D"
+"VMQ": "D",
+"304": "B",
+"316": "B",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Butyl Acetate, pure": {
 "HDPE 20 C": "B",
@@ -2618,7 +2737,11 @@
 "FVMQ": "A",
 "HNBR": "A",
 "NBR": "A",
-"VMQ": "B"
+"VMQ": "B",
+"304": "A",
+"316": "A",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Butyl Carbitol": {
 "ACM": "D",
@@ -2893,7 +3016,11 @@
 "FVMQ": "A",
 "HNBR": "A",
 "NBR": "A",
-"VMQ": "A"
+"VMQ": "A",
+"304": "D",
+"316": "B",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Calcium Chloride, brine": {
 "ACM": "D",
@@ -2935,6 +3062,12 @@
 "NBR": "A",
 "VMQ": "A"
 },
+"Calcium Hydroxide": {
+"304": "B",
+"316": "B",
+"PTFE": "A",
+"PEEK": "A"
+},
 "Calcium Hydroxide Solution": {
 "ACM": "D",
 "AU": "B",
@@ -2965,6 +3098,12 @@
 "ETFE 50 C": "A",
 "PVDF 20 C": "A",
 "PVDF 50 C": "A"
+},
+"Calcium Hypochlorite": {
+"304": "D",
+"316": "B",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Calcium Hypochlorite Solution": {
 "ACM": "D",
@@ -3230,7 +3369,11 @@
 "FVMQ": "C",
 "HNBR": "D",
 "NBR": "D",
-"VMQ": "D"
+"VMQ": "D",
+"304": "B",
+"316": "B",
+"PTFE": "A",
+"PEEK": "D"
 },
 "Carbon Disulfide, pure": {
 "HDPE 20 C": "D",
@@ -3292,7 +3435,11 @@
 "FVMQ": "B",
 "HNBR": "A",
 "NBR": "A",
-"VMQ": "B"
+"VMQ": "B",
+"304": "A",
+"316": "A",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Carboxylic Acids": {
 "AU": "A",
@@ -3608,6 +3755,12 @@
 "HNBR": "C",
 "NBR": "C"
 },
+"Chlorine, anhydrous liquid": {
+"304": "A",
+"316": "A",
+"PTFE": "A",
+"PEEK": "D"
+},
 "Chlorine, dry gas, 10%": {
 "HDPE 20 C": "A",
 "HDPE 50 C": "C",
@@ -3875,7 +4028,11 @@
 "FVMQ": "D",
 "HNBR": "D",
 "NBR": "D",
-"VMQ": "D"
+"VMQ": "D",
+"304": "B",
+"316": "B",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Chlorothene": {
 "ACM": "D",
@@ -3962,6 +4119,12 @@
 "ETFE 50 C": "A",
 "PVDF 20 C": "A",
 "PVDF 50 C": "A"
+},
+"Chromic Acid, 30%": {
+"304": "D",
+"316": "D",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Chromic Acid, 50%": {
 "HDPE 20 C": "A",
@@ -4052,7 +4215,11 @@
 "FVMQ": "A",
 "HNBR": "A",
 "NBR": "A",
-"VMQ": "A"
+"VMQ": "A",
+"304": "B",
+"316": "A",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Citric Acid, 10%": {
 "HDPE 20 C": "A",
@@ -4300,6 +4467,12 @@
 "NBR": "B",
 "VMQ": "D"
 },
+"Copper Sulfate": {
+"304": "B",
+"316": "B",
+"PTFE": "B",
+"PEEK": "A"
+},
 "Copper Sulfate (Blue Vitriol) Solution": {
 "ACM": "D",
 "AU": "D",
@@ -4424,7 +4597,11 @@
 "FVMQ": "A",
 "HNBR": "B",
 "NBR": "B",
-"VMQ": "D"
+"VMQ": "D",
+"304": "A",
+"316": "A",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Cumene": {
 "ACM": "D",
@@ -4485,7 +4662,11 @@
 "FVMQ": "A",
 "HNBR": "A",
 "NBR": "A",
-"VMQ": "D"
+"VMQ": "D",
+"304": "B",
+"316": "B",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Cyclohexane, pure": {
 "HDPE 20 C": "C",
@@ -4504,6 +4685,12 @@
 "ETFE 50 C": "A",
 "PVDF 20 C": "A",
 "PVDF 50 C": "A"
+},
+"Cyclohexanol": {
+"304": "A",
+"316": "A",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Cyclohexanole": {
 "CR": "D",
@@ -5093,7 +5280,11 @@
 "FVMQ": "A",
 "HNBR": "A",
 "NBR": "A",
-"VMQ": "D"
+"VMQ": "D",
+"304": "A",
+"316": "A",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Diesel Oil": {
 "ACM": "B",
@@ -5306,6 +5497,12 @@
 "NBR": "D",
 "VMQ": "D"
 },
+"Diethylamine (DEA)": {
+"304": "A",
+"316": "A",
+"PTFE": "A",
+"PEEK": "A"
+},
 "Diethylamine, pure": {
 "HDPE 20 C": "C",
 "HDPE 50 C": "D",
@@ -5388,6 +5585,12 @@
 "ETFE 50 C": "A",
 "PVDF 20 C": "A",
 "PVDF 50 C": "A"
+},
+"Diethylether": {
+"304": "A",
+"316": "A",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Diglycolic Acid": {
 "ACM": "D",
@@ -5615,6 +5818,11 @@
 "NBR": "D",
 "VMQ": "B"
 },
+"Dioctyl Phthalate (DOP)": {
+"304": "A",
+"316": "A",
+"PTFE": "A"
+},
 "Dioctyl Sebacate": {
 "ACM": "D",
 "AU": "B",
@@ -5798,6 +6006,11 @@
 "NBR": "A",
 "VMQ": "D"
 },
+"Dowtherm": {
+"304": "A",
+"316": "A",
+"PTFE": "A"
+},
 "Dowtherm A": {
 "ACM": "D",
 "AU": "D",
@@ -5899,6 +6112,12 @@
 "NBR": "A",
 "VMQ": "B"
 },
+"Ethanol": {
+"304": "A",
+"316": "A",
+"PTFE": "A",
+"PEEK": "A"
+},
 "Ethanol, 40%": {
 "HDPE 20 C": "A",
 "HDPE 50 C": "A",
@@ -5928,7 +6147,11 @@
 "FVMQ": "D",
 "HNBR": "D",
 "NBR": "D",
-"VMQ": "D"
+"VMQ": "D",
+"304": "A",
+"316": "A",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Ether, pure": {
 "HDPE 20 C": "C",
@@ -5959,7 +6182,11 @@
 "FVMQ": "D",
 "HNBR": "D",
 "NBR": "D",
-"VMQ": "D"
+"VMQ": "D",
+"304": "A",
+"316": "A",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Ethyl Acetate, pure": {
 "HDPE 20 C": "A",
@@ -6397,7 +6624,11 @@
 "FVMQ": "A",
 "HNBR": "A",
 "NBR": "A",
-"VMQ": "C"
+"VMQ": "C",
+"304": "A",
+"316": "A",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Ethylene Glycol Ethylether (Cellosolve)": {
 "ACM": "D",
@@ -6447,6 +6678,12 @@
 "ETFE 50 C": "A",
 "PVDF 20 C": "A",
 "PVDF 50 C": "A"
+},
+"Ethylene Oxide": {
+"304": "A",
+"316": "A",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Ethylene Oxide, 100%": {
 "HDPE 20 C": "B",
@@ -6539,6 +6776,12 @@
 "NBR": "A",
 "VMQ": "B"
 },
+"Fatty Acid": {
+"304": "B",
+"316": "A",
+"PTFE": "A",
+"PEEK": "A"
+},
 "Fatty Acids": {
 "ACM": "A",
 "AU": "A",
@@ -6588,6 +6831,12 @@
 "PVDF 20 C": "A",
 "PVDF 50 C": "A"
 },
+"Ferric Chloride": {
+"304": "D",
+"316": "D",
+"PTFE": "A",
+"PEEK": "B"
+},
 "Ferric Chloride Solution": {
 "AU": "A",
 "CR": "B",
@@ -6612,6 +6861,12 @@
 "HNBR": "A",
 "NBR": "A",
 "VMQ": "B"
+},
+"Ferric Sulfate": {
+"304": "B",
+"316": "A",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Ferric Sulfate (Ferric Vitrinol)": {
 "ACM": "B",
@@ -6732,7 +6987,16 @@
 "FVMQ": "D",
 "HNBR": "B",
 "NBR": "B",
-"VMQ": "D"
+"VMQ": "D",
+"304": "C",
+"316": "C",
+"PTFE": "A"
+},
+"Formaldehyde": {
+"304": "A",
+"316": "A",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Formaldehyde (Formalin-Solution)": {
 "ACM": "D",
@@ -7314,7 +7578,11 @@
 "ETFE 20 C": "A",
 "ETFE 50 C": "A",
 "PVDF 20 C": "A",
-"PVDF 50 C": "A"
+"PVDF 50 C": "A",
+"304": "A",
+"316": "A",
+"PTFE": "B",
+"PEEK": "A"
 },
 "Fumaric Acid": {
 "ACM": "D",
@@ -7474,6 +7742,12 @@
 "NBR": "A",
 "VMQ": "D"
 },
+"Gasoline, unleaded": {
+"304": "A",
+"316": "A",
+"PTFE": "A",
+"PEEK": "A"
+},
 "Gasoline, with Mercaptan": {
 "ACM": "D",
 "AU": "B",
@@ -7538,6 +7812,12 @@
 "HNBR": "B",
 "NBR": "B",
 "VMQ": "B"
+},
+"Glucose (Corn Syrup)": {
+"304": "A",
+"316": "A",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Glucose solution": {
 "ACM": "D",
@@ -7612,7 +7892,11 @@
 "FVMQ": "A",
 "HNBR": "A",
 "NBR": "A",
-"VMQ": "A"
+"VMQ": "A",
+"304": "A",
+"316": "A",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Glycerine, pure": {
 "HDPE 20 C": "A",
@@ -7761,7 +8045,11 @@
 "FVMQ": "A",
 "HNBR": "A",
 "NBR": "A",
-"VMQ": "C"
+"VMQ": "C",
+"304": "A",
+"316": "A",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Hexachloro Acetone": {
 "ACM": "D",
@@ -7869,7 +8157,11 @@
 "FVMQ": "A",
 "HNBR": "A",
 "NBR": "A",
-"VMQ": "C"
+"VMQ": "C",
+"304": "A",
+"316": "A",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Hexane, pure": {
 "HDPE 20 C": "B",
@@ -7928,6 +8220,24 @@
 "NBR": "A",
 "VMQ": "B"
 },
+"Hydraulic Fluid, petro.": {
+"304": "A",
+"316": "A",
+"PTFE": "A",
+"PEEK": "A"
+},
+"Hydraulic Fluid, synth.": {
+"304": "A",
+"316": "A",
+"PTFE": "A",
+"PEEK": "A"
+},
+"Hydrazine": {
+"304": "A",
+"316": "A",
+"PTFE": "A",
+"PEEK": "A"
+},
 "Hydrazine, pure": {
 "HDPE 20 C": "D",
 "HDPE 50 C": "D",
@@ -7958,6 +8268,12 @@
 "HNBR": "D",
 "NBR": "D",
 "VMQ": "D"
+},
+"Hydrobromic Acid, 20%": {
+"304": "D",
+"316": "D",
+"PTFE": "A",
+"PEEK": "D"
 },
 "Hydrobromic Acid, 69%": {
 "HDPE 20 C": "A",
@@ -8010,6 +8326,12 @@
 "ETFE 50 C": "A",
 "PVDF 20 C": "A",
 "PVDF 50 C": "A"
+},
+"Hydrochloric Acid, 37%": {
+"304": "D",
+"316": "D",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Hydrochloric Acid, 5%": {
 "HDPE 20 C": "A",
@@ -8064,6 +8386,12 @@
 "HNBR": "D",
 "NBR": "D",
 "VMQ": "D"
+},
+"Hydrofluoric Acid, 20%": {
+"304": "D",
+"316": "D",
+"PTFE": "A",
+"PEEK": "D"
 },
 "Hydrofluoric Acid, 4%": {
 "HDPE 20 C": "A",
@@ -8159,6 +8487,12 @@
 "ETFE 50 C": "A",
 "PVDF 20 C": "A",
 "PVDF 50 C": "A"
+},
+"Hydrogen Peroxide, 50%": {
+"304": "B",
+"316": "B",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Hydrogen Peroxide, 90%": {
 "HDPE 20 C": "A",
@@ -8572,6 +8906,12 @@
 "PVDF 20 C": "B",
 "PVDF 50 C": "D"
 },
+"Isopropyl Alcohol": {
+"304": "A",
+"316": "A",
+"PTFE": "A",
+"PEEK": "A"
+},
 "Isopropyl Alcohol, 100%": {
 "HDPE 20 C": "A",
 "HDPE 50 C": "A",
@@ -8703,7 +9043,11 @@
 "ETFE 20 C": "A",
 "ETFE 50 C": "A",
 "PVDF 20 C": "A",
-"PVDF 50 C": "A"
+"PVDF 50 C": "A",
+"304": "A",
+"316": "A",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Jet Fuel JP3": {
 "ACM": "B",
@@ -8784,7 +9128,11 @@
 "ETFE 20 C": "B",
 "ETFE 50 C": "C",
 "PVDF 20 C": "A",
-"PVDF 50 C": "A"
+"PVDF 50 C": "A",
+"304": "A",
+"316": "A",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Ketchup": {
 "ACM": "D",
@@ -8841,7 +9189,11 @@
 "FVMQ": "A",
 "HNBR": "B",
 "NBR": "B",
-"VMQ": "B"
+"VMQ": "B",
+"304": "B",
+"316": "B",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Lactic Acid, 3%": {
 "HDPE 20 C": "A",
@@ -9253,7 +9605,11 @@
 "FVMQ": "B",
 "HNBR": "B",
 "NBR": "B",
-"VMQ": "C"
+"VMQ": "C",
+"304": "A",
+"316": "B",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Maleic Anhydride": {
 "ACM": "D",
@@ -9443,7 +9799,11 @@
 "FVMQ": "A",
 "HNBR": "B",
 "NBR": "B",
-"VMQ": "B"
+"VMQ": "B",
+"304": "A",
+"316": "A",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Methanol, 100%": {
 "HDPE 20 C": "A",
@@ -9703,6 +10063,12 @@
 "HNBR": "D",
 "NBR": "D",
 "VMQ": "D"
+},
+"Methyl Ethyl Ketone (MEK)": {
+"304": "A",
+"316": "A",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Methyl Ethyl Ketone, pure": {
 "HDPE 20 C": "D",
@@ -9986,7 +10352,11 @@
 "ETFE 20 C": "A",
 "ETFE 50 C": "A",
 "PVDF 20 C": "A",
-"PVDF 50 C": "A"
+"PVDF 50 C": "A",
+"304": "A",
+"316": "A",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Mineral Spirits": {
 "ACM": "C",
@@ -10140,7 +10510,11 @@
 "FVMQ": "B",
 "HNBR": "D",
 "NBR": "D",
-"VMQ": "D"
+"VMQ": "D",
+"304": "A",
+"316": "A",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Naphthalene": {
 "ACM": "D",
@@ -10153,7 +10527,11 @@
 "FVMQ": "B",
 "HNBR": "D",
 "NBR": "D",
-"VMQ": "D"
+"VMQ": "D",
+"304": "A",
+"316": "A",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Naphthenic Acid": {
 "CR": "D",
@@ -10311,7 +10689,11 @@
 "ETFE 20 C": "A",
 "ETFE 50 C": "A",
 "PVDF 20 C": "A",
-"PVDF 50 C": "B"
+"PVDF 50 C": "B",
+"304": "A",
+"316": "A",
+"PTFE": "A",
+"PEEK": "B"
 },
 "Nitric Acid, 50%": {
 "HDPE 20 C": "C",
@@ -10513,6 +10895,12 @@
 "ETFE 50 C": "B",
 "PVDF 20 C": "A",
 "PVDF 50 C": "B"
+},
+"Nitrous Acid": {
+"304": "D",
+"316": "B",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Nonanol": {
 "AU": "D",
@@ -10717,7 +11105,11 @@
 "FKM special": "A",
 "HNBR": "A",
 "NBR": "A",
-"VMQ": "D"
+"VMQ": "D",
+"304": "B",
+"316": "B",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Oleic Alcohol": {
 "ACM": "D",
@@ -10731,6 +11123,11 @@
 "HNBR": "A",
 "NBR": "A",
 "VMQ": "D"
+},
+"Oleum": {
+"304": "A",
+"316": "A",
+"PTFE": "A"
 },
 "Oleum (Sulfuric Acid, 0 to 50%)": {
 "ACM": "D",
@@ -10798,7 +11195,11 @@
 "FVMQ": "A",
 "HNBR": "B",
 "NBR": "B",
-"VMQ": "B"
+"VMQ": "B",
+"304": "B",
+"316": "A",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Oxalic Acid, 10%": {
 "HDPE 20 C": "A",
@@ -10908,7 +11309,11 @@
 "FVMQ": "A",
 "HNBR": "A",
 "NBR": "A",
-"VMQ": "B"
+"VMQ": "B",
+"304": "A",
+"316": "A",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Paraffin Oil": {
 "ACM": "A",
@@ -10982,7 +11387,11 @@
 "FVMQ": "D",
 "HNBR": "A",
 "NBR": "A",
-"VMQ": "D"
+"VMQ": "D",
+"304": "B",
+"316": "B",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Pentanol": {
 "ACM": "D",
@@ -11008,7 +11417,11 @@
 "FVMQ": "C",
 "HNBR": "D",
 "NBR": "D",
-"VMQ": "D"
+"VMQ": "D",
+"304": "D",
+"316": "D",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Perchloric Acid, 70%": {
 "HDPE 20 C": "B",
@@ -11281,6 +11694,12 @@
 "NBR": "B",
 "VMQ": "B"
 },
+"Phosphoric Acid, 40%": {
+"304": "B",
+"316": "B",
+"PTFE": "A",
+"PEEK": "A"
+},
 "Phosphoric Acid, 5%": {
 "HDPE 20 C": "A",
 "HDPE 50 C": "A",
@@ -11349,7 +11768,11 @@
 "FKM special": "A",
 "HNBR": "B",
 "NBR": "B",
-"VMQ": "A"
+"VMQ": "A",
+"304": "B",
+"316": "A",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Phthalic Anhydride": {
 "EPDM": "A",
@@ -11710,6 +12133,12 @@
 "PVDF 20 C": "A",
 "PVDF 50 C": "B"
 },
+"Potassium Hydroxide, 50%": {
+"304": "B",
+"316": "B",
+"PTFE": "A",
+"PEEK": "A"
+},
 "Potassium Hydroxide, Potassium Lye": {
 "ACM": "D",
 "AU": "D",
@@ -11777,7 +12206,11 @@
 "FVMQ": "A",
 "HNBR": "B",
 "NBR": "B",
-"VMQ": "A"
+"VMQ": "A",
+"304": "B",
+"316": "B",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Potassium Perchlorate": {
 "ACM": "D",
@@ -11811,7 +12244,11 @@
 "FVMQ": "D",
 "HNBR": "D",
 "NBR": "D",
-"VMQ": "D"
+"VMQ": "D",
+"304": "B",
+"316": "B",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Potassium Persulfate": {
 "ACM": "D",
@@ -11985,6 +12422,12 @@
 "NBR": "D",
 "VMQ": "D"
 },
+"Propyl Alcohol": {
+"304": "A",
+"316": "A",
+"PTFE": "A",
+"PEEK": "A"
+},
 "Propyl Nitrate": {
 "ACM": "D",
 "AU": "D",
@@ -12028,7 +12471,10 @@
 "FKM": "A",
 "FKM special": "A",
 "HNBR": "A",
-"NBR": "A"
+"NBR": "A",
+"304": "B",
+"316": "B",
+"PTFE": "A"
 },
 "Propylene Glycol, pure": {
 "HDPE 20 C": "A",
@@ -12077,7 +12523,11 @@
 "FVMQ": "D",
 "HNBR": "D",
 "NBR": "D",
-"VMQ": "D"
+"VMQ": "D",
+"304": "A",
+"316": "A",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Pyridine, pure": {
 "HDPE 20 C": "D",
@@ -12377,7 +12827,11 @@
 "FVMQ": "A",
 "HNBR": "B",
 "NBR": "B",
-"VMQ": "A"
+"VMQ": "A",
+"304": "B",
+"316": "A",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Silver Nitrate, pure": {
 "HDPE 20 C": "A",
@@ -12524,6 +12978,12 @@
 "NBR": "A",
 "VMQ": "A"
 },
+"Sodium Bicarbonate": {
+"304": "A",
+"316": "A",
+"PTFE": "A",
+"PEEK": "A"
+},
 "Sodium Bicarbonate Solution": {
 "ACM": "D",
 "AU": "D",
@@ -12549,6 +13009,12 @@
 "HNBR": "A",
 "NBR": "A",
 "VMQ": "A"
+},
+"Sodium Bisulfite": {
+"304": "B",
+"316": "B",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Sodium Bisulfite Solution": {
 "ACM": "D",
@@ -12629,7 +13095,17 @@
 "FVMQ": "D",
 "HNBR": "B",
 "NBR": "B",
-"VMQ": "D"
+"VMQ": "D",
+"304": "B",
+"316": "B",
+"PTFE": "A",
+"PEEK": "A"
+},
+"Sodium Chloride": {
+"304": "B",
+"316": "B",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Sodium Chloride (Common Salt)": {
 "ACM": "D",
@@ -12776,7 +13252,11 @@
 "ETFE 20 C": "A",
 "ETFE 50 C": "A",
 "PVDF 20 C": "D",
-"PVDF 50 C": "D"
+"PVDF 50 C": "D",
+"304": "B",
+"316": "B",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Sodium Hydroxide, Caustic Soda": {
 "ACM": "B",
@@ -12840,6 +13320,12 @@
 "PVDF 20 C": "A",
 "PVDF 50 C": "A"
 },
+"Sodium Hypochlorite, <20%": {
+"304": "D",
+"316": "D",
+"PTFE": "A",
+"PEEK": "A"
+},
 "Sodium Nitrate": {
 "ACM": "D",
 "AU": "D",
@@ -12866,6 +13352,12 @@
 "NBR": "D",
 "VMQ": "D"
 },
+"Sodium Peroxide": {
+"304": "A",
+"316": "A",
+"PTFE": "A",
+"PEEK": "A"
+},
 "Sodium Peroxide Solution": {
 "ACM": "D",
 "AU": "D",
@@ -12888,6 +13380,12 @@
 "HNBR": "A",
 "NBR": "A",
 "VMQ": "D"
+},
+"Sodium Silicate": {
+"304": "A",
+"316": "A",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Sodium Silicate Solution": {
 "CR": "A",
@@ -12921,7 +13419,11 @@
 "FVMQ": "A",
 "HNBR": "B",
 "NBR": "B",
-"VMQ": "B"
+"VMQ": "B",
+"304": "B",
+"316": "B",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Sodium Sulfite Solution": {
 "ACM": "D",
@@ -13246,6 +13748,11 @@
 "PVDF 20 C": "C",
 "PVDF 50 C": "D"
 },
+"Sulfur, molten": {
+"304": "B",
+"316": "A",
+"PTFE": "A"
+},
 "Sulfuric Acid (0 to 50%)": {
 "ACM": "D",
 "AU": "D",
@@ -13258,6 +13765,12 @@
 "HNBR": "D",
 "NBR": "D",
 "VMQ": "D"
+},
+"Sulfuric Acid, 10-75%": {
+"304": "D",
+"316": "D",
+"PTFE": "A",
+"PEEK": "D"
 },
 "Sulfuric Acid, 20%": {
 "HDPE 20 C": "A",
@@ -13313,6 +13826,24 @@
 "PVDF 20 C": "A",
 "PVDF 50 C": "A"
 },
+"Sulfuric Acid, 75-93%": {
+"304": "D",
+"316": "D",
+"PTFE": "A",
+"PEEK": "D"
+},
+"Sulfuric Acid, 93-100%": {
+"304": "A",
+"316": "A",
+"PTFE": "A",
+"PEEK": "D"
+},
+"Sulfuric Acid, <10%": {
+"304": "D",
+"316": "B",
+"PTFE": "A",
+"PEEK": "A"
+},
 "Sulfuric Acid, concentrated": {
 "HDPE 20 C": "C",
 "HDPE 50 C": "D",
@@ -13351,7 +13882,11 @@
 "FFKM": "A",
 "FKM": "A",
 "FKM special": "A",
-"VMQ": "D"
+"VMQ": "D",
+"304": "B",
+"316": "B",
+"PTFE": "A",
+"PEEK": "A"
 },
 "THF, pure": {
 "HDPE 20 C": "C",
@@ -13384,6 +13919,11 @@
 "NBR": "A",
 "VMQ": "A"
 },
+"Tall Oil (Liquid Rosin)": {
+"304": "B",
+"316": "B",
+"PTFE": "A"
+},
 "Tallow": {
 "ACM": "D",
 "AU": "B",
@@ -13395,7 +13935,11 @@
 "FVMQ": "D",
 "HNBR": "A",
 "NBR": "A",
-"VMQ": "B"
+"VMQ": "B",
+"304": "A",
+"316": "A",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Tannins": {
 "ACM": "D",
@@ -13503,6 +14047,12 @@
 "HNBR": "D",
 "NBR": "D",
 "VMQ": "D"
+},
+"Tetrahydrofuran (THF)": {
+"304": "A",
+"316": "A",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Tetrahydrofuran, pure": {
 "HDPE 20 C": "C",
@@ -13627,6 +14177,9 @@
 "ETFE 50 C": "A",
 "PVDF 20 C": "A",
 "PVDF 50 C": "A"
+},
+"Toluenesulphonic Acid": {
+"PTFE": "A"
 },
 "Transformer Oil": {
 "ACM": "B",
@@ -14069,7 +14622,11 @@
 "FVMQ": "A",
 "HNBR": "A",
 "NBR": "A",
-"VMQ": "A"
+"VMQ": "A",
+"304": "B",
+"316": "B",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Urea, pure": {
 "HDPE 20 C": "A",
@@ -14341,6 +14898,18 @@
 "HNBR": "D",
 "NBR": "D",
 "VMQ": "B"
+},
+"Water, deionized": {
+"304": "A",
+"316": "A",
+"PTFE": "A",
+"PEEK": "A"
+},
+"Water, distilled": {
+"304": "A",
+"316": "A",
+"PTFE": "A",
+"PEEK": "A"
 },
 "Wax Alcohols": {
 "ACM": "A",

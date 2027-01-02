@@ -3,7 +3,7 @@
 The 10 computation tools of the contract (`tools.json`) stay as they are. The 4 largest ones
 (`eng_calc` 530 operations, `math_solve` 39, `number_theory` 26, `geom3d_calc` 36) are split into
 drawers by subject: a drawer holds some operations of its parent tool and only the fields that
-these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 100 tools
+these operations use. The other 6 tools are drawers of their own, unchanged. A model sees 101 tools
 (28 in D122, plus one drawer for each level added since D124)
 instead of 10, but no tool has more than 12 operations: the
 rule comes from an earlier assistant of the maintainer, where 167 flat tools made the local model
@@ -727,6 +727,30 @@ DRAWERS: tuple[Drawer, ...] = (
             "interpolate",
             "doe_design",
             "distribution_fit",
+        ),
+        fields=("params",),
+    ),
+    Drawer(
+        "shapes_tests",
+        "eng_calc",
+        'Constructions, sections, tests, encoders, belts (D216). Params SI or [value, "unit"]. construct_points: '
+        "kind polygon (sides, d_out, d_in or side), oval (a, b), ellipse (a, b), tangents (centre, r, point or "
+        "centre2, r2), golden (a), spiral (r, pitch, turns), divide (point, point2, parts): points. "
+        "plane_section: solid cone (d, h, d_top), cylinder or sphere, cut_height on the axis, cut_deg: curve, "
+        'axes, true shape. fatigue_test: points [[stress, cycles], ...] with N, or staircase [[stress, "fail" or '
+        '"run"], ...] with step; survival, confidence: stress allowed. encoder: pulses or bits or resolution, '
+        "lead or wheel_d, gear_ratio, n_max, f_max, sample_time: step, frequency. flat_belt: P, n1, d1, d2, C, "
+        "mu, pull_per_width or width, crossed: width, length, tensions. silent_chain: P, n1, z1, z2, pitch, C, "
+        "pull_per_width: wheels, links, width. plastic_cutting: material (POM, PA, PE, PC, PEEK, PTFE...), "
+        "process turning, milling, drilling, d, length: speed, feed, angles.",
+        (
+            "construct_points",
+            "plane_section",
+            "fatigue_test",
+            "encoder",
+            "flat_belt",
+            "silent_chain",
+            "plastic_cutting",
         ),
         fields=("params",),
     ),
@@ -2041,21 +2065,21 @@ DRAWERS: tuple[Drawer, ...] = (
         "eng_calc",
         'Technical drawing and tolerances (D211). Params SI or [value, "unit"]. general_tolerance: kind (linear, '
         "radius, angle, flatness, perpendicularity, symmetry, runout, rubber_fixed, rubber_closure, "
-        "die_cast_aluminium), class (m, K, M3), size. thread_limits: size M10 or M10x1, class 6g or 6H, "
-        "measured_mid: limits of the diameters, GO and NO GO. form_error: kind (straightness, flatness, "
-        "roundness, cylindricity, parallelism, perpendicularity, runout, total_runout), points, unit, "
-        "datum_points or datum_axis, tolerance: smallest zone. virtual_condition: hole_min, hole_max, "
-        "hole_tolerance, pin_min, pin_max, pin_tolerance, hole_actual, modifier: gauge size, bonus, whether pairs"
-        " always go together. fit_choice: use (running, sliding, location, transition, press, bearing_inner, "
-        "bearing_outer) or search, size, clearance_min, clearance_max: usual fits. drawing_sheet: length, width, "
-        'height of the part, views 1 to 3, scale "1:2", sheet, smallest: sheet, scale, widths of lines, height of'
-        " text. drawing_symbols: group (lines, dimensions, geometric, surface, welds, parts, hydraulic, electric,"
-        " piping) or search. safety_sign: kind (prohibition, warning, mandatory, safe_condition, fire), distance,"
-        " area: shape, colours, size. sheet_development: shape (cut_cylinder: D, h, angle_deg; cone: D, d, h; "
-        "elbow: D, R, angle_deg, pieces; square_to_round: a, b, d, h; tee: D, d, h, angle_deg, offset), t, count:"
-        " flat pattern. projection_views: points [[x, y, z], ...], view (isometric, dimetric, cavalier, cabinet, "
-        "front, top, left...), full_scale: points on paper, true lengths. roughness_process: Ra, or grade N7, or "
-        "process: who makes it, grade, microinches.",
+        "die_cast_aluminium, casting, weld_linear, weld_flat), class (m, K, M3, CT9, B, F), size. thread_limits: "
+        "size M10 or M10x1, class 6g or 6H, measured_mid: limits of the diameters, GO and NO GO. form_error: kind"
+        " (straightness, flatness, roundness, cylindricity, parallelism, perpendicularity, runout, total_runout),"
+        " points, unit, datum_points or datum_axis, tolerance: smallest zone. virtual_condition: hole_min, "
+        "hole_max, hole_tolerance, pin_min, pin_max, pin_tolerance, hole_actual, modifier: gauge size, bonus, "
+        "whether pairs always go together. fit_choice: use (running, sliding, location, transition, press, "
+        "bearing_inner, bearing_outer) or search, size, clearance_min, clearance_max: usual fits. drawing_sheet: "
+        'length, width, height of the part, views 1 to 3, scale "1:2", sheet, smallest: sheet, scale, widths of '
+        "lines, height of text. drawing_symbols: group (lines, dimensions, geometric, surface, welds, parts, "
+        "hydraulic, electric, piping) or search. safety_sign: kind (prohibition, warning, mandatory, "
+        "safe_condition, fire), distance, area: shape, colours, size. sheet_development: shape (cut_cylinder: D, "
+        "h, angle_deg; cone: D, d, h; elbow: D, R, angle_deg, pieces; square_to_round: a, b, d, h; tee: D, d, h, "
+        "angle_deg, offset), t, count: flat pattern. projection_views: points [[x, y, z], ...], view (isometric, "
+        "dimetric, cavalier, cabinet, front, top, left...), full_scale: points on paper, true lengths. "
+        "roughness_process: Ra, or grade N7, or process: who makes it, grade, microinches.",
         (
             "general_tolerance",
             "thread_limits",
@@ -2303,16 +2327,17 @@ DRAWERS: tuple[Drawer, ...] = (
         " ring and groove of DIN 471 and 472, load of the groove. motor_frame: frame NEMA23 or IEC80 to IEC315M, "
         "mount B5, B14, B3, poles, torque: shaft, key, face, feet. screw_space: size M2 to M36, head hex, socket,"
         " countersunk, button or low_head, tool, material: head, nut, washer, holes, counterbore, room for the "
-        "spanner. bearing_size: designation (608, 6001, LM8UU) or d with D_max, C_needed, type ball or linear: "
-        "size and ratings. gearbox_heat: P_in, efficiency, area, wall, k_wall, T_max, inner_volume, lubricant: "
-        "temperature, oil or grease, pressure. part_size: standard and size, or search (torx, flange, "
-        "self-locking, set): 200 standards of screws, nuts, washers, pins, plugs, springs, hydraulic and electric"
-        " parts. thread_size: size (M10 or M10x1), grade, force: coarse and fine pitches, drill, stress area, "
-        "strength. set_screw_hold: size, shaft, count, torque, seat, T_needed: torque held by set screws. "
-        "case_gasket: section round or rectangular, width, height, hardness, squeeze, length, screws: groove, "
-        "force, screw spacing. motor_mount_heat: P, R_motor_air, area, layers [[mm, W/(m K), name]], R_case_air: "
-        "temperatures. seat_pressure: size, head, washer normal, large or none, count, F or torque, material or "
-        "p_allow: pressure under the head.",
+        "spanner. bearing_size: designation (6204, NU210, 22210, HK2020), or d with D_max, C_needed and type "
+        "(ball, linear, cylindrical_roller, spherical_roller, self_aligning_ball, needle, drawn_cup, "
+        "crossed_roller, toroidal_roller, thin_ball, miniature_ball). gearbox_heat: P_in, efficiency, area, wall,"
+        " k_wall, T_max, inner_volume, lubricant: temperature, oil or grease, pressure. part_size: standard and "
+        "size, or search (torx, flange, self-locking, set): 200 standards of screws, nuts, washers, pins, plugs, "
+        "springs, hydraulic and electric parts. thread_size: size (M10 or M10x1), grade, force: coarse and fine "
+        "pitches, drill, stress area, strength. set_screw_hold: size, shaft, count, torque, seat, T_needed: "
+        "torque held by set screws. case_gasket: section round or rectangular, width, height, hardness, squeeze, "
+        "length, screws: groove, force, screw spacing. motor_mount_heat: P, R_motor_air, area, layers [[mm, W/(m "
+        "K), name]], R_case_air: temperatures. seat_pressure: size, head, washer normal, large or none, count, F "
+        "or torque, material or p_allow: pressure under the head.",
         (
             "circlip",
             "motor_frame",
@@ -2442,8 +2467,8 @@ DRAWERS: tuple[Drawer, ...] = (
         "backlash, encoder_step, abbe_offsets with angles_urad, dT, force with stiffness, allowed: error budget. "
         "trolley_drive: mass, speed, driven_share or pressed_force, mu, slope_percent, acceleration, wheel_d: "
         "pull, grip, power. bearing_grease: kind, d, D, B, n, T, vertical, dirty: interval, quantity. "
-        "bearing_clearance: d, D, clearance_min, clearance_max, shaft_over_max, housing_over_max, dT: clearance "
-        "at work.",
+        "bearing_clearance: d, D, class C3 (kind ball or cylindrical_roller) or clearance_min, clearance_max; "
+        "shaft_over_max, housing_over_max, dT: clearance at work.",
         (
             "flexure",
             "locking_assembly",
