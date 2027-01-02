@@ -323,3 +323,30 @@ def test_units_as_the_answers_write_them() -> None:
         and factor("deg/s", "angular_velocity", "w") == NEAR(math.pi / 180)
         and factor("1/min", "angular_velocity", "n") == NEAR(math.pi / 30)
     )
+
+
+def test_semifinished_smaller_results() -> None:
+    wall = dict(length=1, density=1000)
+    assert (
+        "too thick" in bad("stock_weight", shape="square_tube", a=0.1, t=0.05, **wall)
+        and run("stock_weight", shape="square_tube", a=0.1, t=0.049, **wall)
+        and "too thick"
+        in bad("stock_weight", shape="rectangular_tube", a=0.2, b=0.1, t=0.05, **wall)
+        and run("stock_weight", shape="rectangular_tube", a=0.2, b=0.1, t=0.049, **wall)
+    )
+    auto = run("involute_spline", reference_d=mm(40))
+    assert (
+        auto["module"] == NEAR(1.25e-3)
+        and auto["teeth"] == 31
+        and auto["pin"] == NEAR(2.5e-3)
+        and run("involute_spline", reference_d=mm(32))["module"] == NEAR(1e-3)
+        and "not in the series" not in str(full("involute_spline", reference_d=mm(40))["warnings"])
+    )
+    r = full("blind_rivet", d=mm(4), sheets=[mm(1.5), mm(2)])["formatted"]
+    assert (
+        "drill 4.1 to 4.2 mm" in r
+        and "edge at least 8, pitch at least 12 mm" in r
+        and "body about 7.5 mm" in r
+    )
+    w = run("spring_wire", grade="SH", d=mm(10))
+    assert w["shear_allowed"] == NEAR(700e6)

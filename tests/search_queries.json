@@ -552,7 +552,20 @@
   ["pillow block UCP205", "part_size"],
   ["centre hole B4 of a shaft", "part_size"],
   ["undercut DIN 509", "part_size"],
-  ["C3 clearance of a bearing bore 50", "bearing_clearance"]
+  ["C3 clearance of a bearing bore 50", "bearing_clearance"],
+  ["teeth of a clock wheel", "cycloidal_teeth"],
+  ["yield strength of P265GH at 300 C", "material_data"],
+  ["boiling point of zinc", "material_data"],
+  ["density of tungsten carbide with 6 % cobalt", "material_data"],
+  ["silver brazing alloy melting range", "material_data"],
+  ["tensile strength of carbon fibre", "material_data"],
+  ["grip of a 4.8x10 sealed blind rivet", "blind_rivet"],
+  ["BA thread 4BA", "part_size"],
+  ["tightening torque of a nylon screw M5", "part_size"],
+  ["thread undercut M10", "part_size"],
+  ["spindle bearing preload 7010C", "part_size"],
+  ["settlement of a support of a frame", "frame"],
+  ["what does G83 do", "drawing_symbols"]
  ],
  "held_out": [
   ["how thick must the wall of a gas cylinder be", "pressure_vessel"],

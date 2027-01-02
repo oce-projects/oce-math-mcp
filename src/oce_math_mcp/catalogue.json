@@ -1468,9 +1468,9 @@
   "tool": "eng_calc",
   "subject": "eng_structures",
   "title": "mechanics: structures, stress, dynamics, cams",
-  "what": "frame with rigid joints, 2D or 3D: moments, forces, displacements, portal",
-  "about": "axial force, shear, moment and torsion of every member",
-  "keys": "A, E, G, I, Iy, Iz, J, loads, member_loads, members, nodes, nu, orientation, supports"
+  "what": "frame with rigid joints, 2D or 3D: moments, forces, displacements, portal, settlement of a support, temperature",
+  "about": "axial force, shear, moment and torsion of every member, settlements, dT with alpha",
+  "keys": "A, E, G, I, Iy, Iz, J, alpha, dT, loads, member_loads, members, nodes, nu, orientation, settlements, supports"
  },
  "frame_vibration": {
   "tool": "eng_calc",
@@ -3389,6 +3389,22 @@
     100,
     "mm"
    ]
+  }
+ },
+ "cycloidal_teeth": {
+  "tool": "eng_calc",
+  "subject": "shapes_tests",
+  "title": "statistics: tests, intervals, regression, ANOVA, Bayes; geometry, sections, fatigue tests, encoders, plastics",
+  "what": "cycloidal teeth of clocks and old cast gears, epicycloid",
+  "about": "m, z_wheel, z_pinion, rolling_share, pinion_thickness: sizes and points of the faces",
+  "keys": "count, m, pinion_thickness, rolling_share, z_pinion, z_wheel",
+  "example": {
+   "m": [
+    1,
+    "mm"
+   ],
+   "z_wheel": 60,
+   "z_pinion": 10
   }
  },
  "transportation": {
@@ -10660,14 +10676,18 @@
   "tool": "eng_calc",
   "subject": "material_choice",
   "title": "optimization: networks, knapsack, QP, CPM; materials: data, choice, tests; drawing, tolerances, flat patterns",
-  "what": "data of a material: tensile and yield strength, density, equivalent name of a steel, stainless, cast iron, aluminium, copper, titanium, plastic, rubber; heating value of a gas or fuel, density and speed of sound of a substance, Mohs hardness",
-  "about": "name (S355J2, 1.4301, 42CrMo4, 6082, POM, NBR, copper) or group, with size, condition: strength, E, density, expansion, conductivity, service temperature, source",
-  "keys": "condition, count, group, name, size",
+  "what": "data of a material: tensile and yield strength, density, equivalent name of a steel, stainless, cast iron, aluminium, copper, titanium, magnesium, hard metal, white metal, brazing alloy, fibre, plastic, rubber; chemical element: melting and boiling point; steel for pressure at a temperature; heating value of a gas or fuel, density and speed of sound of a substance, Mohs hardness",
+  "about": "name (S355J2, 1.4301, 42CrMo4, 6082, POM, NBR, Copper) or group, with size, condition, T (steels for pressure): strength, E, density, expansion, conductivity, service temperature, source",
+  "keys": "T, condition, count, group, name, size",
   "example": {
-   "name": "42CrMo4",
+   "name": "P265GH",
    "size": [
-    30,
+    10,
     "mm"
+   ],
+   "T": [
+    300,
+    "C"
    ]
   }
  },

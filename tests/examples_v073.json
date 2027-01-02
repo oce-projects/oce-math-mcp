@@ -1,0 +1,4 @@
+{
+ "cycloidal_teeth": [{"m": [1, "mm"], "z_wheel": 60, "z_pinion": 10}],
+ "material_data": [{"name": "P265GH", "size": [10, "mm"], "T": [300, "C"]}, {"name": "DX51D"}, {"name": "Tungsten"}]
+}

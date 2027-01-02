@@ -27,7 +27,7 @@ from .eng_truss import _node, _per_member, _rows  # pyright: ignore[reportPrivat
 
 _KEYS = {
     "nodes", "members", "supports", "loads", "member_loads", "orientation",
-    "E", "A", "I", "Iy", "Iz", "J", "G", "nu",
+    "E", "A", "I", "Iy", "Iz", "J", "G", "nu", "settlements", "dT", "alpha",
 }  # fmt: skip
 _UNITS = {
     "forces_unit": "N",
@@ -246,6 +246,27 @@ def _frame(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         elems.append((idx, t, kl, length, rot))
     for row in mloads:
         w_local[int(row[0]) - 1] += elems[int(row[0]) - 1][4] @ np.array(row[1:])
+    # D218: free lengthening of each member by heat, as a share of its length
+    warm = [0.0] * m
+    if p.get("dT") is not None:
+        raw = p["dT"] if isinstance(p["dT"], list) else [p["dT"]] * m
+        if len(raw) != m or not all(
+            isinstance(x, int | float) and not isinstance(x, bool) for x in raw
+        ):
+            raise ToolError(
+                "INVALID_ARGUMENT",
+                "params.dT: one rise of temperature in K, or one for each member.",
+            )
+        alpha = (
+            _per_member(p, "alpha", "thermal_expansion", m) if p.get("alpha") is not None else None
+        )
+        if alpha is None:
+            raise ToolError(
+                "INVALID_ARGUMENT", "params.dT needs alpha, the thermal expansion: 12e-6 for steel."
+            )
+        warm = [float(x) * a for x, a in zip(raw, alpha, strict=True)]
+    elif p.get("alpha") is not None:
+        raise ToolError("INVALID_ARGUMENT", "params.alpha counts with dT.")
     fem = np.zeros((m, 2 * nd))  # fixed-end forces on each member, local axes
     for k in range(m):
         length = elems[k][3]
@@ -261,6 +282,8 @@ def _frame(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
             f[4] = wl[2] * length**2 / 12
             f[10] = -wl[2] * length**2 / 12
         idx, t = elems[k][0], elems[k][1]
+        f[0] += e_mod[k] * area[k] * warm[k]
+        f[nd] -= e_mod[k] * area[k] * warm[k]
         force[idx] -= t.T @ f
     for row in loads:
         a = _node(row[0], n, "Load")
@@ -275,6 +298,19 @@ def _frame(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
                 )
             fixed[nd * a + c] |= row[1 + c] == 1.0
     free = ~fixed
+    u = np.zeros(ndof)
+    moves = "dx, dy, rz" if dim == 2 else "dx, dy, dz, rx, ry, rz"
+    for row in _rows(
+        p.get("settlements") or [], "settlements", (1 + nd,), f"[node, {moves}] in m and rad"
+    ):
+        a = _node(row[0], n, "Settlement")
+        for c in range(nd):
+            if row[1 + c] and not fixed[nd * a + c]:
+                raise ToolError(
+                    "INVALID_ARGUMENT",
+                    "params.settlements: only a direction held by a support can be moved.",
+                )
+            u[nd * a + c] = row[1 + c]
     kff = kmat[np.ix_(free, free)]
     if kff.size:
         sv = np.linalg.svd(kff, compute_uv=False)
@@ -283,14 +319,16 @@ def _frame(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
                 "INVALID_ARGUMENT",
                 "Unstable structure (mechanism): the stiffness matrix is singular. Add members or supports.",
             )
-    u = np.zeros(ndof)
     if kff.size:
-        u[free] = np.linalg.solve(kff, force[free])
+        u[free] = np.linalg.solve(kff, force[free] - kmat[np.ix_(free, fixed)] @ u[fixed])
     reac = kmat @ u - force
-    end_forces, axial, energy = [], [], 0.5 * float(force @ u)
+    end_forces, axial, energy = [], [], 0.0
     mmax, mmy, mmz, tors = [], [], [], []
     for k, (idx, t, kl, length, _rot) in enumerate(elems):
-        f = kl @ (t @ u[idx]) + fem[k]
+        strain = t @ u[idx]
+        f = kl @ strain + fem[k]
+        strain[nd] -= warm[k] * length
+        energy += 0.5 * float(strain @ kl @ strain)
         end_forces.append([float(x) for x in f])
         axial.append([float(-f[0]), float(f[nd])])
         wl = w_local[k]

@@ -1310,6 +1310,133 @@ null,
 "a dash and dot line goes round the parts of one block"
 ]
 ],
+"cnc": [
+[
+"G00",
+"fast move",
+"straight or in steps to the point, never in the material"
+],
+[
+"G01",
+"line at the feed F",
+"cuts on a line"
+],
+[
+"G02, G03",
+"arc clockwise, counterclockwise",
+"centre with I J K from the start, or radius R; seen from the plus of the third axis"
+],
+[
+"G04",
+"stay, P or X seconds",
+"cleans the bottom of a seat"
+],
+[
+"G17, G18, G19",
+"plane XY, ZX, YZ",
+"plane of the arcs and of the radius compensation; lathes use G18"
+],
+[
+"G20, G21",
+"inches, millimetres",
+"write one at the start of every program"
+],
+[
+"G28",
+"go to the reference point",
+"before the tool change"
+],
+[
+"G40, G41, G42",
+"no compensation, tool at the left, at the right of the path",
+"set it on a straight move, longer than the radius"
+],
+[
+"G43 H, G49",
+"length of the tool on, off",
+"H is the row of the tool table"
+],
+[
+"G54 to G59",
+"zero of the piece",
+"offsets kept in the control"
+],
+[
+"G80",
+"end of the drilling cycle",
+"end of the drilling cycle"
+],
+[
+"G81",
+"drilling cycle",
+"Z depth, R level of approach, F feed"
+],
+[
+"G83",
+"deep drilling",
+"Q is the peck: the tool comes out to free the chips"
+],
+[
+"G84",
+"tapping",
+"F = pitch x speed of the spindle"
+],
+[
+"G85, G86",
+"reaming and boring",
+"out at the feed, out with the spindle still"
+],
+[
+"G90, G91",
+"absolute, incremental",
+"a program that mixes them goes wrong after a stop"
+],
+[
+"G94, G95",
+"feed for a minute, for a turn",
+"lathes use the feed for a turn"
+],
+[
+"G96, G97",
+"constant cutting speed, constant spindle speed",
+"G96 wants a limit of the spindle with G50 or G92"
+],
+[
+"G70 to G76 on a lathe",
+"finish, rough along, rough across, pattern, face drilling, grooves, thread",
+"two lines of data in most controls"
+],
+[
+"M00, M01, M30",
+"stop, stop if asked, end and back to the start",
+"stop, stop if asked, end and back to the start"
+],
+[
+"M03, M04, M05",
+"spindle clockwise, counterclockwise, still",
+"S before the M"
+],
+[
+"M06 T",
+"tool change",
+"tool change"
+],
+[
+"M08, M09",
+"coolant on, off",
+"coolant on, off"
+],
+[
+"M98 P, M99",
+"call a subprogram, return",
+"call a subprogram, return"
+],
+[
+"N, F, S, T",
+"number of the line, feed, speed, tool",
+"codes change with the control: read its manual and run it first in the air"
+]
+],
 "electric": [
 [
 "resistor",

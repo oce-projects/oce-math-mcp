@@ -169,6 +169,33 @@
 "https://www.pflitsch-druckguss.de/wp-content/uploads/2020/07/aluminum_en.pdf",
 "https://jus-spanntechnik.de/ratgeber/aluminium-sandguss-legierungen/",
 "https://kurtfoundry.com/blog/metal-casting-shrinkage/",
+"https://pubchem.ncbi.nlm.nih.gov/rest/pug/periodictable/CSV",
+"https://www.salzgitter-flachstahl.de/en/products/hot-rolled-products/steel-grades/heat-resistant-pressure-vessel-steels.html",
+"https://www.salzgitter-flachstahl.de/en/products/hot-rolled-products/steel-grades/weldable-fine-grain-structural-steels-for-pressure-vessels.html",
+"https://www.salzgitter-flachstahl.de/en/products/stronsal-galvanized-products/steel-grades/mild-stronsalsupsup-coated-steel-grades-for-cold-forming.html",
+"https://www.salzgitter-flachstahl.de/en/products/stronsal-galvanized-products/steel-grades/stronsalsupsup-coated-structural-steels.html",
+"https://www.Thyssenkrupp-steel.com/media/content_1/publikationen/produktinformationen/feinblech_z/thyssenkrupp_hot-dip-coated-sheet_z_product-information_steel_en.pdf",
+"https://www.roeth-guss.de/en/materials/",
+"https://www.sterlingcast.com/materials.html",
+"https://www.jjsiddons.co.uk/metal-grades",
+"https://www.jjsiddons.co.uk/metal-grades",
+"https://msvs3-dei.vlabs.ac.in/exp/manufacturing-processes-1/simulation/Unit2lesson6.html",
+"https://matsonfoundry.com/tools/shrinkage-allowance-calculator/",
+"https://www.cutstar.cn/public/uploads/files/2018/08/Tungsten%20Carbide%20Grade%20Charts.pdf",
+"https://www.carbideprobes.com/wp-content/uploads/2019/07/TungstenCarbideDataSheet.pdf",
+"https://hub.qmplus.qmul.ac.uk/artefact/file/download.php?file=612995&view=209641&title=YG20.pdf",
+"https://en.wikipedia.org/wiki/Babbitt_(alloy)",
+"https://www.brazing.com/products/Brazing_alloys/silver_reference_chart.aspx",
+"https://www.magweb.us/wp-content/uploads/2021/08/SMAG-Handook-Version-7.pdf",
+"https://en.wikipedia.org/wiki/Fusible_alloy",
+"https://www.colan.com.au/compositereinforcement/resources/fibre-information/fibre-comparison-charts/",
+"https://liedtke-kunststofftechnik.de/werkstoffe/en/hgw-2082.html",
+"https://liedtke-kunststofftechnik.de/werkstoffe/en/hgw-2372.html",
+"https://liedtke-kunststofftechnik.de/werkstoffe/en/hp-2061.html",
+"https://www.soldy.com/wp-content/uploads/2020/03/nadca-alloy-data.pdf",
+"https://steelnavigator.ovako.com/steel-grades/38mnvs6/",
+"https://steelnavigator.ovako.com/steel-grades/30mnvs6/",
+"https://en.wikipedia.org/wiki/Cooling_bath",
 "https://en.wikipedia.org/wiki/Density",
 "https://www.engineeringtoolbox.com/sound-speed-solids-d_713.html",
 "https://www.engineeringtoolbox.com/sound-speed-liquids-d_715.html",
@@ -5761,7 +5788,11 @@
 "EN-JS1025"
 ],
 "guaranteed": true,
-"source": 52
+"source": 52,
+"hardness_HB": 130,
+"hardness_max_HB": 175,
+"E_GPa": 169,
+"density_kg_m3": 7100.0
 },
 {
 "name": "EN-GJS-400-18-RT",
@@ -5802,7 +5833,11 @@
 "EN-JS1030"
 ],
 "guaranteed": true,
-"source": 52
+"source": 52,
+"hardness_HB": 135,
+"hardness_max_HB": 180,
+"E_GPa": 169,
+"density_kg_m3": 7100.0
 },
 {
 "name": "EN-GJS-450-10",
@@ -5815,7 +5850,9 @@
 "EN-JS1040"
 ],
 "guaranteed": true,
-"source": 52
+"source": 52,
+"hardness_HB": 160,
+"hardness_max_HB": 210
 },
 {
 "name": "EN-GJS-500-7",
@@ -5829,7 +5866,11 @@
 "EN-JS1050"
 ],
 "guaranteed": true,
-"source": 52
+"source": 52,
+"hardness_HB": 150,
+"hardness_max_HB": 220,
+"E_GPa": 175,
+"density_kg_m3": 7200.0
 },
 {
 "name": "EN-GJS-600-3",
@@ -5843,7 +5884,11 @@
 "EN-JS1060"
 ],
 "guaranteed": true,
-"source": 52
+"source": 52,
+"hardness_HB": 190,
+"hardness_max_HB": 270,
+"E_GPa": 174,
+"density_kg_m3": 7200.0
 },
 {
 "name": "EN-GJS-700-2",
@@ -5857,7 +5902,11 @@
 "EN-JS1070"
 ],
 "guaranteed": true,
-"source": 52
+"source": 52,
+"hardness_HB": 225,
+"hardness_max_HB": 305,
+"E_GPa": 176,
+"density_kg_m3": 7200.0
 },
 {
 "name": "EN-GJS-800-2",
@@ -5871,7 +5920,9 @@
 "EN-JS1080"
 ],
 "guaranteed": true,
-"source": 52
+"source": 52,
+"hardness_HB": 245,
+"hardness_max_HB": 335
 },
 {
 "name": "EN-GJS-900-2",
@@ -5884,7 +5935,9 @@
 "EN-JS1090"
 ],
 "guaranteed": true,
-"source": 52
+"source": 52,
+"hardness_HB": 280,
+"hardness_max_HB": 360
 },
 {
 "name": "EN-GJL-250",
@@ -9157,7 +9210,13 @@
 "melting_C": 660.0,
 "heat_J_kgK": 897.0,
 "expansion_um_mK": 25.0,
-"conductivity_W_mK": 237.0
+"conductivity_W_mK": 237.0,
+"also": [
+"Al"
+],
+"atomic_number": 13,
+"boiling_C": 2518.85,
+"electronegativity": 1.61
 },
 {
 "name": "Chromium",
@@ -9166,7 +9225,15 @@
 "guaranteed": false,
 "heat_J_kgK": 460.0,
 "expansion_um_mK": 6.0,
-"conductivity_W_mK": 91.0
+"conductivity_W_mK": 91.0,
+"also": [
+"Cr"
+],
+"atomic_number": 24,
+"density_kg_m3": 7150.0,
+"melting_C": 1906.85,
+"boiling_C": 2670.85,
+"electronegativity": 1.66
 },
 {
 "name": "Copper",
@@ -9177,7 +9244,13 @@
 "melting_C": 1083.0,
 "heat_J_kgK": 385.0,
 "expansion_um_mK": 16.6,
-"conductivity_W_mK": 398.0
+"conductivity_W_mK": 398.0,
+"also": [
+"Cu"
+],
+"atomic_number": 29,
+"boiling_C": 2561.85,
+"electronegativity": 1.9
 },
 {
 "name": "Gold",
@@ -9188,7 +9261,13 @@
 "melting_C": 1064.0,
 "heat_J_kgK": 129.0,
 "expansion_um_mK": 14.2,
-"conductivity_W_mK": 315.0
+"conductivity_W_mK": 315.0,
+"also": [
+"Au"
+],
+"atomic_number": 79,
+"boiling_C": 2855.85,
+"electronegativity": 2.54
 },
 {
 "name": "Iron",
@@ -9197,7 +9276,13 @@
 "guaranteed": false,
 "density_kg_m3": 7860.0,
 "melting_C": 1535.0,
-"heat_J_kgK": 449.0
+"heat_J_kgK": 449.0,
+"also": [
+"Fe"
+],
+"atomic_number": 26,
+"boiling_C": 2860.85,
+"electronegativity": 1.83
 },
 {
 "name": "Lead",
@@ -9206,7 +9291,13 @@
 "guaranteed": false,
 "density_kg_m3": 11343.7,
 "melting_C": 328.0,
-"heat_J_kgK": 129.0
+"heat_J_kgK": 129.0,
+"also": [
+"Pb"
+],
+"atomic_number": 82,
+"boiling_C": 1748.85,
+"electronegativity": 2.33
 },
 {
 "name": "Magnesium",
@@ -9215,7 +9306,13 @@
 "guaranteed": false,
 "density_kg_m3": 1740.0,
 "melting_C": 649.0,
-"heat_J_kgK": 1023.0
+"heat_J_kgK": 1023.0,
+"also": [
+"Mg"
+],
+"atomic_number": 12,
+"boiling_C": 1089.85,
+"electronegativity": 1.31
 },
 {
 "name": "Mercury",
@@ -9224,7 +9321,13 @@
 "guaranteed": false,
 "density_kg_m3": 13593.9,
 "melting_C": -39.0,
-"heat_J_kgK": 140.0
+"heat_J_kgK": 140.0,
+"also": [
+"Hg"
+],
+"atomic_number": 80,
+"boiling_C": 356.73,
+"electronegativity": 2.0
 },
 {
 "name": "Nickel",
@@ -9235,7 +9338,13 @@
 "melting_C": 1455.0,
 "heat_J_kgK": 444.0,
 "expansion_um_mK": 13.0,
-"conductivity_W_mK": 89.9
+"conductivity_W_mK": 89.9,
+"also": [
+"Ni"
+],
+"atomic_number": 28,
+"boiling_C": 2912.85,
+"electronegativity": 1.91
 },
 {
 "name": "Platinum",
@@ -9244,7 +9353,15 @@
 "guaranteed": false,
 "heat_J_kgK": 134.0,
 "expansion_um_mK": 9.0,
-"conductivity_W_mK": 73.0
+"conductivity_W_mK": 73.0,
+"also": [
+"Pt"
+],
+"atomic_number": 78,
+"density_kg_m3": 21460.0,
+"melting_C": 1768.4,
+"boiling_C": 3824.85,
+"electronegativity": 2.28
 },
 {
 "name": "Silicon",
@@ -9253,7 +9370,15 @@
 "guaranteed": false,
 "heat_J_kgK": 711.0,
 "expansion_um_mK": 3.0,
-"conductivity_W_mK": 83.5
+"conductivity_W_mK": 83.5,
+"also": [
+"Si"
+],
+"atomic_number": 14,
+"density_kg_m3": 2329.6,
+"melting_C": 1413.85,
+"boiling_C": 3264.85,
+"electronegativity": 1.9
 },
 {
 "name": "Titanium",
@@ -9264,7 +9389,13 @@
 "melting_C": 1660.0,
 "heat_J_kgK": 523.0,
 "expansion_um_mK": 8.5,
-"conductivity_W_mK": 20.0
+"conductivity_W_mK": 20.0,
+"also": [
+"Ti"
+],
+"atomic_number": 22,
+"boiling_C": 3286.85,
+"electronegativity": 1.54
 },
 {
 "name": "Zinc",
@@ -9275,7 +9406,13 @@
 "melting_C": 420.0,
 "heat_J_kgK": 388.0,
 "expansion_um_mK": 35.0,
-"conductivity_W_mK": 115.0
+"conductivity_W_mK": 115.0,
+"also": [
+"Zn"
+],
+"atomic_number": 30,
+"boiling_C": 906.85,
+"electronegativity": 1.65
 },
 {
 "name": "Carbon steel",
@@ -11376,39 +11513,3544 @@
 "source": 167
 },
 {
+"guaranteed": false,
+"name": "Hydrogen",
+"group": "element",
+"also": [
+"H"
+],
+"atomic_number": 1,
+"density_kg_m3": 0.08988,
+"melting_C": -259.34,
+"boiling_C": -252.87,
+"electronegativity": 2.2,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Helium",
+"group": "element",
+"also": [
+"He"
+],
+"atomic_number": 2,
+"density_kg_m3": 0.1785,
+"melting_C": -272.2,
+"boiling_C": -268.93,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Lithium",
+"group": "element",
+"also": [
+"Li"
+],
+"atomic_number": 3,
+"density_kg_m3": 534.0,
+"melting_C": 180.5,
+"boiling_C": 1341.85,
+"electronegativity": 0.98,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Beryllium",
+"group": "element",
+"also": [
+"Be"
+],
+"atomic_number": 4,
+"density_kg_m3": 1850.0,
+"melting_C": 1286.85,
+"boiling_C": 2470.85,
+"electronegativity": 1.57,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Boron",
+"group": "element",
+"also": [
+"B"
+],
+"atomic_number": 5,
+"density_kg_m3": 2370.0,
+"melting_C": 2074.85,
+"boiling_C": 3999.85,
+"electronegativity": 2.04,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Carbon",
+"group": "element",
+"also": [
+"C"
+],
+"atomic_number": 6,
+"density_kg_m3": 2267.0,
+"melting_C": 3549.85,
+"boiling_C": 3824.85,
+"electronegativity": 2.55,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Nitrogen",
+"group": "element",
+"also": [
+"N"
+],
+"atomic_number": 7,
+"density_kg_m3": 1.2506,
+"melting_C": -210.0,
+"boiling_C": -195.79,
+"electronegativity": 3.04,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Oxygen",
+"group": "element",
+"also": [
+"O"
+],
+"atomic_number": 8,
+"density_kg_m3": 1.429,
+"melting_C": -218.79,
+"boiling_C": -182.95,
+"electronegativity": 3.44,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Fluorine",
+"group": "element",
+"also": [
+"F"
+],
+"atomic_number": 9,
+"density_kg_m3": 1.696,
+"melting_C": -219.62,
+"boiling_C": -188.12,
+"electronegativity": 3.98,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Neon",
+"group": "element",
+"also": [
+"Ne"
+],
+"atomic_number": 10,
+"density_kg_m3": 0.8999,
+"melting_C": -248.59,
+"boiling_C": -246.08,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Sodium",
+"group": "element",
+"also": [
+"Na"
+],
+"atomic_number": 11,
+"density_kg_m3": 970.0,
+"melting_C": 97.8,
+"boiling_C": 882.85,
+"electronegativity": 0.93,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Phosphorus",
+"group": "element",
+"also": [
+"P"
+],
+"atomic_number": 15,
+"density_kg_m3": 1820.0,
+"melting_C": 44.15,
+"boiling_C": 280.5,
+"electronegativity": 2.19,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Sulfur",
+"group": "element",
+"also": [
+"S"
+],
+"atomic_number": 16,
+"density_kg_m3": 2067.0,
+"melting_C": 115.21,
+"boiling_C": 444.6,
+"electronegativity": 2.58,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Chlorine",
+"group": "element",
+"also": [
+"Cl"
+],
+"atomic_number": 17,
+"density_kg_m3": 3.214,
+"melting_C": -101.5,
+"boiling_C": -34.04,
+"electronegativity": 3.16,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Argon",
+"group": "element",
+"also": [
+"Ar"
+],
+"atomic_number": 18,
+"density_kg_m3": 1.7837,
+"melting_C": -189.35,
+"boiling_C": -185.85,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Potassium",
+"group": "element",
+"also": [
+"K"
+],
+"atomic_number": 19,
+"density_kg_m3": 890.0,
+"melting_C": 63.38,
+"boiling_C": 758.85,
+"electronegativity": 0.82,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Calcium",
+"group": "element",
+"also": [
+"Ca"
+],
+"atomic_number": 20,
+"density_kg_m3": 1540.0,
+"melting_C": 841.85,
+"boiling_C": 1483.85,
+"electronegativity": 1.0,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Scandium",
+"group": "element",
+"also": [
+"Sc"
+],
+"atomic_number": 21,
+"density_kg_m3": 2990.0,
+"melting_C": 1540.85,
+"boiling_C": 2835.85,
+"electronegativity": 1.36,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Vanadium",
+"group": "element",
+"also": [
+"V"
+],
+"atomic_number": 23,
+"density_kg_m3": 6000.0,
+"melting_C": 1909.85,
+"boiling_C": 3406.85,
+"electronegativity": 1.63,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Manganese",
+"group": "element",
+"also": [
+"Mn"
+],
+"atomic_number": 25,
+"density_kg_m3": 7300.0,
+"melting_C": 1245.85,
+"boiling_C": 2060.85,
+"electronegativity": 1.55,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Cobalt",
+"group": "element",
+"also": [
+"Co"
+],
+"atomic_number": 27,
+"density_kg_m3": 8860.0,
+"melting_C": 1494.85,
+"boiling_C": 2926.85,
+"electronegativity": 1.88,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Gallium",
+"group": "element",
+"also": [
+"Ga"
+],
+"atomic_number": 31,
+"density_kg_m3": 5910.0,
+"melting_C": 29.76,
+"boiling_C": 2203.85,
+"electronegativity": 1.81,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Germanium",
+"group": "element",
+"also": [
+"Ge"
+],
+"atomic_number": 32,
+"density_kg_m3": 5323.0,
+"melting_C": 938.25,
+"boiling_C": 2832.85,
+"electronegativity": 2.01,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Arsenic",
+"group": "element",
+"also": [
+"As"
+],
+"atomic_number": 33,
+"density_kg_m3": 5776.0,
+"melting_C": 816.85,
+"boiling_C": 613.85,
+"electronegativity": 2.18,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Selenium",
+"group": "element",
+"also": [
+"Se"
+],
+"atomic_number": 34,
+"density_kg_m3": 4809.0,
+"melting_C": 220.5,
+"boiling_C": 684.85,
+"electronegativity": 2.55,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Bromine",
+"group": "element",
+"also": [
+"Br"
+],
+"atomic_number": 35,
+"density_kg_m3": 3110.0,
+"melting_C": -7.2,
+"boiling_C": 58.8,
+"electronegativity": 2.96,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Krypton",
+"group": "element",
+"also": [
+"Kr"
+],
+"atomic_number": 36,
+"density_kg_m3": 3.733,
+"melting_C": -157.36,
+"boiling_C": -153.22,
+"electronegativity": 3.0,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Rubidium",
+"group": "element",
+"also": [
+"Rb"
+],
+"atomic_number": 37,
+"density_kg_m3": 1530.0,
+"melting_C": 39.31,
+"boiling_C": 687.85,
+"electronegativity": 0.82,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Strontium",
+"group": "element",
+"also": [
+"Sr"
+],
+"atomic_number": 38,
+"density_kg_m3": 2640.0,
+"melting_C": 776.85,
+"boiling_C": 1381.85,
+"electronegativity": 0.95,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Yttrium",
+"group": "element",
+"also": [
+"Y"
+],
+"atomic_number": 39,
+"density_kg_m3": 4470.0,
+"melting_C": 1521.85,
+"boiling_C": 3344.85,
+"electronegativity": 1.22,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Zirconium",
+"group": "element",
+"also": [
+"Zr"
+],
+"atomic_number": 40,
+"density_kg_m3": 6520.0,
+"melting_C": 1854.85,
+"boiling_C": 4408.85,
+"electronegativity": 1.33,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Niobium",
+"group": "element",
+"also": [
+"Nb"
+],
+"atomic_number": 41,
+"density_kg_m3": 8570.0,
+"melting_C": 2476.85,
+"boiling_C": 4743.85,
+"electronegativity": 1.6,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Molybdenum",
+"group": "element",
+"also": [
+"Mo"
+],
+"atomic_number": 42,
+"density_kg_m3": 10200.0,
+"melting_C": 2622.85,
+"boiling_C": 4638.85,
+"electronegativity": 2.16,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Technetium",
+"group": "element",
+"also": [
+"Tc"
+],
+"atomic_number": 43,
+"density_kg_m3": 11000.0,
+"melting_C": 2156.85,
+"boiling_C": 4264.85,
+"electronegativity": 1.9,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Ruthenium",
+"group": "element",
+"also": [
+"Ru"
+],
+"atomic_number": 44,
+"density_kg_m3": 12100.0,
+"melting_C": 2333.85,
+"boiling_C": 4149.85,
+"electronegativity": 2.2,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Rhodium",
+"group": "element",
+"also": [
+"Rh"
+],
+"atomic_number": 45,
+"density_kg_m3": 12400.0,
+"melting_C": 1963.85,
+"boiling_C": 3694.85,
+"electronegativity": 2.28,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Palladium",
+"group": "element",
+"also": [
+"Pd"
+],
+"atomic_number": 46,
+"density_kg_m3": 12000.0,
+"melting_C": 1554.9,
+"boiling_C": 2962.85,
+"electronegativity": 2.2,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Silver",
+"group": "element",
+"also": [
+"Ag"
+],
+"atomic_number": 47,
+"density_kg_m3": 10501.0,
+"melting_C": 961.78,
+"boiling_C": 2161.85,
+"electronegativity": 1.93,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Cadmium",
+"group": "element",
+"also": [
+"Cd"
+],
+"atomic_number": 48,
+"density_kg_m3": 8690.0,
+"melting_C": 321.07,
+"boiling_C": 766.85,
+"electronegativity": 1.69,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Indium",
+"group": "element",
+"also": [
+"In"
+],
+"atomic_number": 49,
+"density_kg_m3": 7310.0,
+"melting_C": 156.6,
+"boiling_C": 2071.85,
+"electronegativity": 1.78,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Tin",
+"group": "element",
+"also": [
+"Sn"
+],
+"atomic_number": 50,
+"density_kg_m3": 7287.0,
+"melting_C": 231.93,
+"boiling_C": 2601.85,
+"electronegativity": 1.96,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Antimony",
+"group": "element",
+"also": [
+"Sb"
+],
+"atomic_number": 51,
+"density_kg_m3": 6685.0,
+"melting_C": 630.63,
+"boiling_C": 1586.85,
+"electronegativity": 2.05,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Tellurium",
+"group": "element",
+"also": [
+"Te"
+],
+"atomic_number": 52,
+"density_kg_m3": 6232.0,
+"melting_C": 449.51,
+"boiling_C": 987.85,
+"electronegativity": 2.1,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Iodine",
+"group": "element",
+"also": [
+"I"
+],
+"atomic_number": 53,
+"density_kg_m3": 4930.0,
+"melting_C": 113.7,
+"boiling_C": 184.4,
+"electronegativity": 2.66,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Xenon",
+"group": "element",
+"also": [
+"Xe"
+],
+"atomic_number": 54,
+"density_kg_m3": 5.887,
+"melting_C": -111.79,
+"boiling_C": -108.12,
+"electronegativity": 2.6,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Cesium",
+"group": "element",
+"also": [
+"Cs"
+],
+"atomic_number": 55,
+"density_kg_m3": 1930.0,
+"melting_C": 28.44,
+"boiling_C": 670.85,
+"electronegativity": 0.79,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Barium",
+"group": "element",
+"also": [
+"Ba"
+],
+"atomic_number": 56,
+"density_kg_m3": 3620.0,
+"melting_C": 726.85,
+"boiling_C": 1896.85,
+"electronegativity": 0.89,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Lanthanum",
+"group": "element",
+"also": [
+"La"
+],
+"atomic_number": 57,
+"density_kg_m3": 6150.0,
+"melting_C": 917.85,
+"boiling_C": 3463.85,
+"electronegativity": 1.1,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Cerium",
+"group": "element",
+"also": [
+"Ce"
+],
+"atomic_number": 58,
+"density_kg_m3": 6770.0,
+"melting_C": 797.85,
+"boiling_C": 3423.85,
+"electronegativity": 1.12,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Praseodymium",
+"group": "element",
+"also": [
+"Pr"
+],
+"atomic_number": 59,
+"density_kg_m3": 6770.0,
+"melting_C": 930.85,
+"boiling_C": 3519.85,
+"electronegativity": 1.13,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Neodymium",
+"group": "element",
+"also": [
+"Nd"
+],
+"atomic_number": 60,
+"density_kg_m3": 7010.0,
+"melting_C": 1020.85,
+"boiling_C": 3073.85,
+"electronegativity": 1.14,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Promethium",
+"group": "element",
+"also": [
+"Pm"
+],
+"atomic_number": 61,
+"density_kg_m3": 7260.0,
+"melting_C": 1041.85,
+"boiling_C": 2999.85,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Samarium",
+"group": "element",
+"also": [
+"Sm"
+],
+"atomic_number": 62,
+"density_kg_m3": 7520.0,
+"melting_C": 1073.85,
+"boiling_C": 1793.85,
+"electronegativity": 1.17,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Europium",
+"group": "element",
+"also": [
+"Eu"
+],
+"atomic_number": 63,
+"density_kg_m3": 5240.0,
+"melting_C": 821.85,
+"boiling_C": 1528.85,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Gadolinium",
+"group": "element",
+"also": [
+"Gd"
+],
+"atomic_number": 64,
+"density_kg_m3": 7900.0,
+"melting_C": 1312.85,
+"boiling_C": 3272.85,
+"electronegativity": 1.2,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Terbium",
+"group": "element",
+"also": [
+"Tb"
+],
+"atomic_number": 65,
+"density_kg_m3": 8230.0,
+"melting_C": 1355.85,
+"boiling_C": 3229.85,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Dysprosium",
+"group": "element",
+"also": [
+"Dy"
+],
+"atomic_number": 66,
+"density_kg_m3": 8550.0,
+"melting_C": 1411.85,
+"boiling_C": 2566.85,
+"electronegativity": 1.22,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Holmium",
+"group": "element",
+"also": [
+"Ho"
+],
+"atomic_number": 67,
+"density_kg_m3": 8800.0,
+"melting_C": 1473.85,
+"boiling_C": 2699.85,
+"electronegativity": 1.23,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Erbium",
+"group": "element",
+"also": [
+"Er"
+],
+"atomic_number": 68,
+"density_kg_m3": 9070.0,
+"melting_C": 1528.85,
+"boiling_C": 2867.85,
+"electronegativity": 1.24,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Thulium",
+"group": "element",
+"also": [
+"Tm"
+],
+"atomic_number": 69,
+"density_kg_m3": 9320.0,
+"melting_C": 1544.85,
+"boiling_C": 1949.85,
+"electronegativity": 1.25,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Ytterbium",
+"group": "element",
+"also": [
+"Yb"
+],
+"atomic_number": 70,
+"density_kg_m3": 6900.0,
+"melting_C": 818.85,
+"boiling_C": 1195.85,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Lutetium",
+"group": "element",
+"also": [
+"Lu"
+],
+"atomic_number": 71,
+"density_kg_m3": 9840.0,
+"melting_C": 1662.85,
+"boiling_C": 3401.85,
+"electronegativity": 1.27,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Hafnium",
+"group": "element",
+"also": [
+"Hf"
+],
+"atomic_number": 72,
+"density_kg_m3": 13300.0,
+"melting_C": 2232.85,
+"boiling_C": 4602.85,
+"electronegativity": 1.3,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Tantalum",
+"group": "element",
+"also": [
+"Ta"
+],
+"atomic_number": 73,
+"density_kg_m3": 16400.0,
+"melting_C": 3016.85,
+"boiling_C": 5457.85,
+"electronegativity": 1.5,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Tungsten",
+"group": "element",
+"also": [
+"W"
+],
+"atomic_number": 74,
+"density_kg_m3": 19300.0,
+"melting_C": 3421.85,
+"boiling_C": 5554.85,
+"electronegativity": 2.36,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Rhenium",
+"group": "element",
+"also": [
+"Re"
+],
+"atomic_number": 75,
+"density_kg_m3": 20800.0,
+"melting_C": 3185.85,
+"boiling_C": 5595.85,
+"electronegativity": 1.9,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Osmium",
+"group": "element",
+"also": [
+"Os"
+],
+"atomic_number": 76,
+"density_kg_m3": 22570.0,
+"melting_C": 3032.85,
+"boiling_C": 5011.85,
+"electronegativity": 2.2,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Iridium",
+"group": "element",
+"also": [
+"Ir"
+],
+"atomic_number": 77,
+"density_kg_m3": 22420.0,
+"melting_C": 2445.85,
+"boiling_C": 4427.85,
+"electronegativity": 2.2,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Thallium",
+"group": "element",
+"also": [
+"Tl"
+],
+"atomic_number": 81,
+"density_kg_m3": 11800.0,
+"melting_C": 303.85,
+"boiling_C": 1472.85,
+"electronegativity": 1.62,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Bismuth",
+"group": "element",
+"also": [
+"Bi"
+],
+"atomic_number": 83,
+"density_kg_m3": 9807.0,
+"melting_C": 271.4,
+"boiling_C": 1563.85,
+"electronegativity": 2.02,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Polonium",
+"group": "element",
+"also": [
+"Po"
+],
+"atomic_number": 84,
+"density_kg_m3": 9320.0,
+"melting_C": 253.85,
+"boiling_C": 961.85,
+"electronegativity": 2.0,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Astatine",
+"group": "element",
+"also": [
+"At"
+],
+"atomic_number": 85,
+"density_kg_m3": 7000.0,
+"melting_C": 301.85,
+"electronegativity": 2.2,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Radon",
+"group": "element",
+"also": [
+"Rn"
+],
+"atomic_number": 86,
+"density_kg_m3": 9.73,
+"melting_C": -71.15,
+"boiling_C": -61.7,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Francium",
+"group": "element",
+"also": [
+"Fr"
+],
+"atomic_number": 87,
+"melting_C": 26.85,
+"electronegativity": 0.7,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Radium",
+"group": "element",
+"also": [
+"Ra"
+],
+"atomic_number": 88,
+"density_kg_m3": 5000.0,
+"melting_C": 699.85,
+"boiling_C": 1139.85,
+"electronegativity": 0.9,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Actinium",
+"group": "element",
+"also": [
+"Ac"
+],
+"atomic_number": 89,
+"density_kg_m3": 10070.0,
+"melting_C": 1050.85,
+"boiling_C": 3197.85,
+"electronegativity": 1.1,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Thorium",
+"group": "element",
+"also": [
+"Th"
+],
+"atomic_number": 90,
+"density_kg_m3": 11720.0,
+"melting_C": 1749.85,
+"boiling_C": 4787.85,
+"electronegativity": 1.3,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Protactinium",
+"group": "element",
+"also": [
+"Pa"
+],
+"atomic_number": 91,
+"density_kg_m3": 15370.0,
+"melting_C": 1571.85,
+"electronegativity": 1.5,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Uranium",
+"group": "element",
+"also": [
+"U"
+],
+"atomic_number": 92,
+"density_kg_m3": 18950.0,
+"melting_C": 1134.85,
+"boiling_C": 4130.85,
+"electronegativity": 1.38,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Neptunium",
+"group": "element",
+"also": [
+"Np"
+],
+"atomic_number": 93,
+"density_kg_m3": 20250.0,
+"melting_C": 643.85,
+"boiling_C": 3901.85,
+"electronegativity": 1.36,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Plutonium",
+"group": "element",
+"also": [
+"Pu"
+],
+"atomic_number": 94,
+"density_kg_m3": 19840.0,
+"melting_C": 639.85,
+"boiling_C": 3227.85,
+"electronegativity": 1.28,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Americium",
+"group": "element",
+"also": [
+"Am"
+],
+"atomic_number": 95,
+"density_kg_m3": 13690.0,
+"melting_C": 1175.85,
+"boiling_C": 2010.85,
+"electronegativity": 1.3,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Curium",
+"group": "element",
+"also": [
+"Cm"
+],
+"atomic_number": 96,
+"density_kg_m3": 13510.0,
+"melting_C": 1344.85,
+"boiling_C": 3126.85,
+"electronegativity": 1.3,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Berkelium",
+"group": "element",
+"also": [
+"Bk"
+],
+"atomic_number": 97,
+"density_kg_m3": 14000.0,
+"melting_C": 1049.85,
+"electronegativity": 1.3,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Californium",
+"group": "element",
+"also": [
+"Cf"
+],
+"atomic_number": 98,
+"melting_C": 899.85,
+"electronegativity": 1.3,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Einsteinium",
+"group": "element",
+"also": [
+"Es"
+],
+"atomic_number": 99,
+"melting_C": 859.85,
+"electronegativity": 1.3,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Fermium",
+"group": "element",
+"also": [
+"Fm"
+],
+"atomic_number": 100,
+"melting_C": 1526.85,
+"electronegativity": 1.3,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Mendelevium",
+"group": "element",
+"also": [
+"Md"
+],
+"atomic_number": 101,
+"melting_C": 826.85,
+"electronegativity": 1.3,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Nobelium",
+"group": "element",
+"also": [
+"No"
+],
+"atomic_number": 102,
+"melting_C": 826.85,
+"electronegativity": 1.3,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Lawrencium",
+"group": "element",
+"also": [
+"Lr"
+],
+"atomic_number": 103,
+"melting_C": 1626.85,
+"electronegativity": 1.3,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Rutherfordium",
+"group": "element",
+"also": [
+"Rf"
+],
+"atomic_number": 104,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Dubnium",
+"group": "element",
+"also": [
+"Db"
+],
+"atomic_number": 105,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Seaborgium",
+"group": "element",
+"also": [
+"Sg"
+],
+"atomic_number": 106,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Bohrium",
+"group": "element",
+"also": [
+"Bh"
+],
+"atomic_number": 107,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Hassium",
+"group": "element",
+"also": [
+"Hs"
+],
+"atomic_number": 108,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Meitnerium",
+"group": "element",
+"also": [
+"Mt"
+],
+"atomic_number": 109,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Darmstadtium",
+"group": "element",
+"also": [
+"Ds"
+],
+"atomic_number": 110,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Roentgenium",
+"group": "element",
+"also": [
+"Rg"
+],
+"atomic_number": 111,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Copernicium",
+"group": "element",
+"also": [
+"Cn"
+],
+"atomic_number": 112,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Nihonium",
+"group": "element",
+"also": [
+"Nh"
+],
+"atomic_number": 113,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Flerovium",
+"group": "element",
+"also": [
+"Fl"
+],
+"atomic_number": 114,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Moscovium",
+"group": "element",
+"also": [
+"Mc"
+],
+"atomic_number": 115,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Livermorium",
+"group": "element",
+"also": [
+"Lv"
+],
+"atomic_number": 116,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Tennessine",
+"group": "element",
+"also": [
+"Ts"
+],
+"atomic_number": 117,
+"source": 168
+},
+{
+"guaranteed": false,
+"name": "Oganesson",
+"group": "element",
+"also": [
+"Og"
+],
+"atomic_number": 118,
+"source": 168
+},
+{
+"guaranteed": true,
+"name": "P235GH <=16",
+"group": "pressure steel",
+"size_max_mm": 16,
+"yield_MPa": 235,
+"tensile_MPa": 360,
+"tensile_max_MPa": 480,
+"elongation_pct": 24,
+"hot_yield": [
+[
+50,
+227
+],
+[
+100,
+214
+],
+[
+150,
+198
+],
+[
+200,
+182
+],
+[
+250,
+167
+],
+[
+300,
+153
+],
+[
+350,
+142
+],
+[
+400,
+133
+]
+],
+"source": 169,
+"E_GPa": 210,
+"borrowed": [
+"E_GPa",
+"density_kg_m3",
+"expansion_um_mK"
+],
+"density_kg_m3": 7850,
+"expansion_um_mK": 12
+},
+{
+"guaranteed": true,
+"name": "P235GH 16-40",
+"group": "pressure steel",
+"size_min_mm": 16,
+"size_max_mm": 40,
+"yield_MPa": 225,
+"tensile_MPa": 360,
+"tensile_max_MPa": 480,
+"elongation_pct": 24,
+"hot_yield": [
+[
+50,
+218
+],
+[
+100,
+205
+],
+[
+150,
+190
+],
+[
+200,
+174
+],
+[
+250,
+160
+],
+[
+300,
+147
+],
+[
+350,
+136
+],
+[
+400,
+128
+]
+],
+"source": 169,
+"E_GPa": 210,
+"borrowed": [
+"E_GPa",
+"density_kg_m3",
+"expansion_um_mK"
+],
+"density_kg_m3": 7850,
+"expansion_um_mK": 12
+},
+{
+"guaranteed": true,
+"name": "P265GH <=16",
+"group": "pressure steel",
+"size_max_mm": 16,
+"yield_MPa": 265,
+"tensile_MPa": 410,
+"tensile_max_MPa": 530,
+"elongation_pct": 22,
+"hot_yield": [
+[
+50,
+256
+],
+[
+100,
+241
+],
+[
+150,
+223
+],
+[
+200,
+205
+],
+[
+250,
+188
+],
+[
+300,
+173
+],
+[
+350,
+160
+],
+[
+400,
+150
+]
+],
+"source": 169,
+"E_GPa": 210,
+"borrowed": [
+"E_GPa",
+"density_kg_m3",
+"expansion_um_mK"
+],
+"density_kg_m3": 7850,
+"expansion_um_mK": 12
+},
+{
+"guaranteed": true,
+"name": "P265GH 16-40",
+"group": "pressure steel",
+"size_min_mm": 16,
+"size_max_mm": 40,
+"yield_MPa": 255,
+"tensile_MPa": 410,
+"tensile_max_MPa": 530,
+"elongation_pct": 22,
+"hot_yield": [
+[
+50,
+247
+],
+[
+100,
+232
+],
+[
+150,
+215
+],
+[
+200,
+197
+],
+[
+250,
+181
+],
+[
+300,
+166
+],
+[
+350,
+154
+],
+[
+400,
+145
+]
+],
+"source": 169,
+"E_GPa": 210,
+"borrowed": [
+"E_GPa",
+"density_kg_m3",
+"expansion_um_mK"
+],
+"density_kg_m3": 7850,
+"expansion_um_mK": 12
+},
+{
+"guaranteed": true,
+"name": "P295GH <=16",
+"group": "pressure steel",
+"size_max_mm": 16,
+"yield_MPa": 295,
+"tensile_MPa": 460,
+"tensile_max_MPa": 580,
+"elongation_pct": 21,
+"hot_yield": [
+[
+50,
+285
+],
+[
+100,
+268
+],
+[
+150,
+249
+],
+[
+200,
+228
+],
+[
+250,
+209
+],
+[
+300,
+192
+],
+[
+350,
+178
+],
+[
+400,
+167
+]
+],
+"source": 169,
+"E_GPa": 210,
+"borrowed": [
+"E_GPa",
+"density_kg_m3",
+"expansion_um_mK"
+],
+"density_kg_m3": 7850,
+"expansion_um_mK": 12
+},
+{
+"guaranteed": true,
+"name": "P295GH 16-40",
+"group": "pressure steel",
+"size_min_mm": 16,
+"size_max_mm": 40,
+"yield_MPa": 290,
+"tensile_MPa": 460,
+"tensile_max_MPa": 580,
+"elongation_pct": 21,
+"hot_yield": [
+[
+50,
+280
+],
+[
+100,
+264
+],
+[
+150,
+244
+],
+[
+200,
+225
+],
+[
+250,
+206
+],
+[
+300,
+189
+],
+[
+350,
+175
+],
+[
+400,
+165
+]
+],
+"source": 169,
+"E_GPa": 210,
+"borrowed": [
+"E_GPa",
+"density_kg_m3",
+"expansion_um_mK"
+],
+"density_kg_m3": 7850,
+"expansion_um_mK": 12
+},
+{
+"guaranteed": true,
+"name": "P355GH <=16",
+"group": "pressure steel",
+"size_max_mm": 16,
+"yield_MPa": 355,
+"tensile_MPa": 510,
+"tensile_max_MPa": 650,
+"elongation_pct": 20,
+"hot_yield": [
+[
+50,
+343
+],
+[
+100,
+323
+],
+[
+150,
+299
+],
+[
+200,
+275
+],
+[
+250,
+252
+],
+[
+300,
+232
+],
+[
+350,
+214
+],
+[
+400,
+202
+]
+],
+"source": 169,
+"E_GPa": 210,
+"borrowed": [
+"E_GPa",
+"density_kg_m3",
+"expansion_um_mK"
+],
+"density_kg_m3": 7850,
+"expansion_um_mK": 12
+},
+{
+"guaranteed": true,
+"name": "P355GH 16-40",
+"group": "pressure steel",
+"size_min_mm": 16,
+"size_max_mm": 40,
+"yield_MPa": 345,
+"tensile_MPa": 510,
+"tensile_max_MPa": 650,
+"elongation_pct": 20,
+"hot_yield": [
+[
+50,
+334
+],
+[
+100,
+314
+],
+[
+150,
+291
+],
+[
+200,
+267
+],
+[
+250,
+245
+],
+[
+300,
+225
+],
+[
+350,
+208
+],
+[
+400,
+196
+]
+],
+"source": 169,
+"E_GPa": 210,
+"borrowed": [
+"E_GPa",
+"density_kg_m3",
+"expansion_um_mK"
+],
+"density_kg_m3": 7850,
+"expansion_um_mK": 12
+},
+{
+"guaranteed": true,
+"name": "16Mo3 <=16",
+"group": "pressure steel",
+"size_max_mm": 16,
+"yield_MPa": 275,
+"tensile_MPa": 440,
+"tensile_max_MPa": 590,
+"elongation_pct": 22,
+"hot_yield": [
+[
+50,
+273
+],
+[
+100,
+264
+],
+[
+150,
+250
+],
+[
+200,
+233
+],
+[
+250,
+213
+],
+[
+300,
+194
+],
+[
+350,
+175
+],
+[
+400,
+159
+],
+[
+450,
+147
+],
+[
+500,
+141
+]
+],
+"source": 169,
+"E_GPa": 210,
+"borrowed": [
+"E_GPa",
+"density_kg_m3",
+"expansion_um_mK"
+],
+"density_kg_m3": 7850,
+"expansion_um_mK": 12
+},
+{
+"guaranteed": true,
+"name": "16Mo3 16-40",
+"group": "pressure steel",
+"size_min_mm": 16,
+"size_max_mm": 40,
+"yield_MPa": 270,
+"tensile_MPa": 440,
+"tensile_max_MPa": 590,
+"elongation_pct": 22,
+"hot_yield": [
+[
+50,
+268
+],
+[
+100,
+259
+],
+[
+150,
+245
+],
+[
+200,
+228
+],
+[
+250,
+209
+],
+[
+300,
+190
+],
+[
+350,
+172
+],
+[
+400,
+156
+],
+[
+450,
+145
+],
+[
+500,
+139
+]
+],
+"source": 169,
+"E_GPa": 210,
+"borrowed": [
+"E_GPa",
+"density_kg_m3",
+"expansion_um_mK"
+],
+"density_kg_m3": 7850,
+"expansion_um_mK": 12
+},
+{
+"guaranteed": true,
+"name": "13CrMo4-5 <=16",
+"group": "pressure steel",
+"size_max_mm": 16,
+"yield_MPa": 300,
+"tensile_MPa": 450,
+"tensile_max_MPa": 600,
+"elongation_pct": 19,
+"hot_yield": [
+[
+50,
+294
+],
+[
+100,
+285
+],
+[
+150,
+269
+],
+[
+200,
+252
+],
+[
+250,
+234
+],
+[
+300,
+216
+],
+[
+350,
+200
+],
+[
+400,
+186
+],
+[
+450,
+175
+],
+[
+500,
+164
+]
+],
+"source": 169,
+"E_GPa": 210,
+"borrowed": [
+"E_GPa",
+"density_kg_m3",
+"expansion_um_mK"
+],
+"density_kg_m3": 7850,
+"expansion_um_mK": 12
+},
+{
+"guaranteed": true,
+"name": "13CrMo4-5 16-40",
+"group": "pressure steel",
+"size_min_mm": 16,
+"size_max_mm": 40,
+"yield_MPa": 290,
+"tensile_MPa": 450,
+"tensile_max_MPa": 600,
+"elongation_pct": 19,
+"hot_yield": [
+[
+50,
+285
+],
+[
+100,
+275
+],
+[
+150,
+260
+],
+[
+200,
+243
+],
+[
+250,
+226
+],
+[
+300,
+209
+],
+[
+350,
+194
+],
+[
+400,
+180
+],
+[
+450,
+169
+],
+[
+500,
+159
+]
+],
+"source": 169,
+"E_GPa": 210,
+"borrowed": [
+"E_GPa",
+"density_kg_m3",
+"expansion_um_mK"
+],
+"density_kg_m3": 7850,
+"expansion_um_mK": 12
+},
+{
+"guaranteed": true,
+"name": "P355NL1 <=16",
+"group": "pressure steel",
+"size_max_mm": 16,
+"yield_MPa": 355,
+"tensile_MPa": 490,
+"tensile_max_MPa": 630,
+"elongation_pct": 22,
+"source": 170,
+"E_GPa": 210,
+"borrowed": [
+"E_GPa",
+"density_kg_m3",
+"expansion_um_mK"
+],
+"density_kg_m3": 7850,
+"expansion_um_mK": 12
+},
+{
+"guaranteed": true,
+"name": "P355NL1 16-40",
+"group": "pressure steel",
+"size_min_mm": 16,
+"size_max_mm": 40,
+"yield_MPa": 345,
+"tensile_MPa": 490,
+"tensile_max_MPa": 630,
+"elongation_pct": 22,
+"source": 170,
+"E_GPa": 210,
+"borrowed": [
+"E_GPa",
+"density_kg_m3",
+"expansion_um_mK"
+],
+"density_kg_m3": 7850,
+"expansion_um_mK": 12
+},
+{
+"guaranteed": true,
+"name": "P355NL2 <=16",
+"group": "pressure steel",
+"size_max_mm": 16,
+"yield_MPa": 355,
+"tensile_MPa": 490,
+"tensile_max_MPa": 630,
+"elongation_pct": 22,
+"source": 170,
+"E_GPa": 210,
+"borrowed": [
+"E_GPa",
+"density_kg_m3",
+"expansion_um_mK"
+],
+"density_kg_m3": 7850,
+"expansion_um_mK": 12
+},
+{
+"guaranteed": true,
+"name": "P355NL2 16-40",
+"group": "pressure steel",
+"size_min_mm": 16,
+"size_max_mm": 40,
+"yield_MPa": 345,
+"tensile_MPa": 490,
+"tensile_max_MPa": 630,
+"elongation_pct": 22,
+"source": 170,
+"E_GPa": 210,
+"borrowed": [
+"E_GPa",
+"density_kg_m3",
+"expansion_um_mK"
+],
+"density_kg_m3": 7850,
+"expansion_um_mK": 12
+},
+{
+"guaranteed": true,
+"name": "DX51D",
+"group": "coated sheet",
+"tensile_MPa": 270,
+"tensile_max_MPa": 500,
+"elongation_pct": 22,
+"condition": "hot dip galvanized, EN 10346",
+"source": 171,
+"E_GPa": 210,
+"borrowed": [
+"E_GPa",
+"density_kg_m3",
+"expansion_um_mK"
+],
+"density_kg_m3": 7850,
+"expansion_um_mK": 12
+},
+{
+"guaranteed": true,
+"name": "DX52D",
+"group": "coated sheet",
+"yield_MPa": 140,
+"yield_max_MPa": 300,
+"tensile_MPa": 270,
+"tensile_max_MPa": 420,
+"elongation_pct": 26,
+"condition": "hot dip galvanized, EN 10346",
+"source": 171,
+"E_GPa": 210,
+"borrowed": [
+"E_GPa",
+"density_kg_m3",
+"expansion_um_mK"
+],
+"density_kg_m3": 7850,
+"expansion_um_mK": 12
+},
+{
+"guaranteed": true,
+"name": "DX53D",
+"group": "coated sheet",
+"yield_MPa": 140,
+"yield_max_MPa": 260,
+"tensile_MPa": 270,
+"tensile_max_MPa": 380,
+"elongation_pct": 30,
+"condition": "hot dip galvanized, EN 10346",
+"source": 171,
+"E_GPa": 210,
+"borrowed": [
+"E_GPa",
+"density_kg_m3",
+"expansion_um_mK"
+],
+"density_kg_m3": 7850,
+"expansion_um_mK": 12
+},
+{
+"guaranteed": true,
+"name": "DX54D",
+"group": "coated sheet",
+"yield_MPa": 120,
+"yield_max_MPa": 220,
+"tensile_MPa": 260,
+"tensile_max_MPa": 350,
+"elongation_pct": 36,
+"condition": "hot dip galvanized, EN 10346",
+"source": 171,
+"E_GPa": 210,
+"borrowed": [
+"E_GPa",
+"density_kg_m3",
+"expansion_um_mK"
+],
+"density_kg_m3": 7850,
+"expansion_um_mK": 12
+},
+{
+"guaranteed": true,
+"name": "DX56D",
+"group": "coated sheet",
+"yield_MPa": 120,
+"yield_max_MPa": 180,
+"tensile_MPa": 260,
+"tensile_max_MPa": 350,
+"elongation_pct": 39,
+"condition": "hot dip galvanized, EN 10346",
+"source": 171,
+"E_GPa": 210,
+"borrowed": [
+"E_GPa",
+"density_kg_m3",
+"expansion_um_mK"
+],
+"density_kg_m3": 7850,
+"expansion_um_mK": 12
+},
+{
+"guaranteed": true,
+"name": "DX57D",
+"group": "coated sheet",
+"yield_MPa": 120,
+"yield_max_MPa": 170,
+"tensile_MPa": 260,
+"tensile_max_MPa": 350,
+"elongation_pct": 41,
+"condition": "hot dip galvanized, EN 10346",
+"source": 171,
+"E_GPa": 210,
+"borrowed": [
+"E_GPa",
+"density_kg_m3",
+"expansion_um_mK"
+],
+"density_kg_m3": 7850,
+"expansion_um_mK": 12
+},
+{
+"guaranteed": true,
+"name": "S220GD",
+"group": "coated sheet",
+"yield_MPa": 220,
+"tensile_MPa": 300,
+"elongation_pct": 20,
+"condition": "hot dip galvanized, EN 10346",
+"source": 172,
+"E_GPa": 210,
+"borrowed": [
+"E_GPa",
+"density_kg_m3",
+"expansion_um_mK"
+],
+"density_kg_m3": 7850,
+"expansion_um_mK": 12
+},
+{
+"guaranteed": true,
+"name": "S250GD",
+"group": "coated sheet",
+"yield_MPa": 250,
+"tensile_MPa": 330,
+"elongation_pct": 19,
+"condition": "hot dip galvanized, EN 10346",
+"source": 172,
+"E_GPa": 210,
+"borrowed": [
+"E_GPa",
+"density_kg_m3",
+"expansion_um_mK"
+],
+"density_kg_m3": 7850,
+"expansion_um_mK": 12
+},
+{
+"guaranteed": true,
+"name": "S280GD",
+"group": "coated sheet",
+"yield_MPa": 280,
+"tensile_MPa": 360,
+"elongation_pct": 18,
+"condition": "hot dip galvanized, EN 10346",
+"source": 172,
+"E_GPa": 210,
+"borrowed": [
+"E_GPa",
+"density_kg_m3",
+"expansion_um_mK"
+],
+"density_kg_m3": 7850,
+"expansion_um_mK": 12
+},
+{
+"guaranteed": true,
+"name": "S320GD",
+"group": "coated sheet",
+"yield_MPa": 320,
+"tensile_MPa": 390,
+"elongation_pct": 17,
+"condition": "hot dip galvanized, EN 10346",
+"source": 172,
+"E_GPa": 210,
+"borrowed": [
+"E_GPa",
+"density_kg_m3",
+"expansion_um_mK"
+],
+"density_kg_m3": 7850,
+"expansion_um_mK": 12
+},
+{
+"guaranteed": true,
+"name": "S350GD",
+"group": "coated sheet",
+"yield_MPa": 350,
+"tensile_MPa": 420,
+"elongation_pct": 16,
+"condition": "hot dip galvanized, EN 10346",
+"source": 172,
+"E_GPa": 210,
+"borrowed": [
+"E_GPa",
+"density_kg_m3",
+"expansion_um_mK"
+],
+"density_kg_m3": 7850,
+"expansion_um_mK": 12
+},
+{
+"guaranteed": true,
+"name": "S390GD",
+"group": "coated sheet",
+"yield_MPa": 390,
+"tensile_MPa": 460,
+"elongation_pct": 16,
+"condition": "hot dip galvanized, EN 10346",
+"source": 172,
+"E_GPa": 210,
+"borrowed": [
+"E_GPa",
+"density_kg_m3",
+"expansion_um_mK"
+],
+"density_kg_m3": 7850,
+"expansion_um_mK": 12
+},
+{
+"guaranteed": true,
+"name": "S420GD",
+"group": "coated sheet",
+"yield_MPa": 420,
+"tensile_MPa": 480,
+"elongation_pct": 15,
+"condition": "hot dip galvanized, EN 10346",
+"source": 172,
+"E_GPa": 210,
+"borrowed": [
+"E_GPa",
+"density_kg_m3",
+"expansion_um_mK"
+],
+"density_kg_m3": 7850,
+"expansion_um_mK": 12
+},
+{
+"guaranteed": true,
+"name": "S550GD",
+"group": "coated sheet",
+"yield_MPa": 550,
+"tensile_MPa": 560,
+"condition": "hot dip galvanized, EN 10346",
+"source": 172,
+"E_GPa": 210,
+"borrowed": [
+"E_GPa",
+"density_kg_m3",
+"expansion_um_mK"
+],
+"density_kg_m3": 7850,
+"expansion_um_mK": 12
+},
+{
+"guaranteed": true,
+"name": "zinc coating Z100",
+"group": "zinc coating",
+"coating_g_m2": 100,
+"coating_um": 7,
+"condition": "both sides, mean of three points; micrometres on a side",
+"source": 173
+},
+{
+"guaranteed": true,
+"name": "zinc coating Z140",
+"group": "zinc coating",
+"coating_g_m2": 140,
+"coating_um": 10,
+"condition": "both sides, mean of three points; micrometres on a side",
+"source": 173
+},
+{
+"guaranteed": true,
+"name": "zinc coating Z200",
+"group": "zinc coating",
+"coating_g_m2": 200,
+"coating_um": 14,
+"condition": "both sides, mean of three points; micrometres on a side",
+"source": 173
+},
+{
+"guaranteed": true,
+"name": "zinc coating Z225",
+"group": "zinc coating",
+"coating_g_m2": 225,
+"coating_um": 16,
+"condition": "both sides, mean of three points; micrometres on a side",
+"source": 173
+},
+{
+"guaranteed": true,
+"name": "zinc coating Z275",
+"group": "zinc coating",
+"coating_g_m2": 275,
+"coating_um": 20,
+"condition": "both sides, mean of three points; micrometres on a side",
+"source": 173
+},
+{
+"guaranteed": true,
+"name": "zinc coating Z350",
+"group": "zinc coating",
+"coating_g_m2": 350,
+"coating_um": 25,
+"condition": "both sides, mean of three points; micrometres on a side",
+"source": 173
+},
+{
+"guaranteed": true,
+"name": "zinc coating Z450",
+"group": "zinc coating",
+"coating_g_m2": 450,
+"coating_um": 32,
+"condition": "both sides, mean of three points; micrometres on a side",
+"source": 173
+},
+{
+"guaranteed": true,
+"name": "zinc coating Z600",
+"group": "zinc coating",
+"coating_g_m2": 600,
+"coating_um": 42,
+"condition": "both sides, mean of three points; micrometres on a side",
+"source": 173
+},
+{
+"guaranteed": true,
+"name": "EN-GJS-800-10 (austempered)",
+"group": "cast iron",
+"tensile_MPa": 800,
+"elongation_pct": 10,
+"source": 177
+},
+{
+"guaranteed": true,
+"name": "EN-GJS-900-8 (austempered)",
+"group": "cast iron",
+"tensile_MPa": 900,
+"elongation_pct": 8,
+"source": 177
+},
+{
+"guaranteed": true,
+"name": "EN-GJS-1050-6 (austempered)",
+"group": "cast iron",
+"tensile_MPa": 1050,
+"elongation_pct": 6,
+"source": 177
+},
+{
+"guaranteed": true,
+"name": "EN-GJS-1200-3 (austempered)",
+"group": "cast iron",
+"tensile_MPa": 1200,
+"elongation_pct": 3,
+"source": 177
+},
+{
+"guaranteed": true,
+"name": "EN-GJS-1400-1 (austempered)",
+"group": "cast iron",
+"tensile_MPa": 1400,
+"elongation_pct": 1,
+"source": 177
+},
+{
+"guaranteed": false,
+"name": "casting of grey iron",
+"group": "casting shrinkage",
+"shrinkage_min_pct": 1.0,
+"shrinkage_max_pct": 1.0,
+"source": 178
+},
+{
+"guaranteed": false,
+"name": "casting of steel",
+"group": "casting shrinkage",
+"shrinkage_min_pct": 1.6,
+"shrinkage_max_pct": 1.6,
+"source": 178
+},
+{
+"guaranteed": false,
+"name": "casting of brass",
+"group": "casting shrinkage",
+"shrinkage_min_pct": 1.4,
+"shrinkage_max_pct": 1.4,
+"source": 178
+},
+{
+"guaranteed": false,
+"name": "casting of aluminium",
+"group": "casting shrinkage",
+"shrinkage_min_pct": 1.3,
+"shrinkage_max_pct": 1.3,
+"source": 178
+},
+{
+"guaranteed": false,
+"name": "casting of magnesium",
+"group": "casting shrinkage",
+"shrinkage_min_pct": 1.3,
+"shrinkage_max_pct": 1.3,
+"source": 178
+},
+{
+"guaranteed": false,
+"name": "casting of ductile iron",
+"group": "casting shrinkage",
+"shrinkage_min_pct": 0.8,
+"shrinkage_max_pct": 0.8,
+"source": 178
+},
+{
+"guaranteed": false,
+"name": "casting of brass",
+"group": "casting shrinkage",
+"shrinkage_min_pct": 1.55,
+"shrinkage_max_pct": 1.55,
+"source": 179
+},
+{
+"guaranteed": false,
+"name": "casting of carbon steel",
+"group": "casting shrinkage",
+"shrinkage_min_pct": 2.0,
+"shrinkage_max_pct": 2.0,
+"source": 179
+},
+{
+"guaranteed": false,
+"name": "casting of stainless steel",
+"group": "casting shrinkage",
+"shrinkage_min_pct": 2.1,
+"shrinkage_max_pct": 2.1,
+"source": 179
+},
+{
+"guaranteed": false,
+"name": "hard metal WC-Co YG6 (medium)",
+"group": "hard metal",
+"condition": "6 % cobalt",
+"density_kg_m3": 14800.0,
+"bending_MPa": 2100,
+"hardness_HRA": 90.0,
+"source": 180
+},
+{
+"guaranteed": false,
+"name": "hard metal WC-Co YG6X (fine)",
+"group": "hard metal",
+"condition": "6 % cobalt",
+"density_kg_m3": 14900.0,
+"bending_MPa": 2150,
+"hardness_HRA": 91.0,
+"source": 180
+},
+{
+"guaranteed": false,
+"name": "hard metal WC-Co YG6H (fine, HIP)",
+"group": "hard metal",
+"condition": "6 % cobalt",
+"density_kg_m3": 14900.0,
+"bending_MPa": 2200,
+"hardness_HRA": 91.5,
+"source": 180
+},
+{
+"guaranteed": false,
+"name": "hard metal WC-Co YG8",
+"group": "hard metal",
+"condition": "8 % cobalt",
+"density_kg_m3": 14600.0,
+"bending_MPa": 2300,
+"hardness_HRA": 89.0,
+"source": 180
+},
+{
+"guaranteed": false,
+"name": "hard metal WC-Co YG12",
+"group": "hard metal",
+"condition": "12 % cobalt",
+"density_kg_m3": 14250.0,
+"bending_MPa": 2650,
+"hardness_HRA": 88.0,
+"source": 180
+},
+{
+"guaranteed": false,
+"name": "hard metal WC-Co YG15",
+"group": "hard metal",
+"condition": "15 % cobalt",
+"density_kg_m3": 13900.0,
+"bending_MPa": 2850,
+"hardness_HRA": 87.0,
+"source": 180
+},
+{
+"guaranteed": false,
+"name": "hard metal WC-Co YG20",
+"group": "hard metal",
+"condition": "20 % cobalt",
+"density_kg_m3": 13500.0,
+"bending_MPa": 3050,
+"hardness_HRA": 84.5,
+"source": 180
+},
+{
+"guaranteed": false,
+"name": "hard metal WC-Co C-2 (carbideprobes, 5.5-6.5 Co)",
+"group": "hard metal",
+"condition": "6 % cobalt",
+"density_kg_m3": 15000.0,
+"bending_MPa": 2600,
+"E_GPa": 630,
+"compressive_MPa": 6200,
+"hardness_HRA": 90.0,
+"source": 181
+},
+{
+"guaranteed": false,
+"name": "hard metal WC-Co 20% (CES/Granta range)",
+"group": "hard metal",
+"condition": "20 % cobalt",
+"density_kg_m3": 13300.0,
+"bending_MPa": 2860.0,
+"E_GPa": 507.0,
+"compressive_MPa": 3620.0,
+"source": 182
+},
+{
+"guaranteed": false,
+"name": "white metal ASTM B23 grade 1",
+"group": "bearing metal",
+"condition": "Sn 90-92 %, Pb <=0.35 %, Cu 4-5 %, Sb 4-5 %",
+"yield_MPa": 30.3,
+"melting_C": 223,
+"hot_yield": [
+[
+20,
+30.3
+],
+[
+100,
+18.3
+]
+],
+"source": 183
+},
+{
+"guaranteed": false,
+"name": "white metal ASTM B23 grade 2",
+"group": "bearing metal",
+"condition": "Sn 88-90 %, Pb <=0.35 %, Cu 3-4 %, Sb 7-8 %",
+"yield_MPa": 42.0,
+"melting_C": 241,
+"hot_yield": [
+[
+20,
+42.0
+],
+[
+100,
+20.6
+]
+],
+"source": 183
+},
+{
+"guaranteed": false,
+"name": "white metal ASTM B23 grade 3",
+"group": "bearing metal",
+"condition": "Sn 83-85 %, Pb <=0.35 %, Cu 7.5-8.5 %, Sb 7.5-8.5 %",
+"yield_MPa": 45.5,
+"melting_C": 240,
+"hot_yield": [
+[
+20,
+45.5
+],
+[
+100,
+21.7
+]
+],
+"source": 183
+},
+{
+"guaranteed": false,
+"name": "white metal ASTM B23 grade 7",
+"group": "bearing metal",
+"condition": "Sn 9.3-10.7 %, Pb 72.5-76.5 %, Sb 14-16 %, As 0.3-0.6 %",
+"yield_MPa": 24.5,
+"melting_C": 240,
+"hot_yield": [
+[
+20,
+24.5
+],
+[
+100,
+11.0
+]
+],
+"source": 183
+},
+{
+"guaranteed": false,
+"name": "white metal ASTM B23 grade 8",
+"group": "bearing metal",
+"condition": "Sn 4.5-5.5 %, Pb 77.9-81.2 %, Sb 14-16 %, As 0.3-0.6 %",
+"yield_MPa": 23.4,
+"melting_C": 237,
+"hot_yield": [
+[
+20,
+23.4
+],
+[
+100,
+12.1
+]
+],
+"source": 183
+},
+{
+"guaranteed": false,
+"name": "silver brazing alloy BAg-27",
+"group": "brazing alloy",
+"melting_C": 607.0,
+"liquidus_C": 746.0,
+"condition": "silver 25 %",
+"source": 184
+},
+{
+"guaranteed": false,
+"name": "silver brazing alloy BAg-33",
+"group": "brazing alloy",
+"melting_C": 607.0,
+"liquidus_C": 710.0,
+"condition": "silver 25 %",
+"source": 184
+},
+{
+"guaranteed": false,
+"name": "silver brazing alloy BAg-2a",
+"group": "brazing alloy",
+"melting_C": 607.0,
+"liquidus_C": 710.0,
+"condition": "silver 30 %",
+"source": 184
+},
+{
+"guaranteed": false,
+"name": "silver brazing alloy BAg-2",
+"group": "brazing alloy",
+"melting_C": 607.0,
+"liquidus_C": 702.0,
+"condition": "silver 35 %",
+"source": 184
+},
+{
+"guaranteed": false,
+"name": "silver brazing alloy BAg-1",
+"group": "brazing alloy",
+"melting_C": 607.0,
+"liquidus_C": 618.0,
+"condition": "silver 45 %",
+"source": 184
+},
+{
+"guaranteed": false,
+"name": "silver brazing alloy BAg-1a",
+"group": "brazing alloy",
+"melting_C": 627.0,
+"liquidus_C": 635.0,
+"condition": "silver 50 %",
+"source": 184
+},
+{
+"guaranteed": false,
+"name": "silver brazing alloy BAg-3",
+"group": "brazing alloy",
+"melting_C": 632.0,
+"liquidus_C": 688.0,
+"condition": "silver 50 %",
+"source": 184
+},
+{
+"guaranteed": false,
+"name": "silver brazing alloy BAg-26",
+"group": "brazing alloy",
+"melting_C": 705.0,
+"liquidus_C": 800.0,
+"condition": "silver 25 %",
+"source": 184
+},
+{
+"guaranteed": false,
+"name": "silver brazing alloy BAg-37",
+"group": "brazing alloy",
+"melting_C": 654.0,
+"liquidus_C": 779.0,
+"condition": "silver 25 %",
+"source": 184
+},
+{
+"guaranteed": false,
+"name": "silver brazing alloy BAg-20",
+"group": "brazing alloy",
+"melting_C": 677.0,
+"liquidus_C": 766.0,
+"condition": "silver 30 %",
+"source": 184
+},
+{
+"guaranteed": false,
+"name": "silver brazing alloy BAg-35",
+"group": "brazing alloy",
+"melting_C": 685.0,
+"liquidus_C": 754.0,
+"condition": "silver 35 %",
+"source": 184
+},
+{
+"guaranteed": false,
+"name": "silver brazing alloy BAg-34",
+"group": "brazing alloy",
+"melting_C": 649.0,
+"liquidus_C": 721.0,
+"condition": "silver 38 %",
+"source": 184
+},
+{
+"guaranteed": false,
+"name": "silver brazing alloy BAg-4",
+"group": "brazing alloy",
+"melting_C": 671.0,
+"liquidus_C": 779.0,
+"condition": "silver 40 %",
+"source": 184
+},
+{
+"guaranteed": false,
+"name": "silver brazing alloy BAg-28",
+"group": "brazing alloy",
+"melting_C": 649.0,
+"liquidus_C": 710.0,
+"condition": "silver 40 %",
+"source": 184
+},
+{
+"guaranteed": false,
+"name": "silver brazing alloy BAg-5",
+"group": "brazing alloy",
+"melting_C": 663.0,
+"liquidus_C": 743.0,
+"condition": "silver 45 %",
+"source": 184
+},
+{
+"guaranteed": false,
+"name": "silver brazing alloy BAg-36",
+"group": "brazing alloy",
+"melting_C": 646.0,
+"liquidus_C": 677.0,
+"condition": "silver 45 %",
+"source": 184
+},
+{
+"guaranteed": false,
+"name": "silver brazing alloy BAg-22",
+"group": "brazing alloy",
+"melting_C": 682.0,
+"liquidus_C": 699.0,
+"condition": "silver 49 %",
+"source": 184
+},
+{
+"guaranteed": false,
+"name": "silver brazing alloy BAg-6",
+"group": "brazing alloy",
+"melting_C": 688.0,
+"liquidus_C": 774.0,
+"condition": "silver 50 %",
+"source": 184
+},
+{
+"guaranteed": false,
+"name": "silver brazing alloy BAg-24",
+"group": "brazing alloy",
+"melting_C": 660.0,
+"liquidus_C": 707.0,
+"condition": "silver 50 %",
+"source": 184
+},
+{
+"guaranteed": false,
+"name": "silver brazing alloy BAg-13",
+"group": "brazing alloy",
+"melting_C": 718.0,
+"liquidus_C": 857.0,
+"condition": "silver 54 %",
+"source": 184
+},
+{
+"guaranteed": false,
+"name": "silver brazing alloy BAg-7",
+"group": "brazing alloy",
+"melting_C": 618.0,
+"liquidus_C": 652.0,
+"condition": "silver 56 %",
+"source": 184
+},
+{
+"guaranteed": false,
+"name": "silver brazing alloy BAg-21",
+"group": "brazing alloy",
+"melting_C": 690.0,
+"liquidus_C": 801.0,
+"condition": "silver 63 %",
+"source": 184
+},
+{
+"guaranteed": false,
+"name": "silver brazing alloy BAg-9",
+"group": "brazing alloy",
+"melting_C": 671.0,
+"liquidus_C": 671.0,
+"condition": "silver 65 %",
+"source": 184
+},
+{
+"guaranteed": false,
+"name": "silver brazing alloy BAg-10",
+"group": "brazing alloy",
+"melting_C": 691.0,
+"liquidus_C": 691.0,
+"condition": "silver 70 %",
+"source": 184
+},
+{
+"guaranteed": false,
+"name": "silver brazing alloy BAg-13a",
+"group": "brazing alloy",
+"melting_C": 771.0,
+"liquidus_C": 771.0,
+"condition": "silver 56 %",
+"source": 184
+},
+{
+"guaranteed": false,
+"name": "silver brazing alloy BAg-18",
+"group": "brazing alloy",
+"melting_C": 602.0,
+"liquidus_C": 602.0,
+"condition": "silver 60 %",
+"source": 184
+},
+{
+"guaranteed": false,
+"name": "silver brazing alloy BAg-8b",
+"group": "brazing alloy",
+"melting_C": 779.0,
+"liquidus_C": 779.0,
+"condition": "silver 71.5 %",
+"source": 184
+},
+{
+"guaranteed": false,
+"name": "silver brazing alloy BAg-8a",
+"group": "brazing alloy",
+"melting_C": 760.0,
+"liquidus_C": 760.0,
+"condition": "silver 71.7 %",
+"source": 184
+},
+{
+"guaranteed": false,
+"name": "silver brazing alloy BAg-8",
+"group": "brazing alloy",
+"melting_C": 779.0,
+"liquidus_C": 779.0,
+"condition": "silver 72 %",
+"source": 184
+},
+{
+"guaranteed": false,
+"name": "silver brazing alloy BAg-23",
+"group": "brazing alloy",
+"melting_C": 970.0,
+"liquidus_C": 970.0,
+"condition": "silver 85 %",
+"source": 184
+},
+{
+"guaranteed": false,
+"name": "silver brazing alloy BAg-19",
+"group": "brazing alloy",
+"melting_C": 891.0,
+"liquidus_C": 891.0,
+"condition": "silver 92.5 %",
+"source": 184
+},
+{
+"guaranteed": false,
+"name": "Grain-oriented silicon steel (~3.25% Si)",
+"group": "soft magnetic",
+"saturation_T": 2.03,
+"source": 185
+},
+{
+"guaranteed": false,
+"name": "Cobalt steel (Fe-Co, Permendur/Hiperco type)",
+"group": "soft magnetic",
+"saturation_T": 2.45,
+"source": 185
+},
+{
+"guaranteed": false,
+"name": "Pure iron (<0.003% C)",
+"group": "soft magnetic",
+"saturation_T": 2.158,
+"source": 185
+},
+{
+"guaranteed": false,
+"name": "50% Ni (Orthonol, Carpenter 49)",
+"group": "soft magnetic",
+"saturation_T": 1.6,
+"source": 185
+},
+{
+"guaranteed": false,
+"name": "Wood's metal",
+"group": "low melting alloy",
+"melting_C": 70,
+"condition": "Bi 50.0, Pb 26.7, Sn 13.3, Cd 10",
+"source": 186
+},
+{
+"guaranteed": false,
+"name": "Rose's metal",
+"group": "low melting alloy",
+"melting_C": 94,
+"liquidus_C": 98,
+"condition": "Bi 50.0, Pb 28.0, Sn 22.0",
+"source": 186
+},
+{
+"guaranteed": false,
+"name": "Field's metal",
+"group": "low melting alloy",
+"melting_C": 60.5,
+"condition": "Bi 32.5, In 51.0, Sn 16.5",
+"source": 186
+},
+{
+"guaranteed": false,
+"name": "Lipowitz's alloy",
+"group": "low melting alloy",
+"melting_C": 70.9,
+"condition": "Bi 49.5, Pb 27.3, Sn 13.1, Cd 10.1",
+"source": 186
+},
+{
+"guaranteed": false,
+"name": "Cerrosafe",
+"group": "low melting alloy",
+"melting_C": 74,
+"condition": "Bi 42.5, Pb 37.7, Sn 11.3, Cd 8.5",
+"source": 186
+},
+{
+"guaranteed": false,
+"name": "Newton's metal",
+"group": "low melting alloy",
+"melting_C": 97,
+"condition": "Bi 50.0, Pb 31.2, Sn 18.8",
+"source": 186
+},
+{
+"guaranteed": false,
+"name": "Lichtenberg's alloy",
+"group": "low melting alloy",
+"melting_C": 92,
+"condition": "Bi 50, Pb 30, Sn 20",
+"source": 186
+},
+{
+"guaranteed": false,
+"name": "Cerrolow 136 (Bi49 Pb18 In21 Sn12)",
+"group": "low melting alloy",
+"melting_C": 58,
+"condition": "Bi 49, Pb 18, In 21, Sn 12",
+"source": 186
+},
+{
+"guaranteed": false,
+"name": "E-glass fibre",
+"group": "fibre",
+"density_kg_m3": 2540.0,
+"E_GPa": 72,
+"tensile_MPa": 3400,
+"elongation_pct": 4.8,
+"source": 187
+},
+{
+"guaranteed": false,
+"name": "S-glass fibre",
+"group": "fibre",
+"density_kg_m3": 2460.0,
+"E_GPa": 87,
+"tensile_MPa": 4600,
+"elongation_pct": 5.4,
+"source": 187
+},
+{
+"guaranteed": false,
+"name": "Aramid (p-aramid, Kevlar) fibre",
+"group": "fibre",
+"density_kg_m3": 1450.0,
+"E_GPa": 124,
+"tensile_MPa": 3600,
+"elongation_pct": 2.0,
+"source": 187
+},
+{
+"guaranteed": false,
+"name": "Carbon HS fibre",
+"group": "fibre",
+"density_kg_m3": 1760.0,
+"E_GPa": 235,
+"tensile_MPa": 3500,
+"elongation_pct": 1.2,
+"source": 187
+},
+{
+"guaranteed": false,
+"name": "Carbon HM fibre",
+"group": "fibre",
+"density_kg_m3": 1800.0,
+"E_GPa": 338,
+"tensile_MPa": 2480,
+"elongation_pct": 0.5,
+"source": 187
+},
+{
+"guaranteed": false,
+"name": "HM polyethylene (UHMWPE) fibre",
+"group": "fibre",
+"density_kg_m3": 970.0,
+"E_GPa": 87,
+"tensile_MPa": 2650,
+"elongation_pct": 3.5,
+"source": 187
+},
+{
+"guaranteed": false,
+"name": "Basalt fibre",
+"group": "fibre",
+"density_kg_m3": 2660.0,
+"E_GPa": 93,
+"tensile_MPa": 4500,
+"elongation_pct": 3.1,
+"source": 187
+},
+{
+"guaranteed": false,
+"name": "Hp 2061 paper phenolic",
+"group": "plastic",
+"density_kg_m3": 1400.0,
+"tensile_MPa": 100,
+"bending_MPa": 150,
+"E_GPa": 7.0,
+"T_max_C": 120,
+"source": 190
+},
+{
+"guaranteed": false,
+"name": "Hgw 2082 cotton phenolic",
+"group": "plastic",
+"density_kg_m3": 1360.0,
+"tensile_MPa": 120,
+"bending_MPa": 150,
+"E_GPa": 8.0,
+"T_max_C": 110,
+"source": 188
+},
+{
+"guaranteed": false,
+"name": "Hgw 2372 glass epoxy",
+"group": "plastic",
+"density_kg_m3": 1830.0,
+"tensile_MPa": 320,
+"bending_MPa": 500,
+"E_GPa": 21.0,
+"T_max_C": 130,
+"source": 189
+},
+{
+"guaranteed": false,
+"name": "AZ91D die cast",
+"group": "magnesium",
+"yield_MPa": 160,
+"tensile_MPa": 230,
+"elongation_pct": 3.0,
+"hardness_HB": 75,
+"E_GPa": 45,
+"density_kg_m3": 1810.0,
+"melting_C": 470.0,
+"liquidus_C": 595.0,
+"source": 191
+},
+{
+"guaranteed": false,
+"name": "AZ81 die cast",
+"group": "magnesium",
+"yield_MPa": 150,
+"tensile_MPa": 220,
+"elongation_pct": 3.0,
+"hardness_HB": 72,
+"E_GPa": 45,
+"density_kg_m3": 1800.0,
+"melting_C": 490.0,
+"liquidus_C": 610.0,
+"source": 191
+},
+{
+"guaranteed": false,
+"name": "AM60B die cast",
+"group": "magnesium",
+"yield_MPa": 130,
+"tensile_MPa": 220,
+"elongation_pct": 6.0,
+"hardness_HB": 62,
+"E_GPa": 45,
+"density_kg_m3": 1800.0,
+"melting_C": 540.0,
+"liquidus_C": 615.0,
+"source": 191
+},
+{
+"guaranteed": false,
+"name": "AM50A die cast",
+"group": "magnesium",
+"yield_MPa": 120,
+"tensile_MPa": 220,
+"elongation_pct": 6.0,
+"hardness_HB": 57,
+"E_GPa": 45,
+"density_kg_m3": 1780.0,
+"melting_C": 543.0,
+"liquidus_C": 620.0,
+"source": 191
+},
+{
+"guaranteed": false,
+"name": "AM20 die cast",
+"group": "magnesium",
+"yield_MPa": 105,
+"tensile_MPa": 220,
+"elongation_pct": 8.0,
+"hardness_HB": 47,
+"E_GPa": 45,
+"density_kg_m3": 1760.0,
+"melting_C": 618.0,
+"liquidus_C": 643.0,
+"source": 191
+},
+{
+"guaranteed": false,
+"name": "AE42 die cast",
+"group": "magnesium",
+"yield_MPa": 140,
+"tensile_MPa": 185,
+"elongation_pct": 8.0,
+"hardness_HB": 57,
+"E_GPa": 45,
+"density_kg_m3": 1780.0,
+"melting_C": 565.0,
+"liquidus_C": 620.0,
+"source": 191
+},
+{
+"guaranteed": false,
+"name": "AS41B die cast",
+"group": "magnesium",
+"yield_MPa": 140,
+"tensile_MPa": 225,
+"elongation_pct": 6.0,
+"hardness_HB": 75,
+"E_GPa": 45,
+"density_kg_m3": 1780.0,
+"melting_C": 565.0,
+"liquidus_C": 620.0,
+"source": 191
+},
+{
+"guaranteed": true,
+"name": "38MnVS6 EN 10267 +AR",
+"group": "forging steel",
+"yield_MPa": 520,
+"tensile_MPa": 800.0,
+"tensile_max_MPa": 950.0,
+"elongation_pct": 12,
+"source": 192,
+"E_GPa": 210,
+"borrowed": [
+"E_GPa",
+"density_kg_m3",
+"expansion_um_mK"
+],
+"density_kg_m3": 7850,
+"expansion_um_mK": 12
+},
+{
+"guaranteed": true,
+"name": "38MnVS6 Ovako 482A +AR round 90<140 mm",
+"group": "forging steel",
+"yield_MPa": 580,
+"tensile_MPa": 850.0,
+"tensile_max_MPa": 1000.0,
+"elongation_pct": 14,
+"source": 192,
+"E_GPa": 210,
+"borrowed": [
+"E_GPa",
+"density_kg_m3",
+"expansion_um_mK"
+],
+"density_kg_m3": 7850,
+"expansion_um_mK": 12
+},
+{
+"guaranteed": true,
+"name": "38MnVS6 Ovako 7221 +AR round 22<120 mm",
+"group": "forging steel",
+"yield_MPa": 580,
+"tensile_MPa": 850.0,
+"tensile_max_MPa": 1000.0,
+"elongation_pct": 12,
+"source": 192,
+"E_GPa": 210,
+"borrowed": [
+"E_GPa",
+"density_kg_m3",
+"expansion_um_mK"
+],
+"density_kg_m3": 7850,
+"expansion_um_mK": 12
+},
+{
+"guaranteed": true,
+"name": "38MnVS6 Ovako SB9857 +AR round 20<95 mm",
+"group": "forging steel",
+"yield_MPa": 580,
+"tensile_MPa": 850.0,
+"tensile_max_MPa": 1000.0,
+"elongation_pct": 14,
+"source": 192,
+"E_GPa": 210,
+"borrowed": [
+"E_GPa",
+"density_kg_m3",
+"expansion_um_mK"
+],
+"density_kg_m3": 7850,
+"expansion_um_mK": 12
+},
+{
+"guaranteed": true,
+"name": "30MnVS6 EN 10267 +AR",
+"group": "forging steel",
+"yield_MPa": 450,
+"tensile_MPa": 700.0,
+"tensile_max_MPa": 900.0,
+"elongation_pct": 14,
+"source": 193,
+"E_GPa": 210,
+"borrowed": [
+"E_GPa",
+"density_kg_m3",
+"expansion_um_mK"
+],
+"density_kg_m3": 7850,
+"expansion_um_mK": 12
+},
+{
+"guaranteed": false,
+"name": "cold bath, ice + CaCl2 hemihydrate",
+"group": "cooling bath",
+"bath_C": -10,
+"condition": "salt to ice 1:2.5",
+"source": 194
+},
+{
+"guaranteed": false,
+"name": "cold bath, ice + NaCl",
+"group": "cooling bath",
+"bath_C": -20,
+"condition": "salt to ice 1:3",
+"source": 194
+},
+{
+"guaranteed": false,
+"name": "cold bath, dry ice + acetone",
+"group": "cooling bath",
+"bath_C": -78,
+"source": 194
+},
+{
+"guaranteed": false,
+"name": "cold bath, dry ice + isopropyl ether",
+"group": "cooling bath",
+"bath_C": -60,
+"source": 194
+},
+{
+"guaranteed": false,
+"name": "cold bath, dry ice + n-octane",
+"group": "cooling bath",
+"bath_C": -56,
+"source": 194
+},
+{
+"guaranteed": false,
+"name": "cold bath, dry ice + acetonitrile",
+"group": "cooling bath",
+"bath_C": -41,
+"source": 194
+},
+{
+"guaranteed": false,
+"name": "cold bath, dry ice + o-xylene",
+"group": "cooling bath",
+"bath_C": -29,
+"source": 194
+},
+{
+"guaranteed": false,
+"name": "cold bath, dry ice + tetrachloroethylene",
+"group": "cooling bath",
+"bath_C": -22,
+"source": 194
+},
+{
+"guaranteed": false,
+"name": "cold bath, dry ice + benzyl alcohol",
+"group": "cooling bath",
+"bath_C": -15,
+"source": 194
+},
+{
+"guaranteed": false,
+"name": "cold bath, dry ice + benzene",
+"group": "cooling bath",
+"bath_C": 5,
+"source": 194
+},
+{
 "name": "Hydrogen",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 0.0898,
-"source": 168
+"source": 195
 },
 {
 "name": "Helium",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 0.179,
-"source": 168
+"source": 195
 },
 {
 "name": "Aerographite",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 0.2,
-"source": 168
+"source": 195
 },
 {
 "name": "Metallic microlattice",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 0.9,
-"source": 168
+"source": 195
 },
 {
 "name": "Aerogel",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 1.0,
-"source": 168
+"source": 195
 },
 {
 "name": "Air",
@@ -11416,7 +15058,7 @@
 "guaranteed": false,
 "condition": "At sea level",
 "density_kg_m3": 1.2,
-"source": 168
+"source": 195
 },
 {
 "name": "Tungsten hexafluoride",
@@ -11424,7 +15066,7 @@
 "guaranteed": false,
 "condition": "One of the heaviest known gases at standard conditions",
 "density_kg_m3": 12.4,
-"source": 168
+"source": 195
 },
 {
 "name": "Styrofoam",
@@ -11432,7 +15074,7 @@
 "guaranteed": false,
 "condition": "Approximate",
 "density_kg_m3": 75.0,
-"source": 168
+"source": 195
 },
 {
 "name": "Cork",
@@ -11440,14 +15082,14 @@
 "guaranteed": false,
 "condition": "Approximate",
 "density_kg_m3": 240.0,
-"source": 168
+"source": 195
 },
 {
 "name": "Pine",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 373.0,
-"source": 168
+"source": 195
 },
 {
 "name": "Lithium",
@@ -11455,7 +15097,7 @@
 "guaranteed": false,
 "condition": "Least dense metal",
 "density_kg_m3": 535.0,
-"source": 168
+"source": 195
 },
 {
 "name": "Wood",
@@ -11463,21 +15105,21 @@
 "guaranteed": false,
 "condition": "Seasoned, typical",
 "density_kg_m3": 700.0,
-"source": 168
+"source": 195
 },
 {
 "name": "Oak",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 710.0,
-"source": 168
+"source": 195
 },
 {
 "name": "Potassium",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 860.0,
-"source": 168
+"source": 195
 },
 {
 "name": "Ice",
@@ -11485,21 +15127,21 @@
 "guaranteed": false,
 "condition": "At temperature <   0   °C",
 "density_kg_m3": 916.7,
-"source": 168
+"source": 195
 },
 {
 "name": "Cooking oil",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 910.0,
-"source": 168
+"source": 195
 },
 {
 "name": "Sodium",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 970.0,
-"source": 168
+"source": 195
 },
 {
 "name": "Water (fresh)",
@@ -11507,7 +15149,7 @@
 "guaranteed": false,
 "condition": "Maximum, occurs at approximately 4   °C",
 "density_kg_m3": 1000.0,
-"source": 168
+"source": 195
 },
 {
 "name": "Water (salt)",
@@ -11515,7 +15157,7 @@
 "guaranteed": false,
 "condition": "Salinity of 3%",
 "density_kg_m3": 1030.0,
-"source": 168
+"source": 195
 },
 {
 "name": "Liquid oxygen",
@@ -11523,14 +15165,14 @@
 "guaranteed": false,
 "condition": "At approximately −219   °C",
 "density_kg_m3": 1141.0,
-"source": 168
+"source": 195
 },
 {
 "name": "Nylon",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 1150.0,
-"source": 168
+"source": 195
 },
 {
 "name": "Plastics",
@@ -11538,21 +15180,21 @@
 "guaranteed": false,
 "condition": "Approximate; for polypropylene and PETE / PVC",
 "density_kg_m3": 1175.0,
-"source": 168
+"source": 195
 },
 {
 "name": "Glycerol",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 1261.0,
-"source": 168
+"source": 195
 },
 {
 "name": "Tetrachloroethene",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 1622.0,
-"source": 168
+"source": 195
 },
 {
 "name": "Sand",
@@ -11560,49 +15202,49 @@
 "guaranteed": false,
 "condition": "Between 1,600 and 2,000",
 "density_kg_m3": 1600.0,
-"source": 168
+"source": 195
 },
 {
 "name": "Beryllium",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 1850.0,
-"source": 168
+"source": 195
 },
 {
 "name": "Concrete",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 2400.0,
-"source": 168
+"source": 195
 },
 {
 "name": "Glass",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 2500.0,
-"source": 168
+"source": 195
 },
 {
 "name": "Quartzite",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 2600.0,
-"source": 168
+"source": 195
 },
 {
 "name": "Granite",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 2700.0,
-"source": 168
+"source": 195
 },
 {
 "name": "Gneiss",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 2700.0,
-"source": 168
+"source": 195
 },
 {
 "name": "Limestone",
@@ -11610,14 +15252,14 @@
 "guaranteed": false,
 "condition": "Compact",
 "density_kg_m3": 2750.0,
-"source": 168
+"source": 195
 },
 {
 "name": "Basalt",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 3000.0,
-"source": 168
+"source": 195
 },
 {
 "name": "Diiodomethane",
@@ -11625,35 +15267,35 @@
 "guaranteed": false,
 "condition": "Liquid at room temperature",
 "density_kg_m3": 3325.0,
-"source": 168
+"source": 195
 },
 {
 "name": "Selenium",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 4800.0,
-"source": 168
+"source": 195
 },
 {
 "name": "Vanadium",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 6100.0,
-"source": 168
+"source": 195
 },
 {
 "name": "Antimony",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 6690.0,
-"source": 168
+"source": 195
 },
 {
 "name": "Tin",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 7310.0,
-"source": 168
+"source": 195
 },
 {
 "name": "Manganese",
@@ -11661,119 +15303,119 @@
 "guaranteed": false,
 "condition": "Approximate",
 "density_kg_m3": 7325.0,
-"source": 168
+"source": 195
 },
 {
 "name": "Mild steel",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 7850.0,
-"source": 168
+"source": 195
 },
 {
 "name": "Niobium",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 8570.0,
-"source": 168
+"source": 195
 },
 {
 "name": "Brass",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 8600.0,
-"source": 168
+"source": 195
 },
 {
 "name": "Cadmium",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 8650.0,
-"source": 168
+"source": 195
 },
 {
 "name": "Cobalt",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 8900.0,
-"source": 168
+"source": 195
 },
 {
 "name": "Bismuth",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 9750.0,
-"source": 168
+"source": 195
 },
 {
 "name": "Molybdenum",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 10220.0,
-"source": 168
+"source": 195
 },
 {
 "name": "Silver",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 10500.0,
-"source": 168
+"source": 195
 },
 {
 "name": "Thorium",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 11700.0,
-"source": 168
+"source": 195
 },
 {
 "name": "Rhodium",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 12410.0,
-"source": 168
+"source": 195
 },
 {
 "name": "Tantalum",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 16600.0,
-"source": 168
+"source": 195
 },
 {
 "name": "Uranium",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 19100.0,
-"source": 168
+"source": 195
 },
 {
 "name": "Tungsten",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 19300.0,
-"source": 168
+"source": 195
 },
 {
 "name": "Plutonium",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 19840.0,
-"source": 168
+"source": 195
 },
 {
 "name": "Rhenium",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 21020.0,
-"source": 168
+"source": 195
 },
 {
 "name": "Iridium",
 "group": "substance",
 "guaranteed": false,
 "density_kg_m3": 22420.0,
-"source": 168
+"source": 195
 },
 {
 "name": "Osmium",
@@ -11781,7 +15423,7 @@
 "guaranteed": false,
 "condition": "Densest natural element on Earth",
 "density_kg_m3": 22570.0,
-"source": 168
+"source": 195
 },
 {
 "name": "Aluminum, rolled",
@@ -11789,7 +15431,7 @@
 "guaranteed": false,
 "sound_m_s": 6420.0,
 "bar_sound_m_s": 5000.0,
-"source": 169
+"source": 196
 },
 {
 "name": "Antimony",
@@ -11797,7 +15439,7 @@
 "guaranteed": false,
 "condition": "along a thin bar",
 "sound_m_s": 3400.0,
-"source": 169
+"source": 196
 },
 {
 "name": "Beryllium",
@@ -11805,7 +15447,7 @@
 "guaranteed": false,
 "sound_m_s": 12890.0,
 "bar_sound_m_s": 12870.0,
-"source": 169
+"source": 196
 },
 {
 "name": "Bismut",
@@ -11813,7 +15455,7 @@
 "guaranteed": false,
 "sound_m_s": 2180.0,
 "bar_sound_m_s": 1790.0,
-"source": 169
+"source": 196
 },
 {
 "name": "Brass (70% Cu, 30% Zn)",
@@ -11821,14 +15463,14 @@
 "guaranteed": false,
 "sound_m_s": 4700.0,
 "bar_sound_m_s": 3480.0,
-"source": 169
+"source": 196
 },
 {
 "name": "Brick",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 4200.0,
-"source": 169
+"source": 196
 },
 {
 "name": "Cadmium",
@@ -11836,14 +15478,14 @@
 "guaranteed": false,
 "sound_m_s": 2780.0,
 "bar_sound_m_s": 2400.0,
-"source": 169
+"source": 196
 },
 {
 "name": "Concrete",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 3700.0,
-"source": 169
+"source": 196
 },
 {
 "name": "Constantan",
@@ -11851,7 +15493,7 @@
 "guaranteed": false,
 "sound_m_s": 5177.0,
 "bar_sound_m_s": 4270.0,
-"source": 169
+"source": 196
 },
 {
 "name": "Copper, annealed",
@@ -11859,7 +15501,7 @@
 "guaranteed": false,
 "sound_m_s": 4760.0,
 "bar_sound_m_s": 3810.0,
-"source": 169
+"source": 196
 },
 {
 "name": "Copper, rolled",
@@ -11867,21 +15509,21 @@
 "guaranteed": false,
 "sound_m_s": 5010.0,
 "bar_sound_m_s": 3750.0,
-"source": 169
+"source": 196
 },
 {
 "name": "Cork",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 518.0,
-"source": 169
+"source": 196
 },
 {
 "name": "Diamond",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 12000.0,
-"source": 169
+"source": 196
 },
 {
 "name": "Duralumin",
@@ -11889,7 +15531,7 @@
 "guaranteed": false,
 "sound_m_s": 6320.0,
 "bar_sound_m_s": 5150.0,
-"source": 169
+"source": 196
 },
 {
 "name": "Glass, heavy silicate flint",
@@ -11897,7 +15539,7 @@
 "guaranteed": false,
 "sound_m_s": 3980.0,
 "bar_sound_m_s": 3720.0,
-"source": 169
+"source": 196
 },
 {
 "name": "Glass, light borate crown",
@@ -11905,7 +15547,7 @@
 "guaranteed": false,
 "sound_m_s": 5100.0,
 "bar_sound_m_s": 4540.0,
-"source": 169
+"source": 196
 },
 {
 "name": "Glass, pyrex",
@@ -11913,7 +15555,7 @@
 "guaranteed": false,
 "sound_m_s": 5640.0,
 "bar_sound_m_s": 5140.0,
-"source": 169
+"source": 196
 },
 {
 "name": "Gold, hard drawn",
@@ -11921,14 +15563,14 @@
 "guaranteed": false,
 "sound_m_s": 3240.0,
 "bar_sound_m_s": 2030.0,
-"source": 169
+"source": 196
 },
 {
 "name": "Granite",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 5950.0,
-"source": 169
+"source": 196
 },
 {
 "name": "Iridium",
@@ -11936,7 +15578,7 @@
 "guaranteed": false,
 "condition": "along a thin bar",
 "sound_m_s": 4790.0,
-"source": 169
+"source": 196
 },
 {
 "name": "Iron, cast",
@@ -11944,7 +15586,7 @@
 "guaranteed": false,
 "sound_m_s": 4994.0,
 "bar_sound_m_s": 4480.0,
-"source": 169
+"source": 196
 },
 {
 "name": "Iron, electrolytic",
@@ -11952,7 +15594,7 @@
 "guaranteed": false,
 "sound_m_s": 5950.0,
 "bar_sound_m_s": 5120.0,
-"source": 169
+"source": 196
 },
 {
 "name": "Ivory",
@@ -11960,7 +15602,7 @@
 "guaranteed": false,
 "condition": "along a thin bar",
 "sound_m_s": 3010.0,
-"source": 169
+"source": 196
 },
 {
 "name": "Lead, annealed",
@@ -11968,7 +15610,7 @@
 "guaranteed": false,
 "sound_m_s": 2160.0,
 "bar_sound_m_s": 1190.0,
-"source": 169
+"source": 196
 },
 {
 "name": "Lead, rolled",
@@ -11976,7 +15618,7 @@
 "guaranteed": false,
 "sound_m_s": 1960.0,
 "bar_sound_m_s": 1210.0,
-"source": 169
+"source": 196
 },
 {
 "name": "Lucite",
@@ -11984,7 +15626,7 @@
 "guaranteed": false,
 "sound_m_s": 2680.0,
 "bar_sound_m_s": 1840.0,
-"source": 169
+"source": 196
 },
 {
 "name": "Magnesium, annealed",
@@ -11992,7 +15634,7 @@
 "guaranteed": false,
 "sound_m_s": 5770.0,
 "bar_sound_m_s": 4940.0,
-"source": 169
+"source": 196
 },
 {
 "name": "Manganese",
@@ -12000,7 +15642,7 @@
 "guaranteed": false,
 "sound_m_s": 4660.0,
 "bar_sound_m_s": 3830.0,
-"source": 169
+"source": 196
 },
 {
 "name": "Marble",
@@ -12008,7 +15650,7 @@
 "guaranteed": false,
 "condition": "along a thin bar",
 "sound_m_s": 3810.0,
-"source": 169
+"source": 196
 },
 {
 "name": "Molybdenum",
@@ -12016,7 +15658,7 @@
 "guaranteed": false,
 "sound_m_s": 6250.0,
 "bar_sound_m_s": 5400.0,
-"source": 169
+"source": 196
 },
 {
 "name": "Monel",
@@ -12024,7 +15666,7 @@
 "guaranteed": false,
 "sound_m_s": 5350.0,
 "bar_sound_m_s": 4400.0,
-"source": 169
+"source": 196
 },
 {
 "name": "Nickel",
@@ -12032,7 +15674,7 @@
 "guaranteed": false,
 "sound_m_s": 6040.0,
 "bar_sound_m_s": 4900.0,
-"source": 169
+"source": 196
 },
 {
 "name": "Nylon 6/6",
@@ -12040,7 +15682,7 @@
 "guaranteed": false,
 "sound_m_s": 2620.0,
 "bar_sound_m_s": 1800.0,
-"source": 169
+"source": 196
 },
 {
 "name": "Platinum",
@@ -12048,7 +15690,7 @@
 "guaranteed": false,
 "sound_m_s": 3260.0,
 "bar_sound_m_s": 2800.0,
-"source": 169
+"source": 196
 },
 {
 "name": "Polyethylene",
@@ -12056,7 +15698,7 @@
 "guaranteed": false,
 "sound_m_s": 1950.0,
 "bar_sound_m_s": 920.0,
-"source": 169
+"source": 196
 },
 {
 "name": "Polystyrene",
@@ -12064,28 +15706,28 @@
 "guaranteed": false,
 "sound_m_s": 2350.0,
 "bar_sound_m_s": 1840.0,
-"source": 169
+"source": 196
 },
 {
 "name": "Rubber, butyl",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 1830.0,
-"source": 169
+"source": 196
 },
 {
 "name": "Rubber, gum",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 1550.0,
-"source": 169
+"source": 196
 },
 {
 "name": "Rubber, neoprene",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 1600.0,
-"source": 169
+"source": 196
 },
 {
 "name": "Silica, fused",
@@ -12093,7 +15735,7 @@
 "guaranteed": false,
 "sound_m_s": 5968.0,
 "bar_sound_m_s": 5760.0,
-"source": 169
+"source": 196
 },
 {
 "name": "Silver",
@@ -12101,7 +15743,7 @@
 "guaranteed": false,
 "sound_m_s": 3650.0,
 "bar_sound_m_s": 2680.0,
-"source": 169
+"source": 196
 },
 {
 "name": "Slate",
@@ -12109,7 +15751,7 @@
 "guaranteed": false,
 "condition": "along a thin bar",
 "sound_m_s": 4510.0,
-"source": 169
+"source": 196
 },
 {
 "name": "Steel (1% C)",
@@ -12117,7 +15759,7 @@
 "guaranteed": false,
 "sound_m_s": 5940.0,
 "bar_sound_m_s": 5180.0,
-"source": 169
+"source": 196
 },
 {
 "name": "Steel, stainless",
@@ -12125,7 +15767,7 @@
 "guaranteed": false,
 "sound_m_s": 5790.0,
 "bar_sound_m_s": 5000.0,
-"source": 169
+"source": 196
 },
 {
 "name": "Tantalium",
@@ -12133,7 +15775,7 @@
 "guaranteed": false,
 "condition": "along a thin bar",
 "sound_m_s": 3350.0,
-"source": 169
+"source": 196
 },
 {
 "name": "Tin, rolled",
@@ -12141,7 +15783,7 @@
 "guaranteed": false,
 "sound_m_s": 3320.0,
 "bar_sound_m_s": 2730.0,
-"source": 169
+"source": 196
 },
 {
 "name": "Titanium",
@@ -12149,7 +15791,7 @@
 "guaranteed": false,
 "sound_m_s": 6070.0,
 "bar_sound_m_s": 5090.0,
-"source": 169
+"source": 196
 },
 {
 "name": "Tungsten, annealed",
@@ -12157,7 +15799,7 @@
 "guaranteed": false,
 "sound_m_s": 5220.0,
 "bar_sound_m_s": 4620.0,
-"source": 169
+"source": 196
 },
 {
 "name": "Tungsten, drawn",
@@ -12165,7 +15807,7 @@
 "guaranteed": false,
 "sound_m_s": 5410.0,
 "bar_sound_m_s": 4320.0,
-"source": 169
+"source": 196
 },
 {
 "name": "Tungsten carbide",
@@ -12173,14 +15815,14 @@
 "guaranteed": false,
 "sound_m_s": 6655.0,
 "bar_sound_m_s": 6220.0,
-"source": 169
+"source": 196
 },
 {
 "name": "Wood (hard)",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 3960.0,
-"source": 169
+"source": 196
 },
 {
 "name": "Acetic acid",
@@ -12188,7 +15830,7 @@
 "guaranteed": false,
 "condition": "at 19.6 C",
 "sound_m_s": 1173.0,
-"source": 170
+"source": 197
 },
 {
 "name": "Acetone",
@@ -12196,7 +15838,7 @@
 "guaranteed": false,
 "condition": "at 25 C",
 "sound_m_s": 1170.0,
-"source": 170
+"source": 197
 },
 {
 "name": "Alcohol, ethyl (ethanol)",
@@ -12204,7 +15846,7 @@
 "guaranteed": false,
 "condition": "at 25 C",
 "sound_m_s": 1144.0,
-"source": 170
+"source": 197
 },
 {
 "name": "Alcohol, methyl",
@@ -12212,14 +15854,14 @@
 "guaranteed": false,
 "condition": "at 25 C",
 "sound_m_s": 1103.0,
-"source": 170
+"source": 197
 },
 {
 "name": "Alcohol, propyl",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 1205.0,
-"source": 170
+"source": 197
 },
 {
 "name": "Aniline",
@@ -12227,14 +15869,14 @@
 "guaranteed": false,
 "condition": "at 25 C",
 "sound_m_s": 1640.0,
-"source": 170
+"source": 197
 },
 {
 "name": "Argon (-243 o C)",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 840.0,
-"source": 170
+"source": 197
 },
 {
 "name": "Benzene",
@@ -12242,7 +15884,7 @@
 "guaranteed": false,
 "condition": "at 25 C",
 "sound_m_s": 1298.0,
-"source": 170
+"source": 197
 },
 {
 "name": "Bromobenzene",
@@ -12250,7 +15892,7 @@
 "guaranteed": false,
 "condition": "at 20 C",
 "sound_m_s": 1169.0,
-"source": 170
+"source": 197
 },
 {
 "name": "Bismuth",
@@ -12258,14 +15900,14 @@
 "guaranteed": false,
 "condition": "at 280 C",
 "sound_m_s": 1651.0,
-"source": 170
+"source": 197
 },
 {
 "name": "Butane (-0.5 o C)",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 1038.0,
-"source": 170
+"source": 197
 },
 {
 "name": "1-Butanol",
@@ -12273,7 +15915,7 @@
 "guaranteed": false,
 "condition": "at 20 C",
 "sound_m_s": 1262.0,
-"source": 170
+"source": 197
 },
 {
 "name": "Caesium",
@@ -12281,14 +15923,14 @@
 "guaranteed": false,
 "condition": "at 40 C",
 "sound_m_s": 980.0,
-"source": 170
+"source": 197
 },
 {
 "name": "Carbon bisulfide",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 1160.0,
-"source": 170
+"source": 197
 },
 {
 "name": "Carbon disulfide",
@@ -12296,7 +15938,7 @@
 "guaranteed": false,
 "condition": "at 25 C",
 "sound_m_s": 1242.0,
-"source": 170
+"source": 197
 },
 {
 "name": "Carbon tetrachloride (Tetrachloromethane)",
@@ -12304,14 +15946,14 @@
 "guaranteed": false,
 "condition": "at 25 C",
 "sound_m_s": 930.0,
-"source": 170
+"source": 197
 },
 {
 "name": "Castor oil",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 1474.0,
-"source": 170
+"source": 197
 },
 {
 "name": "Chloroform",
@@ -12319,7 +15961,7 @@
 "guaranteed": false,
 "condition": "at 25 C",
 "sound_m_s": 984.0,
-"source": 170
+"source": 197
 },
 {
 "name": "Chlorobenzene",
@@ -12327,7 +15969,7 @@
 "guaranteed": false,
 "condition": "at 25 C",
 "sound_m_s": 1270.0,
-"source": 170
+"source": 197
 },
 {
 "name": "Cyclohexane",
@@ -12335,7 +15977,7 @@
 "guaranteed": false,
 "condition": "at 20 C",
 "sound_m_s": 1280.0,
-"source": 170
+"source": 197
 },
 {
 "name": "Cyclohexanol",
@@ -12343,7 +15985,7 @@
 "guaranteed": false,
 "condition": "at 25 C",
 "sound_m_s": 1465.0,
-"source": 170
+"source": 197
 },
 {
 "name": "1-Decene",
@@ -12351,7 +15993,7 @@
 "guaranteed": false,
 "condition": "at 20 C",
 "sound_m_s": 1250.0,
-"source": 170
+"source": 197
 },
 {
 "name": "Diethyl-ether",
@@ -12359,14 +16001,14 @@
 "guaranteed": false,
 "condition": "at 25 C",
 "sound_m_s": 951.0,
-"source": 170
+"source": 197
 },
 {
 "name": "Ethane (-88.6 o C)",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 1316.0,
-"source": 170
+"source": 197
 },
 {
 "name": "Ethanol",
@@ -12374,21 +16016,21 @@
 "guaranteed": false,
 "condition": "at 20 C",
 "sound_m_s": 1159.0,
-"source": 170
+"source": 197
 },
 {
 "name": "Ether",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 985.0,
-"source": 170
+"source": 197
 },
 {
 "name": "Ethylene (-103.8 o C)",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 1307.0,
-"source": 170
+"source": 197
 },
 {
 "name": "Ethylene glycol",
@@ -12396,7 +16038,7 @@
 "guaranteed": false,
 "condition": "at 25 C",
 "sound_m_s": 1660.0,
-"source": 170
+"source": 197
 },
 {
 "name": "Fluorbenzene",
@@ -12404,14 +16046,14 @@
 "guaranteed": false,
 "condition": "at 20 C",
 "sound_m_s": 1183.0,
-"source": 170
+"source": 197
 },
 {
 "name": "Glycerine",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 1920.0,
-"source": 170
+"source": 197
 },
 {
 "name": "Glycerol (glycerine)",
@@ -12419,28 +16061,28 @@
 "guaranteed": false,
 "condition": "at 25 C",
 "sound_m_s": 1920.0,
-"source": 170
+"source": 197
 },
 {
 "name": "Helium (-269 o C)",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 180.0,
-"source": 170
+"source": 197
 },
 {
 "name": "Heptane",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 1138.0,
-"source": 170
+"source": 197
 },
 {
 "name": "Hexane",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 1203.0,
-"source": 170
+"source": 197
 },
 {
 "name": "n-Hexanol",
@@ -12448,14 +16090,14 @@
 "guaranteed": false,
 "condition": "at 25 C",
 "sound_m_s": 1303.0,
-"source": 170
+"source": 197
 },
 {
 "name": "Hydrogen (-255 o C)",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 1246.0,
-"source": 170
+"source": 197
 },
 {
 "name": "Indium",
@@ -12463,7 +16105,7 @@
 "guaranteed": false,
 "condition": "at 160 C",
 "sound_m_s": 2313.0,
-"source": 170
+"source": 197
 },
 {
 "name": "Iodobenzne",
@@ -12471,14 +16113,14 @@
 "guaranteed": false,
 "condition": "at 20 C",
 "sound_m_s": 1114.0,
-"source": 170
+"source": 197
 },
 {
 "name": "Kerosene",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 1324.0,
-"source": 170
+"source": 197
 },
 {
 "name": "Lead",
@@ -12486,7 +16128,7 @@
 "guaranteed": false,
 "condition": "at 340 C",
 "sound_m_s": 1766.0,
-"source": 170
+"source": 197
 },
 {
 "name": "Mercury",
@@ -12494,14 +16136,14 @@
 "guaranteed": false,
 "condition": "at 25 C",
 "sound_m_s": 1450.0,
-"source": 170
+"source": 197
 },
 {
 "name": "Methane (-170 o C)",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 1420.0,
-"source": 170
+"source": 197
 },
 {
 "name": "Methanol",
@@ -12509,7 +16151,7 @@
 "guaranteed": false,
 "condition": "at 20 C",
 "sound_m_s": 1116.0,
-"source": 170
+"source": 197
 },
 {
 "name": "Napthalene",
@@ -12517,14 +16159,14 @@
 "guaranteed": false,
 "condition": "at 100 C",
 "sound_m_s": 1248.0,
-"source": 170
+"source": 197
 },
 {
 "name": "Neon (-243 o C)",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 540.0,
-"source": 170
+"source": 197
 },
 {
 "name": "Nitrobenzene",
@@ -12532,21 +16174,21 @@
 "guaranteed": false,
 "condition": "at 25 C",
 "sound_m_s": 1463.0,
-"source": 170
+"source": 197
 },
 {
 "name": "Nitrogen (-195.8 o C)",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 851.0,
-"source": 170
+"source": 197
 },
 {
 "name": "Octane",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 1171.0,
-"source": 170
+"source": 197
 },
 {
 "name": "Oil (castor)",
@@ -12554,7 +16196,7 @@
 "guaranteed": false,
 "condition": "at 25 C",
 "sound_m_s": 1490.0,
-"source": 170
+"source": 197
 },
 {
 "name": "Oil (lubricating)",
@@ -12562,14 +16204,14 @@
 "guaranteed": false,
 "condition": "at 25 C",
 "sound_m_s": 1461.0,
-"source": 170
+"source": 197
 },
 {
 "name": "Oxygen (-202 o C)",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 1056.0,
-"source": 170
+"source": 197
 },
 {
 "name": "Pentane",
@@ -12577,14 +16219,14 @@
 "guaranteed": false,
 "condition": "at 20 C",
 "sound_m_s": 1036.0,
-"source": 170
+"source": 197
 },
 {
 "name": "Petroleum",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 1330.0,
-"source": 170
+"source": 197
 },
 {
 "name": "Potassium",
@@ -12592,7 +16234,7 @@
 "guaranteed": false,
 "condition": "at 80 C",
 "sound_m_s": 1869.0,
-"source": 170
+"source": 197
 },
 {
 "name": "n-Pentanol",
@@ -12600,21 +16242,21 @@
 "guaranteed": false,
 "condition": "at 25 C",
 "sound_m_s": 1277.0,
-"source": 170
+"source": 197
 },
 {
 "name": "Phenol",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 1274.0,
-"source": 170
+"source": 197
 },
 {
 "name": "Propane (-42.1 o C)",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 1161.0,
-"source": 170
+"source": 197
 },
 {
 "name": "n-Propanol",
@@ -12622,7 +16264,7 @@
 "guaranteed": false,
 "condition": "at 25 C",
 "sound_m_s": 1207.0,
-"source": 170
+"source": 197
 },
 {
 "name": "Pyridine",
@@ -12630,7 +16272,7 @@
 "guaranteed": false,
 "condition": "at 25 C",
 "sound_m_s": 1417.0,
-"source": 170
+"source": 197
 },
 {
 "name": "Rubidium",
@@ -12638,7 +16280,7 @@
 "guaranteed": false,
 "condition": "at 50 C",
 "sound_m_s": 1247.0,
-"source": 170
+"source": 197
 },
 {
 "name": "Sodium",
@@ -12646,7 +16288,7 @@
 "guaranteed": false,
 "condition": "at 110 C",
 "sound_m_s": 2520.0,
-"source": 170
+"source": 197
 },
 {
 "name": "Tin",
@@ -12654,7 +16296,7 @@
 "guaranteed": false,
 "condition": "at 240 C",
 "sound_m_s": 2471.0,
-"source": 170
+"source": 197
 },
 {
 "name": "Toluene",
@@ -12662,49 +16304,49 @@
 "guaranteed": false,
 "condition": "at 25 C",
 "sound_m_s": 1306.0,
-"source": 170
+"source": 197
 },
 {
 "name": "Turpentine",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 1240.0,
-"source": 170
+"source": 197
 },
 {
 "name": "Water",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 1493.0,
-"source": 170
+"source": 197
 },
 {
 "name": "Water, 0 o C",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 1402.0,
-"source": 170
+"source": 197
 },
 {
 "name": "Water, 20 o C",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 1482.0,
-"source": 170
+"source": 197
 },
 {
 "name": "Water, sea with 3.5% salinity",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 1533.0,
-"source": 170
+"source": 197
 },
 {
 "name": "Water, sea with 3.5% salinity , 20 o C",
 "group": "substance",
 "guaranteed": false,
 "sound_m_s": 1522.0,
-"source": 170
+"source": 197
 },
 {
 "name": "Zinc",
@@ -12712,14 +16354,14 @@
 "guaranteed": false,
 "condition": "at 450 C",
 "sound_m_s": 2780.0,
-"source": 170
+"source": 197
 },
 {
 "name": "Anthracite coal",
 "group": "fuel",
 "guaranteed": false,
 "HHV_MJ_kg": 32.6,
-"source": 171
+"source": 198
 },
 {
 "name": "Bituminous coal",
@@ -12727,14 +16369,14 @@
 "guaranteed": false,
 "LHV_MJ_kg": 29.0,
 "HHV_MJ_kg": 30.2,
-"source": 171
+"source": 198
 },
 {
 "name": "Carbon",
 "group": "fuel",
 "guaranteed": false,
 "HHV_MJ_kg": 32.8,
-"source": 171
+"source": 198
 },
 {
 "name": "Charcoal",
@@ -12742,42 +16384,42 @@
 "guaranteed": false,
 "LHV_MJ_kg": 28.4,
 "HHV_MJ_kg": 29.6,
-"source": 171
+"source": 198
 },
 {
 "name": "Coke",
 "group": "fuel",
 "guaranteed": false,
 "HHV_MJ_kg": 26.0,
-"source": 171
+"source": 198
 },
 {
 "name": "Lignite (brown coal)",
 "group": "fuel",
 "guaranteed": false,
 "HHV_MJ_kg": 14.0,
-"source": 171
+"source": 198
 },
 {
 "name": "Peat",
 "group": "fuel",
 "guaranteed": false,
 "HHV_MJ_kg": 17.0,
-"source": 171
+"source": 198
 },
 {
 "name": "Semi anthracite",
 "group": "fuel",
 "guaranteed": false,
 "HHV_MJ_kg": 29.5,
-"source": 171
+"source": 198
 },
 {
 "name": "Sub-Bituminous coal",
 "group": "fuel",
 "guaranteed": false,
 "HHV_MJ_kg": 24.4,
-"source": 171
+"source": 198
 },
 {
 "name": "Sulfur (s)",
@@ -12785,7 +16427,7 @@
 "guaranteed": false,
 "LHV_MJ_kg": 9.2,
 "HHV_MJ_kg": 9.2,
-"source": 171
+"source": 198
 },
 {
 "name": "Wood (dry)",
@@ -12794,7 +16436,7 @@
 "LHV_MJ_kg": 15.4,
 "HHV_MJ_kg": 16.2,
 "density_kg_m3": 701.0,
-"source": 171
+"source": 198
 },
 {
 "name": "Diesel fuel",
@@ -12803,161 +16445,161 @@
 "LHV_MJ_kg": 42.6,
 "HHV_MJ_kg": 45.6,
 "density_kg_m3": 846.0,
-"source": 171
+"source": 198
 },
 {
 "name": "Potassium",
 "group": "mineral",
 "guaranteed": false,
 "mohs": 0.2,
-"source": 172
+"source": 199
 },
 {
 "name": "Lithium",
 "group": "mineral",
 "guaranteed": false,
 "mohs": 0.5,
-"source": 172
+"source": 199
 },
 {
 "name": "Hardwood",
 "group": "mineral",
 "guaranteed": false,
 "mohs": 2.0,
-"source": 172
+"source": 199
 },
 {
 "name": "Plastic",
 "group": "mineral",
 "guaranteed": false,
 "mohs": 2.0,
-"source": 172
+"source": 199
 },
 {
 "name": "Brass",
 "group": "mineral",
 "guaranteed": false,
 "mohs": 3.0,
-"source": 172
+"source": 199
 },
 {
 "name": "Adamite",
 "group": "mineral",
 "guaranteed": false,
 "mohs": 3.5,
-"source": 172
+"source": 199
 },
 {
 "name": "Sphalerite",
 "group": "mineral",
 "guaranteed": false,
 "mohs": 3.5,
-"source": 172
+"source": 199
 },
 {
 "name": "Ordinary steel",
 "group": "mineral",
 "guaranteed": false,
 "mohs": 4.0,
-"source": 172
+"source": 199
 },
 {
 "name": "Colemanite",
 "group": "mineral",
 "guaranteed": false,
 "mohs": 4.5,
-"source": 172
+"source": 199
 },
 {
 "name": "Goethite",
 "group": "mineral",
 "guaranteed": false,
 "mohs": 5.0,
-"source": 172
+"source": 199
 },
 {
 "name": "Glass",
 "group": "mineral",
 "guaranteed": false,
 "mohs": 5.5,
-"source": 172
+"source": 199
 },
 {
 "name": "Opal",
 "group": "mineral",
 "guaranteed": false,
 "mohs": 5.5,
-"source": 172
+"source": 199
 },
 {
 "name": "Rhodium",
 "group": "mineral",
 "guaranteed": false,
 "mohs": 6.0,
-"source": 172
+"source": 199
 },
 {
 "name": "Rutile",
 "group": "mineral",
 "guaranteed": false,
 "mohs": 6.0,
-"source": 172
+"source": 199
 },
 {
 "name": "Jadeite",
 "group": "mineral",
 "guaranteed": false,
 "mohs": 6.5,
-"source": 172
+"source": 199
 },
 {
 "name": "Porcelain",
 "group": "mineral",
 "guaranteed": false,
 "mohs": 7.0,
-"source": 172
+"source": 199
 },
 {
 "name": "Garnet",
 "group": "mineral",
 "guaranteed": false,
 "mohs": 7.0,
-"source": 172
+"source": 199
 },
 {
 "name": "Tungsten",
 "group": "mineral",
 "guaranteed": false,
 "mohs": 7.5,
-"source": 172
+"source": 199
 },
 {
 "name": "Emerald",
 "group": "mineral",
 "guaranteed": false,
 "mohs": 7.5,
-"source": 172
+"source": 199
 },
 {
 "name": "Sapphire",
 "group": "mineral",
 "guaranteed": false,
 "mohs": 9.0,
-"source": 172
+"source": 199
 },
 {
 "name": "Moissanite",
 "group": "mineral",
 "guaranteed": false,
 "mohs": 9.0,
-"source": 172
+"source": 199
 },
 {
 "name": "Boron",
 "group": "mineral",
 "guaranteed": false,
 "mohs": 9.5,
-"source": 172
+"source": 199
 }
 ],
 "sliding": {

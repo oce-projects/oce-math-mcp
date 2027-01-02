@@ -717,3 +717,85 @@ def _silent(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     _set(ctx, out, {"d1 d2 C width_needed": "m", "v": "m/s", "pull": "N"})
     ctx.formatted = sentence(said)
     return out
+
+
+@op("cycloidal_teeth", ("m", "z_wheel", "z_pinion", "rolling_share", "pinion_thickness", "count"))
+def _clock(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
+    m, z1, z2 = need(p, "m", "length"), _count(p, "z_wheel", lo=6), _count(p, "z_pinion", lo=6)
+    n = _count(p, "count", 9, lo=4)
+    big, small = m * z1 / 2, m * z2 / 2
+    roll = small * share(
+        p, "rolling_share", 0.5
+    )  # radius of the circle that draws the faces; half of the pinion: straight radial flanks
+    leaf = (
+        _opt(p, "pinion_thickness", None, 1.25 if z2 <= 10 else 1.35) * m
+    )  # the leaf is thinner than the tooth of the wheel
+    wheel = math.pi / 2 * m
+    play = math.pi * m - wheel - leaf
+    if play < 0.05 * m:
+        raise _bad(
+            "params.pinion_thickness, in modules, leaves no room for the tooth of the wheel: at most 1.5."
+        )
+
+    def face(t: np.ndarray) -> np.ndarray:
+        """Epicycloid on the pitch circle of the wheel: it leaves the circle at the angle 0."""
+        k = (big + roll) / roll
+        return np.column_stack(
+            [
+                (big + roll) * np.cos(t) - roll * np.cos(k * t),
+                (big + roll) * np.sin(t) - roll * np.sin(k * t),
+            ]
+        )
+
+    half = wheel / 2 / big  # half angle of the tooth on the pitch circle
+    # the two faces meet where the curve has turned by half of the tooth
+    grid = np.linspace(0, math.pi * roll / big, 4000)
+    pts = face(grid)
+    turned = np.arctan2(pts[:, 1], pts[:, 0])
+    past = np.nonzero(turned >= half)[0]
+    end = (
+        float(np.interp(half, turned[: past[0] + 1], grid[: past[0] + 1]))
+        if len(past)
+        else float(grid[-1])
+    )
+    sharp = float(np.linalg.norm(face(np.array([end]))[0])) - big
+    top = 0.95 * sharp  # the point is rounded off
+    rise = np.linalg.norm(pts, axis=1) - big
+    stop = float(np.interp(top, rise[: max(2, len(rise))], grid))
+    flank = face(np.linspace(0, stop, n))
+    # from the axis of the tooth: turn the curve so that the tooth is symmetric on x
+    c, s = math.cos(-half), math.sin(-half)
+    flank = flank @ np.array([[c, s], [-s, c]])
+    out: dict[str, Any] = {
+        "ratio": z1 / z2, "C": big + small, "wheel_d": 2 * big, "pinion_d": 2 * small, "wheel_outside": 2 * (big + top),
+        "wheel_root": 2 * (big - 1.57 * m),
+        "wheel_tooth": wheel, "pinion_leaf": leaf, "play": play,
+        "pinion_outside": 2 * small + (1.34 if z2 <= 10 else 1.6) * m, "pinion_root": 2 * (small - top - 0.4 * m),
+        "face": flank.tolist(),
+    }  # fmt: skip
+    out["pinion_root"] = max(out["pinion_root"], 0.0)
+    said = [
+        f"wheel {_mm(2 * big)} mm, {_mm(out['wheel_outside'])} outside, tooth {_mm(wheel, 4)} mm",
+        f"pinion {_mm(2 * small)} mm, {_mm(out['pinion_outside'])} outside, leaf {_mm(leaf, 4)} mm",
+        f"axes at {_mm(out['C'])} mm",
+    ]
+    if z2 < 10:
+        ctx.warn(
+            "With fewer than 10 leaves the tooth touches before the line of the axes: more friction. Better 10 or 12 leaves."
+        )
+    if roll != small / 2:
+        ctx.warn("The flanks of the pinion are straight and radial only with rolling_share 0.5.")
+    ctx.warn(
+        "The ratio is exact only at the right distance of the axes, unlike the involute. "
+        "The wheel always drives: clocks and cast gears, never loads and speed."
+    )
+    ctx.formula = "faces: epicycloid of a circle half as large as the pinion; flanks: radii; wheel tooth pi m / 2"
+    _set(
+        ctx,
+        out,
+        {
+            "C wheel_d pinion_d wheel_outside wheel_root wheel_tooth pinion_leaf play pinion_outside pinion_root face": "m"
+        },
+    )
+    ctx.formatted = sentence(said)
+    return out

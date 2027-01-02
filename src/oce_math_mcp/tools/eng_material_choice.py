@@ -27,6 +27,8 @@ _PROPS: dict[str, tuple[float, str, str]] = {
     "yield_MPa": (1e6, "Pa", "yield {} MPa"),
     "tensile_MPa": (1e6, "Pa", "tensile {} MPa"),
     "tensile_max_MPa": (1e6, "Pa", "at most {} MPa"),
+    "yield_max_MPa": (1e6, "Pa", "yield at most {} MPa"),
+    "bending_MPa": (1e6, "Pa", "bending strength {} MPa"),
     "compressive_MPa": (1e6, "Pa", "compressive {} MPa"),
     "shear_MPa": (1e6, "Pa", "shear {} MPa"),
     "elongation_pct": (1, "%", "elongation {} %"),
@@ -34,6 +36,7 @@ _PROPS: dict[str, tuple[float, str, str]] = {
     "hardness_HB": (1, "HB", "{} HB"),
     "hardness_max_HB": (1, "HB", "at most {} HB"),
     "hardness_HRC": (1, "HRC", "up to {} HRC"),
+    "hardness_HRA": (1, "HRA", "{} HRA"),
     "shore_D": (1, "Shore D", "{} Shore D"),
     "shore_A_min": (1, "Shore A", "from {} Shore A"),
     "shore_A_max": (1, "Shore A", "to {} Shore A"),
@@ -47,12 +50,20 @@ _PROPS: dict[str, tuple[float, str, str]] = {
     "sound_m_s": (1, "m/s", "sound {} m/s"),
     "bar_sound_m_s": (1, "m/s", "along a thin bar {} m/s"),
     "melting_C": (1, "C", "melts at {} C"),
+    "liquidus_C": (1, "C", "liquid at {} C"),
+    "boiling_C": (1, "C", "boils at {} C"),
+    "bath_C": (1, "C", "bath at {} C"),
     "glass_C": (1, "C", "glass transition {} C"),
     "HDT_C": (1, "C", "deflection temperature {} C"),
     "T_min_C": (1, "C", "from {} C"),
     "T_max_C": (1, "C", "in service to {} C"),
     "T_short_C": (1, "C", "short time {} C"),
     "water_pct": (1, "%", "takes {} % of water"),
+    "atomic_number": (1, "1", "number {}"),
+    "electronegativity": (1, "1", "electronegativity {}"),
+    "saturation_T": (1, "T", "saturates at {} T"),
+    "coating_g_m2": (1, "g/m2", "{} g/m2 of zinc"),
+    "coating_um": (1, "um", "{} um on a side"),
     "PREN": (1, "1", "PREN {}"),
     "C_max_pct": (1, "%", "carbon {} %"),
     "CEV_pct": (1, "%", "carbon equivalent at most {} %"),
@@ -87,13 +98,15 @@ def _words(text: str) -> list[str]:
 
 
 def _score(row: dict[str, Any], asked: str) -> int:
-    """How well a row answers to a name: 3 the very name, 2 its beginning, 1 every word inside, 0 no."""
+    """How well a row answers to a name: 4 the very name, 3 a whole word of it, 2 its beginning, 1 every word inside, 0 no."""
     names = [row["name"], row.get("number", ""), *row.get("also", [])]
     want, words = _flat(asked), _words(asked)
     best = 0
     for n in names:
         parts, whole = _words(n), _flat(n)
-        if want == whole or want in parts:
+        if want == whole:
+            best = max(best, 4)
+        elif want in parts:
             best = max(best, 3)
         elif whole.startswith(want) and not (want[-1].isdigit() and whole[len(want)].isdigit()):
             best = max(best, 2)
@@ -145,7 +158,7 @@ _ALIAS = {
 _ROW_UNITS = {re.sub(r"_(MPa|GPa|MJ_kg)$", "", k): u for k, (_, u, _) in _PROPS.items()}
 
 
-@op("material_data", ("name", "size", "condition", "group", "count"))
+@op("material_data", ("name", "size", "condition", "group", "count", "T"))
 def _data(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     rows = _tables()["engineering_materials"]["rows"]
     if p.get("group") is not None:
@@ -212,6 +225,22 @@ def _data(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         left, rows = len(rows) - len(kept), kept
     elif any("size_max_mm" in r for r in rows):
         ctx.warn("The strength changes with the thickness or the diameter: give size.")
+    hot = celsius(p, "T") if p.get("T") is not None else None
+    if hot is not None:
+        rows = [r for r in rows if "hot_yield" in r]
+        if not rows:
+            raise _bad(
+                "The table has the strength with the temperature only for steels for "
+                "pressure and white metals: ask the maker, or creep for long times."
+            )
+        if not rows[0]["hot_yield"][0][0] <= hot <= rows[0]["hot_yield"][-1][0]:
+            raise _bad(
+                f"params.T: the table goes from {rows[0]['hot_yield'][0][0]} to {rows[0]['hot_yield'][-1][0]} C."
+            )
+        if hot > 370:
+            ctx.warn(
+                "Above about 370 C the steel creeps: the life in hours decides, not the yield."
+            )
     many = _count(p, "count", 6)
     found, rows = len(rows), rows[:many]
     if any(not r["guaranteed"] for r in rows):
@@ -221,11 +250,27 @@ def _data(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
     ctx.formula = "table of makers and stockists, every row with its source (no computation)"
     ctx.units = {f"rows.{k}": u for k, u in _ROW_UNITS.items() if any(k in _out(r) for r in rows)}
     left_out = [f"{found - len(rows)} more rows: give size, condition or count"]
-    ctx.formatted = sentence([_shown(r) for r in rows] + (left_out if found > len(rows) else []))
-    return {"rows": [_out(r) for r in rows], "found": found, "other_sizes": left}
+    shown, out = [_shown(r) for r in rows], [_out(r) for r in rows]
+    if hot is not None:
+        for i, r in enumerate(rows):
+            at = float(np.interp(hot, *np.array(r["hot_yield"]).T))
+            out[i]["yield_at_T"] = at * 1e6
+            shown[i] += f", yield {fmt_sig(at, 4)} MPa at {hot:g} C"
+        ctx.units["rows.yield_at_T"] = "Pa"
+    ctx.formatted = sentence(shown + (left_out if found > len(rows) else []))
+    return {"rows": out, "found": found, "other_sizes": left}
 
 
 _NOT_SOLID = (
+    "element",
+    "fibre",
+    "hard metal",
+    "bearing metal",
+    "brazing alloy",
+    "soft magnetic",
+    "low melting alloy",
+    "zinc coating",
+    "cooling bath",
     "pure substance",
     "substance",
     "fuel",

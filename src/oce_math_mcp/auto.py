@@ -376,8 +376,15 @@ _GRADE = re.compile(
 
 def _names_grade(query: str) -> str | None:
     """Grade of a metal that the question names, and the operation for it: its data, or what its name says (D210)."""
-    if re.search(r"\bheating value|\bmohs\b|\bspeed of sound\b", query.lower()):
+    if re.search(
+        r"\bheating value|\bmohs\b|\bspeed of sound\b|\b(?:melting|boiling) point\b|\bdensity of\b",
+        query.lower(),
+    ):
         return "material_data"
+    if re.search(
+        r"\b(?:G\d\d|M0\d|M9[89])\b", query
+    ):  # codes of numerical control; M20 is a thread
+        return "drawing_symbols"
     if not _GRADE.search(query):
         return None
     return (

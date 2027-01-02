@@ -956,6 +956,103 @@
    "Long welds distort, sheets spring.",
    "Less heat, more tacks, larger overbend; sliding supports for long pipes.",
    "sheet_bend, pipe_flexibility"
+  ],
+  [
+   [
+    "treatments",
+    "corrosion"
+   ],
+   "Hot dip zinc for frames in the open, 50 to 85 um.",
+   "It lasts 20 to 50 years and heals its scratches.",
+   "Holes for the zinc to run in closed tubes, no thin sheet that warps, threads one class larger.",
+   "corrosion_rate, coating_thickness"
+  ],
+  [
+   [
+    "treatments",
+    "corrosion",
+    "screws"
+   ],
+   "Electroplated zinc for screws and small parts, 5 to 12 um.",
+   "Thin: it keeps the thread, and lasts little outside.",
+   "Above 320 HV bake the part within 4 hours, or hydrogen makes it brittle.",
+   "coating_thickness"
+  ],
+  [
+   [
+    "treatments"
+   ],
+   "Case hardening for gears and pins that take shocks.",
+   "Hard skin over a tough core.",
+   "Steel with 0.15 to 0.20 % of carbon, 0.5 to 1.5 mm deep, then grind: it grows and warps.",
+   "steel_phases, gear_strength, material_data"
+  ],
+  [
+   [
+    "treatments"
+   ],
+   "Nitriding for finished parts that must not warp.",
+   "Done at 500 to 580 C, below any change of the steel.",
+   "Steel with Cr, Mo or Al, already quenched and tempered; 0.2 to 0.5 mm; no grinding after.",
+   "solid_diffusion, material_data"
+  ],
+  [
+   [
+    "treatments"
+   ],
+   "Induction hardening for shafts and teeth, only where it is needed.",
+   "It heats the skin for a few seconds.",
+   "Steel with 0.35 to 0.55 % of carbon; say on the drawing where it starts and stops.",
+   "steel_phases, hardness_convert"
+  ],
+  [
+   [
+    "treatments",
+    "corrosion"
+   ],
+   "Anodizing for aluminium: 5 to 25 um, hard 25 to 60 um.",
+   "The oxide grows half in and half out of the metal.",
+   "Count the growth in the fits, mask the threads and the contacts: it insulates.",
+   "coating_thickness"
+  ],
+  [
+   [
+    "treatments",
+    "wear"
+   ],
+   "Phosphate and oil for parts that run in, black oxide for looks.",
+   "They hold oil and do not change the size.",
+   "They do not protect outside without oil.",
+   "coating_thickness"
+  ],
+  [
+   [
+    "treatments",
+    "wear"
+   ],
+   "Hard chrome or nickel for rods and dies, 10 to 50 um.",
+   "Hard and smooth, little friction.",
+   "Chrome is thick on the edges: grind it; chemical nickel is even everywhere.",
+   "coating_thickness"
+  ],
+  [
+   [
+    "treatments"
+   ],
+   "Shot peening for springs and gears that break by fatigue.",
+   "It presses the skin, cracks do not open.",
+   "After every heat treatment, before the paint; never above 250 C after.",
+   "spring_helical, fatigue_life"
+  ],
+  [
+   [
+    "treatments",
+    "corrosion"
+   ],
+   "Powder paint on phosphate for frames inside, 60 to 100 um.",
+   "Even and strong, without solvents.",
+   "Hang points and earth contacts masked; the oven is at 180 to 200 C: no plastics, no grease.",
+   "coating_thickness"
   ]
  ]
 }

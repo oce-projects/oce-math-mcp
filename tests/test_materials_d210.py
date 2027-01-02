@@ -63,7 +63,7 @@ def test_the_table_is_sound() -> None:
         assert r.get("tensile_MPa", 0) <= r.get("tensile_max_MPa", math.inf), r["name"]
         assert r.get("size_min_mm", 0) <= r.get("size_max_mm", math.inf), r["name"]
         assert r.get("LHV_MJ_kg", 0) <= r.get("HHV_MJ_kg", math.inf), r["name"]
-        if r["group"] not in ("pure substance", "fuel", "substance", "mineral", "casting shrinkage", "special metal", "hard metal"):  # fmt: skip  # noqa: E501
+        if r["group"] not in ("pure substance", "fuel", "substance", "mineral", "casting shrinkage", "special metal", "hard metal", "element", "fibre", "bearing metal", "brazing alloy", "low melting alloy", "soft magnetic", "zinc coating", "cooling bath", "magnesium"):  # fmt: skip  # noqa: E501
             for k, low, high in (
                 ("E_GPa", 0.2, 250),
                 ("density_kg_m3", 850, 9000),
@@ -73,7 +73,7 @@ def test_the_table_is_sound() -> None:
             ):
                 assert low <= r.get(k, low) <= high, (r["name"], k)
         for k in r:
-            assert k in mat._PROPS or k in ("name", "group", "number", "condition", "also", "use", "magnetic", "guaranteed", "source", "size_min_mm", "size_max_mm", "borrowed", "middle"), k  # fmt: skip  # noqa: E501
+            assert k in mat._PROPS or k in ("name", "group", "number", "condition", "also", "use", "magnetic", "guaranteed", "source", "size_min_mm", "size_max_mm", "borrowed", "middle", "hot_yield"), k  # fmt: skip  # noqa: E501
 
 
 def test_material_data_known_values() -> None:

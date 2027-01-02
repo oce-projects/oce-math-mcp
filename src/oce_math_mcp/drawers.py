@@ -408,7 +408,8 @@ DRAWERS: tuple[Drawer, ...] = (
         "eng_calc",
         "Structures: Hooke's law, beams, continuous beams (three moments), thin circular and rectangular plates, "
         "pin-jointed 2D and 3D trusses (member forces, reactions, displacements), 2D and 3D rigid-jointed frames "
-        "(frame: axial force, shear, moment and torsion of every member; frame_vibration: natural frequencies), "
+        "(frame: axial force, shear, moment and torsion of every member, settlements, dT with alpha; "
+        "frame_vibration: natural frequencies), "
         "catenary cables (from span, length, sag or tension), Euler buckling, torsion of non-circular sections, "
         "pressure vessels. steel_profile: profile (IPE 200, UPE 100, SHS 60x4, L 50x5, FL 50x5, RD 20, T 50x6, U "
         "40x40x3 and C 60x30x10x2 bent) or series with W_needed: A, I, W, mass, class.",
@@ -742,7 +743,8 @@ DRAWERS: tuple[Drawer, ...] = (
         "lead or wheel_d, gear_ratio, n_max, f_max, sample_time: step, frequency. flat_belt: P, n1, d1, d2, C, "
         "mu, pull_per_width or width, crossed: width, length, tensions. silent_chain: P, n1, z1, z2, pitch, C, "
         "pull_per_width: wheels, links, width. plastic_cutting: material (POM, PA, PE, PC, PEEK, PTFE...), "
-        "process turning, milling, drilling, d, length: speed, feed, angles.",
+        "process turning, milling, drilling, d, length: speed, feed, angles. cycloidal_teeth: m, z_wheel, "
+        "z_pinion, rolling_share, pinion_thickness: sizes and points of the faces.",
         (
             "construct_points",
             "plane_section",
@@ -751,6 +753,7 @@ DRAWERS: tuple[Drawer, ...] = (
             "flat_belt",
             "silent_chain",
             "plastic_cutting",
+            "cycloidal_teeth",
         ),
         fields=("params",),
     ),
@@ -2030,21 +2033,21 @@ DRAWERS: tuple[Drawer, ...] = (
         "material_choice",
         "eng_calc",
         'Choice and tests of materials (D210). Params SI or [value, "unit"], temperatures in C. material_data: '
-        "name (S355J2, 1.4301, 42CrMo4, 6082, POM, NBR, copper) or group, with size, condition: strength, E, "
-        "density, expansion, conductivity, service temperature, source. material_select: goal (light_strong_beam,"
-        " light_stiff_panel, spring, flexure, heat_sink, ...), groups, size, yield_min, E_min, density_max, "
-        "T_service, magnetic, prices: the best of the table. material_name: name: what the name of a steel, cast "
-        "iron, aluminium or copper alloy says. chemical_resistance: medium, material, T: which rubbers and "
-        "plastics resist. corrosion_rate: mass_loss with area, time, density; or current_density with M, "
-        "electrons, cathode_ratio; or rate; thickness, life: loss in a year, allowance. wear_rate: F, K with "
-        "hardness or k or volume (test), distance or speed with time, area, depth_max: volume, depth, distance "
-        "allowed. tensile_test: d or b, t, L0, forces [[extension, force], ...] or F_yield, F_max; or curve "
-        "[[strain, stress], ...]; L_end, d_end: Rm, Rp0.2, E, elongation, reduction, hardening. "
-        "impact_transition: points [[T, J], ...], energy, T_service: transition temperature of Charpy tests. "
-        "steel_phases: composition, cooling_rate (K/s), T_austenite, hold: Ac1, Ac3, Ms, pearlite, critical "
-        "cooling rate, hardness. sliding_material: F with area or p, speed, T, material, depth_max: which dry "
-        "sliding materials hold, wear in a km. galvanic_pair: metals: which one corrodes when they touch in the "
-        "wet.",
+        "name (S355J2, 1.4301, 42CrMo4, 6082, POM, NBR, Copper) or group, with size, condition, T (steels for "
+        "pressure): strength, E, density, expansion, conductivity, service temperature, source. material_select: "
+        "goal (light_strong_beam, light_stiff_panel, spring, flexure, heat_sink, ...), groups, size, yield_min, "
+        "E_min, density_max, T_service, magnetic, prices: the best of the table. material_name: name: what the "
+        "name of a steel, cast iron, aluminium or copper alloy says. chemical_resistance: medium, material, T: "
+        "which rubbers and plastics resist. corrosion_rate: mass_loss with area, time, density; or "
+        "current_density with M, electrons, cathode_ratio; or rate; thickness, life: loss in a year, allowance. "
+        "wear_rate: F, K with hardness or k or volume (test), distance or speed with time, area, depth_max: "
+        "volume, depth, distance allowed. tensile_test: d or b, t, L0, forces [[extension, force], ...] or "
+        "F_yield, F_max; or curve [[strain, stress], ...]; L_end, d_end: Rm, Rp0.2, E, elongation, reduction, "
+        "hardening. impact_transition: points [[T, J], ...], energy, T_service: transition temperature of Charpy "
+        "tests. steel_phases: composition, cooling_rate (K/s), T_austenite, hold: Ac1, Ac3, Ms, pearlite, "
+        "critical cooling rate, hardness. sliding_material: F with area or p, speed, T, material, depth_max: "
+        "which dry sliding materials hold, wear in a km. galvanic_pair: metals: which one corrodes when they "
+        "touch in the wet.",
         (
             "material_data",
             "material_select",

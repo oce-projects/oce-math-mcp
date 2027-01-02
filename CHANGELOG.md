@@ -2,6 +2,17 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.67.0 - 2027-01-02
+
+Movements of supports, heat in frames, last tables (D218).
+
+- `frame`: `settlements` of the supports, `dT` with `alpha` for each member; the strain energy follows them.
+- New `cycloidal_teeth` in `shapes_tests`.
+- `material_data`: the 118 elements with melting and boiling points, steels for pressure with `T`, galvanized sheet and its coatings, austempered and
+  ductile irons, hard metals, white metals, brazing and low melting alloys, fibres, laminates, magnesium castings, forging steels, cold baths, casting shrinkage.
+- `part_size`: sealed blind rivets, thread undercuts, BA threads, polyamide screws, preload of spindle bearings.
+- `drawing_symbols`: codes of numerical control. `design_rules`: 10 rules on surface treatments.
+
 ## 0.66.0 - 2027-01-02
 
 Sizes of bearings, constructions, tests (D216, D217).

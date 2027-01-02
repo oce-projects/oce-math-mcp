@@ -572,3 +572,38 @@ def test_castings_welds_plastics_and_details() -> None:
         ]
         in "AB"
     )
+
+
+def test_shapes_smaller_results() -> None:
+    low = dict(solid="cylinder", d=mm(100), h=mm(100), cut_deg=45)
+    assert (
+        "through an end" in str(full("plane_section", cut_height=mm(51), **low)["warnings"])
+        and "through an end" in str(full("plane_section", cut_height=mm(49), **low)["warnings"])
+        and "through an end"
+        not in str(full("plane_section", cut_height=mm(50), **{**low, "cut_deg": 44})["warnings"])
+    )
+    assert run("plane_section", solid="sphere", d=mm(100), cut_height=mm(30))["area"] == NEAR(
+        math.pi * 0.0016
+    ) and run("construct_points", kind="ellipse", a=2, b=1)["r_side"] == NEAR(4)
+    tight = [[300e6, "run"], [310e6, "fail"]] * 4
+    t = full("fatigue_test", staircase=tight, step=10e6)
+    assert t["result"]["deviation"] == NEAR(5.3e6) and "step is too large" in t["formatted"] + str(
+        t["warnings"]
+    )
+    p = dict(P=5000, n1=rpm(1450), d1=mm(160), d2=mm(400), width=mm(50))
+    assert (
+        "20 times the width" in str(full("flat_belt", C=0.9, crossed="yes", **p)["warnings"])
+        and "20 times the width"
+        not in str(full("flat_belt", C=1.1, crossed="yes", **p)["warnings"])
+        and run("flat_belt", C=1.1, **p)["crown"] == NEAR(5e-4)
+    )
+    c = dict(P=30e3, z2=46, pitch=mm(12.7), C=0.4)
+    assert (
+        "17 teeth" in str(full("silent_chain", n1=rpm(3000), z1=16, **c)["warnings"])
+        and "17 teeth" not in str(full("silent_chain", n1=rpm(3000), z1=17, **c)["warnings"])
+        and "35 m/s" in str(full("silent_chain", n1=rpm(9000), z1=23, **c)["warnings"])
+        and "35 m/s" not in str(full("silent_chain", n1=rpm(3000), z1=23, **c)["warnings"])
+    )
+    assert run("silent_chain", n1=rpm(3000), z1=23, **c)["ripple"] == NEAR(
+        1 - math.cos(math.pi / 23)
+    ) and run("encoder", pulses=100, gear_ratio=3, n_max=rpm(60))["signal_frequency"] == NEAR(300)
