@@ -370,7 +370,8 @@ DRAWERS: tuple[Drawer, ...] = (
         "tire_radius, cog_height, gyro_bias_deg: lean of a motorcycle and what accelerometer and gyroscope read. "
         "lean_switch: ride [{time, speed, lean_deg}] (right +, left -), on_deg, off_deg, method (gyro_ratio, "
         "complementary, accelerometer), delay, tau: simulated ride, lights on and off, delay. sealed_box: inside "
-        "[x, y, z], material, depth, power, T_ambient, T_cold, screws, vent, parts_volume: watertight box, wall, "
+        "[x, y, z], material, depth, power, T_ambient, T_cold, screws, vent, parts_volume, groove_width: watertight "
+        "box, wall, flange, "
         "temperature inside, pressure, water sucked by a leak. cable_seal: cables [diameters], bond, pull, "
         "pressure, gap: hole filled with silicone or resin, length, volume.",
         (
@@ -2338,7 +2339,8 @@ DRAWERS: tuple[Drawer, ...] = (
         "springs, hydraulic and electric parts. thread_size: size (M10 or M10x1), grade, force: coarse and fine "
         "pitches, drill, stress area, strength. set_screw_hold: size, shaft, count, torque, seat, T_needed: "
         "torque held by set screws. case_gasket: section round or rectangular, width, height, hardness, squeeze, "
-        "length, screws: groove, force, screw spacing. motor_mount_heat: P, R_motor_air, area, layers [[mm, W/(m "
+        "length, screws, flange_width, lip: groove, least flange, force, screw "
+        "spacing. motor_mount_heat: P, R_motor_air, area, layers [[mm, W/(m "
         "K), name]], R_case_air: temperatures. seat_pressure: size, head, washer normal, large or none, count, F "
         "or torque, material or p_allow: pressure under the head.",
         (

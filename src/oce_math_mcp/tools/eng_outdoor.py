@@ -313,7 +313,16 @@ def _plate(
             "h",
             "k_wall",
         ),
-        *("wall", "deflection_max", "parts_volume", "screws", "vent", "line_width"),
+        *(
+            "wall",
+            "deflection_max",
+            "parts_volume",
+            "screws",
+            "vent",
+            "line_width",
+            "groove_width",
+            "lip",
+        ),
     ),
 )
 def _sealed(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
@@ -413,12 +422,21 @@ def _sealed(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
             f"a leak would suck {fmt_sig(out['water_sucked'] * 1e6, 2)} ml of water at the first cold splash "
             "after a warm run: a membrane vent avoids it"
         )
+    if p.get("groove_width") is not None:
+        wide = need(p, "groove_width", "length") + 2 * _opt(p, "lip", "length", 1.2e-3)
+        out |= {"flange_width_min": wide, "flange_extra": max(0.0, wide - t)}
+        words.append(
+            f"the groove needs a flange {fmt_sig(wide * 1e3, 4)} mm wide, {fmt_sig(out['flange_extra'] * 1e3, 3)} "
+            "mm more than the wall"
+        )
+    elif p.get("lip") is not None:
+        raise _bad("params.lip is the material beside the groove: give groove_width too.")
     words.append("good" if out["ok"] else "NOT good")
     _set(
         ctx,
         out,
         {
-            "wall outside deflection gasket_length": "m",
+            "wall outside deflection gasket_length flange_width_min flange_extra": "m",
             "T_inside": "degC",
             "crush_pressure burst_pressure stress": "Pa",
             "lid_force force_per_screw": "N",
@@ -435,7 +453,8 @@ def _sealed(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         "the box under water at that depth with dry "
         "paper inside. Printed walls leak between the lines: 4 lines or more, 5 to 10 % more flow, hot "
         "nozzle, then a coat of epoxy or acrylic. "
-        "Screws outside the gasket. h 8 W/(m2 K) for still air under a seat, typical."
+        "Screws outside the gasket; a groove rarely fits in the wall: groove_width from case_gasket gives the "
+        "flange. h 8 W/(m2 K) for still air under a seat, typical."
     )
     return out
 

@@ -57,6 +57,7 @@ def _flat(c: float, e: float, w: float, h: float) -> tuple[float, float, float]:
         "flatness",
         "printed",
         "groove",
+        "lip",
     ),
 )
 def _gasket(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
@@ -110,6 +111,19 @@ def _gasket(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
         words.append(
             f"groove {fmt_sig(wide * 1e3, 4)} mm wide and {fmt_sig(deep * 1e3, 4)} mm deep"
         )
+        lip = _opt(p, "lip", "length", 1.2e-3)
+        out["flange_width_min"] = wide + 2 * lip
+        words.append(f"flange at least {fmt_sig(out['flange_width_min'] * 1e3, 4)} mm wide")
+        if p.get("flange_width") is not None:
+            out["groove_lip"] = side = (need(p, "flange_width", "length") - wide) / 2
+            good.append(side >= lip * (1 - 1e-9))
+            if not good[-1]:
+                ctx.warn(
+                    f"The groove leaves {fmt_sig(side * 1e3, 2)} mm of material on each side, {fmt_sig(lip * 1e3, 2)} "
+                    "are needed: widen the flange around the opening, or use a thinner cord."
+                )
+    elif p.get("lip") is not None:
+        raise _bad("params.lip is the material beside the groove: it needs the groove.")
     if p.get("screws") is not None or p.get("flange_thickness") is not None:
         n = _count(p, "screws", 4)
         pitch = length / n
@@ -133,8 +147,8 @@ def _gasket(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
                 words.append(
                     f"screws at most {fmt_sig(out['screw_distance_max'] * 1e3, 3)} mm apart"
                 )
-    elif p.get("screw_force") is not None or p.get("flange_width") is not None:
-        raise _bad("params.screw_force needs screws; flange_width needs flange_thickness.")
+    elif p.get("screw_force") is not None:
+        raise _bad("params.screw_force needs screws.")
     out["ok"] = all(good)
     words.append("good" if out["ok"] else "NOT enough")
     if least < 0.08:
@@ -157,7 +171,8 @@ def _gasket(p: dict[str, Any], ctx: Ctx) -> dict[str, Any]:
             "modulus contact_pressure contact_pressure_later": "Pa",
             "force_per_length": "N/m",
             "total_force force_per_screw": "N",
-            "contact_width compressed_height stop_height groove_width groove_depth screw_distance gap_between_screws "
+            "contact_width compressed_height stop_height groove_width groove_depth "
+            "flange_width_min groove_lip screw_distance gap_between_screws "
             "screw_distance_max": "m",
         },
     )

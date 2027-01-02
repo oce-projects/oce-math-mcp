@@ -1315,8 +1315,8 @@
   "subject": "outdoor_devices",
   "title": "control systems, signals, PLC timing; sealed devices, motorcycle lean; flexures, couplings, actuators, bearing grease",
   "what": "waterproof box IP67 IP68 for electronics: wall thickness for water pressure, temperature inside, breather membrane, force on the lid",
-  "about": "inside [x, y, z], material, depth, power, T_ambient, T_cold, screws, vent, parts_volume: watertight box, wall, temperature inside, pressure, water sucked by a leak",
-  "keys": "E, T_ambient, T_cold, T_max, T_seal, deflection_max, depth, h, inside, k_wall, line_width, material, parts_volume, power, screws, strength, strength_z, vent, wall",
+  "about": "inside [x, y, z], material, depth, power, T_ambient, T_cold, screws, vent, parts_volume, groove_width: watertight box, wall, flange, temperature inside, pressure, water sucked by a leak",
+  "keys": "E, T_ambient, T_cold, T_max, T_seal, deflection_max, depth, groove_width, h, inside, k_wall, line_width, lip, material, parts_volume, power, screws, strength, strength_z, vent, wall",
   "example": {
    "inside": [
     [
@@ -13151,8 +13151,8 @@
   "subject": "standard_parts",
   "title": "seals, flanges, standard parts: O-rings, SAE and PN flanges, motor faces, screws, bearings; bars, tubes, splines",
   "what": "gasket between two halves of a case, printed TPU gasket or cord: squeeze, groove, force, distance of the screws",
-  "about": "section round or rectangular, width, height, hardness, squeeze, length, screws: groove, force, screw spacing",
-  "keys": "E, flange_E, flange_thickness, flange_width, flatness, groove, hardness, height, length, pressure, printed, screw_force, screws, section (round|rectangular), set_share, squeeze, width",
+  "about": "section round or rectangular, width, height, hardness, squeeze, length, screws, flange_width, lip: groove, least flange, force, screw spacing",
+  "keys": "E, flange_E, flange_thickness, flange_width, flatness, groove, hardness, height, length, lip, pressure, printed, screw_force, screws, section (round|rectangular), set_share, squeeze, width",
   "example": {
    "section": "rectangular",
    "width": [

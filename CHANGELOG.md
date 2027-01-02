@@ -2,6 +2,11 @@
 
 Format: one entry per version, newest first. Dates in ISO format (yyyy-mm-dd).
 
+## 0.67.1 - 2027-01-02
+
+- **Fixed**: `case_gasket` gave a groove without checking that it fits in the flange. Now it gives `flange_width_min`, and with `flange_width` it refuses a groove that leaves less than `lip` (1.2 mm) on each side. `sealed_box` takes `groove_width` and gives the flange and how much wider than the wall it is.
+- **Plan**: six topics go back from covered to partial, after a check name by name against the source list.
+
 ## 0.67.0 - 2027-01-02
 
 Movements of supports, heat in frames, last tables (D218).

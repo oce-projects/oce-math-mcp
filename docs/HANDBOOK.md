@@ -12,10 +12,10 @@ formulas are written anew, tables come from public sources named in the data fil
 
 | Handbook | Topics | Covered | Partial | Missing | Other tool |
 | --- | --- | --- | --- | --- | --- |
-| Handbook of tables for designers | 222 | 202 | 14 | 5 | 1 |
+| Handbook of tables for designers | 222 | 197 | 19 | 5 | 1 |
 | Draughtsman's handbook | 14 | 14 | 0 | 0 | 0 |
 | Mechanical engineer's handbook | 112 | 112 | 0 | 0 | 0 |
-| **All** | **348** | **328** | **14** | **5** | **1** |
+| **All** | **348** | **323** | **19** | **5** | **1** |
 
 ## Steps
 
@@ -23,9 +23,9 @@ Each step is one or more versions. A topic becomes *covered* only with its tests
 
 | Step | Content | To complete | To write |
 | --- | --- | --- | --- |
-| 2 | Materials and physical tables: steels, irons, light alloys, copper, plastics, rubbers, resistance, elements, choice | 5 | 0 |
+| 2 | Materials and physical tables: steels, irons, light alloys, copper, plastics, rubbers, resistance, elements, choice | 7 | 0 |
 | 3 | Tolerances and technical drawing: general, geometric, castings, rubber, threads; lines, symbols, views, developments | 1 | 0 |
-| 4 | Standard parts and semi-finished products: stainless fasteners, rivets, splines, undercuts, tapers, tubes, sheets, bars | 5 | 4 |
+| 4 | Standard parts and semi-finished products: stainless fasteners, rivets, splines, undercuts, tapers, tubes, sheets, bars | 8 | 4 |
 | 5 | Bearings and industrial products: sizes of every kind, clearance, grease, couplings, locking hubs, actuators, flexures | 2 | 1 |
 | 6 | What is left of mathematics, gears, belts, chains and strength: units, face and hypoid gears, ribbed belts, hooks | 1 | 0 |
 | 7 | Machines, energy, heat, transport, safety: conveyors, lifts, furnaces, steam, turbines, fire fighting, welds | 0 | 0 |
@@ -119,7 +119,7 @@ Each step is one or more versions. A topic becomes *covered* only with its tests
 | [x] | V belts | `v_belt_select` |  |  |
 | [x] | Timing belts | `timing_belt`, `timing_belt_select` |  |  |
 | [x] | Flat belts | `belt_drive`, `flat_belt` |  |  |
-| [x] | Ribbed belts | `ribbed_belt` |  |  |
+| [-] | Ribbed belts | `ribbed_belt` | V belts of vehicles | 4 |
 | [x] | Centre distance, several pulleys | `belt_drive`, `v_belt_select`, `belt_path` |  |  |
 | [x] | Polyurethane timing belts T and AT | `timing_belt_select` |  |  |
 | [x] | Roller chains | `chain_drive`, `part_size` |  |  |
@@ -164,9 +164,9 @@ Each step is one or more versions. A topic becomes *covered* only with its tests
 | [x] | Nuts, lifting eyes, turnbuckles | `part_size`, `eye_bolt` |  |  |
 | [x] | Strength classes of steel screws | `bolt_joint`, `bolted_joint` |  |  |
 | [x] | ISO metric and Whitworth threads | `thread_geometry`, `thread_size` |  |  |
-| [-] | Pipe threads, round, BA threads | `threaded_sleeve`, `part_size` | round threads Rd | 4 |
-| [x] | Trapezoidal threads | `part_size` |  |  |
-| [x] | Unified threads | `thread_geometry` |  |  |
+| [-] | Pipe threads, round, BA threads | `threaded_sleeve`, `part_size` | round threads Rd, Piltz (bottle) threads | 4 |
+| [-] | Trapezoidal threads | `part_size` | Lowenherz threads | 4 |
+| [-] | Unified threads | `thread_geometry` | threads of microscopes | 4 |
 | [x] | Washers | `part_size` |  |  |
 | [x] | Retaining rings | `circlip`, `part_size` |  |  |
 | [x] | Pins | `part_size` |  |  |
@@ -300,11 +300,11 @@ Each step is one or more versions. A topic becomes *covered* only with its tests
 | [x] | Copper alloys | `material_lookup`, `material_data`, `material_name` |  |  |
 | [x] | Titanium, beryllium copper | `material_lookup`, `material_data` |  |  |
 | [x] | Magnesium and zinc alloys, solders | `material_data` |  |  |
-| [x] | Bearing metals | `material_data`, `sliding_material` |  |  |
+| [-] | Bearing metals | `material_data`, `sliding_material` | pewter | 2 |
 | [x] | Surface treatments | `coating_thickness`, `design_rules` |  |  |
 | [x] | Engineering plastics | `print_material`, `material_lookup`, `material_data` |  |  |
 | [-] | Phenolic, melamine, laminates | `material_data` | melamine | 2 |
-| [x] | High performance fibres and elastomers | `composite_ply`, `oring_material`, `material_data` |  |  |
+| [-] | High performance fibres and elastomers | `composite_ply`, `oring_material`, `material_data` | CSM, FEPM and cast polyurethane elastomers | 2 |
 | [x] | Rubbers | `oring_material`, `material_data` |  |  |
 | [-] | Chemical resistance | `chemical_resistance` | aluminium, PA, POM | 2 |
 | [x] | Machining of plastics | `plastic_cutting` |  |  |

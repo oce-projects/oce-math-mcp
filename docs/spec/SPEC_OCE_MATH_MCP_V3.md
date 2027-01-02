@@ -172,7 +172,7 @@ than 12 operations; the split tools give drawers of 5 to 12.
 | `geom3d_sketch` | `geom3d_calc` | `pcd_holes`, `polygon_2d`, `circle_3pts`, `arc_fillet`, `triangle_solve`, `curve_points`, `feature_points`, `pattern` | 1342 |
 | `robotics` | `geom3d_calc` | `robot_fk`, `robot_jacobian`, `robot_ik`, `robot_dynamics`, `trajectory`, `mobile_robot` | 1295 |
 | `control_signals` | `eng_calc` | `tf_analysis`, `frequency_response`, `routh_hurwitz`, `root_locus`, `state_space`, `discretize`, `filter_design`, `plc_timing`, `kalman_filter`, `sensor_fusion`, `spectrum`, `pid_tuning` | 2933 |
-| `outdoor_devices` | `eng_calc` | `lean_sensing`, `lean_switch`, `sealed_box`, `cable_seal` | 1844 |
+| `outdoor_devices` | `eng_calc` | `lean_sensing`, `lean_switch`, `sealed_box`, `cable_seal` | 1885 |
 | `cnc` | `geom3d_calc` | `tool_life`, `surface_finish`, `gcode_arc`, `toolpath_offset`, `thread_geometry`, `five_axis` | 1156 |
 | `eng_structures` | `eng_calc` | `hooke_elastic`, `beam_calc`, `continuous_beam`, `plate_bending`, `truss`, `frame`, `frame_vibration`, `cable_catenary`, `euler_buckling`, `torsion_section`, `pressure_vessel`, `steel_profile` | 2649 |
 | `eng_stress` | `eng_calc` | `stress_criterion`, `strain_analysis`, `stress_concentration`, `thermal_stress`, `fatigue_life`, `contact_hertz`, `interference_fit`, `material_lookup` | 1977 |
@@ -237,7 +237,7 @@ than 12 operations; the split tools give drawers of 5 to 12.
 | `hydraulic_systems` | `eng_calc` | `hydraulic_motor`, `valve_cylinder`, `cylinder_frequency`, `load_sensing`, `hydrostatic_drive`, `manifold_block`, `vessel_head`, `vessel_opening` | 2703 |
 | `hydraulic_parts` | `eng_calc` | `pressure_intensifier`, `accumulator_damper`, `oil_cooler`, `port_select`, `blind_hole`, `thread_shear`, `lifting_lug`, `bend_thrust`, `wound_roll`, `power_unit`, `hand_pump`, `shell_tube_exchanger` | 3407 |
 | `seals_flanges` | `eng_calc` | `oring_size`, `oring_select`, `oring_gap`, `oring_groove`, `oring_material`, `sae_flange`, `square_flange`, `pn_flange`, `flange_bolts`, `threaded_sleeve`, `eye_bolt`, `lip_seal` | 2998 |
-| `standard_parts` | `eng_calc` | `circlip`, `motor_frame`, `screw_space`, `bearing_size`, `gearbox_heat`, `part_size`, `thread_size`, `set_screw_hold`, `case_gasket`, `motor_mount_heat`, `seat_pressure` | 3572 |
+| `standard_parts` | `eng_calc` | `circlip`, `motor_frame`, `screw_space`, `bearing_size`, `gearbox_heat`, `part_size`, `thread_size`, `set_screw_hold`, `case_gasket`, `motor_mount_heat`, `seat_pressure` | 3610 |
 | `semifinished_parts` | `eng_calc` | `stock_weight`, `involute_spline`, `spring_wire`, `blind_rivet`, `stainless_screw` | 1921 |
 | `gear_units` | `eng_calc` | `gearbox_interface`, `gear_train`, `plastic_worm`, `compound_planetary`, `shaft_mounted`, `overhung_load`, `friction_drive`, `ratchet_pawl`, `rack_pinion`, `design_rules` | 3401 |
 | `belts` | `eng_calc` | `gearbox_selection`, `timing_belt_select`, `v_belt_select`, `chain_drive` | 1670 |
@@ -254,7 +254,7 @@ than 12 operations; the split tools give drawers of 5 to 12.
 | `home_energy` | `eng_calc` | `fuel_generator`, `energy_loop`, `hydrogen_source`, `cogeneration`, `energy_cost`, `micro_hydro`, `biogas`, `heat_to_power`, `year_balance`, `pv_simulation`, `battery_bank`, `dc_line` | 4067 |
 | `engine_design` | `eng_calc` | `two_stroke_ports`, `crankcase_pump`, `expansion_chamber`, `piston_design`, `piston_pin`, `piston_rings`, `connecting_rod`, `crankshaft`, `flywheel_size`, `cylinder_head`, `engine_cooling`, `fuel_injector` | 3927 |
 | `shelter_water` | `eng_calc` | `shelter_air`, `overpressure_valve`, `carbon_filter`, `filter_train`, `fallout_decay`, `rain_tank`, `water_disinfection`, `pressure_tank`, `fan_duct`, `dhw_storage` | 3107 |
-| **101 tools** | | | **298358** |
+| **101 tools** | | | **298437** |
 <!-- DRAWERS-END -->
 
 ### Levels (decision D123)
@@ -279,7 +279,7 @@ The characters are those of each drawer schema in the table above, summed (MCP f
 <!-- LEVELS-START -->
 | Level | Subject | Tools | Characters of the schemas |
 |---|---|---|---|
-| 0 | every level | all 101 | 298156 |
+| 0 | every level | all 101 | 298235 |
 | 1 | basic arithmetic and checking | `math_eval`, `math_verify`, `projects` | 3890 |
 | 2 | dates and deadlines | `date_calc` | 2027 |
 | 3 | algebra: equations, systems, matrices, polynomials | `math_algebra` | 1685 |
@@ -297,7 +297,7 @@ The characters are those of each drawer schema in the table above, summed (MCP f
 | 15 | code execution: Python and Lean | `python_sandbox`, `lean_check` | 1198 |
 | 16 | robotics: robot arms and wheeled robots | `robotics` | 1295 |
 | 17 | CNC: tool life, finish, arcs, offsets, threads, 5 axes | `cnc` | 1156 |
-| 18 | control systems, signals, PLC timing; sealed devices, motorcycle lean; flexures, couplings, actuators, bearing grease | `control_signals`, `outdoor_devices`, `drive_parts` | 8650 |
+| 18 | control systems, signals, PLC timing; sealed devices, motorcycle lean; flexures, couplings, actuators, bearing grease | `control_signals`, `outdoor_devices`, `drive_parts` | 8691 |
 | 19 | statistics: tests, intervals, regression, ANOVA, Bayes; geometry, sections, fatigue tests, encoders, plastics | `statistics`, `shapes_tests` | 6399 |
 | 20 | optimization: networks, knapsack, QP, CPM; materials: data, choice, tests; drawing, tolerances, flat patterns | `optimization`, `material_choice`, `drawing_tolerances` | 9450 |
 | 21 | finance: loans, bonds, options, cost of capital, appraisal | `finance` | 3635 |
@@ -332,7 +332,7 @@ The characters are those of each drawer schema in the table above, summed (MCP f
 | 50 | building services: heating, heat pumps, ducts, cooling, flues, water, sun, rain; shelter air, filters, disinfection | `building_services`, `water_sun`, `shelter_water` | 9459 |
 | 51 | oil hydraulics: cylinders, cycle and accumulator, pump, tubes, hoses, tank, heating of the oil; pressure vessels | `oil_hydraulics`, `hydraulic_systems` | 6270 |
 | 52 | hydraulic parts: intensifiers, dampers, coolers, tube exchangers, ports, blind holes, threads, lugs; machine elements | `hydraulic_parts`, `machine_elements` | 6610 |
-| 53 | seals, flanges, standard parts: O-rings, SAE and PN flanges, motor faces, screws, bearings; bars, tubes, splines | `seals_flanges`, `standard_parts`, `semifinished_parts` | 8491 |
+| 53 | seals, flanges, standard parts: O-rings, SAE and PN flanges, motor faces, screws, bearings; bars, tubes, splines | `seals_flanges`, `standard_parts`, `semifinished_parts` | 8529 |
 | 54 | limits of hydraulics: hammer, cavitation, cushions, valves; buckling, vibration; gears, belts, chains, toggles | `hydraulic_limits`, `strength_vibration`, `gears_mechanisms` | 9470 |
 | 55 | energy for a house and hydrogen: costs, cogeneration, water, biogas; cell, tank, engine, fuel cell, microturbine | `home_energy`, `hydrogen` | 7689 |
 <!-- LEVELS-END -->
@@ -2006,7 +2006,7 @@ Operations of `eng_calc`.
 | `rack_pinion` | `F`, `acceleration`, `b`, `duty`, `efficiency`, `friction`, `hours`, `layer_share`, `lubrication`, `m`, `mass`, `material1`, `material2`, `play`, `print_axis`, `v`, `vertical`, `z` | F or mass, m, z, v, b, material1: torque, strength. Result: `force`, `torque`, `speed`, `power`, `travel_per_turn`, `radial_force`, `play`, `root_stress`, `tooth_temperature`, `safety`, `ok` |
 | `thread_size` | `force`, `grade`, `pitch`, `safety`, `size` | size (M10 or M10x1), grade, force: coarse and fine pitches, drill, stress area, strength. Result: `size`, `series`, `pitch`, `pitch_diameter`, `root_diameter`, `nut_minor_diameter`, `tap_hole`, `stress_area`, `lead_angle_deg`, `pitches`, `yield_force`, `tensile_force`, `ok` |
 | `set_screw_hold` | `T_needed`, `count`, `grip`, `mu_point`, `safety`, `seat`, `shaft`, `size`, `torque` | size, shaft, count, torque, seat, T_needed: torque held by set screws. Result: `tightening_torque`, `clamp_force`, `holding_torque`, `holding_force`, `key`, `point_pressure`, `ok` |
-| `case_gasket` | `E`, `flange_E`, `flange_thickness`, `flange_width`, `flatness`, `groove`, `hardness`, `height`, `length`, `pressure`, `printed`, `screw_force`, `screws`, `section`, `set_share`, `squeeze`, `width` | section round or rectangular, width, height, hardness, squeeze, length, screws: groove, force, screw spacing. Result: `modulus`, `force_per_length`, `total_force`, `contact_pressure`, `contact_pressure_later`, `contact_width`, `compressed_height`, `squeeze_least`, `stop_height`, `groove_width`, `groove_depth`, `groove_fill`, `screw_distance`, `force_per_screw`, `gap_between_screws`, `ok` |
+| `case_gasket` | `E`, `flange_E`, `flange_thickness`, `flange_width`, `flatness`, `groove`, `hardness`, `height`, `length`, `lip`, `pressure`, `printed`, `screw_force`, `screws`, `section`, `set_share`, `squeeze`, `width` | section round or rectangular, width, height, hardness, squeeze, length, screws, flange_width, lip: groove, least flange, force, screw spacing. Result: `flange_width_min`, `groove_lip`, `modulus`, `force_per_length`, `total_force`, `contact_pressure`, `contact_pressure_later`, `contact_width`, `compressed_height`, `squeeze_least`, `stop_height`, `groove_width`, `groove_depth`, `groove_fill`, `screw_distance`, `force_per_screw`, `gap_between_screws`, `ok` |
 | `motor_mount_heat` | `P`, `R_case_air`, `R_motor_air`, `T_motor_max`, `ambient`, `area`, `layers`, `softening` | P, R_motor_air, area, layers [[mm, W/(m K), name]], R_case_air: temperatures. Result: `T_motor`, `T_motor_alone`, `heat_through_mount`, `share_through_mount`, `T_case`, `layers`, `R_mount`, `ok` |
 | `part_size` | `kind`, `search`, `size`, `standard` | standard and size, or search (torx, flange, self-locking, set): 200 standards of screws, nuts, washers, pins, plugs, springs, hydraulic and electric parts. Result: `standard`, `title`, `kind`, `size`, `pitch`, `head_d`, `head_h`, `torx`, `corners`, `flats`, `height`, `standards`, `count` |
 
@@ -2081,7 +2081,7 @@ Operations of `eng_calc`.
 |---|---|---|
 | `lean_sensing` | `cog_height`, `gyro_bias_deg`, `lean_deg`, `radius`, `speed`, `tire_radius` | speed, radius or lean_deg, tire_radius, cog_height, gyro_bias_deg: lean of a motorcycle and what accelerometer and gyroscope read. Result: `lean_deg`, `radius`, `turn_rate_deg`, `gyro_pitch_deg`, `gyro_yaw_deg`, `accel_side`, `accel_down`, `accel_lean_deg`, `gyro_lean_deg`, `gyro_error_deg` |
 | `lean_switch` | `delay`, `gyro_bias_deg`, `gyro_noise_deg`, `late_max`, `method`, `off_deg`, `on_deg`, `ride`, `roll_rate_deg`, `tau`, `turn_min_deg`, `vibration` | ride [{time, speed, lean_deg}] (right +, left -), on_deg, off_deg, method (gyro_ratio, complementary, accelerometer), delay, tau: simulated ride, lights on and off, delay. Result: `parts`, `switches`, `late`, `error_deg`, `ok` |
-| `sealed_box` | `E`, `T_ambient`, `T_cold`, `T_max`, `T_seal`, `deflection_max`, `depth`, `h`, `inside`, `k_wall`, `line_width`, `material`, `parts_volume`, `power`, `screws`, `strength`, `strength_z`, `vent`, `wall` | inside [x, y, z], material, depth, power, T_ambient, T_cold, screws, vent, parts_volume: watertight box, wall, temperature inside, pressure, water sucked by a leak. Result: `wall`, `outside`, `T_inside`, `crush_pressure`, `burst_pressure`, `deflection`, `stress`, `lid_force`, `gasket_length`, `water_sucked`, `ok`, `force_per_screw` |
+| `sealed_box` | `E`, `T_ambient`, `T_cold`, `T_max`, `T_seal`, `deflection_max`, `depth`, `groove_width`, `h`, `inside`, `k_wall`, `line_width`, `lip`, `material`, `parts_volume`, `power`, `screws`, `strength`, `strength_z`, `vent`, `wall` | inside [x, y, z], material, depth, power, T_ambient, T_cold, screws, vent, parts_volume, groove_width: watertight box, wall, flange, temperature inside, pressure, water sucked by a leak. Result: `flange_width_min`, `flange_extra`, `wall`, `outside`, `T_inside`, `crush_pressure`, `burst_pressure`, `deflection`, `stress`, `lid_force`, `gasket_length`, `water_sucked`, `ok`, `force_per_screw` |
 | `cable_seal` | `bond`, `cables`, `density`, `gap`, `hole`, `length`, `pressure`, `pull`, `safety` | cables [diameters], bond, pull, pressure, gap: hole filled with silicone or resin, length, volume. Result: `hole`, `length`, `compound`, `pull_safety`, `push_safety`, `ok` |
 
 ### Machine elements of the classic handbooks (decision D207)
